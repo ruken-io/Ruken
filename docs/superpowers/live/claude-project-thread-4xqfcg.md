@@ -1,4 +1,4 @@
-- Current task: queue task 2, mockups of the player screens in direction A; feed (redone landscape and computer), play, maker page, You page drawn.
-- Last commit: 26ab4e2 (2026-12-04 23:14 UTC)
-- Next step: sign-in and sign-up, offline note, Share sheet, taste sheet, consent notice; then record each pick in spec section 3.
+- Current task: queue task 2, mockups of the player screens in direction A; every screen in the spec list is drawn at all four sizes, with icon-only menu and wide clips sideways.
+- Last commit: 69af285 (2026-12-04 23:19 UTC)
+- Next step: record the owner's answers on the three open cards in spec section 3, then open the PR once the hook allows it.
 - Open decisions: owner cards for play (sidebar or top bar), maker tiles (square or wide), You page (one page or tabs); no PR yet (hook vs GraphQL 403, reported).
