@@ -1,4 +1,4 @@
-- Current task: queue task 2, mockups of the player screens; feed direction A picked (23:06 UTC), now the other screens in A.
-- Last commit: f1849fd (2026-12-04 23:06 UTC)
-- Next step: play screen (clip grown into the game, glass bar or sidebar) at tablet portrait, then the other sizes; then maker page, You page, sign-in, sheets.
-- Open decisions: none waiting; no PR yet (hook refuses gh api pulls, gh pr hits GraphQL 403; reported to the coordinator).
+- Current task: queue task 2, mockups of the player screens in direction A; feed (redone landscape and computer), play, maker page, You page drawn.
+- Last commit: 26ab4e2 (2026-12-04 23:14 UTC)
+- Next step: sign-in and sign-up, offline note, Share sheet, taste sheet, consent notice; then record each pick in spec section 3.
+- Open decisions: owner cards for play (sidebar or top bar), maker tiles (square or wide), You page (one page or tabs); no PR yet (hook vs GraphQL 403, reported).
