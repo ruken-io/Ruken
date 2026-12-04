@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maker page: Pixel Fern</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* The maker page follows Linktree: one centred column on the maker's own backdrop (their top clip, blurred),
+     picture, name and line on top, then big full-width link buttons, then a tile per game. Each tile plays its clip
+     and opens the game. Two ways to show the games: #grid (two square tiles a row) or #rows (one wide tile a row,
+     with its own Play). Feed and You stay at the bottom, as on the feed. */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; }
+  .bg { position: fixed; inset: -80px; filter: blur(70px) saturate(1.5) brightness(.5); transform: scale(1.1); }
+  .back { position: fixed; top: 20px; left: 20px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; z-index: 2; }
+  .col { position: relative; width: min(600px, 100% - 32px); margin: 0 auto; padding: 36px 0 140px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .pic { width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 0 0 3px rgb(255 255 255 / .9), 0 12px 30px rgb(0 0 0 / .4); background: linear-gradient(135deg, #9b6bff, #ff6b8b); }
+  h1 { font: 400 2.5rem/1.05 var(--font-display); text-shadow: var(--glass-ink); }
+  .line { font: 400 1.15rem/1.45 var(--font-text); color: #e7f1ec; text-shadow: var(--glass-ink); max-width: 30em; }
+  .follow-big { min-height: 56px; padding: 0 40px; border-radius: var(--radius-button); font: 600 1.2rem/1 var(--font-text); background: rgb(255 255 255 / .94); color: var(--felt-deep); }
+  .links { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+  .link { width: 100%; min-height: 68px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.2rem/1 var(--font-text); position: relative; }
+  .link .mark { position: absolute; left: 14px; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font: 700 1rem/1 var(--font-text); color: #fff; }
+  h2 { align-self: flex-start; margin-top: 18px; font: 400 1.6rem/1 var(--font-display); text-shadow: var(--glass-ink); }
+  .games { width: 100%; display: grid; gap: 14px; }
+  .tile { position: relative; border-radius: 22px; overflow: hidden; text-align: left; box-shadow: 0 0 0 1px rgb(255 255 255 / .2), 0 10px 30px rgb(0 0 0 / .35); }
+  .tile .clip { position: absolute; inset: 0; }
+  .tile .info { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 12px 14px; border-radius: 16px; display: flex; align-items: center; gap: 10px; }
+  .tile .name { font: 600 1.15rem/1.15 var(--font-text); flex: 1; }
+  .tile .play { min-height: 52px; padding: 0 22px; font-size: 1.15rem; border-radius: 14px; }
+  .tile .play .icon { width: 22px; height: 22px; }
+  .tile .badge { position: absolute; top: 10px; left: 10px; padding: 6px 10px; border-radius: 10px; font: 600 .85rem/1 var(--font-text); }
+  body.grid .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.grid .tile { aspect-ratio: 3 / 4; }
+  body.grid .tile .play { display: none; }
+  body.rows .games { grid-template-columns: 1fr; }
+  body.rows .tile { aspect-ratio: 16 / 9; }
+  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; border-radius: 26px; z-index: 2; }
+  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 150px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
+  .nav .on { background: rgb(255 255 255 / 0.18); }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .back { width: 48px; height: 48px; top: 12px; left: 12px; }
+    .col { padding-top: 24px; gap: 10px; }
+    .pic { width: 88px; height: 88px; }
+    h1 { font-size: 1.9rem; }
+    .line { font-size: 1rem; }
+    .link { min-height: 58px; font-size: 1.05rem; }
+    .link .mark { width: 36px; height: 36px; left: 11px; }
+    .tile .name { font-size: 1rem; }
+    .nav { bottom: 12px; }
+    .nav button { min-width: 120px; min-height: 52px; }
+  }
+  /* Phone landscape: the maker on the left, the links and games on the right, both scroll. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .col { width: calc(100% - 140px); margin: 0 16px 0 112px; display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 24px; align-items: start; text-align: left; padding: 16px 0 24px; }
+    .col > .who { position: sticky; top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .col > .rest { display: flex; flex-direction: column; gap: 10px; }
+    .pic { width: 72px; height: 72px; }
+    h1 { font-size: 1.7rem; }
+    .line { font-size: .95rem; }
+    .follow-big { min-height: 48px; padding: 0 28px; }
+    .link { min-height: 52px; font-size: 1rem; }
+    .link .mark { width: 34px; height: 34px; }
+    h2 { margin-top: 6px; font-size: 1.3rem; }
+    .back { top: 12px; left: 12px; width: 48px; height: 48px; }
+    .nav { left: 12px; top: 72px; bottom: auto; transform: none; grid-template-columns: 1fr; border-radius: 22px; }
+    .nav button { min-width: 76px; min-height: 60px; flex-direction: column; gap: 4px; font-size: .85rem; }
+    body.grid .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.rows .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) and (min-height: 600px) {
+    .col { width: 680px; }
+    body.grid .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nav { left: 24px; top: 24px; bottom: auto; transform: none; grid-template-columns: 1fr; width: 220px; }
+    .nav button { justify-content: flex-start; padding: 0 18px; }
+    .back { left: 260px; top: 24px; }
+  }
+  @media not ((max-height: 500px) and (orientation: landscape)) { .col > .who, .col > .rest { display: contents; } }
+</style>
+</head>
+<body class="grid">
+<main class="screen" data-state="ready">
+  <div class="bg clip" data-scene="moss"></div>
+  <button class="back glass" aria-label="Back"><i data-icon="back"></i></button>
+  <div class="col">
+    <div class="who">
+      <span class="pic" role="img" aria-label="Pixel Fern's picture"></span>
+      <h1>Pixel Fern</h1>
+      <p class="line">Small bright games about moss, coins and frogs. New one every month.</p>
+      <button class="follow-big">Follow</button>
+    </div>
+    <div class="rest">
+      <nav class="links" aria-label="Pixel Fern's links">
+        <a class="link glass" href="#"><span class="mark" style="background:#5865f2">D</span>Discord</a>
+        <a class="link glass" href="#"><span class="mark" style="background:#fa5c5c">i</span>itch.io</a>
+        <a class="link glass" href="#"><span class="mark" style="background:#ff0033">▶</span>YouTube</a>
+      </nav>
+      <h2>Games</h2>
+      <div class="games">
+        <article class="tile"><div class="clip" data-scene="moss"></div><span class="badge glass">New</span><div class="info glass"><span class="name">Moss Runner</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
+        <article class="tile"><div class="clip" data-scene="neon"></div><div class="info glass"><span class="name">Neon Drift</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
+        <article class="tile"><div class="clip" data-scene="tavern"></div><div class="info glass"><span class="name">Tiny Tavern</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
+      </div>
+    </div>
+  </div>
+  <nav class="nav glass" aria-label="Main">
+    <button class="on"><i data-icon="home"></i>Feed</button><button><i data-icon="you"></i>You</button>
+  </nav>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#grid').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>

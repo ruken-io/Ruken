@@ -11,6 +11,8 @@ const ICONS = {
   home: '<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
   you: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
+  up: '<path d="M5 15l7-7 7 7"/>',
+  down: '<path d="M5 9l7 7 7-7"/>',
   close: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
   more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
 };
@@ -38,6 +40,27 @@ const SCENES = {
     <g fill="#ffffff" opacity=".85"><ellipse cx="160" cy="200" rx="80" ry="26"/><ellipse cx="210" cy="180" rx="60" ry="30"/><ellipse cx="660" cy="420" rx="70" ry="22"/></g>
     <g fill="#1f5e3c"><circle cx="60" cy="980" r="70"/><circle cx="760" cy="1000" r="90"/></g>
     <g fill="#9b6bff" transform="translate(180 735)"><path d="M0 50 Q20 0 40 50z"/><circle cx="20" cy="30" r="6" fill="#fff"/></g>
+  </svg>`,
+  // A night racer: dark, neon, high contrast.
+  neon: `<svg viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0b3a"/><stop offset=".6" stop-color="#5a1a7a"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></defs>
+    <rect width="820" height="1180" fill="url(#nsky)"/>
+    <g fill="#2a0f4f"><rect x="40" y="380" width="90" height="300"/><rect x="150" y="300" width="70" height="380"/><rect x="600" y="340" width="110" height="340"/><rect x="720" y="420" width="80" height="260"/></g>
+    <g fill="#ffe66b" opacity=".8"><rect x="60" y="420" width="12" height="12"/><rect x="90" y="470" width="12" height="12"/><rect x="170" y="350" width="12" height="12"/><rect x="630" y="390" width="12" height="12"/><rect x="660" y="450" width="12" height="12"/></g>
+    <path d="M410 640 L0 1180 H820z" fill="#140726"/>
+    <g stroke="#3df5ff" stroke-width="8"><path d="M410 640 L60 1180"/><path d="M410 640 L760 1180"/></g>
+    <g fill="#ff4f9a"><rect x="400" y="700" width="20" height="50"/><rect x="396" y="830" width="28" height="80"/><rect x="390" y="1010" width="40" height="120"/></g>
+    <g transform="translate(330 880)"><rect width="160" height="90" rx="22" fill="#3df5ff"/><rect x="20" y="-30" width="120" height="50" rx="16" fill="#1fb5c4"/><circle cx="30" cy="92" r="20" fill="#111"/><circle cx="130" cy="92" r="20" fill="#111"/></g>
+  </svg>`,
+  // A cosy room: warm and soft, low contrast.
+  tavern: `<svg viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice">
+    <rect width="820" height="1180" fill="#5b3a29"/>
+    <rect y="760" width="820" height="420" fill="#8a5a3b"/>
+    <g fill="#6b4430"><rect y="760" width="820" height="18"/><rect x="0" y="900" width="820" height="6"/><rect x="0" y="1040" width="820" height="6"/></g>
+    <rect x="300" y="200" width="220" height="260" rx="110" fill="#ffcf73"/><rect x="300" y="330" width="220" height="10" fill="#5b3a29"/><rect x="405" y="200" width="10" height="260" fill="#5b3a29"/>
+    <g transform="translate(140 600)"><rect width="200" height="30" rx="8" fill="#c98b5b"/><rect x="20" y="30" width="16" height="140" fill="#7a4b2e"/><rect x="164" y="30" width="16" height="140" fill="#7a4b2e"/><circle cx="60" cy="-14" r="18" fill="#f3e6c8"/><circle cx="130" cy="-20" r="24" fill="#e86a4a"/></g>
+    <g transform="translate(520 560)"><rect width="110" height="150" rx="30" fill="#7fb36a"/><circle cx="36" cy="54" r="10" fill="#fff"/><circle cx="74" cy="54" r="10" fill="#fff"/><circle cx="38" cy="56" r="5" fill="#222"/><circle cx="76" cy="56" r="5" fill="#222"/><path d="M36 92 Q55 110 74 92" stroke="#2d4a24" stroke-width="6" fill="none"/></g>
+    <circle cx="410" cy="330" r="200" fill="#ffcf73" opacity=".12"/>
   </svg>`,
 };
 
