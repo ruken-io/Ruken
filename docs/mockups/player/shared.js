@@ -36,12 +36,13 @@ const SCENES = {
     <g fill="#ffffff" opacity=".85"><ellipse cx="160" cy="200" rx="80" ry="26"/><ellipse cx="210" cy="180" rx="60" ry="30"/><ellipse cx="660" cy="420" rx="70" ry="22"/></g>
     <g fill="#1f5e3c"><circle cx="60" cy="980" r="70"/><circle cx="760" cy="1000" r="90"/></g>
     <g fill="#9b6bff" transform="translate(180 735)"><path d="M0 50 Q20 0 40 50z"/><circle cx="20" cy="30" r="6" fill="#fff"/></g>
-    <text x="40" y="80" font-family="monospace" font-size="34" font-weight="700" fill="#fff" stroke="#0b3b1f" stroke-width="6" paint-order="stroke">x 24   ★★★</text>
   </svg>`,
 };
 
 function mountScenes() {
-  document.querySelectorAll('[data-scene]').forEach((el) => { el.innerHTML = SCENES[el.dataset.scene]; });
+  document.querySelectorAll('[data-scene]').forEach((el, i) => {
+    el.innerHTML = SCENES[el.dataset.scene].replace(/id="(\w+)"/g, `id="$1${i}"`).replace(/url\(#(\w+)\)/g, `url(#$1${i})`);
+  });
   document.querySelectorAll('[data-icon]').forEach((el) => { el.outerHTML = icon(el.dataset.icon, el.className); });
 }
 document.addEventListener('DOMContentLoaded', mountScenes);
