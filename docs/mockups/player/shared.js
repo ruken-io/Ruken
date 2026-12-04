@@ -1,3 +1,4 @@
+const CURVE = new URLSearchParams(location.search).get("curve"); if (CURVE) document.documentElement.dataset.curve = CURVE;
 // Mockup helpers: drawn stand-ins for game clips (no real clips are used) and the icon set.
 const ICONS = {
   heart: '<path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.4 5c2 0 3.2 1 5.6 3.4C14.4 6 15.6 5 17.6 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/>',
