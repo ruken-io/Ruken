@@ -1,4 +1,4 @@
 - Current task: queue task 2, mockups of the player screens in direction A; every screen in the spec list is drawn at all four sizes, with icon-only menu and wide clips sideways.
-- Last commit: 69af285 (2026-12-04 23:19 UTC)
+- Last commit: a5e2062 (2026-12-04 23:21 UTC)
 - Next step: record the owner's answers on the three open cards in spec section 3, then open the PR once the hook allows it.
 - Open decisions: owner cards for play (sidebar or top bar), maker tiles (square or wide), You page (one page or tabs); no PR yet (hook vs GraphQL 403, reported).
