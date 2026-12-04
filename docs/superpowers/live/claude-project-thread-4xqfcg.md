@@ -1,4 +1,4 @@
-- Current task: queue task 2, mockups of the player screens (spec 12 "Mockups"), feed directions at tablet portrait first.
-- Last commit: d03c7a9 (2026-12-04 23:03 UTC)
-- Next step: owner picks a feed direction; then the feed at phone portrait, phone landscape, desktop landscape in that direction.
-- Open decisions: which feed direction, A, B or C (owner card).
+- Current task: queue task 2, mockups of the player screens; feed direction A picked (23:06 UTC), now the other screens in A.
+- Last commit: f1849fd (2026-12-04 23:06 UTC)
+- Next step: play screen (clip grown into the game, glass bar or sidebar) at tablet portrait, then the other sizes; then maker page, You page, sign-in, sheets.
+- Open decisions: none waiting; no PR yet (hook refuses gh api pulls, gh pr hits GraphQL 403; reported to the coordinator).
