@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheets over the feed</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Everything that rises over the feed, as Instagram does it: a heavy glass sheet from the bottom on a phone or
+     tablet held upright, a card in the middle on a computer or a phone on its side. The feed stays behind,
+     dimmed. One file, one hash per sheet: #signin #signup #share #taste #consent; #offline is the feed's end. */
+  .screen { overflow: clip; }
+  .clip { position: absolute; inset: 0; }
+  .dim { position: absolute; inset: 0; background: rgb(0 0 0 / .45); }
+  .sheet { display: none; position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow: auto; padding: 14px 32px 32px; border-radius: 32px 32px 0 0; flex-direction: column; gap: 16px; }
+  .sheet::before { content: ""; align-self: center; width: 56px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .45); margin-bottom: 4px; }
+  body.signin #signin, body.signup #signup, body.share #share, body.taste #taste, body.consent #consent { display: flex; }
+  body.offline .dim, body.offline .clip { display: none; }
+  body.offline #offline { display: flex; }
+  .sheet h2 { font: 400 2rem/1.1 var(--font-display); }
+  .sheet p { font: 400 1.1rem/1.5 var(--font-text); color: #e9f2ee; }
+  .x { position: absolute; top: 18px; right: 18px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); }
+  label { display: flex; flex-direction: column; gap: 8px; font: 600 1.1rem/1 var(--font-text); }
+  .field { min-height: 60px; border-radius: 16px; padding: 0 18px; display: flex; align-items: center; gap: 12px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.2rem/1 var(--font-text); }
+  .field .cc { font-weight: 600; padding-right: 12px; border-right: 1px solid #c9d3cf; }
+  .field.empty { color: #6b7a76; }
+  .row2 { display: flex; flex-direction: column; gap: 12px; }
+  .three { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 10px; }
+  .main { min-height: 68px; border-radius: var(--radius-button); background: var(--glass-pay); box-shadow: var(--glass-edge); font: 600 1.35rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+  .plain { min-height: 60px; border-radius: var(--radius-button); font: 600 1.15rem/1 var(--font-text); }
+  .linkish { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); }
+  .note { font: 400 .95rem/1.4 var(--font-text) !important; color: var(--sage) !important; }
+  .faces { display: flex; gap: 18px; overflow: hidden; padding: 4px 2px; }
+  .face { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 84px; font: 600 1rem/1.1 var(--font-text); }
+  .face span:first-child { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+  .face.on span:first-child { box-shadow: 0 0 0 4px var(--pay-light); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two .plain { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .trow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; min-height: 68px; }
+  .trow b { font: 600 1.15rem/1.2 var(--font-text); }
+  .trow small { display: block; font: 400 .95rem/1.2 var(--font-text); color: var(--sage); margin-top: 4px; }
+  .trow button { min-height: 56px; min-width: 96px; border-radius: 14px; font: 600 1.05rem/1 var(--font-text); }
+  .trow .more { background: rgb(255 255 255 / .92); color: var(--felt-deep); }
+  .trow + .trow { border-top: 1px solid rgb(255 255 255 / .1); }
+  #offline { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, 100% - 32px); padding: 36px 32px; border-radius: 30px; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  #offline h2 { font: 400 2.2rem/1.1 var(--font-display); }
+  #offline .main { width: 100%; }
+  .loaded { display: none; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #1d4a43, var(--felt-deep) 70%); }
+  body.offline .loaded { display: block; }
+  .peek { position: absolute; left: 50%; transform: translateX(-50%); top: -40%; width: 70%; aspect-ratio: 9/16; border-radius: 28px; overflow: hidden; opacity: .5; }
+  .peek .clip { display: block !important; }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .sheet { padding: 12px 18px 22px; gap: 12px; }
+    .sheet h2 { font-size: 1.6rem; }
+    .sheet p { font-size: 1rem; }
+    .x { top: 12px; right: 12px; width: 44px; height: 44px; }
+    .field { min-height: 54px; font-size: 1.05rem; }
+    .main { min-height: 60px; font-size: 1.2rem; }
+    .face { min-width: 64px; font-size: .85rem; } .face span:first-child { width: 56px; height: 56px; }
+    .trow button { min-width: 70px; min-height: 50px; font-size: .95rem; }
+    .trow b { font-size: 1rem; }
+    .three { grid-template-columns: 1.3fr 1fr 1.2fr; gap: 6px; }
+  }
+  /* Sideways phone and computer: a card in the middle, never taller than the screen. */
+  @media (orientation: landscape) {
+    .sheet { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(560px, 100% - 32px); max-height: calc(100vh - 24px); border-radius: 30px; padding: 28px 32px; }
+    .sheet::before { display: none; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .sheet { width: min(640px, 100% - 24px); padding: 16px 22px; gap: 10px; }
+    .sheet h2 { font-size: 1.4rem; }
+    .sheet p { font-size: .95rem; }
+    .field { min-height: 48px; }
+    .main { min-height: 52px; font-size: 1.1rem; }
+    .plain { min-height: 48px; }
+    .x { top: 10px; right: 10px; width: 44px; height: 44px; }
+    #signin .row2, #signup .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .trow { min-height: 52px; } .trow button { min-height: 44px; }
+    #offline { padding: 20px; gap: 10px; } #offline h2 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body class="signin">
+<main class="screen" data-state="ready">
+  <div class="clip" data-scene="moss"></div>
+  <div class="dim"></div>
+  <div class="loaded"><div class="peek"><div class="clip" data-scene="tavern"></div></div></div>
+
+  <section id="signin" class="sheet glass-heavy" role="dialog" aria-labelledby="si">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="si">Sign in to play</h2>
+    <div class="row2">
+      <label>Phone number<span class="field"><span class="cc">+1</span>(555) 201-0142</span></label>
+      <label>Password<span class="field">••••••••••</span></label>
+    </div>
+    <button class="main">Sign in and play</button>
+    <button class="linkish">Forgot your password?</button>
+    <button class="plain glass">New here? Make an account</button>
+  </section>
+
+  <section id="signup" class="sheet glass-heavy" role="dialog" aria-labelledby="su">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="su">Make an account</h2>
+    <div class="row2">
+      <label>Phone number<span class="field"><span class="cc">+1</span>(555) 201-0142</span></label>
+      <label>Pick a password<span class="field empty">At least 8 letters</span></label>
+    </div>
+    <label>Your birthday<span class="three"><span class="field">March</span><span class="field">14</span><span class="field">2009</span></span></label>
+    <p class="note">We text you a code to check it's your phone. You must be 13 or older.</p>
+    <button class="main">Text me the code</button>
+  </section>
+
+  <section id="share" class="sheet glass-heavy" role="dialog" aria-labelledby="sh">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="sh">Share Moss Runner</h2>
+    <p>Send it to a friend. It shows up in their Your turn.</p>
+    <div class="faces">
+      <span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span>
+    </div>
+    <button class="main">Send to Ava</button>
+    <div class="two">
+      <button class="plain glass"><i data-icon="repost"></i>Copy link</button>
+      <button class="plain glass"><i data-icon="share"></i>More ways</button>
+    </div>
+  </section>
+
+  <section id="taste" class="sheet glass-heavy" role="dialog" aria-labelledby="ta">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="ta">More or less like this?</h2>
+    <div>
+      <div class="trow"><span><b>Moss Runner</b><small>This game</small></span><button class="glass">Less</button><button class="more">More</button></div>
+      <div class="trow"><span><b>Pixel Fern</b><small>The maker</small></span><button class="glass">Less</button><button class="more">More</button></div>
+      <div class="trow"><span><b>Jumping games</b><small>The kind</small></span><button class="glass">Less</button><button class="more">More</button></div>
+      <div class="trow"><span><b>Bright and happy</b><small>The mood</small></span><button class="glass">Less</button><button class="more">More</button></div>
+    </div>
+  </section>
+
+  <section id="consent" class="sheet glass-heavy" role="dialog" aria-labelledby="co">
+    <h2 id="co">Cookies?</h2>
+    <p>We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</p>
+    <p>No ads. We never sell your data.</p>
+    <div class="two"><button class="main">I agree</button><button class="plain glass">Not now</button></div>
+    <button class="linkish">What we keep</button>
+  </section>
+
+  <section id="offline" class="glass-heavy" role="status">
+    <h2>No connection</h2>
+    <p class="caption">You've seen the clips we had. Check your Wi-Fi or data, then try again.</p>
+    <button class="main">Try again</button>
+  </section>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#signin').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>
