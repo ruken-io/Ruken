@@ -4,8 +4,8 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 
 | Item | Lane | Waits on | Status |
 |---|---|---|---|
-| Setup: kit, spec, CI gate, hooks, preview placeholder, scheduled tasks (task 1) | 2 | owner's repo commands | building |
-| Mockups of the player screens, tablet portrait first (task 2, spec 12) | 1 | setup merged | waiting |
+| Setup: kit, spec, CI gate, hooks, preview placeholder, scheduled tasks (task 1) | 2 | owner's repo commands | merged ([PR 1](https://github.com/ruken-io/Ruken/pull/1)) |
+| Mockups of the player screens, tablet portrait first (task 2, spec 12) | 1 | setup merged | waiting for its thread |
 | Component library on Bits UI + Storybook, with the gamepad layer (task 3) | 2 | owner's mockup picks | waiting |
 | Slice 1: Base (Worker, prisma copied, CI matrix, previews, deploy, PostHog, Sentry, test kit, seed, rollback) | 3 | component library approved | waiting |
 | Slice 2: Feed, signed out (ranker port, MP4 player, encoder to MP4, re-encode, share link, offline, search) | 3 | slice 1 merged | waiting |
