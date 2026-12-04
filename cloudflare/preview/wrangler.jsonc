@@ -1,0 +1,9 @@
+// The per-pull-request preview Worker (spec, Infrastructure: `ruken-preview`, reused). Until the app exists (slice 1),
+// each preview is this placeholder page; slice 1 replaces `main` with the built app and adds its bindings.
+{
+  "name": "ruken-preview",
+  "main": "placeholder.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true
+}

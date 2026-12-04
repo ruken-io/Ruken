@@ -1,0 +1,12 @@
+# History
+
+## Standing permissions
+
+- 2026-12-04 22:39 UTC, owner's request: first-time setup from the kit (v15, apps), including the CI workflow files and hooks, is lane 2 and the request is its permission.
+- 2026-12-04 22:42 UTC, owner (card): Prisma migrations on the live Neon database and CI workflow changes merge once their one review passes and CI is green. Neon point-in-time restore is the undo. It does not lower a lane or remove a check.
+- 2026-12-04 22:35 UTC, owner approved the spec, which includes the setup steps outside this repo: RukenApp's deploy workflow off (found already off, 2026-12-04), and RukenPrivate's worker type check pointed at this repo.
+- 2026-12-04 22:42 UTC, owner (card): cloud sessions hold a scoped Cloudflare token (cloud environment secrets).
+
+## Setup
+
+- Kit: mcthaydt/claude-md-kit at tag v15 (commit 2c17c6c), apps folder; base 15, apps 11.
