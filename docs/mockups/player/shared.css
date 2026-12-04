@@ -75,3 +75,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .follow { font: 600 1rem/1 var(--font-text); padding: 10px 16px; border-radius: 12px; }
 .count { font: 600 1rem/1 var(--font-text); text-shadow: var(--glass-ink); }
 .wordmark { font: 400 1.75rem/1 var(--font-display); letter-spacing: 0.01em; text-shadow: var(--glass-ink); }
+
+/* A clip is drawn twice: tall for screens held upright, wide (16:9) for screens held sideways (owner, 23:16 UTC). */
+.wide { display: none; }
+@media (orientation: landscape) { .tall { display: none !important; } .wide { display: block; } }
+/* The main menu is icons only (owner, 23:16 UTC): Feed, Add a game, You. */
+.nav button, .side button { gap: 0 !important; }
+.nav .icon, .side .icon { width: 30px; height: 30px; }

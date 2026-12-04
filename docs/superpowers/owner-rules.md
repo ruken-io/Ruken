@@ -20,3 +20,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 22:55 UTC: "Rename the old RukenApp to RukenAppV1 and archive private it" (done the same minute: `ruken-io/RukenAppV1`, private and archived; it is still the read-only source to port from).
 - 2026-12-04 23:06 UTC (card): the feed follows direction A, "Reels, clear glass"; every other player screen follows its look.
 - 2026-12-04 23:09 UTC: "Roll back a bit, phone landscape and computer are ugly, let's fix that first" (the feed's phone landscape and computer layouts are redone before more screens).
+- 2026-12-04 23:17 UTC: "use icons when we can use icons - feed, you, and add submit should be icons" and "on landscape, we should use a horizontal video not portrait" (Feed, You and a new + to add a game are icon-only; sideways layouts show a wide 16:9 clip).
