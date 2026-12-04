@@ -26,3 +26,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 23:26 UTC: the phone portrait … button opens a panel from the bottom with the More or less like this rows, not a small menu.
 - 2026-12-04 23:27 UTC: Share opens a panel like More or less like this, shown over the feed at every size.
 - 2026-12-04 23:27 UTC: rounded buttons and panels get our own custom corner curve, so Ruken does not look like other apps.
+- 2026-12-04 23:31 UTC (card): corners are squircles everywhere (buttons, bars, tiles, panels).
+- 2026-12-04 23:33 UTC: nothing native: our own share panel (More ways included), clip/photo viewer and scrollbars.
+- 2026-12-04 23:34 UTC: panels and sheets use the original Ruken felt green, not near-black.

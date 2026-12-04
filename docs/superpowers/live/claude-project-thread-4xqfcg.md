@@ -1,4 +1,4 @@
 - Current task: queue task 2, mockups of the player screens in direction A; every screen in the spec list is drawn at all four sizes, with icon-only menu and wide clips sideways.
-- Last commit: dc6430e (2026-12-04 23:26 UTC)
-- Next step: draw custom corner-curve options and ask the owner to pick; record the open card picks in spec section 3.
+- Last commit: a9495c2 (2026-12-04 23:30 UTC)
+- Next step: record the open card picks (play, maker, You) in spec section 3; open the PR once the hook allows it.
 - Open decisions: owner cards for play (sidebar or top bar), maker tiles (square or wide), You page (one page or tabs); no PR yet (hook vs GraphQL 403, reported).

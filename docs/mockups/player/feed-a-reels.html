@@ -112,8 +112,8 @@
 
   /* Panels (owner, 23:26 and 23:27 UTC): ... (or Taste) and Share each open a panel over the dimmed clip.
      Held upright it rises from the bottom; held sideways or on a computer it is a card in the middle. */
-  body.taste .dim, body.share .dim { display: block; position: absolute; inset: 0; z-index: 5; background: rgb(0 0 0 / .45); }
-  body.taste #taste, body.share #share { display: flex; }
+  body.taste .dim, body.share .dim, body.ways .dim { display: block; position: absolute; inset: 0; z-index: 5; background: rgb(0 0 0 / .45); }
+  body.taste #taste, body.share #share, body.ways #ways { display: flex; }
   .panel { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; flex-direction: column; gap: 14px; padding: 14px 32px 32px; border-radius: 32px 32px 0 0; background: linear-gradient(165deg, rgb(255 255 255 / .14), rgb(17 19 20 / .9) 30%, rgb(17 19 20 / .94)); }
   .panel::before { content: ""; align-self: center; width: 56px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .45); }
   .panel h2 { font: 400 2rem/1.1 var(--font-display); }
@@ -158,6 +158,13 @@
     .send { min-height: 50px; font-size: 1.1rem; }
     .two button { min-height: 46px; }
   }
+  .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 .95rem/1.15 var(--font-text); text-align: center; }
+  .app span:first-child { width: 64px; height: 64px; border-radius: 50%; corner-shape: squircle; display: grid; place-items: center; font: 600 1.5rem/1 var(--font-text); color: #fff; box-shadow: var(--glass-edge); }
+  .back { position: absolute; top: 18px; left: 18px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); }
+  #ways h2 { text-align: center; padding: 0 52px; }
+  @media (max-width: 600px) and (orientation: portrait) { .app { font-size: .8rem; } .app span:first-child { width: 54px; height: 54px; font-size: 1.25rem; } .back { top: 12px; left: 12px; width: 44px; height: 44px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .apps { grid-template-columns: repeat(8, minmax(0, 1fr)); } .app span:first-child { width: 48px; height: 48px; } .app { font-size: .8rem; } .back { top: 10px; left: 10px; width: 44px; height: 44px; } }
 </style>
 </head>
 <body>
@@ -207,6 +214,22 @@
     <div class="trow"><span><b>Pixel Fern</b><small>The maker</small></span><button class="glass">Less</button><button class="lot">More</button></div>
     <div class="trow"><span><b>Jumping games</b><small>The kind</small></span><button class="glass">Less</button><button class="lot">More</button></div>
     <div class="trow"><span><b>Bright and happy</b><small>The mood</small></span><button class="glass">Less</button><button class="lot">More</button></div>
+  </section>
+  <section id="ways" class="panel glass-heavy" role="dialog" aria-labelledby="wy">
+    <button class="back" aria-label="Back to Share"><i data-icon="back"></i></button>
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="wy">More ways to share</h2>
+    <div class="apps">
+      <button class="app"><span style="background:#34c759">T</span>Text message</button>
+      <button class="app"><span style="background:#2a7de1">@</span>Email</button>
+      <button class="app"><span style="background:#25d366">W</span>WhatsApp</button>
+      <button class="app"><span style="background:#5865f2">D</span>Discord</button>
+      <button class="app"><span style="background:#1877f2">f</span>Facebook</button>
+      <button class="app"><span style="background:#111">X</span>X</button>
+      <button class="app"><span style="background:#ff4500">R</span>Reddit</button>
+      <button class="app"><span style="background:#fff;color:#111">▦</span>QR code</button>
+    </div>
+    <p class="note" style="font-size:.95rem;color:var(--sage);text-align:center">Each one opens that app with the game's link ready to send.</p>
   </section>
   <section id="share" class="panel glass-heavy" role="dialog" aria-labelledby="sh">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
