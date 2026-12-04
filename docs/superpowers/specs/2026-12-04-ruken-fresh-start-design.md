@@ -79,6 +79,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-04 22:23 UTC, owner (card): **an outside analytics service counts from day one** (clip views, Play taps, plays started, sign-ups, follows, sends). It is a new vendor, so the Privacy and Cookies pages get a line for it (the one change to their ported words), and it only runs after the consent yes.
 - 2026-12-04 22:24 UTC, owner (card): **the service is PostHog, EU cloud.** Events: clip viewed, Play tapped, play started, signed up, followed, sent. Funnel: clip → Play → played. A PostHog project key is a new secret (owner sets it up).
 - 2026-12-04 22:05 UTC, owner: "we design it tablet portrait, phone portrait, phone landscape, desktop landscape; in that order". Every screen is designed, mocked up and built in that order: tablet portrait first, then phone portrait, phone landscape, desktop landscape.
+- 2026-12-04 23:06 UTC, owner (card): **the feed follows direction A, "Reels, clear glass"** (`docs/mockups/player/feed-a-reels.html`). The clip fills the screen and the controls float on it as separate pieces of heavier glass: the Fresh, Followed and Your turn tabs in one bar of equal-size items top middle, Search top right, Like, Save, Repost, Share, More or less like this and Sound down the right, the maker, game name, line and a big Play bottom left, Feed and You at the bottom. Phone portrait drops the wordmark for the tabs; phone landscape moves Feed and You to a column on the left and the actions to two columns; a computer shows the clip as a tall card on its own glow, with a menu on the left and the actions beside it (Reels on a computer). Every other player screen follows this look.
 - 2026-12-04 22:06 UTC, owner: "do this in the new claude project, that'll be our 2nd task after setup". The mockups of the redesigned player screens are made in the new Claude project, as its second task, right after setup (roadmap, section 12). This spec records the screens' structure; the mockups settle their look.
 ## 4. Data
 - Kept: the Neon Postgres database, its data, and the prisma/ schema and migrations, copied into the new repo unchanged (section 0).
@@ -182,7 +183,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] RukenPrivate's worker type check pointed at the new repo
 
 **Mockups (task 2)**
-- [ ] Feed, tablet portrait: directions to pick from
+- [x] Feed, tablet portrait: directions to pick from (A picked, 23:06 UTC)
 - [ ] Feed: phone portrait, phone landscape, desktop landscape
 - [ ] Clip grown into the game, with its glass bar
 - [ ] Maker page, You page, sign-in and sign-up (with birth date), the offline note, the Share sheet with friends' faces, the taste sheet, the consent notice
