@@ -19,8 +19,8 @@
   .who { position: absolute; left: 32px; right: 140px; bottom: 150px; display: flex; flex-direction: column; gap: 14px; text-shadow: var(--glass-ink); }
   .who .row { display: flex; align-items: center; gap: 14px; }
   .who .play { align-self: flex-start; margin-top: 10px; }
-  .nav { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; border-radius: 26px; }
-  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 150px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
+  .nav { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 26px; }
+  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 88px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
   .nav .on { background: rgb(255 255 255 / 0.18); }
   .shade { position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(transparent, rgb(0 0 0 / 0.45)); }
   .side, .glow, .updown { display: none; }
@@ -46,7 +46,7 @@
     .play { min-height: 56px; padding: 0 30px; font-size: 1.35rem; }
     .who .play { margin-top: 4px; }
     .nav { bottom: 12px; }
-    .nav button { min-width: 120px; min-height: 52px; }
+    .nav button { min-width: 72px; min-height: 52px; }
   }
 
   /* Phone landscape: the clip keeps the whole screen. One thin row on top (Feed and You on the left, the tabs in
@@ -60,7 +60,8 @@
     .round { width: 48px; height: 48px; }
     .icon { width: 22px; height: 22px; }
     .nav { left: 12px; top: 10px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; }
-    .nav button { min-width: 0; min-height: 44px; padding: 0 14px; gap: 6px; font-size: .95rem; border-radius: 14px; }
+    .nav button { min-width: 52px; min-height: 44px; padding: 0 6px; border-radius: 14px; }
+    .nav .icon { width: 24px; height: 24px; }
     .shade { height: 60%; background: linear-gradient(transparent, rgb(0 0 0 / .55)); }
     .who { left: 16px; right: auto; bottom: 14px; width: 380px; gap: 6px; }
     .who .caption { display: none; }
@@ -83,29 +84,32 @@
      and the stick do the same). */
   @media (min-width: 1100px) and (min-height: 600px) {
     .screen { background: radial-gradient(ellipse at 50% 40%, #1d3f3a, var(--felt-deep) 70%); }
-    .glow { display: block; filter: blur(90px) saturate(1.4) brightness(.38); transform: scale(.7); opacity: .9; }
+    .glow.wide { display: block; filter: blur(90px) saturate(1.4) brightness(.38); transform: scale(.7); opacity: .9; }
     .shade { height: 40%; }
-    .stage { position: absolute; top: 104px; bottom: 32px; left: calc(50% - (100vh - 136px) * 9 / 32); width: calc((100vh - 136px) * 9 / 16); border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .16); }
-    .stage .who { left: 24px; right: 24px; bottom: 24px; }
+    .screen { --h: min(100vh - 136px, (100vw - 380px) * 9 / 16); --w: calc(var(--h) * 16 / 9); --t: max(104px, (100vh - var(--h)) / 2 + 36px); }
+    .stage { position: absolute; top: var(--t); height: var(--h); left: calc(50% - var(--w) / 2 - 10px); width: var(--w); border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .16); }
+    .stage .who { left: 28px; right: auto; width: min(560px, 60%); bottom: 28px; }
     .stage .game-name { font-size: 2.2rem; }
-    .top { top: 24px; left: 50%; right: auto; transform: translateX(-50%); display: block; }
+    .top { top: calc(var(--t) - 80px); left: calc(50% - 10px); right: auto; transform: translateX(-50%); display: block; }
     .top .wordmark, .top .round { display: none; }
     .tab { min-width: 132px; }
-    .rail { right: auto; left: calc(50% + (100vh - 136px) * 9 / 32 + 20px); bottom: 32px; }
+    .rail { right: auto; left: calc(50% + var(--w) / 2 + 10px); top: var(--t); bottom: auto; height: var(--h); justify-content: flex-end; gap: 12px; }
     .nav { display: none; }
-    .side { display: flex; position: absolute; top: 24px; left: 32px; width: 220px; flex-direction: column; gap: 6px; }
-    .side .wordmark { padding: 4px 14px 22px; font-size: 2.1rem; }
-    .side button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+    .side { display: flex; position: absolute; top: 24px; left: 24px; bottom: 24px; width: 80px; flex-direction: column; align-items: center; gap: 10px; }
+    .side .wordmark { padding: 8px 0 26px; font-size: 2.4rem; }
+    .side button { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
     .side .on { background: var(--glass-bg); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); }
-    .updown { display: flex; position: absolute; right: 32px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 14px; }
+    .updown { display: flex; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 14px; }
   }
 </style>
 </head>
 <body>
 <main class="screen" data-state="ready">
-  <div class="glow clip" data-scene="moss"></div>
+  <div class="glow clip tall" data-scene="moss"></div>
+  <div class="glow clip wide" data-scene="mossWide"></div>
   <div class="stage">
-  <div class="clip" data-scene="moss"></div>
+  <div class="clip tall" data-scene="moss"></div>
+  <div class="clip wide" data-scene="mossWide"></div>
   <div class="shade"></div>
 
   <section class="who">
@@ -139,10 +143,11 @@
 
 
   <nav class="side" aria-label="Main">
-    <span class="wordmark">Ruken</span>
-    <button class="on"><i data-icon="home"></i>Feed</button>
-    <button><i data-icon="search"></i>Search</button>
-    <button><i data-icon="you"></i>You</button>
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button class="on" aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 
   <div class="updown">
@@ -151,7 +156,7 @@
   </div>
 
   <nav class="nav glass" aria-label="Main">
-    <button class="on"><i data-icon="home"></i>Feed</button><button><i data-icon="you"></i>You</button>
+    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
 <script src="shared.js"></script>

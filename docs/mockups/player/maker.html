@@ -37,8 +37,8 @@
   body.rows .games { grid-template-columns: 1fr; }
   body.rows .tile { aspect-ratio: 16 / 9; }
   .side { display: none; }
-  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; border-radius: 26px; z-index: 2; }
-  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 150px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
+  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 26px; z-index: 2; }
+  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 88px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
   .nav .on { background: rgb(255 255 255 / 0.18); }
 
   @media (max-width: 600px) and (orientation: portrait) {
@@ -51,7 +51,7 @@
     .link .mark { width: 36px; height: 36px; left: 11px; }
     .tile .name { font-size: 1rem; }
     .nav { bottom: 12px; }
-    .nav button { min-width: 120px; min-height: 52px; }
+    .nav button { min-width: 72px; min-height: 52px; }
   }
   /* Phone landscape: the maker on the left, the links and games on the right, both scroll. */
   @media (max-height: 500px) and (orientation: landscape) {
@@ -67,7 +67,8 @@
     h2 { margin-top: 6px; font-size: 1.3rem; }
     .back { top: 12px; left: 12px; width: 48px; height: 48px; }
     .nav { left: auto; right: 12px; top: 10px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; }
-    .nav button { min-width: 0; min-height: 44px; padding: 0 14px; gap: 6px; font-size: .95rem; border-radius: 14px; }
+    .nav button { min-width: 52px; min-height: 44px; padding: 0 6px; border-radius: 14px; }
+    .nav .icon { width: 24px; height: 24px; }
     body.grid .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     body.rows .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -75,13 +76,14 @@
     .col { width: 680px; }
     body.grid .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .nav { display: none; }
-    .side { display: flex; position: fixed; top: 24px; left: 32px; width: 220px; flex-direction: column; gap: 6px; z-index: 2; }
-    .side .wordmark { padding: 4px 14px 22px; font-size: 2.1rem; }
-    .side button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+    .side { display: flex; position: fixed; top: 24px; left: 24px; width: 80px; flex-direction: column; align-items: center; gap: 10px; z-index: 2; }
+    .side .wordmark { padding: 8px 0 26px; font-size: 2.4rem; }
+    .side button { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
     .side .on { background: var(--glass-bg); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); }
     .back { left: calc(50% - 340px - 80px); top: 36px; }
     .col { padding-top: 48px; }
   }
+  @media (orientation: landscape) { body.grid .tile, body.rows .tile { aspect-ratio: 16 / 9; } body.grid .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media not ((max-height: 500px) and (orientation: landscape)) { .col > .who, .col > .rest { display: contents; } }
 </style>
 </head>
@@ -104,20 +106,21 @@
       </nav>
       <h2>Games</h2>
       <div class="games">
-        <article class="tile"><div class="clip" data-scene="moss"></div><span class="badge glass">New</span><div class="info glass"><span class="name">Moss Runner</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
+        <article class="tile"><div class="clip tall" data-scene="moss"></div><div class="clip wide" data-scene="mossWide"></div><span class="badge glass">New</span><div class="info glass"><span class="name">Moss Runner</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
         <article class="tile"><div class="clip" data-scene="neon"></div><div class="info glass"><span class="name">Neon Drift</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
         <article class="tile"><div class="clip" data-scene="tavern"></div><div class="info glass"><span class="name">Tiny Tavern</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
       </div>
     </div>
   </div>
   <nav class="side" aria-label="Main">
-    <span class="wordmark">Ruken</span>
-    <button class="on"><i data-icon="home"></i>Feed</button>
-    <button><i data-icon="search"></i>Search</button>
-    <button><i data-icon="you"></i>You</button>
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button class="on" aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button aria-label="You"><i data-icon="you"></i></button>
   </nav>
   <nav class="nav glass" aria-label="Main">
-    <button class="on"><i data-icon="home"></i>Feed</button><button><i data-icon="you"></i>You</button>
+    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
 <script>const v = () => { document.body.className = (location.hash || '#grid').slice(1); }; v(); addEventListener('hashchange', v);</script>

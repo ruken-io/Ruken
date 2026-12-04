@@ -39,8 +39,8 @@
   body.split .top2 button { min-height: 52px; border-radius: 15px; font: 600 1.1rem/1 var(--font-text); }
   body.split .top2 .on { background: rgb(255 255 255 / .92); color: var(--felt-deep); text-shadow: none; }
   body.split .acct { display: none; }
-  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; border-radius: 26px; z-index: 2; }
-  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 150px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
+  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 26px; z-index: 2; }
+  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 88px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
   .nav .on { background: rgb(255 255 255 / 0.18); }
   .side { display: none; }
 
@@ -53,7 +53,7 @@
     .t span { font-size: .8rem; }
     .row { min-height: 58px; font-size: 1rem; }
     .nav { bottom: 12px; }
-    .nav button { min-width: 120px; min-height: 52px; }
+    .nav button { min-width: 72px; min-height: 52px; }
   }
   /* Phone landscape: who and the account on the left, the games on the right. */
   @media (max-height: 500px) and (orientation: landscape) {
@@ -69,16 +69,17 @@
     .row { min-height: 50px; font-size: .95rem; }
     h2 { display: none; }
     .nav { left: 12px; top: 10px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; }
-    .nav button { min-width: 0; min-height: 44px; padding: 0 14px; gap: 6px; font-size: .95rem; border-radius: 14px; }
+    .nav button { min-width: 52px; min-height: 44px; padding: 0 6px; border-radius: 14px; }
+    .nav .icon { width: 24px; height: 24px; }
   }
   /* Computer: the feed's menu on the left; who on top; games and account side by side. */
   @media (min-width: 1100px) and (min-height: 600px) {
     .nav { display: none; }
-    .side { display: flex; position: fixed; top: 24px; left: 32px; width: 220px; flex-direction: column; gap: 6px; z-index: 2; }
-    .side .wordmark { padding: 4px 14px 22px; font-size: 2.1rem; }
-    .side button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+    .side { display: flex; position: fixed; top: 24px; left: 24px; width: 80px; flex-direction: column; align-items: center; gap: 10px; z-index: 2; }
+    .side .wordmark { padding: 8px 0 26px; font-size: 2.4rem; }
+    .side button { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
     .side .on { background: var(--glass-bg); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); }
-    .col { width: 1000px; margin-left: max(300px, 50% - 400px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px 32px; align-items: start; padding-top: 40px; }
+    .col { width: 1000px; margin-left: max(150px, 50% - 460px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px 32px; align-items: start; padding-top: 40px; }
     .col > * { grid-column: 1; }
     .head { grid-column: 1 / -1; }
     .mygames { grid-column: 2; grid-row: 2; }
@@ -86,6 +87,7 @@
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     h2 { margin-top: 0; }
   }
+  @media (orientation: landscape) { .t { aspect-ratio: 16 / 9; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 </style>
 </head>
 <body class="one">
@@ -101,12 +103,12 @@
       <button class="on">Saved</button><button>Liked</button><button>Reposts</button><button>Sent</button>
     </nav>
     <div class="grid">
-      <a class="t"><div class="clip" data-scene="moss"></div><span>Moss Runner</span></a>
+      <a class="t"><div class="clip tall" data-scene="moss"></div><div class="clip wide" data-scene="mossWide"></div><span>Moss Runner</span></a>
       <a class="t"><div class="clip" data-scene="neon"></div><span>Neon Drift</span></a>
       <a class="t"><div class="clip" data-scene="tavern"></div><span>Tiny Tavern</span></a>
       <a class="t"><div class="clip" data-scene="neon"></div><span>Night Lap</span></a>
       <a class="t"><div class="clip" data-scene="tavern"></div><span>Frog Inn</span></a>
-      <a class="t"><div class="clip" data-scene="moss"></div><span>Coin Hill</span></a>
+      <a class="t"><div class="clip tall" data-scene="moss"></div><div class="clip wide" data-scene="mossWide"></div><span>Coin Hill</span></a>
     </div>
     <section class="acct">
       <h2>Account</h2>
@@ -121,13 +123,14 @@
     </section>
   </div>
   <nav class="side" aria-label="Main">
-    <span class="wordmark">Ruken</span>
-    <button><i data-icon="home"></i>Feed</button>
-    <button><i data-icon="search"></i>Search</button>
-    <button class="on"><i data-icon="you"></i>You</button>
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="on" aria-label="You"><i data-icon="you"></i></button>
   </nav>
   <nav class="nav glass" aria-label="Main">
-    <button><i data-icon="home"></i>Feed</button><button class="on"><i data-icon="you"></i>You</button>
+    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="on" aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
 <script>const v = () => { document.body.className = (location.hash || '#one').slice(1); }; v(); addEventListener('hashchange', v);</script>
