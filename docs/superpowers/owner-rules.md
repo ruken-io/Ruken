@@ -30,3 +30,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 23:33 UTC: nothing native: our own share panel (More ways included), clip/photo viewer and scrollbars.
 - 2026-12-04 23:34 UTC: panels and sheets use the original Ruken felt green, not near-black.
 - 2026-12-04 23:38 UTC: Play follows Xbox Game Pass: a small edge tab that opens into a sidebar; the tab can be dragged along the edge or to the other side.
+- 2026-12-04 23:42 UTC: Play tab is just the R, short and more see-through; no logo in the sidebar; sidebar carries Game Pass-style options (sound, full screen, touch buttons, start over, report a problem).
