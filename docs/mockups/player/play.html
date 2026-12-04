@@ -7,63 +7,61 @@
 <link rel="stylesheet" href="shared.css">
 <style>
   /* Play follows Xbox Game Pass (owner, 23:38 UTC): the game takes the whole screen and Ruken keeps only a small
-     tab on the edge. Tap the tab and it opens into a sidebar; drag it up or down the edge, or across to the other
-     side. #closed and #closedright are the tab alone (left, and dragged to the right); #open and #openright are the
-     sidebar opened from each side. */
+     see-through R on the edge (owner, 23:42). Tap it: the game pauses and a card grows out of it. Drag the R up or
+     down the edge, or across to the other side. Card layout after Fable's critique (23:51): one main action, no X,
+     no second way out, solid felt green. #closed #closedright #open #openright. */
   .game { position: absolute; inset: 0; }
   .hud { position: absolute; top: 20px; right: 24px; font: 700 2rem/1 monospace; color: #fff; text-shadow: 0 3px 0 #0b3b1f, 0 0 6px #0b3b1f; }
   body.closedright .hud, body.openright .hud { right: auto; left: 24px; }
-  .tab, .sidebar, .shadow { display: none; }
+  .tab, .card, .shadow { display: none; }
 
-  /* The tab: a small glass handle on the edge with the R and a grip. */
-  .tab { position: absolute; top: 42%; width: 48px; height: 56px; align-items: center; justify-content: center; background: rgb(0 79 70 / .28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 4px 16px rgb(0 0 0 / .2); }
+  .tab { position: absolute; top: 96px; width: 48px; height: 56px; align-items: center; justify-content: center; background: rgb(0 79 70 / .28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 4px 16px rgb(0 0 0 / .2); }
   .tab .wordmark { font-size: 1.7rem; }
-  body.closed .tab, body.open .tab { display: flex; left: 0; border-radius: 0 26px 26px 0; }
-  body.closedright .tab, body.openright .tab { display: flex; right: 0; top: 22%; border-radius: 26px 0 0 26px; }
+  body.closed .tab { display: flex; left: 0; border-radius: 0 26px 26px 0; }
+  body.closedright .tab { display: flex; right: 0; border-radius: 26px 0 0 26px; }
 
-  /* The sidebar: the tab grows into it; the game stays visible and paused behind a light shade. */
-  body.open .shadow, body.openright .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .35); }
-  body.open .tab, body.openright .tab { display: none; }
-  body.open .sidebar, body.openright .sidebar { display: flex; }
-  .sidebar { position: absolute; top: 0; bottom: 0; width: 380px; flex-direction: column; gap: 14px; padding: 24px 22px; background: linear-gradient(165deg, rgb(255 255 255 / .16), rgb(0 79 70 / .93) 32%, rgb(17 47 44 / .97)); box-shadow: var(--glass-edge); overflow: auto; }
-  body.open .sidebar { left: 0; border-radius: 0 40px 40px 0; }
-  body.openright .sidebar { right: 0; border-radius: 40px 0 0 40px; }
-  .shut { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); }
+  body.open .shadow, body.openright .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  body.open .card, body.openright .card { display: flex; }
+  .card { position: absolute; top: 12px; width: 340px; max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 12px; padding: 20px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 18px 50px rgb(0 0 0 / .45); }
+  body.open .card { left: 12px; }
+  body.openright .card { right: 12px; }
   .paused { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
-  .gname { font: 400 1.9rem/1.1 var(--font-display); }
+  .gname { font: 400 1.9rem/1.1 var(--font-display); margin-top: -4px; }
+  .go { min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.25rem/1 var(--font-text); background: var(--glass-pay); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .row button { min-height: 72px; padding: 6px 2px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 600 .9rem/1.1 var(--font-text); background: rgb(255 255 255 / .08); text-shadow: var(--glass-ink); text-align: center; }
+  .row .icon { width: 26px; height: 26px; }
+  .row .on { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
+  .row .on .icon { fill: currentColor; }
   .maker { display: flex; align-items: center; gap: 12px; }
-  .maker .follow { margin-left: auto; background: rgb(255 255 255 / .12); }
-  .big { min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
-  .big.go { background: var(--glass-pay); box-shadow: var(--glass-edge); }
-  .big.glass { background: rgb(255 255 255 / .10); }
-  .big.leave { background: rgb(203 47 67 / .6); box-shadow: var(--glass-edge); margin-top: auto; }
-  .row3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .row3 button { min-height: 78px; padding: 6px 2px; text-align: center; line-height: 1.1 !important; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 600 .9rem/1 var(--font-text); background: rgb(255 255 255 / .10); text-shadow: var(--glass-ink); }
-  .row3 .icon { width: 26px; height: 26px; }
-  .row3 .on { background: rgb(255 255 255 / .9); color: var(--felt-deep); text-shadow: none; }
-  .row3 .on .icon { filter: none; }
-  .tip { font: 400 .9rem/1.35 var(--font-text); color: var(--sage); }
+  .maker .follow { margin-left: auto; min-height: 48px; padding: 0 18px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .6); }
+  .back { min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.1rem/1 var(--font-text); background: rgb(255 255 255 / .08); }
+  .links { display: flex; justify-content: space-between; padding: 2px 6px; }
+  .links button { min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); }
 
   @media (max-width: 600px) and (orientation: portrait) {
-    .tab { width: 40px; height: 48px; } .tab .wordmark { font-size: 1.45rem; }
-    .sidebar { width: calc(100% - 52px); padding: 18px 16px; gap: 12px; }
-    .row3 button { font-size: .78rem; }
+    .tab { top: 72px; width: 40px; height: 48px; } .tab .wordmark { font-size: 1.45rem; }
+    .card { width: calc(100% - 24px); padding: 16px; gap: 10px; }
     .gname { font-size: 1.6rem; }
+    .row button { font-size: .8rem; min-height: 64px; }
     .hud { font-size: 1.4rem; }
   }
+  /* Phone held sideways: the card is two columns so everything fits without scrolling. */
   @media (max-height: 500px) and (orientation: landscape) {
-    .tab { width: 38px; height: 46px; } .tab .wordmark { font-size: 1.35rem; }
-    .sidebar { width: 300px; padding: 12px 14px; gap: 8px; }
-    .tip, .paused { display: none; }
-    .sidebar { width: 360px; }
-    .row3 button { min-height: 54px; font-size: .75rem; gap: 3px; }
-    .row3 .icon { width: 22px; height: 22px; }
-    .maker .avatar { width: 30px; height: 30px; }
+    .tab { top: 56px; width: 38px; height: 46px; } .tab .wordmark { font-size: 1.35rem; }
+    .card { width: 560px; display: none; padding: 12px 14px; gap: 8px; }
+    body.open .card, body.openright .card { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 12px; }
+    .paused, .gname, .go, .maker { grid-column: 1; }
+    .row, .back, .links { grid-column: 2; }
+    .paused { grid-row: 1; } .gname { grid-row: 2; } .go { grid-row: 3; } .maker { grid-row: 4; }
+    .row:nth-of-type(1) { grid-row: 1 / span 2; } .row:nth-of-type(2) { grid-row: 3; } .back { grid-row: 4; } .links { grid-row: 5; }
     .gname { font-size: 1.35rem; }
-    .big { min-height: 44px; font-size: 1rem; }
-    .sidebar { gap: 6px; }
-    .row3 button { min-height: 54px; }
-    .shut { top: 10px; right: 10px; width: 40px; height: 40px; }
+    .go { min-height: 52px; font-size: 1.1rem; }
+    .row button { min-height: 54px; font-size: .75rem; gap: 3px; }
+    .row .icon { width: 22px; height: 22px; }
+    .maker .avatar { width: 30px; height: 30px; } .maker .follow { min-height: 40px; }
+    .back { min-height: 44px; font-size: 1rem; }
+    .links button { min-height: 36px; font-size: .85rem; }
     .hud { font-size: 1.4rem; }
   }
 </style>
@@ -79,27 +77,23 @@
     <span class="wordmark" aria-hidden="true">R</span>
   </button>
 
-  <aside class="sidebar" aria-label="Ruken">
-    <button class="shut" aria-label="Close the menu"><i data-icon="close"></i></button>
+  <aside class="card" aria-label="Game paused">
     <span class="paused">Game paused</span>
     <h2 class="gname">Moss Runner</h2>
-    <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
-    <button class="big go"><i data-icon="play"></i>Keep playing</button>
-    <div class="row3">
+    <button class="go"><i data-icon="play"></i>Keep playing</button>
+    <div class="row">
       <button class="on"><i data-icon="sound"></i>Sound on</button>
       <button><i data-icon="full"></i>Full screen</button>
       <button><i data-icon="pad"></i>Touch buttons</button>
-      <button><i data-icon="restart"></i>Start over</button>
     </div>
-    <div class="row3">
+    <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
+    <div class="row">
       <button><i data-icon="heart"></i>Like</button>
       <button><i data-icon="save"></i>Save</button>
       <button><i data-icon="share"></i>Share</button>
-      <button><i data-icon="flag"></i>Report a problem</button>
     </div>
-    <button class="big glass"><i data-icon="back"></i>Back to clips</button>
-    <p class="tip">Drag the R up or down, or to the other side.</p>
-    <button class="big leave"><i data-icon="close"></i>Leave game</button>
+    <button class="back"><i data-icon="back"></i>Back to clips</button>
+    <div class="links"><button>Start over</button><button>Report a problem</button></div>
   </aside>
 </main>
 <script>const v = () => { document.body.className = (location.hash || "#closed").slice(1); }; v(); addEventListener('hashchange', v);</script>
