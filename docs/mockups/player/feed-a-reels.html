@@ -79,27 +79,39 @@
 
   @media (max-height: 500px) and (orientation: landscape) and (max-width: 780px) { .tab { min-width: 90px; padding: 0 12px; } }
 
-  /* Computer: Reels on a computer. A short menu top left, the tabs over a tall clip card in the middle, the
-     actions down its right side, and two big arrows on the far right to go up and down the feed (the arrow keys
-     and the stick do the same). */
+  /* Computer (owner, 23:23 UTC): like phone landscape, the clip fills the whole screen. The menu floats top left,
+     the tabs top middle, Search top right; who and Play bottom left, the actions in a row bottom right, and two big
+     arrows on the right to go up and down the feed (the arrow keys and the stick do the same). */
   @media (min-width: 1100px) and (min-height: 600px) {
-    .screen { background: radial-gradient(ellipse at 50% 40%, #1d3f3a, var(--felt-deep) 70%); }
-    .glow.wide { display: block; filter: blur(90px) saturate(1.4) brightness(.38); transform: scale(.7); opacity: .9; }
-    .shade { height: 40%; }
-    .screen { --h: min(100vh - 136px, (100vw - 380px) * 9 / 16); --w: calc(var(--h) * 16 / 9); --t: max(104px, (100vh - var(--h)) / 2 + 36px); }
-    .stage { position: absolute; top: var(--t); height: var(--h); left: calc(50% - var(--w) / 2 - 10px); width: var(--w); border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .16); }
-    .stage .who { left: 28px; right: auto; width: min(560px, 60%); bottom: 28px; }
-    .stage .game-name { font-size: 2.2rem; }
-    .top { top: calc(var(--t) - 80px); left: calc(50% - 10px); right: auto; transform: translateX(-50%); display: block; }
-    .top .wordmark, .top .round { display: none; }
+    .top { top: 24px; left: 24px; right: 24px; grid-template-columns: 1fr auto 1fr; }
+    .top .wordmark { visibility: hidden; }
     .tab { min-width: 132px; }
-    .rail { right: auto; left: calc(50% + var(--w) / 2 + 10px); top: var(--t); bottom: auto; height: var(--h); justify-content: flex-end; gap: 12px; }
+    .shade { height: 50%; background: linear-gradient(transparent, rgb(0 0 0 / .5)); }
+    .who { left: 32px; right: auto; bottom: 32px; width: 560px; gap: 10px; }
+    .game-name { font-size: 2.4rem; }
+    .rail { right: 32px; bottom: 32px; flex-direction: row; gap: 14px; align-items: flex-end; }
     .nav { display: none; }
-    .side { display: flex; position: absolute; top: 24px; left: 24px; bottom: 24px; width: 80px; flex-direction: column; align-items: center; gap: 10px; }
-    .side .wordmark { padding: 8px 0 26px; font-size: 2.4rem; }
-    .side button { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
-    .side .on { background: var(--glass-bg); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); }
-    .updown { display: flex; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 14px; }
+    .side { display: flex; position: absolute; top: 24px; left: 24px; flex-direction: row; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; border-radius: 26px; background: var(--glass-bg); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); }
+    .side .wordmark { padding: 0 12px 0 0; font-size: 2rem; }
+    .side button { display: grid; place-items: center; width: 60px; min-height: 56px; padding: 0; border-radius: 18px; text-shadow: var(--glass-ink); }
+    .side .on { background: rgb(255 255 255 / 0.18); }
+    .side [aria-label="Search"] { display: none; }
+    .updown { display: flex; position: absolute; right: 32px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 14px; }
+  }
+
+  /* Phone portrait (owner, 23:23 UTC): Sound moves top left, More or less like this moves into a ... button. */
+  .snd, .rail .more, .menu { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .top { grid-template-columns: auto 1fr auto; }
+    .top .snd { display: grid; }
+    .tabs { justify-self: center; }
+    .tab { padding: 0 7px; font-size: .86rem; white-space: nowrap; }
+    .rail .taste, .rail .sound { display: none; }
+    .rail .more { display: flex; }
+    body.more .menu { display: flex; position: absolute; right: 70px; bottom: 96px; flex-direction: column; padding: 6px; border-radius: 20px; min-width: 220px; }
+    .menu button { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-radius: 14px; font: 600 1rem/1 var(--font-text); text-align: left; }
+    .menu button + button { border-top: 1px solid rgb(255 255 255 / .1); border-radius: 0; }
+    .menu .icon { width: 24px; height: 24px; }
   }
 </style>
 </head>
@@ -126,6 +138,7 @@
 
   <header class="top">
     <span class="wordmark">Ruken</span>
+    <button class="round glass snd" aria-label="Turn sound on"><i data-icon="muted"></i></button>
     <nav class="tabs glass" aria-label="Feeds">
       <button class="tab on">Fresh</button><button class="tab">Followed</button><button class="tab">Your turn</button>
     </nav>
@@ -137,9 +150,11 @@
     <div class="item"><button class="round glass" aria-label="Save"><i data-icon="save"></i></button><span class="count">318</span></div>
     <div class="item"><button class="round glass" aria-label="Repost"><i data-icon="repost"></i></button><span class="count">96</span></div>
     <div class="item"><button class="round glass" aria-label="Share"><i data-icon="share"></i></button><span class="count">Share</span></div>
-    <div class="item"><button class="round glass" aria-label="More or less like this"><i data-icon="taste"></i></button><span class="count">Taste</span></div>
-    <div class="item"><button class="round glass" aria-label="Turn sound on"><i data-icon="muted"></i></button><span class="count">Sound</span></div>
+    <div class="item taste"><button class="round glass" aria-label="More or less like this"><i data-icon="taste"></i></button><span class="count">Taste</span></div>
+    <div class="item sound"><button class="round glass" aria-label="Turn sound on"><i data-icon="muted"></i></button><span class="count">Sound</span></div>
+    <div class="item more"><button class="round glass" aria-label="More"><i data-icon="more"></i></button></div>
   </aside>
+  <div class="menu glass-heavy" role="menu"><button role="menuitem"><i data-icon="taste"></i>More or less like this</button></div>
 
 
   <nav class="side" aria-label="Main">
@@ -159,6 +174,7 @@
     <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
+<script>const v = () => { document.body.className = location.hash.slice(1); }; v(); addEventListener("hashchange", v);</script>
 <script src="shared.js"></script>
 </body>
 </html>
