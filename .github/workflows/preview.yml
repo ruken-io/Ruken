@@ -1,0 +1,111 @@
+# A playable preview per pull request (kit v15: Default stack and release, Fast CI). Cloudflare's GitHub app is not
+# connected, so this workflow uploads the pull request's head to the `ruken-preview` Worker as a version with the alias
+# pr-<number>. Until slice 1 builds the app, the version is the placeholder page in cloudflare/preview/. It never
+# touches the real site, its database or its secrets. The link goes atop the pull request's text, as one comment updated
+# by each push, as a "View deployment" button (environment preview-pr-<number>) and in the run summary. CI does not
+# wait on it. A forked pull request gets no secrets, so it gets no preview and is told so.
+name: Preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  deployments: write
+
+jobs:
+  preview:
+    name: preview link
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: preview-pr-${{ github.event.pull_request.number }}
+      url: ${{ steps.upload.outputs.url }}
+    env:
+      NUMBER: ${{ github.event.pull_request.number }}
+      GH_TOKEN: ${{ github.token }}
+      MARKER: "<!-- preview-link -->"
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Can this preview be made?
+        id: ready
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_TOKEN }}
+        run: |
+          why=""
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            why="no preview key (CLOUDFLARE_PREVIEW_TOKEN is not set, or this is a forked pull request)"
+          elif [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            why="no CLOUDFLARE_ACCOUNT_ID variable on this repository (the owner's setup step)"
+          fi
+          echo "why=$why" >> "$GITHUB_OUTPUT"
+          if [ -z "$why" ]; then echo "make=true" >> "$GITHUB_OUTPUT"; else echo "make=false" >> "$GITHUB_OUTPUT"; fi
+          echo "Preview: ${why:-will be made}"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: steps.ready.outputs.make == 'true'
+        with:
+          node-version: 24
+      - name: Upload the preview version
+        id: upload
+        if: steps.ready.outputs.make == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_TOKEN }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          printf 'PREVIEW_LABEL=Pull request %s at %s\n' "$NUMBER" "${SHA:0:7}" > "$RUNNER_TEMP/preview.env"
+          npx -y wrangler@4 versions upload --config cloudflare/preview/wrangler.jsonc \
+            --preview-alias "pr-$NUMBER" --secrets-file "$RUNNER_TEMP/preview.env" \
+            --message "PR #$NUMBER at $SHA" 2>&1 | tee upload.log
+          url=$(grep -oE "https://pr-$NUMBER-ruken-preview\.[a-z0-9-]+\.workers\.dev" upload.log | head -n 1)
+          if [ -z "$url" ]; then
+            echo "::error::The upload finished but printed no pr-$NUMBER address."; exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Put the link where people look
+        if: always()
+        env:
+          URL: ${{ steps.upload.outputs.url }}
+          WHY: ${{ steps.ready.outputs.why }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$URL" ]; then
+            line="**Preview:** $URL (at ${SHA:0:7}) $MARKER"
+          elif [ -n "$WHY" ]; then
+            line="**Preview:** not made: $WHY. $MARKER"
+          else
+            line="**Preview:** the upload failed at ${SHA:0:7}; see the Preview run. $MARKER"
+          fi
+          echo "$line" >> "$GITHUB_STEP_SUMMARY"
+          # One comment, updated by each push.
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments?per_page=100" \
+            --jq "[.[] | select(.body | contains(\"$MARKER\"))][0].id // empty")
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$line" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -f body="$line" --silent
+          fi
+          # The first line of the body, below the attribution lines, replacing only its own line.
+          body=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq .body)
+          new=$(LINE="$line" MARKER="$MARKER" node -e '
+            const body = require("fs").readFileSync(0, "utf8");
+            const { LINE, MARKER } = process.env;
+            const lines = body.split("\n").filter((l) => !l.includes(MARKER));
+            let at = 0;
+            while (at < lines.length && (lines[at].startsWith("<!-- claude-projects-attribution") || lines[at].startsWith("_Requested by"))) at++;
+            lines.splice(at, 0, LINE);
+            process.stdout.write(lines.join("\n"));
+          ' <<< "$body")
+          if [ "$new" != "$body" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" -f body="$new" --silent
+          fi
