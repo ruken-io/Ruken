@@ -13,3 +13,8 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 22:41 UTC: "It should be in the Ruken organization" (the new repo).
 - 2026-12-04 22:41 UTC (card): every commit is authored by McThayDT with the GitHub no-reply email.
 - 2026-12-04 22:42 UTC (card): new spend is $0; PostHog EU and Sentry on free tiers; any new charge is asked first.
+- 2026-12-04 22:42 UTC (card): index the new repo in Graphify.
+- 2026-12-04 22:43 UTC: "Oh it looks like we don't have a Ruken organization, let's create one and move everything over".
+- 2026-12-04 22:45 UTC (card): the organization's login is `ruken-io`.
+- 2026-12-04 22:45 UTC: "use claude for chrome to do all that, I'll do the owner commands when everything is ready for me to paste" (web steps are done in the browser; the owner's commands come once, paste-ready, with no secret prompts).
+- 2026-12-04 22:55 UTC: "Rename the old RukenApp to RukenAppV1 and archive private it" (done the same minute: `ruken-io/RukenAppV1`, private and archived; it is still the read-only source to port from).
