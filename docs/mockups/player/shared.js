@@ -13,6 +13,7 @@ const ICONS = {
   back: '<path d="M15 5l-7 7 7 7"/>',
   up: '<path d="M5 15l7-7 7 7"/>',
   down: '<path d="M5 9l7 7 7-7"/>',
+  next: '<path d="M9 5l7 7-7 7"/>',
   close: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
   more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
 };
