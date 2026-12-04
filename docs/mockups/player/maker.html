@@ -20,7 +20,7 @@
   .line { font: 400 1.15rem/1.45 var(--font-text); color: #e7f1ec; text-shadow: var(--glass-ink); max-width: 30em; }
   .follow-big { min-height: 56px; padding: 0 40px; border-radius: var(--radius-button); font: 600 1.2rem/1 var(--font-text); background: rgb(255 255 255 / .94); color: var(--felt-deep); }
   .links { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
-  .link { width: 100%; min-height: 68px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.2rem/1 var(--font-text); position: relative; }
+  .link { color: inherit; text-decoration: none; width: 100%; min-height: 68px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.2rem/1 var(--font-text); position: relative; }
   .link .mark { position: absolute; left: 14px; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font: 700 1rem/1 var(--font-text); color: #fff; }
   h2 { align-self: flex-start; margin-top: 18px; font: 400 1.6rem/1 var(--font-display); text-shadow: var(--glass-ink); }
   .games { width: 100%; display: grid; gap: 14px; }
@@ -36,6 +36,7 @@
   body.grid .tile .play { display: none; }
   body.rows .games { grid-template-columns: 1fr; }
   body.rows .tile { aspect-ratio: 16 / 9; }
+  .side { display: none; }
   .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; border-radius: 26px; z-index: 2; }
   .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 150px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
   .nav .on { background: rgb(255 255 255 / 0.18); }
@@ -54,9 +55,9 @@
   }
   /* Phone landscape: the maker on the left, the links and games on the right, both scroll. */
   @media (max-height: 500px) and (orientation: landscape) {
-    .col { width: calc(100% - 140px); margin: 0 16px 0 112px; display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 24px; align-items: start; text-align: left; padding: 16px 0 24px; }
+    .col { width: calc(100% - 96px); margin: 0 16px 0 80px; display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 24px; align-items: start; text-align: left; padding: 16px 0 24px; }
     .col > .who { position: sticky; top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .col > .rest { display: flex; flex-direction: column; gap: 10px; }
+    .col > .rest { display: flex; flex-direction: column; gap: 10px; padding-top: 54px; }
     .pic { width: 72px; height: 72px; }
     h1 { font-size: 1.7rem; }
     .line { font-size: .95rem; }
@@ -65,17 +66,21 @@
     .link .mark { width: 34px; height: 34px; }
     h2 { margin-top: 6px; font-size: 1.3rem; }
     .back { top: 12px; left: 12px; width: 48px; height: 48px; }
-    .nav { left: 12px; top: 72px; bottom: auto; transform: none; grid-template-columns: 1fr; border-radius: 22px; }
-    .nav button { min-width: 76px; min-height: 60px; flex-direction: column; gap: 4px; font-size: .85rem; }
+    .nav { left: auto; right: 12px; top: 10px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; }
+    .nav button { min-width: 0; min-height: 44px; padding: 0 14px; gap: 6px; font-size: .95rem; border-radius: 14px; }
     body.grid .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     body.rows .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1100px) and (min-height: 600px) {
     .col { width: 680px; }
     body.grid .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .nav { left: 24px; top: 24px; bottom: auto; transform: none; grid-template-columns: 1fr; width: 220px; }
-    .nav button { justify-content: flex-start; padding: 0 18px; }
-    .back { left: 260px; top: 24px; }
+    .nav { display: none; }
+    .side { display: flex; position: fixed; top: 24px; left: 32px; width: 220px; flex-direction: column; gap: 6px; z-index: 2; }
+    .side .wordmark { padding: 4px 14px 22px; font-size: 2.1rem; }
+    .side button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+    .side .on { background: var(--glass-bg); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); }
+    .back { left: calc(50% - 340px - 80px); top: 36px; }
+    .col { padding-top: 48px; }
   }
   @media not ((max-height: 500px) and (orientation: landscape)) { .col > .who, .col > .rest { display: contents; } }
 </style>
@@ -105,6 +110,12 @@
       </div>
     </div>
   </div>
+  <nav class="side" aria-label="Main">
+    <span class="wordmark">Ruken</span>
+    <button class="on"><i data-icon="home"></i>Feed</button>
+    <button><i data-icon="search"></i>Search</button>
+    <button><i data-icon="you"></i>You</button>
+  </nav>
   <nav class="nav glass" aria-label="Main">
     <button class="on"><i data-icon="home"></i>Feed</button><button><i data-icon="you"></i>You</button>
   </nav>
