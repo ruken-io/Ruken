@@ -6,81 +6,94 @@
 <title>Play: the clip grown into the game</title>
 <link rel="stylesheet" href="shared.css">
 <style>
-  /* Play follows Xbox Game Pass: the game takes the whole screen, and Ruken keeps one small piece of glass with
-     the way out. Two ways to hold it: #side, a slim sidebar on the left edge with the brand on top (the owner's
-     "current branding in the in-game sidebar"), or #bar, one small bar along the top. */
+  /* Play follows Xbox Game Pass (owner, 23:38 UTC): the game takes the whole screen and Ruken keeps only a small
+     tab on the edge. Tap the tab and it opens into a sidebar; drag it up or down the edge, or across to the other
+     side. #closed and #closedright are the tab alone (left, and dragged to the right); #open and #openright are the
+     sidebar opened from each side. */
   .game { position: absolute; inset: 0; }
   .hud { position: absolute; top: 20px; right: 24px; font: 700 2rem/1 monospace; color: #fff; text-shadow: 0 3px 0 #0b3b1f, 0 0 6px #0b3b1f; }
-  .ui { display: none; }
-  .label { font: 600 .95rem/1.1 var(--font-text); text-align: center; text-shadow: var(--glass-ink); }
-  .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 20px; }
-  .brand { width: 100%; height: auto; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .8)); }
+  body.closedright .hud, body.openright .hud { right: auto; left: 24px; }
+  .tab, .sidebar, .shadow { display: none; }
 
-  body.side .side { display: flex; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 112px; padding: 16px 10px; border-radius: 30px; flex-direction: column; gap: 10px; align-items: stretch; }
-  body.side .side .btn { min-height: 92px; }
-  body.side .side .back { background: var(--glass-pay); box-shadow: var(--glass-edge); }
-  body.side .side .leave { background: rgb(203 47 67 / .55); }
-  body.side .side hr { border: 0; border-top: 1px solid rgb(255 255 255 / .18); margin: 4px 6px; }
+  /* The tab: a small glass handle on the edge with the R and a grip. */
+  .tab { position: absolute; top: 42%; width: 58px; height: 92px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(165deg, rgb(255 255 255 / .16), rgb(0 79 70 / .9) 40%, rgb(17 47 44 / .95)); box-shadow: var(--glass-edge); }
+  .tab .wordmark { font-size: 1.9rem; }
+  .grip { display: grid; grid-template-columns: repeat(2, 5px); gap: 4px; }
+  .grip i { width: 5px; height: 5px; border-radius: 50%; background: rgb(255 255 255 / .7); }
+  body.closed .tab, body.open .tab { display: flex; left: 0; border-radius: 0 26px 26px 0; }
+  body.closedright .tab, body.openright .tab { display: flex; right: 0; top: 22%; border-radius: 26px 0 0 26px; }
 
-  body.bar .bar { display: flex; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); padding: 6px; gap: 6px; border-radius: 26px; align-items: center; }
-  body.bar .bar .btn { flex-direction: row; min-height: 60px; padding: 0 20px; gap: 10px; border-radius: 20px; }
-  body.bar .bar .back { background: var(--glass-pay); box-shadow: var(--glass-edge); }
-  body.bar .bar .leave { background: rgb(203 47 67 / .55); }
-  body.bar .bar .label { font-size: 1.1rem; white-space: nowrap; }
-  .ui.glass-heavy { background: linear-gradient(165deg, rgb(255 255 255 / .12), rgb(17 19 20 / .55) 50%, rgb(17 19 20 / .68)); }
-  body.bar .bar .brand { width: 130px; margin: 0 10px; }
-  body.bar .hud { top: 100px; }
+  /* The sidebar: the tab grows into it; the game stays visible and paused behind a light shade. */
+  body.open .shadow, body.openright .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .35); }
+  body.open .tab, body.openright .tab { display: none; }
+  body.open .sidebar, body.openright .sidebar { display: flex; }
+  .sidebar { position: absolute; top: 0; bottom: 0; width: 340px; flex-direction: column; gap: 14px; padding: 24px 22px; background: linear-gradient(165deg, rgb(255 255 255 / .16), rgb(0 79 70 / .93) 32%, rgb(17 47 44 / .97)); box-shadow: var(--glass-edge); overflow: auto; }
+  body.open .sidebar { left: 0; border-radius: 0 40px 40px 0; }
+  body.openright .sidebar { right: 0; border-radius: 40px 0 0 40px; }
+  .brand { width: 170px; height: auto; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .8)); }
+  .shut { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); }
+  .paused { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .gname { font: 400 1.9rem/1.1 var(--font-display); }
+  .maker { display: flex; align-items: center; gap: 12px; }
+  .maker .follow { margin-left: auto; background: rgb(255 255 255 / .12); }
+  .big { min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+  .big.go { background: var(--glass-pay); box-shadow: var(--glass-edge); }
+  .big.glass { background: rgb(255 255 255 / .10); }
+  .big.leave { background: rgb(203 47 67 / .6); box-shadow: var(--glass-edge); margin-top: auto; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .row3 button { min-height: 72px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 600 .9rem/1 var(--font-text); background: rgb(255 255 255 / .10); text-shadow: var(--glass-ink); }
+  .row3 .icon { width: 26px; height: 26px; }
+  .tip { font: 400 .9rem/1.35 var(--font-text); color: var(--sage); }
 
   @media (max-width: 600px) and (orientation: portrait) {
-    body.side .side { left: 8px; width: 84px; padding: 10px 6px; gap: 6px; }
-    body.side .side .btn { min-height: 72px; }
-    .label { font-size: .8rem; }
-    .icon { width: 24px; height: 24px; }
-    .avatar { width: 36px; height: 36px; }
-    body.bar .bar { left: 8px; right: 8px; transform: none; justify-content: space-between; }
-    body.bar .bar .brand { display: none; }
-    body.bar .bar .btn { padding: 0 12px; min-height: 52px; }
-    body.bar .bar .label { font-size: .85rem; }
-    body.bar .bar .btn { gap: 6px; padding: 0 10px; }
-    body.bar .bar .leave .label { display: none; }
-    body.bar .bar .leave { min-width: 52px; }
+    .tab { width: 46px; height: 76px; } .tab .wordmark { font-size: 1.5rem; }
+    .sidebar { width: calc(100% - 52px); padding: 18px 16px; gap: 12px; }
+    .brand { width: 140px; }
+    .gname { font-size: 1.6rem; }
     .hud { font-size: 1.4rem; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
-    body.side .side { left: 10px; width: 92px; padding: 10px 6px; gap: 6px; }
-    body.side .side .btn { min-height: 62px; gap: 2px; }
-    body.side .side .brand { display: none; }
-    body.side .side hr { display: none; }
-    .label { font-size: .8rem; }
-    .icon { width: 24px; height: 24px; }
-    .avatar { width: 32px; height: 32px; }
-    body.bar .bar .btn { min-height: 48px; }
-    body.bar .hud { top: 80px; }
+    .tab { width: 44px; height: 72px; } .tab .wordmark { font-size: 1.4rem; }
+    .sidebar { width: 300px; padding: 12px 14px; gap: 8px; }
+    .brand, .tip, .paused { display: none; }
+    .gname { font-size: 1.35rem; }
+    .big { min-height: 48px; font-size: 1rem; }
+    .row3 button { min-height: 54px; }
+    .shut { top: 10px; right: 10px; width: 40px; height: 40px; }
+    .hud { font-size: 1.4rem; }
   }
 </style>
 </head>
-<body class="side">
+<body class="closed">
 <main class="screen" data-state="playing">
   <div class="game clip tall" data-scene="moss" title="Moss Runner, playing"></div>
   <div class="game clip wide" data-scene="mossWide" title="Moss Runner, playing"></div>
   <div class="hud" aria-hidden="true">x 24 ★★★</div>
+  <div class="shadow"></div>
 
-  <nav class="ui side glass-heavy" aria-label="Game">
-    <img class="brand" src="brand-logo.png" alt="Snekprty">
-    <hr>
-    <button class="btn back"><i data-icon="back"></i><span class="label">Back to clips</span></button>
-    <button class="btn"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="label">Pixel Fern</span></button>
-    <button class="btn leave"><i data-icon="close"></i><span class="label">Leave game</span></button>
-  </nav>
+  <button class="tab" aria-label="Open the Ruken menu. Drag to move it.">
+    <span class="wordmark" aria-hidden="true">R</span>
+    <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
 
-  <nav class="ui bar glass-heavy" aria-label="Game">
-    <button class="btn back"><i data-icon="back"></i><span class="label">Back to clips</span></button>
+  <aside class="sidebar" aria-label="Ruken">
+    <button class="shut" aria-label="Close the menu"><i data-icon="close"></i></button>
     <img class="brand" src="brand-logo.png" alt="Snekprty">
-    <button class="btn"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="label">Pixel Fern</span></button>
-    <button class="btn leave" aria-label="Leave game"><i data-icon="close"></i><span class="label">Leave</span></button>
-  </nav>
+    <span class="paused">Game paused</span>
+    <h2 class="gname">Moss Runner</h2>
+    <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
+    <button class="big go"><i data-icon="play"></i>Keep playing</button>
+    <div class="row3">
+      <button><i data-icon="heart"></i>Like</button>
+      <button><i data-icon="save"></i>Save</button>
+      <button><i data-icon="share"></i>Share</button>
+    </div>
+    <button class="big glass"><i data-icon="back"></i>Back to clips</button>
+    <p class="tip">Drag the R tab up or down, or to the other side.</p>
+    <button class="big leave"><i data-icon="close"></i>Leave game</button>
+  </aside>
 </main>
-<script>const v = () => { document.body.className = (location.hash || '#side').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { document.body.className = (location.hash || "#closed").slice(1); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
 </body>
 </html>
