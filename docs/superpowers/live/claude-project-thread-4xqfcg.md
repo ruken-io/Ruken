@@ -1,4 +1,4 @@
-- Task: queue task 2, mockups of the player screens (spec 12 "Mockups"), feed directions at tablet portrait first.
-- Last commit: 351bcbf (2026-12-04 23:01 UTC)
-- Next: build 3 feed directions at 820x1180, shoot them, put them on one screens page, ask the owner to pick.
-- Open decisions: which feed direction (owner card, not yet asked).
+- Current task: queue task 2, mockups of the player screens (spec 12 "Mockups"), feed directions at tablet portrait first.
+- Last commit: d03c7a9 (2026-12-04 23:03 UTC)
+- Next step: owner picks a feed direction; then the feed at phone portrait, phone landscape, desktop landscape in that direction.
+- Open decisions: which feed direction, A, B or C (owner card).
