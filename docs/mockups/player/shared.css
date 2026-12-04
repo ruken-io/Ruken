@@ -92,4 +92,27 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 :root[data-curve="leaf"] :is(.panel, .sheet) { border-radius: 36px 10px 0 0; }
 :root[data-curve="cut"] :is(.play, .tabs, .tab, .nav, .nav button, .follow, .panel, .send, .two button, .trow button, .side, .side button, .sheet, .main, .plain, .field, .mygames, .seg, .seg button, .list, .out, .t, .tile, .link, .round, .x) { corner-shape: bevel; }
 :root[data-curve="cut"] :is(.round, .x) { border-radius: 30%; }
-:root[data-curve="squircle"] :is(.play, .tabs, .tab, .nav, .nav button, .follow, .panel, .send, .two button, .trow button, .side, .side button, .sheet, .main, .plain, .field, .mygames, .seg, .seg button, .list, .out, .t, .tile, .link, .round, .x) { corner-shape: squircle; }
+:root:is(:not([data-curve]), [data-curve="squircle"]) :is(.play, .tabs, .tab, .nav, .nav button, .follow, .panel, .send, .two button, .trow button, .side, .side button, .sheet, .main, .plain, .field, .mygames, .seg, .seg button, .list, .out, .t, .tile, .link, .round, .x) { corner-shape: squircle; }
+/* Squircle picked (owner, 23:31 UTC card): the default on every screen. Squircle corners need bigger radii to
+   read as ours, so they grow; round buttons become soft squares. Safari and Firefox need a fallback when built. */
+:root:is(:not([data-curve]), [data-curve="squircle"]) {
+  .play, .send, .main { border-radius: 30px; }
+  .tabs, .seg, .list { border-radius: 30px; }
+  .tab, .seg button, .nav button, .side button, .two button, .plain, .out, .mygames { border-radius: 24px; }
+  .nav, .side { border-radius: 34px; }
+  .follow, .trow button, .field { border-radius: 18px; }
+  .t, .tile { border-radius: 26px; }
+  .panel, .sheet { border-radius: 48px 48px 0 0; }
+  .round, .x { border-radius: 50%; }
+}
+@media (orientation: landscape) { :root:is(:not([data-curve]), [data-curve="squircle"]) :is(.panel, .sheet) { border-radius: 44px; } }
+
+/* Panels and sheets in the original Ruken felt green, not near-black (owner, 23:34 UTC). */
+.panel, .sheet, #offline { background: linear-gradient(165deg, rgb(255 255 255 / .16), rgb(0 79 70 / .93) 32%, rgb(17 47 44 / .97)) !important; }
+.panel .glass, .sheet .glass { background: rgb(255 255 255 / .10); }
+
+/* Nothing native (owner, 23:33 UTC): our own share panel, clip viewer and scrollbar. */
+* { scrollbar-width: thin; scrollbar-color: rgb(180 205 194 / .55) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgb(180 205 194 / .55); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
