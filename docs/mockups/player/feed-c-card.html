@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed, direction C: clip card on its own glow</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Direction C leans toward Xbox Game Pass: the clip is a big rounded card, the screen behind it is the same clip
+     blurred into a glow, and Play is a wide bar of coloured glass under the card, like Game Pass's Play button.
+     Reels' swipe and right-hand actions stay. */
+  .glow { position: absolute; inset: -80px; filter: blur(70px) saturate(1.6) brightness(0.55); transform: scale(1.1); }
+  .top { position: absolute; top: 26px; left: 32px; right: 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 22px; }
+  .tab { min-width: 140px; min-height: 52px; border-radius: 16px; font: 600 1.25rem/1 var(--font-text); }
+  .tab.on { background: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5); }
+  .round { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; }
+  .top .round { justify-self: end; }
+  .card { position: absolute; top: 112px; left: 32px; right: 32px; bottom: 236px; border-radius: 36px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .18); }
+  .card .clip { inset: 0; }
+  .rail { position: absolute; right: 20px; bottom: 24px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .rail .item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .who { position: absolute; left: 24px; bottom: 24px; right: 120px; padding: 20px 24px; border-radius: 26px; display: flex; flex-direction: column; gap: 8px; }
+  .who .row { display: flex; align-items: center; gap: 14px; }
+  .bottom { position: absolute; left: 32px; right: 32px; bottom: 28px; display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .bottom .play { width: 100%; min-height: 92px; font-size: 2rem; border-radius: 24px; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border-radius: 24px; }
+  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; border-radius: 18px; font: 600 1.125rem/1 var(--font-text); }
+  .nav .on { background: rgb(255 255 255 / 0.18); }
+  .who .game-name { font-size: 2.25rem; }
+</style>
+</head>
+<body>
+<main class="screen" data-state="ready">
+  <div class="glow" data-scene="moss"></div>
+
+  <header class="top">
+    <span class="wordmark">Ruken</span>
+    <nav class="tabs glass" aria-label="Feeds">
+      <button class="tab on">Fresh</button><button class="tab">Followed</button><button class="tab">Your turn</button>
+    </nav>
+    <button class="round glass" aria-label="Search"><i data-icon="search"></i></button>
+  </header>
+
+  <article class="card">
+    <div class="clip" data-scene="moss"></div>
+    <section class="who glass">
+      <div class="row">
+        <span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>
+        <span class="maker-name">Pixel Fern</span>
+        <button class="follow glass">Follow</button>
+      </div>
+      <h1 class="game-name">Moss Runner</h1>
+      <p class="caption">Jump, grab the coins, don't touch the purple things.</p>
+    </section>
+    <aside class="rail" aria-label="Clip actions">
+      <div class="item"><button class="round glass" aria-label="Like"><i data-icon="heart"></i></button><span class="count">1.2k</span></div>
+      <div class="item"><button class="round glass" aria-label="Save"><i data-icon="save"></i></button><span class="count">318</span></div>
+      <div class="item"><button class="round glass" aria-label="Repost"><i data-icon="repost"></i></button><span class="count">96</span></div>
+      <div class="item"><button class="round glass" aria-label="Share"><i data-icon="share"></i></button></div>
+      <div class="item"><button class="round glass" aria-label="More or less like this"><i data-icon="taste"></i></button></div>
+      <div class="item"><button class="round glass" aria-label="Turn sound on"><i data-icon="muted"></i></button></div>
+    </aside>
+  </article>
+
+  <div class="bottom">
+    <button class="play"><i data-icon="play"></i>Play Moss Runner</button>
+    <nav class="nav glass" aria-label="Main">
+      <button class="on"><i data-icon="home"></i>Feed</button><button><i data-icon="you"></i>You</button>
+    </nav>
+  </div>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

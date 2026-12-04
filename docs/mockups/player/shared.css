@@ -1,0 +1,77 @@
+/* Mockup look: the old app's glass (RukenAppV1 src/lib/look.css at fc1b05c), pushed heavier.
+   Not the tokens file: task 3 makes that from the picked direction. */
+@font-face { font-family: "Young Serif"; src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 600; src: url("fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --felt: #112f2c;
+  --felt-deep: #111314;
+  --felt-raised: #004f46;
+  --chalk: #ffffff;
+  --sage: #b4cdc2;
+  --pay: #006eb8;
+  --pay-light: #7cc4ff;
+  --pip: #cb2f43;
+  --font-display: "Young Serif", Georgia, serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --radius-card: 28px;
+  --radius-button: 18px;
+  --target: 56px;
+
+  /* Heavier glass than V1: more blur, a real tint, a specular sheen and a wider lens fringe. */
+  --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.20), rgb(255 255 255 / 0.04) 45%, rgb(17 19 20 / 0.18));
+  --glass-filter: blur(40px) saturate(2) brightness(0.9);
+  --glass-heavy-bg: linear-gradient(165deg, rgb(255 255 255 / 0.16), rgb(17 19 20 / 0.30) 60%, rgb(17 19 20 / 0.42));
+  --glass-heavy-filter: blur(72px) saturate(1.8) brightness(0.78);
+  --glass-edge:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 3px 0 0 rgb(255 64 96 / 0.45), inset -3px 0 0 rgb(64 200 255 / 0.45),
+    inset 0 3px 0 rgb(255 214 64 / 0.25), inset 0 -3px 0 rgb(120 96 255 / 0.25),
+    0 12px 40px rgb(0 0 0 / 0.35);
+  --glass-ink: 0 0 2px rgb(0 0 0 / 0.9), 0 1px 4px rgb(0 0 0 / 0.7);
+  --glass-icon: drop-shadow(0 0 1px rgb(0 0 0)) drop-shadow(0 0 4px rgb(0 0 0 / 0.8));
+  --glass-pay: linear-gradient(170deg, rgb(60 160 230 / 0.92), rgb(0 110 184 / 0.88));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--font-text); color: var(--chalk); -webkit-font-smoothing: antialiased; }
+
+.screen { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--felt-deep); }
+.clip { position: absolute; inset: 0; }
+.clip svg { width: 100%; height: 100%; display: block; }
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge);
+  text-shadow: var(--glass-ink);
+}
+.glass-heavy {
+  background: var(--glass-heavy-bg);
+  backdrop-filter: var(--glass-heavy-filter);
+  -webkit-backdrop-filter: var(--glass-heavy-filter);
+  box-shadow: var(--glass-edge);
+}
+.icon { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: var(--glass-icon); }
+.icon.fill { fill: currentColor; }
+
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 72px; padding: 0 44px; border-radius: var(--radius-button);
+  background: var(--glass-pay); box-shadow: var(--glass-edge);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  font: 600 1.75rem/1 var(--font-text); text-shadow: var(--glass-ink);
+}
+.play .icon { width: 30px; height: 30px; fill: currentColor; stroke: none; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); }
+.maker-name { font: 600 1.25rem/1.2 var(--font-text); }
+.game-name { font: 400 2.5rem/1.05 var(--font-display); }
+.caption { font: 400 1.125rem/1.45 var(--font-text); }
+.follow { font: 600 1rem/1 var(--font-text); padding: 10px 16px; border-radius: 12px; }
+.count { font: 600 1rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+.wordmark { font: 400 1.75rem/1 var(--font-display); letter-spacing: 0.01em; text-shadow: var(--glass-ink); }
