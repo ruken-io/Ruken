@@ -463,7 +463,8 @@ Every command keeps V1's rules: it answers in the same words as the screen, and 
 ## 6. After public launch, and not yet placed
 
 - After public launch (V1 roadmap): sign in with Google (and Apple with it), the Mac App Store, Microsoft Store and Linux stores, leaderboards, A/B tests. V2 also keeps here: offline play, a real membership price, free-play codes and bringing a member (membership stays $0, owner's 00:10 UTC card).
-- Not yet placed, waiting on the owner (V1 roadmap): which languages come first (V1 named six: English, Spanish, Korean, Japanese, Chinese, Portuguese; the app is built ready for any, slice 1); a person checking the AI wherever Ruken uses AI.
+- Languages (owner, 2026-12-05 17:29 UTC): every main language of every country where both Coinflow (cards or crypto) and Twilio Verify texts work; one country list in one place (slice 3) decides both sign-up and languages. Checked 17:30 UTC: Coinflow crypto pay-ins are worldwide and Twilio Verify covers its full messaging list plus China, so the overlap is nearly every country except those US law blocks (to confirm with Coinflow before slice 3).
+- Not yet placed, waiting on the owner (V1 roadmap): a person checking the AI wherever Ruken uses AI.
 
 ## 7. Asked later, not now
 
