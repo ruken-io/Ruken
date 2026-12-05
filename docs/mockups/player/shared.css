@@ -1,6 +1,9 @@
 /* Mockup look: the old app's glass (RukenAppV1 src/lib/look.css at fc1b05c), pushed heavier.
    Not the tokens file: task 3 makes that from the picked direction. */
 @font-face { font-family: "Young Serif"; src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2"); }
+/* Young Serif's digits dip and rise (old-style). Numbers in display text use the plain text font's digits instead
+   (owner, 00:36 and 00:44 UTC: "stop with the weird numbers"). */
+@font-face { font-family: "Ruken Digits"; font-weight: 400; src: url("fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); unicode-range: U+0030-0039, U+0024, U+0025, U+002B, U+002C, U+002E, U+002F, U+003A; }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 400; src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 600; src: url("fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); }
 
@@ -14,7 +17,7 @@
   --pay: #006eb8;
   --pay-light: #7cc4ff;
   --pip: #cb2f43;
-  --font-display: "Young Serif", Georgia, serif;
+  --font-display: "Ruken Digits", "Young Serif", Georgia, serif;
   --font-text: "Schibsted Grotesk", system-ui, sans-serif;
   --radius-card: 28px;
   --radius-button: 18px;
