@@ -122,6 +122,15 @@
   .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 600px) and (orientation: portrait) { .plans { grid-template-columns: 1fr 1fr; } .plan.on { grid-column: 1 / -1; } }
   @media (max-height: 500px) and (orientation: landscape) { .plans { grid-template-columns: 1fr 1fr; } .plan.on { grid-column: 1 / -1; min-height: 64px; } .plan.off { min-height: 72px; } }
+  /* Owner 21:17 UTC 12-05: every card is a top row (title), the content, then a bottom row (main actions and links),
+     so nothing overlaps. */
+  .ctop { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding-bottom: 14px; border-bottom: 1px solid rgb(180 205 194 / .18); }
+  .ctop h2 { min-width: 0; }
+  .ctop .safe { flex: none; }
+  .cbot { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid rgb(180 205 194 / .18); }
+  #join .cbot { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  #join .cbot .quiet { padding: 0 18px; }
+  @media (max-height: 500px) and (orientation: landscape) { .ctop { min-height: 36px; padding-bottom: 10px; } .cbot { padding-top: 10px; } }
 </style>
 </head>
 <body class="join">
@@ -142,16 +151,15 @@
       </div>
       <div class="col">
         <div class="card">
-          <h2>Pick how you pay</h2>
+          <div class="ctop"><h2>Pick how you pay</h2></div>
           <div class="plans" role="radiogroup" aria-label="Plan">
             <button class="plan on" role="radio" aria-checked="true"><b>Monthly</b><span class="price">$0</span><small>a month</small></button>
             <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Quarterly</b><span class="price">Later</span><small>When paid plans start</small></button>
             <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small>When paid plans start</small></button>
           </div>
-          <button class="main solid">Continue</button>
           <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b> When paid plans start, we'll text you first. You can stop any time.</span></p>
+          <div class="cbot"><button class="quiet">Not now</button><button class="main solid">Continue</button></div>
         </div>
-        <button class="quiet">Not now</button>
       </div>
     </section>
 
@@ -159,6 +167,7 @@
       <div class="head"><span class="kick">Step 2 of 2</span><h1>Join free</h1></div>
       <div class="col">
         <div class="card">
+          <div class="ctop"><h2>Your membership</h2></div>
           <div class="mini"><span class="thumb"><div class="clip" data-scene="mossWide"></div></span><div><b>Ruken membership</b><small>Monthly · stop any time</small></div></div>
           <div class="sumrow total"><span>Today</span><span>$0.00</span></div>
         </div>
@@ -166,7 +175,7 @@
       </div>
       <div class="col">
         <div class="card">
-          <p class="safe"><i data-icon="lock"></i>Safe payment by Coinflow</p>
+          <div class="ctop"><h2>How you pay</h2><p class="safe"><i data-icon="lock"></i>Safe</p></div>
           <div class="wallets"><button class="wallet"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto">Pay with crypto</button></div>
           <span class="or">or a card</span>
           <p class="nocharge">We won't charge this card. We'll text you before it ever costs money.</p>
@@ -176,8 +185,7 @@
             <label>Code on the back<span class="field empty">123</span></label>
           </div>
           <label>Name on card<span class="field">Dana Reed</span></label>
-          <button class="main solid">Join free</button>
-          <p class="by">Your card is kept safe by Coinflow, a payment company.</p>
+          <div class="cbot"><button class="main solid">Join free</button><p class="by">Your card is kept safe by Coinflow, a payment company.</p></div>
         </div>
       </div>
     </section>

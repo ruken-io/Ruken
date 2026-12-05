@@ -165,3 +165,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 19:49 UTC: mockups go one page at a time; get "Getting in" perfect before moving to the next page.
 - 2026-12-05 20:36 UTC: screens go on the gallery page of the app page they live on (You page items on You, inbox items on Inbox), even when another flow leads to them.
 - 2026-12-05 21:11 UTC: the language button sits top right, unless a close button is on the right; then it stays top left. It never covers the title.
+- 2026-12-05 21:17 UTC: every card and panel has three parts: a top row (title, back on the left, close on the right, the language button beside them), the content, and a bottom row (main actions and links). One thread per page applies it.
