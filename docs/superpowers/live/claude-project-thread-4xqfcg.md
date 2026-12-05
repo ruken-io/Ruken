@@ -2,6 +2,6 @@
 
 One file per writing branch, deleted before review or merge (CLAUDE.md, Live state in a file).
 - Current task: queue task 2, mockups; Join redone in our palette with Coinflow checkout (owner 09:05).
-- Last commit: 9020aca (Sat Dec  5 16:43:33 UTC 2026)
+- Last commit: ea5c93e (2026-12-05 16:51 UTC)
 - Next step: owner looks at the store page's Join, Pay and You're in boards.
 - Open decisions: maker tiles (square or wide), You page (one page or tabs), what a review holds and who can write one.
