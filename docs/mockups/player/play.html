@@ -22,51 +22,52 @@
 
   body.open .shadow, body.openright .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
   body.open .card, body.openright .card { display: flex; }
-  .card { position: absolute; top: 12px; width: 340px; max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 12px; padding: 20px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 18px 50px rgb(0 0 0 / .45); }
+  /* Card after Fable's second critique (owner, 00:58 UTC: "feels off"): one left edge, one row height, no rings, and
+     three groups (who, what to do, where to go) spaced 28px apart with 8px inside. */
+  .card { position: absolute; top: 12px; width: min(400px, 100% - 24px); max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 28px; padding: 24px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 18px 50px rgb(0 0 0 / .45); }
   body.open .card { left: 12px; }
   body.openright .card { right: 12px; }
+  .hd { display: grid; gap: 6px; }
   .paused { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
-  .gname { font: 400 1.9rem/1.1 var(--font-display); margin-top: -4px; }
-  .go { min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.25rem/1 var(--font-text); background: var(--glass-pay); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
-  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .row button { min-height: 72px; padding: 6px 2px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 600 .9rem/1.1 var(--font-text); background: rgb(255 255 255 / .08); text-align: center; }
-  .row .icon { width: 26px; height: 26px; }
-  .row .on { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
-  .row .on .icon { fill: currentColor; }
-  /* The game and its maker sit together at the top, then a gap as wide as the one above Start over (owner, 00:20 UTC). */
-  .maker { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .maker .follow { margin-left: auto; min-height: 48px; padding: 0 18px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .6); }
-  .back { min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.1rem/1 var(--font-text); background: rgb(255 255 255 / .08); }
-  .reviews { min-height: 60px; border-radius: 20px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font: 600 1.1rem/1 var(--font-text); background: rgb(255 255 255 / .08); }
-  .reviews .stars { display: flex; align-items: center; gap: 6px; color: var(--pay-light); }
-  .reviews .stars .icon { width: 22px; height: 22px; }
-  .reviews .n { margin-left: auto; color: var(--sage); font-weight: 400; }
-  .links { display: flex; justify-content: space-between; padding: 2px 6px; }
-  .links button { min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .gname { font: 400 2.1rem/1.1 var(--font-display); }
+  .maker { display: flex; align-items: center; gap: 12px; margin-top: 8px; font: 600 1.06rem/1 var(--font-text); }
+  .maker .avatar { width: 36px; height: 36px; box-shadow: none; }
+  .maker .follow { margin-left: auto; min-height: 44px; padding: 0 18px; border-radius: 16px; background: rgb(255 255 255 / .14); box-shadow: none; font: 600 1rem/1 var(--font-text); }
+  .card .go { min-height: 72px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.375rem/1 var(--font-text); margin-bottom: -20px; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 0; }
+  .row button { min-height: 60px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.06rem/1 var(--font-text); background: rgb(255 255 255 / .08); }
+  .row .icon { width: 24px; height: 24px; }
+  .grp { display: grid; border-radius: 20px; background: rgb(255 255 255 / .08); overflow: hidden; }
+  .grp button { min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 20px; font: 600 1.06rem/1 var(--font-text); text-align: left; }
+  .grp button + button { border-top: 1px solid rgb(255 255 255 / .1); }
+  .grp .icon { width: 24px; height: 24px; flex: none; }
+  .grp .reviews > .icon:first-child { fill: var(--pay-light); color: var(--pay-light); }
+  .grp .tr { margin-left: auto; opacity: .6; }
+  .links { display: flex; justify-content: center; gap: 32px; margin-top: -8px; }
+  .links button { min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); text-decoration: underline; text-underline-offset: 4px; }
 
   @media (max-width: 600px) and (orientation: portrait) {
     .tab { top: 72px; width: 40px; height: 48px; } .tab .wordmark { font-size: 1.45rem; }
-    .card { width: calc(100% - 24px); padding: 16px; gap: 10px; }
-    .gname { font-size: 1.6rem; }
-    .row button { font-size: .8rem; min-height: 64px; }
+    .card { padding: 20px; }
+    .gname { font-size: 1.9rem; }
     .hud { font-size: 1.4rem; }
   }
-  /* Phone held sideways: the card is two columns so everything fits without scrolling. */
+  /* Phone held sideways (Fable, 00:58): name and maker share the top row, Keep playing runs the full width, then
+     four equal tiles, then the links. About 240px tall, so no scrolling. */
   @media (max-height: 500px) and (orientation: landscape) {
     .tab { top: 56px; width: 38px; height: 46px; } .tab .wordmark { font-size: 1.35rem; }
-    .card { width: 560px; display: none; padding: 12px 14px; gap: 8px; }
-    body.open .card, body.openright .card { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 12px; }
-    .paused, .gname, .go, .maker { grid-column: 1; }
-    .row, .reviews, .back, .links { grid-column: 2; }
-    .paused { grid-row: 1; } .gname { grid-row: 2; } .maker { grid-row: 3; margin-bottom: 6px; } .go { grid-row: 4; }
-    .row { grid-row: 1 / span 2; } .reviews { grid-row: 3; min-height: 44px; font-size: .95rem; } .back { grid-row: 4; } .links { grid-row: 5; }
-    .gname { font-size: 1.35rem; }
-    .go { min-height: 52px; font-size: 1.1rem; }
-    .row button { min-height: 54px; font-size: .75rem; gap: 3px; }
-    .row .icon { width: 22px; height: 22px; }
-    .maker .avatar { width: 30px; height: 30px; } .maker .follow { min-height: 40px; }
-    .back { min-height: 44px; font-size: 1rem; }
-    .links button { min-height: 36px; font-size: .85rem; }
+    .card { width: 620px; padding: 14px; gap: 8px; display: none; }
+    body.open .card, body.openright .card { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hd { grid-column: 1 / -1; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; align-items: end; }
+    .paused { grid-column: 1; } .gname { grid-column: 1; font-size: 1.45rem; }
+    .maker { grid-column: 2; grid-row: 1 / span 2; margin: 0; } .maker .avatar { width: 30px; height: 30px; } .maker .follow { min-height: 40px; }
+    .card .go { grid-column: 1 / -1; min-height: 56px; margin: 0; font-size: 1.15rem; }
+    .row, .grp { display: contents; }
+    .row button, .grp button { min-height: 56px; border-radius: 18px; background: rgb(255 255 255 / .08); flex-direction: column; justify-content: center; gap: 4px; padding: 4px; font-size: .85rem; text-align: center; }
+    .grp button + button { border-top: 0; }
+    .grp .tr { display: none; }
+    .grp .reviews span { white-space: nowrap; }
+    .links { grid-column: 1 / -1; margin: 0; } .links button { min-height: 36px; font-size: .85rem; }
     .hud { font-size: 1.4rem; }
   }
 
@@ -95,7 +96,7 @@
   .write { min-height: 52px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1rem/1 var(--font-text); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .55); flex: none; }
   .foot { display: grid; gap: 10px; flex: none; }
   .foot .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .rv .go { flex: none; }
+  .rv .go { flex: none; min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.25rem/1 var(--font-text); }
   /* Room to breathe (owner, 00:44 UTC): the card may scroll, so nothing is squeezed. */
   .rv { width: 440px; gap: 18px; padding: 24px 24px 22px; }
   .sum { gap: 16px; padding-bottom: 4px; }
@@ -134,16 +135,20 @@
   </button>
 
   <aside class="card" aria-label="Game paused">
-    <span class="paused">Game paused</span>
-    <h2 class="gname">Moss Runner</h2>
-    <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
+    <div class="hd">
+      <span class="paused">Game paused</span>
+      <h2 class="gname">Moss Runner</h2>
+      <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
+    </div>
     <button class="go solid"><i data-icon="play"></i>Keep playing</button>
     <div class="row">
-      <button class="on"><i data-icon="sound"></i>Sound on</button>
+      <button><i data-icon="sound"></i>Sound on</button>
       <button><i data-icon="full"></i>Full screen</button>
     </div>
-    <button class="reviews" onclick="location.hash='reviews'"><span class="stars"><i data-icon="star" class="fill"></i>4.6</span><span>Reviews</span><span class="n">128</span><i data-icon="next"></i></button>
-    <button class="back"><i data-icon="next"></i>Back to game page</button>
+    <div class="grp">
+      <button class="reviews" onclick="location.hash='reviews'"><i data-icon="star" class="fill"></i><span>4.6 · 128 reviews</span><i data-icon="next" class="tr"></i></button>
+      <button class="back"><i data-icon="back"></i><span>Back to game page</span></button>
+    </div>
     <div class="links"><button>Start over</button><button>Report a problem</button></div>
   </aside>
   <section class="rv" aria-label="Reviews of Moss Runner">
