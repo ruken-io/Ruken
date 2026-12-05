@@ -19,7 +19,7 @@
   .who { position: absolute; left: 32px; right: 140px; bottom: 150px; display: flex; flex-direction: column; gap: 14px; text-shadow: var(--glass-ink); }
   .who .row { display: flex; align-items: center; gap: 14px; }
   .who .play { align-self: flex-start; margin-top: 10px; }
-  .nav { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 26px; }
+  .nav { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; border-radius: 26px; }
   .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 88px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
   .nav .on { background: rgb(255 255 255 / 0.18); }
   .shade { position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(transparent, rgb(0 0 0 / 0.45)); }
@@ -361,6 +361,8 @@
   body.multi.sent .face.m span:first-child { box-shadow: 0 0 0 4px #2e9e6e; }
   body.sent .face.on::after, body.multi.sent .face.m::after { background-color: #2e9e6e; }
   @media (max-width: 600px) and (orientation: portrait) { .face.on::after, body.multi .face.m::after { right: 0; width: 20px; height: 20px; background-size: 13px; } }
+  /* Member inbox bell (owner 17:31 UTC): replies and game news; Your turn stays games friends sent. */
+  .ibell { position: relative; } .ibell .dot { position: absolute; top: 10px; right: calc(50% - 16px); width: 12px; height: 12px; border-radius: 50%; background: var(--pay-light); box-shadow: 0 0 0 2px rgb(0 0 0 / .35); corner-shape: round !important; }
 </style>
 </head>
 <body>
@@ -486,6 +488,7 @@
     <button class="on" aria-label="Feed"><i data-icon="home"></i></button>
     <button aria-label="Search"><i data-icon="search"></i></button>
     <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button>
     <button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 
@@ -495,7 +498,7 @@
   </div>
 
   <nav class="nav glass" aria-label="Main">
-    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button aria-label="You"><i data-icon="you"></i></button>
+    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
   <div class="rdim"></div>

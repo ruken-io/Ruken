@@ -297,6 +297,8 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | A player's own page, like a maker's: photo, banner, links, sections they arrange; under-18 pages friends only (apps spec) | 7 | Needs |
 | Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Needs |
 | Language: Ruken picks from your phone or browser, and you can change it in Settings (owner, 2026-12-05 17:24 UTC) | 3 | Needs |
+| Inbox: replies to your reviews and talks, makers' answers, playtest yes, wishlist games out, game news, reports looked at, new followers; a bell in the menu; What pings you (owner, 2026-12-05 17:31 UTC; Your turn stays games friends sent) | 5 | Drawn: inbox |
+| Studio inbox: checks, reports, team changes waiting for an OK, help answers, reviews, sales (owner, 2026-12-05 17:22 UTC) | 4 | Drawn: studio `#inbox` |
 | Your computers (the CLI's keys) (Ruken from your computer 4.2) | 3 | Part: you |
 | Membership on the You page: what you have, cancel, join again (main design 5.6) | 9 | Needs |
 
