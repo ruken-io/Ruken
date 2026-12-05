@@ -305,15 +305,23 @@
   /* Phone typing: the language chip and title step aside so the main button is never cut by the keyboard. */
   @media (max-width: 600px) and (orientation: portrait) { body.keys .sheet :is(.ln, .x) { display: none !important; } body.keys .sheet h2 { margin-top: 0 !important; } body.keys .sheet :is(h1, h2, h3, .two, p:not(.sbad)) { display: none !important; }
     body.keys .sheet { bottom: 206px !important; max-height: calc(100vh - 214px) !important; } body.keys.abc .sheet { bottom: 310px !important; max-height: calc(100vh - 318px) !important; } }
-  /* The language button: top right, unless a close button is there; then top left, above the title (owner 21:07-21:11 UTC 12-05). */
-  .sheet:not(.mid) .ln { position: absolute !important; left: auto !important; right: 18px; top: 18px; margin: 0; }
-  .sheet:not(.mid):has(> .x) .ln { position: static !important; align-self: flex-start; margin: 0 0 -4px; }
-  @media (min-width: 601px), (orientation: landscape) { .sheet:not(.mid) .ln { right: 32px; top: 22px; } }
-  @media (max-height: 500px) and (orientation: landscape) { .sheet:not(.mid) .ln { right: 22px; top: 12px; } }
-  .sheet:not(.mid) h2, :is(#signin, #signup, #consent):not(.mid) h2 { margin-top: 0 !important; }
-  /* With no close button, the title and the language button share one row (owner 21:15 UTC 12-05). */
-  .sheet .hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .sheet .hd .ln { position: static !important; flex: none; margin: 0; }
+  /* Every card: a top row, the content, a bottom row (owner 21:15-21:17 UTC 12-05).
+     Top row: back or a tick on the left, the title, close on the right. The language button sits right,
+     or left on its own line above the title when a close button is on the right (owner 21:11 UTC). */
+  .sheet .hd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "l t r"; align-items: center; column-gap: 0; row-gap: 8px; }
+  .sheet .hd > * { position: static !important; margin: 0 !important; transform: none !important; }
+  .sheet .hd h2, .sheet .hd .from { grid-area: t; padding: 0 !important; }
+  .sheet .hd .x, .sheet .hd .ln { grid-area: r; justify-self: end; margin-left: 12px !important; }
+  .sheet .hd .x[aria-label^="Back"], .sheet .hd .big { grid-area: l; justify-self: start; margin: 0 12px 0 0 !important; }
+  .sheet .hd:has(> .x:not([aria-label^="Back"])) .ln { grid-area: l; justify-self: start; margin: 0 !important; }
+  .sheet .hd:has(> .ln):has(> .x:not([aria-label^="Back"])) { grid-template-areas: "l . r" "t t t"; }
+  .sheet .hd .big { width: 52px; height: 52px; }
+  :is(#signin, #signup, #consent, #parentask, #parentdone) .hd > * { margin-top: 0 !important; }
+  @media (min-width: 601px), (orientation: landscape) {
+    .sheet .hd:has(> .ln):has(> .x:not([aria-label^="Back"])) { grid-template-areas: "l t r"; }
+    .sheet .hd:has(> .x:not([aria-label^="Back"])) .ln { margin-right: 16px !important; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) { .sheet .hd .big { width: 44px; height: 44px; } #signup .swap { position: static !important; align-self: center; } }
 </style>
 </head>
 <body class="signin">
@@ -326,9 +334,7 @@
   <!-- Getting in, made complete after the 6-part audit (owner 19:57 UTC 12-05). Every sheet has its states as hash
        parts: blank, sending, noconn, and its own wrong inputs. A phone field's +1 opens the country code list. -->
   <section id="signin" class="sheet glass-heavy" role="dialog" aria-labelledby="si">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
-    <h2 id="si">Sign in to play</h2>
+    <div class="hd"><h2 id="si">Sign in to play</h2><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="row2">
       <label>Phone number<span class="field pf ph"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span><span class="v-bad">(555) 201</span></span>
         <span class="ferr e-nophone">No account uses this number yet. Check it, or make an account below.</span><span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span></label>
@@ -345,9 +351,7 @@
   </section>
 
   <section id="signup" class="sheet glass-heavy" role="dialog" aria-labelledby="su">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
-    <h2 id="su">Make an account</h2>
+    <div class="hd"><h2 id="su">Make an account</h2><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="row2">
       <label>Phone number<span class="field ph"><span class="cc">+1<i data-icon="down"></i>
           <span class="ddlist dl-cc" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button class="on">United States<small>+1</small><i data-icon="check"></i></button><button>Canada<small>+1</small></button><button>Mexico<small>+52</small></button><button>United Kingdom<small>+44</small></button><button>Brazil<small>+55</small></button><button>India<small>+91</small></button><button>Philippines<small>+63</small></button></span></span>
@@ -370,8 +374,7 @@
   </section>
 
   <section id="share" class="sheet glass-heavy" role="dialog" aria-labelledby="sh">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="sh">Share Moss Runner</h2>
+    <div class="hd"><h2 id="sh">Share Moss Runner</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p>Send it to a friend. It shows up in their Your turn.</p>
     <div class="faces">
       <span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span>
@@ -388,8 +391,7 @@
   </section>
 
   <section id="taste" class="sheet glass-heavy" role="dialog" aria-labelledby="ta">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="ta">More or less like this?</h2>
+    <div class="hd"><h2 id="ta">More or less like this?</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <div>
       <div class="trow"><span><b>Moss Runner</b><small>This game</small></span><button class="glass">Less</button><button class="more">More</button></div>
       <div class="trow"><span><b>Pixel Fern</b><small>The maker</small></span><button class="glass">Less</button><button class="more">More</button></div>
@@ -407,8 +409,7 @@
     <button class="linkish" onclick="location.hash='keep'"><span class="l-en">What we keep</span><span class="l-es">Qué guardamos</span></button>
   </section>
   <section id="keep" class="sheet glass-heavy" role="dialog" aria-labelledby="kp">
-    <button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button>
-    <h2 id="kp">What we keep</h2>
+    <div class="hd"><button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button><h2 id="kp">What we keep</h2></div>
     <div class="keeps">
       <div><b>That you're signed in</b><span>So you don't sign in every time.</span></div>
       <div><b>Your place in games</b><span>So a game starts where you left it.</span></div>
@@ -420,8 +421,7 @@
     <button class="linkish">Read the whole Cookies page</button>
   </section>
   <section id="needcookies" class="sheet glass-heavy" role="dialog" aria-labelledby="nk">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="nk">Playing needs cookies</h2>
+    <div class="hd"><h2 id="nk">Playing needs cookies</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p>To play, you sign in, and that saves a few small things in your browser. You said Not now before, so we're asking again.</p>
     <button class="main solid">I agree, let me sign in</button>
     <button class="linkish" onclick="location.hash='keep.again'">What we keep</button>
@@ -429,7 +429,7 @@
   </section>
 
   <section id="code" class="sheet glass-heavy" role="dialog" aria-labelledby="cd">
-    <h2 id="cd">Type the code we texted you</h2>
+    <div class="hd"><h2 id="cd">Type the code we texted you</h2></div>
     <p>We sent 6 numbers to +1 (555) 201-0142.</p>
     <div class="boxes b4 pf"><span>4</span><span>8</span><span>1</span><span>9</span><span class="cur"></span><span></span></div>
     <div class="boxes b6"><span>4</span><span>8</span><span>1</span><span>9</span><span>2</span><span>7</span></div>
@@ -445,7 +445,7 @@
   </section>
 
   <section id="name" class="sheet glass-heavy" role="dialog" aria-labelledby="nm">
-    <h2 id="nm">What should friends call you?</h2>
+    <div class="hd"><h2 id="nm">What should friends call you?</h2></div>
     <div class="row2">
       <label>Your name<span class="field pf"><span class="v-full">Dana</span><span class="v-blank">Your name</span></span></label>
       <label>Your member address<span class="field addr"><span class="cc">ruken.io/@</span><span class="v-full">dana</span><span class="v-blank">pick one</span><span class="v-bad">dana!!</span><span class="v-picked">dana.plays<i data-icon="check" class="okc"></i></span></span>
@@ -458,7 +458,7 @@
   </section>
 
   <section id="about" class="sheet glass-heavy" role="dialog" aria-labelledby="ab">
-    <h2 id="ab">About you</h2>
+    <div class="hd"><h2 id="ab">About you</h2></div>
     <p>We guessed where you live from your phone number. Fix it if it's wrong.</p>
     <div class="row2 place">
       <label>Country<span class="field dd cf"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span><i data-icon="down"></i>
@@ -474,7 +474,7 @@
   </section>
 
   <section id="parent" class="sheet glass-heavy" role="dialog" aria-labelledby="pa">
-    <h2 id="pa">Ask a parent</h2>
+    <div class="hd"><h2 id="pa">Ask a parent</h2></div>
     <p>You're under 18. Before Ruken learns which games you like, a parent says yes. We text them one link.</p>
     <label>Your parent's phone<span class="field ph pf"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-7731</span><span class="v-blank">Your parent's phone number</span><span class="v-bad">(555) 201</span><span class="v-own">(555) 201-0142</span></span>
       <span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span><span class="ferr e-own">That's your own number. Type your parent's phone number.</span></label>
@@ -492,8 +492,7 @@
     <div class="two"><button class="plain glass">Send it again</button><button class="plain glass" onclick="location.hash='parent'">Change number</button></div>
   </section>
   <section id="parentask" class="sheet glass-heavy mid" role="dialog" aria-labelledby="pq">
-    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
-    <span class="from"><b>Ruken</b> · the link we texted you</span>
+    <div class="hd"><span class="from"><b>Ruken</b> · the link we sent</span><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button></div>
     <h2 id="pq"><span class="v-ask">Can Ruken learn which games Dana likes?</span><span class="v-gone">This link doesn't work anymore</span></h2>
     <p class="v-ask">Dana is 16 and asked you. Ruken is a place to watch short game clips and play small games in the browser.</p>
     <p class="v-gone">Dana may have sent you a newer link, deleted their account or turned 18. You can close this page.</p>
@@ -508,15 +507,14 @@
     <p class="note v-ask">You can change your answer any time with this same link.</p>
   </section>
   <section id="parentdone" class="sheet glass-heavy mid" role="dialog" aria-labelledby="pd">
-    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
+    <div class="hd"><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button></div>
     <span class="big"><i data-icon="check"></i></span>
     <h2 id="pd" class="center"><span class="v-yes">Thanks, you said yes</span><span class="v-no">Thanks, you said no</span></h2>
     <p class="center"><span class="v-yes">We told Dana. Their feed starts learning what they like.</span><span class="v-no">We told Dana. They can still watch and play, and see the same games as everyone.</span> You can close this page. To change your answer, open the same link again.</p>
   </section>
 
   <section id="forgot" class="sheet glass-heavy" role="dialog" aria-labelledby="fg">
-    <button class="x" aria-label="Back to sign in" onclick="location.hash='signin'"><i data-icon="back"></i></button>
-    <h2 id="fg">Forgot your password?</h2>
+    <div class="hd"><button class="x" aria-label="Back to sign in" onclick="location.hash='signin'"><i data-icon="back"></i></button><h2 id="fg">Forgot your password?</h2></div>
     <p>We'll text a code to your phone, then you pick a new password.</p>
     <label>Phone number<span class="field ph pf"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span></span>
       <span class="ferr e-nophone">No account uses this number yet. Check it, or make an account.</span></label>
@@ -527,8 +525,7 @@
     <button class="linkish" onclick="location.hash='signin'">Back to sign in</button>
   </section>
   <section id="newpw" class="sheet glass-heavy" role="dialog" aria-labelledby="np">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="np">Pick a new password</h2>
+    <div class="hd"><h2 id="np">Pick a new password</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p>We sent 6 numbers to +1 (555) 201-0142. Type them here.</p>
     <div class="boxes b6"><span>4</span><span>8</span><span>1</span><span>9</span><span>2</span><span>6</span></div>
     <div class="boxes b0"><span class="cur"></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -543,9 +540,7 @@
   </section>
 
   <section id="nocountry" class="sheet glass-heavy" role="dialog" aria-labelledby="nc">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <span class="big v-told"><i data-icon="check"></i></span>
-    <h2 id="nc"><span class="v-ask">Ruken isn't open in your country yet</span><span class="v-told">We'll tell you</span></h2>
+    <div class="hd"><span class="big v-told"><i data-icon="check"></i></span><h2 id="nc"><span class="v-ask">Ruken isn't open in your country yet</span><span class="v-told">We'll tell you</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p><span class="v-ask">We can't make accounts there for now, so you can't play yet. You can still watch every clip.</span><span class="v-told">We'll send one text to +1 (555) 201-0142 when Ruken opens in your country. Until then, you can still watch every clip.</span></p>
     <button class="main solid v-ask" onclick="location.hash='nocountry.told'">Tell me when</button>
     <button class="plain glass v-ask">Back to the clips</button>
@@ -553,14 +548,12 @@
     <button class="linkish v-ask" onclick="location.hash='signup'">Wrong number? Change it</button>
   </section>
   <section id="young" class="sheet glass-heavy" role="dialog" aria-labelledby="yg">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="yg">You need to be 13 to make an account</h2>
+    <div class="hd"><h2 id="yg">You need to be 13 to make an account</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p>Sorry, Ruken accounts are for people 13 and older. You can still watch every clip.</p>
     <button class="main solid">Back to the clips</button>
   </section>
   <section id="lang" class="sheet glass-heavy" role="dialog" aria-labelledby="lg">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="lg"><i data-icon="globe"></i><span class="l-en">Language</span><span class="l-es">Idioma</span></h2>
+    <div class="hd"><h2 id="lg"><i data-icon="globe"></i><span class="l-en">Language</span><span class="l-es">Idioma</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <span class="field srchf"><i data-icon="search"></i><span class="q0"><span class="l-en">Find a language</span><span class="l-es">Busca un idioma</span></span><span class="q1">port</span><span class="q2">klingon</span></span>
     <div class="langs">
       <button class="en">English<i data-icon="check"></i></button>
