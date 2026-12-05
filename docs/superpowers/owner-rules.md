@@ -134,3 +134,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:26 UTC (card): guides for the top 5 engines help makers get their game in.
 - 2026-12-05 17:27 UTC: the five engine guides (and kit packages) are Unity, Godot, Unreal, GameMaker and Bevy; no Construct or Phaser.
 - 2026-12-05 17:27 UTC (card): the machine check stops a game from being sent only for real problems (it won't start, unsafe code); smaller notes are warnings.
+- 2026-12-05 17:27 UTC (card): going back to an old version needs no check; it goes live at once.
