@@ -71,3 +71,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 07:47 UTC: split the screens page by topic; each topic is its own mockup page.
 - 2026-12-05 08:42 UTC (card): a game's subscription is a season pass bought once that never renews, as in V1 (not a monthly club).
 - 2026-12-05 08:55 UTC: no refunds for extras or season passes; refunds only for the app itself (Ruken membership).
+- 2026-12-05 09:05 UTC: redo Join Ruken in our palette; players pay through Coinflow (its checkout inside our page, like Stripe), not our own card form.
