@@ -125,6 +125,37 @@
     .langs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button { min-height: 42px; }
   }
   @media (max-width: 600px) and (orientation: portrait) { .pn { padding: 20px 18px 24px; } .pn h3 { font-size: 1.5rem; } }
+  /* Slice 5 (owner 19:23 UTC 12-05): Your games library and Your feed. The page opens with Keep playing; Wishlist,
+     Bought and Your feed are rows that open their own page. #one #played #wishlist #bought #feedme (.fresh) */
+  .kp h2 { margin-top: 0; } .kp { display: flex; flex-direction: column; gap: 10px; }
+  .kprow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kc { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 0 0 1px rgb(255 255 255 / .16); }
+  .kc .clip { position: absolute; inset: 0; } .kc .in { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 10px 12px; border-radius: 14px; display: flex; align-items: center; gap: 8px; }
+  .kc b { display: block; font: 600 1rem/1.15 var(--font-text); } .kc small { font: 400 .85rem/1.2 var(--font-text); color: #e7f1ec; } .kc .in div { flex: 1; min-width: 0; }
+  .kc .cont { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-pay); flex: none; }
+  .lib { border-radius: 22px; padding: 6px; display: flex; flex-direction: column; }
+  .sp { display: none; position: fixed; inset: 0; z-index: 7; overflow: auto; background: radial-gradient(ellipse at 50% 0%, var(--felt-raised), var(--felt-deep) 70%); }
+  body.played #sp-played, body.wishlist #sp-wish, body.bought #sp-bought, body.feedme #sp-feed { display: block; }
+  .sp .in2 { width: min(640px, 100% - 32px); margin: 0 auto; padding: 24px 0 60px; display: flex; flex-direction: column; gap: 14px; }
+  .sp .hd { display: flex; align-items: center; gap: 12px; } .sp .hd h1 { font-size: 2rem; }
+  .sp .bk { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  .gl { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 18px; background: rgb(255 255 255 / .06); }
+  .gl .th { position: relative; width: 112px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; flex: none; } .gl .th .clip { position: absolute; inset: 0; }
+  .gl div { flex: 1; min-width: 0; } .gl b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .gl small { display: block; margin-top: 4px; font: 400 .92rem/1.3 var(--font-text); color: var(--sage); }
+  .gl button { min-height: 48px; padding: 0 16px; border-radius: 14px; font: 600 1rem/1 var(--font-text); display: flex; align-items: center; gap: 8px; flex: none; background: var(--felt-raised); }
+  .gl .solid { background: var(--glass-pay); }
+  .tag { display: inline-block; margin-top: 6px; padding: 4px 8px; border-radius: 8px; background: rgb(124 196 255 / .18); color: var(--pay-light); font: 600 .8rem/1 var(--font-text); }
+  .sp .note { font: 400 .95rem/1.4 var(--font-text); color: var(--sage); }
+  .chips2 { display: flex; flex-wrap: wrap; gap: 8px; } .chips2 span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 22px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); }
+  .chips2 span i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); } .chips2 .icon { width: 16px; height: 16px; }
+  .sp h3 { font: 600 1.15rem/1.2 var(--font-text); margin-top: 8px; }
+  .swrow { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: rgb(255 255 255 / .06); font: 600 1.05rem/1.3 var(--font-text); }
+  .swrow span { flex: 1; } .swrow small { display: block; margin-top: 4px; font: 400 .9rem/1.3 var(--font-text); color: var(--sage); }
+  .sw2 { width: 56px; height: 32px; border-radius: 16px; background: #2e9e6e; position: relative; flex: none; } .sw2::after { content: ""; position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+  .startover { min-height: 56px; border-radius: 18px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); }
+  .freshnote { display: none; } body.fresh .freshnote { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 18px; background: #1f6b4f; font: 600 1rem/1.3 var(--font-text); } body.fresh .learned { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .gl .th { width: 84px; } .gl button { padding: 0 12px; } .kc b { font-size: .9rem; } .kc .cont { width: 38px; height: 38px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .kp { grid-column: 2; grid-row: 1; } .seg { grid-row: 2 !important; } .grid { grid-row: 3 / span 6 !important; } .kprow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sp .in2 { width: calc(100% - 32px); padding-top: 14px; } .gl .th { width: 96px; } }
 </style>
 </head>
 <body class="one">
@@ -136,6 +167,19 @@
     </div>
     <nav class="top2 glass" aria-label="You"><button class="on">Games</button><button>Account</button></nav>
     <button class="mygames glass"><i data-icon="play"></i>My games</button>
+    <section class="kp">
+      <h2>Keep playing</h2>
+      <div class="kprow">
+        <button class="kc"><div class="clip" data-scene="mossWide"></div><span class="in glass"><div><b>Moss Runner</b><small>Played 2 hours</small></div><span class="cont"><i data-icon="play"></i></span></span></button>
+        <button class="kc"><div class="clip" data-scene="tavern"></div><span class="in glass"><div><b>Tiny Tavern</b><small>Played 40 minutes</small></div><span class="cont"><i data-icon="play"></i></span></span></button>
+      </div>
+      <div class="lib glass">
+        <button class="row" onclick="location.hash='played'"><b>Everything you played</b><span class="val">7 games</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='wishlist'"><b>Your wishlist</b><span class="val">3 games</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='bought'"><b>Extras and passes you own</b><span class="val">2</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='feedme'"><b>Your feed</b><span class="val">What it learned</span><i data-icon="next" class="chev"></i></button>
+      </div>
+    </section>
     <nav class="seg glass" aria-label="Your games">
       <button class="on">Saved</button><button>Liked</button><button>Reposts</button><button>Sent</button>
     </nav>
@@ -194,6 +238,31 @@
   <section class="pn" id="pdel" role="dialog" aria-labelledby="h1d"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1d">Delete your account?</h3>
     <p>We wait 14 days before deleting it. Sign in before then and nothing is lost. After that, your saves, reviews, talks and anything you bought are gone for good.</p>
     <button class="go red">Delete my account</button><button class="plain">Keep my account</button></section>
+  <section class="sp" id="sp-played" aria-label="Everything you played"><div class="in2"><div class="hd"><button class="bk" aria-label="Back" onclick="location.hash='one'"><i data-icon="back"></i></button><h1>Everything you played</h1></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><div><b>Moss Runner</b><small>2 hours · today</small></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><div><b>Tiny Tavern</b><small>40 minutes · yesterday</small></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="neon"></span></span><div><b>Neon Drift</b><small>3 hours · last week</small></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><div><b>Coin Hill</b><small>15 minutes · 2 weeks ago</small></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><div><b>Frog Inn</b><small>5 minutes · last month</small></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+    <p class="note">Only you see this list.</p></div></section>
+  <section class="sp" id="sp-wish" aria-label="Your wishlist"><div class="in2"><div class="hd"><button class="bk" aria-label="Back" onclick="location.hash='one'"><i data-icon="back"></i></button><h1>Your wishlist</h1></div>
+    <p class="note">We'll tell you in your inbox the day each one comes out.</p>
+    <div class="gl"><span class="th"><span class="clip" data-scene="neon"></span></span><div><b>Night Lap</b><small>Out 30 January</small><span class="tag">Coming soon</span></div><button class="">Remove</button></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><div><b>Frog Inn 2</b><small>Out in spring</small><span class="tag">Coming soon</span></div><button class="">Remove</button></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><div><b>Leaf Jump</b><small>Came out today!</small><span class="tag">Out now</span></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+  </div></section>
+  <section class="sp" id="sp-bought" aria-label="Extras and passes you own"><div class="in2"><div class="hd"><button class="bk" aria-label="Back" onclick="location.hash='one'"><i data-icon="back"></i></button><h1>What you own</h1></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><div><b>Moss Pass</b><small>Moss Runner · bought 2 November</small><span class="tag">Season pass</span></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+    <div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><div><b>The Cellar</b><small>Tiny Tavern · bought 14 October</small><span class="tag">Extra</span></div><button class="solid"><i data-icon="play"></i>Play</button></div>
+    <p class="note">These are yours on every phone and computer you sign in on.</p></div></section>
+  <section class="sp" id="sp-feed" aria-label="Your feed"><div class="in2"><div class="hd"><button class="bk" aria-label="Back" onclick="location.hash='one'"><i data-icon="back"></i></button><h1>Your feed</h1></div>
+    <p class="note">Your feed learns from what you watch, play and tap. Take anything away and it stops.</p>
+    <div class="freshnote" role="status"><i data-icon="check"></i>Done. Your feed starts fresh, like the first day.</div>
+    <div class="learned"><h3>More of</h3><div class="chips2"><span>Jumping games<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Cute<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Pixel Fern<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Short games<i aria-label="Remove"><i data-icon="close"></i></i></span></div>
+    <h3>Less of</h3><div class="chips2"><span>Racing<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Scary<i aria-label="Remove"><i data-icon="close"></i></i></span></div></div>
+    <div class="swrow"><span>Learn from what I watch<small>Off: everyone's Fresh games, nothing about you</small></span><i class="sw2"></i></div>
+    <button class="startover">Start my feed fresh</button>
+    <button class="startover" style="background:none;color:var(--pay-light)">How the feed works</button></div></section>
 </main>
 <script>const v = () => { document.body.className = (location.hash || '#one').slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
