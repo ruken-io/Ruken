@@ -305,6 +305,9 @@
   /* Phone typing: the language chip and title step aside so the main button is never cut by the keyboard. */
   @media (max-width: 600px) and (orientation: portrait) { body.keys .sheet :is(.ln, .x) { display: none !important; } body.keys .sheet h2 { margin-top: 0 !important; } body.keys .sheet :is(h1, h2, h3, .two, p:not(.sbad)) { display: none !important; }
     body.keys .sheet { bottom: 206px !important; max-height: calc(100vh - 214px) !important; } body.keys.abc .sheet { bottom: 310px !important; max-height: calc(100vh - 318px) !important; } }
+  /* The language button sits in the flow above the title, so it can never cover it (owner 21:07 UTC 12-05). */
+  .sheet:not(.mid) .ln { position: static !important; align-self: flex-start; margin: 0 0 -4px; }
+  .sheet:not(.mid) h2, :is(#signin, #signup, #consent):not(.mid) h2 { margin-top: 0 !important; }
 </style>
 </head>
 <body class="signin">
