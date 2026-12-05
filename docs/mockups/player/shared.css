@@ -179,7 +179,7 @@ body.report #report, body.reported #reported { display: flex; }
 .rpanel .go { min-height: 64px; border-radius: 30px; corner-shape: squircle; background: var(--pay); color: #fff; font: 600 1.25rem/1 var(--font-text); }
 .rpanel.done { align-items: center; text-align: center; }
 /* Fable pass 10:0x UTC 12-05: the main button stays on screen however long the panel is. */
-.rpanel > .go { position: sticky; bottom: -28px; flex: none; box-shadow: 0 -16px 0 var(--felt), 0 12px 0 var(--felt); }
+.rpanel > .go { position: sticky; bottom: -28px; flex: none; box-shadow: 0 -14px 0 var(--felt), 0 12px 0 var(--felt); }
 .rpanel.done .big { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); }
 .rpanel.done .big .icon { width: 44px; height: 44px; }
 .rpanel.done h2 { padding: 0; justify-content: center; }
