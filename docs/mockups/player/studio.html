@@ -423,6 +423,16 @@
   body.undoq .tdim, body.closeq .tdim { display: block; } body.undoq #undoq, body.closeq #closeq { display: flex; } body.undoq #s-history, body.closeq #s-r-talks { display: block; }
   body.sharesyes #s-sharesyes { display: block; }
   .heldnote { display: none !important; } body.held .heldnote { display: flex !important; } body.held .launch h2 { color: #ffb4ae; }
+  /* Test clips (V1 learned feed 6.4, plan slice 4): up to 5 clip pairs; the feed tries each; a plain note, never a
+     number, says which one isn't working. #clips */
+  body.clips #s-clips { display: block; }
+  .cp2 { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .08); }
+  .cp2:first-of-type { border-top: 0; }
+  .cp2 .t9 { width: 44px; aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; position: relative; } .cp2 .t16 { width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; position: relative; }
+  .cp2 .clip { position: absolute; inset: 0; } .cp2 b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .cp2 small { display: block; margin-top: 6px; }
+  .cp2 .acts { display: flex; gap: 8px; } .cp2 .acts button { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); font: 600 .95rem/1 var(--font-text); }
+  .tip { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgb(255 210 63 / .12); color: #ffe58a; font: 600 .98rem/1.35 var(--font-text); }
+  @media (max-width: 600px) and (orientation: portrait) { .cp2 { grid-template-columns: auto auto minmax(0, 1fr); } .cp2 .acts { grid-column: 1 / -1; } .cp2 .t16 { width: 84px; } }
 </style>
 </head>
 <body class="games">
@@ -678,7 +688,7 @@
       <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg">Change</button></div>
       <div class="post has1"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg">Change</button></div></div>
     <div class="card"><h2>About this game</h2><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</div><span class="quiet">412 of 1,000 letters</span></div>
-    <div class="card"><div class="row2"><h2>Clips and pictures</h2><button class="plain">Change</button></div>
+    <div class="card"><div class="row2"><h2>Clips and pictures</h2><button class="plain" onclick="location.hash='clips'">Change</button></div>
       <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div></div>
     <div class="card"><h2>Good to know</h2><div class="facts"><button class="fact"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact"><small>Players</small><b>Just you</b></button><button class="fact"><small>Words in</small><b>English, Spanish</b></button><button class="fact"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><button class="fact"><small>Out since</small><b>November 2026</b></button></div></div>
     <button class="main solid sticky">Send changes for a check</button>
@@ -739,6 +749,20 @@
 </section>
 
 <!-- Room: Achievements -->
+<section class="scr" id="s-clips">
+  <header class="top"><button class="round" aria-label="Back to the game page"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="head"><h1>Clips</h1><button class="main solid"><i data-icon="plus"></i>Add another clip</button></div>
+    <p class="lede">The feed takes turns with your clips and shows each one to new players. Each clip comes in two shapes: upright for phones, wide for computers. You can have up to 5.</p>
+    <div class="card">
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="mossWide"></span></span><span><b>Clip 1: the coin jump</b><span class="state live">In the feed</span></span><span class="acts"><button>Change</button><button>Remove</button></span></div>
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="tavern"></span></span><span class="t16"><span class="clip" data-scene="tavern"></span></span><span><b>Clip 2: the frog pond</b><span class="state live">In the feed</span></span><span class="acts"><button>Change</button><button>Remove</button></span>
+        <p class="tip"><i data-icon="info"></i>Lots of people watch this clip but few tap Play. Try another one.</p></div>
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="neon"></span></span><span class="t16"><span class="clip" data-scene="neon"></span></span><span><b>Clip 3: night level</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button>Change</button><button>Remove</button></span></div>
+    </div>
+    <p class="lede">Your game always keeps at least one clip.</p>
+  </div>
+</section>
 <section class="scr" id="s-r-ach">
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
