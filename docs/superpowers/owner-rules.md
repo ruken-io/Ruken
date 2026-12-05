@@ -76,3 +76,7 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 09:14 UTC: keep Coinflow's crypto options; Pay shows Pay with crypto beside Apple Pay and Google Pay.
 - 2026-12-05 09:17 UTC: add Quarterly to the membership plans, greyed out like Yearly until paid plans start.
 - 2026-12-05 09:25 UTC: the crypto button needs no "Digital money, like Bitcoin" line; it just says Pay with crypto.
+- 2026-12-05 09:29 UTC: no "Video 1 of 2" label on the game page clip.
+- 2026-12-05 09:30 UTC: game page pictures and videos are a scrolling carousel; no empty space under them.
+- 2026-12-05 09:32 UTC: Like and Save are for the feed, not the game page.
+- 2026-12-05 09:33 UTC: Repost can go on the game page; a game reposted without a feed clip needs its own plain repost card.
