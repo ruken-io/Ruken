@@ -114,6 +114,9 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-05 07:16 UTC, owner: the feed shows when a game can be playtested.
 - 2026-12-05 07:34 UTC, owner: that sign is just the gamepad icon as a badge next to the game name.
 - 2026-12-05 07:38 UTC, owner: a talk opens into its thread: the first post, the replies in order (the maker's stand out), Like and Reply, and a reply box.
+- 2026-12-05 07:40 UTC, owner: the game page's unmute button is a solid colour tuned to the game's palette (the one exception to glass over the clip); the game's subpages use the game's palette.
+- 2026-12-05 07:42 UTC, owner: replies to talk comments must look clearly attached to what they answer; Report is added throughout the app (new feature).
+- 2026-12-05 07:47 UTC, owner: game page thumbnails mark screenshots apart from videos; the game page gets a store (DLC and subscriptions, new); the V1 plan comes back in full (everything V1 said it would build), mocked up before it is built; the screens page is split into one page per topic.
 - 2026-12-05 07:16 UTC, owner: a game page that the maker has not changed uses Ruken's default palette.
 - 2026-12-05 07:16 UTC, owner: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
 - 2026-12-05 07:16 UTC: Ruken's own colours already come from Wada's book (Deep Slate Green, Dusky Green, Black, Blue, Glaucous Green, Scarlet); the light blue changes from #7cc4ff to Pale King's Blue #a7d4e4 to stay in it.
