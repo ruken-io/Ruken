@@ -160,3 +160,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 19:41 UTC (card) and 19:42 UTC: gamepad = the same screens made gamepad friendly (focus ring, button hints), no separate TV mode, because phones and tablets need gamepad support too.
 - 2026-12-05 19:44 UTC: not every country has states: the second place field follows the country (State, Province and so on) and is left out where a country has none.
 - 2026-12-05 19:45 UTC: country, state and birthday are drop-down lists (our own, with search), as is standard.
+- 2026-12-05 19:46 UTC: it's "member address" (ruken.io/@name), not "friend address".

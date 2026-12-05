@@ -281,7 +281,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Sign up with phone, password and birth date; under-13s refused (texts not email; V2 22:17) | 3 | Drawn: sheets `#signup` |
 | Sign in; forgot password by text (texts not email) | 3 | Drawn: sheets `#signin`; the reset screens need drawing |
 | The text code screen (texts not email) | 3 | Drawn: sheets `#code #code.wrong` |
-| "What should friends call you?" after the code (name and friend address) | 3 | Drawn: sheets `#name` |
+| "What should friends call you?" after the code (name and member address) | 3 | Drawn: sheets `#name` |
 | About you: birthday kept, country and state filled in (online servers and player place) | 3 | Drawn: sheets `#about` |
 | Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent` |
 | A parent's yes by texted link for under-18s (learned feed I) | 3 | Drawn: sheets `#parent #parentsent` |
