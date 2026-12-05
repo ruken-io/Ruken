@@ -163,3 +163,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 19:46 UTC: it's "member address" (ruken.io/@name), not "friend address".
 - 2026-12-05 19:48 UTC: gamepad hints never print A/B/X/Y (pads differ); show buttons by place (bottom, right, left, top, shoulders), best effort.
 - 2026-12-05 19:49 UTC: mockups go one page at a time; get "Getting in" perfect before moving to the next page.
+- 2026-12-05 20:36 UTC: screens go on the gallery page of the app page they live on (You page items on You, inbox items on Inbox), even when another flow leads to them.
