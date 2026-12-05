@@ -103,6 +103,9 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-05 00:14 to 00:15 UTC, owner: **on a solid panel or page the main button is solid blue, not glass.** Glass is kept for controls floating over a clip or a game. It has the same squircle corner as every other main button.
 - 2026-12-05 00:18 UTC, owner: **squircle corners on everything that has a corner**, not only buttons and panels.
 - 2026-12-05 00:20 UTC, owner: **Play card: the maker sits right under the game name**, then a gap before the rest, the same gap the game page uses. The link reads "Back to game page".
+- 2026-12-05 00:33 UTC, owner: **a game not out yet shows its own release date** on its game page (over Wishlist and in the numbers), not "Comes out when Ruken opens". The feed clip shows only Wishlist: no Playtest badge and no date. Everything about playtesting lives on the game page, following V1's flow.
+- 2026-12-05 00:34 UTC, owner: **Ruken gets a loading screen**: the wordmark on Ruken green with one bar while the app opens; a game getting ready shows its blurred clip, name, maker and the bar.
+- 2026-12-05 00:36 UTC, owner: **the game page is a bento grid**: each part is its own tile, sized by how much it matters. **Badges become achievements**: what you can earn, which you have, and how many players have each.
 - 2026-12-04 22:06 UTC, owner: "do this in the new claude project, that'll be our 2nd task after setup". The mockups of the redesigned player screens are made in the new Claude project, as its second task, right after setup (roadmap, section 12). This spec records the screens' structure; the mockups settle their look.
 ## 4. Data
 - Kept: the Neon Postgres database, its data, and the prisma/ schema and migrations, copied into the new repo unchanged (section 0).
@@ -247,7 +250,8 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
 - [ ] Cookie consent notice and gating (ported)
 - [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; the R tab on the edge opens the Play card (section 3, 23:38 UTC to 00:20 UTC); the tab drags along either edge
-- [ ] Game page (Steam-style, section 3 00:02 UTC): opens from the Play card and from tapping the clip in the feed
+- [ ] Game page as a bento grid (section 3, 00:02 and 00:36 UTC): opens from the Play card and from tapping the clip in the feed; achievements tile
+- [ ] Loading screens: Ruken opening, and a game getting ready
 - [ ] Membership at $0 with its payment flow, as V1's /join (section 3, 00:10 UTC): Join, our own Pay screen, You're a member
 - [ ] Play asks a signed-out person to sign in, then goes straight on to the game
 - [ ] Password reset by text
@@ -272,7 +276,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Send a game to a friend; Your turn tab, with Remove confirmed by the server
 - [ ] Sideways swipe between tabs; equal-size top bar items
 - [ ] You page: saved, liked and sent games
-- [ ] Wishlist, as V1: a game not out yet shows Wishlist in place of Play, on the feed and its game page
+- [ ] Wishlist, as V1: a game not out yet shows Wishlist in place of Play on the feed and its game page; its release date shows on the game page only
 - [ ] Reviews: write one, the glance in the Play card, the full list with star bars, sorting and Helpful votes on the game page (what a review holds and who may write one is still the owner's to pick)
 
 **Slice 6: Launch**
