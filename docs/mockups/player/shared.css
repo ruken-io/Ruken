@@ -204,6 +204,7 @@ body.report #report, body.reported #reported { display: flex; }
   .rpanel.done .big { width: 60px; height: 60px; }
 }
 
-/* Verified ticks (owner 16:54 UTC 12-05): earned through a check, never bought. Maker = blue seal, business = blue square. */
+/* Verified ticks (owner 16:54 UTC 12-05): earned through a check, never bought. Maker = blue seal; studio (a registered company) = lilac square (owner 17:02 UTC). Both Wada colours. */
 .vb { display: inline-grid; place-items: center; vertical-align: middle; } .vb .icon { width: .8em; height: .8em; filter: none !important; }
 .vb .vfill { fill: var(--pay-light); stroke: var(--pay-light); } .vb .vtick { stroke: var(--felt-deep, #0b2421); stroke-width: 2.6; }
+.vb.studio .vfill { fill: #b984af; stroke: #b984af; } /* Lilac, Wada */

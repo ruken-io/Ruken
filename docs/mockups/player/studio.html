@@ -12,7 +12,7 @@
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
      #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
-     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz .vsent); add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent); add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -333,9 +333,26 @@
   .steps .plain { min-height: 48px; padding: 0 16px; background: var(--felt); }
   .bz { display: none; } body.biz .bz { display: grid; } body.biz .sm { display: none; } body.biz .vmaker { box-shadow: none; } body.biz .vmaker b::after { content: none; } body.biz .vbiz { box-shadow: inset 0 0 0 3px var(--pay-light); } body.biz .vbiz b::after { content: " ✓"; color: var(--pay-light); }
   .vsentnote { display: none !important; } body.vsent .vsentnote { display: flex !important; } body.vsent .sticky, body.vsent .choices, body.vsent .steps { display: none; }
-  .choice b .vb { font-size: 1.1em; }
+  .choice b .vb { font-size: 1.1em; display: inline-block; } .choice b { display: block; }
   @media (max-width: 600px) and (orientation: portrait) { .askrow { grid-template-columns: 44px minmax(0, 1fr); } .askrow .plain { grid-column: 1 / -1; } .steps p { grid-template-columns: 26px minmax(0, 1fr); } .steps p .plain { grid-column: 2; justify-self: start; } .vcard { grid-template-columns: auto minmax(0, 1fr); } .vcard .link { grid-column: 2; } }
   .addr { font: 400 1.05rem/1.4 var(--font-text); color: var(--sage); } .addr b { color: var(--chalk); font-weight: 600; } .addr .free { color: #a8eab3; font-weight: 600; margin-left: 6px; }
+
+  /* Numbers, fleshed out (owner 17:01 UTC 12-05): ranges, funnel, clips, coming back, devices, places, money. */
+  .col.wide { width: min(1100px, 100% - 32px); }
+  .range { display: flex; gap: 8px; flex-wrap: wrap; } .range button { min-height: 48px; padding: 0 18px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); color: var(--sage); } .range .on { background: var(--chalk); color: var(--felt); }
+  .stats.six { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stat b { font-size: 1.7rem; } .stat span.flat { color: var(--sage); }
+  .ncards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .hbars { display: grid; gap: 12px; }
+  .hb { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font: 400 1rem/1.2 var(--font-text); }
+  .hb i { height: 14px; width: max(var(--w), 1%); border-radius: 2px 4px 4px 2px; background: var(--pay-light); }
+  .hb b { font: 600 1rem/1 var(--font-text); text-align: right; } .hb small { grid-column: 2 / -1; color: var(--sage); font: 400 .9rem/1.2 var(--font-text); }
+  .cliprow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; } .cliprow .clipbox.up { width: 44px; aspect-ratio: 9 / 16; } .cliprow .clipbox.wd { width: 64px; aspect-ratio: 16 / 9; }
+  .cliprow b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .cliprow small { display: block; margin-top: 4px; color: var(--sage); font: 400 .95rem/1.3 var(--font-text); }
+  .best { padding: 3px 8px; border-radius: 8px; background: rgb(124 220 140 / .18); color: #a8eab3; font: 600 .8rem/1 var(--font-text); }
+  code { font: 500 .92em/1 ui-monospace, monospace; }
+  @media (max-width: 1100px) { .stats.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (orientation: portrait) { .ncards { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) and (orientation: portrait) { .stats.six { grid-template-columns: 1fr 1fr; } .stats.six .stat:last-child { grid-column: auto; } .hb { grid-template-columns: 7.5em minmax(0, 1fr) auto; } }
 </style>
 </head>
 <body class="games">
@@ -670,17 +687,47 @@
 
 <!-- Room: Numbers -->
 <section class="scr" id="s-r-numbers">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
-  <div class="col">
-    <div class="rhd"><h1>Numbers</h1><p class="lede has1">The last 7 days.</p></div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later has1">Get a spreadsheet</button></header>
+  <div class="col wide">
+    <div class="rhd"><h1>Numbers</h1></div>
     <div class="empty none1"><span class="big"><i data-icon="games"></i></span><h2>No numbers yet</h2><p class="lede">Once people play Moss Runner, you'll see how many played and where they found it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
-    <div class="stats has1"><div class="stat"><small>People played</small><b>1,240</b><span>+18% on last week</span></div><div class="stat"><small>Time played</small><b>310 hours</b><span>+9%</span></div><div class="stat"><small>New wishlists</small><b>86</b><span>+4%</span></div></div>
+    <div class="range has1" role="tablist"><button class="on">7 days</button><button>28 days</button><button>12 months</button><button>Since it came out</button></div>
+    <div class="stats six has1">
+      <div class="stat"><small>People played</small><b>1,240</b><span>+18% on last week</span></div>
+      <div class="stat"><small>New players</small><b>812</b><span>+22%</span></div>
+      <div class="stat"><small>Came back</small><b>428</b><span class="flat">35% of players</span></div>
+      <div class="stat"><small>Time per player</small><b>15 min</b><span>+2 min</span></div>
+      <div class="stat"><small>New wishlists</small><b>86</b><span>+4%</span></div>
+      <div class="stat"><small>You earned</small><b>$214.60</b><span>+31%</span></div>
+    </div>
     <div class="card chart has1"><h2>People played each day</h2>
-      <div class="bars7"><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
-      <div class="bars7lab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
-    <div class="card has1"><h2>Where they came from</h2>
-      <div class="facts"><div class="fact"><small>The feed</small><b>71%</b></div><div class="fact"><small>Your page</small><b>14%</b></div><div class="fact"><small>Sent by a friend</small><b>11%</b></div><div class="fact"><small>Search</small><b>4%</b></div></div></div>
+      <div class="bars7"><i style="--h:52%" title="Mon: 142"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
+      <div class="bars7lab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <p class="quiet">Saturday was your best day: 251 people.</p></div>
+    <div class="ncards has1">
+    <div class="card"><h2>From the feed to playing</h2><p class="quiet">How many people got to each step.</p>
+      <div class="hbars"><div class="hb"><span>Saw a clip</span><i style="--w:100%"></i><b>18,400</b></div><div class="hb"><span>Watched 3 seconds</span><i style="--w:54%"></i><b>9,900</b></div><div class="hb"><span>Tapped Play</span><i style="--w:9%"></i><b>1,610</b><small>16% of watchers</small></div><div class="hb"><span>Played 5 minutes</span><i style="--w:6%"></i><b>1,050</b><small>65% of those who tapped</small></div></div></div>
+    <div class="card"><h2>Your clips</h2><p class="quiet">Which clip gets people to tap Play.</p>
+      <div class="cliprow"><span class="clipbox up"><div class="clip" data-scene="moss"></div></span><span><b>Coin jumps <span class="best">Best</span></b><small>Shown 8,200 times · 12% tapped Play</small></span></div>
+      <div class="cliprow"><span class="clipbox up"><div class="clip" data-scene="moss"></div></span><span><b>The frog pond</b><small>Shown 6,100 times · 8% tapped Play</small></span></div>
+      <div class="cliprow"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div></span><span><b>Level 1 run</b><small>Shown 4,100 times · 5% tapped Play</small></span></div></div>
+    <div class="card"><h2>Do they come back?</h2>
+      <div class="hbars"><div class="hb"><span>Next day</span><i style="--w:38%"></i><b>38%</b></div><div class="hb"><span>After a week</span><i style="--w:21%"></i><b>21%</b></div><div class="hb"><span>After a month</span><i style="--w:9%"></i><b>9%</b></div></div>
+      <p class="quiet">Games like Moss Runner: about 30% come back the next day.</p></div>
+    <div class="card"><h2>Where they came from</h2>
+      <div class="hbars"><div class="hb"><span>The feed</span><i style="--w:71%"></i><b>71%</b></div><div class="hb"><span>Your page</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>Sent by a friend</span><i style="--w:11%"></i><b>11%</b></div><div class="hb"><span>Search</span><i style="--w:4%"></i><b>4%</b></div></div></div>
+    <div class="card"><h2>What they played on</h2>
+      <div class="hbars"><div class="hb"><span>Phone</span><i style="--w:64%"></i><b>64%</b></div><div class="hb"><span>Computer</span><i style="--w:27%"></i><b>27%</b></div><div class="hb"><span>Tablet</span><i style="--w:9%"></i><b>9%</b></div></div></div>
+    <div class="card"><h2>Where they live</h2>
+      <div class="hbars"><div class="hb"><span>United States</span><i style="--w:41%"></i><b>41%</b></div><div class="hb"><span>Mexico</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>United Kingdom</span><i style="--w:9%"></i><b>9%</b></div><div class="hb"><span>Brazil</span><i style="--w:7%"></i><b>7%</b></div><div class="hb"><span>Other places</span><i style="--w:29%"></i><b>29%</b></div></div></div>
+    <div class="card"><h2>Money</h2>
+      <div class="hbars"><div class="hb"><span>Moss Pass</span><i style="--w:100%"></i><b>31 sold</b><small>$107.30 to you</small></div><div class="hb"><span>Frog Island</span><i style="--w:71%"></i><b>22 sold</b><small>$40.04 to you</small></div><div class="hb"><span>Night Mode</span><i style="--w:45%"></i><b>14 sold</b><small>$15.96 to you</small></div><div class="hb"><span>Play time from members</span><i style="--w:0%"></i><b></b><small>$51.30 to you</small></div></div>
+      <p class="quiet">You get 70% after card fees and tax. Paid on the 1st of each month.</p></div>
+    <div class="card"><h2>Reviews and achievements</h2>
+      <div class="facts"><div class="fact"><small>Score this week</small><b>4.6 · up from 4.5</b></div><div class="fact"><small>New reviews</small><b>14</b></div><div class="fact"><small>Most earned</small><b>Coin Keeper · 64%</b></div><div class="fact"><small>Rarest</small><b>Moon Jump · 2%</b></div></div></div>
+    </div>
     <div class="card sw has1"><b>Show how many people played it</b><small>Players see "1,240 people played this week" on your game page.</small><i></i></div>
+    <p class="quiet has1">We never show who a player is. Any group under 10 people is left out. The same numbers come from <code>npx ruken numbers</code>.</p>
   </div>
 </section>
 
@@ -845,10 +892,10 @@
 <section class="scr" id="s-verify">
   <header class="top"><button class="round" aria-label="Back to the team"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a studio is really who it says. It's free, and nobody can buy one.</p></div>
+    <div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, and nobody can buy one.</p></div>
     <div class="choices">
       <button class="choice on vmaker"><b><span class="vb"><i data-icon="verified"></i></span> Verified maker</b><span>For a person or a small team making games.</span></button>
-      <button class="choice vbiz"><b><span class="vb"><i data-icon="business"></i></span> Verified business</b><span>For a registered company.</span></button>
+      <button class="choice vbiz"><b><span class="vb studio"><i data-icon="business"></i></span> Verified studio</b><span>For a registered company that makes games.</span></button>
     </div>
     <div class="card steps sm">
       <h2>What we need</h2>
