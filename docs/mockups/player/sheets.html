@@ -311,6 +311,9 @@
   @media (min-width: 601px), (orientation: landscape) { .sheet:not(.mid) .ln { right: 32px; top: 22px; } }
   @media (max-height: 500px) and (orientation: landscape) { .sheet:not(.mid) .ln { right: 22px; top: 12px; } }
   .sheet:not(.mid) h2, :is(#signin, #signup, #consent):not(.mid) h2 { margin-top: 0 !important; }
+  /* With no close button, the title and the language button share one row (owner 21:15 UTC 12-05). */
+  .sheet .hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sheet .hd .ln { position: static !important; flex: none; margin: 0; }
 </style>
 </head>
 <body class="signin">
@@ -396,8 +399,8 @@
   </section>
 
   <section id="consent" class="sheet glass-heavy" role="dialog" aria-labelledby="co">
-    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i><span class="l-en">English</span><span class="l-es">Español</span></button>
-    <h2 id="co"><span class="l-en">Cookies?</span><span class="l-es">¿Cookies?</span></h2>
+    <div class="hd"><h2 id="co"><span class="l-en">Cookies?</span><span class="l-es">¿Cookies?</span></h2>
+    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i><span class="l-en">English</span><span class="l-es">Español</span></button></div>
     <p><span class="l-en">We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</span><span class="l-es">Guardamos unas pocas cosas en tu navegador. Así sigues con tu sesión, puedes jugar y le damos las gracias a quien te envió. No guardamos nada hasta que digas que sí.</span></p>
     <p><span class="l-en">No ads. We never sell your data.</span><span class="l-es">Sin anuncios. Nunca vendemos tus datos.</span></p>
     <div class="two"><button class="main solid"><span class="l-en">I agree</span><span class="l-es">Acepto</span></button><button class="plain glass"><span class="l-en">Not now</span><span class="l-es">Ahora no</span></button></div>
