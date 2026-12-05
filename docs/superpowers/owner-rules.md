@@ -32,3 +32,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 23:38 UTC: Play follows Xbox Game Pass: a small edge tab that opens into a sidebar; the tab can be dragged along the edge or to the other side.
 - 2026-12-04 23:42 UTC: Play tab is just the R, short and more see-through; no logo in the sidebar; sidebar carries Game Pass-style options (sound, full screen, touch buttons, start over, report a problem).
 - 2026-12-04 23:52 UTC (card): apply Fable's Play critique but keep the small see-through R tab: compact green card, Keep playing as the one main action, no X or Leave game.
+- 2026-12-05 00:00 UTC: Play card drops Touch buttons, Like, Save and Share; add Reviews.

@@ -28,7 +28,7 @@
   .paused { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
   .gname { font: 400 1.9rem/1.1 var(--font-display); margin-top: -4px; }
   .go { min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.25rem/1 var(--font-text); background: var(--glass-pay); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
-  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .row button { min-height: 72px; padding: 6px 2px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 600 .9rem/1.1 var(--font-text); background: rgb(255 255 255 / .08); text-shadow: var(--glass-ink); text-align: center; }
   .row .icon { width: 26px; height: 26px; }
   .row .on { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
@@ -36,6 +36,10 @@
   .maker { display: flex; align-items: center; gap: 12px; }
   .maker .follow { margin-left: auto; min-height: 48px; padding: 0 18px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .6); }
   .back { min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.1rem/1 var(--font-text); background: rgb(255 255 255 / .08); }
+  .reviews { min-height: 60px; border-radius: 20px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font: 600 1.1rem/1 var(--font-text); background: rgb(255 255 255 / .08); text-shadow: var(--glass-ink); }
+  .reviews .stars { display: flex; align-items: center; gap: 6px; color: #ffd23f; }
+  .reviews .stars .icon { width: 22px; height: 22px; }
+  .reviews .n { margin-left: auto; color: var(--sage); font-weight: 400; }
   .links { display: flex; justify-content: space-between; padding: 2px 6px; }
   .links button { min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); }
 
@@ -52,9 +56,9 @@
     .card { width: 560px; display: none; padding: 12px 14px; gap: 8px; }
     body.open .card, body.openright .card { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 12px; }
     .paused, .gname, .go, .maker { grid-column: 1; }
-    .row, .back, .links { grid-column: 2; }
+    .row, .reviews, .back, .links { grid-column: 2; }
     .paused { grid-row: 1; } .gname { grid-row: 2; } .go { grid-row: 3; } .maker { grid-row: 4; }
-    .row:nth-of-type(1) { grid-row: 1 / span 2; } .row:nth-of-type(2) { grid-row: 3; } .back { grid-row: 4; } .links { grid-row: 5; }
+    .row { grid-row: 1 / span 2; } .reviews { grid-row: 3; min-height: 44px; font-size: .95rem; } .back { grid-row: 4; } .links { grid-row: 5; }
     .gname { font-size: 1.35rem; }
     .go { min-height: 52px; font-size: 1.1rem; }
     .row button { min-height: 54px; font-size: .75rem; gap: 3px; }
@@ -84,14 +88,9 @@
     <div class="row">
       <button class="on"><i data-icon="sound"></i>Sound on</button>
       <button><i data-icon="full"></i>Full screen</button>
-      <button><i data-icon="pad"></i>Touch buttons</button>
     </div>
     <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
-    <div class="row">
-      <button><i data-icon="heart"></i>Like</button>
-      <button><i data-icon="save"></i>Save</button>
-      <button><i data-icon="share"></i>Share</button>
-    </div>
+    <button class="reviews"><span class="stars"><i data-icon="star" class="fill"></i>4.6</span><span>Reviews</span><span class="n">128</span><i data-icon="next"></i></button>
     <button class="back"><i data-icon="back"></i>Back to clips</button>
     <div class="links"><button>Start over</button><button>Report a problem</button></div>
   </aside>
