@@ -12,7 +12,7 @@
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
      #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
-     #q-line #q-about #q-facts #q-adult #agree; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent) #joinstudio; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -280,7 +280,7 @@
   @media (max-height: 500px) and (orientation: landscape) { #s-golive .clipbox { width: auto !important; height: 46vh; } }
 
   /* The V1 questions redrawn, empty rooms, the maker's share (16:45-16:46 UTC 12-05). */
-  body.q-line #s-q-line, body.q-about #s-q-about, body.q-facts #s-q-facts, body.q-adult #s-q-adult, body.agree #s-agree { display: block; }
+  body.q-line #s-q-line, body.q-about #s-q-about, body.q-facts #s-q-facts, body.agree #s-agree { display: block; }
   .fgroup { display: grid; gap: 10px; } .fgroup h3 { font: 600 1.1rem/1 var(--font-text); color: var(--sage); }
   .tags button .icon { width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
   #s-q-about .area { min-height: 200px; font: 400 1.2rem/1.5 var(--font-text); box-shadow: inset 0 0 0 2px var(--pay-light); }
@@ -291,6 +291,29 @@
   .prices small { color: #a8eab3; }
   .none1 { display: none !important; }
   body.nothing .none1 { display: grid !important; } body.nothing p.none1 { display: block !important; } body.nothing .has1 { display: none !important; }
+
+  /* Studio team (16:53 UTC card) and the age questions (16:53 UTC card). */
+  body.team #s-team, body.joinstudio #s-joinstudio { display: block; }
+  .studio { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-radius: 24px; background: var(--felt-raised); text-align: left; }
+  .studio b { display: block; font: 400 1.4rem/1.1 var(--font-display); } .studio small { display: block; margin-top: 4px; font: 400 1rem/1.2 var(--font-text); color: var(--sage); }
+  .studio .plain { background: var(--felt); min-height: 48px; }
+  .faces { display: flex; } .faces .avatar { width: 40px; height: 40px; border: 3px solid var(--felt-raised); } .faces .avatar + .avatar { margin-left: -12px; }
+  .faces.big3 .avatar { width: 72px; height: 72px; border-color: var(--felt); } .faces.big3 .avatar + .avatar { margin-left: -20px; }
+  .mem { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-height: 64px; text-align: left; }
+  .mem + .mem { border-top: 1px solid rgb(255 255 255 / .1); padding-top: 12px; }
+  .mem .avatar { width: 48px; height: 48px; } .mem b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .mem small { display: block; margin-top: 4px; font: 400 .98rem/1.2 var(--font-text); color: var(--sage); }
+  .mem > .icon { width: 22px; height: 22px; color: var(--sage); } .waitmem .avatar { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .3); }
+  .mem.pick { padding: 10px 14px; border-radius: 20px; background: var(--felt-raised); } .mem.pick > .icon { color: var(--pay-light); }
+  .roles p { display: grid; gap: 2px; font: 400 1rem/1.4 var(--font-text); color: var(--sage); } .roles p b { font: 600 1.05rem/1.2 var(--font-text); color: var(--chalk); }
+  .tdim { display: none; position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / .55); }
+  body.invitep .tdim, body.rolep .tdim { display: block; } body.invitep #invitep, body.rolep #rolep { display: flex; }
+  body.sent .toast { display: flex; } body.sent .waitmem { box-shadow: none; }
+  .mem .avatar, .faces .avatar { border-radius: 50%; corner-shape: round !important; }
+  #invitep .box { align-self: stretch; justify-content: flex-start; }
+  .agecard { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; box-shadow: inset 0 0 0 2px var(--pay-light); }
+  .agebig { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: var(--pay-light); color: var(--felt); font: 600 1.6rem/1 var(--font-display); }
+  .agecard b { display: block; font: 600 1.15rem/1.25 var(--font-text); } .agecard small { display: block; margin-top: 6px; font: 400 1rem/1.4 var(--font-text); color: var(--sage); }
+  @media (max-width: 600px) and (orientation: portrait) { .studio { grid-template-columns: auto minmax(0, 1fr); } .studio .plain { grid-column: 1 / -1; } }
 </style>
 </head>
 <body class="games">
@@ -301,6 +324,7 @@
   <header class="top"><button class="round" aria-label="Back to You"><i data-icon="back"></i></button><span class="where">Maker studio</span></header>
   <div class="col">
     <div class="head"><h1>Your games</h1><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
+    <button class="studio"><span class="faces"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span><b>Pixel Fern</b><small>Your studio · 3 people</small></span><span class="plain">Team</span></button>
     <button class="game"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
     <button class="game"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you soon.</small></span><i data-icon="next"></i></button>
     <button class="game"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button>
@@ -361,14 +385,15 @@
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
     <span class="count">Question 8 of 9</span>
-    <h1>Who is Moss Runner for?</h1>
-    <div class="choices">
-      <button class="choice on"><b>Everyone</b><span>Fine for anyone.</span></button>
-      <button class="choice"><b>7 and up</b><span>A little scary, or cartoon fighting.</span></button>
-      <button class="choice"><b>12 and up</b><span>Some fighting or scary bits.</span></button>
-      <button class="choice"><b>16 and up</b><span>More violence or strong words.</span></button>
-      <button class="choice"><b>18 and up</b><span>Only for grown-ups. We ask what it has next.</span></button>
-    </div>
+    <h1>What's in Moss Runner?</h1>
+    <p class="lede">Tap what fits. We work out the age from your answers.</p>
+    <div class="fgroup"><h3>Fighting</h3><div class="tags one"><button class="on">None</button><button>Cartoon</button><button>Real-looking</button><button>With blood</button></div></div>
+    <div class="fgroup"><h3>Scary bits</h3><div class="tags one"><button class="on">None</button><button>A little</button><button>Very scary</button></div></div>
+    <div class="fgroup"><h3>Rude words</h3><div class="tags one"><button>None</button><button class="on">A few mild ones</button><button>Strong or lots</button></div></div>
+    <div class="fgroup"><h3>Grown-up things</h3><div class="tags"><button class="on">None</button><button>Drinking or smoking</button><button>Drugs</button><button>Sex or nudity</button></div></div>
+    <label class="field"><span>Tell players more (you don't have to)</span><div class="area one">One rude word in a song on level 3.<span class="caret"></span></div></label>
+    <div class="card agecard"><span class="agebig">12+</span><span><b>Moss Runner is for 12 and up</b><small>Players see: "12 and up · A few mild rude words · One rude word in a song on level 3."</small></span></div>
+    <p class="hint">Change an answer and the age changes with it. We check it too.</p>
     <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
@@ -429,18 +454,6 @@
     <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
-<section class="scr q" id="s-q-adult">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
-  <div class="col">
-    <span class="count">One more, because it's 18 and up</span>
-    <h1>What does Night Lap have?</h1>
-    <p class="lede">Tap all that's in it. We show it on the game page, and only grown-ups can open it.</p>
-    <div class="tags"><button class="on">Blood and gore</button><button>Sex or nudity</button><button class="on">Drugs</button><button>None of these</button></div>
-    <p class="hint">Games with real-money betting can't go on Ruken.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
-  </div>
-</section>
 <section class="scr q" id="s-agree">
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
@@ -477,7 +490,7 @@
       <div class="ans"><small>About it</small><b>Run through a mossy hill country, grab every coin…</b><button class="chg">Change</button></div>
       <div class="ans"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><button class="chg">Change</button></div>
       <div class="ans"><small>Good to know</small><b>Touch, keyboard, controller · Just you · English, Spanish</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Who it's for</small><b>Everyone</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Who it's for</small><b>12 and up · A few mild rude words</b><button class="chg">Change</button></div>
       <div class="ans"><small>Comes out</small><b>30 January 2027, 12 PM CST</b><button class="chg">Change</button></div>
       <div class="ans"><small>Uses other websites</small><b>None</b><button class="chg">Change</button></div>
     </div>
@@ -498,7 +511,7 @@
       <div class="ans"><small>Name</small><b>Frog Inn</b><button class="chg">Change</button></div>
       <div class="ans fix"><small>Clips</small><b>1 upright clip</b><span class="why">The clip shows a title screen for 20 seconds. Show the game being played.</span><button class="chg">Fix it</button></div>
       <div class="ans"><small>In one line</small><b>Run a tiny inn for frogs.</b><button class="chg">Change</button></div>
-      <div class="ans fix"><small>Who it's for</small><b>Everyone</b><span class="why">There's a bar fight in level 2. Pick 7 and up or higher.</span><button class="chg">Fix it</button></div>
+      <div class="ans fix"><small>Who it's for</small><b>Everyone</b><span class="why">There's a bar fight in level 2. Change Fighting to Cartoon.</span><button class="chg">Fix it</button></div>
       <div class="ans"><small>Kind of game</small><b>Cozy, Funny</b><button class="chg">Change</button></div>
     </div>
   </div>
@@ -542,7 +555,7 @@
     <div class="card"><h2>About this game</h2><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</div><span class="quiet">412 of 1,000 letters</span></div>
     <div class="card"><div class="row2"><h2>Clips and pictures</h2><button class="plain">Change</button></div>
       <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div></div>
-    <div class="card"><h2>Good to know</h2><div class="facts"><button class="fact"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact"><small>Players</small><b>Just you</b></button><button class="fact"><small>Words in</small><b>English, Spanish</b></button><button class="fact"><small>Who it's for</small><b>Everyone</b></button><button class="fact"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><button class="fact"><small>Out since</small><b>November 2026</b></button></div></div>
+    <div class="card"><h2>Good to know</h2><div class="facts"><button class="fact"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact"><small>Players</small><b>Just you</b></button><button class="fact"><small>Words in</small><b>English, Spanish</b></button><button class="fact"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><button class="fact"><small>Out since</small><b>November 2026</b></button></div></div>
     <button class="main solid sticky">Send changes for a check</button>
   </div>
 </section>
@@ -681,10 +694,10 @@
   <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
-    <span class="count">About you · 1 of 4</span>
-    <h1>What name do you make games under?</h1>
+    <span class="count">Your studio · 1 of 4</span>
+    <h1>What's your studio called?</h1>
     <div class="box">Pixel Fern<span class="caret"></span></div>
-    <p class="hint">Your page will be ruken.io/pixelfern. Players see this name on every clip.</p>
+    <p class="hint">Just you? Use your own name. Your page will be ruken.io/pixelfern, and players see this name on every clip. You can bring in your team after.</p>
     <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
@@ -728,6 +741,59 @@
     <div class="sw card"><b>Post it in What's new</b><small>We add an update to your game page when it goes out.</small><i></i></div>
     <button class="main solid">Send the newest version for a check</button>
   </div>
+</section>
+
+<!-- The studio's team (owner card 16:53 UTC 12-05: roles) -->
+<section class="scr" id="s-team">
+  <div class="toast" role="status"><i data-icon="check"></i>Invite sent to Jo</div>
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="col">
+    <div class="head"><h1>Pixel Fern's team</h1><button class="main solid"><i data-icon="plus"></i>Invite someone</button></div>
+    <div class="card">
+      <div class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia (you)</b><small>Owner</small></span></div>
+      <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>Can edit</small></span><i data-icon="next"></i></button>
+      <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Can see numbers</small></span><i data-icon="next"></i></button>
+      <div class="mem waitmem"><span class="avatar" style="background:var(--felt)"></span><span><b>Jo</b><small>Can edit · waiting for a yes</small></span><button class="link">Take back</button></div>
+    </div>
+    <div class="card roles"><h2>Who can do what</h2>
+      <p><b>Owner</b>Everything, including the team, prices and taking a game off Ruken.</p>
+      <p><b>Can edit</b>Game pages, clips, updates, achievements and talks. Not the team, prices or taking a game off.</p>
+      <p><b>Can see numbers</b>Sees Numbers and reviews. Can't change anything.</p>
+    </div>
+    <p class="quiet">Who gets a share of the money is set on its own screen, so changing someone's role never changes their pay.</p>
+  </div>
+</section>
+<!-- Seen by the person invited -->
+<section class="scr" id="s-joinstudio">
+  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="where">Your turn</span></header>
+  <div class="col" style="text-align:center;justify-items:center">
+    <span class="faces big3"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span>
+    <h1>Mia asked you to join Pixel Fern</h1>
+    <p class="lede">You'd be able to edit their game pages, clips, updates, achievements and talks.</p>
+    <button class="main solid" style="width:min(420px,100%)">Join Pixel Fern</button>
+    <button class="plain" style="width:min(420px,100%)">No thanks</button>
+  </div>
+</section>
+<div class="tdim"></div>
+<section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
+  <h2 id="ivh">Invite to Pixel Fern</h2>
+  <div class="box" style="min-height:60px;font-size:1.2rem">jo<span class="caret"></span></div>
+  <button class="mem pick"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>ruken.io/jomakes</small></span><i data-icon="check"></i></button>
+  <div class="choices">
+    <button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
+    <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
+    <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
+  </div>
+  <button class="go">Send invite</button>
+</section>
+<section id="rolep" class="rpanel done" role="dialog" aria-labelledby="rlh">
+  <h2 id="rlh">Leo</h2>
+  <div class="choices">
+    <button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
+    <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
+    <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
+  </div>
+  <button class="go">Save</button><button class="alt2" style="color:#ffb4ae">Remove Leo from the team</button>
 </section>
 <div class="dim2"></div>
 <section id="throwq" class="rpanel done" role="dialog" aria-labelledby="thh">
