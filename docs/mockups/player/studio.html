@@ -678,7 +678,7 @@
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
     <div class="head"><h1>Store</h1><button class="main solid has1"><i data-icon="plus"></i>Add an extra</button></div>
-    <p class="lede has1">Things players can buy for Moss Runner.</p>
+    <p class="lede has1">Things players can buy for Moss Runner. You can take one out of the store any time; everyone who bought it keeps it.</p>
     <div class="empty none1"><span class="big"><i data-icon="bag"></i></span><h2>Nothing on sale yet</h2><p class="lede">Sell extra levels, a new mode or a season pass. Players buy once and keep it.</p><button class="main solid"><i data-icon="plus"></i>Add an extra</button></div>
     <div class="card has1">
       <button class="xtra"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Moss Pass</b><small>Season pass · until 31 March</small></span><span class="side"><span class="price">$4.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
@@ -727,6 +727,7 @@
       <button class="ach"><span class="rare"><b>2%</b><small>have it</small></span><span class="nm"><b>Secret: Moon Jump</b><small>Hidden until a player earns it · <code>moon-jump</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
       <button class="ach"><span class="rare"><b>New</b></span><span class="nm"><b>Windy Cliffs</b><small>Finish level 7 · <code>windy-cliffs</code> <span class="cp">Copy</span></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button>
       <button class="ach"><span class="rare"><b>New</b></span><span class="nm"><b>No Hat Run</b><small>Finish any level with no hat · <code>no-hat-run</code> <span class="cp">Copy</span></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button>
+      <button class="ach"><span class="rare"><b>9%</b><small>have it</small></span><span class="nm"><b>Old Bridge</b><small>Retired · players who have it keep it</small></span><span class="state">Retired</span><i data-icon="next"></i></button>
     </div>
     <a class="link"><i data-icon="info"></i>How your game tells Ruken</a>
   </div>
@@ -809,12 +810,13 @@
 <section class="scr" id="s-r-talks">
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="rhd"><h1>Talks</h1><p class="lede has1">You can pin a talk to the top and hide a reply that breaks the rules. Ruken's team checks every report.</p></div>
+    <div class="rhd"><h1>Talks</h1><p class="lede has1">You can pin a talk to the top, or close it so nobody adds more. To take something down, report it. Ruken's team checks every report.</p></div>
     <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><button class="main solid"><i data-icon="plus"></i>Start a talk</button></div>
     <div class="card has1">
-      <div class="rev flag"><span class="tag">Reported by 3 players</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button><i data-icon="close"></i>Hide it</button><button>It's fine</button></div></div>
-      <div class="rev"><span class="pinned">Pinned</span><b style="font:600 1.1rem/1.25 var(--font-text)">Ideas for level 7</b><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button><i data-icon="reply"></i>Answer</button></div></div>
-      <div class="rev"><b style="font:600 1.1rem/1.25 var(--font-text)">How do I get past the purple things?</b><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button>Pin it</button><button><i data-icon="reply"></i>Answer</button></div></div>
+      <div class="rev flag"><span class="tag">Reported by 3 players · Ruken is looking</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button><i data-icon="flag"></i>Report it too</button></div></div>
+      <div class="rev"><span class="pinned">Pinned</span><b style="font:600 1.1rem/1.25 var(--font-text)">Ideas for level 7</b><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button><i data-icon="lock"></i>Close it</button><button><i data-icon="reply"></i>Answer</button></div></div>
+      <div class="rev"><b style="font:600 1.1rem/1.25 var(--font-text)">How do I get past the purple things?</b><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button>Pin it</button><button><i data-icon="lock"></i>Close it</button><button><i data-icon="reply"></i>Answer</button></div></div>
+      <div class="rev"><span class="pinned">Closed</span><b style="font:600 1.1rem/1.25 var(--font-text)">Version 1.3 bugs</b><small class="quiet">You · 58 replies · closed 2 days ago. Players can still read it.</small><div class="acts"><button>Open it again</button></div></div>
     </div>
   </div>
 </section>
@@ -1004,6 +1006,7 @@
     <div class="rhd"><h1>Studio inbox</h1><p class="lede">News for Pixel Fern. Everyone on the team sees it.</p></div>
     <div class="card"><h2>Needs you</h2>
       <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>It needs an Owner's OK before we check it.</small><button class="plain">Look at it</button></div>
+      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava needs help with Moss Runner</b><small>Something I bought: "My Hat Pack isn't showing in the game."</small><button class="plain">Answer</button></div>
       <div class="ib new"><span class="ri"><i data-icon="flag"></i></span><b>A player reported a talk</b><small>Moss Runner · "Is the last boss fair?"</small><button class="plain">Look at it</button></div>
     </div>
     <div class="card"><h2>News</h2>
