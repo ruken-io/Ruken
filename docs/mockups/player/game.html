@@ -388,8 +388,8 @@
   .club { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px; border-radius: 20px; background: var(--pg-inner); }
   .club .txt { display: grid; gap: 4px; } .club b { font: 400 1.5rem/1.1 var(--pg-font); } .club small { font: 400 1rem/1.35 var(--font-text); color: var(--pg-soft); }
   .kicker { font: 700 .78rem/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--pg-accent); }
-  .buy { min-height: 52px; padding: 0 18px; border-radius: 18px; background: var(--pg-inner); color: var(--pg-text); font: 600 1.05rem/1 var(--font-text); white-space: nowrap; }
-  .buy.solid { background: var(--pg-main) !important; color: var(--pg-main-ink); }
+  button.buy { min-height: 52px; padding: 0 18px; border-radius: 18px; background: var(--pg-inner); color: var(--pg-text); font: 600 1.05rem/1 var(--font-text); white-space: nowrap; }
+  button.buy.solid { background: var(--pg-main) !important; color: var(--pg-main-ink); }
   .dlcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .dlcs .dlc { display: grid; gap: 6px; align-content: start; } .dlcs .art { aspect-ratio: 2 / 1; }
   .dlcs .dlc b { font: 600 1.05rem/1.2 var(--font-text); } .dlcs .dlc small { font: 400 .92rem/1.3 var(--font-text); color: var(--pg-soft); }
@@ -443,6 +443,20 @@
       "ach ach ach ach rev rev rev rev rev rev rev rev" "ach ach ach ach pics pics pics pics pics pics pics pics"
       "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
     .club { grid-template-columns: 120px minmax(0, 1fr) auto; }
+  }
+  /* Fable store review (08:45 UTC) */
+  .dlc.night .art .clip { filter: brightness(.42) saturate(.7) hue-rotate(160deg); }
+  .sub > .count.addons { font: 600 1.15rem/1.2 var(--font-text); text-shadow: none; }
+  .clubbig .art { aspect-ratio: auto; height: min(30vh, 360px); }
+  .rpanel .pays { display: grid; gap: 12px; }
+  .gotnow { display: none !important; } body.bought .dlc.fi .buy { display: none; } body.bought .dlc.fi .gotnow { display: inline-flex !important; }
+  .rpanel .payrow b { min-width: 0; } .rpanel .payrow { padding-right: 8px; }
+  .rpanel .back { min-height: 52px; font: 600 1.05rem/1 var(--font-text); color: var(--sage); background: none; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .dlclist .dlc { align-items: start; row-gap: 8px; } .dlclist .have { min-height: 32px; } .dlclist .buy { min-height: 48px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    #buy .pays { grid-template-columns: 1fr 1fr; } #buy .payrow { min-height: 48px; }
   }
 </style>
 </head>
@@ -500,11 +514,11 @@
     </section>
     <section class="t t-store box">
       <div class="sh"><h2>Store</h2><small>Extras from Pixel Fern</small></div>
-      <div class="club"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><span class="kicker">Season pass</span><b>Moss Pass</b><small>Every level Pixel Fern adds this season, and a frog hat. Pay once.</small></div><button class="buy solid">$4.99</button></div>
+      <div class="club"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><span class="kicker">Season pass</span><b>Moss Pass</b><small>Every level Pixel Fern adds this season, and a frog hat. Pay once.</small></div><button class="buy solid">Get · $4.99</button></div>
       <div class="dlcs">
-        <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Frog Island</b><small>8 new levels</small><button class="buy">$2.99</button></article>
-        <article class="dlc own"><span class="art"><div class="clip" data-scene="moss"></div></span><b>Night Mode</b><small>Every level after dark</small><span class="have"><i data-icon="check"></i>You have this</span></article>
-        <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Hat Pack</b><small>6 hats for your runner</small><button class="buy">$0.99</button></article>
+        <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Frog Island</b><small>8 new levels</small><button class="buy">Buy · $2.99</button></article>
+        <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><b>Night Mode</b><small>Every level after dark</small><span class="have"><i data-icon="check"></i>You have this</span></article>
+        <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Hat Pack</b><small>6 hats for your runner</small><button class="buy">Buy · $0.99</button></article>
       </div>
       <button class="wide more-store">See the whole store</button>
     </section>
@@ -612,16 +626,16 @@
     <div class="hd"><small>Moss Runner</small><h1>Store</h1></div>
     <div class="t clubbig"><span class="art"><div class="clip" data-scene="moss"></div></span>
       <span class="kicker">Season pass</span><h2>Moss Pass</h2>
-      <ul><li><i data-icon="check"></i>4 new levels this season, as Pixel Fern makes them</li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
+      <ul><li><i data-icon="check"></i>4 new levels, one at a time until March. The first is out now.</li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
       <button class="main solid">Get Moss Pass · $4.99</button><small class="fine">Pay once. It never renews, and it's yours to keep.</small></div>
-    <span class="count">Add-ons</span>
+    <span class="count addons">Add-ons, sold on their own</span>
     <div class="t dlclist">
-      <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy solid">$2.99</button></article>
-      <article class="dlc own"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Night Mode</b><small>Play every level after dark, with fireflies.</small></div><span class="have"><i data-icon="check"></i>You have this</span></article>
-      <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Hat Pack</b><small>6 hats for your runner. Just for fun.</small></div><button class="buy solid">$0.99</button></article>
-      <article class="dlc"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Everything bundle</b><small>Frog Island and the Hat Pack together.</small></div><button class="buy solid">$3.49</button></article>
+      <article class="dlc fi"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy solid">Buy · $2.99</button><span class="have gotnow"><i data-icon="check"></i>You have this</span></article>
+      <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Night Mode</b><small>Play every level after dark, with fireflies.</small></div><span class="have"><i data-icon="check"></i>You have this</span></article>
+      <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Hat Pack</b><small>6 hats for your runner. Just for fun.</small></div><button class="buy solid">Buy · $0.99</button></article>
+      <article class="dlc"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Frog Island + Hat Pack</b><small>Both together. Save 49¢.</small></div><button class="buy solid">Buy · $3.49</button></article>
     </div>
-    <p class="fine">Pixel Fern gets most of what you pay. Bought by mistake? You can ask for your money back within 14 days.</p>
+    <p class="fine">Bought by mistake? Ask for your money back within 14 days.<br>Most of what you pay goes to Pixel Fern.</p>
   </section>
   <aside class="edit-panel" aria-label="Make it yours">
     <h2>Make it yours</h2>
@@ -635,16 +649,17 @@
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="byh">Buy Frog Island</h2>
     <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Frog Island</b><span>8 new levels for Moss Runner</span></div>
-    <div class="payrow"><span>Pay with</span><b>Card ending 4242</b><button>Change</button></div>
-    <div class="payrow total"><span>Total</span><b>$2.99</b></div>
+    <div class="pays"><div class="payrow"><span>Pay with</span><b>Card 4242</b><button>Change</button></div>
+    <div class="payrow total"><span>Total</span><b>$2.99</b></div></div>
     <button class="go">Pay $2.99</button>
-    <p class="hint" style="text-align:center">It shows up in the game right away.</p>
+    <p class="hint" style="text-align:center">Pay once. It shows up in the game right away. Money back within 14 days.</p>
   </section>
   <section id="bought" class="rpanel done" role="dialog" aria-labelledby="bth">
     <span class="big"><i data-icon="check"></i></span>
     <h2 id="bth">Frog Island is yours</h2>
     <p>It's in Moss Runner now. Look for the island on the level map.</p>
     <button class="go">Play it now</button>
+    <button class="back">Back to the store</button>
   </section>
   <div class="rdim"></div>
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
