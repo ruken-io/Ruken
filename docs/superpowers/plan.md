@@ -432,6 +432,31 @@ Checked again 2026-12-05 against the Maker studio mockup (`docs/mockups/player/s
 
 Already in V1's database: drafts and where the maker stopped, the agreement (`MakerAgreement`), age rating and content marks (blood and gore, sex or nudity, drugs), other websites (`connectHosts`), the "show how many played" switch, new versions (`GamePull`), taken off and thrown away (`GameState`), wishlists, play time by day, the maker name and address (`MakerPage`).
 
+## 5a. The Maker studio from the command line
+
+Owner, 2026-12-05 16:58 UTC: everything in the Maker studio works from `npx ruken` (and the same tools in `npx ruken mcp`). Checked against V1's `packages/ruken/parity/*.json`: V1 built sign-in, `games`, `new`, `game`, `set` (name, one line, age, marks, websites), `files` (GitHub), `video` (one upright, one wide), `keep-old`, `agree`, `send`, `update`, `player-count`, `take-off`, `put-back`, `delete-files`, `throw-away`, `github`, `repos`, `branches`. V1 designed `page` and `links` but never built them, and left playtesters out on purpose. That choice is now overruled.
+
+| Studio feature with no command yet | Proposed command | Slice |
+|---|---|---|
+| About, kind of game, good to know, release day and time (CST) | `set` gains these answers | 4 |
+| Age from what's in the game, and the note players see | `set` takes the answers and prints the age it works out | 4 |
+| Game files from a .zip | `files ./game.zip` | 4 |
+| Up to 5 clips of each shape, and pictures | `clips add`, `clips remove`, `pictures add`, `pictures remove` (replaces `video`) | 4 |
+| The maker page, its address, links and colours | `page`, `page set`, `links` (V1's design), `colours` | 4 |
+| What's new posts | `post` | 4 |
+| Studios, the team and roles; switching; leaving and handing over | `studios`, `studio use`, `team`, `team invite`, `team role`, `team remove`, `team leave` | 4 |
+| An Owner's OK on a Can edit change | `changes`, `changes ok`, `changes send-back` | 4 |
+| Saying yes to a studio invite | `invites`, `invites accept` | 4 |
+| Playtesters | `playtesters`, `playtesters on`, `playtesters invite`, `playtesters remove` | 4 |
+| Numbers | `numbers` | 4 |
+| Reviews: read, answer, report | `reviews`, `reviews answer`, `reviews report` | 5 |
+| Talks: read, start, pin, hide a reply, mark a report fine | `talks`, `talks start`, `talks pin`, `talks hide`, `talks fine` | 5 |
+| Verified tick: what's still needed, ask for it | `verify`, `verify ask maker`, `verify ask business` | 7 |
+| Achievements, and the code a game sends | `achievements`, `achievements add` | 3, 9 |
+| Store extras, with the "you get" share shown beside each price | `extras`, `extras add`, `extras take-off` | 9 |
+
+Every command keeps V1's rules: it answers in the same words as the screen, and a parity test fails when a screen action has no command. That test is how the gap stays closed.
+
 ## 6. After public launch, and not yet placed
 
 - After public launch (V1 roadmap): sign in with Google (and Apple with it), the Mac App Store, Microsoft Store and Linux stores, leaderboards, A/B tests. V2 also keeps here: offline play, a real membership price, free-play codes and bringing a member (membership stays $0, owner's 00:10 UTC card).
