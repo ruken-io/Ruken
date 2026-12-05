@@ -12,7 +12,7 @@
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
      #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
-     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -393,6 +393,12 @@
   .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
   #s-inbox .ibempty { display: none; } body.inboxempty #s-inbox .ibempty { display: grid; } body.inboxempty #s-inbox .card { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { .ib { grid-template-columns: 44px minmax(0, 1fr); } .ib .plain { grid-column: 2; grid-row: auto; justify-self: start; } .ib .when { grid-column: 2; grid-row: auto; } }
+  .launch .lnote { color: var(--sage); font: 400 .95rem/1.35 var(--font-text); }
+  /* Undo from History (owner card 17:23 UTC). */
+  .hbtns { display: flex; gap: 8px; align-items: center; } .hundo { min-height: 44px; padding: 0 14px; background: var(--felt); }
+  .undonote { display: none; } body.undone .undonote { display: flex; } body.undone #s-history .hist:nth-child(2) b { text-decoration: line-through; opacity: .7; } body.undone #s-history .hist:nth-child(2) .hundo { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .hist .hbtns { grid-column: 2; } }
+  body.history.undone #s-history { display: block; }
 </style>
 </head>
 <body class="games">
@@ -610,12 +616,13 @@
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
       <div class="txt"><span class="state live on1">Live</span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1">Players can find it on Ruken.</span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p><button class="main solid on1"><i data-icon="play"></i>See it on Ruken</button><button class="main solid off1">Put it back on Ruken</button></div>
     </div>
-    <div class="card launch"><div class="row2"><h2>3 things left before 30 January</h2><span class="state wait">Coming soon</span></div>
+    <div class="card launch"><div class="row2"><h2>Good ideas before 30 January</h2><span class="state wait">Coming soon</span></div>
       <p class="ok"><i data-icon="check"></i><span>Clips, page and release time</span></p>
       <p class="ok"><i data-icon="check"></i><span>Store: Moss Pass ready</span></p>
       <p><i data-icon="next"></i><span>Try it on a phone with your preview link</span></p>
       <p><i data-icon="next"></i><span>Playtest with at least 5 people</span></p>
-      <p><i data-icon="next"></i><span>Translate the page into Spanish</span></p></div>
+      <p><i data-icon="next"></i><span>Translate the page into Spanish</span></p>
+      <small class="lnote">You don't have to do these. Moss Runner comes out on time either way.</small></div>
     <div class="rooms">
       <button class="room"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button>
@@ -1117,9 +1124,9 @@
     <div class="stats"><div class="stat"><small>Coming on 1 January</small><b>$214.60</b><span class="flat">December so far</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>Paid out at</small><b>$25</b><span class="flat">Less than that waits a month</span></div></div>
     <div class="card"><h2>Who gets a share</h2><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><button class="plain" style="justify-self:start">Change shares</button><p class="quiet">Both said yes to these shares. A change needs everyone's yes again.</p></div>
     <div class="card steps">
-      <p class="ok"><i data-icon="check"></i><span><b>Bank: ending 4410</b>Mia's share goes here.</span><button class="plain">Change</button></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Bank: ending 4410</b>Mia's share goes here. Paid safely by Coinflow.</span><button class="plain">Change</button></p>
       <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>W-9, 3 November.</span><button class="plain">See it</button></p>
-      <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>His share waits until he does.</span><button class="plain">Remind Leo</button></p>
+      <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain">Remind Leo</button></p>
     </div>
     <div class="card"><h2>Statements</h2><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
   </div>
@@ -1143,10 +1150,11 @@
 <section class="scr" id="s-history">
   <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>History</h1><p class="lede">Every change anyone made, newest first.</p></div>
+    <div class="rhd"><h1>History</h1><p class="lede">Every change anyone made, newest first. An Owner can undo any of them.</p></div>
+    <div class="note undonote"><i data-icon="check"></i><span>Hat Pack is back to $0.99. The undo shows here too.</span></div>
     <div class="card">
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>OK'd by Mia · checked by Ruken · 2 hours ago</small></span><button class="link">See it</button></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia changed Hat Pack's price</b><small>$0.99 → $1.99 · yesterday</small></span><button class="link">See it</button></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>OK'd by Mia · checked by Ruken · 2 hours ago</small></span><span class="hbtns"><button class="link">See it</button><button class="plain hundo">Undo</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia changed Hat Pack's price</b><small>$0.99 → $1.99 · yesterday</small></span><span class="hbtns"><button class="link">See it</button><button class="plain hundo">Undo</button></span></div>
       <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia went back to version 1.3</b><small>Moss Runner · 3 days ago</small></span><button class="link">See it</button></div>
       <div class="hist"><span class="ri sm"><i data-icon="link"></i></span><span><b>Claude on Mia's laptop sent version 1.4</b><small>Using Mia's key · 3 days ago</small></span><button class="link">See it</button></div>
       <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam joined the team</b><small>Can see numbers · last week</small></span></div>
@@ -1169,7 +1177,7 @@
 </section>
 <section id="appealp" class="rpanel done" role="dialog" aria-labelledby="aph">
   <h2 id="aph">Ask us to look again</h2>
-  <p>Tell us why you think we got it wrong. A different person looks.</p>
+  <p>Tell us why you think we got it wrong. A different person looks. You can ask once for each decision.</p>
   <div class="area" style="min-height:120px;padding:14px;border-radius:18px;background:var(--felt-raised)">The bar fight is a cartoon pie fight. Nobody gets hurt.</div>
   <button class="go">Send</button>
 </section>
