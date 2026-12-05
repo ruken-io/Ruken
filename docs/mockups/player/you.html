@@ -95,7 +95,7 @@
   .dimbg { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 5; }
   .pn { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; max-height: 92vh; overflow: auto; flex-direction: column; gap: 14px; padding: 24px 24px 28px; border-radius: 32px 32px 0 0; background: var(--felt); box-shadow: 0 -10px 40px rgb(0 0 0 / .4); }
   body:is(.name, .phone, .password, .computers, .language, .delete) .dimbg { display: block; }
-  body.name #pname, body.phone #pphone, body.password #ppass, body.computers #pcomp, body.language #plang, body.delete #pdel { display: flex; }
+  body.name #pname, body.phone #pphone, body.password #ppass, body.computers #pcomp, body.language #plang, body.delete #pdel, body.cookies #pcook { display: flex; }
   .pn h3 { font: 400 1.8rem/1.1 var(--font-display); padding-right: 56px; }
   .pn p { font: 400 1.05rem/1.45 var(--font-text); color: #e9f2ee; }
   .pn .note { font-size: .95rem; color: var(--sage); }
@@ -156,6 +156,10 @@
   .freshnote { display: none; } body.fresh .freshnote { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 18px; background: #1f6b4f; font: 600 1rem/1.3 var(--font-text); } body.fresh .learned { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { .gl .th { width: 84px; } .gl button { padding: 0 12px; } .kc b { font-size: .9rem; } .kc .cont { width: 38px; height: 38px; } }
   @media (max-height: 500px) and (orientation: landscape) { .kp { grid-column: 2; grid-row: 1; } .seg { grid-row: 2 !important; } .grid { grid-row: 3 / span 6 !important; } .kprow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sp .in2 { width: calc(100% - 32px); padding-top: 14px; } .gl .th { width: 96px; } }
+  /* Cookies row and the under-18 Ask a parent row (owner 19:57 UTC audit). #one.teen shows the parent row. */
+  .teenrow { display: none !important; } body.teen .teenrow { display: flex !important; }
+  .ckrow { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 16px; border-radius: 18px; background: var(--felt-raised); font: 600 1.1rem/1 var(--font-text); }
+  .ckrow .sw { width: 58px; height: 34px; border-radius: 17px; background: #1f8a5b; position: relative; corner-shape: round !important; } .ckrow .sw i { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
 </style>
 </head>
 <body class="one">
@@ -199,6 +203,8 @@
         <button class="row" onclick="location.hash='password'"><b>Password</b><span class="val">Change</span><i data-icon="next" class="chev"></i></button>
         <button class="row" onclick="location.hash='computers'"><b>Signed in on</b><span class="val">3 places</span><i data-icon="next" class="chev"></i></button>
         <button class="row" onclick="location.hash='language'"><b>Language</b><span class="val">English</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='cookies'"><b>Cookies</b><span class="val">On</span><i data-icon="next" class="chev"></i></button>
+        <button class="row teenrow" onclick="location.href='sheets.html#parent'"><b>Ask a parent</b><span class="val">Not asked yet</span><i data-icon="next" class="chev"></i></button>
       </div>
       <button class="out glass">Sign out</button>
       <button class="del" onclick="location.hash='delete'">Delete my account</button>
@@ -235,6 +241,11 @@
     <p class="note">Ruken picked English from your phone. Pick another and every screen changes right away.</p>
     <span class="fld empty"><i data-icon="search"></i>Find a language</span>
     <div class="langs"><button class="on">English<i data-icon="check"></i></button><button>Español<small>Spanish</small></button><button>Português<small>Portuguese</small></button><button>Français<small>French</small></button><button>Deutsch<small>German</small></button><button>日本語<small>Japanese</small></button></div></section>
+  <section class="pn" id="pcook" role="dialog" aria-labelledby="h1k"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1k">Cookies</h3>
+    <p>We save a few small things in your browser: that you're signed in, your place in games, who sent you, and counts of how people use Ruken without your name.</p>
+    <div class="ckrow"><b>Cookies are on</b><span class="sw on" aria-label="On"><i></i></span></div>
+    <p class="note">If you turn them off, you're signed out and can only watch clips. No ads. We never sell your data.</p>
+    <button class="plain">Read the whole Cookies page</button></section>
   <section class="pn" id="pdel" role="dialog" aria-labelledby="h1d"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1d">Delete your account?</h3>
     <p>We wait 14 days before deleting it. Sign in before then and nothing is lost. After that, your saves, reviews, talks and anything you bought are gone for good.</p>
     <button class="go red">Delete my account</button><button class="plain">Keep my account</button></section>

@@ -85,6 +85,8 @@
   body:is(.person, .personans, .done) .k0 { display: none !important; }
   body.personans button.p2 { display: flex !important; }
   body.done .p4 { display: none !important; }
+  /* A parent's answer reaches the kid here (owner 19:57 UTC audit). #inbox shows the yes, #inbox.pnope the no. */
+  .pn2 { display: none; } body.pnope .py { display: none; } body.pnope .pn2 { display: inline; }
 </style>
 </head>
 <body class="inbox">
@@ -96,6 +98,7 @@
     <div class="rhd"><h1>Inbox</h1><p class="lede">Answers to you and news about your games.</p></div>
     <div class="chips"><button class="on">Everything</button><button>Replies</button><button>Games</button></div>
     <div class="card"><h2>New</h2>
+      <button class="ib new pk"><span class="ri"><i data-icon="check"></i></span><b><span class="py">Your parent said yes</span><span class="pn2">Your parent said no</span></b><small><span class="py">Your feed now learns which games you like.</span><span class="pn2">You still see the same games as everyone. You can ask again from your You page.</span></small><span class="when">Just now</span></button>
       <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5 minutes ago</span></button>
       <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="q">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="when">30 minutes ago</span></button>
       <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1 hour ago</span></button>

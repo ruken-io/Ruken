@@ -31,11 +31,16 @@
   .card p { font: 400 1.1rem/1.3 var(--font-text); color: #e9f2ee; }
   .back { position: absolute; top: 20px; left: 20px; }
   /* #game.fail: the game could not load (owner 19:49 UTC 12-05: Getting in made complete). */
-  .failcard { display: none; } body.fail .l-game .card:not(.failcard) { display: none; } body.fail .failcard { display: grid; }
+  .failcard, .appfail, .f2 { display: none; } body.fail .l-game .card:not(.failcard) { display: none; } body.fail .failcard { display: grid; }
+  body.fail .l-app :is(.mark, .bar) { display: none; } body.fail .appfail { display: grid; }
+  body.again .f1 { display: none; } body.again .f2 { display: inline; } body.fail .back { display: none; }
+  .appfail .main { width: 100%; min-height: 64px; border-radius: var(--radius-button); font: 600 1.25rem/1 var(--font-text); margin-top: 8px; }
+  .back { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; }
+  .l-game .padbar.inl { position: absolute !important; left: 50%; top: auto !important; bottom: 16px; transform: translateX(-50%) !important; background: rgb(8 30 27 / .86) !important; }
   .failcard .main { width: 100%; min-height: 64px; border-radius: var(--radius-button); font: 600 1.25rem/1 var(--font-text); margin-top: 8px; }
   .failcard .linkish { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); }
   @media (max-height: 500px) and (orientation: landscape) {
-    .card { padding: 22px 32px; gap: 10px; } .card h1 { font-size: 2rem; } .back { top: 14px; left: 14px; }
+    .card { padding: 22px 32px; gap: 10px; } .card h1 { font-size: 2rem; } .back { top: 14px; left: 14px; width: 44px; height: 44px; }
     .l-app { gap: 24px; }
   }
 </style>
@@ -45,6 +50,11 @@
   <section class="l-app" aria-label="Ruken is opening">
     <span class="mark">Ruken</span>
     <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div class="card appfail">
+      <h1>Ruken didn't open</h1>
+      <p>Check your Wi-Fi or data, then try again.</p>
+      <button class="main solid pf">Try again</button>
+    </div>
   </section>
   <section class="l-game" aria-label="Moss Runner is getting ready">
     <div class="clip tall" data-scene="moss"></div>
@@ -57,11 +67,12 @@
     </div>
     <button class="back round glass" aria-label="Back"><i data-icon="back"></i></button>
     <div class="card failcard">
-      <h1>Moss Runner didn't load</h1>
-      <p>Check your Wi-Fi or data, then try again.</p>
-      <button class="main solid">Try again</button>
-      <button class="linkish">Back to the clips</button>
+      <h1><span class="f1">Moss Runner didn't load</span><span class="f2">Moss Runner still won't load</span></h1>
+      <p><span class="f1">Check your Wi-Fi or data, then try again.</span><span class="f2">It might be the game, not you. We can tell the maker.</span></p>
+      <button class="main solid pf"><span class="f1">Try again</span><span class="f2">Go back</span></button>
+      <button class="linkish"><span class="f1">Go back</span><span class="f2">Tell the maker about it</span></button>
     </div>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div>
   </section>
 </main>
 <script>const v = () => { document.body.className = (location.hash || "#app").slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
