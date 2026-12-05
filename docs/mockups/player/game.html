@@ -458,6 +458,19 @@
   @media (max-height: 500px) and (orientation: landscape) {
     #buy .pays { grid-template-columns: 1fr 1fr; } #buy .payrow { min-height: 48px; }
   }
+  /* Thumbnails are a scrolling carousel, and the clip grows to fill its tile so no empty space sits under the row
+     (owner, 09:30 UTC). "Video 1 of 2" is gone (owner, 09:29 UTC). */
+  .t-hero { display: flex; flex-direction: column; gap: 10px; }
+  .t-hero .hero { flex: 1 1 auto; min-height: 0; }
+  .carousel { position: relative; flex: none; }
+  .t-hero .thumbs { display: flex !important; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 3px; margin: -3px; }
+  .t-hero .thumbs::-webkit-scrollbar { display: none; }
+  .t-hero .thumbs span { flex: 0 0 calc((100% - 32px) / 4.4); scroll-snap-align: start; display: block !important; }
+  .tnext { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--pg-main, #006eb8); color: var(--pg-main-ink, #fff); z-index: 2; }
+  .tnext .icon { width: 22px; height: 22px; filter: none !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .t-hero .thumbs span { flex-basis: calc((100% - 24px) / 3.4); } .tnext { width: 38px; height: 38px; } }
+  /* Like and Save belong to the feed, not the game page (owner, 09:32 UTC): only Share sits under Play. */
+  .acts, body.soon .acts, body.asked .acts { grid-template-columns: minmax(0, 1fr) !important; }
 </style>
 </head>
 <body class="ruken">
@@ -470,13 +483,19 @@
   </header>
   <div class="wrap bento">
     <section class="t t-hero">
-      <div class="hero"><div class="clip" data-scene="mossWide"></div><span class="nowkind"><i data-icon="play"></i>Video 1 of 2 · 0:12 / 0:32</span><span class="vbar"><b></b></span><button class="playclip glass" aria-label="Sound on"><i data-icon="muted"></i></button></div>
+      <div class="hero"><div class="clip" data-scene="mossWide"></div><span class="vbar"><b></b></span><button class="playclip glass" aria-label="Sound on"><i data-icon="muted"></i></button></div>
+      <div class="carousel">
       <div class="thumbs">
         <span class="vid on"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>0:32</b></span>
         <span class="vid"><div class="clip" data-scene="moss"></div><b class="kind"><i data-icon="play"></i>1:05</b></span>
         <span class="pic"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span>
         <span class="pic"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span>
+        <span class="vid"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>0:18</b></span>
         <span class="pic"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span>
+        <span class="pic"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span>
+        <span class="pic"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span>
+      </div>
+      <button class="tnext" aria-label="More pictures and videos"><i data-icon="next"></i></button>
       </div>
     </section>
     <section class="t t-head">
@@ -488,7 +507,7 @@
           <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span><span class="tag">For everyone</span></div>
         </div>
       <span class="opens">Comes out 30 January</span>
-      <div class="acts"><button class="play solid"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><i data-icon="heart"></i>Wishlist</button><button class="ib" aria-label="Like"><i data-icon="heart"></i>Like</button><button class="ib" aria-label="Save"><i data-icon="save"></i>Save</button><button class="ib" aria-label="Share"><i data-icon="share"></i>Share</button></div>
+      <div class="acts"><button class="play solid"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><i data-icon="heart"></i>Wishlist</button><button class="ib" aria-label="Share"><i data-icon="share"></i>Share</button></div>
       <button class="ask">Ask to playtest<i data-icon="next"></i></button>
       <div class="asked-note">You asked to playtest. We'll tell you in Your turn.<button>Take back my ask<i data-icon="next"></i></button></div>
       <p class="free">Free until it comes out.</p>
