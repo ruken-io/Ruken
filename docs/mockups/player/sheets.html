@@ -305,8 +305,11 @@
   /* Phone typing: the language chip and title step aside so the main button is never cut by the keyboard. */
   @media (max-width: 600px) and (orientation: portrait) { body.keys .sheet :is(.ln, .x) { display: none !important; } body.keys .sheet h2 { margin-top: 0 !important; } body.keys .sheet :is(h1, h2, h3, .two, p:not(.sbad)) { display: none !important; }
     body.keys .sheet { bottom: 206px !important; max-height: calc(100vh - 214px) !important; } body.keys.abc .sheet { bottom: 310px !important; max-height: calc(100vh - 318px) !important; } }
-  /* The language button sits in the flow above the title, so it can never cover it (owner 21:07 UTC 12-05). */
-  .sheet:not(.mid) .ln { position: static !important; align-self: flex-start; margin: 0 0 -4px; }
+  /* The language button: top right, unless a close button is there; then top left, above the title (owner 21:07-21:11 UTC 12-05). */
+  .sheet:not(.mid) .ln { position: absolute !important; left: auto !important; right: 18px; top: 18px; margin: 0; }
+  .sheet:not(.mid):has(> .x) .ln { position: static !important; align-self: flex-start; margin: 0 0 -4px; }
+  @media (min-width: 601px), (orientation: landscape) { .sheet:not(.mid) .ln { right: 32px; top: 22px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .sheet:not(.mid) .ln { right: 22px; top: 12px; } }
   .sheet:not(.mid) h2, :is(#signin, #signup, #consent):not(.mid) h2 { margin-top: 0 !important; }
 </style>
 </head>
