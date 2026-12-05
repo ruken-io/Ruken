@@ -20,3 +20,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 22:55 UTC: "Rename the old RukenApp to RukenAppV1 and archive private it" (done the same minute: `ruken-io/RukenAppV1`, private and archived; it is still the read-only source to port from).
 - 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same body, draft and open-limit checks as `gh pr create`.
 - 2026-12-05 16:32 UTC: "I don't like V1 features plan as a name, it's just our plan; let's have one master plan document and we stick to it" (`docs/superpowers/plan.md`). Maker studio is the next mockup topic ("we need to create that page next"). Achievements on a new game just say "New".
+- 2026-12-05 16:42 UTC: "maker studio should be the combination between game submission and post-game creation, game submission was mostly solved with V1".

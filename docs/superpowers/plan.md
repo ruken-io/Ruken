@@ -202,7 +202,7 @@ One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thre
 | 4 | Sign-in and accounts | Part (`sheets.html` sign-in, sign-up, consent, offline) |
 | 5 | You, library and settings | Part (`you.html`) |
 | 6 | Maker page and its editor | Part (`maker.html`) |
-| 7 | Maker studio: submission, live game, numbers, playtesters, and editing the game page's text, store extras, achievements and what's new, and looking after talks | **Next to draw** (owner, 2026-12-05 16:32 UTC); Part (`playtesters.html`) |
+| 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | **Next to draw** (owner, 2026-12-05 16:32 UTC); Part (`playtesters.html`) |
 | 8 | Social (follow, friends, sends, block, report) | Part (share and report panels) |
 | 9 | Store: membership, DLC and season passes | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
