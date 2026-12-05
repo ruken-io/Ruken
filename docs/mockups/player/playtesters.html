@@ -10,7 +10,7 @@
      we did for ruken v1"). Reached by the Playtesters link on the maker's own game. Only while the game is not out yet.
      #list (asks and players), #empty (nobody yet), #invite (the invite panel), #stop (the Stop question). */
   html, body { overflow: auto; height: auto; }
-  .screen { height: auto; min-height: 100vh; overflow: visible; background: radial-gradient(ellipse at 50% 0%, #1d4a43, var(--felt-deep) 70%); }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: radial-gradient(ellipse at 50% 0%, var(--felt-raised), var(--felt-deep) 70%); }
   .top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
   .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
   .wrap { width: min(720px, 100% - 32px); margin: 0 auto; padding-bottom: 40px; display: grid; gap: 18px; }
@@ -71,7 +71,7 @@
 </style>
 </head>
 <body class="list">
-<main class="screen" data-state="ready">
+<main class="screen solidpage" data-state="ready">
   <header class="top"><button class="round glass" aria-label="Back to Moss Runner"><i data-icon="back"></i></button></header>
   <div class="wrap">
     <h1>Playtesters</h1>

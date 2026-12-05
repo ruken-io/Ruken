@@ -111,6 +111,12 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-05 01:02 UTC, owner: no drop shadow under the Play card or its Reviews view.
 - 2026-12-05 01:07 UTC, owner: no shadow on icons or words on a solid panel, card or page.
 - 2026-12-05 01:08 UTC, owner: the drop shadow under the Play card and its Reviews view stays (replaces 01:02).
+- 2026-12-05 07:16 UTC, owner: the feed shows when a game can be playtested.
+- 2026-12-05 07:16 UTC, owner: a game page that the maker has not changed uses Ruken's default palette.
+- 2026-12-05 07:16 UTC, owner: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
+- 2026-12-05 07:16 UTC: Ruken's own colours already come from Wada's book (Deep Slate Green, Dusky Green, Black, Blue, Glaucous Green, Scarlet); the light blue changes from #7cc4ff to Pale King's Blue #a7d4e4 to stay in it.
+- 2026-12-05 07:16 UTC, owner: palettes are made only from combinations in A Dictionary of Color Combinations Vol. 1 (Sanzo Wada).
+- 2026-12-05 07:16 UTC, owner: draw the full views of Write a review, All reviews, All talks and All achievements; Fable reviews the changes.
 - 2026-12-04 22:06 UTC, owner: "do this in the new claude project, that'll be our 2nd task after setup". The mockups of the redesigned player screens are made in the new Claude project, as its second task, right after setup (roadmap, section 12). This spec records the screens' structure; the mockups settle their look.
 ## 4. Data
 - Kept: the Neon Postgres database, its data, and the prisma/ schema and migrations, copied into the new repo unchanged (section 0).

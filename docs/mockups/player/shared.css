@@ -15,7 +15,7 @@
   --chalk: #ffffff;
   --sage: #b4cdc2;
   --pay: #006eb8;
-  --pay-light: #7cc4ff;
+  --pay-light: #a7d4e4; /* Pale King's Blue: every colour is from Wada's A Dictionary of Color Combinations (owner, 07:16 UTC) */
   --pip: #cb2f43;
   --font-display: "Ruken Digits", "Young Serif", Georgia, serif;
   --font-text: "Schibsted Grotesk", system-ui, sans-serif;
@@ -131,3 +131,22 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
    is only for things floating straight over a clip or a game, where it keeps them readable. */
 :is(.solid, .card, .rv, .panel, .sheet, .ask, .t, .box, .plan, .sum, .list, .grp, .row) :is(.icon, svg) { filter: none !important; }
 :is(.solid, .card, .rv, .panel, .sheet, .ask, .t, .box) :is(button, span, b, p, h1, h2, h3, a) { text-shadow: none !important; }
+
+/* No glass on a solid background (owner, 07:16 UTC; card 07:19: "Only on solid backgrounds"). Pages, panels, sheets
+   and cards are solid, and so is every button on them: no blur, no see-through, no rainbow lens edge, no sheen.
+   Glass stays only for controls floating straight over a playing clip or game. Pages with a solid background carry
+   .solidpage. Colours are all from Wada's A Dictionary of Color Combinations Vol. 1 (owner, 07:16 UTC): Deep Slate
+   Green #112f2c, Dusky Green #004f46, Black #111314, Blue #006eb8, Glaucous Green #b4cdc2, Pale King's Blue
+   #a7d4e4, Scarlet #cb2f43, White. */
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) {
+  --glass-bg: var(--felt-raised); --glass-heavy-bg: var(--felt); --glass-edge: none; --glass-pay: var(--pay);
+  --glass-filter: none; --glass-heavy-filter: none;
+}
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage), :is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) *:not(.hero *) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.panel, .sheet, [id=offline] { background: var(--felt) !important; }
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) .glass:not(.hero *) { background: var(--felt-raised) !important; box-shadow: none !important; text-shadow: none !important; }
+:is(.panel, .sheet, [id=offline], .card, .rv, .box) .glass { background: rgb(255 255 255 / .1) !important; }
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) :is(.play, .send) { background: var(--pay); box-shadow: none; text-shadow: none; }
+/* A clip playing inside a solid page (the game page's big clip) keeps glass on the controls floating over it. */
+.solidpage .hero { --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.20), rgb(255 255 255 / 0.04) 45%, rgb(17 19 20 / 0.18)); --glass-filter: blur(40px) saturate(2) brightness(0.9);
+  --glass-edge: inset 0 1.5px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(255 255 255 / 0.12), inset 3px 0 0 rgb(255 64 96 / 0.45), inset -3px 0 0 rgb(64 200 255 / 0.45), inset 0 3px 0 rgb(255 214 64 / 0.25), inset 0 -3px 0 rgb(120 96 255 / 0.25), 0 12px 40px rgb(0 0 0 / 0.35); }
