@@ -3,7 +3,7 @@
 Every instruction the owner gives, one dated line each, written in the turn it is given (time from `date`), in the owner's words where they are short. Every session loads this file. A rule that changes how work runs also goes into the owner's own rule-change pull request that turn.
 
 - 2026-12-04 21:53 UTC: "let's just do a fresh restart entirely ... we work in order this time strictly, ask as many cards as possible".
-- 2026-12-04 22:03 UTC: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly" (the spec's section 12).
+- 2026-12-04 22:03 UTC: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly" (now section 1 of `plan.md`).
 - 2026-12-04 22:03 UTC: "we use software design patterns and architecture patterns wherever possible".
 - 2026-12-04 22:05 UTC: "we design it tablet portrait, phone portrait, phone landscape, desktop landscape; in that order".
 - 2026-12-04 22:24 UTC: "Let's use as many external services as possibles ... if something else can do it, let them do it".

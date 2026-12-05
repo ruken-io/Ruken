@@ -72,6 +72,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 **Slice 2: Feed** (watching, signed out)
 - [ ] First-open hints ("Swipe up for the next game", "Tap for sound"), as V1; up to 5 upright and 5 wide clips per game, taking turns
 - [ ] Feed page state machine and stable item ids; Fresh tab
+- [ ] Game page data V1's database lacks (section 5): more clips per game (up to 5 upright and 5 wide) and its pictures
 - [ ] Ranker port: private strategy over `PRIVATE`, public fallback
 - [ ] Clip player: MP4 size picker (Auto), muted until one tap, playback state machine
 - [ ] Encoder makes MP4s in a few sizes with no start gap
@@ -86,8 +87,9 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Cookie consent notice and gating (ported)
 - [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; the R tab on the edge opens the Play card (spec section 3, 23:38 UTC to 00:20 UTC); the tab drags along either edge
 - [ ] Game page as a bento grid (spec section 3, 00:02 and 00:36 UTC): opens from the Play card and from tapping the clip in the feed; achievements tile
+- [ ] Game page data V1's database lacks (section 5): about, what's new and release date; facts (controls, players, languages); genres and moods; achievements and who has each (games start reporting them in slice 9; until then the tile shows what a game offers)
 - [ ] Loading screens: Ruken opening, and a game getting ready
-- [ ] Membership at $0 with its payment flow, as V1's /join (spec section 3, 00:10 UTC): Join, our own Pay screen, You're a member
+- [ ] Membership at $0 with its payment flow, as V1's /join (spec section 3, 00:10 UTC): Join, Pay through Coinflow's checkout inside our page (owner, 2026-12-05 09:05 UTC), You're a member
 - [ ] Play asks a signed-out person to sign in, then goes straight on to the game
 - [ ] Password reset by text
 - [ ] You page: account part (name, phone, password, computers, sign out)
@@ -97,7 +99,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 
 **Slice 4: Makers**
 - [ ] As V1: the new questions (about, genre, tags, languages, players, servers, good to know, 3 to 10 screenshots, up to 5 clips of each shape at 15 to 60 seconds, All Ages, 13+, 16+ or 18+); a new maker's three steps; the page editor one question at a time with social icons and Wada themes; Sent back, Accepted and the acceptance rate; decision day with weekly seats; a live game's rooms and changes held for review; a maker's numbers and the played-this-week switch; test videos; the CLI and `npx ruken mcp` doing everything the browser does; Report this page
-- [ ] Game page data V1's database lacks (section 5): more clips and pictures; about, what's new and release date; facts (controls, players, languages); genres and moods; the game's own colours
+- [ ] Game page data V1's database lacks (section 5): the game's own colours (Make it yours)
 - [ ] Submission flow ported (new game, questions, check, agreement, take off, throw away, GitHub connect, and the maker page editor `/make/page` with links and take-down), restyled in glass
 - [ ] The "plays offline?" question, plus the file scan flagged to staff; file list with sizes stored
 - [ ] Staff review before a game goes live (ported), and Report a game
@@ -141,7 +143,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] The store on the game page: DLC, and subscriptions (in V1, a season pass bought once, never renewing)
 - [ ] The buy card from the game page, from Extras while playing, or opened by the game; back in the game with it unlocked
 - [ ] Making an extra on one short form; staff check it, playing to see it unlocks
-- [ ] Game page data V1's database lacks (section 5): store extras (DLC and season passes), purchases and who owns what; achievements and who has each
+- [ ] Game page data V1's database lacks (section 5): store extras (DLC and season passes), purchases and who owns what; the way a game reports an achievement
 - [ ] Ruken hooks: achievements (the way a game reports one), stats, anonymous player analytics for makers, and the buy card request, from one script; an achievement shows "New" instead of a percent until about 50 players have played (owner, 2026-12-05)
 - [ ] Cancel and join again; no refunds for extras or season passes, only for Ruken membership (owner, 2026-12-05 08:55 UTC)
 
@@ -177,7 +179,7 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 | Slice 3: Accounts and play (with the Play card, the game page, and the $0 membership with its payment flow) | 3 | slice 2 merged | waiting |
 | Slice 4: Makers (submission port, review, /api/v1 games, Make it yours, playtests, game page data) | 3 | slice 3 merged | waiting |
 | Slice 5: Actions, Followed, sends, Your turn, wishlist, reviews, talks | 3 | slice 4 merged | waiting |
-| Slice 6: Launch (legal pages, ruken.io switch, RukenApp archived) | 3 | slice 5 merged and 20 green runs on main | waiting |
+| Slice 6: ruken.io switch (legal pages, ruken.io switch, RukenApp archived) | 3 | slice 5 merged and 20 green runs on main | waiting |
 | Mockups of every V1 feature, one page per topic (13 topics, section 3; Maker studio next); each topic is done before its slice starts | 1 | nothing; runs beside the build | waiting |
 | Slice 7: People (player pages, friends' activity, block, mute, restrict, settings) | 3 | slice 6 merged; Social, and You, library and settings mockups approved | waiting |
 | Slice 8: Staff (admin portal, authenticator sign-in, AI review and appeals, reports queue, image and link checks) | 3 | slice 7 merged; Staff mockups approved | waiting |
@@ -214,7 +216,7 @@ One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thre
 
 Where each piece V1 promised, and each V2 addition, is built. **Slice** is its roadmap slice (section 1). **Mockup**: **Drawn** names the mockup (in `docs/mockups/player/` on the mockups branch) that covers it; **Part** means a mockup shows some of it; **Needs** means nothing is drawn yet.
 
-V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`docs/superpowers/archive/2026-12-04/roadmap.md`, approved 2026-11-15), its archived `this-repo` skill and its product specs in `docs/superpowers/specs/` (2026-11-13 to 2026-12-04); and from `ruken-io/RukenPrivate`: `strategy/money-model.md`, `strategy/2026-11-15-ai-game-review-design.md`, `strategy/launch.md`. V1's process specs are not product and are not listed; V2's kit replaces them.
+V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`docs/superpowers/archive/2026-12-04/roadmap.md`, approved 2026-11-15), its archived `this-repo` skill and its product specs in `docs/superpowers/specs/` (2026-11-13 to 2026-12-04); and from `ruken-io/RukenPrivate`: `strategy/money-model.md`, `strategy/2026-11-15-ai-game-review-design.md`, `strategy/launch.md`. V1's process specs are not product and are not listed; V2's kit replaces them. The longer V1 notes this list was shortened from (the dated list of V1 specs read, V1's review format, the name "Jev" for the person who checks the AI) stay in git: `docs/superpowers/specs/2026-12-05-v1-features-back.md` at `ed8e839`.
 
 ### Topic 1: Feed
 
@@ -254,7 +256,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 
 | Feature | Slice | Mockup |
 |---|---|---|
-| Bento game page with Play, Like, Save, Share, Follow (V2 00:02, 00:36) | 3 | Drawn: game `#ruken` |
+| Bento game page with Play, Share, Follow; Like and Save stay in the feed (V2 00:02, 00:36; owner 09:32 UTC) | 3 | Drawn: game `#ruken` |
 | Media carousel: videos and 3 to 10 screenshots (game facts 2.8) | 3 | Drawn: game `#ruken` (a video shows a play mark and its length, a picture a picture mark) |
 | About (280 characters), genre, tags, languages, players, servers, good to know (game facts, online servers) | 3 | Drawn: game |
 | Age rating: All Ages, 13+, 16+, 18+ (apps spec) | 3 | Part: check the chip shows the four ratings |
@@ -334,11 +336,11 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Block, mute, restrict, and the People list (apps spec, Friends) | 7 | Needs |
 | Report on every page, review, reply, talk and person (apps spec; V2 07:42) | 4, 5, 7 | Part: drawn on game (`#thread.report` `.reported`), feed and maker page; people still to draw |
 
-### Topic 9: Store: membership, DLC and subscriptions
+### Topic 9: Store: membership, DLC and season passes
 
 | Feature | Slice | Mockup |
 |---|---|---|
-| Membership: Join, our own Pay screen, You're a member; priced $0 (V2 00:10; V1 /join) | 3 | Drawn: join `#join` `#pay` `#done` |
+| Membership: Join, Pay through Coinflow's checkout inside our page (owner 09:05 UTC), You're a member; priced $0 (V2 00:10; V1 /join) | 3 | Drawn: join `#join` `#pay` `#done` |
 | Cancel and join again (V1 slice 1) | 9 | Needs |
 | DLC: a one-off extra a member buys (makers' sales) | 9 | Drawn: game `#store` |
 | Subscriptions: in V1 the owner's word meant a season pass, "like battle passes", bought once for a season and never renewing (makers' sales, "31. B"). The owner picked the season pass on the 2026-12-05 08:42 UTC card; drawn as Moss Pass, $4.99 | 9 | Drawn: game `#store` |
@@ -393,18 +395,18 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 
 ## 5. Game page data V1's database lacks
 
-Found 2026-12-05 by checking the approved game page mockup against V1's prisma schema (`ruken-io/RukenAppV1`, pinned commit). `prisma/` is copied unchanged in slice 1 and only added to, so each gap is a schema addition (lane 3) in the slice that first shows it.
+Found 2026-12-05 by checking the approved game page mockup against V1's prisma schema (`ruken-io/RukenAppV1`, pinned commit). `prisma/` is copied unchanged in slice 1 and only added to, so each gap is a schema addition (lane 3) in the first slice that shows it. Makers edit them from slice 4 (Maker studio); until then the preview seed fills them.
 
 | Missing from V1's database | Slice | Note |
 |---|---|---|
 | Player reviews: stars, words, Helpful | 5 | V1's `GameReview` is the staff review, so the player's review needs another name |
 | Talks, and replies in a talk | 5 | The maker can reply, hide and report (Maker studio) |
-| Achievements: what a game offers, who has each, and a way for a game to report one | 9 | Shows "New" instead of a percent until about 50 players (owner, 2026-12-05) |
+| Achievements: what a game offers and who has each (slice 3); the way a game reports one (slice 9) | 3, 9 | Shows "New" instead of a percent until about 50 players (owner, 2026-12-05) |
 | Store extras: DLC and season passes, purchases, and who owns what | 9 | A season pass is bought once and never renews (owner's card, 2026-12-05 08:42 UTC); no refunds on extras (08:55 UTC) |
-| More clips and pictures per game | 4 | Up to 5 upright and 5 wide clips, 3 to 10 pictures |
-| About, what's new, release date | 4 | Edited in Maker studio |
-| Facts: controls, players, languages | 4 | |
-| Genres and moods, as tags | 4 | |
+| More clips and pictures per game | 2 | Up to 5 upright and 5 wide clips, 3 to 10 pictures |
+| About, what's new, release date | 3 | Edited in Maker studio |
+| Facts: controls, players, languages | 3 | |
+| Genres and moods, as tags | 3 | |
 | The game's own colours (Make it yours) | 4 | |
 | Reports on reviews, replies and people | 5, 7 | V1 reports covered games and pages only |
 
