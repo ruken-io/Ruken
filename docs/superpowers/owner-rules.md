@@ -94,3 +94,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 16:15 UTC (card): achievements have no icons; the left spot shows how rare each one is in big digits ("12%" over "have it"), filled in the main colour for the ones you have, with a tick and Got it.
 - 2026-12-05 16:17 UTC: the four numbers (reviews, this week, out since, ready in) move into the title panel, 2 by 2 under Repost and Share; on phones they come after the tags.
 - 2026-12-05 16:29 UTC: the game page mockups are approved visually ("it's gold").
+- 2026-12-05 16:32 UTC: one master plan document instead of separate plans (not called the V1 features plan); maker studio mockups next; achievements on a new game just say "New"; taken-down copy "Your saves are kept" is fine.
