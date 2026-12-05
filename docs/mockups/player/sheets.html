@@ -204,6 +204,12 @@
     body.typing .sheet { bottom: 38vh; border-radius: 32px 32px 0 0; } body.typing #signin :is(.ln, h2, .lower, .padbar) { display: none; }
   }
   body.typing #signin .ph { box-shadow: 0 0 0 3px var(--pay-light); }
+  /* Sideways phone (owner 20:39 UTC): the keyboard takes the bottom half; the card keeps the two fields and the button. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 52vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); }
+    body.typing #signin { top: 8px; transform: translateX(-50%); max-height: calc(48vh - 16px); gap: 8px; padding: 12px 20px; }
+    body.typing #signin :is(.ln, h2, .lower, .padbar, .x) { display: none; }
+  }
   /* Gamepad: the ring sits on what is chosen; hints are drawn by place. */
   body.pad .sheet :is(.field, .boxes).pf { transform: none; box-shadow: none !important; outline: 4px solid #fff !important; outline-offset: 3px; }
   .h-btn { display: none !important; } body.btn .h-fld { display: none !important; } body.btn .h-btn { display: inline-flex !important; }
