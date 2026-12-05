@@ -89,7 +89,7 @@
   .bad { display: none; color: #ffb4a8; font: 600 1rem/1.3 var(--font-text); }
   body.wrong .bad { display: block; } body.wrong .boxes span { box-shadow: 0 0 0 3px #ff8a78; }
   .ln { position: absolute; top: 18px; left: 18px; min-height: 44px; padding: 0 14px; border-radius: 22px; display: flex; align-items: center; gap: 8px; background: rgb(255 255 255 / .12); font: 600 .95rem/1 var(--font-text); }
-  #signin h2, #signup h2 { margin-top: 44px; }
+  #signin h2, #signup h2, #consent h2 { margin-top: 44px; }
   .ro { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 18px; border-radius: 16px; background: rgb(255 255 255 / .1); font: 400 1.05rem/1.2 var(--font-text); }
   .ro b { font-weight: 600; }
   .big { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: #1f6b4f; align-self: center; } .big .icon { width: 38px; height: 38px; }
@@ -97,7 +97,7 @@
   .langs { display: flex; flex-direction: column; } .langs button { min-height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; border-top: 1px solid rgb(255 255 255 / .1); font: 600 1.1rem/1 var(--font-text); }
   .langs button small { font: 400 .95rem/1 var(--font-text); color: var(--sage); margin-left: 10px; } .langs .on { color: var(--pay-light); }
   @media (max-height: 500px) and (orientation: landscape) {
-    #signin h2, #signup h2 { margin-top: 30px; } .ln { top: 10px; left: 10px; min-height: 36px; }
+    #signin h2, #signup h2, #consent h2 { margin-top: 38px; } .ln { top: 10px; left: 10px; min-height: 36px; }
     .boxes span { max-height: 48px; font-size: 1.3rem; } .big { width: 48px; height: 48px; } .big .icon { width: 28px; height: 28px; }
     #about .row2, #newpw .row2, #parent .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .langs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button { min-height: 44px; }
@@ -167,6 +167,7 @@
   </section>
 
   <section id="consent" class="sheet glass-heavy" role="dialog" aria-labelledby="co">
+    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
     <h2 id="co">Cookies?</h2>
     <p>We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</p>
     <p>No ads. We never sell your data.</p>

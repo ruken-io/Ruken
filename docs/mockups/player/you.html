@@ -57,7 +57,7 @@
   }
   /* Phone landscape: who and the account on the left, the games on the right. */
   @media (max-height: 500px) and (orientation: landscape) {
-    .col { width: calc(100% - 32px); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px 20px; align-items: start; padding: 64px 0 24px; }
+    .col { width: calc(100% - 32px); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px 20px; align-items: start; padding: 80px 0 24px; }
     .col > * { grid-column: 2; }
     .head, .mygames, .acct { grid-column: 1; }
     .head { grid-row: 1; } .mygames { grid-row: 2; }
@@ -88,6 +88,43 @@
     h2 { margin-top: 0; }
   }
   @media (orientation: landscape) { .t { aspect-ratio: 16 / 9; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+  /* Slice 3 account screens (owner 19:23 UTC 12-05): every row opens something. Panels rise from the bottom on an
+     upright phone or tablet and sit in the middle on a computer or a phone on its side. */
+  .nav { grid-template-columns: repeat(4, 1fr); }
+  .ibell { position: relative; } .ibell .dot { position: absolute; top: 12px; right: calc(50% - 12px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0b3d36; corner-shape: round !important; }
+  .dimbg { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 5; }
+  .pn { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; max-height: 92vh; overflow: auto; flex-direction: column; gap: 14px; padding: 24px 24px 28px; border-radius: 32px 32px 0 0; background: var(--felt); box-shadow: 0 -10px 40px rgb(0 0 0 / .4); }
+  body:is(.name, .phone, .password, .computers, .language, .delete) .dimbg { display: block; }
+  body.name #pname, body.phone #pphone, body.password #ppass, body.computers #pcomp, body.language #plang, body.delete #pdel { display: flex; }
+  .pn h3 { font: 400 1.8rem/1.1 var(--font-display); padding-right: 56px; }
+  .pn p { font: 400 1.05rem/1.45 var(--font-text); color: #e9f2ee; }
+  .pn .note { font-size: .95rem; color: var(--sage); }
+  .pn .x { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); }
+  .pn label { display: flex; flex-direction: column; gap: 8px; font: 600 1.05rem/1 var(--font-text); }
+  .fld { min-height: 58px; border-radius: 16px; padding: 0 18px; display: flex; align-items: center; gap: 12px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.15rem/1 var(--font-text); }
+  .fld.empty { color: #6b7a76; } .fld .cc { font-weight: 600; padding-right: 12px; border-right: 1px solid #c9d3cf; }
+  .pn .go { min-height: 62px; border-radius: 20px; font: 600 1.25rem/1 var(--font-text); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .pn .plain { min-height: 52px; border-radius: 18px; font: 600 1.05rem/1 var(--font-text); background: var(--felt-raised); }
+  .pn .red { background: #b3263e; color: #fff; }
+  .dev { display: flex; align-items: center; gap: 12px; min-height: 66px; border-top: 1px solid rgb(255 255 255 / .1); }
+  .dev:first-of-type { border-top: 0; } .dev div { flex: 1; } .dev b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .dev small { color: var(--sage); font: 400 .9rem/1.3 var(--font-text); }
+  .dev button { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt-raised); font: 600 .95rem/1 var(--font-text); }
+  .dev .here { color: var(--pay-light); font: 600 .9rem/1 var(--font-text); }
+  .langs { display: flex; flex-direction: column; } .langs button { min-height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; border-top: 1px solid rgb(255 255 255 / .1); font: 600 1.1rem/1 var(--font-text); }
+  .langs small { font: 400 .95rem/1 var(--font-text); color: var(--sage); margin-left: auto; margin-right: 6px; } .langs .on { color: var(--pay-light); }
+  .gone { display: none; border-radius: 20px; padding: 16px 18px; background: #5a1f2c; flex-direction: column; gap: 10px; }
+  .gone b { font: 600 1.1rem/1.3 var(--font-text); } .gone span { font: 400 1rem/1.4 var(--font-text); color: #f3d9de; }
+  .gone button { min-height: 52px; border-radius: 16px; background: #fff; color: #5a1f2c; font: 600 1.05rem/1 var(--font-text); }
+  body.deleting .gone { display: flex; } body.deleting .del { display: none; }
+  @media (orientation: landscape) {
+    .pn { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(560px, 100% - 32px); max-height: calc(100vh - 24px); border-radius: 30px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .pn { padding: 16px 20px; gap: 10px; width: min(640px, 100% - 24px); } .pn h3 { font-size: 1.4rem; } .pn .x { top: 10px; right: 10px; width: 40px; height: 40px; }
+    .fld { min-height: 46px; } .pn .go { min-height: 50px; } .dev { min-height: 50px; } .pn .two2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .langs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button { min-height: 42px; }
+  }
+  @media (max-width: 600px) and (orientation: portrait) { .pn { padding: 20px 18px 24px; } .pn h3 { font-size: 1.5rem; } }
 </style>
 </head>
 <body class="one">
@@ -113,13 +150,15 @@
     <section class="acct">
       <h2>Account</h2>
       <div class="list glass">
-        <button class="row"><b>Name</b><span class="val">Sam Rivera</span><i data-icon="next" class="chev"></i></button>
-        <button class="row"><b>Phone</b><span class="val">•••• 0142</span><i data-icon="next" class="chev"></i></button>
-        <button class="row"><b>Password</b><span class="val">Change</span><i data-icon="next" class="chev"></i></button>
-        <button class="row"><b>Computers</b><span class="val">2 signed in</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='name'"><b>Name</b><span class="val">Sam Rivera</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='phone'"><b>Phone</b><span class="val">•••• 0142</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='password'"><b>Password</b><span class="val">Change</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='computers'"><b>Signed in on</b><span class="val">3 places</span><i data-icon="next" class="chev"></i></button>
+        <button class="row" onclick="location.hash='language'"><b>Language</b><span class="val">English</span><i data-icon="next" class="chev"></i></button>
       </div>
       <button class="out glass">Sign out</button>
-      <button class="del">Delete my account</button>
+      <button class="del" onclick="location.hash='delete'">Delete my account</button>
+      <div class="gone" role="status"><b>Your account goes away on 19 December</b><span>Change your mind before then and everything stays: your games, saves and reviews.</span><button>Keep my account</button></div>
     </section>
   </div>
   <nav class="side" aria-label="Main">
@@ -127,13 +166,36 @@
     <button aria-label="Feed"><i data-icon="home"></i></button>
     <button aria-label="Search"><i data-icon="search"></i></button>
     <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button>
     <button class="on" aria-label="You"><i data-icon="you"></i></button>
   </nav>
   <nav class="nav glass" aria-label="Main">
-    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="on" aria-label="You"><i data-icon="you"></i></button>
+    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button><button class="on" aria-label="You"><i data-icon="you"></i></button>
   </nav>
+  <div class="dimbg"></div>
+  <section class="pn" id="pname" role="dialog" aria-labelledby="h1n"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1n">Change your name</h3>
+    <label>Name<span class="fld">Sam Rivera</span></label><label>Friend address<span class="fld"><span class="cc">ruken.io/@</span>samr</span></label>
+    <p class="note">Your old friend address keeps working for 30 days, so links you shared still open.</p><button class="go solid">Save</button></section>
+  <section class="pn" id="pphone" role="dialog" aria-labelledby="h1p"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1p">Change your phone number</h3>
+    <p>We text a code to the new number to check it's yours. You sign in with the new number after that.</p>
+    <label>New phone number<span class="fld"><span class="cc">+1</span><span>(555) 388-2914</span></span></label><button class="go solid">Text me the code</button></section>
+  <section class="pn" id="ppass" role="dialog" aria-labelledby="h1w"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1w">Change your password</h3>
+    <div class="two2" style="display:grid;gap:12px"><label>Your password now<span class="fld">••••••••••</span></label><label>New password<span class="fld empty">At least 8 characters</span></label></div>
+    <button class="go solid">Save</button><button class="plain">I forgot my password</button></section>
+  <section class="pn" id="pcomp" role="dialog" aria-labelledby="h1c"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1c">Where you're signed in</h3>
+    <div><div class="dev"><i data-icon="devices"></i><div><b>This phone</b><small>iPhone · Safari</small></div><span class="here">You're here</span></div>
+    <div class="dev"><i data-icon="devices"></i><div><b>Windows computer</b><small>Chrome · 2 days ago · Texas</small></div><button>Sign out</button></div>
+    <div class="dev"><i data-icon="devices"></i><div><b>iPad</b><small>Safari · 3 weeks ago · Texas</small></div><button>Sign out</button></div></div>
+    <p class="note">Don't know one of these? Sign it out, then change your password.</p><button class="plain">Sign out everywhere else</button></section>
+  <section class="pn" id="plang" role="dialog" aria-labelledby="h1l"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1l">Language</h3>
+    <p class="note">Ruken picked English from your phone. Pick another and every screen changes right away.</p>
+    <span class="fld empty"><i data-icon="search"></i>Find a language</span>
+    <div class="langs"><button class="on">English<i data-icon="check"></i></button><button>Español<small>Spanish</small></button><button>Português<small>Portuguese</small></button><button>Français<small>French</small></button><button>Deutsch<small>German</small></button><button>日本語<small>Japanese</small></button></div></section>
+  <section class="pn" id="pdel" role="dialog" aria-labelledby="h1d"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1d">Delete your account?</h3>
+    <p>We wait 14 days before deleting it. Sign in before then and nothing is lost. After that, your saves, reviews, talks and anything you bought are gone for good.</p>
+    <button class="go red">Delete my account</button><button class="plain">Keep my account</button></section>
 </main>
-<script>const v = () => { document.body.className = (location.hash || '#one').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { document.body.className = (location.hash || '#one').slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
 </body>
 </html>
