@@ -86,7 +86,7 @@
     .wrap { width: calc(100% - 24px); } .step { gap: 16px; } h1 { font-size: 2.2rem; } .lede { font-size: 1.05rem; }
     .gets { grid-template-columns: 1fr; gap: 8px; } .get { grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 14px; } .get .icon { grid-row: span 2; align-self: center; }
     .card { padding: 16px; border-radius: 28px; } .plan { min-height: 100px; padding: 12px; } .plan .price { font-size: 1.8rem; }
-    .main { min-height: 62px; font-size: 1.2rem; } .field { min-height: 54px; } .wallets { grid-template-columns: 1fr; }
+    .main { min-height: 62px; font-size: 1.2rem; } .field { min-height: 54px; } 
     .wall { aspect-ratio: 16 / 11; border-radius: 26px; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
@@ -98,6 +98,30 @@
     .main { min-height: 54px; font-size: 1.1rem; } .field { min-height: 48px; } .wallet { min-height: 50px; } label { gap: 6px; }
     #done { padding-top: 2vh; gap: 10px; } #done .big { width: 64px; height: 64px; } #done .big .icon { width: 32px; height: 32px; } #done .wall { display: none; }
   }
+  /* Fable review of Pay and You're in (09:16 UTC 12-05). */
+  .screen :is(.icon, svg) { filter: none !important; } .screen :is(button, span, b, p, h1, h2, a) { text-shadow: none !important; }
+  .head { display: grid; gap: 10px; } @media (orientation: landscape) { #pay .head { grid-column: 1 / -1; } }
+  .safe { display: flex; align-items: center; gap: 8px; font: 600 1rem/1.2 var(--font-text); color: var(--chalk); } .safe .icon { width: 20px; height: 20px; color: var(--pay-light); }
+  .wallet { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.2rem; } .wallet .icon { width: 24px; height: 24px; }
+  .wallet.crypto { display: grid; gap: 4px; align-content: center; min-height: 64px; background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 2px rgb(180 205 194 / .25); }
+  .wallet.crypto b { font: 600 1.1rem/1 var(--font-text); } .wallet.crypto small { font: 400 .9rem/1.2 var(--font-text); color: var(--sage); }
+  .nocharge { font: 400 .98rem/1.4 var(--font-text); color: var(--chalk); text-align: center; text-wrap: balance; }
+  .by { text-align: center; text-wrap: balance; }
+  .beta :is(i, svg, .icon) { width: 22px; height: 22px; min-width: 22px; }
+  #pay .back { justify-self: start; }
+  @media (min-width: 1000px) { .mini .thumb { width: 160px; } }
+  body.done .top .round { visibility: hidden; }
+  #done { min-height: calc(100vh - 124px); align-content: center; padding-top: 0; gap: 16px; }
+  #done .wall { width: min(680px, 100%); aspect-ratio: 16 / 8; }
+  #done .big { width: 104px; height: 104px; border-radius: 30%; margin-top: -68px; z-index: 1; box-shadow: 0 0 0 8px var(--felt); animation: pop .3s ease-out both; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #done .big { animation: none; } }
+  @media (max-width: 600px) and (orientation: portrait) { #done p { max-width: 100%; font-size: 1.05rem; text-wrap: balance; } #done { min-height: calc(100vh - 100px); } }
+  @media (max-height: 500px) and (orientation: landscape) { #done .wall { display: grid; aspect-ratio: 16 / 3.2; width: min(560px, 100%); } #done .big { margin-top: -40px; box-shadow: 0 0 0 6px var(--felt); } #done { min-height: calc(100vh - 80px); } }
+  /* Quarterly added, greyed out like Yearly (owner, 09:17 UTC). */
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 600px) and (orientation: portrait) { .plans { grid-template-columns: 1fr 1fr; } .plan.on { grid-column: 1 / -1; } }
+  @media (max-height: 500px) and (orientation: landscape) { .plans { grid-template-columns: 1fr 1fr; } .plan.on { grid-column: 1 / -1; min-height: 64px; } .plan.off { min-height: 72px; } }
 </style>
 </head>
 <body class="join">
@@ -121,6 +145,7 @@
           <h2>Pick how you pay</h2>
           <div class="plans" role="radiogroup" aria-label="Plan">
             <button class="plan on" role="radio" aria-checked="true"><b>Monthly</b><span class="price">$0</span><small>a month</small></button>
+            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Quarterly</b><span class="price">Later</span><small>When paid plans start</small></button>
             <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small>When paid plans start</small></button>
           </div>
           <button class="main solid">Continue</button>
@@ -131,39 +156,38 @@
     </section>
 
     <section id="pay" class="step">
+      <div class="head"><span class="kick">Step 2 of 2</span><h1>Join free</h1></div>
       <div class="col">
-        <span class="kick">Step 2 of 2</span>
-        <h1>Pay</h1>
         <div class="card">
           <div class="mini"><span class="thumb"><div class="clip" data-scene="mossWide"></div></span><div><b>Ruken membership</b><small>Monthly · stop any time</small></div></div>
-          <div class="sumrow"><span>Each month</span><span>$0.00</span></div>
           <div class="sumrow total"><span>Today</span><span>$0.00</span></div>
         </div>
         <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b> We'll text you before it ever costs money.</span></p>
       </div>
       <div class="col">
         <div class="card">
-          <div class="wallets"><button class="wallet">Apple Pay</button><button class="wallet">Google Pay</button><button class="wallet crypto">Pay with crypto</button></div>
+          <p class="safe"><i data-icon="lock"></i>Safe payment by Coinflow</p>
+          <div class="wallets"><button class="wallet"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto"><b>Pay with crypto</b><small>Digital money, like Bitcoin</small></button></div>
           <span class="or">or a card</span>
+          <p class="nocharge">We won't charge this card. We'll text you before it ever costs money.</p>
           <label>Card number<span class="field focus">4242 4242 4242 4242</span></label>
           <div class="two">
-            <label>Ends<span class="field empty">MM / YY</span></label>
+            <label>Expires<span class="field empty">MM / YY</span></label>
             <label>Code on the back<span class="field empty">123</span></label>
           </div>
           <label>Name on card<span class="field">Dana Reed</span></label>
-          <button class="main solid">Pay $0.00</button>
-          <p class="by"><i data-icon="lock"></i>Card details go safely to Coinflow, never to us.</p>
+          <button class="main solid">Join free</button>
+          <p class="by">Your card is kept safe by Coinflow, a payment company.</p>
         </div>
-        <button class="quiet">Back</button>
       </div>
     </section>
 
     <section id="done" class="step">
+      <div class="wall"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="neon"></div></span><span><div class="clip" data-scene="tavern"></div></span></div>
       <span class="big"><i data-icon="check"></i></span>
       <h1>You're in</h1>
-      <p>Every game on Ruken is yours to play. We'll send your receipt by text.</p>
+      <p>Every game on Ruken is yours to play.</p>
       <button class="main solid"><i data-icon="play"></i>Start playing</button>
-      <div class="wall"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="neon"></div></span><span><div class="clip" data-scene="tavern"></div></span></div>
     </section>
   </div>
 </main>
