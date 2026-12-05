@@ -73,3 +73,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 08:55 UTC: no refunds for extras or season passes; refunds only for the app itself (Ruken membership).
 - 2026-12-05 09:05 UTC: redo Join Ruken in our palette; players pay through Coinflow (its checkout inside our page, like Stripe), not our own card form.
 - 2026-12-05 09:12 UTC: Yearly greyed out until paid plans are on; say membership is free only during the public beta; "Phone, tablet and computer"; no made-up game counts.
+- 2026-12-05 09:14 UTC: keep Coinflow's crypto options; Pay shows Pay with crypto beside Apple Pay and Google Pay.

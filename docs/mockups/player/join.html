@@ -60,6 +60,7 @@
   .sumrow.total { padding-top: 14px; border-top: 1px solid rgb(180 205 194 / .25); } .sumrow.total span:last-child { font: 400 2rem/1 var(--font-display); }
   .mini { display: flex; align-items: center; gap: 14px; } .mini .thumb { position: relative; width: 96px; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; flex: none; } .mini .clip { position: absolute; inset: 0; display: block !important; }
   .mini b { font: 600 1.15rem/1.2 var(--font-text); color: var(--chalk); } .mini small { display: block; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); margin-top: 4px; }
+  .wallet.crypto { grid-column: 1 / -1; }
   .wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .wallet { min-height: 58px; border-radius: 18px; background: var(--chalk); color: var(--felt-deep); font: 600 1.1rem/1 var(--font-text); corner-shape: squircle; }
   .or { display: flex; align-items: center; gap: 12px; font: 400 .95rem/1 var(--font-text); color: var(--sage); } .or::before, .or::after { content: ""; flex: 1; height: 1px; background: rgb(180 205 194 / .25); }
@@ -142,7 +143,7 @@
       </div>
       <div class="col">
         <div class="card">
-          <div class="wallets"><button class="wallet">Apple Pay</button><button class="wallet">Google Pay</button></div>
+          <div class="wallets"><button class="wallet">Apple Pay</button><button class="wallet">Google Pay</button><button class="wallet crypto">Pay with crypto</button></div>
           <span class="or">or a card</span>
           <label>Card number<span class="field focus">4242 4242 4242 4242</span></label>
           <div class="two">
