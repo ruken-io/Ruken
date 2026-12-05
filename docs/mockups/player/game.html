@@ -471,6 +471,149 @@
   @media (max-width: 600px) and (orientation: portrait) { .t-hero .thumbs span { flex-basis: calc((100% - 24px) / 3.4); } .tnext { width: 38px; height: 38px; } }
   /* Like and Save belong to the feed, not the game page (owner, 09:32 UTC): only Share sits under Play. */
   .acts, body.soon .acts, body.asked .acts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* ===== After a tap (owner, 15:17 UTC 12-05: every game page action drawn end to end) ===== */
+  .alt { display: none !important; }
+  /* Sound on: the button shows the speaker with waves. #soundon */
+  body.soundon .playclip .m0 { display: none !important; } body.soundon .playclip .m1 { display: grid !important; }
+  /* Follow, Repost: tapped. #tapped */
+  body.tapped .maker .follow .f0 { display: none; } body.tapped .maker .follow .f1 { display: inline-flex !important; align-items: center; gap: 6px; }
+  body.tapped .maker .follow { background: var(--pg-text); color: var(--pg-card); box-shadow: none; }
+  .maker .follow .icon { width: 16px; height: 16px; stroke-width: 3; filter: none; }
+  body.tapped .acts .ib[aria-label=Repost] { background: var(--pg-text) !important; color: var(--pg-card); box-shadow: none; }
+  body.tapped .acts .ib .r0 { display: none; } body.tapped .acts .ib .r1 { display: inline !important; }
+  /* Wishlist tapped: says so, with a tick. #soon.wished */
+  body.wished .wish .w0 { display: none !important; } body.wished .wish .w1 { display: inline-flex !important; align-items: center; gap: 10px; }
+  body.wished .acts .wish.solid { background: var(--pg-card) !important; color: var(--pg-text) !important; box-shadow: inset 0 0 0 2px var(--pg-line); }
+  /* Panels on the game page are solid green: there is no clip behind them. */
+  body:is(.sharep, .needsign, .takeback, .deleteq, .adult, .failed, .signin) .rdim { display: block; }
+  body.sharep #sharep, body.needsign #ask, body.takeback #takeback, body.deleteq #deleteq, body.adult #adult, body.signin #signin { display: flex; }
+  #sharep .faces { display: flex; gap: 16px; overflow: hidden; padding: 4px 2px; }
+  #sharep .face { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 72px; font: 600 1rem/1.1 var(--font-text); }
+  #sharep .face > span { width: 64px; height: 64px; border-radius: 50%; corner-shape: round; box-shadow: 0 0 0 2px rgb(255 255 255 / .8); }
+  #sharep .face.on > span { box-shadow: 0 0 0 4px var(--pay-light); }
+  #sharep .face.on::after { content: ""; position: absolute; top: 0; right: 2px; width: 22px; height: 22px; border-radius: 50%; corner-shape: round; background: var(--pay) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: 0 0 0 2px var(--felt); }
+  .rpanel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rpanel .two button, .rpanel .alt2 { min-height: 58px; border-radius: 26px; corner-shape: squircle; background: var(--felt-raised); color: var(--chalk); font: 600 1.1rem/1 var(--font-text); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .rpanel .alt2 { align-self: stretch; }
+  .rpanel .two .icon { width: 22px; height: 22px; }
+  .rpanel .warn { padding: 14px 16px; border-radius: 18px; corner-shape: squircle; background: rgb(226 98 94 / .18); color: #ffd9d6; font: 600 1.02rem/1.35 var(--font-text); }
+  .rpanel .marks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .rpanel .marks span { padding: 8px 14px; border-radius: 14px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); }
+  @media (max-width: 600px) and (orientation: portrait) { #sharep .face { min-width: 56px; font-size: .85rem; } #sharep .face > span { width: 50px; height: 50px; } }
+
+  /* Videos and pictures: our own full-screen viewer (owner 23:33 UTC: nothing native). #viewing (a video) and
+     #viewing.photo (a picture). Swipe or the arrows for the next one; the strip shows where you are. */
+  .viewer { display: none; position: fixed; inset: 0; z-index: 50; background: #050807; color: #fff; grid-template-rows: auto 1fr auto; }
+  body.viewing .viewer { display: grid; }
+  .viewer .vtop { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .viewer .vtop b { margin-right: auto; font: 600 1.05rem/1 var(--font-text); }
+  .viewer .vb { width: 52px; height: 52px; border-radius: 50%; corner-shape: round; display: grid; place-items: center; background: rgb(255 255 255 / .14); }
+  .viewer .stage2 { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 76px; }
+  .viewer .media { position: relative; width: min(100%, calc((100vh - 210px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
+  .viewer .media .clip { display: block !important; }
+  .viewer .nav2 { position: absolute; top: 50%; transform: translateY(-50%); }
+  .viewer .nav2.l { left: 14px; } .viewer .nav2.r { right: 14px; }
+  .viewer .nav2.l .icon { transform: scaleX(-1); }
+  .viewer .vctl { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .viewer .vctl .bar { flex: 1; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .3); position: relative; }
+  .viewer .vctl .bar::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 3px; background: #fff; }
+  .viewer .vctl small { font: 600 .95rem/1 var(--font-text); }
+  body.photo .viewer .vctl { display: none; }
+  .viewer .strip { display: flex; gap: 8px; justify-content: safe center; padding: 12px 16px 18px; overflow-x: auto; scrollbar-width: none; }
+  @media (max-width: 600px) { .viewer .strip { justify-content: flex-start; } }
+  .viewer .strip span { position: relative; flex: none; width: 92px; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; opacity: .55; }
+  .viewer .strip span .clip { display: block !important; }
+  .viewer .strip .on { opacity: 1; box-shadow: 0 0 0 3px #fff; }
+  body.photo .viewer .strip .s1 { opacity: .55; box-shadow: none; } body.photo .viewer .strip .s3 { opacity: 1; box-shadow: 0 0 0 3px #fff; }
+  body.photo .viewer .media .vclip { display: none !important; } .viewer .media .pclip { display: none !important; } body.photo .viewer .media .pclip { display: block !important; }
+  body.photo .viewer .vtop .n1 { display: none; } .viewer .vtop .n3 { display: none; } body.photo .viewer .vtop .n3 { display: inline; }
+  .viewer .icon { filter: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .viewer .stage2 { padding: 0; } .viewer .media { width: 100%; border-radius: 0; } .viewer .nav2 { display: none; } .viewer .strip span { width: 64px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .viewer { grid-template-rows: auto 1fr; } .viewer .strip { display: none; } .viewer .vtop { position: absolute; left: 0; right: 0; top: 0; z-index: 2; } .viewer .vtop b { text-shadow: 0 1px 6px #000; } .viewer .stage2 { padding: 8px 70px; } .viewer .media { width: min(100%, calc((100vh - 16px) * 16 / 9)); } }
+
+  /* Reviews after a tap. #mine: your posted review sits first, with Edit and Delete. #mine.deleteq asks first.
+     #helped: Helpful Yes tapped. #noreviews: nothing yet. #write.nostars: Post pressed with no stars. */
+  .rev.mine { display: none; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--pg-inner); box-shadow: inset 0 0 0 2px var(--pg-accent); }
+  .rev.mine .yours { font: 600 .85rem/1 var(--font-text); color: var(--pg-accent); }
+  .rev.mine .own { display: flex; gap: 8px; }
+  .rev.mine .own button { min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--pg-card); font: 600 .98rem/1 var(--font-text); display: inline-flex; align-items: center; gap: 6px; }
+  body.mine .rev.mine { display: grid; } body.mine .t-reviews .write { display: none; }
+  body.helped .t-reviews .rev:not(.mine) .help .y1 { background: var(--pg-text); color: var(--pg-card); }
+  body.helped .t-reviews .rev:not(.mine) .help .y1 .c0 { display: none; } body.helped .t-reviews .rev:not(.mine) .help .y1 .c1 { display: inline !important; }
+  .t-reviews .empty2, .t-score .empty2, .t-talk .empty2 { display: none; }
+  body.noreviews .t-reviews :is(.sort, .rev, .wide:not(.write)), body.noreviews .t-score :is(.big, .bars) { display: none; }
+  body.noreviews .t-reviews .empty2, body.noreviews .t-score .empty2 { display: grid; }
+  body.noreviews .stat.score b, body.noreviews .stat.score span:last-child { display: none; } body.noreviews .stat.score .new { display: block !important; }
+  .empty2 { gap: 6px; padding: 14px 0 4px; } .empty2 b { font: 600 1.15rem/1.2 var(--font-text); } .empty2 span { font: 400 1rem/1.4 var(--font-text); color: var(--pg-soft); }
+  .stat.score .new { font: 400 2rem/1 var(--pg-font); }
+  body.nostars #write .stars5 button { color: rgb(255 255 255 / .28); } body.nostars #write .says { display: none; } body.nostars #write .yn .on { background: var(--pg-card); color: var(--pg-text); }
+  body.nostars #write .yn .on + button, body.nostars #write .yn button:first-child { box-shadow: none; }
+  #write .need { display: none; padding: 12px 14px; border-radius: 16px; background: rgb(226 98 94 / .2); font: 600 1rem/1.3 var(--font-text); }
+  body.nostars #write .need { display: block; } body.nostars #write .stars5 button { box-shadow: inset 0 0 0 2px rgb(226 98 94 / .7); }
+
+  /* Talks after a tap. #newtalk: start one. #thread.posted: your reply lands at the end, marked as yours.
+     #thread.liked: a heart filled. #notalks: nothing yet. */
+  body.newtalk .bento, body.newtalk .top .ttl, body.newtalk .top [aria-label=Search] { display: none; }
+  body.newtalk #newtalk { display: grid; }
+  .field2 { min-height: 64px; border-radius: 20px; padding: 0 16px; display: flex; align-items: center; background: var(--pg-inner); box-shadow: inset 0 0 0 2px var(--pg-accent); font: 600 1.15rem/1.3 var(--font-text); }
+  .addpic { min-height: 56px; border-radius: 20px; background: var(--pg-inner); display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.05rem/1 var(--font-text); }
+  .rp.minep { display: none; } body.posted .rp.minep { display: grid; } body.posted .replybar .ph2, body.posted .replybar .replyto { display: none !important; }
+  .rp.minep { padding: 12px 14px; border-radius: 18px; background: var(--pg-inner); box-shadow: inset 0 0 0 2px var(--pg-accent); }
+  .rp.minep .yours { font: 600 .85rem/1 var(--font-text); color: var(--pg-accent); }
+  body.liked #leo .acts2 button:first-child { color: #ff5a73; } body.liked #leo .acts2 button:first-child .icon { fill: currentColor; }
+  body.liked #leo .acts2 .l0 { display: none; } body.liked #leo .acts2 .l1 { display: inline !important; }
+  body.notalks .t-talk :is(.talk, .wide) { display: none; } body.notalks .t-talk .empty2 { display: grid; }
+  .t-talk .empty2 .main2 { margin-top: 8px; min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 1.05rem/1 var(--font-text); }
+
+  /* Store: a payment that didn't go through (#store.buy.failed); Buy when signed out asks to sign in (#store.signin). */
+  body.failed #buy .warn { display: block !important; } body.failed #buy .go .g0 { display: none; } body.failed #buy .go .g1 { display: inline !important; }
+
+  /* Playtest: Take back my ask asks first (#asked.takeback). A maker stopped your playtest (#soon.stopped). */
+  .stopped-note { display: none; padding: 14px 16px; border-radius: 18px; background: var(--pg-card); font: 400 1.02rem/1.4 var(--font-text); }
+  .stopped-note b { display: block; font-weight: 600; margin-bottom: 2px; }
+  body.stopped .stopped-note { display: block; } body.stopped .ask, body.stopped .ptb { display: none !important; }
+
+  /* Make it yours: Change opens every color set (#edit.colors); Save shows it's saved (#edit.saved). */
+  .edit-panel .allsets { display: none; }
+  body.colors .edit-panel > :not(h2, .allsets, .done) { display: none !important; } body.colors .edit-panel .allsets { display: grid; gap: 10px; }
+  body.colors .edit-panel h2 .h0 { display: none; } body.colors .edit-panel h2 .h1 { display: inline !important; }
+  .allsets .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 46vh; overflow: auto; }
+  .allsets i { display: grid; grid-template-columns: repeat(4, 1fr); height: 40px; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .15); }
+  .allsets i.on { box-shadow: 0 0 0 3px var(--pay-light); }
+  .allsets small { font: 400 .9rem/1.3 var(--font-text); color: var(--sage); }
+  .saved-toast { display: none; position: fixed; z-index: 6; left: 50%; top: 18px; transform: translateX(-50%); align-items: center; gap: 10px; padding: 14px 20px; border-radius: 22px; corner-shape: squircle; background: var(--felt); color: var(--chalk); font: 600 1.05rem/1.2 var(--font-text); box-shadow: 0 12px 32px rgb(0 0 0 / .35); width: max-content; max-width: calc(100% - 24px); }
+  .saved-toast .icon { width: 22px; height: 22px; color: var(--pay-light); filter: none; }
+  body.saved .saved-toast { display: flex; } body.saved .edit-panel .done .d0 { display: none; } body.saved .edit-panel .done .d1 { display: inline-flex !important; align-items: center; gap: 8px; }
+
+  /* From the database (owner 15:13 UTC): an 18+ game asks first (#adult); a computer-only game on a phone (#computer);
+     a game taken off by its maker (#gone) or taken down by us (#gone.down); a game that isn't there (#missing). */
+  body.adult .bento { filter: blur(14px); }
+  .pcnote { display: none; padding: 14px 16px; border-radius: 18px; background: var(--pg-card); font: 400 1.02rem/1.4 var(--font-text); }
+  .pcnote b { display: block; font-weight: 600; margin-bottom: 2px; }
+  body.computer .pcnote { display: block; } body.computer .acts .play { display: none; } body.computer .acts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pcbtn { display: none; min-height: 60px; border-radius: 26px; corner-shape: squircle; font: 600 1.15rem/1 var(--font-text); align-items: center; justify-content: center; gap: 10px; }
+  body.computer .pcbtn { display: flex; }
+  .msgpage { display: none; min-height: calc(100vh - 80px); place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
+  .msgpage .bigi { width: 96px; height: 96px; border-radius: 50%; corner-shape: round; display: grid; place-items: center; background: var(--pg-card); color: var(--pg-accent); }
+  .msgpage .bigi .icon { width: 46px; height: 46px; filter: none; }
+  .msgpage h1 { font-size: 2.2rem; max-width: 560px; } .msgpage p { font: 400 1.15rem/1.45 var(--font-text); color: var(--pg-soft); max-width: 460px; }
+  .msgpage .solid { min-height: 64px; padding: 0 36px; margin-top: 6px; font: 600 1.2rem/1 var(--font-text); color: #fff; display: inline-flex; align-items: center; gap: 10px; }
+  .msgpage .gthumb { width: min(360px, 80vw); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; position: relative; filter: grayscale(.8) brightness(.7); }
+  .msgpage .gthumb .clip { display: block !important; }
+  body:is(.gone, .missing, .offline) .bento, body:is(.gone, .missing, .offline) .top .ttl { display: none; }
+  body:is(.gone, .missing, .offline) .top [aria-label="Search"] { margin-left: auto; }
+  body.gone #gone, body.missing #missing, body.offline #offline2 { display: grid; }
+  body.down #gone .p0 { display: none; } body.down #gone .p1 { display: block !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .msgpage h1 { font-size: 1.8rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .msgpage { min-height: calc(100vh - 70px); gap: 8px; } .msgpage .gthumb { width: 220px; } .msgpage .bigi { width: 64px; height: 64px; } .msgpage h1 { font-size: 1.6rem; } .msgpage .solid { min-height: 52px; } }
+
+  /* The page loading: grey shapes where the tiles go (#loading). */
+  body.loading .bento > * { color: transparent !important; background: var(--pg-card) !important; box-shadow: none !important; border-color: transparent !important; animation: pulse 1.4s ease-in-out infinite alternate; }
+  body.loading .bento > * * { visibility: hidden; }
+  body.loading .top .ttl { opacity: 0; }
+  @keyframes pulse { to { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { body.loading .bento > * { animation: none; } }
 </style>
 </head>
 <body class="ruken">
@@ -483,7 +626,7 @@
   </header>
   <div class="wrap bento">
     <section class="t t-hero">
-      <div class="hero"><div class="clip" data-scene="mossWide"></div><span class="vbar"><b></b></span><button class="playclip glass" aria-label="Sound on"><i data-icon="muted"></i></button></div>
+      <div class="hero"><div class="clip" data-scene="mossWide"></div><span class="vbar"><b></b></span><button class="playclip glass" aria-label="Sound on"><span class="m0" style="display:grid"><i data-icon="muted"></i></span><span class="m1 alt"><i data-icon="sound"></i></span></button></div>
       <div class="carousel">
       <div class="thumbs">
         <span class="vid on"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>0:32</b></span>
@@ -502,18 +645,21 @@
         <div class="head">
           <span class="ptb"><i data-icon="pad"></i>Playtest</span>
           <h1>Moss Runner</h1>
-          <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<button class="follow">Follow</button></div>
+          <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<button class="follow"><span class="f0">Follow</span><span class="f1 alt"><i data-icon="check"></i>Following</span></button></div>
           <p class="line">Jump, grab the coins, don't touch the purple things.</p>
           <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span><span class="tag">For everyone</span></div>
         </div>
       <span class="opens">Comes out 30 January</span>
-      <div class="acts"><button class="play solid"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><i data-icon="heart"></i>Wishlist</button><button class="ib" aria-label="Repost"><i data-icon="repost"></i>Repost</button><button class="ib" aria-label="Share"><i data-icon="share"></i>Share</button></div>
+      <div class="acts"><button class="play solid"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><span class="w0" style="display:inline-flex;align-items:center;gap:10px"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button><button class="ib" aria-label="Repost"><i data-icon="repost"></i><span class="r0">Repost</span><span class="r1 alt">Reposted</span></button><button class="ib" aria-label="Share"><i data-icon="share"></i>Share</button></div>
       <button class="ask">Ask to playtest<i data-icon="next"></i></button>
       <div class="asked-note">You asked to playtest. We'll tell you in Your turn.<button>Take back my ask<i data-icon="next"></i></button></div>
       <p class="free">Free until it comes out.</p>
+      <div class="stopped-note"><b>Your playtest has ended</b>Pixel Fern finished testing. Thanks for helping! You can play when it comes out.</div>
+      <div class="pcnote"><b>This game needs a computer</b>It needs a keyboard and a big screen. Open ruken.io on a computer to play.</div>
+      <button class="pcbtn solid"><i data-icon="link"></i>Copy the link</button>
     </section>
-    <section class="t stat score"><small>Reviews</small><b>4.6 <span class="stars">★★★★★</span></b><span>Players love it</span></section>
-    <section class="t stat played"><small>Played</small><b>12,400</b><span>times</span></section>
+    <section class="t stat score"><small>Reviews</small><b>4.6 <span class="stars">★★★★★</span></b><span>Players love it</span><span class="new alt">New</span></section>
+    <section class="t stat played"><small>This week</small><b>1,240</b><span>people played</span></section>
     <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Last update 3 days ago</span></section>
     <section class="t stat out-soon"><small>Comes out</small><b>30 Jan</b><span>2027</span></section>
     <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
@@ -554,12 +700,15 @@
       <h2>Reviews</h2>
       <div class="big"><span class="n">4.6</span><span class="stars">★★★★★</span><span class="meta">128 reviews · 94% say yes</span></div>
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div>
+      <div class="empty2"><b>No stars yet</b><span>The score shows after 3 reviews.</span></div>
     </section>
     <section class="t t-reviews box">
         <h2>What players say</h2>
         <button class="wide write"><i data-icon="star"></i>Write a review</button>
+        <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · just now</span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="own"><button><i data-icon="edit"></i>Edit</button><button>Delete</button></div></article>
+        <div class="empty2"><b>No reviews yet</b><span>Be the first to say what you think.</span></div>
         <div class="sort"><button class="on">Most helpful</button><button>Newest</button><button>Lowest first</button></div>
-        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button>Yes · 24</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
+        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <button class="wide">All 128 reviews<i data-icon="next"></i></button>
     </section>
@@ -577,6 +726,7 @@
         <div class="talk">How do I get past the purple things?<small>Ava · 12 replies</small><span class="c">›</span></div>
         <div class="talk">Ideas for level 7<small>Pixel Fern (maker) · 31 replies</small><span class="c">›</span></div>
         <button class="wide">All 34 talks<i data-icon="next"></i></button>
+        <div class="empty2"><b>No talks yet</b><span>Ask a question or share a tip.</span><button class="main2 solid"><i data-icon="plus"></i>Start a talk</button></div>
     </section>
     <section class="t t-more box">
       <h2>More from Pixel Fern</h2>
@@ -596,6 +746,7 @@
     <div class="t"><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="on">Yes</button><button>No</button></div></div>
     <div class="t"><span class="q">What did you think?</span><div class="area"><span class="ph">What did you like? What could be better?</span></div><span class="hint">Be kind. Others will read this.</span>
       <div class="tog">Show that I played for 2 hours<i></i></div></div>
+    <div class="need">Pick how many stars first.</div>
     <button class="main solid">Post my review</button>
   </section>
   <section class="sub" id="reviews" aria-label="All reviews">
@@ -629,7 +780,7 @@
       <div class="acts2"><button><i data-icon="heart"></i>8</button><button><i data-icon="share"></i>Share</button></div></div>
     <span class="count">12 replies</span>
     <div class="t">
-      <div class="conv"><article class="rp" id="leo"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<small>15 hours ago</small></div><p>Wait for them to turn around. They always look left for two seconds, then you can jump over.</p><div class="acts2"><button><i data-icon="heart"></i>14</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
+      <div class="conv"><article class="rp" id="leo"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<small>15 hours ago</small></div><p>Wait for them to turn around. They always look left for two seconds, then you can jump over.</p><div class="acts2"><button><i data-icon="heart"></i><span class="l0">14</span><span class="l1 alt">15</span></button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <div class="kids">
           <article class="rp kid mk"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<span class="mkb">Maker</span><small>14 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>Leo is right! And a tip: if you hold jump, you go higher. I'll make the first purple thing slower in the next update.</p><div class="acts2"><button><i data-icon="heart"></i>31</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
           <article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<small>6 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Pixel Fern</span><p>Holding jump changed everything. Thank you both!</p><div class="acts2"><button><i data-icon="heart"></i>5</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
@@ -638,6 +789,7 @@
       <div class="conv"><article class="rp" id="sam"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<small>20 minutes ago</small></div><p>Still stuck on level 3. Is there another way around?</p><div class="acts2"><button><i data-icon="heart"></i>Like</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
       <div class="conv"><article class="rp" id="spam"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88<small>5 minutes ago</small></div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts2"><button><i data-icon="heart"></i>Like</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     </div>
+    <article class="rp minep"><span class="yours">Your reply · just now</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You</div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>That worked! Waiting for them to turn is the trick.</p><div class="acts2"><button><i data-icon="heart"></i>Like</button><button>Edit</button><button>Delete</button></div></article>
     <button class="wide">Show 6 more replies</button>
     <div class="replybar"><span class="replyto"><i data-icon="reply"></i>Answering Leo<button aria-label="Stop answering Leo"><i data-icon="close"></i></button></span><div class="area"><span class="ph">Write a reply…</span><span class="ph2">Answer Leo…</span></div><button class="main solid">Send</button></div>
   </section>
@@ -662,15 +814,35 @@
     <div class="opt">Swap which color goes where<span class="val">Swap ›</span></div>
     <div class="opt">Title font<span class="val">Young Serif ›</span></div>
     <div class="opt">Banner picture<span class="val">Change ›</span></div>
-    <button class="done solid">Save my page</button>
+    <div class="allsets"><small>Every set comes from a classic color book, so they always go together. Tap one to try it.</small><div class="grid"><i class="on"><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><i><b style="background:#112f2c"></b><b style="background:#fbe6a0"></b><b style="background:#f48067"></b><b style="background:#fbe6a0"></b></i><i><b style="background:#004f46"></b><b style="background:#00b49b"></b><b style="background:#ffdd00"></b><b style="background:#e2625e"></b></i><i><b style="background:#34454c"></b><b style="background:#b5decc"></b><b style="background:#eeb480"></b><b style="background:#ae5224"></b></i><i><b style="background:#1c4286"></b><b style="background:#ebd3a2"></b><b style="background:#e2b540"></b><b style="background:#1c4286"></b></i><i><b style="background:#762c19"></b><b style="background:#b5decc"></b><b style="background:#f8ed43"></b><b style="background:#762c19"></b></i><i><b style="background:#2f6f8f"></b><b style="background:#f1e2c4"></b><b style="background:#e88a54"></b><b style="background:#31403a"></b></i><i><b style="background:#5b2a42"></b><b style="background:#f2c6b4"></b><b style="background:#9fb88e"></b><b style="background:#2d2a32"></b></i><i><b style="background:#1e3d33"></b><b style="background:#c9e4ca"></b><b style="background:#f6bd60"></b><b style="background:#a44a3f"></b></i><i><b style="background:#3a2e5c"></b><b style="background:#f5d0a9"></b><b style="background:#7fb7be"></b><b style="background:#d36060"></b></i><i><b style="background:#264653"></b><b style="background:#e9c46a"></b><b style="background:#f4a261"></b><b style="background:#2a9d8f"></b></i><i><b style="background:#40375c"></b><b style="background:#e6d5b8"></b><b style="background:#c06e52"></b><b style="background:#6a8d73"></b></i></div></div>
+    <button class="done solid"><span class="d0">Save my page</span><span class="d1 alt"><i data-icon="check"></i>Saved</span></button>
   </aside>
+
+  <section id="newtalk" class="sub" aria-label="Start a talk">
+    <div class="hd"><small>Moss Runner · Talk about it</small><h1>Start a talk</h1></div>
+    <div class="t"><span class="q">What's it about?</span><div class="field2">Is there a level editor?</div>
+      <span class="q">Say more</span><div class="area"><span class="ph">Ask a question, share a tip or a funny moment.</span></div>
+      <button class="addpic"><i data-icon="image"></i>Add a picture</button><span class="hint">Be kind. Others will read this.</span></div>
+    <button class="main solid">Post my talk</button>
+  </section>
+  <section class="msgpage" id="gone"><span class="gthumb"><span class="clip" data-scene="mossWide"></span></span><h1>Moss Runner isn't on Ruken right now</h1><p class="p0">Pixel Fern took it off for now. Anything you bought and your saves are kept.</p><p class="p1 alt">We took it down because it broke our rules. Your saves are kept.</p><button class="solid">Back to the feed</button></section>
+  <section class="msgpage" id="missing"><span class="bigi"><i data-icon="search"></i></span><h1>We can't find that game</h1><p>The link may be wrong, or the game may have a new name.</p><button class="solid"><i data-icon="search"></i>Search for it</button></section>
+  <section class="msgpage" id="offline2"><span class="bigi"><i data-icon="restart"></i></span><h1>No connection</h1><p>We can't load this game's page. Check your Wi-Fi or signal.</p><button class="solid"><i data-icon="restart"></i>Try again</button></section>
+  <div class="saved-toast" role="status"><i data-icon="check"></i>Saved. Players see it now.</div>
+  <section class="viewer" aria-label="Videos and pictures">
+    <div class="vtop"><button class="vb" aria-label="Close"><i data-icon="close"></i></button><b><span class="n1">Video 2 of 8</span><span class="n3">Picture 4 of 8</span></b><button class="vb" aria-label="Share"><i data-icon="share"></i></button></div>
+    <div class="stage2"><div class="media"><div class="clip vclip" data-scene="mossWide"></div><div class="clip pclip" data-scene="moss"></div><div class="vctl"><button class="vb" aria-label="Pause"><i data-icon="play"></i></button><span class="bar"></span><small>0:24 / 1:05</small><button class="vb" aria-label="Sound on"><i data-icon="sound"></i></button></div></div>
+      <button class="vb nav2 l" aria-label="Back one"><i data-icon="next"></i></button><button class="vb nav2 r" aria-label="Next one"><i data-icon="next"></i></button></div>
+    <div class="strip"><span class="s0"><div class="clip" data-scene="mossWide"></div></span><span class="s1 on"><div class="clip" data-scene="mossWide"></div></span><span class="s2"><div class="clip" data-scene="moss"></div></span><span class="s3"><div class="clip" data-scene="mossWide"></div></span><span class="s4"><div class="clip" data-scene="moss"></div></span><span class="s5"><div class="clip" data-scene="mossWide"></div></span><span class="s6"><div class="clip" data-scene="moss"></div></span><span class="s7"><div class="clip" data-scene="mossWide"></div></span></div>
+  </section>
   <section id="buy" class="rpanel" role="dialog" aria-labelledby="byh">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="byh">Buy Frog Island</h2>
     <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Frog Island</b><span>8 new levels for Moss Runner</span></div>
     <div class="pays"><div class="payrow"><span>Pay with</span><b>Card 4242</b><button>Change</button></div>
     <div class="payrow total"><span>Total</span><b>$2.99</b></div></div>
-    <button class="go">Pay $2.99</button>
+    <div class="warn alt">Your card didn't go through, so nothing was taken. Try another card.</div>
+    <button class="go"><span class="g0">Pay $2.99</span><span class="g1 alt">Try again</span></button>
     <p class="hint" style="text-align:center">Pay once. It shows up in the game right away. Extras can't be refunded.</p>
   </section>
   <section id="bought" class="rpanel done" role="dialog" aria-labelledby="bth">
@@ -681,6 +853,46 @@
     <button class="back">Back to the store</button>
   </section>
   <div class="rdim"></div>
+  <section id="sharep" class="rpanel" role="dialog" aria-labelledby="shh">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="shh">Share Moss Runner</h2>
+    <p>Pick one friend or more. They'll get it in Your turn.</p>
+    <div class="faces"><span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span><span class="face"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span><span class="face"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span><span class="face"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span><span class="face"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span></div>
+    <button class="go">Send to Ava</button>
+    <div class="two"><button><i data-icon="link"></i>Copy link</button><button><i data-icon="more"></i>More ways</button></div>
+  </section>
+  <section id="ask" class="rpanel done" role="dialog" aria-labelledby="akh2">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <span class="big"><i data-icon="you"></i></span>
+    <h2 id="akh2">Sign in first</h2>
+    <p>Then you can follow makers, repost, wishlist, review and talk.</p>
+    <button class="go">Sign in</button><button class="alt2">Make an account</button>
+  </section>
+  <section id="signin" class="rpanel done" role="dialog" aria-labelledby="sih">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <span class="big"><i data-icon="bag"></i></span>
+    <h2 id="sih">Sign in to buy</h2>
+    <p>Then Frog Island stays with your account, on every device.</p>
+    <button class="go">Sign in</button><button class="alt2">Make an account</button>
+  </section>
+  <section id="takeback" class="rpanel done" role="dialog" aria-labelledby="tbh">
+    <h2 id="tbh">Take back your ask?</h2>
+    <p>Pixel Fern won't see it any more. You can ask again later.</p>
+    <button class="go">Yes, take it back</button><button class="alt2">Keep my ask</button>
+  </section>
+  <section id="deleteq" class="rpanel done" role="dialog" aria-labelledby="dqh">
+    <h2 id="dqh">Delete your review?</h2>
+    <p>It's gone for good. You can write a new one any time.</p>
+    <button class="go" style="background:#c8463f">Delete it</button><button class="alt2">Keep it</button>
+  </section>
+  <section id="adult" class="rpanel done" role="dialog" aria-labelledby="adh">
+    <span class="big" style="font:600 1.6rem/1 var(--font-text)">18+</span>
+    <h2 id="adh">This game is for grown-ups</h2>
+    <p>It's for 18 and over. It has:</p>
+    <div class="marks"><span>Blood and gore</span><span>Drugs</span></div>
+    <button class="go">I'm 18 or over</button><button class="alt2">Go back</button>
+  </section>
+
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="rph">Report this reply</h2>

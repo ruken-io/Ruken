@@ -88,3 +88,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 09:58 UTC: a Fable design pass on the whole feed once its states are drawn.
 - 2026-12-05 14:56 UTC: More ways to share has no line under the apps; the feed's Taste button is labelled Settings; Share lets you pick several friends at once (drawn: each picked face gets a tick, the button counts them, each friend gets it in their Your turn).
 - 2026-12-05 15:13 UTC: the feed mockups are approved ("feed is gold"); the game page is next, checked first against the kept database and planned features.
+- 2026-12-05 15:17 UTC: every game page action drawn end to end (taps, viewer, reviews, talks, store, playtest, Make it yours, 18+, computer only, taken off, not found, loading, offline), then a Fable pass; the database gaps are kept in mind for later.
