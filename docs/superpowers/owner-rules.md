@@ -131,3 +131,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:25 UTC: for now Ruken is only for countries both Coinflow and our texts (Twilio) support.
 - 2026-12-05 17:26 UTC (card): makers can run a sale any time, at most once a month per game.
 - 2026-12-05 17:26 UTC (card): games add the Ruken kit with one script line, plus packages for the big engines.
+- 2026-12-05 17:26 UTC (card): guides for the top 5 engines help makers get their game in.
