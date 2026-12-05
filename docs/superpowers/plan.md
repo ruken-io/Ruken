@@ -1,0 +1,422 @@
+# Ruken plan
+
+The one plan for Ruken. We stick to it.
+
+- 2026-12-05 16:32 UTC, owner: "let's have one master plan document and we stick to it". This file is that document. It holds the roadmap by slice, the work queue, the mockup topics, every feature and where it is built, and the database work the game page needs. Nothing else is a plan: the spec (`docs/superpowers/specs/2026-12-04-ruken-fresh-start-design.md`) holds the approved design, the why behind each choice, and the owner's quoted answers, and points here for what gets built when.
+- 2026-12-04 22:03 UTC, owner: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly".
+- 2026-12-05 07:47 UTC, owner: "Let's bring back our v1 plan to build everything we said we would, our issue was we didn't mockup beforehand." So every feature V1 approved is in this plan, and **no feature is built before its screens are mocked up and the owner has looked at them**, one mockup page per topic. Where V1 and a newer owner decision differ, the newer decision stands and the line says so.
+
+Sections: 1. Roadmap by slice. 2. Queue. 3. Mockup topics. 4. Every feature, by topic. 5. Game page data V1's database lacks. 6. After public launch, and not yet placed. 7. Asked later, not now.
+
+## 1. Roadmap by slice
+
+Ticked means done and checked. Work follows this list in order, and nothing gets skipped. A step is done when: a journey test drives it the way a person would and passes on all four layouts (tablet portrait, phone portrait, phone landscape, desktop landscape) plus 360 by 640, on Chromium and on Safari's engine; and it covers the four edge cases (leaving mid-request, slow or failed network, small phone, Safari). A slice ends when all its steps are done. Where the starter prompt sets its own acceptance-criteria format, that format wins.
+
+**Slice 0: Design (the spec)**
+- [x] Map the old repos and what the new app depends on
+- [x] 0. Keep the database and CLI; RukenPrivate stays open; RukenApp archived at launch
+- [x] 1. Scope: core loop, account to play, phone and password, web form plus CLI, offline groundwork, learned feed, submission ported
+- [x] 2. Who it's for; takes over ruken.io once the core loop is steady
+- [x] 3. Screens: redesigned in glass, Play opens in place, maker page, every old feed button, three tabs with sends, You page, legal pages ported, share opens the clip, design order
+- [x] 4. Data: live Neon, change freely, old site offline now
+- [x] 5. API: /api/v1 and the PRIVATE contract kept
+- [x] 6. Hosting: same stack, auto deploy after green, preview per PR
+- [x] 7. Video: MP4 in a few sizes, Auto only, muted until one tap
+- [x] 8. Testing: Mac runners for Safari, public repo, state waits
+- [x] 9. Edge cases: offline feed, 360-wide phones, leaving mid-request, slow network
+- [x] 10. How work runs: the starter prompt's rules
+- [x] 11. Architecture and patterns
+- [x] Strict critique (29 gaps, `2026-12-04-spec-critique.md`); product gaps answered on cards 22:16 to 22:29 UTC; factual gaps filled (sources, infrastructure, migrations, sign-in library, re-encode, schema, criteria, contracts)
+- [x] Outside services: PostHog EU (analytics), Sentry (errors); kept our own: encoder, sign-in
+- [x] Second strict critique (`2026-12-04-spec-critique-2.md`): 16 gaps, 14 fixed, 2 answered on cards (free play for signed-in people, Share signed out)
+- [x] Component library on Bits UI + Storybook, gamepad layer ported; reference rule (Linktree, Reels, Game Pass)
+- [x] Owner approves the spec (card, 2026-12-04 22:35 UTC)
+
+**Setup (new Claude project, task 1)**
+- [x] Take ruken.io offline: Worker `ruken-offline` serves Back soon since 22:11 UTC
+- [ ] Stop RukenApp's deploys from taking ruken.io back (deploy workflow off)
+- [ ] New Claude project and new public repo, from the starter prompt on mcthaydt-website
+- [ ] This spec committed as the repo's first content
+- [ ] RukenPrivate's worker type check pointed at the new repo
+
+**Mockups (task 2)**
+- [x] Feed, tablet portrait: directions to pick from (A picked, 23:06 UTC)
+- [ ] Feed: phone portrait, phone landscape, desktop landscape
+- [ ] Clip grown into the game, with its glass bar
+- [ ] Maker page, You page, sign-in and sign-up (with birth date), the offline note, the Share sheet with friends' faces, the taste sheet, the consent notice
+- [ ] Done when: 2 to 3 directions for the feed at tablet portrait; then each screen at all four layouts in the picked direction; the owner's pick for each screen is written into section 3 of the spec
+- [ ] Every V1 feature mocked up before its slice is built, one mockup page per topic (owner, 2026-12-05 07:47 UTC): the 13 topics in section 3 of this plan, each listing what is drawn and what still needs drawing
+- [ ] Maker studio drawn next, after the game page (owner, 2026-12-05 16:32 UTC): where makers edit the game page's text, store extras, achievements and what's new, and look after talks (section 3, topic 7)
+
+**Component library (task 3, before any feature is built)**
+2026-12-04 22:30 UTC, owner: "Build the component library before developing as well, we need to have much more consistency next iteration".
+2026-12-04 22:33 UTC, owner (card): **built on Bits UI** (headless Svelte components: the behaviour, keyboard and focus) **with Storybook** as the browsable catalogue. Ruken adds only the glass look and the gamepad layer.
+- [ ] Design tokens from the picked mockups (glass, colours, type, spacing, radii, motion) in one file
+- [ ] Every building block the screens use: glass panel, glass button (primary, plain, danger), round icon button, tab bar, bottom nav, sheet, tile (game, maker), clip frame, text field, phone field, birth-date field, toggle, chip, note (offline, error), spinner with an end, consent notice
+- [ ] Gamepad and keyboard on every block (owner, 22:33 UTC): Bits UI gives keyboard and focus; the old `src/lib/pad-focus.ts`, `pad-moves.ts` and `gamepad.ts` are ported on top, so the D-pad or stick moves the same focus ring, A presses, B goes back, and the shoulders switch tabs, as Xbox Game Pass does. The catalogue tests each block with both
+- [ ] Each block shown in every state (rest, pressed, focus, disabled, loading, failed) at all four layouts, in Storybook
+- [ ] Rule enforced by lint: screens build only from the library; no raw colours, sizes or glass values outside the tokens file
+- [ ] Done when: the owner has looked through the catalogue and said yes
+
+**Slice 1: Base**
+- [ ] SvelteKit app on the `ruken` Worker, with Hyperdrive, R2, Media and the encoder bound (composition root)
+- [ ] prisma/ copied in unchanged; the app connects to Neon
+- [ ] Uses task 3's tokens and library; fonts served from the app
+- [ ] CI: lint, typecheck, unit tests, Chromium on Linux, Safari engine on Mac; four layouts plus 360 by 640
+- [ ] Preview per PR; deploy after green on main
+- [ ] PostHog (EU) wired behind the consent yes; Sentry on browser and Worker; Privacy and Cookies pages name both
+- [ ] Test kit: state-wait helpers, one wait budget, the shared phone fixture
+- [ ] Preview seed: a script puts a few test games, clips and accounts into the preview database on each preview
+- [ ] Rollback written down: `wrangler rollback` for code; Neon restore for data (restore window of the plan checked)
+
+**Slice 2: Feed** (watching, signed out)
+- [ ] First-open hints ("Swipe up for the next game", "Tap for sound"), as V1; up to 5 upright and 5 wide clips per game, taking turns
+- [ ] Feed page state machine and stable item ids; Fresh tab
+- [ ] Ranker port: private strategy over `PRIVATE`, public fallback
+- [ ] Clip player: MP4 size picker (Auto), muted until one tap, playback state machine
+- [ ] Encoder makes MP4s in a few sizes with no start gap
+- [ ] One-off job re-encodes every existing clip to MP4; HLS files removed after
+- [ ] Shared link opens that clip at the top of the feed
+- [ ] Offline: keep loaded clips, "No connection" note with Try again
+- [ ] Search
+
+**Slice 3: Accounts and play**
+- [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games come off Ruken; the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
+- [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
+- [ ] Cookie consent notice and gating (ported)
+- [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; the R tab on the edge opens the Play card (spec section 3, 23:38 UTC to 00:20 UTC); the tab drags along either edge
+- [ ] Game page as a bento grid (spec section 3, 00:02 and 00:36 UTC): opens from the Play card and from tapping the clip in the feed; achievements tile
+- [ ] Loading screens: Ruken opening, and a game getting ready
+- [ ] Membership at $0 with its payment flow, as V1's /join (spec section 3, 00:10 UTC): Join, our own Pay screen, You're a member
+- [ ] Play asks a signed-out person to sign in, then goes straight on to the game
+- [ ] Password reset by text
+- [ ] You page: account part (name, phone, password, computers, sign out)
+- [ ] /api/v1 sign-in and me, with CLI contract tests
+- [ ] Delete my account with the 14-day wait; daily purge job
+- [ ] Parent's yes by texted link for under-18s' learned feed
+
+**Slice 4: Makers**
+- [ ] As V1: the new questions (about, genre, tags, languages, players, servers, good to know, 3 to 10 screenshots, up to 5 clips of each shape at 15 to 60 seconds, All Ages, 13+, 16+ or 18+); a new maker's three steps; the page editor one question at a time with social icons and Wada themes; Sent back, Accepted and the acceptance rate; decision day with weekly seats; a live game's rooms and changes held for review; a maker's numbers and the played-this-week switch; test videos; the CLI and `npx ruken mcp` doing everything the browser does; Report this page
+- [ ] Game page data V1's database lacks (section 5): more clips and pictures; about, what's new and release date; facts (controls, players, languages); genres and moods; the game's own colours
+- [ ] Submission flow ported (new game, questions, check, agreement, take off, throw away, GitHub connect, and the maker page editor `/make/page` with links and take-down), restyled in glass
+- [ ] The "plays offline?" question, plus the file scan flagged to staff; file list with sizes stored
+- [ ] Staff review before a game goes live (ported), and Report a game
+- [ ] /api/v1 games, GitHub and agreement, with CLI contract tests
+- [ ] Maker page: links and game tiles
+- [ ] You page: My games for makers
+- [ ] Make it yours: the maker's own colours, title font and banner on their game page
+- [ ] Playtests, as V1 (spec section 3, 00:10 UTC): Ask to playtest, the maker's Playtesters page with invite link, Let them play and Stop; playtesters play free until Ruken opens
+
+**Slice 5: Actions, Followed, sends, Your turn**
+- [ ] As V1: follow a game; Your games (Continue, recently played, hours, what you own, your wishlist); Your feed (`/me/feed`); Report on reviews, replies and talks
+- [ ] Game page data V1's database lacks (section 5): player reviews (a new name, since V1's `GameReview` is the staff review); talks with replies; reports on reviews and replies
+- [ ] Commands with ids: Like, Save, Repost, Share, More or less like this
+- [ ] Follow a maker; Followed tab
+- [ ] Send a game to a friend; Your turn tab, with Remove confirmed by the server
+- [ ] Sideways swipe between tabs; equal-size top bar items
+- [ ] You page: saved, liked and sent games
+- [ ] Wishlist, as V1: a game not out yet shows Wishlist in place of Play on the feed and its game page; its release date shows on the game page only
+- [ ] Reviews: write one, the glance in the Play card, the full list with star bars, sorting and Helpful votes on the game page (what a review holds and who may write one is still the owner's to pick)
+
+**Slice 6: ruken.io switch** (was Launch; the public launch is slice 12)
+- [ ] As V1: the About page for players and makers, and How the feed works
+- [ ] About, Terms, Privacy, Cookies and Help ported in glass
+- [ ] Every journey passes on all four layouts, Chromium and Safari, with no flakes
+- [ ] ruken.io switches to the new app; the CLI works again
+- [ ] RukenApp archived (its open PRs #508 and #512 to #517 are left unmerged; archiving freezes them)
+
+**Slice 7: People** (V1 apps spec, Player pages and Friends)
+- [ ] A player's own page like a maker's (photo, banner, links, sections they arrange); under-18 pages friends only
+- [ ] What friends are playing, played and earned, each switchable
+- [ ] Block, mute and restrict, and the People list; Report on every person and page (reports on people are section 5 data)
+- [ ] Settings: People, Video quality (V1 video quality spec)
+
+**Slice 8: Staff** (V1 main design 5.5, roadmap slice 4, AI review)
+- [ ] Admin portal: staff sign-in with an authenticator app, staff roles, at least two superadmins, every staff action recorded
+- [ ] Review queue on screens; AI plays each game and says yes or no; staff see appeals
+- [ ] Reports queue; take down a game or page, suspend an account, remove a review, each with a reason sent to the maker
+- [ ] Photos, banners and links checked automatically before anyone sees them
+
+**Slice 9: Store** (V1 makers' sales; owner, 2026-12-05 07:47 UTC: "we have dlc and subscriptions")
+- [ ] The store on the game page: DLC, and subscriptions (in V1, a season pass bought once, never renewing)
+- [ ] The buy card from the game page, from Extras while playing, or opened by the game; back in the game with it unlocked
+- [ ] Making an extra on one short form; staff check it, playing to see it unlocks
+- [ ] Game page data V1's database lacks (section 5): store extras (DLC and season passes), purchases and who owns what; achievements and who has each
+- [ ] Ruken hooks: achievements (the way a game reports one), stats, anonymous player analytics for makers, and the buy card request, from one script; an achievement shows "New" instead of a percent until about 50 players have played (owner, 2026-12-05)
+- [ ] Cancel and join again; no refunds for extras or season passes, only for Ruken membership (owner, 2026-12-05 08:55 UTC)
+
+**Slice 10: Maker money** (V1 roadmap slice 5, money model)
+- [ ] Splits: who shares a game's money and in what shares
+- [ ] The ledger, the members' pool by play time, monthly statements
+- [ ] Connect your bank, what you're owed, payouts through Stripe Connect ($25 minimum), the staff money screens with a second person
+- [ ] The public split page and questions about a line
+
+**Slice 11: Texts, help and apps** (V1 texts not email, help chat, apps spec)
+- [ ] Every notice by text with one link at most, STOP honoured; notices a person turns on (new DLC, playtest invite, membership renews)
+- [ ] The help chat by text and on Help: Claude Haiku answers, a person takes over
+- [ ] Phone apps (Capacitor) and computer apps (Tauri) from the same screens; App Store, Google Play and Ruken's own download; buying through each store, 10% higher where a store takes a cut; restore purchases; push; links that open in the app; feature switches
+
+**Slice 12: Public launch** (V1: launch waits for the phone carriers and the app stores)
+- [ ] Wishlisters told the game is out; playtests end; every V1 feature above live and checked
+
+
+After public launch, and what is not yet placed: section 6.
+
+## 2. Queue
+
+The work list, in roadmap order. The coordinator reads it on every wake and starts the next item whose wait is met whenever a writer place is free. One line per item: what it is, its lane, what it waits on, and where it stands (waiting, building, in review, merged). When a pull request merges, its line is marked merged here and the roadmap steps it finished are ticked in section 1. No slice starts before the mockups of its topics are approved (section 3).
+
+| Item | Lane | Waits on | Status |
+|---|---|---|---|
+| Setup: kit, spec, CI gate, hooks, preview placeholder, scheduled tasks (task 1) | 2 | owner's repo commands | merged ([PR 1](https://github.com/ruken-io/Ruken/pull/1)) |
+| Mockups of the player screens, tablet portrait first (task 2, section 1) | 1 | setup merged | building |
+| Component library on Bits UI + Storybook, with the gamepad layer (task 3) | 2 | owner's mockup picks | waiting |
+| Slice 1: Base (Worker, prisma copied, CI matrix, previews, deploy, PostHog, Sentry, test kit, seed, rollback) | 3 | component library approved | waiting |
+| Slice 2: Feed, signed out (ranker port, MP4 player, encoder to MP4, re-encode, share link, offline, search) | 3 | slice 1 merged | waiting |
+| RukenPrivate's worker type check pointed at the new repo (spec setup step) | 3 | slice 2 brings ranker.ts, public-ranker.ts, lib/clock.ts, lib/random.ts | waiting |
+| Slice 3: Accounts and play (with the Play card, the game page, and the $0 membership with its payment flow) | 3 | slice 2 merged | waiting |
+| Slice 4: Makers (submission port, review, /api/v1 games, Make it yours, playtests, game page data) | 3 | slice 3 merged | waiting |
+| Slice 5: Actions, Followed, sends, Your turn, wishlist, reviews, talks | 3 | slice 4 merged | waiting |
+| Slice 6: Launch (legal pages, ruken.io switch, RukenApp archived) | 3 | slice 5 merged and 20 green runs on main | waiting |
+| Mockups of every V1 feature, one page per topic (13 topics, section 3; Maker studio next); each topic is done before its slice starts | 1 | nothing; runs beside the build | waiting |
+| Slice 7: People (player pages, friends' activity, block, mute, restrict, settings) | 3 | slice 6 merged; Social, and You, library and settings mockups approved | waiting |
+| Slice 8: Staff (admin portal, authenticator sign-in, AI review and appeals, reports queue, image and link checks) | 3 | slice 7 merged; Staff mockups approved | waiting |
+| Slice 9: Store (DLC and subscriptions on the game page, buy card, Extras while playing, Ruken hooks and achievements, cancel, membership refunds only) | 3 | slice 8 merged; Store mockups approved | waiting |
+| Slice 10: Maker money (splits, ledger, pool, statements, bank, payouts) | 3 | slice 9 merged; Maker money mockups approved | waiting |
+| Slice 11: Texts, help and apps (notices by text, help chat, phone and computer apps, store purchases, push) | 3 | slice 10 merged; Texts and Apps mockups approved | waiting |
+| Slice 12: Public launch (carriers and app stores say yes; wishlisters told) | 3 | slice 11 merged | waiting |
+| Hooks: read the pull request body the call really sends (end a heredoc only on the shell's exact line, refuse a body file an earlier command in the same call writes, keep a `cd` inside `( )` there); from the [PR 3 review](https://github.com/ruken-io/Ruken/pull/3#issuecomment-7433970324), finding 4 | 3 | nothing | waiting |
+| Hooks: judge `gh api` writes to this repo's `pulls`, `merges` and `git/refs` from any folder, and resolve or refuse `repositories/<id>/…`; PR 3 review, finding 5 | 3 | nothing | waiting |
+| Hooks: decide whether `eval`, `bash -c` and `curl` to api.github.com are read or refused; PR 3 review, finding 6 | 3 | nothing | waiting |
+| Hooks: a refused REST create names `-F body=@file` and `-F draft=true`, not `--body` and `--draft`; PR 3 review, nit 2 (done when `rules.mjs` is next touched) | 3 | nothing | waiting |
+
+## 3. Mockup topics
+
+One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thread owns them; each topic is approved before its slice starts.
+
+| # | Topic | Status |
+|---|---|---|
+| 1 | Feed | Drawn (`feed-a-reels.html`), plus V1 pieces below still to draw |
+| 2 | Play | Drawn (`play.html`, `loading.html`) |
+| 3 | Game page | Drawn and approved (owner, 2026-12-05 16:29 UTC): `game.html`, thumbnail marks and store included |
+| 4 | Sign-in and accounts | Part (`sheets.html` sign-in, sign-up, consent, offline) |
+| 5 | You, library and settings | Part (`you.html`) |
+| 6 | Maker page and its editor | Part (`maker.html`) |
+| 7 | Maker studio: submission, live game, numbers, playtesters, and editing the game page's text, store extras, achievements and what's new, and looking after talks | **Next to draw** (owner, 2026-12-05 16:32 UTC); Part (`playtesters.html`) |
+| 8 | Social (follow, friends, sends, block, report) | Part (share and report panels) |
+| 9 | Store: membership, DLC and season passes | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
+| 10 | Maker money (sales, splits, statements, payouts) | Needs |
+| 11 | Staff (review, reports, admin) | Needs |
+| 12 | Texts, help and Ruken's own pages | Needs |
+| 13 | Apps (phone and computer) | Needs |
+
+## 4. Every feature, by topic
+
+Where each piece V1 promised, and each V2 addition, is built. **Slice** is its roadmap slice (section 1). **Mockup**: **Drawn** names the mockup (in `docs/mockups/player/` on the mockups branch) that covers it; **Part** means a mockup shows some of it; **Needs** means nothing is drawn yet.
+
+V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`docs/superpowers/archive/2026-12-04/roadmap.md`, approved 2026-11-15), its archived `this-repo` skill and its product specs in `docs/superpowers/specs/` (2026-11-13 to 2026-12-04); and from `ruken-io/RukenPrivate`: `strategy/money-model.md`, `strategy/2026-11-15-ai-game-review-design.md`, `strategy/launch.md`. V1's process specs are not product and are not listed; V2's kit replaces them.
+
+### Topic 1: Feed
+
+| Feature (V1 source) | Slice | Mockup |
+|---|---|---|
+| Full-screen clips, one per swipe; upright clip upright, wide clip sideways (main design 5.1) | 2 | Drawn: feed-a-reels |
+| Fresh, Followed and Your turn tabs, swiped sideways (games sent to you) | 2, 5 | Drawn: feed-a-reels |
+| Like, Save, Repost, Share, More or less like this (learned feed G, taste) | 5 | Drawn: feed-a-reels `#taste`, `#share`, `#ways` |
+| Maker credit with a follow plus on each clip (maker credit and follow) | 5 | Drawn: feed-a-reels |
+| Search: games and makers (search) | 2 | Part: the Search button; the search screen needs drawing |
+| Shared link opens the clip at the top (V2 22:05) | 2 | Drawn (same feed) |
+| First-open hints: "Swipe up for the next game", "Tap for sound" (main design 5.7) | 2 | Needs |
+| Up to 5 upright and 5 wide clips per game, taking turns in the feed (game facts 2.9) | 2 | Needs (nothing to draw beyond the clip; one note on the page) |
+| Wishlist in place of Play on a game not out yet (wishlist) | 5 | Drawn: feed-a-reels `#soon` |
+| Playtest badge by the game name (playtesting; V2 07:34) | 4 | Drawn: feed-a-reels `#playtest` |
+| No connection note with Try again (V2 section 9) | 2 | Drawn: sheets `#offline` |
+| Learned feed over the private ranker (learned feed, private feed ranking) | 2 | No screen |
+| Your feed page: what the feed learned, and changing it (learned feed 6.2, `/me/feed`) | 5 | Needs |
+| How the feed works page (learned feed 6.6) | 6 | Needs |
+| Nearby servers count for online games (online servers) | 2 | No screen |
+| Report a game from the taste panel (V2 07:42) | 4 | Drawn: feed-a-reels `#report` `#reported` |
+
+### Topic 2: Play
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| The clip grows into the game; the R tab and the Play card (V2 23:38 to 01:08) | 3 | Drawn: play `#closed` `#open` `#closedright` `#openright` |
+| Reviews glance in the Play card (V2 00:12) | 5 | Drawn: play `#reviews` |
+| Loading screens: Ruken opening, a game getting ready (V2 00:34) | 3 | Drawn: loading `#app` `#game` |
+| Start over, Report a problem (game page and play shell 4.2) | 3 | Drawn: play |
+| Play time measured, play pass (game page and play shell 5) | 3 | No screen |
+| Extras button while playing, and a game opening Ruken's buy card (makers' sales 5.2, 5.3) | 9 | Needs |
+| Achievement pop-up when a game reports one (apps spec, Ruken hooks) | 9 | Needs |
+| Signed-out Play asks to sign in, then goes on to the game (V2 21:55) | 3 | Part: sheets `#signin` |
+
+### Topic 3: Game page
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Bento game page with Play, Like, Save, Share, Follow (V2 00:02, 00:36) | 3 | Drawn: game `#ruken` |
+| Media carousel: videos and 3 to 10 screenshots (game facts 2.8) | 3 | Drawn: game `#ruken` (a video shows a play mark and its length, a picture a picture mark) |
+| About (280 characters), genre, tags, languages, players, servers, good to know (game facts, online servers) | 3 | Drawn: game |
+| Age rating: All Ages, 13+, 16+, 18+ (apps spec) | 3 | Part: check the chip shows the four ratings |
+| Release date for a game not out yet, Wishlist (wishlist; V2 00:33) | 5 | Drawn: game `#soon` `#asked` |
+| More from this maker (game page 3.2) | 3 | Drawn: game |
+| Reviews: write, all reviews with bars, sorting, Helpful (apps spec; V2 00:12) | 5 | Drawn: game `#write` `#reviews` |
+| Talks and a talk's thread (V2 07:16, 07:38) | 5 | Drawn: game `#talks` `#thread` |
+| Achievements: what you can earn, which you have, how many players have each; "New" instead of a percent until about 50 players (apps spec; V2 00:36; owner 2026-12-05) | 9 | Drawn: game `#achievements`; the "New" label to draw |
+| Leaderboards from a game's stats (apps spec, Ruken hooks) | after public launch (V1 roadmap) | Needs |
+| **Store on the game page: DLC and subscriptions, each with its price and Buy** (makers' sales 5.1; owner 07:47) | 9 | Drawn: game `#store`, `#store.buy`, `#custom.bought` |
+| Playtest: Ask to playtest, Take back my ask, Play with the Playtest tag (playtesting) | 4 | Drawn: game `#tester` |
+| Make it yours: the maker's colours, title font and banner (V2 00:02) | 4 | Drawn: game `#custom` `#edit` |
+| Report this game (report a game, two more reasons) | 4 | Drawn: game (Good to know, `#thread.report`) |
+| A taken-down game's page: "Your saves are kept." (owner, 2026-12-05) | 8 | Drawn: game |
+
+### Topic 4: Sign-in and accounts
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Sign up with phone, password and birth date; under-13s refused (texts not email; V2 22:17) | 3 | Drawn: sheets `#signup` |
+| Sign in; forgot password by text (texts not email) | 3 | Drawn: sheets `#signin`; the reset screens need drawing |
+| The text code screen (texts not email) | 3 | Needs |
+| "What should friends call you?" after the code (name and friend address) | 3 | Needs |
+| About you: birthday kept, country and state filled in (online servers and player place) | 3 | Needs |
+| Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent` |
+| A parent's yes by texted link for under-18s (learned feed I) | 3 | Needs |
+| Delete my account, 14-day wait (V2 22:17) | 3 | Part: the You page link; the confirm screen needs drawing |
+| Change name, phone and password (everything editable D) | 3 | Part: you |
+
+### Topic 5: You, library and settings
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| You page: saved, liked, reposted and sent games; account; My games (V2 22:04) | 3, 5 | Drawn: you `#one` `#split` |
+| Your games (library): Continue, recently played, hours in each game, DLC and passes you own, your wishlist (apps spec) | 5 | Needs |
+| A player's own page, like a maker's: photo, banner, links, sections they arrange; under-18 pages friends only (apps spec) | 7 | Needs |
+| Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Needs |
+| Your computers (the CLI's keys) (Ruken from your computer 4.2) | 3 | Part: you |
+| Membership on the You page: what you have, cancel, join again (main design 5.6) | 9 | Needs |
+
+### Topic 6: Maker page and its editor
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Maker page: name, photo, line, links, game tiles (V2 22:02) | 4 | Drawn: maker `#grid` `#rows` |
+| Social icons from simple-icons; themes from Wada's book (feed and maker's page 5.4, unit K) | 4 | Part: check icons and a theme picker |
+| The page editor, one question at a time, like submission (feed and maker's page 5.5) | 4 | Needs |
+| A new maker's three steps: address, page, first game (main design 5.7) | 4 | Needs |
+| Report this page (main design 5.5) | 4 | Drawn: maker `#grid.report` |
+
+### Topic 7: Maker studio
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Submission flow ported: new game, questions, check and send, agreement, take off, put back, throw away, GitHub connect (V2 21:56; maker screens redesign) | 4 | Needs (ported screens, restyled; draw them in the new look before building) |
+| The new questions: about, genre, tags, languages, players, servers, good to know, screenshots, up to 5 clips of each shape 15 to 60 seconds, age rating, plays offline (game facts, online servers, apps spec; V2 22:24) | 4 | Needs |
+| Sent back with reasons; the Accepted screen; the acceptance rate label (decision day 5) | 4 | Needs |
+| A live game's home, a list of rooms; changing a live game, held for review (maker screens redesign 10.3; everything editable A) | 4 | Needs |
+| A maker's numbers: wishlists, plays, play time; "Show how many people played it" switch (wishlist; game page and play shell) | 4 | Needs |
+| Test videos before they go out (learned feed E) | 4 | Needs |
+| Playtesters page: switch, invite link, Asking, Playing, Stop (playtesting) | 4 | Drawn: playtesters `#list` `#empty` `#invite` `#stop` |
+| Edit the game page: about, what's new, release date, facts (controls, players, languages), genres and moods, the game's colours, clips and pictures (owner, 2026-12-05 16:32 UTC) | 4 | Needs (next topic) |
+| Look after talks: reply as the maker, hide, report (owner, 2026-12-05 16:32 UTC) | 5 | Needs (next topic) |
+| Make store extras (DLC and season passes) and achievements (owner, 2026-12-05 16:32 UTC; makers' sales 5.5) | 9 | Needs (next topic) |
+| Achievements and stats a game reports; anonymous player analytics (apps spec, Ruken hooks) | 9 | Needs |
+| Everything from the terminal or an AI agent: `npx ruken`, `npx ruken mcp`, full parity (Ruken from your computer) | 4 | No screen beyond the sign-in Yes; needs drawing |
+| Beta builds | replaced | V1 owner, 2026-11-28 07:10 UTC: "Or playtesting instead of beta"; playtests are the beta |
+
+### Topic 8: Social
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Follow a maker (maker credit and follow) and follow a game (apps spec) | 5 | Part: maker Follow; following a game needs drawing |
+| Friends are two people who follow each other (games sent to you D2) | 5 | No screen of its own |
+| Send a game to friends from Share; Your turn (games sent to you) | 5 | Part: share panel; the friend picker needs drawing |
+| What friends are playing, played and earned, each switchable (apps spec, Friends) | 7 | Needs |
+| Block, mute, restrict, and the People list (apps spec, Friends) | 7 | Needs |
+| Report on every page, review, reply, talk and person (apps spec; V2 07:42) | 4, 5, 7 | Part: drawn on game (`#thread.report` `.reported`), feed and maker page; people still to draw |
+
+### Topic 9: Store: membership, DLC and subscriptions
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Membership: Join, our own Pay screen, You're a member; priced $0 (V2 00:10; V1 /join) | 3 | Drawn: join `#join` `#pay` `#done` |
+| Cancel and join again (V1 slice 1) | 9 | Needs |
+| DLC: a one-off extra a member buys (makers' sales) | 9 | Drawn: game `#store` |
+| Subscriptions: in V1 the owner's word meant a season pass, "like battle passes", bought once for a season and never renewing (makers' sales, "31. B"). The owner picked the season pass on the 2026-12-05 08:42 UTC card; drawn as Moss Pass, $4.99 | 9 | Drawn: game `#store` |
+| The buy card: from the game page, the Extras button while playing, or opened by the game; back in the game with it unlocked (makers' sales 5.2) | 9 | Needs |
+| Refunds: dropped for extras and season passes; only Ruken membership is refunded (owner, 2026-12-05 08:55 UTC; V1 makers' sales 5.8 refunded extras bought in the 14 days before a game came off) | 9 | Part (store and buy card say extras can't be refunded; the membership refund still to draw) |
+| Restore purchases, and what you own showing on every device (apps spec) | 11 | Needs |
+| A real membership price, free-play day codes, bringing a member (main design 6) | after public launch (V2 00:10: membership stays $0) | Needs, when it comes |
+
+### Topic 10: Maker money
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Making an extra on one short form; staff check it, playing to see it unlocks (makers' sales 5.5) | 9 | Needs |
+| Splits: who shares a game's money and in what shares (makers' sales 5.6) | 10 | Needs |
+| The ledger, the members' pool by play time, monthly statements (V1 slice 5, done in V1's code) | 10 | Needs (the statement) |
+| Connect your bank, what you're owed, payouts through Stripe Connect, $25 minimum (V1 slice 5 E to K) | 10 | Needs |
+| The public split page and questions about a line (V1 slice 5) | 10 | Needs |
+
+### Topic 11: Staff
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Staff review before a game goes live; decision day, Friday noon New York, with weekly seats (V2 22:16; decision day) | 4 | Needs (V1 used a command; the admin screens below replace it) |
+| The admin portal: staff sign-in with an authenticator app, staff roles, at least two superadmins (main design 5.5; V1 slice 4) | 8 | Needs |
+| AI review: an AI plays each game and says yes or no; staff see only appeals (RukenPrivate AI review) | 8 | Needs (the appeal screens) |
+| Reports queue; take down a game or page; suspend an account; remove a review, each with a reason (main design 5.5; apps spec) | 8 | Needs |
+| Photos and banners checked for nudity and violence; links checked against an unsafe-sites list (apps spec) | 8 | Needs (the held states) |
+| Every staff action recorded; money actions need a second person (main design 5.5) | 8 | Needs |
+| A deleted maker's games come off Ruken (purge takes games off) | 3 | No screen |
+
+### Topic 12: Texts, help and Ruken's own pages
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Every notice by text, one link at most, STOP honoured (texts not email) | 11 | Needs (the texts themselves) |
+| Notices a person turns on: new DLC, playtest invite, membership renews (apps spec) | 11 | Needs |
+| Wishlisters told when the game comes out (wishlist) | 12 | Needs |
+| The help chat by text and on Help: Claude Haiku answers, a person takes over (help chat) | 11 | Needs |
+| About page for players and makers (landing page) | 6 | Needs |
+| Terms, Privacy, Cookies, Help ported (V2 22:04) | 6 | Needs (restyle) |
+
+### Topic 13: Apps
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Phone apps (Capacitor) and computer apps (Tauri) from the same screens (apps spec) | 11 | Needs |
+| App Store, Google Play and Ruken's own download first; Mac App Store, Microsoft Store and Linux stores after public launch (V1 roadmap) | 11, after | Needs (store pages) |
+| Buying in the apps through each store, 10% higher where a store takes a cut (apps spec) | 11 | Needs |
+| Push notifications, links that open in the app, the offline screen (apps spec) | 11 | Needs |
+| A test copy beside the live one (V2's preview per pull request), and feature switches (apps spec) | 1, 11 | No screen |
+| A/B tests (apps spec) | after public launch | No screen |
+
+## 5. Game page data V1's database lacks
+
+Found 2026-12-05 by checking the approved game page mockup against V1's prisma schema (`ruken-io/RukenAppV1`, pinned commit). `prisma/` is copied unchanged in slice 1 and only added to, so each gap is a schema addition (lane 3) in the slice that first shows it.
+
+| Missing from V1's database | Slice | Note |
+|---|---|---|
+| Player reviews: stars, words, Helpful | 5 | V1's `GameReview` is the staff review, so the player's review needs another name |
+| Talks, and replies in a talk | 5 | The maker can reply, hide and report (Maker studio) |
+| Achievements: what a game offers, who has each, and a way for a game to report one | 9 | Shows "New" instead of a percent until about 50 players (owner, 2026-12-05) |
+| Store extras: DLC and season passes, purchases, and who owns what | 9 | A season pass is bought once and never renews (owner's card, 2026-12-05 08:42 UTC); no refunds on extras (08:55 UTC) |
+| More clips and pictures per game | 4 | Up to 5 upright and 5 wide clips, 3 to 10 pictures |
+| About, what's new, release date | 4 | Edited in Maker studio |
+| Facts: controls, players, languages | 4 | |
+| Genres and moods, as tags | 4 | |
+| The game's own colours (Make it yours) | 4 | |
+| Reports on reviews, replies and people | 5, 7 | V1 reports covered games and pages only |
+
+## 6. After public launch, and not yet placed
+
+- After public launch (V1 roadmap): sign in with Google (and Apple with it), the Mac App Store, Microsoft Store and Linux stores, leaderboards, A/B tests. V2 also keeps here: offline play, a real membership price, free-play codes and bringing a member (membership stays $0, owner's 00:10 UTC card).
+- Not yet placed, waiting on the owner (V1 roadmap): six languages (English, Spanish, Korean, Japanese, Chinese, Portuguese); a person checking the AI wherever Ruken uses AI.
+
+## 7. Asked later, not now
+
+Each is asked on a card when its slice comes up, not before:
+- Slice 9: whether extras take real money before public launch (membership stays $0).
+- Slices 10 and 11: new spend V1 listed (Stripe live and Connect, Apple $99 a year, Google $25, an image-check service, an unsafe-sites key, Claude API for the help chat and AI review). Spend stays $0 until each is asked.
+- Slice 12: the phone carriers' approval for texts and each store's review set the public launch date, as in V1.
+- Reviews: V1's were thumbs up or down from members who played at least 15 minutes; V2 keeps the owner's stars (00:12 UTC card). V1's 15-minute rule may answer V2's open "who may write one".

@@ -55,7 +55,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-04 22:00 UTC, owner (card): **keep the learned feed.** The private ranking worker (`ruken-private`, which learns what each person likes and is called by the app over a Cloudflare service binding) carries over. 2026-12-04 22:00 UTC, owner: "ruken private can stay unarchived". The worker stays in RukenPrivate, which stays open; only its type check moves from cloning RukenApp to cloning the new app repo. **Only RukenApp is archived at launch.**
 - 2026-12-04 21:56 UTC, owner: "we can port our game submission, that was perfect". **The maker submission flow is a port, not a redesign.** The old app's `/make` screens (new game, its questions, check, agreement, play-test, take off, throw away, GitHub connect) and their code (`src/routes/make/`, `src/features/make/`, `src/features/games/`) are copied over and kept working as they are, restyled only where the glass look needs it. Anything it leans on that is outside the first version (for example playtesters) is left out, not rebuilt. The offline question is added to it.
 
-- 2026-12-05 07:47 UTC, owner: "Let's bring back our v1 plan to build everything we said we would, our issue was we didn't mockup beforehand." **Every feature Ruken V1 approved comes back into this plan** (`docs/superpowers/specs/2026-12-05-v1-features-back.md` lists each one, where it now sits in section 12, and whether it has a mockup). Where V1 and a newer owner decision in this spec differ, the newer decision stands. **No feature is built before its screens are mocked up and the owner has looked at them**, one mockup page per topic. This widens "Not in the first release" above: payouts, the store (DLC and subscriptions), the admin portal, texts, the help chat and the apps now come before the public launch, as in V1; ruken.io still switches to the new app after slice 5 (22:01 UTC).
+- 2026-12-05 07:47 UTC, owner: "Let's bring back our v1 plan to build everything we said we would, our issue was we didn't mockup beforehand." **Every feature Ruken V1 approved comes back into this plan** (`docs/superpowers/plan.md` lists each one, the slice it is built in, and whether it has a mockup). Where V1 and a newer owner decision in this spec differ, the newer decision stands. **No feature is built before its screens are mocked up and the owner has looked at them**, one mockup page per topic. This widens "Not in the first release" above: payouts, the store (DLC and subscriptions), the admin portal, texts, the help chat and the apps now come before the public launch, as in V1; ruken.io still switches to the new app after slice 5 (22:01 UTC).
 ## 2. Who it is for and what success looks like
 - 2026-12-04 22:33 UTC, owner: "remember our reference is Linktree, Instagram Reels, and Xbox Game Pass, we should borrow from there whenever possible; if they do it, we do it how they do it". **Reference rule:** the maker page follows Linktree, the feed follows Instagram Reels, and playing and the gamepad follow Xbox Game Pass. Where one of them already does something we need, we copy how they do it, and each mockup and component says which reference it follows.
 - Players: anyone with a phone, tablet or computer who wants to swipe game clips and jump into a game. Makers: web game makers who post clips and need somewhere good to send people.
@@ -80,7 +80,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-04 22:23 UTC, owner (card): **an outside analytics service counts from day one** (clip views, Play taps, plays started, sign-ups, follows, sends). It is a new vendor, so the Privacy and Cookies pages get a line for it (the one change to their ported words), and it only runs after the consent yes.
 - 2026-12-04 22:24 UTC, owner (card): **the service is PostHog, EU cloud.** Events: clip viewed, Play tapped, play started, signed up, followed, sent. Funnel: clip → Play → played. A PostHog project key is a new secret (owner sets it up).
 - 2026-12-04 22:05 UTC, owner: "we design it tablet portrait, phone portrait, phone landscape, desktop landscape; in that order". Every screen is designed, mocked up and built in that order: tablet portrait first, then phone portrait, phone landscape, desktop landscape.
-- 2026-12-04 22:06 UTC, owner: "do this in the new claude project, that'll be our 2nd task after setup". The mockups of the redesigned player screens are made in the new Claude project, as its second task, right after setup (roadmap, section 12). This spec records the screens' structure; the mockups settle their look.
+- 2026-12-04 22:06 UTC, owner: "do this in the new claude project, that'll be our 2nd task after setup". The mockups of the redesigned player screens are made in the new Claude project, as its second task, right after setup (the roadmap, `docs/superpowers/plan.md`). This spec records the screens' structure; the mockups settle their look.
 ## 4. Data
 - Kept: the Neon Postgres database, its data, and the prisma/ schema and migrations, copied into the new repo unchanged (section 0).
 - **Migration history:** `prisma/migrations/` is copied byte for byte, folder names included, because the live database records which have run. New migrations are only ever added on top; none is renamed, squashed or deleted.
@@ -128,7 +128,7 @@ Required for every slice (owner rule, 2026-12-04 21:29 UTC): leaving the page mi
 - Safari: covered by the MP4 choice (section 7) and the Mac runner tests (section 8).
 ## 10. How work runs
 - 2026-12-04 22:12 UTC, owner: "We will initialize the project using the starter prompt on mcthaydt-website, so whatever rules that has". The new project and repo are set up from the starter prompt on the owner's mcthaydt-website, and its rules govern how work runs (reviews, merging, CI). This spec doesn't set its own process; where it says anything about process, the starter prompt's rules win. This spec was written without reading that starter prompt (the repo isn't reachable from here), so setup checks the spec against it and adds anything it requires a spec to hold (for example an acceptance-criteria format).
-- 2026-12-04 22:03 UTC, owner: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly". The roadmap is section 12. Work follows it in order; a step is ticked only when it is done and checked.
+- 2026-12-04 22:03 UTC, owner: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly". The roadmap is section 1 of `docs/superpowers/plan.md` (it was section 12 here until 2026-12-05). Work follows it in order; a step is ticked only when it is done and checked.
 
 ## 11. Architecture and patterns
 2026-12-04 22:03 UTC, owner: "we use software design patterns and architecture patterns wherever possible". Each pattern below is named, with the first-build problem it answers and where it lives. These are my calls as the designer, open to the owner's correction.
@@ -153,145 +153,7 @@ Required for every slice (owner rule, 2026-12-04 21:29 UTC): leaving the page mi
 - **Port, not rewrite**: ported code (submission, accounts, review, moderation, sends, marks, taste, search, consent, deletion, the legal pages) keeps its rules, words and tests. What changes is only where it sits: its direct `prisma()` calls move into that slice's repository adapter, and its rules are called through the slice's use cases. A port may rename files and split modules to fit, but may not change behaviour; the old tests, moved over, are the proof.
 
 ## 12. Roadmap by slice
-Ticked means done and checked. Work follows this list in order, and nothing gets skipped. A step is done when: a journey test drives it the way a person would and passes on all four layouts (tablet portrait, phone portrait, phone landscape, desktop landscape) plus 360 by 640, on Chromium and on Safari's engine; and it covers the four edge cases (leaving mid-request, slow or failed network, small phone, Safari). A slice ends when all its steps are done. Where the starter prompt sets its own acceptance-criteria format, that format wins.
-
-**Slice 0: Design (this spec)**
-- [x] Map the old repos and what the new app depends on
-- [x] 0. Keep the database and CLI; RukenPrivate stays open; RukenApp archived at launch
-- [x] 1. Scope: core loop, account to play, phone and password, web form plus CLI, offline groundwork, learned feed, submission ported
-- [x] 2. Who it's for; takes over ruken.io once the core loop is steady
-- [x] 3. Screens: redesigned in glass, Play opens in place, maker page, every old feed button, three tabs with sends, You page, legal pages ported, share opens the clip, design order
-- [x] 4. Data: live Neon, change freely, old site offline now
-- [x] 5. API: /api/v1 and the PRIVATE contract kept
-- [x] 6. Hosting: same stack, auto deploy after green, preview per PR
-- [x] 7. Video: MP4 in a few sizes, Auto only, muted until one tap
-- [x] 8. Testing: Mac runners for Safari, public repo, state waits
-- [x] 9. Edge cases: offline feed, 360-wide phones, leaving mid-request, slow network
-- [x] 10. How work runs: the starter prompt's rules
-- [x] 11. Architecture and patterns
-- [x] Strict critique (29 gaps, `2026-12-04-spec-critique.md`); product gaps answered on cards 22:16 to 22:29 UTC; factual gaps filled (sources, infrastructure, migrations, sign-in library, re-encode, schema, criteria, contracts)
-- [x] Outside services: PostHog EU (analytics), Sentry (errors); kept our own: encoder, sign-in
-- [x] Second strict critique (`2026-12-04-spec-critique-2.md`): 16 gaps, 14 fixed, 2 answered on cards (free play for signed-in people, Share signed out)
-- [x] Component library on Bits UI + Storybook, gamepad layer ported; reference rule (Linktree, Reels, Game Pass)
-- [x] Owner approves this spec (card, 2026-12-04 22:35 UTC)
-
-**Setup (new Claude project, task 1)**
-- [x] Take ruken.io offline: Worker `ruken-offline` serves Back soon since 22:11 UTC
-- [ ] Stop RukenApp's deploys from taking ruken.io back (deploy workflow off)
-- [ ] New Claude project and new public repo, from the starter prompt on mcthaydt-website
-- [ ] This spec committed as the repo's first content
-- [ ] RukenPrivate's worker type check pointed at the new repo
-
-**Mockups (task 2)**
-- [ ] Feed, tablet portrait: directions to pick from
-- [ ] Feed: phone portrait, phone landscape, desktop landscape
-- [ ] Clip grown into the game, with its glass bar
-- [ ] Maker page, You page, sign-in and sign-up (with birth date), the offline note, the Share sheet with friends' faces, the taste sheet, the consent notice
-- [ ] Done when: 2 to 3 directions for the feed at tablet portrait; then each screen at all four layouts in the picked direction; the owner's pick for each screen is written into section 3 of this spec
-- [ ] Every V1 feature mocked up before its slice is built, one mockup page per topic (owner, 2026-12-05 07:47 UTC): the 13 topics in `docs/superpowers/specs/2026-12-05-v1-features-back.md`, each listing what is drawn and what still needs drawing
-
-**Component library (task 3, before any feature is built)**
-2026-12-04 22:30 UTC, owner: "Build the component library before developing as well, we need to have much more consistency next iteration".
-2026-12-04 22:33 UTC, owner (card): **built on Bits UI** (headless Svelte components: the behaviour, keyboard and focus) **with Storybook** as the browsable catalogue. Ruken adds only the glass look and the gamepad layer.
-- [ ] Design tokens from the picked mockups (glass, colours, type, spacing, radii, motion) in one file
-- [ ] Every building block the screens use: glass panel, glass button (primary, plain, danger), round icon button, tab bar, bottom nav, sheet, tile (game, maker), clip frame, text field, phone field, birth-date field, toggle, chip, note (offline, error), spinner with an end, consent notice
-- [ ] Gamepad and keyboard on every block (owner, 22:33 UTC): Bits UI gives keyboard and focus; the old `src/lib/pad-focus.ts`, `pad-moves.ts` and `gamepad.ts` are ported on top, so the D-pad or stick moves the same focus ring, A presses, B goes back, and the shoulders switch tabs, as Xbox Game Pass does. The catalogue tests each block with both
-- [ ] Each block shown in every state (rest, pressed, focus, disabled, loading, failed) at all four layouts, in Storybook
-- [ ] Rule enforced by lint: screens build only from the library; no raw colours, sizes or glass values outside the tokens file
-- [ ] Done when: the owner has looked through the catalogue and said yes
-
-**Slice 1: Base**
-- [ ] SvelteKit app on the `ruken` Worker, with Hyperdrive, R2, Media and the encoder bound (composition root)
-- [ ] prisma/ copied in unchanged; the app connects to Neon
-- [ ] Uses task 3's tokens and library; fonts served from the app
-- [ ] CI: lint, typecheck, unit tests, Chromium on Linux, Safari engine on Mac; four layouts plus 360 by 640
-- [ ] Preview per PR; deploy after green on main
-- [ ] PostHog (EU) wired behind the consent yes; Sentry on browser and Worker; Privacy and Cookies pages name both
-- [ ] Test kit: state-wait helpers, one wait budget, the shared phone fixture
-- [ ] Preview seed: a script puts a few test games, clips and accounts into the preview database on each preview
-- [ ] Rollback written down: `wrangler rollback` for code; Neon restore for data (restore window of the plan checked)
-
-**Slice 2: Feed** (watching, signed out)
-- [ ] First-open hints ("Swipe up for the next game", "Tap for sound"), as V1; up to 5 upright and 5 wide clips per game, taking turns
-- [ ] Feed page state machine and stable item ids; Fresh tab
-- [ ] Ranker port: private strategy over `PRIVATE`, public fallback
-- [ ] Clip player: MP4 size picker (Auto), muted until one tap, playback state machine
-- [ ] Encoder makes MP4s in a few sizes with no start gap
-- [ ] One-off job re-encodes every existing clip to MP4; HLS files removed after
-- [ ] Shared link opens that clip at the top of the feed
-- [ ] Offline: keep loaded clips, "No connection" note with Try again
-- [ ] Search
-
-**Slice 3: Accounts and play**
-- [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games come off Ruken; the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
-- [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
-- [ ] Cookie consent notice and gating (ported)
-- [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; glass bar (leave, maker, back to swiping)
-- [ ] Play asks a signed-out person to sign in, then goes straight on to the game
-- [ ] Password reset by text
-- [ ] You page: account part (name, phone, password, computers, sign out)
-- [ ] /api/v1 sign-in and me, with CLI contract tests
-- [ ] Delete my account with the 14-day wait; daily purge job
-- [ ] Parent's yes by texted link for under-18s' learned feed
-
-**Slice 4: Makers**
-- [ ] As V1: the new questions (about, genre, tags, languages, players, servers, good to know, 3 to 10 screenshots, up to 5 clips of each shape at 15 to 60 seconds, All Ages, 13+, 16+ or 18+); a new maker's three steps; the page editor one question at a time with social icons and Wada themes; Sent back, Accepted and the acceptance rate; decision day with weekly seats; a live game's rooms and changes held for review; a maker's numbers and the played-this-week switch; test videos; the CLI and `npx ruken mcp` doing everything the browser does; Report this page
-- [ ] Submission flow ported (new game, questions, check, agreement, take off, throw away, GitHub connect, and the maker page editor `/make/page` with links and take-down), restyled in glass
-- [ ] The "plays offline?" question, plus the file scan flagged to staff; file list with sizes stored
-- [ ] Staff review before a game goes live (ported), and Report a game
-- [ ] /api/v1 games, GitHub and agreement, with CLI contract tests
-- [ ] Maker page: links and game tiles
-- [ ] You page: My games for makers
-
-**Slice 5: Actions, Followed, sends, Your turn**
-- [ ] As V1: follow a game; Your games (Continue, recently played, hours, what you own, your wishlist); Your feed (`/me/feed`); Report on reviews, replies and talks
-- [ ] Commands with ids: Like, Save, Repost, Share, More or less like this
-- [ ] Follow a maker; Followed tab
-- [ ] Send a game to a friend; Your turn tab, with Remove confirmed by the server
-- [ ] Sideways swipe between tabs; equal-size top bar items
-- [ ] You page: saved, liked and sent games
-
-**Slice 6: ruken.io switch** (was Launch; the public launch is slice 12)
-- [ ] As V1: the About page for players and makers, and How the feed works
-- [ ] About, Terms, Privacy, Cookies and Help ported in glass
-- [ ] Every journey passes on all four layouts, Chromium and Safari, with no flakes
-- [ ] ruken.io switches to the new app; the CLI works again
-- [ ] RukenApp archived (its open PRs #508 and #512 to #517 are left unmerged; archiving freezes them)
-
-**Slice 7: People** (V1 apps spec, Player pages and Friends)
-- [ ] A player's own page like a maker's (photo, banner, links, sections they arrange); under-18 pages friends only
-- [ ] What friends are playing, played and earned, each switchable
-- [ ] Block, mute and restrict, and the People list; Report on every person and page
-- [ ] Settings: People, Video quality (V1 video quality spec)
-
-**Slice 8: Staff** (V1 main design 5.5, roadmap slice 4, AI review)
-- [ ] Admin portal: staff sign-in with an authenticator app, staff roles, at least two superadmins, every staff action recorded
-- [ ] Review queue on screens; AI plays each game and says yes or no; staff see appeals
-- [ ] Reports queue; take down a game or page, suspend an account, remove a review, each with a reason sent to the maker
-- [ ] Photos, banners and links checked automatically before anyone sees them
-
-**Slice 9: Store** (V1 makers' sales; owner, 2026-12-05 07:47 UTC: "we have dlc and subscriptions")
-- [ ] The store on the game page: DLC, and subscriptions (in V1, a season pass bought once, never renewing)
-- [ ] The buy card from the game page, from Extras while playing, or opened by the game; back in the game with it unlocked
-- [ ] Making an extra on one short form; staff check it, playing to see it unlocks
-- [ ] Ruken hooks: achievements, stats, anonymous player analytics for makers, and the buy card request, from one script
-- [ ] Cancel and join again; refunds for extras bought in the 14 days before a game comes off
-
-**Slice 10: Maker money** (V1 roadmap slice 5, money model)
-- [ ] Splits: who shares a game's money and in what shares
-- [ ] The ledger, the members' pool by play time, monthly statements
-- [ ] Connect your bank, what you're owed, payouts through Stripe Connect ($25 minimum), the staff money screens with a second person
-- [ ] The public split page and questions about a line
-
-**Slice 11: Texts, help and apps** (V1 texts not email, help chat, apps spec)
-- [ ] Every notice by text with one link at most, STOP honoured; notices a person turns on (new DLC, playtest invite, membership renews)
-- [ ] The help chat by text and on Help: Claude Haiku answers, a person takes over
-- [ ] Phone apps (Capacitor) and computer apps (Tauri) from the same screens; App Store, Google Play and Ruken's own download; buying through each store, 10% higher where a store takes a cut; restore purchases; push; links that open in the app; feature switches
-
-**Slice 12: Public launch** (V1: launch waits for the phone carriers and the app stores)
-- [ ] Wishlisters told the game is out; playtests end; every V1 feature above live and checked
-
-**After public launch (in order, not yet designed):** sign in with Google (and Apple with it), the Mac App Store, Microsoft Store and Linux stores, leaderboards, A/B tests (all V1); offline play; a real membership price, free-play codes and bringing a member (V2 keeps membership at $0, 00:10 UTC). **Not yet placed (V1, the owner's):** six languages; a person checking the AI wherever Ruken uses it.
+Moved on 2026-12-05 into the one plan, `docs/superpowers/plan.md` (owner, 16:32 UTC: "let's have one master plan document and we stick to it"). Its section 1 is this roadmap, kept step for step with its ticks; the rest of this spec is the design behind it.
 
 ## Lessons carried from the first build
 - Safari phone stall (Linux WebKit, 2026-12-04): a streamed clip's first seek into its first piece never finished, or the first piece was never taken in. Chromium never showed it. Answer here: MP4 with no start gap, and Safari tests on Mac.

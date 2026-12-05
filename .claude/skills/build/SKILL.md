@@ -31,7 +31,7 @@ The least every brief's acceptance criteria cover, where they apply:
   scripts/                   thin command-line wrappers over src/
   tests/                     mirrors src/; architecture.test.ts holds the layer rule (imports go down, no cycles)
     golden/                  pixel or snapshot goldens
-  docs/superpowers/          specs/, audits/, live/, flaky/, queue.md, owner-rules.md, features.md, progress.md and history.md
+  docs/superpowers/          specs/, audits/, live/, flaky/, plan.md, owner-rules.md, features.md, progress.md and history.md
   ```
 
 ## Verification

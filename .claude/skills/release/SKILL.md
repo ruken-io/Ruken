@@ -93,7 +93,7 @@ The diff decides what runs, by allow lists kept in the repo's `this-repo` skill 
 - On a private repo, a merge, or any lane 3 step, run by a session on the owner's computer in an automatic permission mode needs the owner's own typed words in that session.
 - The implementer owns a required check that fails because of the change. Unchanged code is never retried into green.
 - The session that merges stops and reports to the coordinator, instead of resolving it, on: a merge conflict it cannot resolve cleanly, a golden that moved without an approval, more branches than the limit, a pushed branch nobody asked it to merge, or a lane 3 item no standing permission covers.
-- When a pull request merges, its queue line is marked done in `docs/superpowers/queue.md`; when a milestone closes, its record moves to `history.md`.
+- When a pull request merges, its queue line is marked done in `docs/superpowers/plan.md`; when a milestone closes, its record moves to `history.md`.
 
 ## Uptime and rollback
 
