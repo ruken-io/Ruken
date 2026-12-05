@@ -114,6 +114,25 @@
   .ddlist button.on { background: #dcebf1; font-weight: 600; } .ddlist .icon { width: 18px; height: 18px; }
   .st2 .field.dd { position: relative; } body.pick .st2 .field.dd { box-shadow: 0 0 0 3px var(--pay-light); }
   @media (max-height: 500px) and (orientation: landscape) { body.pick .ddlist { max-height: 150px; } }
+  /* What goes wrong while getting in (owner 19:49 UTC 12-05: get Getting in perfect). #signin.wrongpw .nophone .locked,
+     #signup.taken .short, #code.resent, #name.taken, #keep, #needcookies, #parentask, #parentdone */
+  body:is(.keep, .needcookies, .parentask, .parentdone) #signin { display: none; }
+  body.keep #keep, body.needcookies #needcookies, body.parentask #parentask, body.parentdone #parentdone { display: flex; }
+  .sbad { display: none; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text) !important; } .sbad span { display: none; }
+  body:is(.wrongpw, .nophone, .locked, .taken, .short) .sbad { display: block; }
+  body.wrongpw .e-wrongpw, body.nophone .e-nophone, body.locked .e-locked, body.taken .e-taken, body.short .e-short { display: inline; }
+  body.wrongpw #signin label:nth-child(2) .field, body.nophone #signin .pf, body.taken #signup label:first-child .field, body.short #signup .pw, body.taken #name .addr { box-shadow: 0 0 0 3px #ff8a78; }
+  .s-locked, .s-taken, .s-resent { display: none; } body.locked .s-locked, body.taken #signup .s-taken, body.resent .s-resent { display: flex; justify-content: center; align-items: center; }
+  body.locked .s-normal, body.taken #signup .s-normal, body.resent .s-normal { display: none; }
+  #code .two { grid-template-columns: 1fr 1fr; } .s-resent { opacity: .55; }
+  .good { display: none; color: #9fe3b0; font: 600 1rem/1.3 var(--font-text) !important; } body.resent .good { display: block; }
+  .chips { display: none; flex-wrap: wrap; gap: 8px; } body.taken .chips { display: flex; }
+  .chips button { min-height: 48px; padding: 0 18px; border-radius: 24px; background: rgb(255 255 255 / .92); color: var(--felt-deep); font: 600 1.05rem/1 var(--font-text); }
+  .keeps { display: flex; flex-direction: column; } .keeps div { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .12); }
+  .keeps b { font: 600 1.1rem/1.2 var(--font-text); } .keeps span { font: 400 1rem/1.35 var(--font-text); color: #dbe7e2; }
+  .from { font: 400 .95rem/1 var(--font-text); color: var(--sage); } #parentask h2, #parentdone h2 { padding-right: 0; }
+  body.parentask .clip, body.parentdone .clip { display: none; } body.parentask .dim, body.parentdone .dim { background: radial-gradient(ellipse at 50% 30%, var(--felt-raised), var(--felt-deep) 70%); }
+  @media (max-height: 500px) and (orientation: landscape) { .keeps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .keeps div { padding: 8px 0; } .keeps span { font-size: .92rem; } }
 </style>
 </head>
 <body class="signin">
@@ -130,8 +149,10 @@
     <div class="row2">
       <label>Phone number<span class="field pf"><span class="cc">+1</span>(555) 201-0142</span></label>
       <label>Password<span class="field">••••••••••</span></label>
-    </div>
-    <button class="main solid">Sign in and play</button>
+      </div>
+      <p class="sbad"><span class="e-wrongpw">That password doesn't match. Try again, or tap Forgot your password.</span><span class="e-nophone">No account uses this number yet. Check it, or make an account below.</span><span class="e-locked">Too many wrong tries. To keep your account safe, pick a new password.</span></p>
+      <button class="main solid s-normal">Sign in and play</button>
+      <button class="main solid s-locked">Pick a new password</button>
     <button class="linkish">Forgot your password?</button>
     <button class="plain glass">New here? Make an account</button>
     <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd>Type</span><span><kbd class="fb e" title="Right button"></kbd>Close</span><span><kbd class="fb w" title="Left button"></kbd>Delete</span></div>
@@ -143,11 +164,13 @@
     <h2 id="su">Make an account</h2>
     <div class="row2">
       <label>Phone number<span class="field"><span class="cc">+1</span>(555) 201-0142</span></label>
-      <label>Pick a password<span class="field empty">At least 8 characters</span></label>
-    </div>
+      <label>Pick a password<span class="field empty pw">At least 8 characters</span></label>
+      </div>
+      <p class="sbad"><span class="e-taken">This number already has an account. Sign in instead.</span><span class="e-short">Your password needs at least 8 letters or numbers.</span></p>
     <label>Your birthday<span class="three"><span class="field dd">March<i data-icon="down"></i></span><span class="field dd">14<i data-icon="down"></i></span><span class="field dd">2009<i data-icon="down"></i></span></span></label>
     <p class="note">We text you a code to check it's your phone. You must be 13 or older.</p>
-    <button class="main solid">Text me the code</button>
+    <button class="main solid s-normal">Text me the code</button>
+    <button class="main solid s-taken">Sign in instead</button>
   </section>
 
   <section id="share" class="sheet glass-heavy" role="dialog" aria-labelledby="sh">
@@ -185,8 +208,29 @@
     <p>We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</p>
     <p>No ads. We never sell your data.</p>
     <div class="two"><button class="main solid">I agree</button><button class="plain glass">Not now</button></div>
-    <button class="linkish">What we keep</button>
-  </section>
+    <button class="linkish" onclick="location.hash='keep'">What we keep</button>
+    </section>
+    <section id="keep" class="sheet glass-heavy" role="dialog" aria-labelledby="kp">
+      <button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button>
+      <h2 id="kp">What we keep</h2>
+      <div class="keeps">
+        <div><b>That you're signed in</b><span>So you don't sign in every time.</span></div>
+        <div><b>Your place in games</b><span>So a game starts where you left it.</span></div>
+        <div><b>Who sent you</b><span>So the maker who shared the link gets thanked.</span></div>
+        <div><b>How people use Ruken</b><span>Counts without your name, so we can fix what's broken.</span></div>
+      </div>
+      <p class="note">No ads. We never sell your data. You can change your answer any time in Settings.</p>
+      <button class="main solid">I agree</button>
+      <button class="linkish">Read the whole Cookies page</button>
+    </section>
+    <section id="needcookies" class="sheet glass-heavy" role="dialog" aria-labelledby="nk">
+      <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+      <h2 id="nk">Signing in needs cookies</h2>
+      <p>To keep you signed in, we save one small thing in your browser. You said Not now before, so we're asking again.</p>
+      <button class="main solid">I agree, let me sign in</button>
+      <button class="linkish">What we keep</button>
+      <p class="note">You can keep watching clips without signing in.</p>
+    </section>
 
   <section id="code" class="sheet glass-heavy" role="dialog" aria-labelledby="cd">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
@@ -194,14 +238,17 @@
     <p>We sent 6 numbers to +1 (555) 201-0142.</p>
     <div class="boxes"><span>4</span><span>8</span><span>1</span><span>9</span><span class="cur"></span><span></span></div>
     <p class="bad">That code doesn't match. Check the text and try again.</p>
+    <p class="good">We sent a new code. Use the newest text.</p>
     <button class="main solid">Check the code</button>
-    <div class="two"><button class="plain glass">Send it again</button><button class="plain glass">Change my number</button></div>
+    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Send again in 0:30</button><button class="plain glass">Change my number</button></div>
   </section>
 
   <section id="name" class="sheet glass-heavy" role="dialog" aria-labelledby="nm">
     <h2 id="nm">What should friends call you?</h2>
     <label>Your name<span class="field">Dana</span></label>
-    <label>Your member address<span class="field"><span class="cc">ruken.io/@</span>dana</span></label>
+    <label>Your member address<span class="field addr"><span class="cc">ruken.io/@</span>dana</span></label>
+    <div class="sbad"><span class="e-taken">Someone already has @dana. Tap one of these, or type another:</span></div>
+    <div class="chips"><button>dana.plays</button><button>dana14</button><button>danagames</button></div>
     <p class="note">Friends find you with this. You can change both later in Settings.</p>
     <button class="main solid">Next</button>
   </section>
@@ -234,7 +281,39 @@
     <button class="main solid">Take me to the games</button>
   </section>
 
-  <section id="forgot" class="sheet glass-heavy" role="dialog" aria-labelledby="fg">
+  <section id="parentask" class="sheet glass-heavy" role="dialog" aria-labelledby="pq">
+<span class="from"><b>Ruken</b> · the link we texted you</span>
+<h2 id="pq">Dana asked you to say yes</h2>
+<p>Ruken is a place to watch short game clips and play small games in the browser. Dana is 16.</p>
+<div class="keeps">
+<div><b>If you say yes</b><span>Ruken learns which games Dana likes and shows more like them.</span></div>
+<div><b>If you say no</b><span>Dana can still watch and play. They see the same games as everyone.</span></div>
+</div>
+<div class="two"><button class="main solid">Yes, that's fine</button><button class="plain glass">No thanks</button></div>
+<p class="note">You can change your answer any time with this same link.</p>
+</section>
+<section id="parentdone" class="sheet glass-heavy" role="dialog" aria-labelledby="pd">
+<span class="big"><i data-icon="check"></i></span>
+<h2 id="pd" class="center">Thanks, you said yes</h2>
+<p class="center">We told Dana. You can close this page. To change your answer, open the same link again.</p>
+</section>
+<section id="parentask" class="sheet glass-heavy" role="dialog" aria-labelledby="pq">
+  <span class="from"><b>Ruken</b> · the link we texted you</span>
+  <h2 id="pq">Dana asked you to say yes</h2>
+  <p>Ruken is a place to watch short game clips and play small games in the browser. Dana is 16.</p>
+  <div class="keeps">
+    <div><b>If you say yes</b><span>Ruken learns which games Dana likes and shows more like them.</span></div>
+    <div><b>If you say no</b><span>Dana can still watch and play. They see the same games as everyone.</span></div>
+  </div>
+  <div class="two"><button class="main solid">Yes, that's fine</button><button class="plain glass">No thanks</button></div>
+  <p class="note">You can change your answer any time with this same link.</p>
+</section>
+<section id="parentdone" class="sheet glass-heavy" role="dialog" aria-labelledby="pd">
+  <span class="big"><i data-icon="check"></i></span>
+  <h2 id="pd" class="center">Thanks, you said yes</h2>
+  <p class="center">We told Dana. You can close this page. To change your answer, open the same link again.</p>
+</section>
+<section id="forgot" class="sheet glass-heavy" role="dialog" aria-labelledby="fg">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="fg">Forgot your password?</h2>
     <p>We'll text a code to your phone, then you pick a new password.</p>

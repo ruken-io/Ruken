@@ -247,7 +247,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 |---|---|---|
 | The clip grows into the game; the R tab and the Play card (V2 23:38 to 01:08) | 3 | Drawn: play `#closed` `#open` `#closedright` `#openright` |
 | Reviews glance in the Play card (V2 00:12) | 5 | Drawn: play `#reviews` |
-| Loading screens: Ruken opening, a game getting ready (V2 00:34) | 3 | Drawn: loading `#app` `#game` |
+| Loading screens: Ruken opening, a game getting ready (V2 00:34) | 3 | Drawn: loading `#app` `#game` `#game.fail` |
 | Start over, Report a problem (game page and play shell 4.2) | 3 | Drawn: play |
 | Play time measured, play pass (game page and play shell 5) | 3 | No screen |
 | Extras button while playing, and a game opening Ruken's buy card (makers' sales 5.2, 5.3) | 9 | Needs |
@@ -279,12 +279,12 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Feature | Slice | Mockup |
 |---|---|---|
 | Sign up with phone, password and birth date; under-13s refused (texts not email; V2 22:17) | 3 | Drawn: sheets `#signup` |
-| Sign in; forgot password by text (texts not email) | 3 | Drawn: sheets `#signin`; the reset screens need drawing |
-| The text code screen (texts not email) | 3 | Drawn: sheets `#code #code.wrong` |
-| "What should friends call you?" after the code (name and member address) | 3 | Drawn: sheets `#name` |
+| Sign in; forgot password by text (texts not email) | 3 | Drawn: sheets `#signin` `.wrongpw` `.nophone` `.locked`, `#forgot #newpw` |
+| The text code screen (texts not email) | 3 | Drawn: sheets `#code` `.wrong` `.resent` |
+| "What should friends call you?" after the code (name and member address) | 3 | Drawn: sheets `#name` `#name.taken` |
 | About you: birthday kept, country and state filled in (online servers and player place) | 3 | Drawn: sheets `#about` |
-| Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent` |
-| A parent's yes by texted link for under-18s (learned feed I) | 3 | Drawn: sheets `#parent #parentsent` |
+| Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent #keep #needcookies`; the full Cookies page is slice 6 |
+| A parent's yes by texted link for under-18s (learned feed I) | 3 | Drawn: sheets `#parent #parentsent #parentask #parentdone` |
 | Delete my account, 14-day wait (V2 22:17) | 3 | Part: the You page link; the confirm screen needs drawing |
 | Change name, phone and password (everything editable D) | 3 | Part: you |
 
