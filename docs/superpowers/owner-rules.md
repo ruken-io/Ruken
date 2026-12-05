@@ -70,3 +70,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 07:47 UTC: bring back the V1 plan and build everything it said it would; V1's problem was not mocking up first.
 - 2026-12-05 07:47 UTC: split the screens page by topic; each topic is its own mockup page.
 - 2026-12-05 08:42 UTC (card): a game's subscription is a season pass bought once that never renews, as in V1 (not a monthly club).
+- 2026-12-05 08:55 UTC: no refunds for extras or season passes; refunds only for the app itself (Ruken membership).

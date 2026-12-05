@@ -34,7 +34,7 @@ One mockup page each. The mockups thread owns them.
 | 6 | Maker page and its editor | Part (`maker.html`) |
 | 7 | Maker studio (submission, live game, numbers, playtesters) | Part (`playtesters.html`) |
 | 8 | Social (follow, friends, sends, block, report) | Part (share and report panels) |
-| 9 | Store: membership, DLC and subscriptions | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and refunds still to draw |
+| 9 | Store: membership, DLC and subscriptions | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
 | 11 | Staff (review, reports, admin) | Needs |
 | 12 | Texts, help and Ruken's own pages | Needs |
@@ -165,7 +165,7 @@ One mockup page each. The mockups thread owns them.
 | DLC: a one-off extra a member buys (makers' sales) | 9 | Drawn: game `#store` |
 | Subscriptions: in V1 the owner's word meant a season pass, "like battle passes", bought once for a season and never renewing (makers' sales, "31. B"). The mockup shows a monthly club ($1.99 a month); the mockups thread is asking the owner which | 9 | Drawn: game `#store` (redrawn if the owner picks the season pass) |
 | The buy card: from the game page, the Extras button while playing, or opened by the game; back in the game with it unlocked (makers' sales 5.2) | 9 | Needs |
-| Refunds: bought in the 14 days before a game is taken off (makers' sales 5.8) | 9 | Needs (the text and the receipt) |
+| Refunds: dropped for extras and season passes; only Ruken membership is refunded (owner, 2026-12-05 08:55 UTC; V1 makers' sales 5.8 refunded extras bought in the 14 days before a game came off) | 9 | Part (store and buy card say extras can't be refunded; the membership refund still to draw) |
 | Restore purchases, and what you own showing on every device (apps spec) | 11 | Needs |
 | A real membership price, free-play day codes, bringing a member (main design 6) | after public launch (V2 00:10: membership stays $0) | Needs, when it comes |
 
