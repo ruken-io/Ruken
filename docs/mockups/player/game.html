@@ -782,6 +782,18 @@
   @media (max-height: 500px) and (orientation: landscape) { .ebot { bottom: -12px; grid-template-columns: 1fr 1fr; } }
   /* The viewer: what you're looking at on the left, Share and Close on the right. */
   .viewer .vtop b { order: 0; }
+  /* Phone: Play sits right under the maker's name, so the tagline, tags and the four numbers come just below the title tile (owner-approved Play placement). */
+  .pglance { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .t-head .line, .t-head .tags, .t-head .stats { display: none !important; }
+    .pglance { grid-area: glance; display: grid; gap: 10px; padding: 2px 4px; }
+    .pglance .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pglance .stat { background: var(--pg-card); border-radius: 18px; padding: 12px 14px; gap: 4px; }
+    .pglance .stat b { font-size: 1.5rem; } .pglance .stat small { font-size: .85rem; } .pglance .stat span { font-size: .9rem; }
+    .pglance .stat b .stars { display: none; } .pglance .stats .stat { grid-area: auto !important; }
+    .pglance .line { color: var(--pg-ink-soft); } .pglance .tags .tag { background: var(--pg-card); }
+    .bento { grid-template-areas: "hero hero" "head head" "glance glance" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "more more" "like like" "report report" !important; }
+  }
 </style>
 </head>
 <body class="ruken">
@@ -840,6 +852,17 @@
       <button class="pcbtn solid"><i data-icon="link"></i>Copy the link</button>
       </div>
     </section>
+    <div class="pglance" aria-hidden="true">
+      <p class="line">Jump, grab the coins, don't touch the purple things.</p>
+      <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span></div>
+      <div class="stats">
+        <section class="t stat score"><small>Reviews</small><b>4.6 <span class="stars">★★★★★</span></b><span>Players love it</span><span class="new alt">New</span></section>
+        <section class="t stat played"><small>This week</small><b>1,240</b><span>people played</span></section>
+        <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Last update 3 days ago</span></section>
+        <section class="t stat out-soon"><small>Comes out</small><b>30 Jan</b><span>2027</span></section>
+        <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
+      </div>
+    </div>
     <section class="t t-about box">
       <h2>About this game</h2>
         <p>Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</p>
