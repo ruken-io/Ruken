@@ -30,10 +30,10 @@
   .hd { display: grid; gap: 6px; }
   .paused { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
   .gname { font: 400 2.1rem/1.1 var(--font-display); }
-  .maker { display: flex; align-items: center; gap: 12px; margin-top: 8px; font: 600 1.06rem/1 var(--font-text); }
+  .maker { display: flex; align-items: center; gap: 12px; font: 600 1.06rem/1 var(--font-text); }
   .maker .avatar { width: 36px; height: 36px; box-shadow: none; }
   .maker .follow { margin-left: auto; min-height: 44px; padding: 0 18px; border-radius: 16px; background: var(--felt-raised); box-shadow: none; font: 600 1rem/1 var(--font-text); }
-  .card .go { min-height: 72px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.375rem/1 var(--font-text); margin-bottom: -20px; }
+  .card .go { min-height: 72px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.375rem/1 var(--font-text); }
   .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 0; }
   .row button { min-height: 60px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.06rem/1 var(--font-text); background: var(--felt-raised); }
   .row .icon { width: 24px; height: 24px; }
@@ -43,7 +43,7 @@
   .grp .icon { width: 24px; height: 24px; flex: none; }
   .grp .reviews > .icon:first-child { fill: var(--pay-light); color: var(--pay-light); }
   .grp .tr { margin-left: auto; opacity: .6; }
-  .links { display: flex; justify-content: center; gap: 32px; margin-top: -8px; }
+  .links { display: flex; justify-content: center; gap: 32px; }
   .links button { min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); text-decoration: underline; text-underline-offset: 4px; }
 
   @media (max-width: 600px) and (orientation: portrait) {
@@ -56,18 +56,19 @@
      four equal tiles, then the links. About 240px tall, so no scrolling. */
   @media (max-height: 500px) and (orientation: landscape) {
     .tab { top: 56px; width: 38px; height: 46px; } .tab .wordmark { font-size: 1.35rem; }
-    .card { width: 620px; padding: 14px; gap: 8px; display: none; }
-    body.open .card, body.openright .card { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .hd { grid-column: 1 / -1; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; align-items: end; }
-    .paused { grid-column: 1; } .gname { grid-column: 1; font-size: 1.45rem; }
-    .maker { grid-column: 2; grid-row: 1 / span 2; margin: 0; } .maker .avatar { width: 30px; height: 30px; } .maker .follow { min-height: 40px; }
-    .card .go { grid-column: 1 / -1; min-height: 56px; margin: 0; font-size: 1.15rem; }
+    .card { width: 620px; padding: 14px 16px; gap: 10px; }
+    .hd { display: flex; align-items: baseline; gap: 12px; } .gname { font-size: 1.45rem; }
+    .card .mid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .maker { grid-column: 1 / -1; } .maker .avatar { width: 30px; height: 30px; } .maker .follow { min-height: 40px; }
+    .card .bot { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; row-gap: 8px; }
+    .card .go { min-height: 52px; font-size: 1.15rem; }
+    .card .padbar.inl { grid-column: 1 / -1; }
     .row, .grp { display: contents; }
     .row button, .grp button { min-height: 56px; border-radius: 18px; background: var(--felt-raised); flex-direction: column; justify-content: center; gap: 4px; padding: 4px; font-size: .85rem; text-align: center; }
     .grp button + button { border-top: 0; }
     .grp .tr { display: none; }
     .grp .reviews span { white-space: nowrap; }
-    .links { grid-column: 1 / -1; margin: 0; } .links button { min-height: 36px; font-size: .85rem; }
+    .links { gap: 20px; } .links button { min-height: 40px; font-size: .9rem; }
     .hud { font-size: 1.4rem; }
   }
 
@@ -114,12 +115,14 @@
   }
   @media (max-height: 500px) and (orientation: landscape) {
     .rv { width: calc(100% - 24px); padding: 14px 18px; gap: 10px; display: none; }
-    body.reviews .rv { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 28px; row-gap: 10px; }
-    .rv header { grid-column: 1; grid-row: 1; } .sum { grid-column: 1; grid-row: 2; } .foot { grid-column: 1; grid-row: 4; }
-    .list { grid-column: 2; grid-row: 1 / span 4; }
+    body.reviews .rv { display: flex; }
+    .rv .mid { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 10px; }
+    .sum { grid-column: 1; grid-row: 1; } .rv .thanks { grid-column: 1; grid-row: 2; align-self: start; }
+    .list { grid-column: 2; grid-row: 1 / span 2; }
+    .rv .foot { display: grid; grid-template-columns: 1fr 1fr 1.2fr; align-items: center; } .foot .two { display: contents; } .rv .cant { padding: 0; }
     .rev:first-child { border-top: 0; padding-top: 4px; } .rev { padding: 12px 0; }
     .sum .big { font-size: 2.2rem; } .rv header h2 { font-size: 1.3rem; } .rv .bk { width: 40px; height: 40px; }
-    .foot { gap: 8px; } .foot .two { grid-template-columns: 1fr 1fr; gap: 8px; } .all, .write { min-height: 44px; font-size: .9rem; } .rv .go { min-height: 52px; }
+    .foot { gap: 8px; } .all, .write { min-height: 52px; font-size: .95rem; } .rv .go { min-height: 52px; }
   }
   /* Write a review from the Play card (owner 19:22 UTC 12-05): the form opens in the same card, the game stays paused. */
   .wr { display: none; position: absolute; top: 12px; left: 12px; width: 440px; max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 18px; padding: 24px 24px 22px; border-radius: 34px; background: var(--felt); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
@@ -147,14 +150,34 @@
   body.posted .rv .rev.me { display: flex; } body.posted .rv .w0 { display: none; } body.posted .rv .chg { display: inline; }
   @media (max-width: 600px) and (orientation: portrait) { .wr.small { inset: auto; top: 50%; left: 50%; width: calc(100% - 32px); height: auto; border-radius: 30px; transform: translate(-50%, -50%); } .wr:not(.small) { inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; padding: 20px 20px 24px; } .wr .stars5 button { width: 48px; height: 48px; } }
   @media (max-height: 500px) and (orientation: landscape) {
-    body.write #wr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 12px; width: calc(100% - 24px); padding: 14px 18px; align-content: start; }
-    .wr header { grid-column: 1 / -1; } .wr header h2 { font-size: 1.3rem; } .wr .bk { width: 40px; height: 40px; }
+    .wr:not(.small) { width: calc(100% - 24px); padding: 14px 18px; gap: 10px; }
+    #wr .mid, #pb .mid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 12px; align-content: start; }
+    #wr .bot { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: center; }
+    .wr header h2 { font-size: 1.3rem; } .wr .bk { width: 40px; height: 40px; }
     .wr .stars5 button { width: 44px; height: 44px; font-size: 1.4rem; } .wr .yn button { min-height: 44px; } .wr .area { min-height: 64px; }
-    .wr .post { min-height: 52px; } .wr .tx { grid-column: 2; grid-row: 2 / span 2; }
-    .rv .thanks { grid-column: 1; grid-row: 3; align-self: start; } .rv .write span { white-space: nowrap; } body.posted .rv .two { grid-template-columns: 1fr; } body.posted .rv :is(.all, .write) { min-height: 40px; }
-    body.problem #pb { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 10px; width: calc(100% - 24px); padding: 14px 18px; align-content: start; }
-    #pb header { grid-column: 1 / -1; } #pb .pick { grid-row: 2 / span 2; gap: 8px; } #pb .pick button { min-height: 44px; } #pb .tx { grid-column: 2; grid-row: 2; } #pb .post { grid-column: 2; grid-row: 3; }
+    .wr .post { min-height: 52px; } .wr .tx { grid-column: 2; grid-row: 1 / span 2; }
+    .rv .write span { white-space: nowrap; } body.posted .rv .two { grid-template-columns: 1fr; } body.posted .rv :is(.all, .write) { min-height: 40px; }
+    #pb .pick { grid-row: 1 / span 2; gap: 8px; } #pb .pick button { min-height: 44px; } #pb .tx { grid-column: 2; grid-row: 1; }
+    #pb .bot { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } #pb .post { grid-column: 2; }
     .wr.small { padding: 16px 20px; gap: 10px; } .wr .big { width: 44px; height: 44px; }
+  }
+
+  /* Rows (owner 21:17 UTC 12-05): every card is a top row (title, back on the left), the content, then a bottom row
+     with the main actions and links. Only the middle scrolls, so the top and bottom never cover it. */
+  .card, .rv, .wr { overflow: hidden; }
+  :where(.card, .rv, .wr) > .top { flex: none; display: flex; align-items: center; gap: 12px; min-height: 48px; }
+  .card > .top { display: grid; gap: 6px; }
+  :where(.card, .rv, .wr) > .mid { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+  :where(.card, .rv, .wr) > .mid > * { flex: none; }
+  :where(.card, .rv, .wr) > .bot { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (max-width: 600px) and (orientation: portrait) { #ps h2 { font-size: 1.45rem; } }
+  .card { gap: 20px; } .card > .mid { gap: 16px; }
+  .rv > .mid { overflow: hidden; gap: 16px; } .rv > .mid > .list { flex: 1 1 auto; }
+  .wr > .mid { gap: 18px; } .wr .big { width: 48px; height: 48px; flex: none; } .wr .big .icon { width: 26px; height: 26px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    :where(.card, .rv, .wr) > .top { min-height: 40px; } .card > .top { display: flex; min-height: 0; }
+    .card > .mid { display: grid; gap: 8px; } .rv > .mid { display: grid; } .wr > .mid { gap: 10px; }
+    .wr .big { width: 40px; height: 40px; }
   }
 </style>
 </head>
@@ -170,12 +193,12 @@
   </button>
 
   <aside class="card" aria-label="Game paused">
-    <div class="hd">
+    <header class="top hd">
       <span class="paused">Game paused</span>
       <h2 class="gname">Moss Runner</h2>
-      <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
-    </div>
-    <button class="go solid pf"><i data-icon="play"></i>Keep playing</button>
+    </header>
+    <div class="mid">
+    <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
     <div class="row">
       <button><i data-icon="sound"></i>Sound on</button>
       <button><i data-icon="full"></i>Full screen</button>
@@ -184,11 +207,16 @@
       <button class="reviews" onclick="location.hash='reviews'"><i data-icon="star" class="fill"></i><span>4.6 · 128 reviews</span><i data-icon="next" class="tr"></i></button>
       <button class="back"><i data-icon="back"></i><span>Back to game page</span></button>
     </div>
+    </div>
+    <footer class="bot">
+    <button class="go solid pf"><i data-icon="play"></i>Keep playing</button>
     <div class="links"><button onclick="location.hash='restart'">Start over</button><button onclick="location.hash='problem'">Report a problem</button></div>
     <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd>Choose</span><span><kbd class="fb e" title="Right button"></kbd>Back to the game</span><span><kbd class="mn" title="Menu button">☰</kbd>Opens this card</span></div>
+    </footer>
   </aside>
   <section class="rv" aria-label="Reviews of Moss Runner">
-    <header><button class="bk" aria-label="Back to the menu"><i data-icon="back"></i></button><h2>Reviews</h2></header>
+    <header class="top"><button class="bk" aria-label="Back to the menu"><i data-icon="back"></i></button><h2>Reviews</h2></header>
+    <div class="mid">
     <div class="sum"><span class="big">4.6</span><span><span class="word">★★★★★ Players love it</span><span class="cnt">128 reviews · 94% say yes</span></span></div>
     <div class="thanks"><i data-icon="check"></i>Thanks! Your review is up.</div>
     <div class="list">
@@ -197,37 +225,41 @@
       <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
       <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p></article>
     </div>
-    <div class="foot">
+    </div>
+    <footer class="bot foot">
       <div class="two"><button class="all" onclick="location.href='game.html#reviews.fromplay'">All 128 reviews<i data-icon="next"></i></button><button class="write" onclick="location.hash='write'"><i data-icon="star"></i><span class="w0">Write a review</span><span class="chg">Change your review</span></button><p class="cant">You can write a review after playing 15 minutes. 9 more minutes to go.</p></div>
       <button class="go solid"><i data-icon="play"></i>Keep playing</button>
-    </div>
+    </footer>
   </section>
   <section class="wr" id="wr" aria-label="Write a review of Moss Runner">
-    <header><button class="bk" aria-label="Back to reviews" onclick="location.hash='reviews'"><i data-icon="back"></i></button><h2>Write a review</h2></header>
-    <div><span class="q">How many stars?</span><div class="stars5"><button class="on">★</button><button class="on">★</button><button class="on">★</button><button class="on">★</button><button>★</button></div><span class="says">4 stars: really good</span></div>
-    <div><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="on">Yes</button><button>No</button></div></div>
+    <header class="top"><button class="bk" aria-label="Back to reviews" onclick="location.hash='reviews'"><i data-icon="back"></i></button><h2>Write a review</h2></header>
+    <div class="mid">
+    <div class="st"><span class="q">How many stars?</span><div class="stars5"><button class="on">★</button><button class="on">★</button><button class="on">★</button><button class="on">★</button><button>★</button></div><span class="says">4 stars: really good</span></div>
+    <div class="yq"><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="on">Yes</button><button>No</button></div></div>
     <div class="tx"><span class="q">What did you think?</span><div class="area">What did you like? What could be better?</div><span class="kind">Be kind. Others will read this.</span></div>
-    <button class="post solid" onclick="location.hash='reviews.posted'">Post my review</button>
-    <button class="later">Keep playing, write it later</button>
+    </div>
+    <footer class="bot"><button class="post solid" onclick="location.hash='reviews.posted'">Post my review</button>
+    <button class="later">Keep playing, write it later</button></footer>
   </section>
   <section class="wr small" id="rs" role="dialog" aria-labelledby="rsh">
-    <header><h2 id="rsh">Start over?</h2></header>
-    <p class="say">Moss Runner goes back to its first screen. Anything the game saved for you stays saved.</p>
-    <button class="post solid"><i data-icon="restart"></i>Start over</button>
-    <button class="later" onclick="location.hash='open'">Keep playing</button>
+    <header class="top"><h2 id="rsh">Start over?</h2></header>
+    <div class="mid"><p class="say">Moss Runner goes back to its first screen. Anything the game saved for you stays saved.</p></div>
+    <footer class="bot"><button class="post solid"><i data-icon="restart"></i>Start over</button>
+    <button class="later" onclick="location.hash='open'">Keep playing</button></footer>
   </section>
   <section class="wr" id="pb" role="dialog" aria-labelledby="pbh">
-    <header><button class="bk" aria-label="Back to the menu" onclick="location.hash='open'"><i data-icon="back"></i></button><h2 id="pbh">What's wrong?</h2></header>
+    <header class="top"><button class="bk" aria-label="Back to the menu" onclick="location.hash='open'"><i data-icon="back"></i></button><h2 id="pbh">What's wrong?</h2></header>
+    <div class="mid">
     <div class="pick"><button class="on">It froze or won't load</button><button>No sound, or the picture is wrong</button><button>The buttons don't work</button><button>Something not okay is in it</button></div>
     <div class="tx"><span class="q">Tell us more (you can skip this)</span><div class="area">What happened?</div></div>
-    <button class="post solid" onclick="location.hash='problemsent'">Send</button>
+    </div>
+    <footer class="bot"><button class="post solid" onclick="location.hash='problemsent'">Send</button></footer>
   </section>
   <section class="wr small" id="ps" role="dialog" aria-labelledby="psh">
-    <span class="big"><i data-icon="check"></i></span>
-    <header><h2 id="psh">Thanks, we got it</h2></header>
-    <p class="say">Pixel Fern and Ruken will look at it. We'll tell you in your inbox what happens.</p>
-    <button class="post solid"><i data-icon="play"></i>Keep playing</button>
-    <button class="later">Back to game page</button>
+    <header class="top"><span class="big"><i data-icon="check"></i></span><h2 id="psh">Thanks, we got it</h2></header>
+    <div class="mid"><p class="say">Pixel Fern and Ruken will look at it. We'll tell you in your inbox what happens.</p></div>
+    <footer class="bot"><button class="post solid"><i data-icon="play"></i>Keep playing</button>
+    <button class="later">Back to game page</button></footer>
   </section>
 
 </main>
