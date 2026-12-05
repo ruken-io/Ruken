@@ -214,8 +214,8 @@
   /* The full views behind the tiles (owner, 07:16 UTC): Write a review, All reviews, All talks, All achievements.
      Each is its own page on the game's colours, with Back to the game page at the top. #write #reviews #talks #achievements. */
   .sub { display: none; width: min(760px, 100% - 32px); margin: 0 auto; padding: 4px 0 56px; gap: 18px; align-content: start; }
-  body:is(.write, .reviews, .talks, .achievements) .bento, body:is(.write, .reviews, .talks, .achievements) .top .ttl, body:is(.write, .reviews, .talks, .achievements) .top [aria-label=Search] { display: none; }
-  body.write #write, body.reviews #reviews, body.talks #talks, body.achievements #achievements { display: grid; }
+  body:is(.write, .reviews, .talks, .achievements, .thread) .bento, body:is(.write, .reviews, .talks, .achievements, .thread) .top .ttl, body:is(.write, .reviews, .talks, .achievements, .thread) .top [aria-label=Search] { display: none; }
+  body.write #write, body.reviews #reviews, body.talks #talks, body.achievements #achievements, body.thread #thread { display: grid; }
   .sub .hd { display: grid; gap: 6px; }
   .sub .hd small { font: 600 1rem/1 var(--font-text); color: var(--pg-soft); }
   .sub h1 { font-size: 2.3rem; }
@@ -311,6 +311,27 @@
       "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
     .acts .play, .acts .wish { min-height: 56px; } .acts .ib { min-height: 48px; } .stat b { font-size: 1.6rem; }
   }
+
+  /* One talk opened (owner, 07:38 UTC): the first post, the replies in order, and a reply box pinned at the bottom. #thread */
+  .post1, .rp { display: grid; gap: 8px; }
+  .post1 .who, .rp .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); }
+  .post1 .who .avatar, .rp .who .avatar { width: 36px; height: 36px; }
+  .post1 .who small, .rp .who small { margin-left: auto; font: 400 .9rem/1 var(--font-text); color: var(--pg-soft); }
+  .post1 p, .rp p { font: 400 1.08rem/1.5 var(--font-text); }
+  .post1 .pic { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; max-width: 420px; }
+  .post1 .pic .clip { position: absolute; inset: 0; display: block !important; }
+  .rp + .rp { border-top: 1px solid var(--pg-line); padding-top: 16px; }
+  .rp.mk { margin: 0 -10px; padding: 14px 10px; border-radius: 18px; background: var(--felt); }
+  .rp.mk + .rp { border-top: 0; }
+  .mkb { padding: 4px 8px; border-radius: 8px; background: var(--pay); color: #fff; font: 600 .8rem/1 var(--font-text); }
+  .acts2 { display: flex; gap: 8px; }
+  .acts2 button { min-height: 48px; padding: 0 16px; border-radius: 16px; background: var(--felt); font: 600 .98rem/1 var(--font-text); display: flex; align-items: center; gap: 8px; }
+  .rp.mk .acts2 button { background: var(--felt-raised); }
+  .acts2 .icon { width: 22px; height: 22px; }
+  .replybar { position: sticky; bottom: 12px; display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 10px; border-radius: 26px; background: var(--felt-raised); box-shadow: 0 10px 30px rgb(0 0 0 / .35); }
+  .replybar .area { min-height: 56px; padding: 16px; border-radius: 18px; background: var(--felt); box-shadow: none; }
+  .replybar .main { min-height: 56px; padding: 0 22px; font-size: 1.1rem; }
+  .sub .count { font: 600 1rem/1 var(--font-text); color: var(--pg-soft); }
 </style>
 </head>
 <body class="ruken">
@@ -444,6 +465,18 @@
     <div class="chips"><button class="on">All 12</button><button>I have</button><button>Still to get</button></div></div>
     <div class="t achs"><div class="ach got"><span class="ic">🪙</span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em class="when">Got it 3 days ago</em></div><div class="ach got"><span class="ic">🐸</span><div><b>Frog Friend</b><small>Help the frog home</small></div><em class="when">Got it yesterday</em></div><div class="ach"><span class="ic">🍄</span><div><b>Not Purple</b><small>Finish a level without a bump</small></div><em>12% have it</em></div><div class="ach"><span class="ic">🌙</span><div><b>Night Run</b><small>Beat level 6 after dark</small></div><em>4% have it</em></div><div class="ach"><span class="ic">🏃</span><div><b>Quick Feet</b><small>Finish level 1 in 30 seconds</small></div><em>21% have it</em></div><div class="ach"><span class="ic">🪷</span><div><b>Lily Hopper</b><small>Cross the frog pond without sinking</small></div><em>9% have it</em></div><div class="ach"><span class="ic">💯</span><div><b>All Coins</b><small>Grab every coin in one level</small></div><em>15% have it</em></div><div class="ach"><span class="ic">🎒</span><div><b>Explorer</b><small>Find all 3 hidden rooms</small></div><em>7% have it</em></div><div class="ach"><span class="ic">🔁</span><div><b>Back Again</b><small>Play 7 days in a row</small></div><em>11% have it</em></div><div class="ach"><span class="ic">🌧️</span><div><b>Rainy Day</b><small>Play a level in the rain</small></div><em>30% have it</em></div><div class="ach secret"><span class="ic">?</span><div><b>Secret</b><small>Keep playing to find out</small></div><em>2% have it</em></div><div class="ach secret"><span class="ic">?</span><div><b>Secret</b><small>Keep playing to find out</small></div><em>1% have it</em></div></div>
   </section>
+
+  <section class="sub" id="thread" aria-label="Talk">
+    <div class="hd"><small>Moss Runner · Talk about it</small><h1>How do I get past the purple things?</h1></div>
+    <div class="t post1"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<small>Yesterday</small></div>
+      <p>I keep bumping into the purple things on level 3. Is there a trick? I've tried jumping early and late.</p>
+      <div class="pic"><div class="clip" data-scene="mossWide"></div></div>
+      <div class="acts2"><button><i data-icon="heart"></i>8</button><button><i data-icon="share"></i>Share</button></div></div>
+    <span class="count">12 replies</span>
+    <div class="t"><article class="rp"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<small>15 hours ago</small></div><p>Wait for them to turn around. They always look left for two seconds, then you can jump over.</p><div class="acts2"><button><i data-icon="heart"></i>14</button><button>Reply</button></div></article><article class="rp mk"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<span class="mkb">Maker</span><small>14 hours ago</small></div><p>Leo is right! And a tip: if you hold jump, you go higher. I'll make the first purple thing slower in the next update.</p><div class="acts2"><button><i data-icon="heart"></i>31</button><button>Reply</button></div></article><article class="rp"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<small>6 hours ago</small></div><p>Holding jump changed everything. Thank you both!</p><div class="acts2"><button><i data-icon="heart"></i>5</button><button>Reply</button></div></article><article class="rp"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<small>20 minutes ago</small></div><p>Still stuck on level 3. Is there another way around?</p><div class="acts2"><button><i data-icon="heart"></i>Like</button><button>Reply</button></div></article></div>
+    <button class="wide">Show 8 more replies</button>
+    <div class="replybar"><div class="area"><span class="ph">Write a reply…</span></div><button class="main solid">Send</button></div>
+  </section>
   <aside class="edit-panel" aria-label="Make it yours">
     <h2>Make it yours</h2>
     <div class="opt col">Colors<small>Every set comes from a classic color book, so they always go together.</small><span class="sets"><i class="set on" title="Set 243"><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><i class="set" title="Set 166"><b style="background:#112f2c"></b><b style="background:#fbe6a0"></b><b style="background:#f48067"></b></i><i class="set" title="Set 284"><b style="background:#004f46"></b><b style="background:#00b49b"></b><b style="background:#ffdd00"></b><b style="background:#e2625e"></b></i><i class="set" title="Set 263"><b style="background:#34454c"></b><b style="background:#b5decc"></b><b style="background:#eeb480"></b><b style="background:#ae5224"></b></i><i class="set" title="Set 126"><b style="background:#1c4286"></b><b style="background:#ebd3a2"></b><b style="background:#e2b540"></b></i><i class="set" title="Set 173"><b style="background:#762c19"></b><b style="background:#b5decc"></b><b style="background:#f8ed43"></b></i></span></div>
@@ -453,7 +486,7 @@
     <button class="done solid">Save my page</button>
   </aside>
 </main>
-<script>const v = () => { document.body.className = (location.hash || '#ruken').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { document.body.className = (location.hash || '#ruken').slice(1); scrollTo(0, 0); }; v(); addEventListener('hashchange', v); addEventListener('load', () => scrollTo(0, 0));</script>
 <script src="shared.js"></script>
 </body>
 </html>

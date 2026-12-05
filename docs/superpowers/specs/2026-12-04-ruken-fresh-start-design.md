@@ -113,6 +113,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-05 01:08 UTC, owner: the drop shadow under the Play card and its Reviews view stays (replaces 01:02).
 - 2026-12-05 07:16 UTC, owner: the feed shows when a game can be playtested.
 - 2026-12-05 07:34 UTC, owner: that sign is just the gamepad icon as a badge next to the game name.
+- 2026-12-05 07:38 UTC, owner: a talk opens into its thread: the first post, the replies in order (the maker's stand out), Like and Reply, and a reply box.
 - 2026-12-05 07:16 UTC, owner: a game page that the maker has not changed uses Ruken's default palette.
 - 2026-12-05 07:16 UTC, owner: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
 - 2026-12-05 07:16 UTC: Ruken's own colours already come from Wada's book (Deep Slate Green, Dusky Green, Black, Blue, Glaucous Green, Scarlet); the light blue changes from #7cc4ff to Pale King's Blue #a7d4e4 to stay in it.
