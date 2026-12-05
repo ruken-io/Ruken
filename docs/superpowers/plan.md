@@ -203,10 +203,10 @@ One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thre
 | 1 | Feed | Drawn (`feed-a-reels.html`), plus V1 pieces below still to draw |
 | 2 | Play | Drawn (`play.html`, `loading.html`) |
 | 3 | Game page | Drawn and approved (owner, 2026-12-05 16:29 UTC): `game.html`, thumbnail marks and store included |
-| 4 | Sign-in and accounts | Part (`sheets.html` sign-in, sign-up, consent, offline) |
-| 5 | You, library and settings | Part (`you.html`) |
-| 6 | Maker page and its editor | Part (`maker.html`) |
-| 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | **Next to draw** (owner, 2026-12-05 16:32 UTC); Part (`playtesters.html`) |
+| 4 | Sign-in and accounts | Drawn (`sheets.html`: cookies, sign-in, sign-up, code, name, about you, parent, under 13, country, password reset, language) |
+| 5 | You, library and settings | Part (`you.html`: account, Language, delete, library, Your feed); notifications, People and video quality settings still to draw (slice 7) |
+| 6 | Maker page and its editor | Drawn (`maker.html`: page, your own page, the editor, a new maker's three steps) |
+| 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`); test videos still to draw |
 | 8 | Social (follow, friends, sends, block, report) | Part (share and report panels) |
 | 9 | Store: membership, DLC and season passes | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
@@ -228,15 +228,15 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Fresh, Followed and Your turn tabs, swiped sideways (games sent to you) | 2, 5 | Drawn: feed-a-reels |
 | Like, Save, Repost, Share, More or less like this (learned feed G, taste) | 5 | Drawn: feed-a-reels `#taste`, `#share`, `#ways` |
 | Maker credit with a follow plus on each clip (maker credit and follow) | 5 | Drawn: feed-a-reels |
-| Search: games and makers (search) | 2 | Part: the Search button; the search screen needs drawing |
+| Search: games and makers (search) | 2 | Drawn: feed-a-reels `#searchstart #search #searchnone` |
 | Shared link opens the clip at the top (V2 22:05) | 2 | Drawn (same feed) |
-| First-open hints: "Swipe up for the next game", "Tap for sound" (main design 5.7) | 2 | Needs |
+| First-open hints: "Swipe up for the next game", "Tap for sound" (main design 5.7) | 2 | Drawn: feed-a-reels `#hints` |
 | Up to 5 upright and 5 wide clips per game, taking turns in the feed (game facts 2.9) | 2 | Needs (nothing to draw beyond the clip; one note on the page) |
 | Wishlist in place of Play on a game not out yet (wishlist) | 5 | Drawn: feed-a-reels `#soon` |
 | Playtest badge by the game name (playtesting; V2 07:34) | 4 | Drawn: feed-a-reels `#playtest` |
 | No connection note with Try again (V2 section 9) | 2 | Drawn: sheets `#offline` |
 | Learned feed over the private ranker (learned feed, private feed ranking) | 2 | No screen |
-| Your feed page: what the feed learned, and changing it (learned feed 6.2, `/me/feed`) | 5 | Needs |
+| Your feed page: what the feed learned, and changing it (learned feed 6.2, `/me/feed`) | 5 | Drawn: you `#feedme #feedme.fresh` |
 | How the feed works page (learned feed 6.6) | 6 | Needs |
 | Nearby servers count for online games (online servers) | 2 | No screen |
 | Report a game from the taste panel (V2 07:42) | 4 | Drawn: feed-a-reels `#report` `#reported` |
@@ -280,11 +280,11 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 |---|---|---|
 | Sign up with phone, password and birth date; under-13s refused (texts not email; V2 22:17) | 3 | Drawn: sheets `#signup` |
 | Sign in; forgot password by text (texts not email) | 3 | Drawn: sheets `#signin`; the reset screens need drawing |
-| The text code screen (texts not email) | 3 | Needs |
-| "What should friends call you?" after the code (name and friend address) | 3 | Needs |
-| About you: birthday kept, country and state filled in (online servers and player place) | 3 | Needs |
+| The text code screen (texts not email) | 3 | Drawn: sheets `#code #code.wrong` |
+| "What should friends call you?" after the code (name and friend address) | 3 | Drawn: sheets `#name` |
+| About you: birthday kept, country and state filled in (online servers and player place) | 3 | Drawn: sheets `#about` |
 | Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent` |
-| A parent's yes by texted link for under-18s (learned feed I) | 3 | Needs |
+| A parent's yes by texted link for under-18s (learned feed I) | 3 | Drawn: sheets `#parent #parentsent` |
 | Delete my account, 14-day wait (V2 22:17) | 3 | Part: the You page link; the confirm screen needs drawing |
 | Change name, phone and password (everything editable D) | 3 | Part: you |
 
@@ -293,10 +293,10 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Feature | Slice | Mockup |
 |---|---|---|
 | You page: saved, liked, reposted and sent games; account; My games (V2 22:04) | 3, 5 | Drawn: you `#one` `#split` |
-| Your games (library): Continue, recently played, hours in each game, DLC and passes you own, your wishlist (apps spec) | 5 | Needs |
+| Your games (library): Continue, recently played, hours in each game, DLC and passes you own, your wishlist (apps spec) | 5 | Drawn: you `#one #played #wishlist #bought` |
 | A player's own page, like a maker's: photo, banner, links, sections they arrange; under-18 pages friends only (apps spec) | 7 | Needs |
 | Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Needs |
-| Language: Ruken picks from your phone or browser, and you can change it in Settings (owner, 2026-12-05 17:24 UTC) | 3 | Needs |
+| Language: Ruken picks from your phone or browser, and you can change it in Settings (owner, 2026-12-05 17:24 UTC); the button is also on the cookie notice and sign-in (owner, 19:30 UTC) | 3 | Drawn: you `#language`, sheets `#lang` |
 | Inbox: replies to your reviews and talks, makers' answers, playtest yes, wishlist games out, game news, reports looked at, new followers; a bell in the menu; What pings you (owner, 2026-12-05 17:31 UTC; Your turn stays games friends sent) | 5 | Drawn: inbox |
 | Studio inbox: checks, reports, team changes waiting for an OK, help answers, reviews, sales (owner, 2026-12-05 17:22 UTC) | 4 | Drawn: studio `#inbox` |
 | Your computers (the CLI's keys) (Ruken from your computer 4.2) | 3 | Part: you |
@@ -308,24 +308,24 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 |---|---|---|
 | Maker page: name, photo, line, links, game tiles (V2 22:02) | 4 | Drawn: maker `#grid` `#rows` |
 | Social icons from simple-icons; themes from Wada's book (feed and maker's page 5.4, unit K) | 4 | Part: check icons and a theme picker |
-| The page editor, one question at a time, like submission (feed and maker's page 5.5) | 4 | Needs |
-| A new maker's three steps: address, page, first game (main design 5.7) | 4 | Needs |
+| The page editor, one question at a time, like submission (feed and maker's page 5.5) | 4 | Drawn: maker `#grid.mine #e-pic #e-line #e-links #e-games` |
+| A new maker's three steps: address, page, first game (main design 5.7) | 4 | Drawn: maker `#start` |
 | Report this page (main design 5.5) | 4 | Drawn: maker `#grid.report` |
 
 ### Topic 7: Maker studio
 
 | Feature | Slice | Mockup |
 |---|---|---|
-| Submission flow ported: new game, questions, check and send, agreement, take off, put back, throw away, GitHub connect (V2 21:56; maker screens redesign) | 4 | Needs (ported screens, restyled; draw them in the new look before building) |
-| The new questions: about, genre, tags, languages, players, servers, good to know, screenshots, up to 5 clips of each shape 15 to 60 seconds, age rating, plays offline (game facts, online servers, apps spec; V2 22:24) | 4 | Needs |
-| Sent back with reasons; the Accepted screen; the acceptance rate label (decision day 5) | 4 | Needs |
-| A live game's home, a list of rooms; changing a live game, held for review (maker screens redesign 10.3; everything editable A) | 4 | Needs |
-| A maker's numbers: wishlists, plays, play time; "Show how many people played it" switch (wishlist; game page and play shell) | 4 | Needs |
+| Submission flow ported: new game, questions, check and send, agreement, take off, put back, throw away, GitHub connect (V2 21:56; maker screens redesign) | 4 | Drawn: `studio.html` (2026-12-05) |
+| The new questions: about, genre, tags, languages, players, servers, good to know, screenshots, up to 5 clips of each shape 15 to 60 seconds, age rating, plays offline (game facts, online servers, apps spec; V2 22:24) | 4 | Drawn: `studio.html` (2026-12-05) |
+| Sent back with reasons; the Accepted screen; the acceptance rate label (decision day 5) | 4 | Drawn: `studio.html` (2026-12-05) |
+| A live game's home, a list of rooms; changing a live game, held for review (maker screens redesign 10.3; everything editable A) | 4 | Drawn: `studio.html` (2026-12-05) |
+| A maker's numbers: wishlists, plays, play time; "Show how many people played it" switch (wishlist; game page and play shell) | 4 | Drawn: `studio.html` (2026-12-05) |
 | Test videos before they go out (learned feed E) | 4 | Needs |
 | Playtesters page: switch, invite link, Asking, Playing, Stop (playtesting) | 4 | Drawn: playtesters `#list` `#empty` `#invite` `#stop` |
-| Edit the game page: about, what's new, release date, facts (controls, players, languages), genres and moods, the game's colours, clips and pictures (owner, 2026-12-05 16:32 UTC) | 4 | Needs (next topic) |
-| Look after talks: reply as the maker, hide, report (owner, 2026-12-05 16:32 UTC) | 5 | Needs (next topic) |
-| Make store extras (DLC and season passes) and achievements (owner, 2026-12-05 16:32 UTC; makers' sales 5.5) | 9 | Needs (next topic) |
+| Edit the game page: about, what's new, release date, facts (controls, players, languages), genres and moods, the game's colours, clips and pictures (owner, 2026-12-05 16:32 UTC) | 4 | Drawn: `studio.html` (2026-12-05) |
+| Look after talks: reply as the maker, hide, report (owner, 2026-12-05 16:32 UTC) | 5 | Drawn: `studio.html` (2026-12-05) |
+| Make store extras (DLC and season passes) and achievements (owner, 2026-12-05 16:32 UTC; makers' sales 5.5) | 9 | Drawn: `studio.html` (2026-12-05) |
 | Achievements and stats a game reports; anonymous player analytics (apps spec, Ruken hooks) | 9 | Needs |
 | Everything from the terminal or an AI agent: `npx ruken`, `npx ruken mcp`, full parity (Ruken from your computer) | 4 | No screen beyond the sign-in Yes; needs drawing |
 | Beta builds | replaced | V1 owner, 2026-11-28 07:10 UTC: "Or playtesting instead of beta"; playtests are the beta |
