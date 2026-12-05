@@ -44,7 +44,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 
 **In short:** the first release is the core loop. Signed out, anyone swipes game clips. Tapping Play asks them to sign in (phone and password), then the game plays in the browser. Makers have a page (the Linktree part) and add games through the ported submission form or the CLI. The feed keeps the learned ranking from RukenPrivate. Offline play gets its groundwork only. The database and the CLI are kept as they are.
 
-**Not in the first release:** membership and payments, payouts, playtests, actual offline play. (Sends were moved in at 22:03 UTC; see section 3.) Each comes back later as its own piece.
+**Not in the first release:** payouts, actual offline play (membership with a $0 price, its payment flow, playtests and wishlist were moved in at 00:10 UTC on 12-05; see section 3). (Sends were moved in at 22:03 UTC; see section 3.) Each comes back later as its own piece.
 
 **Anti-goals** (my proposal, from the first build's lessons): a release that works on Chromium but stalls on a Safari phone; tests that pass only sometimes; a feed that swaps clips while someone scrolls; a tap that saves after the screen has already moved on.
 - 2026-12-04 21:55 UTC, owner (card): **core loop first.** The first release is: swipe game clips, tap Play, play in the browser, and maker pages (the Linktree part). Money (membership, payouts), playtests and the rest come back later (sends are in the first release, section 3), one at a time, each on the proven base.
@@ -96,6 +96,13 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-05 00:05 UTC, owner, for the build: anime.js micro-animations and page transitions everywhere, a native-app feel, and gamepad support.
 - 2026-12-05 00:07 UTC, owner: the More ways panel's back and close buttons overlapped the apps; they now sit in the title row.
 - 2026-12-05 00:08 UTC, owner: the password hint says "At least 8 characters".
+- 2026-12-05 00:10 UTC, owner: "we need to add wishlist and playtesting back, that's too important, and we can design the payment flow, but we just make it $0 for sub". **Wishlist is added** (new), **playtests come back into the first release**, and **membership and its payment flow are designed and built, with the membership priced at $0**. This changes the scope line above and the after-launch list: payouts and offline play stay later.
+- 2026-12-05 00:11 UTC, owner: wishlist, playtests and membership follow **what Ruken V1 did** (V1 specs `2026-11-14-wishlist-before-launch-design.md`, `2026-11-28-playtesting-design.md`, and V1's `/join`), restyled to this look.
+- 2026-12-05 00:12 UTC, owner (card): **Reviews in the Play card is a glance**: the score, three top reviews to read, All reviews, a quieter Write a review and Keep playing pinned at the foot. Sorting, Helpful votes and star bars are on the game page only.
+- 2026-12-05 00:13 UTC, owner: **no gold in the UI.** It is not in Ruken's palette; stars, accents and badges use the palette's light blue. Gold coins inside a game's own art are fine.
+- 2026-12-05 00:14 to 00:15 UTC, owner: **on a solid panel or page the main button is solid blue, not glass.** Glass is kept for controls floating over a clip or a game. It has the same squircle corner as every other main button.
+- 2026-12-05 00:18 UTC, owner: **squircle corners on everything that has a corner**, not only buttons and panels.
+- 2026-12-05 00:20 UTC, owner: **Play card: the maker sits right under the game name**, then a gap before the rest, the same gap the game page uses. The link reads "Back to game page".
 - 2026-12-04 22:06 UTC, owner: "do this in the new claude project, that'll be our 2nd task after setup". The mockups of the redesigned player screens are made in the new Claude project, as its second task, right after setup (roadmap, section 12). This spec records the screens' structure; the mockups settle their look.
 ## 4. Data
 - Kept: the Neon Postgres database, its data, and the prisma/ schema and migrations, copied into the new repo unchanged (section 0).
@@ -239,7 +246,9 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 **Slice 3: Accounts and play**
 - [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
 - [ ] Cookie consent notice and gating (ported)
-- [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; glass bar (leave, maker, back to swiping)
+- [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; the R tab on the edge opens the Play card (section 3, 23:38 UTC to 00:20 UTC); the tab drags along either edge
+- [ ] Game page (Steam-style, section 3 00:02 UTC): opens from the Play card and from tapping the clip in the feed
+- [ ] Membership at $0 with its payment flow, as V1's /join (section 3, 00:10 UTC): Join, our own Pay screen, You're a member
 - [ ] Play asks a signed-out person to sign in, then goes straight on to the game
 - [ ] Password reset by text
 - [ ] You page: account part (name, phone, password, computers, sign out)
@@ -254,6 +263,8 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] /api/v1 games, GitHub and agreement, with CLI contract tests
 - [ ] Maker page: links and game tiles
 - [ ] You page: My games for makers
+- [ ] Make it yours: the maker's own colours, title font and banner on their game page
+- [ ] Playtests, as V1 (section 3, 00:10 UTC): Ask to playtest, the maker's Playtesters page with invite link, Let them play and Stop; playtesters play free until Ruken opens
 
 **Slice 5: Actions, Followed, sends, Your turn**
 - [ ] Commands with ids: Like, Save, Repost, Share, More or less like this
@@ -261,6 +272,8 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Send a game to a friend; Your turn tab, with Remove confirmed by the server
 - [ ] Sideways swipe between tabs; equal-size top bar items
 - [ ] You page: saved, liked and sent games
+- [ ] Wishlist, as V1: a game not out yet shows Wishlist in place of Play, on the feed and its game page
+- [ ] Reviews: write one, the glance in the Play card, the full list with star bars, sorting and Helpful votes on the game page (what a review holds and who may write one is still the owner's to pick)
 
 **Slice 6: Launch**
 - [ ] About, Terms, Privacy, Cookies and Help ported in glass
@@ -268,7 +281,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] ruken.io switches to the new app; the CLI works again
 - [ ] RukenApp archived (its open PRs #508 and #512 to #517 are left unmerged; archiving freezes them)
 
-**After launch (in order, not yet designed):** video quality setting, offline play, membership and payments, payouts, playtests.
+**After launch (in order, not yet designed):** video quality setting, offline play, a real membership price, payouts.
 
 ## Lessons carried from the first build
 - Safari phone stall (Linux WebKit, 2026-12-04): a streamed clip's first seek into its first piece never finished, or the first piece was never taken in. Chromium never showed it. Answer here: MP4 with no start gap, and Safari tests on Mac.

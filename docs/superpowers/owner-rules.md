@@ -38,3 +38,11 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 00:05 UTC: at build time, anime.js micro-animations and page transitions everywhere; native-app feel with gamepad support.
 - 2026-12-05 00:07 UTC: buttons must never overlap content (More ways panel fixed).
 - 2026-12-05 00:08 UTC: password hint reads "At least 8 characters".
+- 2026-12-05 00:10 UTC: add wishlist and bring playtesting back into the first release; design and build the payment flow, with the membership priced at $0.
+- 2026-12-05 00:11 UTC: wishlist, playtests and membership follow what Ruken V1 did.
+- 2026-12-05 00:12 UTC (card): Play card Reviews is a glance with Keep playing pinned; sorting, votes and bars only on the game page.
+- 2026-12-05 00:13 UTC: no gold in the UI; use the palette's light blue (gold in a game's own art is fine).
+- 2026-12-05 00:14 UTC: on a solid panel or page the main button is solid blue, not glass; glass only over a clip or game.
+- 2026-12-05 00:15 UTC: that button keeps the same squircle curvature as every other main button.
+- 2026-12-05 00:18 UTC: squircle corners everywhere.
+- 2026-12-05 00:20 UTC: Play card: maker under the game name, a game-page-sized gap after; "Back to game page".
