@@ -92,6 +92,51 @@
   .team .avatar { width: 32px; height: 32px; border-radius: 50%; corner-shape: round !important; }
   h1 .vb { font-size: .8em; }
   body.vinfo .rdim { display: block; } body.vinfo #vinfo { display: flex; }
+  /* Slice 4 (owner 19:23 UTC 12-05): your own page, its editor one question at a time like sending a game, and a
+     new maker's three steps. #grid.mine #e-pic #e-line #e-links #e-games #grid.mine.saved #start */
+  .nav { grid-template-columns: repeat(4, 1fr); }
+  .ibell { position: relative; } .ibell .dot { position: absolute; top: 12px; right: calc(50% - 12px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0b3d36; corner-shape: round !important; }
+  .editme, .mynote, .savednote { display: none; }
+  body.mine .follow-big, body.mine .rptmaker { display: none; }
+  body.mine .editme { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 34px; border-radius: var(--radius-button); font: 600 1.2rem/1 var(--font-text); background: rgb(255 255 255 / .94); color: var(--felt-deep); }
+  body.mine .mynote { display: block; font: 400 .95rem/1.3 var(--font-text); color: #e7f1ec; text-shadow: var(--glass-ink); }
+  body.saved .savednote { display: flex; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 4; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 18px; background: #1f6b4f; font: 600 1.05rem/1.2 var(--font-text); box-shadow: 0 10px 30px rgb(0 0 0 / .35); white-space: nowrap; }
+  .eq { display: none; position: fixed; inset: 0; z-index: 8; background: var(--felt-deep); flex-direction: column; }
+  body.e-pic #e-pic, body.e-line #e-line, body.e-links #e-links, body.e-games #e-games, body.start #start { display: flex; }
+  .eq .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; font: 600 1rem/1 var(--font-text); color: var(--sage); }
+  .eq .top button { min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); color: #fff; font: 600 .95rem/1 var(--font-text); }
+  .eq .bar { height: 6px; margin: 0 22px; border-radius: 3px; background: rgb(255 255 255 / .12); } .eq .bar i { display: block; height: 100%; border-radius: 3px; background: var(--pay-light); }
+  .eq .body { flex: 1; overflow: auto; width: min(620px, 100% - 44px); margin: 0 auto; padding: 34px 0 20px; display: flex; flex-direction: column; gap: 16px; }
+  .eq h2 { align-self: auto; margin: 0; font: 400 2.2rem/1.1 var(--font-display); text-shadow: none; text-align: left; }
+  .eq p { font: 400 1.1rem/1.45 var(--font-text); color: #dfeae5; text-align: left; } .eq .note { font-size: .95rem; color: var(--sage); }
+  .eq .fld { min-height: 60px; border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.15rem/1.3 var(--font-text); text-align: left; }
+  .eq .foot { display: flex; gap: 12px; width: min(620px, 100% - 44px); margin: 0 auto; padding: 14px 0 24px; }
+  .eq .foot button { min-height: 62px; border-radius: 20px; font: 600 1.2rem/1 var(--font-text); }
+  .eq .foot .bk { flex: 0 0 120px; background: var(--felt-raised); } .eq .foot .nx { flex: 1; }
+  .pics { display: flex; align-items: center; gap: 18px; } .pics .pic { width: 96px; height: 96px; flex: none; }
+  .pics div { display: grid; gap: 10px; flex: 1; } .pics button, .opt { min-height: 54px; border-radius: 16px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .banner { height: 120px; border-radius: 20px; overflow: hidden; position: relative; } .banner .clip { position: absolute; inset: 0; filter: blur(14px) saturate(1.4) brightness(.7); transform: scale(1.2); }
+  .banner span { position: absolute; left: 14px; bottom: 12px; font: 600 1rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+  .lk { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 12px; border-radius: 18px; background: var(--felt-raised); font: 600 1.1rem/1 var(--font-text); }
+  .lk .mark { position: static; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font: 700 1rem/1 var(--font-text); flex: none; }
+  .lk span.u { flex: 1; text-align: left; } .lk small { display: block; margin-top: 4px; font: 400 .85rem/1 var(--font-text); color: var(--sage); }
+  .lk button { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgb(255 255 255 / .08); }
+  .add { min-height: 58px; border-radius: 18px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .4); font: 600 1.1rem/1 var(--font-text); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .two3 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .shape { padding: 14px; border-radius: 20px; background: var(--felt-raised); display: grid; gap: 10px; font: 600 1.05rem/1 var(--font-text); } .shape.on { box-shadow: 0 0 0 3px var(--pay-light); }
+  .shape i.s { display: grid; gap: 6px; } .shape i.s b { background: rgb(255 255 255 / .25); border-radius: 8px; display: block; }
+  .steps { display: grid; gap: 12px; } .step { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 0 18px; border-radius: 20px; background: var(--felt-raised); text-align: left; }
+  .step .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 600 1.1rem/1 var(--font-text); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .5); }
+  .step.done .n { background: #1f6b4f; box-shadow: none; } .step div { flex: 1; } .step b { display: block; font: 600 1.15rem/1.2 var(--font-text); } .step small { color: var(--sage); font: 400 .95rem/1.3 var(--font-text); }
+  .step .go2 { min-height: 48px; padding: 0 18px; border-radius: 14px; font: 600 1rem/1 var(--font-text); }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .eq .top { padding: 10px 16px; } .eq .body { padding: 14px 0 8px; gap: 10px; width: calc(100% - 32px); } .eq h2 { font-size: 1.5rem; } .eq p { font-size: .95rem; }
+    .eq .foot { padding: 8px 0 12px; width: calc(100% - 32px); } .eq .foot button { min-height: 48px; }
+    .lk { min-height: 48px; } .lk .mark { width: 32px; height: 32px; } .banner { height: 70px; } .pics .pic { width: 64px; height: 64px; }
+    #e-links .body, #e-pic .body { display: grid; grid-template-columns: 1fr 1fr; align-content: start; } #e-links h2, #e-links p, #e-pic h2, #e-pic p { grid-column: 1 / -1; }
+    .step { min-height: 54px; } .steps { grid-template-columns: 1fr 1fr 1fr; } .step { flex-direction: column; align-items: flex-start; padding: 12px; gap: 8px; }
+  }
+  @media (max-width: 600px) and (orientation: portrait) { body.saved .savednote { white-space: normal; width: calc(100% - 32px); } .step { flex-wrap: wrap; padding: 14px 16px; } .step div { flex: 1 1 calc(100% - 60px); } .step .go2 { margin-left: 54px; } .eq h2 { font-size: 1.7rem; } .eq .body { padding-top: 22px; } .eq .foot .bk { flex-basis: 96px; } }
 </style>
 </head>
 <body class="grid">
@@ -104,6 +149,8 @@
       <h1>Pixel Fern <button class="vb" aria-label="Verified maker: what this means"><i data-icon="verified"></i></button></h1>
       <p class="line">Small bright games about moss, coins and frogs. New one every month.</p>
       <button class="follow-big">Follow</button>
+      <button class="editme" onclick="location.hash='e-pic'"><i data-icon="edit"></i>Change your page</button>
+      <p class="mynote">This is your page. Players see it just like this.</p>
       <div class="team"><button><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Mia</button><button><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Leo</button><button><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam</button></div>
     </div>
     <div class="rest">
@@ -126,12 +173,55 @@
     <button class="on" aria-label="Feed"><i data-icon="home"></i></button>
     <button aria-label="Search"><i data-icon="search"></i></button>
     <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button>
     <button aria-label="You"><i data-icon="you"></i></button>
   </nav>
   <nav class="nav glass" aria-label="Main">
-    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button aria-label="You"><i data-icon="you"></i></button>
+    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
+  <section class="eq" id="e-pic" role="dialog" aria-label="Change your page, step 1 of 4">
+    <div class="top"><span>Your page · 1 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:25%"></i></div>
+    <div class="body"><h2>Your picture and background</h2><p>Players see these at the top of your page.</p>
+      <div class="pics"><span class="pic"></span><div><button><i data-icon="image"></i>Pick a photo</button></div></div>
+      <div><div class="banner"><div class="clip" data-scene="moss"></div><span>Background: your newest clip, blurred</span></div></div>
+      <div class="two3"><button class="opt"><i data-icon="image"></i>Pick a picture</button><button class="opt">Use my clip</button></div>
+      <p class="note">We check new photos before anyone sees them.</p></div>
+    <div class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></div>
+  </section>
+  <section class="eq" id="e-line" role="dialog" aria-label="Change your page, step 2 of 4">
+    <div class="top"><span>Your page · 2 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:50%"></i></div>
+    <div class="body"><h2>Say what you make, in one line</h2><p>This sits under your name.</p>
+      <span class="fld">Small bright games about moss, coins and frogs. New one every month.</span><p class="note">68 of 120 letters</p></div>
+    <div class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></div>
+  </section>
+  <section class="eq" id="e-links" role="dialog" aria-label="Change your page, step 3 of 4">
+    <div class="top"><span>Your page · 3 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:75%"></i></div>
+    <div class="body"><h2>Your links</h2><p>Big buttons under your name, in this order. Most makers add 2 or 3.</p>
+      <div class="lk"><span class="mark" style="background:#5865f2">D</span><span class="u">Discord<small>discord.gg/pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
+      <div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span class="u">itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
+      <div class="lk"><span class="mark" style="background:#ff0033">▶</span><span class="u">YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
+      <button class="add"><i data-icon="plus"></i>Add a link</button><p class="note">We check links before players see them.</p></div>
+    <div class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></div>
+  </section>
+  <section class="eq" id="e-games" role="dialog" aria-label="Change your page, step 4 of 4">
+    <div class="top"><span>Your page · 4 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="body"><h2>How should your games show?</h2>
+      <div class="two3"><button class="shape on"><i class="s" style="grid-template-columns:1fr 1fr"><b style="height:54px"></b><b style="height:54px"></b></i>Square, two a row</button><button class="shape"><i class="s"><b style="height:26px"></b><b style="height:26px"></b></i>Wide, one a row</button></div>
+      <p>Your newest game goes first. Drag to change the order.</p>
+      <div class="lk"><i data-icon="more"></i><span class="u">Moss Runner<small>New</small></span></div><div class="lk"><i data-icon="more"></i><span class="u">Neon Drift</span></div><div class="lk"><i data-icon="more"></i><span class="u">Tiny Tavern</span></div></div>
+    <div class="foot"><button class="bk">Back</button><button class="nx solid">Save my page</button></div>
+  </section>
+  <section class="eq" id="start" role="dialog" aria-label="Welcome, maker">
+    <div class="top"><span>Welcome, maker</span><button>Finish later</button></div>
+    <div class="body"><h2>Three steps and your games are on Ruken</h2><p>Do them in any order. Players can't see your page until your first game is in.</p>
+      <div class="steps">
+        <div class="step done"><span class="n"><i data-icon="check"></i></span><div><b>Pick your address</b><small>ruken.io/pixelfern</small></div></div>
+        <div class="step"><span class="n">2</span><div><b>Make your page</b><small>Picture, one line, your links</small></div><button class="go2 solid">Start</button></div>
+        <div class="step"><span class="n">3</span><div><b>Add your first game</b><small>A few questions and a clip</small></div><button class="go2" style="background:var(--felt);">Add a game</button></div>
+      </div></div>
+  </section>
+  <div class="savednote" role="status"><i data-icon="check"></i>Saved. Your new photo shows once we've checked it.</div>
   <div class="rdim"></div>
   <section id="vinfo" class="rpanel" role="dialog" aria-labelledby="vih">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
