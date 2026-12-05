@@ -28,13 +28,13 @@ One mockup page each. The mockups thread owns them.
 |---|---|---|
 | 1 | Feed | Drawn (`feed-a-reels.html`), plus V1 pieces below still to draw |
 | 2 | Play | Drawn (`play.html`, `loading.html`) |
-| 3 | Game page | Drawn (`game.html`); needs screenshot vs video thumbnails and the store |
+| 3 | Game page | Drawn (`game.html`, thumbnail marks and store included) |
 | 4 | Sign-in and accounts | Part (`sheets.html` sign-in, sign-up, consent, offline) |
 | 5 | You, library and settings | Part (`you.html`) |
 | 6 | Maker page and its editor | Part (`maker.html`) |
 | 7 | Maker studio (submission, live game, numbers, playtesters) | Part (`playtesters.html`) |
 | 8 | Social (follow, friends, sends, block, report) | Part (share and report panels) |
-| 9 | Store: membership, DLC and subscriptions | Part (`join.html`) |
+| 9 | Store: membership, DLC and subscriptions | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and refunds still to draw |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
 | 11 | Staff (review, reports, admin) | Needs |
 | 12 | Texts, help and Ruken's own pages | Needs |
@@ -61,7 +61,7 @@ One mockup page each. The mockups thread owns them.
 | Your feed page: what the feed learned, and changing it (learned feed 6.2, `/me/feed`) | 5 | Needs |
 | How the feed works page (learned feed 6.6) | 6 | Needs |
 | Nearby servers count for online games (online servers) | 2 | No screen |
-| Report a game from the taste panel (V2 07:42) | 4 | Drawn by the mockups thread (feed `#report`) |
+| Report a game from the taste panel (V2 07:42) | 4 | Drawn: feed-a-reels `#report` `#reported` |
 
 ### 2. Play
 
@@ -81,7 +81,7 @@ One mockup page each. The mockups thread owns them.
 | Feature | Slice | Mockup |
 |---|---|---|
 | Bento game page with Play, Like, Save, Share, Follow (V2 00:02, 00:36) | 3 | Drawn: game `#ruken` |
-| Media carousel: videos and 3 to 10 screenshots (game facts 2.8) | 3 | Part: **needs a clear screenshot vs video mark on each thumbnail** (owner 07:47) |
+| Media carousel: videos and 3 to 10 screenshots (game facts 2.8) | 3 | Drawn: game `#ruken` (a video shows a play mark and its length, a picture a picture mark) |
 | About (280 characters), genre, tags, languages, players, servers, good to know (game facts, online servers) | 3 | Drawn: game |
 | Age rating: All Ages, 13+, 16+, 18+ (apps spec) | 3 | Part: check the chip shows the four ratings |
 | Release date for a game not out yet, Wishlist (wishlist; V2 00:33) | 5 | Drawn: game `#soon` `#asked` |
@@ -90,7 +90,7 @@ One mockup page each. The mockups thread owns them.
 | Talks and a talk's thread (V2 07:16, 07:38) | 5 | Drawn: game `#talks` `#thread` |
 | Achievements: what you can earn, which you have, how many players have each (apps spec; V2 00:36) | 9 | Drawn: game `#achievements` |
 | Leaderboards from a game's stats (apps spec, Ruken hooks) | after public launch (V1 roadmap) | Needs |
-| **Store on the game page: DLC and subscriptions, each with its price and Buy** (makers' sales 5.1; owner 07:47) | 9 | **Needs** |
+| **Store on the game page: DLC and subscriptions, each with its price and Buy** (makers' sales 5.1; owner 07:47) | 9 | Drawn: game `#store`, `#store.buy`, `#custom.bought` |
 | Playtest: Ask to playtest, Take back my ask, Play with the Playtest tag (playtesting) | 4 | Drawn: game `#tester` |
 | Make it yours: the maker's colours, title font and banner (V2 00:02) | 4 | Drawn: game `#custom` `#edit` |
 | Report this game (report a game, two more reasons) | 4 | Drawn: game (Good to know, `#thread.report`) |
@@ -128,7 +128,7 @@ One mockup page each. The mockups thread owns them.
 | Social icons from simple-icons; themes from Wada's book (feed and maker's page 5.4, unit K) | 4 | Part: check icons and a theme picker |
 | The page editor, one question at a time, like submission (feed and maker's page 5.5) | 4 | Needs |
 | A new maker's three steps: address, page, first game (main design 5.7) | 4 | Needs |
-| Report this page (main design 5.5) | 4 | Drawn by the mockups thread (maker `#grid.report`) |
+| Report this page (main design 5.5) | 4 | Drawn: maker `#grid.report` |
 
 ### 7. Maker studio
 
@@ -154,7 +154,7 @@ One mockup page each. The mockups thread owns them.
 | Send a game to friends from Share; Your turn (games sent to you) | 5 | Part: share panel; the friend picker needs drawing |
 | What friends are playing, played and earned, each switchable (apps spec, Friends) | 7 | Needs |
 | Block, mute, restrict, and the People list (apps spec, Friends) | 7 | Needs |
-| Report on every page, review, reply, talk and person (apps spec; V2 07:42) | 4, 5, 7 | Part: the Report panel; drawn on game, feed, maker page |
+| Report on every page, review, reply, talk and person (apps spec; V2 07:42) | 4, 5, 7 | Part: drawn on game (`#thread.report` `.reported`), feed and maker page; people still to draw |
 
 ### 9. Store: membership, DLC and subscriptions
 
@@ -162,8 +162,8 @@ One mockup page each. The mockups thread owns them.
 |---|---|---|
 | Membership: Join, our own Pay screen, You're a member; priced $0 (V2 00:10; V1 /join) | 3 | Drawn: join `#join` `#pay` `#done` |
 | Cancel and join again (V1 slice 1) | 9 | Needs |
-| DLC: a one-off extra a member buys (makers' sales) | 9 | **Needs** |
-| Subscriptions: in V1 the owner's word meant a season pass, "like battle passes", bought once for a season and never renewing (makers' sales, "31. B") | 9 | **Needs** |
+| DLC: a one-off extra a member buys (makers' sales) | 9 | Drawn: game `#store` |
+| Subscriptions: in V1 the owner's word meant a season pass, "like battle passes", bought once for a season and never renewing (makers' sales, "31. B"). The mockup shows a monthly club ($1.99 a month); the mockups thread is asking the owner which | 9 | Drawn: game `#store` (redrawn if the owner picks the season pass) |
 | The buy card: from the game page, the Extras button while playing, or opened by the game; back in the game with it unlocked (makers' sales 5.2) | 9 | Needs |
 | Refunds: bought in the 14 days before a game is taken off (makers' sales 5.8) | 9 | Needs (the text and the receipt) |
 | Restore purchases, and what you own showing on every device (apps spec) | 11 | Needs |
