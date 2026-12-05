@@ -68,6 +68,49 @@
     .links button { min-height: 36px; font-size: .85rem; }
     .hud { font-size: 1.4rem; }
   }
+
+  /* Reviews (owner, 00:02 UTC): tapping Reviews on the card swaps the card for the reviews, same place, same size
+     rules; the back arrow returns to the card. */
+  .rv { display: none; position: absolute; top: 12px; left: 12px; width: 400px; max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 12px; padding: 18px 20px 20px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 18px 50px rgb(0 0 0 / .45); }
+  body.reviews .rv { display: flex; }
+  body.reviews .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  .rv header { display: flex; align-items: center; gap: 10px; }
+  .rv header h2 { font: 400 1.7rem/1 var(--font-display); }
+  .rv .bk { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); }
+  .sum { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+  .sum .big { font: 400 3rem/1 var(--font-display); }
+  .sum .word { font: 600 1.05rem/1.2 var(--font-text); color: #ffd23f; }
+  .sum .cnt { font: 400 .95rem/1.2 var(--font-text); color: var(--sage); }
+  .bars { display: grid; gap: 4px; grid-column: 2; grid-row: 1 / span 3; }
+  .bars div { display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: center; font: 600 .8rem/1 var(--font-text); color: var(--sage); }
+  .bars b { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #ffd23f var(--p), rgb(255 255 255 / .14) var(--p)); }
+  .write { min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.1rem/1 var(--font-text); background: rgb(255 255 255 / .92); color: var(--felt-deep); }
+  .write .icon { filter: none; }
+  .sort { display: flex; gap: 6px; }
+  .sort button { min-height: 40px; padding: 0 14px; border-radius: 14px; font: 600 .9rem/1 var(--font-text); background: rgb(255 255 255 / .08); }
+  .sort button { white-space: nowrap; }
+  .sort .on { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
+  .rev { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .12); }
+  .rev .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); }
+  .rev .who .avatar { width: 32px; height: 32px; }
+  .rev .st { margin-left: auto; color: #ffd23f; letter-spacing: 1px; }
+  .rev .meta { font: 400 .85rem/1 var(--font-text); color: var(--sage); }
+  .rev p { font: 400 1rem/1.4 var(--font-text); }
+  .rev .help { display: flex; gap: 8px; align-items: center; font: 400 .85rem/1 var(--font-text); color: var(--sage); }
+  .rev .help button { min-height: 36px; padding: 0 12px; border-radius: 12px; background: rgb(255 255 255 / .08); font: 600 .85rem/1 var(--font-text); color: var(--chalk); }
+  .all { min-height: 52px; border-radius: 18px; font: 600 1rem/1 var(--font-text); background: rgb(255 255 255 / .08); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  @media (max-width: 600px) and (orientation: portrait) { .rv { width: calc(100% - 24px); padding: 14px 16px; } .sort button { padding: 0 10px; font-size: .82rem; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .rv { width: calc(100% - 24px); padding: 10px 14px; gap: 8px; display: none; }
+    body.reviews .rv { display: grid; grid-template-columns: 300px 1fr; column-gap: 18px; align-content: start; }
+    .rv header, .sum, .write, .sort { grid-column: 1; }
+    .rev, .all { grid-column: 2; }
+    .rv header { grid-row: 1; } .sum { grid-row: 2; } .write { grid-row: 3; } .sort { grid-row: 4; }
+    .rev:nth-of-type(1) { grid-row: 1 / span 2; } .rev:nth-of-type(2) { grid-row: 3 / span 2; }
+    .rev:nth-of-type(3), .all { display: none; }
+    .rev { border-top: 0; padding: 4px 0; } .rev p { font-size: .9rem; }
+    .sum .big { font-size: 2.2rem; } .write { min-height: 44px; } .rv header h2 { font-size: 1.3rem; } .rv .bk { width: 40px; height: 40px; }
+  }
 </style>
 </head>
 <body class="closed">
@@ -90,10 +133,27 @@
       <button><i data-icon="full"></i>Full screen</button>
     </div>
     <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
-    <button class="reviews"><span class="stars"><i data-icon="star" class="fill"></i>4.6</span><span>Reviews</span><span class="n">128</span><i data-icon="next"></i></button>
-    <button class="back"><i data-icon="back"></i>Back to clips</button>
+    <button class="reviews" onclick="location.hash='reviews'"><span class="stars"><i data-icon="star" class="fill"></i>4.6</span><span>Reviews</span><span class="n">128</span><i data-icon="next"></i></button>
+    <button class="back"><i data-icon="next"></i>Game page</button>
     <div class="links"><button>Start over</button><button>Report a problem</button></div>
   </aside>
+  <section class="rv" aria-label="Reviews of Moss Runner">
+    <header><button class="bk" aria-label="Back"><i data-icon="back"></i></button><h2>Reviews</h2></header>
+    <div class="sum">
+      <span class="big">4.6</span>
+      <div class="bars">
+        <div>5<b style="--p:72%"></b></div><div>4<b style="--p:18%"></b></div><div>3<b style="--p:6%"></b></div><div>2<b style="--p:2%"></b></div><div>1<b style="--p:2%"></b></div>
+      </div>
+      <span class="word">Players love it</span>
+      <span class="cnt">128 reviews</span>
+    </div>
+    <button class="write"><i data-icon="star"></i>Write a review</button>
+    <div class="sort"><button class="on">Most helpful</button><button>Newest</button><button>Lowest</button></div>
+    <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button>Yes · 24</button><button>No</button></div></article>
+    <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button>No</button></div></article>
+    <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p><div class="help">Helpful? <button>Yes · 6</button><button>No</button></div></article>
+    <button class="all">All 128 reviews on the game page<i data-icon="next"></i></button>
+  </section>
 </main>
 <script>const v = () => { document.body.className = (location.hash || "#closed").slice(1); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
