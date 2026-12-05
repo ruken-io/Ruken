@@ -168,11 +168,9 @@
   @media (max-height: 500px) and (orientation: landscape) { .panel h2 { min-height: 48px; padding-right: 52px; } #ways h2 { padding: 0 52px; } }
   @media (max-width: 600px) and (orientation: portrait) { .app { font-size: .8rem; } .app span:first-child { width: 54px; height: 54px; font-size: 1.25rem; } .back { top: 12px; left: 12px; width: 44px; height: 44px; } }
   @media (max-height: 500px) and (orientation: landscape) { .apps { grid-template-columns: repeat(8, minmax(0, 1fr)); } .app span:first-child { width: 48px; height: 48px; } .app { font-size: .8rem; } .back { top: 10px; left: 10px; width: 44px; height: 44px; } }
-  /* Before Ruken opens (V1, owner 00:11 UTC): Wishlist where Play goes, and a Playtest badge when the maker lets
-     players ask. Asking happens on the game page, not here (V1, 07:50). #soon. */
-  .ptb, .opens, .wish { display: none !important; }
-  body.soon .ptb { display: inline-flex !important; align-self: flex-start; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 12px; background: rgb(124 220 140 / .28); box-shadow: inset 0 0 0 1.5px rgb(150 235 160 / .8); font: 600 .9rem/1 var(--font-text); color: #e4ffe8; backdrop-filter: blur(14px); }
-  body.soon .opens { display: block !important; font: 600 1rem/1.2 var(--font-text); color: var(--pay-light); }
+  /* A game not out yet (V1, owner 00:11 UTC): Wishlist where Play goes. Its release date and everything about
+     playtesting are on the game page only (owner, 00:33). #soon. */
+  .wish { display: none !important; }
   body.soon .wish { display: inline-flex !important; }
   body.soon .who .play:not(.wish) { display: none; }
 </style>
@@ -192,11 +190,9 @@
       <span class="maker-name">Pixel Fern</span>
       <button class="follow glass">Follow</button>
     </div>
-    <span class="ptb"><i data-icon="pad"></i>Playtest</span>
     <h1 class="game-name">Moss Runner</h1>
     <p class="caption">Jump, grab the coins, don't touch the purple things.</p>
     <button class="play"><i data-icon="play"></i>Play</button>
-    <span class="opens">Comes out when Ruken opens</span>
     <button class="play wish"><i data-icon="heart"></i>Wishlist</button>
   </section>
   </div>

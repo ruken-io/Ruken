@@ -46,3 +46,7 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 00:15 UTC: that button keeps the same squircle curvature as every other main button.
 - 2026-12-05 00:18 UTC: squircle corners everywhere.
 - 2026-12-05 00:20 UTC: Play card: maker under the game name, a game-page-sized gap after; "Back to game page".
+- 2026-12-05 00:33 UTC: release date on the game page, not "when Ruken opens"; feed shows only Wishlist; playtesting on the game page only, as V1.
+- 2026-12-05 00:34 UTC: Ruken needs a loading screen.
+- 2026-12-05 00:36 UTC: game page is a bento grid; badges are achievements.
+- 2026-12-05 00:37 UTC: keep the screens page organized and easy to navigate (sections).

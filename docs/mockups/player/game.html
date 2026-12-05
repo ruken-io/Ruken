@@ -8,7 +8,7 @@
 <style>
   /* The game page (owner, 00:02 UTC): everything a Steam store page has, in plain words, and the maker can dress it
      like an itch.io page (colours, font, banner). Reached by tapping a clip in the feed (not Play), or Game page in
-     the Play card. #soon, #asked and #tester are the game before Ruken opens; #ruken is the plain Ruken look, #custom a maker's own colours, #edit the maker changing them. */
+     the Play card. #soon, #asked and #tester are a game not out yet; #ruken is the plain Ruken look, #custom a maker's own colours, #edit the maker changing them. */
   html, body { overflow: auto; height: auto; }
   :root { --pg-bg: radial-gradient(ellipse at 50% 0%, #1d4a43, var(--felt-deep) 70%); --pg-card: rgb(255 255 255 / .07); --pg-text: var(--chalk); --pg-soft: var(--sage); --pg-accent: var(--pay-light); --pg-line: rgb(255 255 255 / .12); --pg-font: var(--font-display); }
   body.custom, body.edit { --pg-bg: linear-gradient(#f4ecd8, #efe3c6); --pg-card: rgb(255 255 255 / .6); --pg-text: #3b2a1a; --pg-soft: #7a6146; --pg-accent: #c0662b; --pg-line: rgb(59 42 26 / .14); --pg-font: "Young Serif", Georgia, serif; }
@@ -64,9 +64,7 @@
   .rev .st { margin-left: auto; color: var(--pg-accent); }
   .rev p { font: 400 1rem/1.45 var(--font-text); }
   .wide { min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 1.05rem/1 var(--font-text); background: var(--pg-card); box-shadow: inset 0 0 0 1px var(--pg-line); }
-  .wide.write { background: var(--pg-text); color: var(--felt-deep); }
-  body.custom .wide.write, body.edit .wide.write { color: #f4ecd8; }
-  .wide.write .icon { filter: none; }
+  .wide.write { background: transparent; box-shadow: inset 0 0 0 2px var(--pg-accent); color: var(--pg-accent); }
   .talk { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding-top: 10px; border-top: 1px solid var(--pg-line); font: 600 1.02rem/1.25 var(--font-text); }
   .talk small { grid-column: 1; font: 400 .9rem/1 var(--font-text); color: var(--pg-soft); }
   .talk .c { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--pg-soft); font-weight: 400; }
@@ -75,7 +73,6 @@
   .tile .clip { position: absolute; inset: 0; display: block !important; }
   .tile span { position: absolute; left: 10px; bottom: 8px; font: 600 .95rem/1 var(--font-text); color: #fff; text-shadow: var(--glass-ink); }
   .report { justify-self: center; min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--pg-soft); }
-  .main, .side-col { display: grid; gap: 22px; align-content: start; }
   .head { display: grid; gap: 14px; }
 
   /* The maker changing the look, like itch.io's theme editor. */
@@ -100,17 +97,7 @@
     .box { padding: 16px; }
     body.edit .edit-panel { left: 12px; right: 12px; width: auto; bottom: 12px; }
   }
-  /* Sideways and computer: Steam's two columns. The left holds the clip, the story and the reviews; the right holds
-     Play and the facts, and stays in view. */
-  @media (orientation: landscape) {
-    .wrap { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 26px; align-items: start; }
-    .main { grid-column: 1; grid-row: 1 / span 3; }
-    .side-col { grid-column: 2; position: sticky; top: 84px; }
-    .shots { grid-template-columns: repeat(3, 1fr); }
-  }
   @media (max-height: 500px) and (orientation: landscape) {
-    .wrap { grid-template-columns: minmax(0, 1fr) 300px; width: calc(100% - 24px); gap: 14px; }
-    .side-col { top: 70px; gap: 12px; }
     h1 { font-size: 1.7rem; }
     .acts .play, .acts .ib { min-height: 56px; } .acts { grid-template-columns: 1fr repeat(3, 48px); }
     .box { padding: 14px; }
@@ -118,8 +105,9 @@
     body.edit .edit-panel { width: 320px; padding: 12px; gap: 6px; } .edit-panel .opt { min-height: 38px; } .edit-panel .done { min-height: 44px; }
   }
 
-  /* Before Ruken opens (V1's wishlist and playtesting, owner 00:10-00:11 UTC): Wishlist where Play goes, "Ask to
-     playtest" under it, a Playtest badge when the maker lets players ask. #soon, #asked, #tester. */
+  /* A game not out yet (V1's wishlist and playtesting, owner 00:10-00:11 UTC): Wishlist where Play goes, its release date
+     above it and in the facts (00:33), "Ask to playtest" under it, a Playtest badge when the maker lets players ask.
+     Playtesting lives on this page only (00:33). #soon, #asked, #tester. */
   .wish, .ptb, .ask, .asked-note, .free { display: none; }
   body.soon .acts .play, body.asked .acts .play { display: none; }
   body.soon .wish, body.asked .wish { display: flex; }
@@ -130,6 +118,7 @@
   body.soon .opens, body.asked .opens { display: block; }
   body.soon .ptb, body.asked .ptb { display: inline-flex; }
   .ptb { align-self: flex-start; justify-self: start; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 12px; background: rgb(124 220 140 / .22); box-shadow: inset 0 0 0 1.5px rgb(150 235 160 / .7); font: 600 .9rem/1 var(--font-text); color: #c9f7cf; }
+  .out-soon { display: none !important; } body.soon .out-soon, body.asked .out-soon { display: grid !important; } body.soon .out-now, body.asked .out-now { display: none !important; }
   body.soon .ask { display: flex; }
   .ask { min-height: 48px; align-items: center; gap: 8px; font: 600 1.1rem/1 var(--font-text); color: var(--pay-light); }
   body.asked .asked-note { display: grid; gap: 4px; }
@@ -149,12 +138,64 @@
   .help button { min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--pg-card); font: 600 .9rem/1 var(--font-text); color: var(--pg-text); }
   @media (max-width: 600px) and (orientation: portrait) { .sum { flex-wrap: wrap; } .bars { max-width: none; flex-basis: 100%; } body.soon .acts, body.asked .acts { grid-template-columns: 1fr repeat(2, 54px); } .sort button { padding: 0 10px; font-size: .85rem; } .wish { min-height: 60px; font-size: 1.25rem; } }
   @media (max-height: 500px) and (orientation: landscape) { .wish { min-height: 56px; font-size: 1.15rem; } }
-  /* Held upright: the name, Play and the facts come right after the clip, as on a phone store page; the rest follows. */
+
+  /* Bento grid (owner, 00:36 UTC): every part of the page is its own tile, sized by how much it matters. 12 columns
+     on a computer or phone on its side, 6 on a tablet held upright, 2 on a phone. The clip and Play come first. */
+  .bento { gap: 14px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas:
+    "hero hero hero hero hero hero hero hero head head head head"
+    "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+    "about about about about about ach ach ach ach facts facts facts"
+    "rev rev rev rev rev ach ach ach ach score score score"
+    "rev rev rev rev rev pics pics pics pics pics pics pics"
+    "new new new new new new talk talk talk talk talk talk"
+    "more more more more more more like like like like like like"
+    "report report report report report report report report report report report report"; }
+  .t-hero { grid-area: hero; } .t-head { grid-area: head; } .stat.score { grid-area: s1; } .stat.played { grid-area: s2; }
+  .stat.out-now, .stat.out-soon { grid-area: s3; } .stat.ready { grid-area: s4; } .t-about { grid-area: about; } .t-ach { grid-area: ach; }
+  .t-facts { grid-area: facts; } .t-score { grid-area: score; } .t-reviews { grid-area: rev; } .t-pics { grid-area: pics; }
+  .t-new { grid-area: new; } .t-talk { grid-area: talk; } .t-more { grid-area: more; } .t-like { grid-area: like; } .t-report { grid-area: report; }
+  .t { border-radius: 26px; background: var(--pg-card); padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .t-hero { padding: 10px; } .t-head { gap: 14px; } .stat { gap: 6px; }
+  .t-hero .hero { border-radius: 20px; box-shadow: none; }
+  .stat small { font: 400 .95rem/1 var(--font-text); color: var(--pg-soft); }
+  .stat b { font: 400 2.2rem/1 var(--pg-font); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .stat b .stars { font: 400 1rem/1 var(--font-text); color: var(--pg-accent); letter-spacing: 1px; }
+  .stat span { font: 400 1rem/1.2 var(--font-text); color: var(--pg-soft); }
+  .stat.score span:last-child { color: var(--pg-accent); font-weight: 600; }
+  .t-facts .facts { grid-template-columns: 1fr; }
+  .t-score .big { display: grid; gap: 6px; }
+  .t-score .n { font: 400 3.4rem/1 var(--pg-font); }
+  .t-score .stars { font: 400 1.2rem/1 var(--font-text); color: var(--pg-accent); letter-spacing: 2px; }
+  .t-score .bars { max-width: none; }
+  .ach-top { display: grid; gap: 8px; font: 600 1rem/1 var(--font-text); color: var(--pg-soft); }
+  .ach-top b { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--pg-accent) var(--p), var(--pg-line) var(--p)); }
+  .ach { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding-top: 10px; border-top: 1px solid var(--pg-line); }
+  .ach .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; background: var(--pg-line); filter: grayscale(1); opacity: .55; }
+  .ach.got .ic { background: var(--glass-pay); filter: none; opacity: 1; }
+  .ach div { display: grid; gap: 4px; min-width: 0; }
+  .ach b { font: 600 1.05rem/1.15 var(--font-text); }
+  .ach small { font: 400 .9rem/1.25 var(--font-text); color: var(--pg-soft); }
+  .ach em { font: 600 .85rem/1.1 var(--font-text); font-style: normal; color: var(--pg-soft); text-align: right; }
+  .ach.got em { color: var(--pg-accent); }
+  .t-pics .shots { grid-template-columns: repeat(3, 1fr); }
   @media (orientation: portrait) {
-    .main, .side-col { display: contents; }
-    .hero { order: 1; } .thumbs { order: 2; } .head { order: 3; } .opens { order: 4; } .acts { order: 5; }
-    .ask, .asked-note, .free { order: 6; } .side-col > .box { order: 7; } .main > .box, .main > .report { order: 8; }
-    .wrap > * , .side-col > *, .main > * { margin: 0; }
+    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas: "hero hero hero hero hero hero" "head head head head head head"
+      "s1 s1 s1 s2 s2 s2" "s3 s3 s3 s4 s4 s4" "about about about about about about" "ach ach ach facts facts facts" "ach ach ach score score score"
+      "rev rev rev rev rev rev" "pics pics pics pics pics pics" "new new new talk talk talk" "more more more more more more" "like like like like like like" "report report report report report report"; }
+  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "about about" "score score" "rev rev" "ach ach" "facts facts" "pics pics" "new new" "talk talk" "more more" "like like" "report report"; }
+    .stat { grid-column: span 1; padding: 14px; } .stat b { font-size: 1.7rem; } .stat b .stars { display: none; }
+    .t { padding: 16px; } .t-hero { padding: 8px; }
+    .t-pics .shots { grid-template-columns: 1fr 1fr; } .t-pics .shots span:nth-child(3) { display: none; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .bento { width: calc(100% - 24px); gap: 10px; }
+    .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head" "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+      "about about about about about ach ach ach ach facts facts facts" "rev rev rev rev rev ach ach ach ach score score score" "rev rev rev rev rev pics pics pics pics pics pics pics"
+      "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
+    .t-head { gap: 10px; }
+    .t { padding: 14px; } .t-hero { padding: 8px; } .stat b { font-size: 1.7rem; }
   }
 </style>
 </head>
@@ -166,8 +207,8 @@
     <span class="ttl">Moss Runner</span>
     <button class="round glass" aria-label="Search"><i data-icon="search"></i></button>
   </header>
-  <div class="wrap">
-    <div class="main">
+  <div class="wrap bento">
+    <section class="t t-hero">
       <div class="hero"><div class="clip" data-scene="mossWide"></div><button class="playclip glass" aria-label="Sound on"><i data-icon="muted"></i></button></div>
       <div class="thumbs">
         <span class="on"><div class="clip" data-scene="mossWide"></div></span>
@@ -176,76 +217,85 @@
         <span><div class="clip" data-scene="moss"></div></span>
         <span><div class="clip" data-scene="mossWide"></div></span>
       </div>
-      <section class="box about">
-        <h2>About this game</h2>
+    </section>
+    <section class="t t-head">
+        <div class="head">
+          <span class="ptb"><i data-icon="pad"></i>Playtest</span>
+          <h1>Moss Runner</h1>
+          <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<button class="follow">Follow</button></div>
+          <p class="line">Jump, grab the coins, don't touch the purple things.</p>
+          <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span><span class="tag">For everyone</span></div>
+        </div>
+      <span class="opens">Comes out 30 January</span>
+      <div class="acts"><button class="play solid"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><i data-icon="heart"></i>Wishlist</button><button class="ib" aria-label="Like"><i data-icon="heart"></i></button><button class="ib" aria-label="Save"><i data-icon="save"></i></button><button class="ib" aria-label="Share"><i data-icon="share"></i></button></div>
+      <button class="ask">Ask to playtest<i data-icon="next"></i></button>
+      <div class="asked-note">You asked to playtest. We'll tell you in Your turn.<button>Take back my ask<i data-icon="next"></i></button></div>
+      <p class="free">Free until it comes out.</p>
+    </section>
+    <section class="t stat score"><small>Reviews</small><b>4.6 <span class="stars">★★★★★</span></b><span>Players love it</span></section>
+    <section class="t stat played"><small>Played</small><b>12,400</b><span>times</span></section>
+    <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Last update 3 days ago</span></section>
+    <section class="t stat out-soon"><small>Comes out</small><b>30 Jan</b><span>2027</span></section>
+    <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
+    <section class="t t-about box">
+      <h2>About this game</h2>
         <p>Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</p>
         <p>Made by one person in a little garden shed. New levels every month.</p>
-      </section>
-      <section class="box">
-        <h2>Pictures</h2>
-        <div class="shots"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="moss"></div></span><span><div class="clip" data-scene="mossWide"></div></span></div>
-      </section>
-      <section class="box">
-        <h2>Reviews</h2>
-        <div class="sum"><span class="n">4.6</span><div><div class="w">★★★★★ Players love it</div><div class="meta">128 reviews · 94% say yes</div></div><div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div></div>
+    </section>
+    <section class="t t-ach box">
+      <h2>Achievements</h2>
+      <div class="ach-top"><span>You have 2 of 12</span><b style="--p:17%"></b></div>
+      <div class="ach got"><span class="ic">🪙</span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em>Got it</em></div>
+      <div class="ach got"><span class="ic">🐸</span><div><b>Frog Friend</b><small>Help the frog home</small></div><em>Got it</em></div>
+      <div class="ach"><span class="ic">🍄</span><div><b>Not Purple</b><small>Finish a level without a bump</small></div><em>12% have it</em></div>
+      <div class="ach"><span class="ic">🌙</span><div><b>Night Run</b><small>Beat level 6 after dark</small></div><em>4% have it</em></div>
+      <button class="wide">All 12 achievements<i data-icon="next"></i></button>
+    </section>
+    <section class="t t-facts box">
+      <h2>Good to know</h2>
+      <div class="facts">
+        <div><small>Plays with</small><b>Touch, keyboard, controller</b></div>
+        <div><small>Players</small><b>Just you</b></div>
+        <div><small>Words in</small><b>English, Spanish</b></div>
+        <div><small>For</small><b>Everyone</b></div>
+      </div>
+    </section>
+    <section class="t t-score box">
+      <h2>Reviews</h2>
+      <div class="big"><span class="n">4.6</span><span class="stars">★★★★★</span><span class="meta">128 reviews · 94% say yes</span></div>
+      <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div>
+    </section>
+    <section class="t t-reviews box">
         <button class="wide write"><i data-icon="star"></i>Write a review</button>
         <div class="sort"><button class="on">Most helpful</button><button>Newest</button><button>Lowest first</button></div>
         <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button>Yes · 24</button><button>No</button></div></article>
         <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button>No</button></div></article>
         <button class="wide">All 128 reviews<i data-icon="next"></i></button>
-      </section>
-      <section class="box">
-        <h2>What's new</h2>
+    </section>
+    <section class="t t-pics box">
+      <h2>Pictures</h2>
+        <div class="shots"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="moss"></div></span><span><div class="clip" data-scene="mossWide"></div></span></div>
+    </section>
+    <section class="t t-new box">
+      <h2>What's new</h2>
         <div class="post"><b>Level 6: the frog pond</b><small>3 days ago</small><span>A new level with lily pads that sink if you wait too long.</span></div>
         <div class="post"><b>Saves your spot now</b><small>2 weeks ago</small><span>Leave mid-level and come back where you were.</span></div>
-      </section>
-      <section class="box">
-        <h2>Talk about it</h2>
+    </section>
+    <section class="t t-talk box">
+      <h2>Talk about it</h2>
         <div class="talk">How do I get past the purple things?<small>Ava · 12 replies</small><span class="c">›</span></div>
         <div class="talk">Ideas for level 7<small>Pixel Fern (maker) · 31 replies</small><span class="c">›</span></div>
         <button class="wide">All 34 talks<i data-icon="next"></i></button>
-      </section>
-      <section class="box">
-        <h2>More from Pixel Fern</h2>
+    </section>
+    <section class="t t-more box">
+      <h2>More from Pixel Fern</h2>
         <div class="row"><a class="tile"><div class="clip" data-scene="tavern"></div><span>Frog Inn</span></a><a class="tile"><div class="clip" data-scene="mossWide"></div><span>Coin Hill</span></a><a class="tile"><div class="clip" data-scene="neon"></div><span>Night Lap</span></a></div>
-      </section>
-      <section class="box">
-        <h2>More like this</h2>
+    </section>
+    <section class="t t-like box">
+      <h2>More like this</h2>
         <div class="row"><a class="tile"><div class="clip" data-scene="neon"></div><span>Neon Drift</span></a><a class="tile"><div class="clip" data-scene="tavern"></div><span>Tiny Tavern</span></a><a class="tile"><div class="clip" data-scene="mossWide"></div><span>Leaf Jump</span></a></div>
-      </section>
-      <button class="report">Report this game</button>
-    </div>
-    <aside class="side-col">
-      <div class="head">
-        <span class="ptb"><i data-icon="pad"></i>Playtest</span>
-        <h1>Moss Runner</h1>
-        <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<button class="follow">Follow</button></div>
-        <p class="line">Jump, grab the coins, don't touch the purple things.</p>
-        <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span><span class="tag">For everyone</span></div>
-      </div>
-      <span class="opens">Comes out when Ruken opens</span>
-      <div class="acts"><button class="play solid"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><i data-icon="heart"></i>Wishlist</button><button class="ib" aria-label="Like"><i data-icon="heart"></i></button><button class="ib" aria-label="Save"><i data-icon="save"></i></button><button class="ib" aria-label="Share"><i data-icon="share"></i></button></div>
-      <button class="ask">Ask to playtest<i data-icon="next"></i></button>
-      <div class="asked-note">You asked to playtest. We'll tell you in Your turn.<button>Take back my ask<i data-icon="next"></i></button></div>
-      <p class="free">Free until Ruken opens.</p>
-      <section class="box">
-        <div class="facts">
-          <div><small>Reviews</small><b class="score">★ 4.6 Players love it</b></div>
-          <div><small>Played</small><b>12,400 times</b></div>
-          <div><small>Out since</small><b>November 2026</b></div>
-          <div><small>Last update</small><b>3 days ago</b></div>
-          <div><small>Plays with</small><b>Touch, keyboard, controller</b></div>
-          <div><small>Players</small><b>Just you</b></div>
-          <div><small>Words in</small><b>English, Spanish</b></div>
-          <div><small>Ready in</small><b>About 5 seconds</b></div>
-        </div>
-      </section>
-      <section class="box">
-        <h2>Badges to earn</h2>
-        <div class="badges"><span class="got">🪙</span><span class="got">🐸</span><span>⭐</span><span>🍄</span><span>🏃</span><span>🌙</span></div>
-        <span class="meta">You have 2 of 12</span>
-      </section>
-    </aside>
+    </section>
+    <button class="report t-report">Report this game</button>
   </div>
 
   <aside class="edit-panel" aria-label="Make it yours">
