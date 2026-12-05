@@ -96,3 +96,7 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 16:29 UTC: the game page mockups are approved visually ("it's gold").
 - 2026-12-05 16:32 UTC: one master plan document instead of separate plans (not called the V1 features plan); maker studio mockups next; achievements on a new game just say "New"; taken-down copy "Your saves are kept" is fine.
 - 2026-12-05 16:42 UTC: the maker studio combines game submission (mostly solved in V1: port it) and everything after a game is made (the live game's rooms).
+- 2026-12-05 16:45 UTC: the V1 submission questions the studio skipped are redrawn in the new style; it was the features and how they work that V1 settled, not the look.
+- 2026-12-05 16:46 UTC (card): each extra's price shows the maker's take-home ("You get about $X") using V1's split: tax and payment fees off the top, then 70% to the maker, 30% to Ruken.
+- 2026-12-05 16:47 UTC: a game's release (when people can play it) includes a time of day, in Central Time (CST), shown to makers and players.
+- 2026-12-05 16:49 UTC: never promise how long a check takes (no "a day or two", "same day"); say "We'll tell you soon" instead.
