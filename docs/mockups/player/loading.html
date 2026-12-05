@@ -52,6 +52,12 @@
     :is(.appfail, .failcard) .main { min-height: 52px; font-size: 1.1rem; }
     body.pad .l-game { padding-bottom: 52px; } .l-game .padbar.inl { bottom: 10px; }
   }
+  /* "Tell the maker about it" sends in one tap: the game, the phone and what went wrong go with it (owner 21:06 UTC 12-05). */
+  .toldcard { display: none; } body.told .failcard { display: none !important; } body.fail.told .l-game .toldcard { display: grid; }
+  .toldcard .tick { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: #1f6b4f; color: #fff; } .toldcard .tick .icon { width: 28px; height: 28px; }
+  .toldcard p { text-wrap: balance; } .toldcard .main { width: 100%; min-height: 68px; border-radius: var(--radius-button); font: 600 1.35rem/1 var(--font-text); margin-top: 8px; }
+  @media (max-width: 600px) and (orientation: portrait) { .toldcard .main { min-height: 60px; font-size: 1.2rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .toldcard .main { min-height: 52px; font-size: 1.1rem; } .toldcard .tick { width: 44px; height: 44px; } .toldcard h1 { font-size: 1.7rem; } }
 </style>
 </head>
 <body>
@@ -79,7 +85,13 @@
       <h1><span class="f1">Moss Runner didn't load</span><span class="f2">Moss Runner still won't load</span></h1>
       <p><span class="f1">Check your Wi-Fi or data, then try again.</span><span class="f2">It might be the game, not you. We can tell the maker.</span></p>
       <button class="main solid pf"><span class="f1">Try again</span><span class="f2">Go back</span></button>
-      <button class="linkish"><span class="f1">Go back</span><span class="f2">Tell the maker about it</span></button>
+      <button class="linkish" onclick="location.hash='game.fail.again.told'"><span class="f1">Go back</span><span class="f2">Tell the maker about it</span></button>
+    </div>
+    <div class="card toldcard">
+      <span class="tick"><i data-icon="check"></i></span>
+      <h1>Thanks, we told Pixel Fern</h1>
+      <p>We sent what went wrong, so you don't have to type anything. We'll tell you in your inbox when it's fixed.</p>
+      <button class="main solid pf">Go back</button>
     </div>
     <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div>
   </section>
