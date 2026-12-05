@@ -173,6 +173,13 @@
   .wish { display: none !important; }
   body.soon .wish { display: inline-flex !important; }
   body.soon .who .play:not(.wish) { display: none; }
+  /* A game players can ask to playtest shows it on the feed (owner, 07:16 UTC); asking still happens on the game
+     page (00:33). #playtest is a game not out yet that is open for playtesting. */
+  .ptchip { display: none; background: rgb(17 47 44 / .85); color: var(--pay-light); text-shadow: none; align-self: flex-start; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border-radius: 16px; font: 600 1rem/1 var(--font-text); }
+  .ptchip .icon { width: 24px; height: 24px; }
+  body.playtest .ptchip { display: inline-flex; }
+  body.playtest .wish { display: inline-flex !important; }
+  body.playtest .who .play:not(.wish) { display: none; }
 </style>
 </head>
 <body>
@@ -190,6 +197,7 @@
       <span class="maker-name">Pixel Fern</span>
       <button class="follow glass">Follow</button>
     </div>
+    <span class="ptchip"><i data-icon="pad"></i>You can playtest this</span>
     <h1 class="game-name">Moss Runner</h1>
     <p class="caption">Jump, grab the coins, don't touch the purple things.</p>
     <button class="play"><i data-icon="play"></i>Play</button>

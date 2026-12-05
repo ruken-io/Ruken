@@ -10,7 +10,7 @@
      of games (Saved, Liked, Reposts, Sent), then the account in one glass list. Makers also get My games.
      #one keeps it all on one page (the spec); #split puts Games and Account on two tabs at the top. */
   html, body { overflow: auto; height: auto; }
-  .screen { height: auto; min-height: 100vh; overflow: visible; background: radial-gradient(ellipse at 50% 0%, #1d4a43, var(--felt-deep) 70%); }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: radial-gradient(ellipse at 50% 0%, var(--felt-raised), var(--felt-deep) 70%); }
   .col { width: min(640px, 100% - 32px); margin: 0 auto; padding: 32px 0 140px; display: flex; flex-direction: column; gap: 18px; }
   .head { display: flex; align-items: center; gap: 18px; }
   .pic { width: 96px; height: 96px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #ffb37a, #e8455f); box-shadow: 0 0 0 3px rgb(255 255 255 / .9); }
@@ -91,7 +91,7 @@
 </style>
 </head>
 <body class="one">
-<main class="screen" data-state="ready">
+<main class="screen solidpage" data-state="ready">
   <div class="col">
     <div class="head">
       <span class="pic" role="img" aria-label="Your picture"></span>

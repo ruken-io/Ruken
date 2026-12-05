@@ -55,3 +55,8 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 01:02 UTC: no drop shadow on the Play card (and its Reviews view).
 - 2026-12-05 01:07 UTC: no shadow on icons or words that sit on a solid panel, card or page.
 - 2026-12-05 01:08 UTC: the drop shadow under the Play card itself stays (overrides 01:02 for the card).
+- 2026-12-05 07:16 UTC: the feed shows when a game can be playtested.
+- 2026-12-05 07:16 UTC: a game page that the maker has not changed uses Ruken's default palette.
+- 2026-12-05 07:16 UTC: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
+- 2026-12-05 07:16 UTC: palettes are made only from combinations in A Dictionary of Color Combinations Vol. 1 (Sanzo Wada).
+- 2026-12-05 07:16 UTC: draw the full views of Write a review, All reviews, All talks and All achievements; Fable reviews the changes.
