@@ -614,11 +614,80 @@
   body.loading .top .ttl { opacity: 0; }
   @keyframes pulse { to { opacity: .55; } }
   @media (prefers-reduced-motion: reduce) { body.loading .bento > * { animation: none; } }
+
+  /* ===== Fable pass on the whole game page (owner, 15:55 UTC 12-05) ===== */
+  /* Reviews told once: score and bars sit at the top of the one Reviews tile. The second videos tile is gone (the
+     carousel under the clip already has them). The store comes after reviews. */
+  .t-reviews .t-score { grid-area: auto; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding-bottom: 6px; }
+  .t-reviews .t-score .bars { flex: 1; min-width: 200px; }
+  .t-reviews .t-score .empty2 { padding: 0; }
+  .t-about, .t-ach { align-self: start; }
+  .bento { grid-template-areas:
+    "hero hero hero hero hero hero hero hero head head head head"
+    "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+    "about about about about about about about facts facts facts facts facts"
+    "rev rev rev rev rev rev rev rev ach ach ach ach"
+    "store store store store store store store store store store store store"
+    "new new new new new new talk talk talk talk talk talk"
+    "more more more more more more like like like like like like"
+    "report report report report report report report report report report report report" !important; }
+  @media (orientation: portrait) {
+    .bento { grid-template-areas: "hero hero hero hero hero hero" "head head head head head head" "s1 s1 s1 s2 s2 s2" "s3 s3 s3 s4 s4 s4"
+      "about about about about about about" "rev rev rev rev rev rev" "ach ach ach facts facts facts" "store store store store store store"
+      "new new new talk talk talk" "more more more more more more" "like like like like like like" "report report report report report report" !important; }
+  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .bento { grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "more more" "like like" "report report" !important; }
+    /* Phone: the pass and See the whole store only. */
+    .t-store .dlcs { display: none; }
+    /* Phone: Play comes right after the name and maker; the line and tags follow it. Thumbnails are smaller. */
+    .t-head .head { display: contents; }
+    .t-head .ptb { order: 0; } .t-head h1 { order: 1; } .t-head .maker { order: 2; } .t-head .opens { order: 3; } .t-head .acts { order: 4; }
+    .t-head .ask, .t-head .asked-note, .t-head .free, .t-head .stopped-note, .t-head .pcnote, .t-head .pcbtn { order: 5; }
+    .t-head .line { order: 6; } .t-head .tags { order: 7; }
+    .t-hero .thumbs span { flex-basis: calc((100% - 32px) / 5.2); }
+    .t-head { gap: 12px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head" "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+      "about about about about about about about facts facts facts facts facts" "rev rev rev rev rev rev rev rev ach ach ach ach"
+      "store store store store store store store store store store store store"
+      "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report" !important; }
+  }
+  /* One selected style for every row of choices: filled, like the chips on the sub-pages. */
+  .sort .on { background: var(--pg-text) !important; color: var(--pg-card); box-shadow: none; }
+  .sub .chips button { background: var(--pg-inner); } .sub .chips .on { background: var(--pg-text); color: var(--pg-card); }
+  .sub > .chips button { background: var(--pg-card); }
+  /* The Playtest badge is a flat label, not a button. Ask to playtest is a real button. */
+  .ptb { box-shadow: none !important; background: var(--pg-inner) !important; color: var(--pg-accent); }
+  body.soon .ask { display: flex; justify-content: center; min-height: 56px; border-radius: 20px; background: var(--pg-inner); color: var(--pg-text); }
+  .ask .icon { width: 22px; height: 22px; }
+  /* The maker's banner is a picture, not flat colour blocks. */
+  .banner { position: relative; overflow: hidden; height: 140px; background: #34454c; }
+  @media (max-width: 600px), (max-height: 500px) { .banner { height: 84px; } }
+  .banner .clip { position: absolute; inset: 0; display: block !important; opacity: .85; }
+  /* Make it yours can be closed. Every colour of a set shows, dark ones too. */
+  .ephd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .eclose { width: 44px; height: 44px; border-radius: 50%; corner-shape: round !important; display: grid; place-items: center; background: var(--felt-raised); color: var(--chalk); flex: none; }
+  .eclose .icon { width: 20px; height: 20px; }
+  .sets i b { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); }
+  /* Game names on the tiles sit on a shade so they always read. */
+  .tile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(transparent, rgb(0 0 0 / .6)); }
+  .tile span { z-index: 1; }
+  .talk .c .icon { width: 20px; height: 20px; }
+  /* Store page: one blue button (the pass); extras are quiet. Buy sheet rows never squash. */
+  .dlclist .buy { background: var(--pg-inner) !important; color: var(--pg-text) !important; }
+  #buy > *, #buy .pays > * { flex-shrink: 0; }
+  /* A talk: the reply box stays at the bottom of the screen. */
+  #thread { padding-bottom: 120px; }
+  .edit-panel .notnow { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--sage); }
+  body.noreviews .t-reviews .t-score { display: none; }
+  .replybar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 4; width: min(760px, 100% - 24px); margin: 0 auto; }
 </style>
 </head>
 <body class="ruken">
 <main class="screen solidpage" data-state="ready">
-  <div class="banner" aria-hidden="true"></div>
+  <div class="banner" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
   <header class="top">
     <button class="round glass" aria-label="Back"><i data-icon="back"></i></button>
     <span class="ttl">Moss Runner</span>
@@ -647,12 +716,12 @@
           <h1>Moss Runner</h1>
           <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<button class="follow"><span class="f0">Follow</span><span class="f1 alt"><i data-icon="check"></i>Following</span></button></div>
           <p class="line">Jump, grab the coins, don't touch the purple things.</p>
-          <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span><span class="tag">For everyone</span></div>
+          <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span></div>
         </div>
       <span class="opens">Comes out 30 January</span>
       <div class="acts"><button class="play solid"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><span class="w0" style="display:inline-flex;align-items:center;gap:10px"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button><button class="ib" aria-label="Repost"><i data-icon="repost"></i><span class="r0">Repost</span><span class="r1 alt">Reposted</span></button><button class="ib" aria-label="Share"><i data-icon="share"></i>Share</button></div>
-      <button class="ask">Ask to playtest<i data-icon="next"></i></button>
-      <div class="asked-note">You asked to playtest. We'll tell you in Your turn.<button>Take back my ask<i data-icon="next"></i></button></div>
+      <button class="ask"><i data-icon="pad"></i>Ask to playtest</button>
+      <div class="asked-note">You asked to playtest. We'll tell you in Your turn.<button>Stop asking<i data-icon="next"></i></button></div>
       <p class="free">Free until it comes out.</p>
       <div class="stopped-note"><b>Your playtest has ended</b>Pixel Fern finished testing. Thanks for helping! You can play when it comes out.</div>
       <div class="pcnote"><b>This game needs a computer</b>It needs a keyboard and a big screen. Open ruken.io on a computer to play.</div>
@@ -679,7 +748,7 @@
     </section>
     <section class="t t-store box">
       <div class="sh"><h2>Store</h2><small>Extras from Pixel Fern</small></div>
-      <div class="club"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><span class="kicker">Season pass</span><b>Moss Pass</b><small>Every level Pixel Fern adds this season, and a frog hat. Pay once.</small></div><button class="buy solid">Get · $4.99</button></div>
+      <div class="club"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><span class="kicker">Season pass</span><b>Moss Pass</b><small>Every level Pixel Fern adds this season, and a frog hat. Pay once.</small></div><button class="buy solid">Buy · $4.99</button></div>
       <div class="dlcs">
         <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Frog Island</b><small>8 new levels</small><button class="buy">Buy · $2.99</button></article>
         <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><b>Night Mode</b><small>Every level after dark</small><span class="have"><i data-icon="check"></i>You have this</span></article>
@@ -696,14 +765,13 @@
         <div><small>For</small><b>Everyone</b></div>
       </div>
     </section>
-    <section class="t t-score box">
-      <h2>Reviews</h2>
-      <div class="big"><span class="n">4.6</span><span class="stars">★★★★★</span><span class="meta">128 reviews · 94% say yes</span></div>
+    <section class="t t-reviews box">
+        <h2>Reviews</h2>
+        <div class="t-score sumrow">
+      <div class="big"><span class="n">4.6</span><span class="stars">★★★★★</span><span class="meta">128 reviews · 94% would tell a friend</span></div>
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div>
       <div class="empty2"><b>No stars yet</b><span>The score shows after 3 reviews.</span></div>
-    </section>
-    <section class="t t-reviews box">
-        <h2>What players say</h2>
+        </div>
         <button class="wide write"><i data-icon="star"></i>Write a review</button>
         <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · just now</span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="own"><button><i data-icon="edit"></i>Edit</button><button>Delete</button></div></article>
         <div class="empty2"><b>No reviews yet</b><span>Be the first to say what you think.</span></div>
@@ -712,10 +780,6 @@
         <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <button class="wide">All 128 reviews<i data-icon="next"></i></button>
     </section>
-    <section class="t t-pics box">
-      <h2>Videos and pictures</h2>
-        <div class="shots"><span class="vid"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>0:32</b></span><span class="pic"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="pic"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span></div>
-    </section>
     <section class="t t-new box">
       <h2>What's new</h2>
         <div class="post"><b>Level 6: the frog pond</b><small>3 days ago</small><span>A new level with lily pads that sink if you wait too long.</span></div>
@@ -723,8 +787,8 @@
     </section>
     <section class="t t-talk box">
       <h2>Talk about it</h2>
-        <div class="talk">How do I get past the purple things?<small>Ava · 12 replies</small><span class="c">›</span></div>
-        <div class="talk">Ideas for level 7<small>Pixel Fern (maker) · 31 replies</small><span class="c">›</span></div>
+        <div class="talk">How do I get past the purple things?<small>Ava · 12 replies</small><span class="c"><i data-icon="next"></i></span></div>
+        <div class="talk">Ideas for level 7<small>Pixel Fern (maker) · 31 replies</small><span class="c"><i data-icon="next"></i></span></div>
         <button class="wide">All 34 talks<i data-icon="next"></i></button>
         <div class="empty2"><b>No talks yet</b><span>Ask a question or share a tip.</span><button class="main2 solid"><i data-icon="plus"></i>Start a talk</button></div>
     </section>
@@ -751,7 +815,7 @@
   </section>
   <section class="sub" id="reviews" aria-label="All reviews">
     <div class="hd"><small>Moss Runner</small><h1>128 reviews</h1></div>
-    <div class="t"><div class="big2"><span class="n">4.6</span><div><span class="stars" style="color:var(--pg-accent);font-size:1.3rem;letter-spacing:2px">★★★★★</span><br><span class="meta">94% say yes</span></div>
+    <div class="t"><div class="big2"><span class="n">4.6</span><div><span class="stars" style="color:var(--pg-accent);font-size:1.3rem;letter-spacing:2px">★★★★★</span><br><span class="meta">94% would tell a friend</span></div>
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div></div>
       <button class="wide write"><i data-icon="star"></i>Write a review</button></div>
     <div class="chips"><button class="on">Most helpful</button><button>Newest</button><button>Lowest first</button><button>From playtesters</button></div>
@@ -798,24 +862,24 @@
     <div class="t clubbig"><span class="art"><div class="clip" data-scene="moss"></div></span>
       <span class="kicker">Season pass</span><h2>Moss Pass</h2>
       <ul><li><i data-icon="check"></i>4 new levels, one at a time until March. The first is out now.</li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
-      <button class="main solid">Get Moss Pass · $4.99</button><small class="fine">Pay once. It never renews, and it's yours to keep.</small></div>
-    <span class="count addons">Add-ons, sold on their own</span>
+      <button class="main solid">Buy Moss Pass · $4.99</button><small class="fine">Pay once. It never renews, and it's yours to keep.</small></div>
+    <span class="count addons">More extras</span>
     <div class="t dlclist">
-      <article class="dlc fi"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy solid">Buy · $2.99</button><span class="have gotnow"><i data-icon="check"></i>You have this</span></article>
+      <article class="dlc fi"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy">Buy · $2.99</button><span class="have gotnow"><i data-icon="check"></i>You have this</span></article>
       <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Night Mode</b><small>Play every level after dark, with fireflies.</small></div><span class="have"><i data-icon="check"></i>You have this</span></article>
-      <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Hat Pack</b><small>6 hats for your runner. Just for fun.</small></div><button class="buy solid">Buy · $0.99</button></article>
-      <article class="dlc"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Frog Island + Hat Pack</b><small>Both together. Save 49¢.</small></div><button class="buy solid">Buy · $3.49</button></article>
+      <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Hat Pack</b><small>6 hats for your runner. Just for fun.</small></div><button class="buy">Buy · $0.99</button></article>
+      <article class="dlc"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Frog Island + Hat Pack</b><small>Both together. Save 49¢.</small></div><button class="buy">Buy · $3.49</button></article>
     </div>
     <p class="fine">Extras can't be refunded, so check before you buy.<br>Most of what you pay goes to Pixel Fern.</p>
   </section>
   <aside class="edit-panel" aria-label="Make it yours">
-    <h2>Make it yours</h2>
+    <div class="ephd"><h2>Make it yours</h2><button class="eclose" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="opt col">Colors<small>Every set comes from a classic color book, so they always go together.</small><span class="sets"><i class="set on" title="Set 243"><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><i class="set" title="Set 166"><b style="background:#112f2c"></b><b style="background:#fbe6a0"></b><b style="background:#f48067"></b></i><i class="set" title="Set 284"><b style="background:#004f46"></b><b style="background:#00b49b"></b><b style="background:#ffdd00"></b><b style="background:#e2625e"></b></i><i class="set" title="Set 263"><b style="background:#34454c"></b><b style="background:#b5decc"></b><b style="background:#eeb480"></b><b style="background:#ae5224"></b></i><i class="set" title="Set 126"><b style="background:#1c4286"></b><b style="background:#ebd3a2"></b><b style="background:#e2b540"></b></i><i class="set" title="Set 173"><b style="background:#762c19"></b><b style="background:#b5decc"></b><b style="background:#f8ed43"></b></i></span></div>
     <div class="opt">Swap which color goes where<span class="val">Swap ›</span></div>
     <div class="opt">Title font<span class="val">Young Serif ›</span></div>
     <div class="opt">Banner picture<span class="val">Change ›</span></div>
     <div class="allsets"><small>Every set comes from a classic color book, so they always go together. Tap one to try it.</small><div class="grid"><i class="on"><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><i><b style="background:#112f2c"></b><b style="background:#fbe6a0"></b><b style="background:#f48067"></b><b style="background:#fbe6a0"></b></i><i><b style="background:#004f46"></b><b style="background:#00b49b"></b><b style="background:#ffdd00"></b><b style="background:#e2625e"></b></i><i><b style="background:#34454c"></b><b style="background:#b5decc"></b><b style="background:#eeb480"></b><b style="background:#ae5224"></b></i><i><b style="background:#1c4286"></b><b style="background:#ebd3a2"></b><b style="background:#e2b540"></b><b style="background:#1c4286"></b></i><i><b style="background:#762c19"></b><b style="background:#b5decc"></b><b style="background:#f8ed43"></b><b style="background:#762c19"></b></i><i><b style="background:#2f6f8f"></b><b style="background:#f1e2c4"></b><b style="background:#e88a54"></b><b style="background:#31403a"></b></i><i><b style="background:#5b2a42"></b><b style="background:#f2c6b4"></b><b style="background:#9fb88e"></b><b style="background:#2d2a32"></b></i><i><b style="background:#1e3d33"></b><b style="background:#c9e4ca"></b><b style="background:#f6bd60"></b><b style="background:#a44a3f"></b></i><i><b style="background:#3a2e5c"></b><b style="background:#f5d0a9"></b><b style="background:#7fb7be"></b><b style="background:#d36060"></b></i><i><b style="background:#264653"></b><b style="background:#e9c46a"></b><b style="background:#f4a261"></b><b style="background:#2a9d8f"></b></i><i><b style="background:#40375c"></b><b style="background:#e6d5b8"></b><b style="background:#c06e52"></b><b style="background:#6a8d73"></b></i></div></div>
-    <button class="done solid"><span class="d0">Save my page</span><span class="d1 alt"><i data-icon="check"></i>Saved</span></button>
+    <button class="done solid"><span class="d0">Save my page</span><span class="d1 alt"><i data-icon="check"></i>Saved</span></button><button class="notnow">Not now</button>
   </aside>
 
   <section id="newtalk" class="sub" aria-label="Start a talk">
@@ -839,7 +903,7 @@
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="byh">Buy Frog Island</h2>
     <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Frog Island</b><span>8 new levels for Moss Runner</span></div>
-    <div class="pays"><div class="payrow"><span>Pay with</span><b>Card 4242</b><button>Change</button></div>
+    <div class="pays"><div class="payrow"><span>Pay with</span><b>Card ending 4242</b><button>Change</button></div>
     <div class="payrow total"><span>Total</span><b>$2.99</b></div></div>
     <div class="warn alt">Your card didn't go through, so nothing was taken. Try another card.</div>
     <button class="go"><span class="g0">Pay $2.99</span><span class="g1 alt">Try again</span></button>
@@ -876,9 +940,9 @@
     <button class="go">Sign in</button><button class="alt2">Make an account</button>
   </section>
   <section id="takeback" class="rpanel done" role="dialog" aria-labelledby="tbh">
-    <h2 id="tbh">Take back your ask?</h2>
+    <h2 id="tbh">Stop asking to playtest?</h2>
     <p>Pixel Fern won't see it any more. You can ask again later.</p>
-    <button class="go">Yes, take it back</button><button class="alt2">Keep my ask</button>
+    <button class="go">Yes, stop asking</button><button class="alt2">Keep asking</button>
   </section>
   <section id="deleteq" class="rpanel done" role="dialog" aria-labelledby="dqh">
     <h2 id="dqh">Delete your review?</h2>
