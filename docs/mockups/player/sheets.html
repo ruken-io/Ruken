@@ -108,31 +108,131 @@
   body.ca #about .ca { display: inline; } body.sg #about .sg { display: inline; } body.sg #about .st2 { display: none; }
   /* Country, state and birthday are our own drop-down lists (owner 19:45 UTC 12-05), never the system's. #about.pick */
   .field.dd { justify-content: space-between; } .field.dd .icon { width: 20px; height: 20px; color: #4d5f5a; flex: none; }
-  .ddlist { display: none; } body.pick .ddlist { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; max-height: 260px; overflow: auto; border-radius: 16px; background: #fff; color: var(--felt-deep); box-shadow: 0 16px 40px rgb(0 0 0 / .45); padding: 6px; }
   .ddlist .srch { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 12px; background: #eef2f0; color: #6b7a76; font: 400 1rem/1 var(--font-text); margin-bottom: 4px; }
   .ddlist button { min-height: 46px; padding: 0 12px; border-radius: 10px; text-align: left; font: 400 1.05rem/1 var(--font-text); display: flex; justify-content: space-between; align-items: center; color: var(--felt-deep); }
   .ddlist button.on { background: #dcebf1; font-weight: 600; } .ddlist .icon { width: 18px; height: 18px; }
-  .st2 .field.dd { position: relative; } body.pick .st2 .field.dd { box-shadow: 0 0 0 3px var(--pay-light); }
-  @media (max-height: 500px) and (orientation: landscape) { body.pick .ddlist { max-height: 150px; } }
-  /* What goes wrong while getting in (owner 19:49 UTC 12-05: get Getting in perfect). #signin.wrongpw .nophone .locked,
-     #signup.taken .short, #code.resent, #name.taken, #keep, #needcookies, #parentask, #parentdone */
+  .st2 .field.dd { position: relative; } 
+  /* Getting in, every state (owner 19:57 UTC 12-05 audit). Hash parts: blank sending noconn badphone nophone wrongpw
+     locked typing btn | taken short nobday yrpick ccpick | wrong resent checking old many | badaddr picked saving
+     failed | pick pickc typed nomatch adult | own again | saidyes gone nope told | find nolang es | trying still */
   body:is(.keep, .needcookies, .parentask, .parentdone) #signin { display: none; }
   body.keep #keep, body.needcookies #needcookies, body.parentask #parentask, body.parentdone #parentdone { display: flex; }
-  .sbad { display: none; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text) !important; } .sbad span { display: none; }
-  body:is(.wrongpw, .nophone, .locked, .taken, .short) .sbad { display: block; }
-  body.wrongpw .e-wrongpw, body.nophone .e-nophone, body.locked .e-locked, body.taken .e-taken, body.short .e-short { display: inline; }
-  body.wrongpw #signin label:nth-child(2) .field, body.nophone #signin .pf, body.taken #signup label:first-child .field, body.short #signup .pw, body.taken #name .addr { box-shadow: 0 0 0 3px #ff8a78; }
-  .s-locked, .s-taken, .s-resent { display: none; } body.locked .s-locked, body.taken #signup .s-taken, body.resent .s-resent { display: flex; justify-content: center; align-items: center; }
-  body.locked .s-normal, body.taken #signup .s-normal, body.resent .s-normal { display: none; }
-  #code .two { grid-template-columns: 1fr 1fr; } .s-resent { opacity: .55; }
-  .good { display: none; color: #9fe3b0; font: 600 1rem/1.3 var(--font-text) !important; } body.resent .good { display: block; }
+  .field { position: relative; } .sheet:focus, .sheet:focus-visible { outline: none; }
+  .field .cc { display: inline-flex; align-items: center; gap: 4px; } .field .cc .icon { width: 16px; height: 16px; color: #4d5f5a; }
+  .addr .cc .icon { display: none; }
+  /* Values a field can show. */
+  .v-blank, .v-bad, .v-short, .v-own, .v-picked, .v-typed, .v-adult, .v-gone, .v-change, .v-told, .v-no, .said, .t-busy, .t-again, .l-es { display: none; }
+  #newpw .pw .v-blank { display: inline; } #newpw .pw, #signup .pw { color: #6b7a76; }
+  body.blank .v-full { display: none; } body.blank .v-blank { display: inline; } body.blank .field { color: #6b7a76; }
+  body.badphone .ph .v-full { display: none; } body.badphone .ph .v-bad { display: inline; }
+  body.own .ph .v-full { display: none; } body.own .ph .v-own { display: inline; }
+  body.short .pw :is(.v-full, .v-blank, .v-ph) { display: none !important; } body.short .pw .v-short { display: inline; } body.short .pw { color: var(--felt-deep) !important; }
+  body.typed #newpw .pw .v-blank { display: none; } body.typed #newpw .pw .v-typed { display: inline; } body.typed #newpw .pw { color: var(--felt-deep); }
+  body.badaddr .addr .v-full, body.picked .addr .v-full { display: none; } body.badaddr .addr .v-bad { display: inline; }
+  body.picked .addr .v-picked { display: inline-flex; align-items: center; gap: 8px; } .okc { width: 18px; height: 18px; color: #1f8a5b; }
+  body.adult .v-teen { display: none; } body.adult .v-adult { display: inline; }
+  /* Error and success lines: pink for wrong, green for done, always under the thing they are about. */
+  .ferr { display: none; color: #ffb4a8; font: 600 .98rem/1.35 var(--font-text); }
+  .sheet p.sbad, .solidcard p.sbad { display: none; color: #ffb4a8 !important; font: 600 1rem/1.35 var(--font-text); }
+  .sheet p.good { display: none; color: #9fe3b0 !important; font: 600 1rem/1.35 var(--font-text); }
+  body.nophone .e-nophone, body.badphone .e-badphone, body.wrongpw .e-wrongpw, body.taken .e-taken, body.short .e-short, body.nobday .e-nobday, body.badaddr .e-badaddr, body.own .e-own { display: block; }
+  body.locked .e-locked, body.noconn .nc, body.wrong .e-wrong, body.old .e-old, body.many .e-many, body.failed .e-failed, body.still .e-still, body.resent .good, body.again #parentsent .good { display: block; }
+  body:is(.nophone, .badphone, .own) .ph, body.wrongpw #signin .pw, body.taken #signup .ph, body.taken #name .addr, body.badaddr .addr, body.short .pw, body.nobday .bd .field, body:is(.wrong, .old) .b6 span { box-shadow: 0 0 0 3px #ff8a78; }
+  body.picked .addr { box-shadow: 0 0 0 3px #7cdc8c; }
+  /* Waiting: the main button says what is happening, and nothing can be tapped twice. */
+  body:is(.sending, .checking, .saving, .trying) .t-go { display: none; } body:is(.sending, .checking, .saving, .trying) .t-busy { display: inline-flex; align-items: center; justify-content: center; }
+  body:is(.sending, .checking, .saving, .trying) .main { opacity: .75; } body:is(.sending, .checking, .saving) .sheet .field { opacity: .6; }
+  .spin { width: 20px; height: 20px; margin-right: 12px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; display: inline-block; corner-shape: round !important; }
+  body.blank .sheet .main { opacity: .5; }
+  /* Buttons that change with the state. */
+  .s-locked, .s-taken, .s-resent, .s-nophone { display: none !important; }
+  body.locked .s-locked, body.taken #signup .s-taken, body.resent .s-resent, body.nophone #forgot .s-nophone { display: flex !important; justify-content: center; align-items: center; }
+  body.locked #signin .s-normal, body.taken #signup .s-normal, body.resent .s-normal, body.nophone #forgot .s-normal { display: none !important; }
+  body.locked .fgt { display: none !important; } body.nobday .bd .v-full { display: none; } body.nobday .bd .v-blank { display: inline; } body.nobday .bd .field { color: #6b7a76; }
+  body:is(.taken, .short, .badphone, .nobday, .noconn, .pad) #signup .note { display: none; } body.locked #signin .field { opacity: .5; } .s-resent { opacity: .55; }
+  body.many #code .main { opacity: .5; }
+  .lower { display: flex; flex-direction: column; gap: 12px; } .lower > * { width: 100%; }
+  .swap { margin-top: -6px; }
+  /* The code: six boxes in a tight row. */
+  .boxes { grid-template-columns: repeat(6, minmax(0, 64px)); justify-content: center; gap: 10px; }
+  #code .b6, #code .b0, #newpw .b0 { display: none; }
+  body:is(.wrong, .checking, .old, .many) #code .b4 { display: none; } body:is(.wrong, .checking, .old, .many) #code .b6 { display: grid; }
+  body.resent #code .b4, body.resent #newpw .b6 { display: none; } body.resent #code .b0, body.resent #newpw .b0 { display: grid; }
+  /* Member address picks. */
   .chips { display: none; flex-wrap: wrap; gap: 8px; } body.taken .chips { display: flex; }
   .chips button { min-height: 48px; padding: 0 18px; border-radius: 24px; background: rgb(255 255 255 / .92); color: var(--felt-deep); font: 600 1.05rem/1 var(--font-text); }
-  .keeps { display: flex; flex-direction: column; } .keeps div { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .12); }
+  .keeps { display: flex; flex-direction: column; } .keeps div { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid rgb(255 255 255 / .12); }
   .keeps b { font: 600 1.1rem/1.2 var(--font-text); } .keeps span { font: 400 1rem/1.35 var(--font-text); color: #dbe7e2; }
+  body.again .t-first { display: none; } body.again .t-again { display: inline; }
+  /* Our own drop-down lists: up from the field on a tall screen, down on a wide one, never cut by the sheet. */
+  body:is(.pick, .pickc, .yrpick, .ccpick) .sheet { overflow: visible; }
+  .ddlist { display: none !important; flex-direction: column; position: absolute; left: 0; right: 0; top: auto; bottom: calc(100% + 6px); z-index: 5; max-height: 250px; overflow: auto; border-radius: 16px; background: #fff; color: var(--felt-deep); box-shadow: 0 16px 40px rgb(0 0 0 / .45); padding: 6px; }
+  .dl-cc { top: calc(100% + 6px); bottom: auto; right: auto; width: min(320px, 82vw); }
+  .dl-yr { left: auto; right: 0; width: 200px; }
+  body.pick:not(.ca) .dl-us, body.pick.ca .dl-ca, body.pickc .dl-country, body.yrpick .dl-yr, body.ccpick .dl-cc { display: flex !important; }
+  body.pick .st2 .field.dd, body.pickc .cf, body.yrpick .yr, body.ccpick #signup .ph { box-shadow: 0 0 0 3px var(--pay-light); }
+  .ddlist button small { margin-left: auto; margin-right: 8px; color: #6b7a76; font: 400 .9rem/1 var(--font-text); } .ddlist .shut { color: #6b7a76; }
+  .q1, .q2, .nofind { display: none; } body:is(.typed, .find) .q0, body:is(.nomatch, .nolang) .q0 { display: none; }
+  body:is(.typed, .find) .q1, body:is(.nomatch, .nolang) .q2 { display: inline; color: var(--felt-deep); }
+  body.typed .dl-us .nt, body.nomatch .dl-us button { display: none; } body.nomatch .dl-us .nofind { display: block; }
+  .nofind { padding: 14px 12px; color: #6b7a76; font: 400 1rem/1.35 var(--font-text); }
+  body.sg #about .place { grid-template-columns: 1fr !important; }
+  /* Parent's own screens: a card in the middle, on Ruken's felt, with the language button. */
+  .sheet.mid { top: 50%; left: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); width: min(560px, 100% - 24px); max-height: calc(100vh - 24px); border-radius: 30px; }
+  .sheet.mid::before { display: none; } .sheet.mid .ln { left: auto; right: 18px; } #parentask .from { margin-top: 44px; } #parentdone .big { margin-top: 44px; }
   .from { font: 400 .95rem/1 var(--font-text); color: var(--sage); } #parentask h2, #parentdone h2 { padding-right: 0; }
   body.parentask .clip, body.parentdone .clip { display: none; } body.parentask .dim, body.parentdone .dim { background: radial-gradient(ellipse at 50% 30%, var(--felt-raised), var(--felt-deep) 70%); }
-  @media (max-height: 500px) and (orientation: landscape) { .keeps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .keeps div { padding: 8px 0; } .keeps span { font-size: .92rem; } }
+  .said { font: 600 1.05rem/1.3 var(--font-text) !important; color: #9fe3b0 !important; }
+  body.gone .v-ask, body.gone .v-choose, body.gone .said { display: none !important; } body.gone .v-gone { display: inline; } body.gone p.v-gone { display: block; }
+  body.saidyes .v-choose { display: none; } body.saidyes .said { display: block; } body.saidyes .v-change { display: flex; justify-content: center; align-items: center; }
+  body.nope .v-yes { display: none; } body.nope .v-no { display: inline; }
+  body.told #nocountry .v-ask { display: none; } body.told #nocountry .v-told { display: inline; } body.told #nocountry .big.v-told { display: grid; }
+  /* Language. */
+  #lg { display: flex; align-items: center; gap: 10px; } #lg .icon { width: 26px; height: 26px; }
+  .srchf { color: #6b7a76; } .langs { max-height: 44vh; overflow: auto; padding-right: 8px; }
+  .langs .es .icon { display: none; } body.es .langs .en { color: inherit; } body.es .langs .en .icon { display: none; } body.es .langs .es { color: var(--pay-light); } body.es .langs .es .icon { display: inline-block; }
+  .langs .en { color: var(--pay-light); }
+  body.es .l-en { display: none; } body.es .l-es { display: inline; }
+  body.find .langs button:not(.pt) { display: none; } body.nolang .langs button { display: none; } body.nolang .langs .nofind { display: block; }
+  /* No connection: a solid card, not glass (owner 07:16 UTC). */
+  #offline.solidcard { background: var(--felt); box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
+  @media (orientation: landscape) { .peek { aspect-ratio: 16 / 9; width: 56%; top: -30%; } }
+  /* Typing on a phone: the phone's own keyboard takes the bottom, the sheet shows the field and the button. */
+  .osk { display: none; }
+  @media (orientation: portrait) and (max-width: 900px) {
+    body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); }
+    body.typing .sheet { bottom: 38vh; border-radius: 32px 32px 0 0; } body.typing #signin :is(.ln, h2, .lower, .padbar) { display: none; }
+  }
+  body.typing #signin .ph { box-shadow: 0 0 0 3px var(--pay-light); }
+  /* Gamepad: the ring sits on what is chosen; hints are drawn by place. */
+  body.pad .sheet :is(.field, .boxes).pf { transform: none; box-shadow: none !important; outline: 4px solid #fff !important; outline-offset: 3px; }
+  .h-btn { display: none !important; } body.btn .h-fld { display: none !important; } body.btn .h-btn { display: inline-flex !important; }
+  body.pad.btn #signin .pf { outline: none !important; } body.pad.btn #signin .pfb, body.pad.pwd #signin .pw { outline: 4px solid #fff !important; outline-offset: 3px; }
+  body.pad.pwd #signin .ph { outline: none !important; }
+  .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; color: #fff; font: 600 .9rem/1 var(--font-text); padding-bottom: 4px; }
+  .pk-hints span { display: inline-flex; align-items: center; gap: 6px; }
+  .pk-hints kbd { width: 26px; height: 26px; background: transparent no-repeat center / contain; }
+  .pk-abc { display: none; } body.abc .pk-num { display: none; } body.abc .pk-abc { display: flex; flex-direction: column; gap: 6px; }
+  .pk-num { display: flex; flex-direction: column; gap: 6px; }
+  .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  body.keys .sheet :is(.lower, .padbar, .note, .swap) { display: none !important; }
+  @media (orientation: portrait) { body.keys .sheet { bottom: 168px; max-height: calc(100vh - 180px); } body.keys.abc .sheet { bottom: 262px; max-height: calc(100vh - 274px); } }
+  @media (orientation: landscape) { body.keys .sheet { top: 12px; transform: translateX(-50%); } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ln { min-height: 44px !important; } #signin h2, #signup h2, #consent h2 { margin-top: 46px !important; }
+    .lower { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
+    #name .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    body:is(.taken, .short, .badphone, .nobday, .noconn) #signup .note { display: none; }
+    .ddlist { top: calc(100% + 6px); bottom: auto; max-height: 160px; } .dl-yr { top: auto; bottom: calc(100% + 6px); }
+    .keeps div { padding: 6px 0; } #lang h2 { margin-bottom: 6px; } .langs { max-height: 50vh; }
+    .keeps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .keeps span { font-size: .9rem; }
+    .swap { position: absolute; top: 10px; right: 66px; margin: 0; min-height: 44px; }
+    .dl-yr { top: auto !important; bottom: calc(100% + 6px) !important; max-height: 190px; }
+    body.parent #parent { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; } #parent > * { grid-column: 1 / -1; } #parent > .main { grid-column: 1; } #parent > .linkish { grid-column: 2; }
+    .boxes span { max-height: 46px; }
+    body.keys .sheet { top: 8px; max-height: calc(100vh - 220px); }
+  }
+  @media (max-width: 600px) and (orientation: portrait) { .keeps div { padding: 7px 0; } .keeps span { font-size: .95rem; } #keep { gap: 10px; } }
 </style>
 </head>
 <body class="signin">
@@ -142,20 +242,25 @@
   <div class="dim"></div>
   <div class="loaded"><div class="peek"><div class="clip" data-scene="tavern"></div></div></div>
 
+  <!-- Getting in, made complete after the 6-part audit (owner 19:57 UTC 12-05). Every sheet has its states as hash
+       parts: blank, sending, noconn, and its own wrong inputs. A phone field's +1 opens the country code list. -->
   <section id="signin" class="sheet glass-heavy" role="dialog" aria-labelledby="si">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
     <h2 id="si">Sign in to play</h2>
     <div class="row2">
-      <label>Phone number<span class="field pf"><span class="cc">+1</span>(555) 201-0142</span></label>
-      <label>Password<span class="field">••••••••••</span></label>
-      </div>
-      <p class="sbad"><span class="e-wrongpw">That password doesn't match. Try again, or tap Forgot your password.</span><span class="e-nophone">No account uses this number yet. Check it, or make an account below.</span><span class="e-locked">Too many wrong tries. To keep your account safe, pick a new password.</span></p>
-      <button class="main solid s-normal">Sign in and play</button>
-      <button class="main solid s-locked">Pick a new password</button>
-    <button class="linkish">Forgot your password?</button>
-    <button class="plain glass">New here? Make an account</button>
-    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd>Type</span><span><kbd class="fb e" title="Right button"></kbd>Close</span><span><kbd class="fb w" title="Left button"></kbd>Delete</span></div>
+      <label>Phone number<span class="field pf ph"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span><span class="v-bad">(555) 201</span></span>
+        <span class="ferr e-nophone">No account uses this number yet. Check it, or make an account below.</span><span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span></label>
+      <label>Password<span class="field pw"><span class="v-full">••••••••••</span><span class="v-blank">Your password</span></span>
+        <span class="ferr e-wrongpw">That password doesn't match. Try again, or use Forgot your password.</span></label>
+    </div>
+    <p class="sbad e-locked">Too many wrong tries. To keep your account safe, we'll text you a code and you pick a new password.</p>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid s-normal pfb"><span class="t-go">Sign in and play</span><span class="t-busy"><span class="spin"></span>Signing in</span></button>
+    <button class="main solid s-locked" onclick="location.hash='newpw'">Text me the code</button>
+    <div class="lower"><button class="linkish fgt" onclick="location.hash='forgot'">Forgot your password?</button>
+    <button class="plain glass" onclick="location.hash='signup'">New here? Make an account</button></div>
+    <div class="padbar inl" aria-hidden="true"><span class="h-fld"><kbd class="fb s" title="Bottom button"></kbd>Type</span><span class="h-btn"><kbd class="fb s" title="Bottom button"></kbd>Choose</span><span><kbd class="fb e" title="Right button"></kbd>Close</span><span><kbd class="dp" title="Stick or arrows"></kbd>Move</span></div>
   </section>
 
   <section id="signup" class="sheet glass-heavy" role="dialog" aria-labelledby="su">
@@ -163,14 +268,24 @@
     <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
     <h2 id="su">Make an account</h2>
     <div class="row2">
-      <label>Phone number<span class="field"><span class="cc">+1</span>(555) 201-0142</span></label>
-      <label>Pick a password<span class="field empty pw">At least 8 characters</span></label>
-      </div>
-      <p class="sbad"><span class="e-taken">This number already has an account. Sign in instead.</span><span class="e-short">Your password needs at least 8 letters or numbers.</span></p>
-    <label>Your birthday<span class="three"><span class="field dd">March<i data-icon="down"></i></span><span class="field dd">14<i data-icon="down"></i></span><span class="field dd">2009<i data-icon="down"></i></span></span></label>
+      <label>Phone number<span class="field ph"><span class="cc">+1<i data-icon="down"></i>
+          <span class="ddlist dl-cc" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button class="on">United States<small>+1</small><i data-icon="check"></i></button><button>Canada<small>+1</small></button><button>Mexico<small>+52</small></button><button>United Kingdom<small>+44</small></button><button>Brazil<small>+55</small></button><button>India<small>+91</small></button><button>Philippines<small>+63</small></button></span></span>
+          <span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span><span class="v-bad">(555) 201</span></span>
+        <span class="ferr e-taken">This number already has an account. Sign in instead.</span><span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span></label>
+      <label>Pick a password<span class="field pw"><span class="v-ph">At least 8 characters</span><span class="v-short">•••••</span></span>
+        <span class="ferr e-short">Your password needs at least 8 characters.</span></label>
+    </div>
+    <label>Your birthday<span class="three bd">
+      <span class="field dd"><span class="v-full">March</span><span class="v-blank">Month</span><i data-icon="down"></i></span>
+      <span class="field dd"><span class="v-full">14</span><span class="v-blank">Day</span><i data-icon="down"></i></span>
+      <span class="field dd yr"><span class="v-full">2010</span><span class="v-blank">Year</span><i data-icon="down"></i>
+        <span class="ddlist dl-yr" role="listbox"><span class="srch"><i data-icon="search"></i>Find your year</span><button>2013</button><button>2012</button><button>2011</button><button class="on">2010<i data-icon="check"></i></button><button>2009</button><button>2008</button><button>2007</button></span></span>
+    </span><span class="ferr e-nobday">Pick your birthday first.</span></label>
     <p class="note">We text you a code to check it's your phone. You must be 13 or older.</p>
-    <button class="main solid s-normal">Text me the code</button>
-    <button class="main solid s-taken">Sign in instead</button>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid s-normal"><span class="t-go">Text me the code</span><span class="t-busy"><span class="spin"></span>Texting you</span></button>
+    <button class="main solid s-taken" onclick="location.hash='signin'">Sign in instead</button>
+    <button class="linkish swap" onclick="location.hash='signin'">Have an account? Sign in</button>
   </section>
 
   <section id="share" class="sheet glass-heavy" role="dialog" aria-labelledby="sh">
@@ -203,174 +318,224 @@
   </section>
 
   <section id="consent" class="sheet glass-heavy" role="dialog" aria-labelledby="co">
-    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
-    <h2 id="co">Cookies?</h2>
-    <p>We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</p>
-    <p>No ads. We never sell your data.</p>
-    <div class="two"><button class="main solid">I agree</button><button class="plain glass">Not now</button></div>
-    <button class="linkish" onclick="location.hash='keep'">What we keep</button>
-    </section>
-    <section id="keep" class="sheet glass-heavy" role="dialog" aria-labelledby="kp">
-      <button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button>
-      <h2 id="kp">What we keep</h2>
-      <div class="keeps">
-        <div><b>That you're signed in</b><span>So you don't sign in every time.</span></div>
-        <div><b>Your place in games</b><span>So a game starts where you left it.</span></div>
-        <div><b>Who sent you</b><span>So the maker who shared the link gets thanked.</span></div>
-        <div><b>How people use Ruken</b><span>Counts without your name, so we can fix what's broken.</span></div>
-      </div>
-      <p class="note">No ads. We never sell your data. You can change your answer any time in Settings.</p>
-      <button class="main solid">I agree</button>
-      <button class="linkish">Read the whole Cookies page</button>
-    </section>
-    <section id="needcookies" class="sheet glass-heavy" role="dialog" aria-labelledby="nk">
-      <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-      <h2 id="nk">Signing in needs cookies</h2>
-      <p>To keep you signed in, we save one small thing in your browser. You said Not now before, so we're asking again.</p>
-      <button class="main solid">I agree, let me sign in</button>
-      <button class="linkish">What we keep</button>
-      <p class="note">You can keep watching clips without signing in.</p>
-    </section>
+    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i><span class="l-en">English</span><span class="l-es">Español</span></button>
+    <h2 id="co"><span class="l-en">Cookies?</span><span class="l-es">¿Cookies?</span></h2>
+    <p><span class="l-en">We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</span><span class="l-es">Guardamos unas pocas cosas en tu navegador. Así sigues con tu sesión, puedes jugar y le damos las gracias a quien te envió. No guardamos nada hasta que digas que sí.</span></p>
+    <p><span class="l-en">No ads. We never sell your data.</span><span class="l-es">Sin anuncios. Nunca vendemos tus datos.</span></p>
+    <div class="two"><button class="main solid"><span class="l-en">I agree</span><span class="l-es">Acepto</span></button><button class="plain glass"><span class="l-en">Not now</span><span class="l-es">Ahora no</span></button></div>
+    <button class="linkish" onclick="location.hash='keep'"><span class="l-en">What we keep</span><span class="l-es">Qué guardamos</span></button>
+  </section>
+  <section id="keep" class="sheet glass-heavy" role="dialog" aria-labelledby="kp">
+    <button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button>
+    <h2 id="kp">What we keep</h2>
+    <div class="keeps">
+      <div><b>That you're signed in</b><span>So you don't sign in every time.</span></div>
+      <div><b>Your place in games</b><span>So a game starts where you left it.</span></div>
+      <div><b>Who sent you</b><span>So the maker who shared the link gets thanked.</span></div>
+      <div><b>How people use Ruken</b><span>Counts without your name, so we can fix what's broken.</span></div>
+    </div>
+    <p class="note">No ads. We never sell your data. You can change your answer any time on your You page, under Cookies.</p>
+    <button class="main solid"><span class="t-first">I agree</span><span class="t-again">I agree, let me sign in</span></button>
+    <button class="linkish">Read the whole Cookies page</button>
+  </section>
+  <section id="needcookies" class="sheet glass-heavy" role="dialog" aria-labelledby="nk">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="nk">Playing needs cookies</h2>
+    <p>To play, you sign in, and that saves a few small things in your browser. You said Not now before, so we're asking again.</p>
+    <button class="main solid">I agree, let me sign in</button>
+    <button class="linkish" onclick="location.hash='keep.again'">What we keep</button>
+    <p class="note">You can keep watching clips without them.</p>
+  </section>
 
   <section id="code" class="sheet glass-heavy" role="dialog" aria-labelledby="cd">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="cd">Type the code we texted you</h2>
     <p>We sent 6 numbers to +1 (555) 201-0142.</p>
-    <div class="boxes"><span>4</span><span>8</span><span>1</span><span>9</span><span class="cur"></span><span></span></div>
-    <p class="bad">That code doesn't match. Check the text and try again.</p>
+    <div class="boxes b4 pf"><span>4</span><span>8</span><span>1</span><span>9</span><span class="cur"></span><span></span></div>
+    <div class="boxes b6"><span>4</span><span>8</span><span>1</span><span>9</span><span>2</span><span>7</span></div>
+    <div class="boxes b0"><span class="cur"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="sbad e-wrong">That code doesn't match. Check the text and try again.</p>
+    <p class="sbad e-old">That code is too old. Tap Send it again for a new one.</p>
+    <p class="sbad e-many">Too many tries. Wait a little, then tap Send it again.</p>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
     <p class="good">We sent a new code. Use the newest text.</p>
-    <button class="main solid">Check the code</button>
-    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Send again in 0:30</button><button class="plain glass">Change my number</button></div>
+    <button class="main solid"><span class="t-go">Check the code</span><span class="t-busy"><span class="spin"></span>Checking</span></button>
+    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Send again in 30 seconds</button><button class="plain glass" onclick="location.hash='signup'">Change my number</button></div>
   </section>
 
   <section id="name" class="sheet glass-heavy" role="dialog" aria-labelledby="nm">
     <h2 id="nm">What should friends call you?</h2>
-    <label>Your name<span class="field">Dana</span></label>
-    <label>Your member address<span class="field addr"><span class="cc">ruken.io/@</span>dana</span></label>
-    <div class="sbad"><span class="e-taken">Someone already has @dana. Tap one of these, or type another:</span></div>
-    <div class="chips"><button>dana.plays</button><button>dana14</button><button>danagames</button></div>
-    <p class="note">Friends find you with this. You can change both later in Settings.</p>
-    <button class="main solid">Next</button>
+    <div class="row2">
+      <label>Your name<span class="field pf"><span class="v-full">Dana</span><span class="v-blank">Your name</span></span></label>
+      <label>Your member address<span class="field addr"><span class="cc">ruken.io/@</span><span class="v-full">dana</span><span class="v-blank">pick one</span><span class="v-bad">dana!!</span><span class="v-picked">dana.plays<i data-icon="check" class="okc"></i></span></span>
+        <span class="ferr e-taken">Someone already has @dana. Tap one of these, or type another:</span><span class="ferr e-badaddr">Use letters, numbers and dots only.</span></label>
+    </div>
+    <div class="chips"><button onclick="location.hash='name.picked'">dana.plays</button><button>danaplays</button><button>itsdana</button></div>
+    <p class="note">Friends find you with your member address. You can change both later on your You page.</p>
+    <p class="sbad e-failed">We couldn't save that. Try again.</p>
+    <button class="main solid"><span class="t-go">Next</span><span class="t-busy"><span class="spin"></span>Saving</span></button>
   </section>
 
   <section id="about" class="sheet glass-heavy" role="dialog" aria-labelledby="ab">
     <h2 id="ab">About you</h2>
-    <p>We filled this in from your phone number. Fix it if it's wrong.</p>
-    <div class="row2">
-      <label>Country<span class="field dd"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span><i data-icon="down"></i></span></label>
-      <label class="st2"><span class="us">State</span><span class="ca">Province</span><span class="field dd"><span class="us">Texas</span><span class="ca">Ontario</span><i data-icon="down"></i><span class="ddlist" role="listbox"><span class="srch"><i data-icon="search"></i>Find your state</span><button>Tennessee</button><button class="on">Texas<i data-icon="check"></i></button><button>Utah</button><button>Vermont</button><button>Virginia</button></span></span></label>
+    <p>We guessed where you live from your phone number. Fix it if it's wrong.</p>
+    <div class="row2 place">
+      <label>Country<span class="field dd cf"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span><i data-icon="down"></i>
+        <span class="ddlist dl-country" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button>Brazil</button><button>Canada</button><button class="shut">China<small>Not open yet</small></button><button>Mexico</button><button class="on">United States<i data-icon="check"></i></button></span></span></label>
+      <label class="st2"><span class="us">State</span><span class="ca">Province</span><span class="field dd"><span class="us">Texas</span><span class="ca">Ontario</span><i data-icon="down"></i>
+        <span class="ddlist dl-us" role="listbox"><span class="srch"><i data-icon="search"></i><span class="q0">Find your state</span><span class="q1">te</span><span class="q2">zz</span></span><button class="ny">Tennessee</button><button class="on">Texas<i data-icon="check"></i></button><button class="nt">Utah</button><button class="nt">Vermont</button><button class="nt">Virginia</button><span class="nofind">Nothing found. Check the spelling.</span></span>
+        <span class="ddlist dl-ca" role="listbox"><span class="srch"><i data-icon="search"></i>Find your province</span><button>Manitoba</button><button>New Brunswick</button><button>Nova Scotia</button><button class="on">Ontario<i data-icon="check"></i></button><button>Quebec</button></span></span></label>
     </div>
-    <div class="ro"><span>Birthday</span><b>March 14, 2009</b></div>
-    <p class="note">This helps games pick a server near you. Your birthday stays private.</p>
-    <button class="main solid">Done, take me to the games</button>
+    <div class="ro"><span>Your birthday</span><b><span class="v-teen">March 14, 2010</span><span class="v-adult">June 2, 1990</span></b></div>
+    <p class="note">This helps games run smoothly where you live. Your birthday stays private.</p>
+    <p class="sbad e-failed">We couldn't save that. Try again.</p>
+    <button class="main solid"><span class="t-go"><span class="v-teen">Next</span><span class="v-adult">Done, take me to the games</span></span><span class="t-busy"><span class="spin"></span>Saving</span></button>
   </section>
 
   <section id="parent" class="sheet glass-heavy" role="dialog" aria-labelledby="pa">
     <h2 id="pa">Ask a parent</h2>
     <p>You're under 18. Before Ruken learns which games you like, a parent says yes. We text them one link.</p>
-    <div class="row2"><label>Your parent's phone<span class="field"><span class="cc">+1</span>(555) 201-7731</span></label></div>
-    <button class="main solid">Text my parent</button>
+    <label>Your parent's phone<span class="field ph pf"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-7731</span><span class="v-blank">Your parent's phone number</span><span class="v-bad">(555) 201</span><span class="v-own">(555) 201-0142</span></span>
+      <span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span><span class="ferr e-own">That's your own number. Type your parent's phone number.</span></label>
+    <p class="sbad e-failed">We couldn't text that number. Check it and try again.</p>
+    <button class="main solid"><span class="t-go">Text my parent</span><span class="t-busy"><span class="spin"></span>Texting your parent</span></button>
     <button class="linkish">Skip for now</button>
-    <p class="note">You can still watch and play. Until a parent says yes, you see the same Fresh games as everyone.</p>
+    <p class="note">You can still watch and play. Until a parent says yes, you see the same Fresh games as everyone. You can ask later from your You page.</p>
   </section>
-
   <section id="parentsent" class="sheet glass-heavy" role="dialog" aria-labelledby="ps">
     <span class="big"><i data-icon="check"></i></span>
     <h2 id="ps" class="center">We texted your parent</h2>
-    <p class="center">When they tap yes, your feed starts learning what you like. We'll tell you in your inbox.</p>
+    <p class="center">We sent the link to +1 (555) 201-7731. When they tap yes, your feed starts learning what you like. We'll tell you in your inbox.</p>
+    <p class="good center">We sent it again.</p>
     <button class="main solid">Take me to the games</button>
+    <div class="two"><button class="plain glass">Send it again</button><button class="plain glass" onclick="location.hash='parent'">Change the number</button></div>
+  </section>
+  <section id="parentask" class="sheet glass-heavy mid" role="dialog" aria-labelledby="pq">
+    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
+    <span class="from"><b>Ruken</b> · the link we texted you</span>
+    <h2 id="pq"><span class="v-ask">Can Ruken learn which games Dana likes?</span><span class="v-gone">This link doesn't work anymore</span></h2>
+    <p class="v-ask">Dana is 16 and asked you. Ruken is a place to watch short game clips and play small games in the browser.</p>
+    <p class="v-gone">Dana may have sent you a newer link, deleted their account or turned 18. You can close this page.</p>
+    <div class="keeps v-ask">
+      <div><b>If you say yes</b><span>Ruken learns which games Dana likes and shows more like them.</span></div>
+      <div><b>If you say no</b><span>Dana can still watch and play. They see the same games as everyone.</span></div>
+    </div>
+    <p class="said">You said yes on December 5.</p>
+    <p class="sbad e-failed">That didn't go through. Check your connection, then try again.</p>
+    <div class="two v-choose"><button class="main solid pf"><span class="t-go">Yes, that's fine</span><span class="t-busy"><span class="spin"></span>Saving</span></button><button class="plain glass" onclick="location.hash='parentdone.nope'">No thanks</button></div>
+    <button class="main solid v-change">Change to no</button>
+    <p class="note v-ask">You can change your answer any time with this same link.</p>
+  </section>
+  <section id="parentdone" class="sheet glass-heavy mid" role="dialog" aria-labelledby="pd">
+    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
+    <span class="big"><i data-icon="check"></i></span>
+    <h2 id="pd" class="center"><span class="v-yes">Thanks, you said yes</span><span class="v-no">Thanks, you said no</span></h2>
+    <p class="center"><span class="v-yes">We told Dana. Their feed starts learning what they like.</span><span class="v-no">We told Dana. They can still watch and play, and see the same games as everyone.</span> You can close this page. To change your answer, open the same link again.</p>
   </section>
 
-  <section id="parentask" class="sheet glass-heavy" role="dialog" aria-labelledby="pq">
-<span class="from"><b>Ruken</b> · the link we texted you</span>
-<h2 id="pq">Dana asked you to say yes</h2>
-<p>Ruken is a place to watch short game clips and play small games in the browser. Dana is 16.</p>
-<div class="keeps">
-<div><b>If you say yes</b><span>Ruken learns which games Dana likes and shows more like them.</span></div>
-<div><b>If you say no</b><span>Dana can still watch and play. They see the same games as everyone.</span></div>
-</div>
-<div class="two"><button class="main solid">Yes, that's fine</button><button class="plain glass">No thanks</button></div>
-<p class="note">You can change your answer any time with this same link.</p>
-</section>
-<section id="parentdone" class="sheet glass-heavy" role="dialog" aria-labelledby="pd">
-<span class="big"><i data-icon="check"></i></span>
-<h2 id="pd" class="center">Thanks, you said yes</h2>
-<p class="center">We told Dana. You can close this page. To change your answer, open the same link again.</p>
-</section>
-<section id="parentask" class="sheet glass-heavy" role="dialog" aria-labelledby="pq">
-  <span class="from"><b>Ruken</b> · the link we texted you</span>
-  <h2 id="pq">Dana asked you to say yes</h2>
-  <p>Ruken is a place to watch short game clips and play small games in the browser. Dana is 16.</p>
-  <div class="keeps">
-    <div><b>If you say yes</b><span>Ruken learns which games Dana likes and shows more like them.</span></div>
-    <div><b>If you say no</b><span>Dana can still watch and play. They see the same games as everyone.</span></div>
-  </div>
-  <div class="two"><button class="main solid">Yes, that's fine</button><button class="plain glass">No thanks</button></div>
-  <p class="note">You can change your answer any time with this same link.</p>
-</section>
-<section id="parentdone" class="sheet glass-heavy" role="dialog" aria-labelledby="pd">
-  <span class="big"><i data-icon="check"></i></span>
-  <h2 id="pd" class="center">Thanks, you said yes</h2>
-  <p class="center">We told Dana. You can close this page. To change your answer, open the same link again.</p>
-</section>
-<section id="forgot" class="sheet glass-heavy" role="dialog" aria-labelledby="fg">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+  <section id="forgot" class="sheet glass-heavy" role="dialog" aria-labelledby="fg">
+    <button class="x" aria-label="Back to sign in" onclick="location.hash='signin'"><i data-icon="back"></i></button>
     <h2 id="fg">Forgot your password?</h2>
     <p>We'll text a code to your phone, then you pick a new password.</p>
-    <div class="row2"><label>Phone number<span class="field"><span class="cc">+1</span>(555) 201-0142</span></label></div>
-    <button class="main solid">Text me the code</button>
+    <label>Phone number<span class="field ph pf"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span></span>
+      <span class="ferr e-nophone">No account uses this number yet. Check it, or make an account.</span></label>
+    <p class="sbad e-many">You asked for a lot of codes. Wait a little, then try again.</p>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid s-normal" onclick="location.hash='newpw'"><span class="t-go">Text me the code</span><span class="t-busy"><span class="spin"></span>Texting you</span></button>
+    <button class="main solid s-nophone" onclick="location.hash='signup'">Make an account</button>
+    <button class="linkish" onclick="location.hash='signin'">Back to sign in</button>
   </section>
-
   <section id="newpw" class="sheet glass-heavy" role="dialog" aria-labelledby="np">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="np">Pick a new password</h2>
-    <div class="row2">
-      <label>Code from the text<span class="field">481 926</span></label>
-      <label>New password<span class="field empty">At least 8 characters</span></label>
-    </div>
-    <button class="main solid">Save and sign in</button>
+    <p>We sent 6 numbers to +1 (555) 201-0142. Type them here.</p>
+    <div class="boxes b6"><span>4</span><span>8</span><span>1</span><span>9</span><span>2</span><span>6</span></div>
+    <div class="boxes b0"><span class="cur"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="sbad e-wrong">That code doesn't match. Check the text and try again.</p>
+    <p class="sbad e-old">That code is too old. Tap Send it again for a new one.</p>
+    <p class="good">We sent a new code. Use the newest text.</p>
+    <label>New password<span class="field pw pf"><span class="v-blank">At least 8 characters</span><span class="v-short">•••••</span><span class="v-typed">••••••••••</span></span>
+      <span class="ferr e-short">Your password needs at least 8 characters.</span></label>
+    <button class="main solid"><span class="t-go">Save and sign in</span><span class="t-busy"><span class="spin"></span>Saving</span></button>
+    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Send again in 30 seconds</button><button class="plain glass" onclick="location.hash='forgot'">Change my number</button></div>
   </section>
 
   <section id="nocountry" class="sheet glass-heavy" role="dialog" aria-labelledby="nc">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="nc">Ruken isn't open in your country yet</h2>
-    <p>We can't make accounts there for now, so you can't play yet. You can still watch every clip.</p>
-    <button class="main solid">Back to the clips</button>
+    <span class="big v-told"><i data-icon="check"></i></span>
+    <h2 id="nc"><span class="v-ask">Ruken isn't open in your country yet</span><span class="v-told">We'll tell you</span></h2>
+    <p><span class="v-ask">We can't make accounts there for now, so you can't play yet. You can still watch every clip.</span><span class="v-told">We'll text +1 (555) 201-0142 once when Ruken opens in your country. Until then, you can still watch every clip.</span></p>
+    <button class="main solid v-ask" onclick="location.hash='nocountry.told'">Tell me when</button>
+    <button class="plain glass">Back to the clips</button>
+    <button class="linkish v-ask" onclick="location.hash='signup'">Wrong number? Change it</button>
   </section>
-
   <section id="young" class="sheet glass-heavy" role="dialog" aria-labelledby="yg">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="yg">You need to be 13 to make an account</h2>
-    <p>Sorry, Ruken accounts are for people 13 and older. You can still watch the clips.</p>
+    <p>Sorry, Ruken accounts are for people 13 and older. You can still watch every clip.</p>
     <button class="main solid">Back to the clips</button>
   </section>
-
   <section id="lang" class="sheet glass-heavy" role="dialog" aria-labelledby="lg">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="lg">Language</h2>
-    <span class="field empty"><i data-icon="search"></i>Find a language</span>
+    <h2 id="lg"><i data-icon="globe"></i><span class="l-en">Language</span><span class="l-es">Idioma</span></h2>
+    <span class="field srchf"><i data-icon="search"></i><span class="q0">Find a language</span><span class="q1">po</span><span class="q2">klingon</span></span>
     <div class="langs">
-      <button class="on">English<i data-icon="check"></i></button>
-      <button>Español<small>Spanish</small></button>
-      <button>Português<small>Portuguese</small></button>
+      <button class="en">English<i data-icon="check"></i></button>
+      <button class="es">Español<small>Spanish</small><i data-icon="check"></i></button>
+      <button class="pt">Português<small>Portuguese</small></button>
       <button>Français<small>French</small></button>
       <button>Deutsch<small>German</small></button>
       <button>日本語<small>Japanese</small></button>
+      <button>Italiano<small>Italian</small></button>
+      <button>Bahasa Indonesia<small>Indonesian</small></button>
+      <button>Tiếng Việt<small>Vietnamese</small></button>
+      <button>Türkçe<small>Turkish</small></button>
+      <button>Polski<small>Polish</small></button>
+      <button>Filipino<small>Filipino</small></button>
+      <button>한국어<small>Korean</small></button>
+      <button>العربية<small>Arabic</small></button>
+      <button>हिन्दी<small>Hindi</small></button>
+      <button>Nederlands<small>Dutch</small></button>
+      <button>Kiswahili<small>Swahili</small></button>
+      <button>ไทย<small>Thai</small></button>
+      <span class="nofind">We don't have that language yet. You can keep using English.</span>
     </div>
   </section>
 
-  <section id="offline" class="glass-heavy" role="status">
+  <section id="offline" class="solidcard" role="status">
     <h2>No connection</h2>
     <p class="caption">You've seen the clips we had. Check your Wi-Fi or data, then try again.</p>
-    <button class="main solid">Try again</button>
+    <p class="sbad e-still">Still no connection.</p>
+    <button class="main solid pf"><span class="t-go">Try again</span><span class="t-busy"><span class="spin"></span>Trying</span></button>
   </section>
 
+  <div class="osk" aria-hidden="true"><span>The phone's own keyboard</span></div>
   <div class="padkeys" aria-label="Keyboard for a gamepad">
-    <div class="r"><button>1</button><button>2</button><button>3</button><button>4</button><button class="on">5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div>
-    <div class="r"><button class="w">⌫ Delete</button><button class="w">+ Country</button><button class="w ok" style="grid-column: span 4">Done</button></div>
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-num">
+      <div class="r"><button>1</button><button>2</button><button>3</button><button>4</button><button class="on">5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div>
+      <div class="r"><button class="w">⌫ Delete</button><button class="w">+ Country</button><button class="w ok" style="grid-column: span 4">Done</button></div>
+    </div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button class="on">d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">⇧ Capitals</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button>m</button><button class="w2">⌫ Delete</button></div>
+      <div class="r"><button class="w2">123 Numbers</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
   </div>
 </main>
 <script>const v = () => { document.body.className = (location.hash || '#signin').slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
+<script>
+/* Gamepad on every sheet (owner 19:41 UTC): ring on the first thing to choose, hints by place, never letters. */
+document.querySelectorAll('.sheet, #offline').forEach(sh => {
+  if (sh.querySelector('.padbar')) return;
+  let f = sh.querySelector('.pf') || sh.querySelector('.main') || sh.querySelector('.langs button');
+  if (f && !f.classList.contains('pf')) f.classList.add('pf');
+  const fld = f && (f.classList.contains('field') || f.classList.contains('boxes'));
+  const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<span><kbd class="fb s"></kbd>' + (fld ? 'Type' : 'Choose') + '</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span>';
+  sh.appendChild(d);
+});
+</script>
 <script src="shared.js"></script>
 </body>
 </html>
