@@ -171,6 +171,35 @@ describe('pull requests', () => {
     expect(refused(create('--draft', GOOD_BODY, 3))).toBe(true);
     expect(refused(create('--draft', GOOD_BODY, 2))).toBe(false);
   });
+  test('gh api POST pulls opens a pull request under the same checks as gh pr create', () => {
+    const list = (open: number) => ({ 'pr list': Array.from({ length: open }, (_, n) => ({ number: n })) });
+    const post = (fields: string, body = GOOD_BODY, open = 0) =>
+      bash(`gh api -X POST repos/o/r/pulls -f title=T -f head=feature -f base=main ${fields} -F body=@- <<'EOF'\n${body}\nEOF`, list(open));
+    expect(refused(post('-F draft=true'))).toBe(false);
+    expect(refused(post(''))).toBe(true); // not a draft
+    expect(refused(post('-f draft=true'))).toBe(true); // a string, not a draft to GitHub
+    expect(refused(post('-F draft=true', GOOD_BODY.replace('## Reaches', '## Notes')))).toBe(true);
+    expect(refused(post('-F draft=true', `${GOOD_BODY}\n🤖 Generated with Claude Code`))).toBe(true);
+    expect(refused(post('-F draft=true', GOOD_BODY, 3))).toBe(true);
+    write('body.md', GOOD_BODY);
+    expect(refused(bash('gh api repos/{owner}/{repo}/pulls -f title=T -f head=feature -f base=main -F draft=true -F body=@body.md', list(0)))).toBe(false);
+    expect(refused(bash(`gh api repos/o/r/pulls -f title=T -f head=feature -f base=main -F draft=true -f body='${GOOD_BODY}'`, list(0)))).toBe(false);
+    expect(refused(bash('gh api repos/o/r/pulls -f title=T -f head=feature -f base=main -F draft=true', list(0)))).toBe(true); // no body
+    expect(refused(bash('gh api repos/o/r/pulls -f head=feature -F draft=true -f body="$BODY"', list(0)))).toBe(true); // unreadable body
+    const json = (o: object) => bash(`gh api -X POST repos/o/r/pulls --input - <<'EOF'\n${JSON.stringify(o)}\nEOF`, list(0));
+    expect(refused(json({ title: 'T', head: 'feature', base: 'main', draft: true, body: GOOD_BODY }))).toBe(false);
+    expect(refused(json({ title: 'T', head: 'feature', base: 'main', body: GOOD_BODY }))).toBe(true);
+    // Nothing GitHub would read beside the body and draft flag the hooks checked (review of 179cddf, finding 1).
+    expect(refused(post('-F draft=true -F issue=5'))).toBe(true);
+    expect(refused(json({ head: 'feature', base: 'main', draft: true, body: GOOD_BODY, issue: 5 }))).toBe(true);
+    write('good.json', JSON.stringify({ title: 'T', head: 'feature', base: 'main', draft: true, body: GOOD_BODY }));
+    expect(refused(bash('gh api repos/o/r/pulls --input good.json', list(0)))).toBe(false);
+    expect(refused(bash('gh api repos/o/r/pulls --input good.json -F draft=false -f body=evil', list(0)))).toBe(true);
+    expect(refused(bash(`gh api 'repos/o/r/pulls?draft=false&body=evil' -f title=T -f head=feature -f base=main -F draft=true -F body=@body.md`, list(0)))).toBe(true);
+    // Other writes to pull requests still go through gh pr.
+    expect(refused(bash('gh api -X PATCH repos/o/r/pulls/5 -f body=x'))).toBe(true);
+    expect(refused(bash('gh api -X POST repos/o/r/git/refs -f ref=refs/heads/x -f sha=abc'))).toBe(true);
+  });
   test('mergeMethod: a merge commit, never a squash, and no merging around gh pr', () => {
     expect(refused(bash('gh pr merge 5 --squash'))).toBe(true);
     expect(refused(bash('gh api -X PUT repos/o/r/pulls/5/merge'))).toBe(true);
