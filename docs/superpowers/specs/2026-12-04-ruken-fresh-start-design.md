@@ -55,6 +55,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-04 22:00 UTC, owner (card): **keep the learned feed.** The private ranking worker (`ruken-private`, which learns what each person likes and is called by the app over a Cloudflare service binding) carries over. 2026-12-04 22:00 UTC, owner: "ruken private can stay unarchived". The worker stays in RukenPrivate, which stays open; only its type check moves from cloning RukenApp to cloning the new app repo. **Only RukenApp is archived at launch.**
 - 2026-12-04 21:56 UTC, owner: "we can port our game submission, that was perfect". **The maker submission flow is a port, not a redesign.** The old app's `/make` screens (new game, its questions, check, agreement, play-test, take off, throw away, GitHub connect) and their code (`src/routes/make/`, `src/features/make/`, `src/features/games/`) are copied over and kept working as they are, restyled only where the glass look needs it. Anything it leans on that is outside the first version (for example playtesters) is left out, not rebuilt. The offline question is added to it.
 
+- 2026-12-05 07:47 UTC, owner: "Let's bring back our v1 plan to build everything we said we would, our issue was we didn't mockup beforehand." **Every feature Ruken V1 approved comes back into this plan** (`docs/superpowers/specs/2026-12-05-v1-features-back.md` lists each one, where it now sits in section 12, and whether it has a mockup). Where V1 and a newer owner decision in this spec differ, the newer decision stands. **No feature is built before its screens are mocked up and the owner has looked at them**, one mockup page per topic. This widens "Not in the first release" above: payouts, the store (DLC and subscriptions), the admin portal, texts, the help chat and the apps now come before the public launch, as in V1; ruken.io still switches to the new app after slice 5 (22:01 UTC).
 ## 2. Who it is for and what success looks like
 - 2026-12-04 22:33 UTC, owner: "remember our reference is Linktree, Instagram Reels, and Xbox Game Pass, we should borrow from there whenever possible; if they do it, we do it how they do it". **Reference rule:** the maker page follows Linktree, the feed follows Instagram Reels, and playing and the gamepad follow Xbox Game Pass. Where one of them already does something we need, we copy how they do it, and each mockup and component says which reference it follows.
 - Players: anyone with a phone, tablet or computer who wants to swipe game clips and jump into a game. Makers: web game makers who post clips and need somewhere good to send people.
@@ -187,6 +188,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Clip grown into the game, with its glass bar
 - [ ] Maker page, You page, sign-in and sign-up (with birth date), the offline note, the Share sheet with friends' faces, the taste sheet, the consent notice
 - [ ] Done when: 2 to 3 directions for the feed at tablet portrait; then each screen at all four layouts in the picked direction; the owner's pick for each screen is written into section 3 of this spec
+- [ ] Every V1 feature mocked up before its slice is built, one mockup page per topic (owner, 2026-12-05 07:47 UTC): the 13 topics in `docs/superpowers/specs/2026-12-05-v1-features-back.md`, each listing what is drawn and what still needs drawing
 
 **Component library (task 3, before any feature is built)**
 2026-12-04 22:30 UTC, owner: "Build the component library before developing as well, we need to have much more consistency next iteration".
@@ -210,6 +212,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Rollback written down: `wrangler rollback` for code; Neon restore for data (restore window of the plan checked)
 
 **Slice 2: Feed** (watching, signed out)
+- [ ] First-open hints ("Swipe up for the next game", "Tap for sound"), as V1; up to 5 upright and 5 wide clips per game, taking turns
 - [ ] Feed page state machine and stable item ids; Fresh tab
 - [ ] Ranker port: private strategy over `PRIVATE`, public fallback
 - [ ] Clip player: MP4 size picker (Auto), muted until one tap, playback state machine
@@ -220,6 +223,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Search
 
 **Slice 3: Accounts and play**
+- [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games come off Ruken; the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
 - [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
 - [ ] Cookie consent notice and gating (ported)
 - [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; glass bar (leave, maker, back to swiping)
@@ -231,6 +235,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Parent's yes by texted link for under-18s' learned feed
 
 **Slice 4: Makers**
+- [ ] As V1: the new questions (about, genre, tags, languages, players, servers, good to know, 3 to 10 screenshots, up to 5 clips of each shape at 15 to 60 seconds, All Ages, 13+, 16+ or 18+); a new maker's three steps; the page editor one question at a time with social icons and Wada themes; Sent back, Accepted and the acceptance rate; decision day with weekly seats; a live game's rooms and changes held for review; a maker's numbers and the played-this-week switch; test videos; the CLI and `npx ruken mcp` doing everything the browser does; Report this page
 - [ ] Submission flow ported (new game, questions, check, agreement, take off, throw away, GitHub connect, and the maker page editor `/make/page` with links and take-down), restyled in glass
 - [ ] The "plays offline?" question, plus the file scan flagged to staff; file list with sizes stored
 - [ ] Staff review before a game goes live (ported), and Report a game
@@ -239,19 +244,54 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] You page: My games for makers
 
 **Slice 5: Actions, Followed, sends, Your turn**
+- [ ] As V1: follow a game; Your games (Continue, recently played, hours, what you own, your wishlist); Your feed (`/me/feed`); Report on reviews, replies and talks
 - [ ] Commands with ids: Like, Save, Repost, Share, More or less like this
 - [ ] Follow a maker; Followed tab
 - [ ] Send a game to a friend; Your turn tab, with Remove confirmed by the server
 - [ ] Sideways swipe between tabs; equal-size top bar items
 - [ ] You page: saved, liked and sent games
 
-**Slice 6: Launch**
+**Slice 6: ruken.io switch** (was Launch; the public launch is slice 12)
+- [ ] As V1: the About page for players and makers, and How the feed works
 - [ ] About, Terms, Privacy, Cookies and Help ported in glass
 - [ ] Every journey passes on all four layouts, Chromium and Safari, with no flakes
 - [ ] ruken.io switches to the new app; the CLI works again
 - [ ] RukenApp archived (its open PRs #508 and #512 to #517 are left unmerged; archiving freezes them)
 
-**After launch (in order, not yet designed):** video quality setting, offline play, membership and payments, payouts, playtests.
+**Slice 7: People** (V1 apps spec, Player pages and Friends)
+- [ ] A player's own page like a maker's (photo, banner, links, sections they arrange); under-18 pages friends only
+- [ ] What friends are playing, played and earned, each switchable
+- [ ] Block, mute and restrict, and the People list; Report on every person and page
+- [ ] Settings: People, Video quality (V1 video quality spec)
+
+**Slice 8: Staff** (V1 main design 5.5, roadmap slice 4, AI review)
+- [ ] Admin portal: staff sign-in with an authenticator app, staff roles, at least two superadmins, every staff action recorded
+- [ ] Review queue on screens; AI plays each game and says yes or no; staff see appeals
+- [ ] Reports queue; take down a game or page, suspend an account, remove a review, each with a reason sent to the maker
+- [ ] Photos, banners and links checked automatically before anyone sees them
+
+**Slice 9: Store** (V1 makers' sales; owner, 2026-12-05 07:47 UTC: "we have dlc and subscriptions")
+- [ ] The store on the game page: DLC, and subscriptions (in V1, a season pass bought once, never renewing)
+- [ ] The buy card from the game page, from Extras while playing, or opened by the game; back in the game with it unlocked
+- [ ] Making an extra on one short form; staff check it, playing to see it unlocks
+- [ ] Ruken hooks: achievements, stats, anonymous player analytics for makers, and the buy card request, from one script
+- [ ] Cancel and join again; refunds for extras bought in the 14 days before a game comes off
+
+**Slice 10: Maker money** (V1 roadmap slice 5, money model)
+- [ ] Splits: who shares a game's money and in what shares
+- [ ] The ledger, the members' pool by play time, monthly statements
+- [ ] Connect your bank, what you're owed, payouts through Stripe Connect ($25 minimum), the staff money screens with a second person
+- [ ] The public split page and questions about a line
+
+**Slice 11: Texts, help and apps** (V1 texts not email, help chat, apps spec)
+- [ ] Every notice by text with one link at most, STOP honoured; notices a person turns on (new DLC, playtest invite, membership renews)
+- [ ] The help chat by text and on Help: Claude Haiku answers, a person takes over
+- [ ] Phone apps (Capacitor) and computer apps (Tauri) from the same screens; App Store, Google Play and Ruken's own download; buying through each store, 10% higher where a store takes a cut; restore purchases; push; links that open in the app; feature switches
+
+**Slice 12: Public launch** (V1: launch waits for the phone carriers and the app stores)
+- [ ] Wishlisters told the game is out; playtests end; every V1 feature above live and checked
+
+**After public launch (in order, not yet designed):** sign in with Google (and Apple with it), the Mac App Store, Microsoft Store and Linux stores, leaderboards, A/B tests (all V1); offline play; a real membership price, free-play codes and bringing a member (V2 keeps membership at $0, 00:10 UTC). **Not yet placed (V1, the owner's):** six languages; a person checking the AI wherever Ruken uses it.
 
 ## Lessons carried from the first build
 - Safari phone stall (Linux WebKit, 2026-12-04): a streamed clip's first seek into its first piece never finished, or the first piece was never taken in. Chromium never showed it. Answer here: MP4 with no start gap, and Safari tests on Mac.
