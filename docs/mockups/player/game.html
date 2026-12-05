@@ -381,7 +381,7 @@
   @media (max-width: 600px) and (orientation: portrait) { .thumbs .kind { left: 4px; bottom: 4px; height: 20px; padding: 0 5px; font-size: .72rem; } .hero .nowkind { left: 70px; bottom: 20px; font-size: .8rem; height: 26px; } }
   @media (max-height: 500px) and (orientation: landscape) { .hero .nowkind { left: 66px; bottom: 18px; font-size: .8rem; height: 26px; } }
 
-  /* Store (owner, 07:47 UTC): the maker's add-ons and a monthly club, on the game's own colours. #store, #buy, #bought */
+  /* Store (owner, 07:47 UTC): the maker's add-ons and a season pass (V1: bought once, never renews), on the game's own colours. #store, #buy, #bought */
   .t-store { grid-area: store; }
   .t-store .sh { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } .t-store .sh small { font: 400 .95rem/1 var(--font-text); color: var(--pg-soft); }
   .art { position: relative; display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 9; } .art .clip { position: absolute; inset: 0; display: block !important; }
@@ -397,7 +397,7 @@
   .have { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; font: 600 .98rem/1 var(--font-text); color: var(--pg-accent); } .have .icon { width: 18px; height: 18px; }
   .more-store { min-height: 52px; border-radius: 18px; background: var(--pg-inner); font: 600 1.05rem/1 var(--font-text); color: var(--pg-text); }
   .clubbig { display: grid; gap: 12px; } .clubbig .art { aspect-ratio: 21 / 9; border-radius: 18px; } .clubbig h2 { font: 400 2rem/1.1 var(--pg-font); }
-  .clubbig ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .clubbig li { display: flex; align-items: center; gap: 10px; font: 400 1.08rem/1.3 var(--font-text); } .clubbig li .icon { width: 20px; height: 20px; color: var(--pg-accent); }
+  .clubbig ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .clubbig li { display: flex; align-items: center; gap: 10px; font: 400 1.08rem/1.3 var(--font-text); } .clubbig li .icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--pg-accent); }
   .clubbig .fine, .sub > .fine { font: 400 .95rem/1.4 var(--font-text); color: var(--pg-soft); text-align: center; }
   .sub > .fine { color: var(--pg-ink-soft); }
   .dlclist .dlc { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 16px; align-items: center; }
@@ -500,7 +500,7 @@
     </section>
     <section class="t t-store box">
       <div class="sh"><h2>Store</h2><small>Extras from Pixel Fern</small></div>
-      <div class="club"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><span class="kicker">Every month</span><b>Moss Club</b><small>A new level each month and a frog hat. Stop any time.</small></div><button class="buy solid">$1.99 a month</button></div>
+      <div class="club"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><span class="kicker">Season pass</span><b>Moss Pass</b><small>Every level Pixel Fern adds this season, and a frog hat. Pay once.</small></div><button class="buy solid">$4.99</button></div>
       <div class="dlcs">
         <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Frog Island</b><small>8 new levels</small><button class="buy">$2.99</button></article>
         <article class="dlc own"><span class="art"><div class="clip" data-scene="moss"></div></span><b>Night Mode</b><small>Every level after dark</small><span class="have"><i data-icon="check"></i>You have this</span></article>
@@ -611,9 +611,9 @@
   <section class="sub" id="store" aria-label="Store">
     <div class="hd"><small>Moss Runner</small><h1>Store</h1></div>
     <div class="t clubbig"><span class="art"><div class="clip" data-scene="moss"></div></span>
-      <span class="kicker">Every month</span><h2>Moss Club</h2>
-      <ul><li><i data-icon="check"></i>A new level every month</li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
-      <button class="main solid">Join Moss Club · $1.99 a month</button><small class="fine">Stop any time in You. You keep what you've played.</small></div>
+      <span class="kicker">Season pass</span><h2>Moss Pass</h2>
+      <ul><li><i data-icon="check"></i>4 new levels this season, as Pixel Fern makes them</li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
+      <button class="main solid">Get Moss Pass · $4.99</button><small class="fine">Pay once. It never renews, and it's yours to keep.</small></div>
     <span class="count">Add-ons</span>
     <div class="t dlclist">
       <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy solid">$2.99</button></article>
