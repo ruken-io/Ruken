@@ -36,7 +36,6 @@
   body.again .f1 { display: none; } body.again .f2 { display: inline; } body.fail .back { display: none; }
   .appfail .main { width: 100%; min-height: 64px; border-radius: var(--radius-button); font: 600 1.25rem/1 var(--font-text); margin-top: 8px; }
   .back { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; }
-  .l-game .padbar.inl { position: absolute !important; left: 50%; top: auto !important; bottom: 16px; transform: translateX(-50%) !important; background: rgb(8 30 27 / .86) !important; }
   .failcard .main { width: 100%; min-height: 64px; border-radius: var(--radius-button); font: 600 1.25rem/1 var(--font-text); margin-top: 8px; }
   .failcard .linkish { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); }
   @media (max-height: 500px) and (orientation: landscape) {
@@ -50,7 +49,6 @@
   @media (max-width: 600px) and (orientation: portrait) { :is(.appfail, .failcard) .main { min-height: 60px; font-size: 1.2rem; } }
   @media (max-height: 500px) and (orientation: landscape) {
     :is(.appfail, .failcard) .main { min-height: 52px; font-size: 1.1rem; }
-    body.pad .l-game { padding-bottom: 52px; } .l-game .padbar.inl { bottom: 10px; }
   }
   /* "Tell the maker about it" sends in one tap: the game, the phone and what went wrong go with it (owner 21:06 UTC 12-05). */
   .toldcard { display: none; } body.told .failcard { display: none !important; } body.fail.told .l-game .toldcard { display: grid; }
@@ -58,6 +56,27 @@
   .toldcard p { text-wrap: balance; } .toldcard .main { width: 100%; min-height: 68px; border-radius: var(--radius-button); font: 600 1.35rem/1 var(--font-text); margin-top: 8px; }
   @media (max-width: 600px) and (orientation: portrait) { .toldcard .main { min-height: 60px; font-size: 1.2rem; } }
   @media (max-height: 500px) and (orientation: landscape) { .toldcard .main { min-height: 52px; font-size: 1.1rem; } .toldcard .tick { width: 44px; height: 44px; } .toldcard h1 { font-size: 1.7rem; } }
+  /* Consistency pass (owner 21:47 UTC 12-05): these cards follow the sheets' card rule. One width, 44px corners, the
+     sheets' padding, title and text sizes, left-aligned; a tick sits in the top row; gamepad hints are the last line. */
+  .screen { background: var(--felt); }
+  .card { width: min(560px, 100vw - 32px); border-radius: 44px; padding: 28px 32px; gap: 16px; justify-items: stretch; text-align: left; }
+  .card h1 { font: 400 2rem/1.1 var(--font-display); } .card p { font: 400 1.1rem/1.5 var(--font-text); color: #e9f2ee; }
+  .failcard { padding-bottom: 28px; } .appfail { background: var(--felt-raised); padding: 28px 32px; } .card .bar { margin-top: 0; }
+  .card :is(.main, .linkish) { width: 100%; margin-top: 0; }
+  .card .hd { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; min-height: var(--row, 52px); }
+  .card .hd h1 { align-self: center; } .card { --row: 52px; }
+  .toldcard .tick { width: var(--row); height: var(--row); border-radius: 50%; } .toldcard .tick .icon { width: 60%; height: 60%; }
+  .toldcard h1 { font-size: inherit; } .toldcard .hd h1 { font: 400 2rem/1.1 var(--font-display); }
+  body.pad .card .padbar.inl { margin: 0 auto; } .card p, .toldcard p { text-wrap: pretty; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .card { --row: 44px; padding: 22px 18px; gap: 12px; } .appfail { padding: 22px 18px; } .failcard { padding-bottom: 22px; }
+    .card h1, .toldcard .hd h1 { font-size: 1.6rem; } .card p { font-size: 1rem; }
+    .back { width: 44px; height: 44px; top: 12px; left: 12px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .card { --row: 44px; width: min(640px, 100vw - 24px); padding: 16px 22px; gap: 10px; } .appfail { padding: 16px 22px; } .failcard { padding-bottom: 16px; }
+    .card h1, .toldcard .hd h1 { font-size: 1.4rem; } .card p { font-size: .95rem; }
+  }
 </style>
 </head>
 <body>
@@ -78,7 +97,7 @@
       <h1>Moss Runner</h1>
       <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</div>
       <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i></i></div>
-      <p>Getting it ready…</p>
+      <p>Getting it ready</p>
     </div>
     <button class="back round glass" aria-label="Back"><i data-icon="back"></i></button>
     <div class="card failcard">
@@ -86,14 +105,14 @@
       <p><span class="f1">Check your Wi-Fi or data, then try again.</span><span class="f2">It might be the game, not you. We can tell the maker.</span></p>
       <button class="main solid pf"><span class="f1">Try again</span><span class="f2">Go back</span></button>
       <button class="linkish" onclick="location.hash='game.fail.again.told'"><span class="f1">Go back</span><span class="f2">Tell the maker about it</span></button>
+      <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div>
     </div>
     <div class="card toldcard">
-      <span class="tick"><i data-icon="check"></i></span>
-      <h1>Thanks, we told Pixel Fern</h1>
+      <div class="hd"><span class="tick"><i data-icon="check"></i></span><h1>Thanks, we told Pixel Fern</h1></div>
       <p>We sent what went wrong, so you don't have to type anything. We'll tell you in your inbox when it's fixed.</p>
       <button class="main solid pf">Go back</button>
+      <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span></div>
     </div>
-    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div>
   </section>
 </main>
 <script>const v = () => { document.body.className = (location.hash || "#app").slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
