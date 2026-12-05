@@ -139,3 +139,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:28 UTC (card): a GitHub push sends a new version by itself only if the studio turns that on.
 - 2026-12-05 17:28 UTC (card): makers hear urgent things (reports, checks, OKs needed) on their phone right away, everything else in a daily email.
 - 2026-12-05 17:29 UTC: Ruken speaks every main language of the countries both Coinflow (cards or crypto) and our texts support.
+- 2026-12-05 17:30 UTC: the launch list is mostly suggestions, but the few things that are needed must be clearly marked as needed.

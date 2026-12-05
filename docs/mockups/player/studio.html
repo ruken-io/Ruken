@@ -393,6 +393,7 @@
   .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
   #s-inbox .ibempty { display: none; } body.inboxempty #s-inbox .ibempty { display: grid; } body.inboxempty #s-inbox .card { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { .ib { grid-template-columns: 44px minmax(0, 1fr); } .ib .plain { grid-column: 2; grid-row: auto; justify-self: start; } .ib .when { grid-column: 2; grid-row: auto; } }
+  .launch .lh2 { margin-top: 10px; }
   .launch .lnote { color: var(--sage); font: 400 .95rem/1.35 var(--font-text); }
   /* Undo from History (owner card 17:23 UTC). */
   .hbtns { display: flex; gap: 8px; align-items: center; } .hundo { min-height: 44px; padding: 0 14px; background: var(--felt); }
@@ -616,13 +617,16 @@
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
       <div class="txt"><span class="state live on1">Live</span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1">Players can find it on Ruken.</span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p><button class="main solid on1"><i data-icon="play"></i>See it on Ruken</button><button class="main solid off1">Put it back on Ruken</button></div>
     </div>
-    <div class="card launch"><div class="row2"><h2>Good ideas before 30 January</h2><span class="state wait">Coming soon</span></div>
-      <p class="ok"><i data-icon="check"></i><span>Clips, page and release time</span></p>
-      <p class="ok"><i data-icon="check"></i><span>Store: Moss Pass ready</span></p>
+    <div class="card launch"><div class="row2"><h2>Needed before 30 January</h2><span class="state wait">Coming soon</span></div>
+      <p class="ok"><i data-icon="check"></i><span>Clips and page checked by us</span></p>
+      <p class="ok"><i data-icon="check"></i><span>Release day and time picked</span></p>
+      <p><i data-icon="next"></i><span>Moss Pass checked by us (only because you sell it)</span></p>
+      <small class="lnote">Moss Runner comes out on time once these 3 are done. If one isn't, the release waits until it is.</small>
+      <h2 class="lh2">Good ideas</h2>
       <p><i data-icon="next"></i><span>Try it on a phone with your preview link</span></p>
       <p><i data-icon="next"></i><span>Playtest with at least 5 people</span></p>
-      <p><i data-icon="next"></i><span>Translate the page into Spanish</span></p>
-      <small class="lnote">You don't have to do these. Moss Runner comes out on time either way.</small></div>
+      <p><i data-icon="next"></i><span>Check the Spanish words our AI wrote</span></p>
+      <small class="lnote">You don't have to do these.</small></div>
     <div class="rooms">
       <button class="room"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button>
