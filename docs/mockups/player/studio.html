@@ -12,7 +12,7 @@
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
      #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
-     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history #help #notify #live.prelaunch #sentback.appealp #q-age.iarc; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -378,9 +378,21 @@
   body.rollq .tdim, body.appealp .tdim { display: block; } body.rollq #rollq, body.appealp #appealp { display: flex; } body.rollback .toast { display: flex; }
   .launch { display: none; gap: 10px; } body.prelaunch .launch { display: grid; } .launch p { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; font: 400 1.02rem/1.35 var(--font-text); } .launch p .icon { width: 20px; height: 20px; color: var(--pay-light); } .launch p.ok { color: var(--sage); } .launch p.ok .icon { color: #a8eab3; }
   .trybtn { justify-self: stretch; } .mcheck { align-items: center; } .mcheck .link { display: inline; min-height: 0; }
-  .engine .link { display: inline; min-height: 0; } .iarc { justify-self: start; } .iarcbox { display: none; } body.iarc .iarcbox { display: grid; } body.iarc #s-q-age .fgroup, body.iarc #s-q-age .agecard, body.iarc #s-q-age > .col > .field { display: none; }
+  .engine .link { display: inline; min-height: 0; }
   .ok2 { display: flex; gap: 10px; align-items: center; color: #a8eab3; font: 600 1.02rem/1.35 var(--font-text); } .ok2 .icon { width: 22px; height: 22px; }
   @media (max-width: 600px) and (orientation: portrait) { .ver { grid-template-columns: 1fr; } .ver .plain, .ver .state { justify-self: start; } .hist { grid-template-columns: 44px minmax(0, 1fr); } .hist .link { grid-column: 2; justify-self: start; } }
+
+  /* Studio inbox (owner 17:22 UTC: Your turn is only for people as players; studios get their own place). */
+  .inboxbtn { position: relative; width: 52px; height: 52px; background: var(--felt-raised); } .inboxbtn .dot { position: absolute; top: -4px; right: -4px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--pay-light); color: var(--felt-deep); font: 700 .85rem/24px var(--font-display); text-align: center; corner-shape: round !important; }
+  body.inbox #s-inbox, body.inboxempty #s-inbox { display: block; }
+  .ib { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; text-align: left; width: 100%; }
+  .ib + .ib { border-top: 1px solid rgb(255 255 255 / .1); }
+  .ib .ri, .ib .avatar { grid-row: 1 / span 2; width: 44px; height: 44px; } .ib .avatar { border-radius: 50%; corner-shape: round !important; }
+  .ib b { font: 600 1.1rem/1.3 var(--font-text); } .ib small { grid-column: 2; color: var(--sage); font: 400 .98rem/1.3 var(--font-text); }
+  .ib .plain, .ib .when { grid-column: 3; grid-row: 1 / span 2; } .ib .when { color: var(--sage); font: 400 .95rem/1 var(--font-display); } .ib .plain { background: var(--felt); min-height: 48px; }
+  .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
+  #s-inbox .ibempty { display: none; } body.inboxempty #s-inbox .ibempty { display: grid; } body.inboxempty #s-inbox .card { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .ib { grid-template-columns: 44px minmax(0, 1fr); } .ib .plain { grid-column: 2; grid-row: auto; justify-self: start; } .ib .when { grid-column: 2; grid-row: auto; } }
 </style>
 </head>
 <body class="games">
@@ -388,7 +400,7 @@
 
 <!-- Your games -->
 <section class="scr" id="s-games">
-  <header class="top"><button class="round" aria-label="Back to You"><i data-icon="back"></i></button><button class="switcher"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<i data-icon="down"></i></button></header>
+  <header class="top"><button class="round" aria-label="Back to You"><i data-icon="back"></i></button><button class="switcher"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<i data-icon="down"></i></button><button class="round inboxbtn" aria-label="Studio inbox, 3 new"><i data-icon="bell"></i><span class="dot">3</span></button></header>
   <div class="col">
     <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
     <button class="studio"><span class="faces"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Your studio · 3 people</small></span><span class="plain">Studio</span></button>
@@ -456,8 +468,6 @@
     <span class="count">Question 8 of 9</span>
     <h1>What's in Moss Runner?</h1>
     <p class="lede">Tap what fits. We work out the age from your answers.</p>
-    <button class="link iarc">Already rated by ESRB, PEGI or IARC? Use that instead</button>
-    <div class="card iarcbox"><label class="field"><span>Your IARC certificate number</span><div class="area one">7A2F-9C41-88E0<span class="caret"></span></div></label><p class="ok2"><i data-icon="check"></i>Found: ESRB Teen, PEGI 12. Moss Runner is for 12 and up.</p></div>
     <div class="fgroup"><h3>Fighting</h3><div class="tags one"><button class="on">None</button><button>Cartoon</button><button>Real-looking</button><button>With blood</button></div></div>
     <div class="fgroup"><h3>Scary bits</h3><div class="tags one"><button class="on">None</button><button>A little</button><button>Very scary</button></div></div>
     <div class="fgroup"><h3>Rude words</h3><div class="tags one"><button>None</button><button class="on">A few mild ones</button><button>Strong or lots</button></div></div>
@@ -549,7 +559,7 @@
     <div class="left">
       <h1><span class="ck0">Check it, then send</span><span class="ck1">Moss Runner is waiting for a check</span></h1>
       <p class="lede ck0">A person looks at every game before players see it. 12% of games get in.</p>
-      <div class="waitline"><p class="lede">We'll tell you in Your turn as soon as it's done.</p><button class="plain">Back to your games</button></div>
+      <div class="waitline"><p class="lede">We'll tell you in your studio inbox as soon as it's done.</p><button class="plain">Back to your games</button></div>
       <button class="plain trybtn"><i data-icon="play"></i>Try it first</button>
       <div class="note mcheck ck0"><i data-icon="check"></i><span>Our machine checked it: starts in 2.1 seconds, 34 MB. <a class="link">See the report</a></span></div>
       <button class="main solid sendbtn">Send for a check</button>
@@ -881,7 +891,7 @@
 </section>
 <!-- Seen by the person invited -->
 <section class="scr" id="s-joinstudio">
-  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="where">Your turn</span></header>
+  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="where">Invite</span></header>
   <div class="col" style="text-align:center;justify-items:center">
     <span class="faces big3"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span>
     <h1>Mia asked you to join Pixel Fern</h1>
@@ -954,7 +964,7 @@
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
     </div>
     <button class="main solid notyet sticky">Finish 2 things first</button>
-    <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in Your turn.</span></div>
+    <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in your studio inbox.</span></div>
     <p class="quiet">We can take a tick away if a studio pretends to be someone else or breaks the rules.</p>
   </div>
 </section>
@@ -973,6 +983,26 @@
       <button class="room"><span class="ri"><i data-icon="info"></i></span><span><b>History</b><small>Every change, by who</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="reply"></i></span><span><b>Help from Ruken</b><small>Ask us, or ask us to look again</small></span><i data-icon="next"></i></button>
     </div>
+  </div>
+</section>
+
+<!-- Studio inbox (owner 17:22 UTC) -->
+<section class="scr" id="s-inbox">
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Studio inbox</h1><p class="lede">News for Pixel Fern. Everyone on the team sees it.</p></div>
+    <div class="card"><h2>Needs you</h2>
+      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>It needs an Owner's OK before we check it.</small><button class="plain">Look at it</button></div>
+      <div class="ib new"><span class="ri"><i data-icon="flag"></i></span><b>A player reported a talk</b><small>Moss Runner · "Is the last boss fair?"</small><button class="plain">Look at it</button></div>
+    </div>
+    <div class="card"><h2>News</h2>
+      <div class="ib new"><span class="ri"><i data-icon="check"></i></span><b>Frog Inn got in</b><small>Pick when players can play it.</small><button class="plain">Open</button></div>
+      <div class="ib"><span class="ri"><i data-icon="reply"></i></span><b>Ruken answered your question</b><small>"My game shows a black screen"</small><span class="when">2h</span></div>
+      <div class="ib"><span class="ri"><i data-icon="star"></i></span><b>6 new reviews</b><small>Moss Runner · 5 stars on average</small><span class="when">Today</span></div>
+      <div class="ib"><span class="ri"><i data-icon="bag"></i></span><b>Your sale ended</b><small>Moss Pass sold 48 · you get $54.72</small><span class="when">Mon</span></div>
+      <div class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo joined Pixel Fern</b><small>Can edit</small><span class="when">Sun</span></div>
+    </div>
+    <div class="ibempty empty-room"><h2>Nothing new</h2><p class="lede">Checks, reports, reviews and team news show up here.</p></div>
   </div>
 </section>
 
@@ -1128,7 +1158,7 @@
 <section class="scr" id="s-help">
   <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in Your turn.</p></div>
+    <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in your studio inbox.</p></div>
     <label class="field"><div class="area"><span class="ph">What do you need help with?</span></div></label>
     <button class="main solid">Send</button>
     <div class="card"><h2>Quick answers</h2>
@@ -1148,12 +1178,12 @@
 <section class="scr" id="s-notify">
   <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>What pings you</h1><p class="lede">Everything shows in Your turn. Pick what also comes by email or to your phone.</p></div>
+    <div class="rhd"><h1>What pings you</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or to your phone.</p></div>
     <div class="card sw"><b>New reviews</b><small>Email, once a day</small><i></i></div>
     <div class="card sw"><b>Reports on your games</b><small>Phone, right away</small><i></i></div>
     <div class="card sw"><b>Sales</b><small>Email, once a week</small><i></i></div>
     <div class="card sw"><b>Checks: in, sent back, OK needed</b><small>Phone, right away</small><i></i></div>
-    <div class="card sw off"><b>Every new talk</b><small>Only in Your turn</small><i></i></div>
+    <div class="card sw off"><b>Every new talk</b><small>Only in the studio inbox</small><i></i></div>
   </div>
 </section>
 <div class="tdim"></div>
