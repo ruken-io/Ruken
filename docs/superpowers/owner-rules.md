@@ -140,3 +140,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:28 UTC (card): makers hear urgent things (reports, checks, OKs needed) on their phone right away, everything else in a daily email.
 - 2026-12-05 17:29 UTC: Ruken speaks every main language of the countries both Coinflow (cards or crypto) and our texts support.
 - 2026-12-05 17:30 UTC: the launch list is mostly suggestions, but the few things that are needed must be clearly marked as needed.
+- 2026-12-05 17:34 UTC: members get their own inbox for replies and game news (bell in the menu); Your turn stays games friends sent.
+- 2026-12-05 17:34 UTC: screens go where they belong: each topic has its own gallery, not one page.
+- 2026-12-05 17:34 UTC: in galleries for pages already approved, additions sit in a section marked New.

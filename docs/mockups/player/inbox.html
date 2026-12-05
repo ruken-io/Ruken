@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* The member inbox (owner, 17:31 UTC 12-05: "We need a member inbox too for things like replies"). Your turn stays
+     games friends sent; this is everything else that happens to you as a player. Makers have their own Studio inbox.
+     Hashes: #inbox (default) #nothing (empty) #pings (what pings you) #inbox.reply (tapped a reply: opens the talk). */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
+  .scr { display: none; }
+  body.inbox #s-inbox, body.nothing #s-inbox, body.pings #s-pings { display: block; }
+  .top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--felt); }
+  .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .top .where { font: 600 1.05rem/1.2 var(--font-text); color: var(--sage); margin-right: auto; }
+  .col { width: min(760px, 100% - 32px); margin: 0 auto; padding: 12px 0 64px; display: grid; gap: 18px; align-content: start; }
+  h1 { font: 400 2.8rem/1.08 var(--font-display); }
+  h2 { font: 400 1.6rem/1.15 var(--font-display); }
+  .lede { font: 400 1.15rem/1.45 var(--font-text); color: var(--sage); }
+  .card { display: grid; gap: 0; padding: 8px 20px; border-radius: 26px; background: var(--felt-raised); }
+  .card h2 { padding: 12px 0 4px; }
+  .icon { filter: none !important; }
+  .rhd { display: grid; gap: 8px; } .rhd .row { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; } .chips button { min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .chips .on { background: var(--chalk); color: var(--felt-deep); }
+  .ib { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; text-align: left; width: 100%; }
+  .ib + .ib { border-top: 1px solid rgb(255 255 255 / .1); }
+  .ib .ri, .ib .avatar, .ib .thumb { grid-row: 1 / span 2; width: 48px; height: 48px; }
+  .ib .avatar { border-radius: 50%; corner-shape: round !important; }
+  .ib .ri { display: grid; place-items: center; border-radius: 16px; background: var(--felt); color: var(--pay-light); } .ib .ri .icon { width: 22px; height: 22px; }
+  .ib .thumb { position: relative; overflow: hidden; border-radius: 14px; } .ib .thumb .clip { position: absolute; inset: 0; display: block !important; }
+  .ib b { font: 600 1.1rem/1.3 var(--font-text); } .ib small { grid-column: 2; color: var(--sage); font: 400 .98rem/1.35 var(--font-text); }
+  .ib .when { grid-column: 3; grid-row: 1 / span 2; color: var(--sage); font: 400 .95rem/1 var(--font-display); }
+  .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
+  .ib .q { grid-column: 2; margin-top: 4px; padding: 10px 14px; border-radius: 16px; background: var(--felt); font: 400 1rem/1.4 var(--font-text); }
+  .gear { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .none { display: none; justify-items: center; text-align: center; gap: 10px; padding: 40px 20px; }
+  .none .big { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } .none .big .icon { width: 32px; height: 32px; }
+  body.nothing .none { display: grid; } body.nothing #s-inbox .card, body.nothing .chips { display: none; }
+  .sw { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 20px; }
+  .sw b { font: 600 1.1rem/1.25 var(--font-text); } .sw small { grid-column: 1; color: var(--sage); font: 400 .98rem/1.35 var(--font-text); }
+  .sw i { grid-column: 2; grid-row: 1 / span 2; width: 58px; height: 34px; border-radius: 17px; background: var(--pay-light); position: relative; corner-shape: round !important; }
+  .sw i::after { content: ""; position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+  .sw.off i { background: rgb(255 255 255 / .2); } .sw.off i::after { right: auto; left: 4px; }
+  #s-pings .col > .sw { border-radius: 22px; background: var(--felt-raised); display: grid; }
+  @media (max-width: 600px) and (orientation: portrait) { h1 { font-size: 2.3rem; } .ib .when { grid-column: 2; grid-row: auto; } .ib { grid-template-columns: 48px minmax(0, 1fr); } }
+</style>
+</head>
+<body class="inbox">
+<main class="screen solidpage" data-state="ready">
+
+<section class="scr" id="s-inbox">
+  <header class="top"><button class="round" aria-label="Back to the feed"><i data-icon="back"></i></button><span class="where">Feed</span><button class="gear" aria-label="What pings you"><i data-icon="bell"></i></button></header>
+  <div class="col">
+    <div class="rhd"><h1>Inbox</h1><p class="lede">Replies, answers and news about games you care about. Games friends send you are in Your turn.</p></div>
+    <div class="chips"><button class="on">Everything</button><button>Replies</button><button>Games</button></div>
+    <div class="card"><h2>New</h2>
+      <button class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5m</span></button>
+      <button class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1h</span></button>
+      <button class="ib new"><span class="ri"><i data-icon="pad"></i></span><b>You can playtest Frog Inn</b><small>Pixel Fern said yes. It's in your games now.</small><span class="when">2h</span></button>
+    </div>
+    <div class="card"><h2>Earlier</h2>
+      <button class="ib"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
+      <button class="ib"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
+      <button class="ib"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Mon</span></button>
+      <button class="ib"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sun</span></button>
+      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo started following you</b><small>ruken.io/jomakes</small><span class="when">Sat</span></button>
+    </div>
+    <div class="none"><span class="big"><i data-icon="bell"></i></span><h2>Nothing new</h2><p class="lede">When someone answers you, or a game you follow has news, it shows up here.</p></div>
+  </div>
+</section>
+
+<section class="scr" id="s-pings">
+  <header class="top"><button class="round" aria-label="Back to your inbox"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <div class="col">
+    <div class="rhd"><h1>What pings you</h1><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
+    <div class="card sw"><b>Answers to you</b><small>Replies to your reviews and talks</small><i></i></div>
+    <div class="card sw"><b>Playtests</b><small>When a maker says yes</small><i></i></div>
+    <div class="card sw"><b>Wishlist games coming out</b><small>On the day they're out</small><i></i></div>
+    <div class="card sw off"><b>Updates to games you follow</b><small>Only in your inbox</small><i></i></div>
+    <div class="card sw off"><b>Likes and new followers</b><small>Only in your inbox</small><i></i></div>
+  </div>
+</section>
+
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#inbox').slice(1).split('.').join(' '); scrollTo(0, 0); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>
