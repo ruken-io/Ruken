@@ -683,6 +683,15 @@
   .edit-panel .notnow { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--sage); }
   body.noreviews .t-reviews .t-score { display: none; }
   .replybar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 4; width: min(760px, 100% - 24px); margin: 0 auto; }
+
+  /* Achievements show how rare they are, big, instead of a picture (owner card, 16:15 UTC 12-05). */
+  .ach .ic { width: 64px; height: 56px; border-radius: 16px; display: grid; place-content: center; justify-items: center; gap: 2px; filter: none !important; opacity: 1 !important; background: var(--pg-inner) !important; color: var(--pg-text); font-size: 1rem; }
+  .ach { grid-template-columns: 64px 1fr auto; }
+  .ach .ic .pc { font: 600 1.35rem/1 var(--font-display); }
+  .ach .ic small { font: 400 .8rem/1 var(--font-text); color: var(--pg-soft); }
+  .ach.got .ic { background: var(--pg-main) !important; color: var(--pg-main-ink); } .ach.got .ic small { color: inherit; opacity: .8; }
+  .ach em { display: inline-flex; align-items: center; gap: 6px; } .ach em .icon { width: 18px; height: 18px; }
+  @media (max-width: 600px) and (orientation: portrait) { .ach { grid-template-columns: 64px minmax(0, 1fr); } .ach em { grid-column: 2; justify-self: start; text-align: left; } }
 </style>
 </head>
 <body class="ruken">
@@ -740,10 +749,10 @@
     <section class="t t-ach box">
       <h2>Achievements</h2>
       <div class="ach-top"><span>You have 2 of 12</span><b style="--p:17%"></b></div>
-      <div class="ach got"><span class="ic">🪙</span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em>Got it</em></div>
-      <div class="ach got"><span class="ic">🐸</span><div><b>Frog Friend</b><small>Help the frog home</small></div><em>Got it</em></div>
-      <div class="ach"><span class="ic">🍄</span><div><b>Not Purple</b><small>Finish a level without a bump</small></div><em>12% have it</em></div>
-      <div class="ach"><span class="ic">🌙</span><div><b>Night Run</b><small>Beat level 6 after dark</small></div><em>4% have it</em></div>
+      <div class="ach got"><span class="ic"><b class="pc">64%</b><small>have it</small></span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em><i data-icon="check"></i>Got it</em></div>
+      <div class="ach got"><span class="ic"><b class="pc">38%</b><small>have it</small></span><div><b>Frog Friend</b><small>Help the frog home</small></div><em><i data-icon="check"></i>Got it</em></div>
+      <div class="ach"><span class="ic"><b class="pc">12%</b><small>have it</small></span><div><b>Not Purple</b><small>Finish a level without a bump</small></div></div>
+      <div class="ach"><span class="ic"><b class="pc">4%</b><small>have it</small></span><div><b>Night Run</b><small>Beat level 6 after dark</small></div></div>
       <button class="wide">All 12 achievements<i data-icon="next"></i></button>
     </section>
     <section class="t t-store box">
@@ -833,7 +842,7 @@
     <div class="hd"><small>Moss Runner</small><h1>Achievements</h1></div>
     <div class="t"><div class="ach-top"><span>You have 2 of 12</span><b style="--p:17%"></b></div>
     <div class="chips"><button class="on">All 12</button><button>I have</button><button>Still to get</button></div></div>
-    <div class="t achs"><div class="ach got"><span class="ic">🪙</span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em class="when">Got it 3 days ago</em></div><div class="ach got"><span class="ic">🐸</span><div><b>Frog Friend</b><small>Help the frog home</small></div><em class="when">Got it yesterday</em></div><div class="ach"><span class="ic">🍄</span><div><b>Not Purple</b><small>Finish a level without a bump</small></div><em>12% have it</em></div><div class="ach"><span class="ic">🌙</span><div><b>Night Run</b><small>Beat level 6 after dark</small></div><em>4% have it</em></div><div class="ach"><span class="ic">🏃</span><div><b>Quick Feet</b><small>Finish level 1 in 30 seconds</small></div><em>21% have it</em></div><div class="ach"><span class="ic">🪷</span><div><b>Lily Hopper</b><small>Cross the frog pond without sinking</small></div><em>9% have it</em></div><div class="ach"><span class="ic">💯</span><div><b>All Coins</b><small>Grab every coin in one level</small></div><em>15% have it</em></div><div class="ach"><span class="ic">🎒</span><div><b>Explorer</b><small>Find all 3 hidden rooms</small></div><em>7% have it</em></div><div class="ach"><span class="ic">🔁</span><div><b>Back Again</b><small>Play 7 days in a row</small></div><em>11% have it</em></div><div class="ach"><span class="ic">🌧️</span><div><b>Rainy Day</b><small>Play a level in the rain</small></div><em>30% have it</em></div><div class="ach secret"><span class="ic">?</span><div><b>Secret</b><small>Keep playing to find out</small></div><em>2% have it</em></div><div class="ach secret"><span class="ic">?</span><div><b>Secret</b><small>Keep playing to find out</small></div><em>1% have it</em></div></div>
+    <div class="t achs"><div class="ach got"><span class="ic"><b class="pc">64%</b><small>have it</small></span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em class="when"><i data-icon="check"></i>Got it 3 days ago</em></div><div class="ach got"><span class="ic"><b class="pc">38%</b><small>have it</small></span><div><b>Frog Friend</b><small>Help the frog home</small></div><em class="when"><i data-icon="check"></i>Got it yesterday</em></div><div class="ach"><span class="ic"><b class="pc">12%</b><small>have it</small></span><div><b>Not Purple</b><small>Finish a level without a bump</small></div></div><div class="ach"><span class="ic"><b class="pc">4%</b><small>have it</small></span><div><b>Night Run</b><small>Beat level 6 after dark</small></div></div><div class="ach"><span class="ic"><b class="pc">21%</b><small>have it</small></span><div><b>Quick Feet</b><small>Finish level 1 in 30 seconds</small></div></div><div class="ach"><span class="ic"><b class="pc">9%</b><small>have it</small></span><div><b>Lily Hopper</b><small>Cross the frog pond without sinking</small></div></div><div class="ach"><span class="ic"><b class="pc">15%</b><small>have it</small></span><div><b>All Coins</b><small>Grab every coin in one level</small></div></div><div class="ach"><span class="ic"><b class="pc">7%</b><small>have it</small></span><div><b>Explorer</b><small>Find all 3 hidden rooms</small></div></div><div class="ach"><span class="ic"><b class="pc">11%</b><small>have it</small></span><div><b>Back Again</b><small>Play 7 days in a row</small></div></div><div class="ach"><span class="ic"><b class="pc">30%</b><small>have it</small></span><div><b>Rainy Day</b><small>Play a level in the rain</small></div></div><div class="ach secret"><span class="ic"><b class="pc">2%</b><small>have it</small></span><div><b>Secret</b><small>Keep playing to find out</small></div></div><div class="ach secret"><span class="ic"><b class="pc">1%</b><small>have it</small></span><div><b>Secret</b><small>Keep playing to find out</small></div></div></div>
   </section>
 
   <section class="sub" id="thread" aria-label="Talk">
