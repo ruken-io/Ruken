@@ -102,6 +102,10 @@
     #about .row2, #newpw .row2, #parent .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .langs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button { min-height: 44px; }
   }
+  /* The second place field follows the country (owner 19:44 UTC 12-05): State, Province, Region and so on, and none
+     where a country has none. #about (United States) #about.ca (Canada) #about.sg (Singapore) */
+  #about .ca, #about .sg { display: none; } body.ca #about .us, body.sg #about .us { display: none; }
+  body.ca #about .ca { display: inline; } body.sg #about .sg { display: inline; } body.sg #about .st2 { display: none; }
 </style>
 </head>
 <body class="signin">
@@ -198,8 +202,8 @@
     <h2 id="ab">About you</h2>
     <p>We filled this in from your phone number. Fix it if it's wrong.</p>
     <div class="row2">
-      <label>Country<span class="field">United States</span></label>
-      <label>State<span class="field">Texas</span></label>
+      <label>Country<span class="field"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span></span></label>
+      <label class="st2"><span class="us">State</span><span class="ca">Province</span><span class="field"><span class="us">Texas</span><span class="ca">Ontario</span></span></label>
     </div>
     <div class="ro"><span>Birthday</span><b>March 14, 2009</b></div>
     <p class="note">This helps games pick a server near you. Your birthday stays private.</p>
