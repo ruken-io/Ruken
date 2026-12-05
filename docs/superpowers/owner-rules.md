@@ -121,3 +121,11 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:20 UTC (card): only signed-in members who have played a game for 15 minutes can review it.
 - 2026-12-05 17:22 UTC (card): no skipping our age questions with an ESRB, PEGI or IARC rating; every game answers them.
 - 2026-12-05 17:22 UTC: Your turn is only for people as players; makers need something else for studio news.
+- 2026-12-05 17:23 UTC (card): appeals: a maker can ask us to look again once per decision, and a different person looks.
+- 2026-12-05 17:23 UTC (card): an Owner can undo any change from History (Undo on each line).
+- 2026-12-05 17:24 UTC (card): the launch checklist is suggestions only; a game comes out on time without it.
+- 2026-12-05 17:24 UTC (card): translations: AI drafts each language, the maker checks it before players see it.
+- 2026-12-05 17:25 UTC (card): makers get paid through Coinflow payouts, not Stripe Connect.
+- 2026-12-05 17:25 UTC (card): fair prices in other countries are on by default; the maker can change any of them.
+- 2026-12-05 17:25 UTC: the entire app must be easy to translate.
+- 2026-12-05 17:25 UTC: for now Ruken is only for countries both Coinflow and our texts (Twilio) support.

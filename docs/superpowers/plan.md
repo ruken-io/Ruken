@@ -68,6 +68,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Test kit: state-wait helpers, one wait budget, the shared phone fixture
 - [ ] Preview seed: a script puts a few test games, clips and accounts into the preview database on each preview
 - [ ] Rollback written down: `wrangler rollback` for code; Neon restore for data (restore window of the plan checked)
+- [ ] Every word on every screen, text and email comes from one words file per language, never typed into the code, so a new language is one new file; a test fails when a screen has a word outside the file; dates, times, numbers and prices follow the player's language and country (owner, 2026-12-05 17:24 UTC: the entire app easy to translate)
 
 **Slice 2: Feed** (watching, signed out)
 - [ ] First-open hints ("Swipe up for the next game", "Tap for sound"), as V1; up to 5 upright and 5 wide clips per game, taking turns
@@ -84,6 +85,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 **Slice 3: Accounts and play**
 - [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games come off Ruken; the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
 - [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
+- [ ] Only countries where both Coinflow takes payments and our texts (Twilio Verify) arrive can sign up; one list in one place; anyone else sees a plain "Ruken isn't in your country yet" with a wishlist-style "Tell me when" (owner, 2026-12-05 17:24 UTC, "for now")
 - [ ] Cookie consent notice and gating (ported)
 - [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; the R tab on the edge opens the Play card (spec section 3, 23:38 UTC to 00:20 UTC); the tab drags along either edge
 - [ ] Game page as a bento grid (spec section 3, 00:02 and 00:36 UTC): opens from the Play card and from tapping the clip in the feed; achievements tile
@@ -150,7 +152,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 **Slice 10: Maker money** (V1 roadmap slice 5, money model)
 - [ ] Splits: who shares a game's money and in what shares
 - [ ] The ledger, the members' pool by play time, monthly statements
-- [ ] Connect your bank, what you're owed, payouts through Stripe Connect ($25 minimum), the staff money screens with a second person
+- [ ] Connect your bank, what you're owed, payouts through Coinflow ($25 minimum; to a bank where Coinflow pays out, else USDC to a wallet; owner card 2026-12-05 17:25 UTC), the staff money screens with a second person
 - [ ] The public split page and questions about a line
 
 **Slice 11: Texts, help and apps** (V1 texts not email, help chat, apps spec)
@@ -294,6 +296,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Your games (library): Continue, recently played, hours in each game, DLC and passes you own, your wishlist (apps spec) | 5 | Needs |
 | A player's own page, like a maker's: photo, banner, links, sections they arrange; under-18 pages friends only (apps spec) | 7 | Needs |
 | Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Needs |
+| Language: Ruken picks from your phone or browser, and you can change it in Settings (owner, 2026-12-05 17:24 UTC) | 3 | Needs |
 | Your computers (the CLI's keys) (Ruken from your computer 4.2) | 3 | Part: you |
 | Membership on the You page: what you have, cancel, join again (main design 5.6) | 9 | Needs |
 
@@ -356,7 +359,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Making an extra on one short form; staff check it, playing to see it unlocks (makers' sales 5.5) | 9 | Needs |
 | Splits: who shares a game's money and in what shares (makers' sales 5.6) | 10 | Needs |
 | The ledger, the members' pool by play time, monthly statements (V1 slice 5, done in V1's code) | 10 | Needs (the statement) |
-| Connect your bank, what you're owed, payouts through Stripe Connect, $25 minimum (V1 slice 5 E to K) | 10 | Needs |
+| Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Needs |
 | The public split page and questions about a line (V1 slice 5) | 10 | Needs |
 
 ### Topic 11: Staff
@@ -460,12 +463,12 @@ Every command keeps V1's rules: it answers in the same words as the screen, and 
 ## 6. After public launch, and not yet placed
 
 - After public launch (V1 roadmap): sign in with Google (and Apple with it), the Mac App Store, Microsoft Store and Linux stores, leaderboards, A/B tests. V2 also keeps here: offline play, a real membership price, free-play codes and bringing a member (membership stays $0, owner's 00:10 UTC card).
-- Not yet placed, waiting on the owner (V1 roadmap): six languages (English, Spanish, Korean, Japanese, Chinese, Portuguese); a person checking the AI wherever Ruken uses AI.
+- Not yet placed, waiting on the owner (V1 roadmap): which languages come first (V1 named six: English, Spanish, Korean, Japanese, Chinese, Portuguese; the app is built ready for any, slice 1); a person checking the AI wherever Ruken uses AI.
 
 ## 7. Asked later, not now
 
 Each is asked on a card when its slice comes up, not before:
 - Slice 9: whether extras take real money before public launch (membership stays $0).
-- Slices 10 and 11: new spend V1 listed (Stripe live and Connect, Apple $99 a year, Google $25, an image-check service, an unsafe-sites key, Claude API for the help chat and AI review). Spend stays $0 until each is asked.
+- Slices 10 and 11: new spend V1 listed (Coinflow live payouts, Apple $99 a year, Google $25, an image-check service, an unsafe-sites key, Claude API for the help chat and AI review). Spend stays $0 until each is asked.
 - Slice 12: the phone carriers' approval for texts and each store's review set the public launch date, as in V1.
 - Reviews: V1's were thumbs up or down from members who played at least 15 minutes; V2 keeps the owner's stars (00:12 UTC card). V1's 15-minute rule may answer V2's open "who may write one".
