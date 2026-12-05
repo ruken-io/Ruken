@@ -167,3 +167,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 21:11 UTC: the language button sits top right, unless a close button is on the right; then it stays top left. It never covers the title.
 - 2026-12-05 21:17 UTC: every card and panel has three parts: a top row (title, back on the left, close on the right, the language button beside them), the content, and a bottom row (main actions and links). One thread per page applies it.
 - 2026-12-05 22:04 UTC: every mockup page is reviewed in this order: 1) end-to-end pass (is every action and state drawn), 2) consistency pass (things are done and aligned the same way everywhere), 3) visual pass (how each screen looks). Each pass runs on Fable, one read-only thread per batch of shots, then one fix pass and a reshoot.
+- 2026-12-05 23:08 UTC: Getting in approved. The Feed gets the three review passes in a row (end to end, consistency, visual), each followed by one fix pass.
