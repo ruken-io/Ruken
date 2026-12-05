@@ -433,6 +433,29 @@
   .cp2 .acts { display: flex; gap: 8px; } .cp2 .acts button { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); font: 600 .95rem/1 var(--font-text); }
   .tip { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgb(255 210 63 / .12); color: #ffe58a; font: 600 .98rem/1.35 var(--font-text); }
   @media (max-width: 600px) and (orientation: portrait) { .cp2 { grid-template-columns: auto auto minmax(0, 1fr); } .cp2 .acts { grid-column: 1 / -1; } .cp2 .t16 { width: 84px; } }
+  /* Owner 21:17 UTC 12-05: every card, sheet and panel is a top row (title; back on the left, close on the right),
+     the content, then a bottom row (main actions and links), so nothing overlaps. Panels scroll only in the middle. */
+  .ctop { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .ctop h2 { margin-right: auto; } .ctop > p { flex-basis: 100%; margin-top: -6px; }
+  .cbot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .1); }
+  .cbot .okd { flex: 1; } .cbot .plain { background: var(--felt); min-height: 52px; }
+  .vcard { grid-template-columns: 1fr; } .vcard .ctop h2 { font: 600 1.15rem/1.25 var(--font-text); }
+  .vnonote .cbot { display: grid; } .vnonote .cbot .link { justify-self: center; }
+  .rpanel.done { overflow: hidden; gap: 0; text-align: left; } .rpanel.done > div { align-self: stretch; } .rpanel::before { margin-bottom: 10px; }
+  .rpanel.done .ptop h2 { justify-content: flex-start; }
+  .rpanel .ptop { flex: none; display: flex; align-items: center; gap: 12px; padding: 4px 0 14px; border-bottom: 1px solid rgb(255 255 255 / .12); }
+  .rpanel .ptop h2 { padding-right: 0; margin-right: auto; min-width: 0; }
+  .rpanel .ptop .x { position: static; flex: none; }
+  .rpanel .pmid { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 16px 0; }
+  .rpanel .pmid > p { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
+  .rpanel .pbot { flex: none; display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .12); }
+  .rpanel .pbot .go { position: static; box-shadow: none; }
+  .rpanel .alt2 { min-height: 52px; border-radius: 20px; font: 600 1.1rem/1 var(--font-text); color: var(--pay-light); }
+  @media (min-width: 601px) and (min-height: 501px) { .rpanel .pbot:has(.alt2) { grid-template-columns: 1fr 1fr; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .rpanel .ptop { padding-bottom: 8px; } .rpanel .pmid { padding: 10px 0; gap: 10px; }
+    .rpanel .pbot { padding-top: 8px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .rpanel .alt2 { min-height: 48px; }
+  }
 </style>
 </head>
 <body class="games">
@@ -650,7 +673,7 @@
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
       <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1">Coming soon · out 30 January</span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1">Players can find it and wishlist it.</span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p><button class="main solid on1"><i data-icon="play"></i><span class="pl0">See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1">Put it back on Ruken</button></div>
     </div>
-    <div class="card launch"><div class="row2"><h2>Needed before 30 January</h2></div>
+    <div class="card launch"><div class="ctop"><h2>Needed before 30 January</h2></div>
       <p class="ok"><i data-icon="check"></i><span>Clips and page checked by us</span></p>
       <p class="ok"><i data-icon="check"></i><span>Release day and time picked</span></p>
       <p><i data-icon="todo"></i><span>Moss Pass checked by us (only because you sell it)</span></p>
@@ -683,14 +706,16 @@
   <div class="col">
     <div class="rhd"><h1>Game page</h1><p class="lede">Everything players read about Moss Runner. Changes show once we've checked them.</p></div>
     <div class="note heldnote"><i data-icon="info"></i><span>Your new About text is waiting for a check. Players still see the old one until then.</span></div>
-    <div class="card"><div class="row2"><h2>What's new</h2><button class="plain"><i data-icon="plus"></i>Post an update</button></div>
+    <div class="card"><div class="ctop"><h2>What's new</h2></div>
       <p class="quiet none1">No updates yet. Post one when you add something new, and players see it on your game page.</p>
       <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg">Change</button></div>
-      <div class="post has1"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg">Change</button></div></div>
-    <div class="card"><h2>About this game</h2><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</div><span class="quiet">412 of 1,000 letters</span></div>
-    <div class="card"><div class="row2"><h2>Clips and pictures</h2><button class="plain" onclick="location.hash='clips'">Change</button></div>
-      <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div></div>
-    <div class="card"><h2>Good to know</h2><div class="facts"><button class="fact"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact"><small>Players</small><b>Just you</b></button><button class="fact"><small>Words in</small><b>English, Spanish</b></button><button class="fact"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><button class="fact"><small>Out since</small><b>November 2026</b></button></div></div>
+      <div class="post has1"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg">Change</button></div>
+      <div class="cbot"><button class="plain"><i data-icon="plus"></i>Post an update</button></div></div>
+    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</div><span class="quiet">412 of 1,000 letters</span></div>
+    <div class="card"><div class="ctop"><h2>Clips and pictures</h2></div>
+      <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div>
+      <div class="cbot"><button class="plain" onclick="location.hash='clips'">Change</button></div></div>
+    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact"><small>Players</small><b>Just you</b></button><button class="fact"><small>Words in</small><b>English, Spanish</b></button><button class="fact"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><button class="fact"><small>Out since</small><b>November 2026</b></button></div></div>
     <button class="main solid sticky">Send changes for a check</button>
   </div>
 </section>
@@ -809,30 +834,30 @@
       <div class="stat"><small>New wishlists</small><b>86</b><span>+4%</span></div>
       <div class="stat"><small>You earned</small><b>$214.60</b><span>+31%</span></div>
     </div>
-    <div class="card chart has1"><h2>People played each day</h2>
+    <div class="card chart has1"><div class="ctop"><h2>People played each day</h2></div>
       <div class="bars7"><i style="--h:52%" title="Mon: 142"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
       <div class="bars7lab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <p class="quiet">Saturday was your best day: 251 people.</p></div>
     <div class="ncards has1">
-    <div class="card"><h2>From the feed to playing</h2><p class="quiet">How many people got to each step.</p>
+    <div class="card"><div class="ctop"><h2>From the feed to playing</h2><p class="quiet">How many people got to each step.</p></div>
       <div class="hbars"><div class="hb"><span>Saw a clip</span><i style="--w:100%"></i><b>18,400</b></div><div class="hb"><span>Watched 3 seconds</span><i style="--w:54%"></i><b>9,900</b></div><div class="hb"><span>Tapped Play</span><i style="--w:9%"></i><b>1,610</b><small>16% of watchers</small></div><div class="hb"><span>Played 5 minutes</span><i style="--w:6%"></i><b>1,050</b><small>65% of those who tapped</small></div></div></div>
-    <div class="card"><h2>Your clips</h2><p class="quiet">Which clip gets people to tap Play.</p>
+    <div class="card"><div class="ctop"><h2>Your clips</h2><p class="quiet">Which clip gets people to tap Play.</p></div>
       <div class="cliprow"><span class="clipbox up"><div class="clip" data-scene="moss"></div></span><span><b>Coin jumps <span class="best">Best</span></b><small>Shown 8,200 times · 12% tapped Play</small></span></div>
       <div class="cliprow"><span class="clipbox up"><div class="clip" data-scene="moss"></div></span><span><b>The frog pond</b><small>Shown 6,100 times · 8% tapped Play</small></span></div>
       <div class="cliprow"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div></span><span><b>Level 1 run</b><small>Shown 4,100 times · 5% tapped Play</small></span></div></div>
-    <div class="card"><h2>Do they come back?</h2>
+    <div class="card"><div class="ctop"><h2>Do they come back?</h2></div>
       <div class="hbars"><div class="hb"><span>Next day</span><i style="--w:38%"></i><b>38%</b></div><div class="hb"><span>After a week</span><i style="--w:21%"></i><b>21%</b></div><div class="hb"><span>After a month</span><i style="--w:9%"></i><b>9%</b></div></div>
       <p class="quiet">Games like Moss Runner: about 30% come back the next day.</p></div>
-    <div class="card"><h2>Where they came from</h2>
+    <div class="card"><div class="ctop"><h2>Where they came from</h2></div>
       <div class="hbars"><div class="hb"><span>The feed</span><i style="--w:71%"></i><b>71%</b></div><div class="hb"><span>Your page</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>Sent by a friend</span><i style="--w:11%"></i><b>11%</b></div><div class="hb"><span>Search</span><i style="--w:4%"></i><b>4%</b></div></div></div>
-    <div class="card"><h2>What they played on</h2>
+    <div class="card"><div class="ctop"><h2>What they played on</h2></div>
       <div class="hbars"><div class="hb"><span>Phone</span><i style="--w:64%"></i><b>64%</b></div><div class="hb"><span>Computer</span><i style="--w:27%"></i><b>27%</b></div><div class="hb"><span>Tablet</span><i style="--w:9%"></i><b>9%</b></div></div></div>
-    <div class="card"><h2>Where they live</h2>
+    <div class="card"><div class="ctop"><h2>Where they live</h2></div>
       <div class="hbars"><div class="hb"><span>United States</span><i style="--w:41%"></i><b>41%</b></div><div class="hb"><span>Mexico</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>United Kingdom</span><i style="--w:9%"></i><b>9%</b></div><div class="hb"><span>Brazil</span><i style="--w:7%"></i><b>7%</b></div><div class="hb"><span>Other places</span><i style="--w:29%"></i><b>29%</b></div></div></div>
-    <div class="card"><h2>Money</h2>
+    <div class="card"><div class="ctop"><h2>Money</h2></div>
       <div class="hbars"><div class="hb"><span>Moss Pass</span><i style="--w:100%"></i><b>31 sold</b><small>$107.30 to you</small></div><div class="hb"><span>Frog Island</span><i style="--w:71%"></i><b>22 sold</b><small>$40.04 to you</small></div><div class="hb"><span>Night Mode</span><i style="--w:45%"></i><b>14 sold</b><small>$15.96 to you</small></div><div class="hb"><span>Play time from members</span><i style="--w:0%"></i><b></b><small>$51.30 to you</small></div></div>
       <p class="quiet">You get 70% after card fees and tax. Paid on the 1st of each month.</p></div>
-    <div class="card"><h2>Reviews and achievements</h2>
+    <div class="card"><div class="ctop"><h2>Reviews and achievements</h2></div>
       <div class="facts"><div class="fact"><small>Score this week</small><b>4.6 · up from 4.5</b></div><div class="fact"><small>New reviews</small><b>14</b></div><div class="fact"><small>Most earned</small><b>Coin Keeper · 64%</b></div><div class="fact"><small>Rarest</small><b>Moon Jump · 2%</b></div></div></div>
     </div>
     <div class="card sw has1"><b>Show how many people played it</b><small>Players see "1,240 people played this week" on your game page.</small><i></i></div>
@@ -895,9 +920,10 @@
       <button class="choice"><b>On my computer</b><span>Drop in a .zip with an index.html inside.</span></button>
     </div>
     <div class="card filecard">
-      <div class="row2"><span><b style="font:600 1.1rem/1.2 var(--font-text)">pixelfern/moss-runner</b><br><small class="quiet">Connected as pixelfern</small></span><button class="plain">Change</button></div>
+      <div class="ctop"><span><b style="font:600 1.1rem/1.2 var(--font-text)">pixelfern/moss-runner</b><br><small class="quiet">Connected as pixelfern</small></span></div>
       <div class="copying"><span class="spin"></span>Copying your game… <small class="quiet">12 of 34 MB</small></div>
       <div class="failed"><b>Moss Runner didn't start</b><span>We opened it and saw a blank screen. Check that index.html is in the top folder, then try again.</span><button class="plain">Try again</button></div>
+      <div class="cbot"><button class="plain">Change</button></div>
     </div>
     <div class="fgroup"><h3>Made with</h3><div class="tags one"><button class="on">Unity</button><button>Godot</button><button>Unreal</button><button>GameMaker</button><button>Bevy</button><button>Something else</button></div></div>
     <div class="note engine"><i data-icon="info"></i><span>Unity: in Build Settings pick <b>Web</b>, set compression to <b>Brotli</b>, then send us the build folder. <a class="link">2-minute guide</a></span></div>
@@ -940,12 +966,12 @@
       <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Can see numbers</small></span><i data-icon="next"></i></button>
       <div class="mem waitmem"><span class="avatar" style="background:var(--felt)"></span><span><b>Jo</b><small>Can edit · waiting for a yes</small></span><button class="link">Take back</button></div>
     </div>
-    <div class="card roles"><h2>Who can do what</h2>
+    <div class="card roles"><div class="ctop"><h2>Who can do what</h2></div>
       <p><b>Owner</b>Everything, including the team, prices and taking a game off Ruken.</p>
       <p><b>Can edit</b>Game pages, clips, updates, achievements and talks. An Owner OKs each change before we check it. Not the team, prices or taking a game off.</p>
       <p><b>Can see numbers</b>Sees Numbers and reviews. Can't change anything.</p>
     </div>
-    <div class="card vcard"><span class="vb big"><i data-icon="verified"></i></span><span><b>Pixel Fern is verified</b><small>Since 2 December. The blue tick shows players it's really you.</small></span><button class="link">How it works</button></div>
+    <div class="card vcard"><div class="ctop"><span class="vb big"><i data-icon="verified"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The blue tick shows players it's really you.</p><div class="cbot"><button class="link">How it works</button></div></div>
     <p class="quiet">Who gets a share of the money is set on its own screen, so changing someone's role never changes their pay.</p>
     <button class="offbtn">Leave Pixel Fern</button>
   </div>
@@ -964,15 +990,18 @@
 
 <!-- Switch studio (owner card 16:54 UTC) -->
 <section id="switchp" class="rpanel done" role="dialog" aria-labelledby="swh">
-  <h2 id="swh">Your studios</h2>
+  <div class="ptop"><h2 id="swh">Your studios</h2><button class="x" aria-label="Close" onclick="location.hash='games'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <button class="mem pick"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Owner · 3 games</small></span><i data-icon="check"></i></button>
   <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small>Just you · 1 game</small></span></button>
   <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Frog Friends</b><small>Can edit · 2 games</small></span></button>
-  <button class="go"><i data-icon="plus"></i>Start a new studio</button>
+  </div>
+  <div class="pbot"><button class="go"><i data-icon="plus"></i>Start a new studio</button></div>
 </section>
 <!-- Leaving as the last Owner (owner card 16:55 UTC; 16:55 UTC: nobody to hand it to, the games go to Ruken or come off) -->
 <section id="leavep" class="rpanel done" role="dialog" aria-labelledby="lvh">
-  <h2 id="lvh">Who takes over Pixel Fern?</h2>
+  <div class="ptop"><h2 id="lvh">Who takes over Pixel Fern?</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <p>You're its only Owner, so someone has to look after its games when you leave.</p>
   <div class="choices">
     <button class="choice on"><b>Leo</b><span>Becomes Owner. Everything stays as it is.</span></button>
@@ -980,7 +1009,8 @@
     <button class="choice"><b>Give the games to Ruken</b><span>We keep them up, so players keep their saves and what they bought.</span></button>
     <button class="choice"><b>Take the games off Ruken</b><span>Players can't find or play them any more.</span></button>
   </div>
-  <button class="go">Make Leo Owner and leave</button>
+  </div>
+  <div class="pbot"><button class="go">Make Leo Owner and leave</button></div>
 </section>
 
 <!-- An Owner's OK on a Can edit change (owner card 16:55 UTC) -->
@@ -1011,14 +1041,14 @@
       <button class="choice vbiz"><b><span class="vb studio"><i data-icon="business"></i></span> Verified studio</b><span>For a registered company that makes games.</span></button>
     </div>
     <div class="card steps sm">
-      <h2>What we need</h2>
+      <div class="ctop"><h2>What we need</h2></div>
       <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 30 days</b>Moss Runner, since 4 November.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>A picture and a line on your page</b>Done.</span></p>
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
       <p><i data-icon="link"></i><span><b>Show it's you</b>Put ruken.io/pixelfern on your own website, itch.io or YouTube page.</span><button class="plain">Check my link</button></p>
     </div>
     <div class="card steps bz">
-      <h2>What we need</h2>
+      <div class="ctop"><h2>What we need</h2></div>
       <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 30 days</b>Moss Runner, since 4 November.</span></p>
       <p><i data-icon="edit"></i><span><b>Your company's legal name and number</b>As it's registered where you are.</span><button class="plain">Add it</button></p>
       <p><i data-icon="link"></i><span><b>An email at your company's website</b>Like mia@pixelfern.com. We send it a code.</span><button class="plain">Add it</button></p>
@@ -1026,7 +1056,7 @@
     </div>
     <button class="main solid notyet sticky">Finish 2 things first</button>
     <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in your studio inbox.</span></div>
-    <div class="card vnonote"><h2>Not yet</h2><p class="quiet" style="color:var(--chalk)">We looked on pixelfern.com and couldn't find ruken.io/pixelfern. Put that link on your website, then check again.</p><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div>
+    <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div><p class="quiet" style="color:var(--chalk)">We looked on pixelfern.com and couldn't find ruken.io/pixelfern. Put that link on your website, then check again.</p><div class="cbot"><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div></div>
     <p class="quiet">We can take a tick away if a studio pretends to be someone else or breaks the rules.</p>
   </div>
 </section>
@@ -1054,13 +1084,13 @@
   <div class="col">
     <div class="rhd"><h1>Studio inbox</h1><p class="lede">News for Pixel Fern. Your whole team sees it.</p></div>
     <div class="chips ibchips"><button class="on">Everything</button><button>Needs you</button><button>News</button></div>
-    <div class="card"><h2>Needs you</h2>
+    <div class="card"><div class="ctop"><h2>Needs you</h2></div>
       <div class="ib new"><span class="ri"><i data-icon="check"></i></span><b>Frog Inn passed our check</b><small>Pick the day players can play it · 3 hours ago</small><button class="plain">Pick a day</button></div>
       <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>Needs an Owner's OK before we check it · 10 minutes ago</small><button class="plain">Look at it</button></div>
       <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava needs help with Moss Runner</b><small>"My Hat Pack isn't showing in the game." · 1 hour ago</small><button class="plain">Answer</button></div>
       <div class="ib new"><span class="ri"><i data-icon="flag"></i></span><b>A player reported a talk</b><small>Moss Runner · "Is the last boss fair?" · 2 hours ago</small><button class="plain">Look at it</button></div>
     </div>
-    <div class="card"><h2>News</h2>
+    <div class="card"><div class="ctop"><h2>News</h2></div>
       
       <div class="ib"><span class="ri"><i data-icon="reply"></i></span><b>Ruken answered your question</b><small>"My game shows a black screen"</small><span class="when">2 hours ago</span></div>
       <div class="ib"><span class="ri"><i data-icon="star"></i></span><b>6 new reviews</b><small>Moss Runner · 5 stars on average</small><span class="when">Today</span></div>
@@ -1111,15 +1141,15 @@
     <div class="rhd"><h1>Change shares</h1><p class="lede">Who gets what from Pixel Fern's money. Starts next month, after everyone says yes.</p></div>
     <div class="card"><div class="pct"><span>Mia</span><span class="box">50<small>%</small></span></div><div class="pct"><span>Leo</span><span class="box">40<small>%</small></span></div><div class="pct"><span>Sam</span><span class="box">10<small>%</small></span></div><p class="ok100"><i data-icon="check"></i><span>Adds up to 100%</span></p></div>
     <button class="main solid s0">Ask everyone</button>
-    <div class="card s1"><h2>Waiting for yeses</h2><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b>Waiting</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div><p class="quiet">Until everyone says yes, the old shares stay.</p><button class="link" style="justify-self:start">Take it back</button></div>
+    <div class="card s1"><div class="ctop"><h2>Waiting for yeses</h2></div><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b>Waiting</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div><p class="quiet">Until everyone says yes, the old shares stay.</p><div class="cbot"><button class="link" style="justify-self:start">Take it back</button></div></div>
   </div>
 </section>
 <section class="scr" id="s-langcheck">
   <header class="top"><button class="round" aria-label="Back to Languages"><i data-icon="back"></i></button><span class="where">Moss Runner · Languages</span></header>
   <div class="col">
     <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. 3 of 12 looked at.</p></div>
-    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div>
-    <div class="card"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Pack de chapeaux</b></div><div class="acts tr"><button class="chip2"><i data-icon="check"></i>Looks right</button><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
+    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
+    <div class="card"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Pack de chapeaux</b></div><div class="cbot acts tr"><button class="chip2"><i data-icon="check"></i>Looks right</button><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
     <button class="main solid sticky dim">Put it on the page · 9 not looked at</button>
   </div>
 </section>
@@ -1130,14 +1160,15 @@
   <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
     <div class="rhd"><h1>AI helpers and keys</h1><p class="lede">Anything you can do here, your AI helper can do too: add a game, answer the questions, send it, read your numbers.</p></div>
-    <div class="card"><h2>Set up your AI helper</h2>
+    <div class="card"><div class="ctop"><h2>Set up your AI helper</h2></div>
       <p class="quiet">1. Add Ruken to Claude, Cursor or any helper that takes tools:</p><code class="cmd">npx ruken mcp<span class="cp">Copy</span></code>
       <p class="quiet">2. Say what you want, like "Send Moss Runner's newest version and post what's new."</p>
       <p class="quiet">3. You say Yes on Ruken once. After that it acts for you, with the role you pick.</p></div>
-    <div class="card"><div class="row2"><h2>Keys</h2><button class="plain"><i data-icon="plus"></i>Make a key</button></div>
+    <div class="card"><div class="ctop"><h2>Keys</h2></div>
       <div class="mem"><span class="ri sm"><i data-icon="link"></i></span><span><b>Claude on Mia's laptop</b><small>Can edit · used 2 minutes ago</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
       <div class="mem"><span class="ri sm"><i data-icon="link"></i></span><span><b>GitHub: pixelfern/moss-runner</b><small>Sends each push to main as a new version · used yesterday</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
-      <div class="keynew"><small>Your new key</small><code class="cmd">rk_live_7Hq2…f9Ka<span class="cp">Copy</span></code></div></div>
+      <div class="keynew"><small>Your new key</small><code class="cmd">rk_live_7Hq2…f9Ka<span class="cp">Copy</span></code></div>
+      <div class="cbot"><button class="plain"><i data-icon="plus"></i>Make a key</button></div></div>
     <div class="card sw"><b>Send a new version on every push</b><small>When you push to main on GitHub, we copy it and send it for a check. Playtesters get the playtest branch.</small><i></i></div>
     <p class="quiet">Big team? Every command works in your build scripts too: <code>npx ruken update --key $RUKEN_KEY</code>.</p>
   </div>
@@ -1191,19 +1222,25 @@
   </div>
 </section>
 <section id="undoq" class="rpanel done" role="dialog" aria-labelledby="udh">
-  <h2 id="udh">Undo Mia's price change?</h2>
+  <div class="ptop"><h2 id="udh">Undo Mia's price change?</h2><button class="x" aria-label="Close" onclick="location.hash='history'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <p>Hat Pack goes back to $0.99 for players right away. Mia sees it in History.</p>
-  <button class="go">Undo it</button><button class="alt2">Keep $1.99</button>
+  </div>
+  <div class="pbot"><button class="go">Undo it</button><button class="alt2">Keep $1.99</button></div>
 </section>
 <section id="closeq" class="rpanel done" role="dialog" aria-labelledby="clh">
-  <h2 id="clh">Close this talk?</h2>
+  <div class="ptop"><h2 id="clh">Close this talk?</h2><button class="x" aria-label="Close" onclick="location.hash='r-talks'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <p>Nobody can add replies. Players can still read it, and you can open it again any time.</p>
-  <button class="go">Close it</button><button class="alt2">Keep it open</button>
+  </div>
+  <div class="pbot"><button class="go">Close it</button><button class="alt2">Keep it open</button></div>
 </section>
 <section id="rollq" class="rpanel done" role="dialog" aria-labelledby="rbh">
-  <h2 id="rbh">Go back to 1.3?</h2>
+  <div class="ptop"><h2 id="rbh">Go back to 1.3?</h2><button class="x" aria-label="Close" onclick="location.hash='versions'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <p>Players get 1.3 right away. It was checked before, so it doesn't wait for us. You can go forward to 1.4 again any time.</p>
-  <button class="go">Go back to 1.3</button><button class="alt2">Keep 1.4</button>
+  </div>
+  <div class="pbot"><button class="go">Go back to 1.3</button><button class="alt2">Keep 1.4</button></div>
 </section>
 
 <!-- S6 The Ruken kit -->
@@ -1243,13 +1280,13 @@
   <div class="col">
     <div class="rhd"><h1>Money</h1><p class="lede">What Pixel Fern has earned and when it arrives.</p></div>
     <div class="stats"><div class="stat"><small>Coming on 1 January</small><b>$214.60</b><span class="flat">December so far</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>Paid out at</small><b>$25</b><span class="flat">Less than that waits a month</span></div></div>
-    <div class="card"><h2>Who gets a share</h2><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><button class="plain" style="justify-self:start">Change shares</button><p class="quiet">Both said yes to these shares. A change needs everyone's yes again.</p></div>
+    <div class="card"><div class="ctop"><h2>Who gets a share</h2></div><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><p class="quiet">Both said yes to these shares. A change needs everyone's yes again.</p><div class="cbot"><button class="plain" style="justify-self:start">Change shares</button></div></div>
     <div class="card steps">
       <p class="ok"><i data-icon="check"></i><span><b>Bank: ending 4410</b>Mia's share goes here. Paid safely by Coinflow.</span><button class="plain">Change</button></p>
       <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>W-9, 3 November.</span><button class="plain">See it</button></p>
       <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain">Remind Leo</button></p>
     </div>
-    <div class="card"><h2>Statements</h2><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
+    <div class="card"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
   </div>
 </section>
 
@@ -1291,17 +1328,19 @@
     <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in your studio inbox.</p></div>
     <label class="field"><div class="area"><span class="ph">What do you need help with?</span></div></label>
     <button class="main solid">Send</button>
-    <div class="card"><h2>Quick answers</h2>
+    <div class="card"><div class="ctop"><h2>Quick answers</h2></div>
       <div class="ans"><small>Files</small><b>My game shows a black screen</b><button class="chg">Read</button></div>
       <div class="ans"><small>Money</small><b>When do I get paid?</b><button class="chg">Read</button></div>
       <div class="ans"><small>Checks</small><b>Why was my game sent back?</b><button class="chg">Read</button></div></div>
   </div>
 </section>
 <section id="appealp" class="rpanel done" role="dialog" aria-labelledby="aph">
-  <h2 id="aph">Ask us to look again</h2>
+  <div class="ptop"><h2 id="aph">Ask us to look again</h2><button class="x" aria-label="Close" onclick="location.hash='sentback'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <p>Tell us why you think we got it wrong. A different person looks. You can ask once for each decision.</p>
   <div class="area" style="min-height:120px;padding:14px;border-radius:18px;background:var(--felt-raised)">The bar fight is a cartoon pie fight. Nobody gets hurt.</div>
-  <button class="go">Send</button>
+  </div>
+  <div class="pbot"><button class="go">Send</button></div>
 </section>
 
 <!-- S13 What pings you -->
@@ -1318,7 +1357,8 @@
 </section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
-  <h2 id="ivh">Invite to Pixel Fern</h2>
+  <div class="ptop"><h2 id="ivh">Invite to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <div class="box" style="min-height:60px;font-size:1.2rem">jo<span class="caret"></span></div>
   <button class="mem pick"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>ruken.io/jomakes</small></span><i data-icon="check"></i></button>
   <div class="choices">
@@ -1326,28 +1366,35 @@
     <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
     <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
   </div>
-  <button class="go">Send invite</button>
+  </div>
+  <div class="pbot"><button class="go">Send invite</button></div>
 </section>
 <section id="rolep" class="rpanel done" role="dialog" aria-labelledby="rlh">
-  <h2 id="rlh">Leo</h2>
+  <div class="ptop"><h2 id="rlh">Leo</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <div class="choices">
     <button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
     <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
     <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
   </div>
-  <button class="go">Save</button><button class="alt2" style="color:#ffb4ae">Remove Leo from the team</button>
+  </div>
+  <div class="pbot"><button class="go">Save</button><button class="alt2" style="color:#ffb4ae">Remove Leo from the team</button></div>
 </section>
 <div class="dim2"></div>
 <section id="throwq" class="rpanel done" role="dialog" aria-labelledby="thh">
-  <h2 id="thh">Throw Night Lap away?</h2>
+  <div class="ptop"><h2 id="thh">Throw Night Lap away?</h2><button class="x" aria-label="Close" onclick="location.hash='games'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <p>Your answers and clips are deleted. This can't be undone.</p>
-  <button class="go">Keep it</button><button class="alt2" style="color:#ffb4ae">Throw it away</button>
+  </div>
+  <div class="pbot"><button class="go">Keep it</button><button class="alt2" style="color:#ffb4ae">Throw it away</button></div>
 </section>
 <div class="rdim"></div>
 <section id="takeoffp" class="rpanel done" role="dialog" aria-labelledby="toh">
-  <h2 id="toh">Take Moss Runner off Ruken?</h2>
+  <div class="ptop"><h2 id="toh">Take Moss Runner off Ruken?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
   <p>Players can't find it or play it until you put it back. Their saves and what they bought are kept. You can put it back any time.</p>
-  <button class="go">Keep it on Ruken</button><button class="alt2" style="color:#ffb4ae">Take it off</button>
+  </div>
+  <div class="pbot"><button class="go">Keep it on Ruken</button><button class="alt2" style="color:#ffb4ae">Take it off</button></div>
 </section>
 </main>
 <script>const v = () => { document.body.className = (location.hash || '#games').slice(1).split('.').join(' '); scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 30); }; v(); addEventListener('hashchange', v); addEventListener('load', () => scrollTo(0, 0));</script>
