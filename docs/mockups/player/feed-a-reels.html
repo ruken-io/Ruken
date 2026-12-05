@@ -183,10 +183,12 @@
   body.playtest .wish { display: inline-flex !important; }
   body.playtest .who .play:not(.wish) { display: none; }
   /* Reposts and likes from people you follow, like Instagram Reels (owner, 09:45 UTC): their face with a repost or
-     heart badge, floating in the upper right between the video and the buttons, with no words (09:48 UTC). It sits
+     heart badge, floating out in the clip on the left side (09:53 UTC), behind every button and away from them, with no words (09:48 and 09:52 UTC). It sits
      inside the stage, above the shade and under every control. A game reposted from its game page plays its own
      trailer (09:44 UTC). #reposted and #liked show the two kinds. */
-  .social { display: none; position: absolute; top: 104px; right: 24px; z-index: 1; filter: drop-shadow(0 6px 16px rgb(0 0 0 / .35)); }
+  .social { display: none; position: absolute; top: 24%; left: 22%; z-index: 1; opacity: .92; filter: drop-shadow(0 10px 24px rgb(0 0 0 / .3)); animation: drift 6s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .social { animation: none; } }
   body.reposted .social, body.liked .social { display: block; }
   .social .face { position: relative; display: block; width: 52px !important; min-width: 0 !important; max-width: 52px !important; height: 52px; }
   .social .avatar { position: absolute; left: 0; top: 0; width: 52px !important; height: 52px !important; border-radius: 50%; corner-shape: round; box-shadow: 0 0 0 3px #fff; }
@@ -194,8 +196,8 @@
   .social .badge.lk { background: #e0475b; }
   body.reposted .badge.rp, body.liked .badge.lk { display: grid; }
   .social .badge .icon { width: 15px; height: 15px; stroke-width: 2.6; filter: none !important; }
-  @media (max-width: 600px) and (orientation: portrait) { .social { top: 72px; right: 18px; } .social .face, .social .avatar { width: 40px !important; max-width: 40px !important; height: 40px !important; } .social .badge { width: 22px; height: 22px; } .social .badge .icon { width: 13px; height: 13px; } }
-  @media (max-height: 500px) and (orientation: landscape) { .social { top: 60px; right: 18px; } .social .face, .social .avatar { width: 36px !important; max-width: 36px !important; height: 36px !important; } .social .badge { width: 20px; height: 20px; } .social .badge .icon { width: 12px; height: 12px; } }
+  @media (max-width: 600px) and (orientation: portrait) { .social { top: 22%; left: 26%; } .social .face, .social .avatar { width: 40px !important; max-width: 40px !important; height: 40px !important; } .social .badge { width: 22px; height: 22px; } .social .badge .icon { width: 13px; height: 13px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .social { top: 30%; left: 24%; } .social .face, .social .avatar { width: 36px !important; max-width: 36px !important; height: 36px !important; } .social .badge { width: 20px; height: 20px; } .social .badge .icon { width: 12px; height: 12px; } }
 </style>
 </head>
 <body>
