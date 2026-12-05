@@ -175,7 +175,7 @@
       <h2 class="gname">Moss Runner</h2>
       <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
     </div>
-    <button class="go solid"><i data-icon="play"></i>Keep playing</button>
+    <button class="go solid pf"><i data-icon="play"></i>Keep playing</button>
     <div class="row">
       <button><i data-icon="sound"></i>Sound on</button>
       <button><i data-icon="full"></i>Full screen</button>
@@ -185,6 +185,7 @@
       <button class="back"><i data-icon="back"></i><span>Back to game page</span></button>
     </div>
     <div class="links"><button onclick="location.hash='restart'">Start over</button><button onclick="location.hash='problem'">Report a problem</button></div>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="ka">A</kbd>Choose</span><span><kbd class="kb">B</kbd>Back to the game</span><span><kbd class="">☰</kbd>Opens this card</span></div>
   </aside>
   <section class="rv" aria-label="Reviews of Moss Runner">
     <header><button class="bk" aria-label="Back to the menu"><i data-icon="back"></i></button><h2>Reviews</h2></header>
@@ -228,6 +229,7 @@
     <button class="post solid"><i data-icon="play"></i>Keep playing</button>
     <button class="later">Back to game page</button>
   </section>
+
 </main>
 <script>const v = () => { document.body.className = (location.hash || "#closed").slice(1).split(".").join(" "); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>

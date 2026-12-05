@@ -157,3 +157,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 19:23 UTC: keep drawing missing screens page by page, in slice order.
 - 2026-12-05 19:30 UTC: the cookie notice (the first thing a new person sees) has the language button too, not only sign-in.
 - 2026-12-05 19:37 UTC: the inbox shows the whole Ask Ruken instead flow (AI helper first, a person at Ruken takes over).
+- 2026-12-05 19:41 UTC (card) and 19:42 UTC: gamepad = the same screens made gamepad friendly (focus ring, button hints), no separate TV mode, because phones and tablets need gamepad support too.
