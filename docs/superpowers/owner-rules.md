@@ -63,3 +63,9 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same body, draft and open-limit checks as `gh pr create`.
 - 2026-12-05 07:34 UTC: the feed playtest sign is just the gamepad icon as a badge next to the game name ("they'll figure it out").
 - 2026-12-05 07:38 UTC: show the thread for a talk (one talk opened: first post, replies, reply box).
+- 2026-12-05 07:40 UTC: on the game page the unmute button is uniquely a solid colour tuned to the game's palette, and the subpages (Write a review, All reviews, All talks, All achievements, one talk) take the game's palette too.
+- 2026-12-05 07:42 UTC: how replies to talk comments look is unclear; make it clear. Reporting is missing throughout the app; add it.
+- 2026-12-05 07:47 UTC: the game page's thumbnails make clear which are screenshots and which are videos.
+- 2026-12-05 07:47 UTC: the game page needs a store (games have DLC and subscriptions).
+- 2026-12-05 07:47 UTC: bring back the V1 plan and build everything it said it would; V1's problem was not mocking up first.
+- 2026-12-05 07:47 UTC: split the screens page by topic; each topic is its own mockup page.

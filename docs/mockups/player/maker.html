@@ -31,6 +31,8 @@
   .tile .play { min-height: 52px; padding: 0 22px; font-size: 1.15rem; border-radius: 14px; }
   .tile .play .icon { width: 22px; height: 22px; }
   .tile .badge { position: absolute; top: 10px; left: 10px; padding: 6px 10px; border-radius: 10px; font: 600 .85rem/1 var(--font-text); }
+  .rptmaker { justify-self: center; align-self: center; display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 8px auto 0; padding: 0 12px; font: 600 .98rem/1 var(--font-text); color: var(--sage); }
+  .rptmaker .icon { width: 18px; height: 18px; }
   body.grid .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.grid .tile { aspect-ratio: 3 / 4; }
   body.grid .tile .play { display: none; }
@@ -110,6 +112,7 @@
         <article class="tile"><div class="clip" data-scene="neon"></div><div class="info glass"><span class="name">Neon Drift</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
         <article class="tile"><div class="clip" data-scene="tavern"></div><div class="info glass"><span class="name">Tiny Tavern</span><button class="play"><i data-icon="play"></i>Play</button></div></article>
       </div>
+      <button class="rptmaker"><i data-icon="flag"></i>Report Pixel Fern</button>
     </div>
   </div>
   <nav class="side" aria-label="Main">
@@ -123,7 +126,17 @@
     <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
-<script>const v = () => { document.body.className = (location.hash || '#grid').slice(1); }; v(); addEventListener('hashchange', v);</script>
+  <div class="rdim"></div>
+  <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="rph">Report Pixel Fern</h2>
+    <div class="what"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span>Their page, links and games</span></div>
+    <p class="hint">What's wrong?</p>
+    <div class="why"><button>Their games or page aren't OK for kids</button><button>They're mean or hateful</button><button class="on">They're pretending to be someone else</button><button>A link goes somewhere bad</button><button>They took someone else's game</button><button>Something else</button></div>
+    <div class="also"><span>Hide everything from Pixel Fern<small>Their games won't come up in your feed.</small></span><i class="sw"></i></div>
+    <button class="go">Send report</button>
+  </section>
+<script>const v = () => { document.body.className = (location.hash || '#grid').slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
 </body>
 </html>
