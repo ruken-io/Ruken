@@ -64,6 +64,27 @@
   .fixd1 { display: none; align-items: center; gap: 10px; justify-self: center; color: #a8eab3; font: 600 1.1rem/1.3 var(--font-text); } body.fixed .fixd1 { display: flex; } body.fixed .fixd0, body.fixed .rptl { display: none; }
   .wbox { display: none; gap: 12px; } body.writing .wbox { display: grid; } body.writing .ans2.fixd0, body.writing .rptl { display: none; }
   .area2 { min-height: 110px; padding: 14px; border-radius: 18px; background: var(--felt-raised); font: 400 1.05rem/1.4 var(--font-text); } .wbox .main { width: 100%; }
+  /* Ask Ruken instead (owner 19:37 UTC 12-05): Ruken's AI helper answers first, a person at Ruken takes over when
+     it can't fix it (plan: the help chat). #helpthread.waiting.asking #ruken #ruken.person #ruken.personans #ruken.done */
+  .dimq { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 5; }
+  .askq { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; flex-direction: column; gap: 14px; padding: 26px 24px 28px; border-radius: 30px 30px 0 0; background: var(--felt); box-shadow: 0 -10px 40px rgb(0 0 0 / .4); }
+  body.asking .dimq { display: block; } body.asking .askq { display: flex; }
+  .askq h2 { font: 400 1.8rem/1.1 var(--font-display); } .askq p { font: 400 1.05rem/1.45 var(--font-text); color: #e3ede8; }
+  .askq .main, .askq .plain { width: 100%; }
+  .steps3 { display: grid; gap: 10px; } .steps3 span { display: flex; align-items: center; gap: 12px; font: 400 1rem/1.35 var(--font-text); }
+  .steps3 b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); font: 600 .95rem/1 var(--font-text); flex: none; corner-shape: round !important; }
+  @media (orientation: landscape) { .askq { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(540px, 100% - 32px); max-height: calc(100vh - 24px); overflow: auto; border-radius: 30px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .askq { padding: 16px 20px; gap: 8px; } .askq h2 { font-size: 1.4rem; } .askq .main { min-height: 50px; } .askq .plain { min-height: 44px; } .askq p, .steps3 span { font-size: .92rem; } }
+  body.ruken #s-ruken { display: block; }
+  .ai { padding: 3px 7px; border-radius: 7px; background: rgb(124 196 255 / .2); color: var(--pay-light); font: 600 .78rem/1 var(--font-text); }
+  .rk .avatar { display: grid; place-items: center; background: #0f5a4e; color: #fff; font: 400 1rem/1 var(--font-display); }
+  .p1, .p2, .p3, .k1 { display: none !important; }
+  body.person .p1, body.personans .p1, body.personans .p2, body.done .p1, body.done .p2 { display: grid !important; }
+  body.person .p3 { display: flex !important; }
+  body.done .k1 { display: flex !important; }
+  body:is(.person, .personans, .done) .k0 { display: none !important; }
+  body.personans button.p2 { display: flex !important; }
+  body.done .p4 { display: none !important; }
 </style>
 </head>
 <body class="inbox">
@@ -119,7 +140,31 @@
     <button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0"><i data-icon="reply"></i>Write back</button>
     <div class="wbox"><div class="area2">It worked on my phone but not on my computer.<span class="caret"></span></div><button class="main solid">Send to Pixel Fern</button></div><button class="rptl ans2"><i data-icon="flag"></i>Report this answer</button>
     <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p>
-    <button class="plain wait wb"><i data-icon="reply"></i>Add more</button><button class="rptl wait">Ask Ruken instead</button>
+    <button class="plain wait wb"><i data-icon="reply"></i>Add more</button><button class="rptl wait" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button>
+  </div>
+</section>
+
+<div class="dimq"></div>
+<section class="askq" role="dialog" aria-labelledby="aqh">
+  <h2 id="aqh">Ask Ruken instead?</h2>
+  <p>Pixel Fern hasn't answered in 2 days. Ruken can look at it now.</p>
+  <div class="steps3"><span><b>1</b>Ruken's helper, an AI, answers right away.</span><span><b>2</b>If that doesn't fix it, a person at Ruken takes over.</span><span><b>3</b>Pixel Fern still sees your question and can answer too.</span></div>
+  <button class="main solid" onclick="location.hash='ruken'">Ask Ruken</button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting for Pixel Fern</button>
+</section>
+
+<section class="scr" id="s-ruken">
+  <header class="top"><button class="round" aria-label="Back to your inbox"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Your question</h1><p class="lede">Now with Ruken. Pixel Fern's team still sees it.</p></div>
+    <div class="about"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span></div>
+    <div class="msg me"><small>You · 2 days ago</small><p>My Hat Pack isn't showing in the game.</p></div>
+    <div class="msg"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. Try this: in Moss Runner, tap the R on the edge, then Start over. The hats should be there.</p><small>2 hours ago</small></div>
+    <button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>
+    <div class="msg me p1"><small>You · 2 hours ago</small><p>I still need help</p></div>
+    <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
+    <div class="msg p2"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p><small>1 hour ago</small></div>
+    <button class="main solid p2 p4">That fixed it</button><button class="plain p2 p4"><i data-icon="reply"></i>Write back</button>
+    <p class="fixd1 k1" style="justify-self:center"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p>
   </div>
 </section>
 
