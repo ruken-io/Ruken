@@ -116,12 +116,13 @@
     <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
     <h2 id="si">Sign in to play</h2>
     <div class="row2">
-      <label>Phone number<span class="field"><span class="cc">+1</span>(555) 201-0142</span></label>
+      <label>Phone number<span class="field pf"><span class="cc">+1</span>(555) 201-0142</span></label>
       <label>Password<span class="field">••••••••••</span></label>
     </div>
     <button class="main solid">Sign in and play</button>
     <button class="linkish">Forgot your password?</button>
     <button class="plain glass">New here? Make an account</button>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="ka">A</kbd>Type</span><span><kbd class="kb">B</kbd>Close</span><span><kbd class="kx">X</kbd>Delete</span></div>
   </section>
 
   <section id="signup" class="sheet glass-heavy" role="dialog" aria-labelledby="su">
@@ -272,6 +273,11 @@
     <p class="caption">You've seen the clips we had. Check your Wi-Fi or data, then try again.</p>
     <button class="main solid">Try again</button>
   </section>
+
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="r"><button>1</button><button>2</button><button>3</button><button>4</button><button class="on">5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div>
+    <div class="r"><button class="w">⌫ Delete</button><button class="w">+ Country</button><button class="w ok" style="grid-column: span 4">Done</button></div>
+  </div>
 </main>
 <script>const v = () => { document.body.className = (location.hash || '#signin').slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>

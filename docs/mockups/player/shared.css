@@ -208,3 +208,28 @@ body.report #report, body.reported #reported { display: flex; }
 .vb { display: inline-grid; place-items: center; vertical-align: middle; } .vb .icon { width: .8em; height: .8em; filter: none !important; }
 .vb .vfill { fill: var(--pay-light); stroke: var(--pay-light); } .vb .vtick { stroke: var(--felt-deep, #0b2421); stroke-width: 2.6; }
 .vb.studio .vfill { fill: #b984af; stroke: #b984af; } /* Lilac, Wada */
+
+/* Gamepad (owner 19:41-19:42 UTC 12-05): the same screens on every device, made gamepad friendly. The chosen item wears
+   a thick white ring with a pale blue glow; a small strip names what the buttons do. Shown with ".pad" on a hash. */
+.padbar { display: none; }
+body.pad .padbar { display: flex; position: fixed; left: 50%; top: 86px; transform: translateX(-50%); z-index: 40; gap: 14px; align-items: center; padding: 8px 14px; border-radius: 18px; background: rgb(8 30 27 / .86); color: #fff; font: 600 .92rem/1 var(--font-text); white-space: nowrap; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.padbar span { display: inline-flex; align-items: center; gap: 6px; }
+.padbar kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: #fff; color: #0b2421; font: 700 .8rem/1 var(--font-text); corner-shape: round !important; }
+.padbar kbd.ka { background: #7cdc8c; } .padbar kbd.kb { background: #ff8a78; } .padbar kbd.ky { background: #ffd23f; } .padbar kbd.kx { background: #7cc4ff; }
+body.pad .pf { outline: 4px solid #fff !important; outline-offset: 3px; box-shadow: 0 0 0 10px rgb(167 212 228 / .45), 0 10px 30px rgb(0 0 0 / .35) !important; transform: scale(1.04); }
+@media (max-width: 600px) and (orientation: portrait) { body.pad .padbar { top: 72px; gap: 6px 10px; font-size: .8rem; padding: 7px 10px; flex-wrap: wrap; justify-content: center; white-space: normal; width: max-content; max-width: calc(100% - 24px); } .padbar kbd { min-width: 22px; height: 22px; } }
+@media (max-height: 500px) and (orientation: landscape) { body.pad .padbar { top: 64px; font-size: .82rem; padding: 6px 10px; } }
+/* Typing with a gamepad: our own keyboard, never the system one. */
+.padkeys { display: none; }
+body.keys .padkeys { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; gap: 6px; padding: 12px 12px 16px; background: #0b2421; box-shadow: 0 -10px 30px rgb(0 0 0 / .4); }
+.padkeys .r { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.padkeys button { min-height: 46px; border-radius: 12px; background: #17433d; color: #fff; font: 600 1.1rem/1 var(--font-text); }
+.padkeys button.w { grid-column: span 3; font-size: .95rem; } .padkeys button.ok { background: #0a6fc2; }
+.padkeys button.on { outline: 3px solid #fff; outline-offset: 1px; background: #2a6b62; }
+@media (orientation: landscape) { body.keys .padkeys { left: 50%; right: auto; transform: translateX(-50%); width: min(760px, 100%); border-radius: 22px 22px 0 0; } }
+@media (max-height: 500px) and (orientation: landscape) { .padkeys button { min-height: 32px; font-size: .95rem; } body.keys .padkeys { gap: 4px; padding: 8px; } .padkeys .r { gap: 4px; } }
+/* In a card or sheet the hints sit inside it, as its last line; on long pages they sit at the bottom edge. */
+body.pad .padbar.inl { position: static; transform: none; align-self: center; margin: 2px auto 0; background: rgb(0 0 0 / .22); box-shadow: none; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 6px 12px; max-width: 100%; }
+body.pad .padbar.low { top: auto; bottom: 14px; }
+@media (max-width: 600px) and (orientation: portrait) { body.pad .padbar.low { top: auto; bottom: 14px; } }
+@media (max-height: 500px) and (orientation: landscape) { body.pad .padbar.low { top: auto; bottom: 8px; } body.pad .padbar.inl { margin-top: 0; } }
