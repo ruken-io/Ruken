@@ -189,6 +189,13 @@ describe('pull requests', () => {
     const json = (o: object) => bash(`gh api -X POST repos/o/r/pulls --input - <<'EOF'\n${JSON.stringify(o)}\nEOF`, list(0));
     expect(refused(json({ title: 'T', head: 'feature', base: 'main', draft: true, body: GOOD_BODY }))).toBe(false);
     expect(refused(json({ title: 'T', head: 'feature', base: 'main', body: GOOD_BODY }))).toBe(true);
+    // Nothing GitHub would read beside the body and draft flag the hooks checked (review of 179cddf, finding 1).
+    expect(refused(post('-F draft=true -F issue=5'))).toBe(true);
+    expect(refused(json({ head: 'feature', base: 'main', draft: true, body: GOOD_BODY, issue: 5 }))).toBe(true);
+    write('good.json', JSON.stringify({ title: 'T', head: 'feature', base: 'main', draft: true, body: GOOD_BODY }));
+    expect(refused(bash('gh api repos/o/r/pulls --input good.json', list(0)))).toBe(false);
+    expect(refused(bash('gh api repos/o/r/pulls --input good.json -F draft=false -f body=evil', list(0)))).toBe(true);
+    expect(refused(bash(`gh api 'repos/o/r/pulls?draft=false&body=evil' -f title=T -f head=feature -f base=main -F draft=true -F body=@body.md`, list(0)))).toBe(true);
     // Other writes to pull requests still go through gh pr.
     expect(refused(bash('gh api -X PATCH repos/o/r/pulls/5 -f body=x'))).toBe(true);
     expect(refused(bash('gh api -X POST repos/o/r/git/refs -f ref=refs/heads/x -f sha=abc'))).toBe(true);

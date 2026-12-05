@@ -18,4 +18,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 22:45 UTC (card): the organization's login is `ruken-io`.
 - 2026-12-04 22:45 UTC: "use claude for chrome to do all that, I'll do the owner commands when everything is ready for me to paste" (web steps are done in the browser; the owner's commands come once, paste-ready, with no secret prompts).
 - 2026-12-04 22:55 UTC: "Rename the old RukenApp to RukenAppV1 and archive private it" (done the same minute: `ruken-io/RukenAppV1`, private and archived; it is still the read-only source to port from).
-- 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same title/body/draft checks as `gh pr create`.
+- 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same body, draft and open-limit checks as `gh pr create`.

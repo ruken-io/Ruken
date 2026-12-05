@@ -587,7 +587,7 @@ function apiChecks(ctx, cwd, inRepo, ghRepo, given, givenDynamic, stdin, refuse)
     // Opening a pull request with POST repos/o/r/pulls (cloud sessions, where gh pr create needs GraphQL): the same
     // checks as gh pr create, on the body and draft flag the call sends (owner, 2026-12-05).
     if (owner && /^repos\/[^/]+\/[^/]+\/pulls$/.test(path) && (method ?? 'POST') === 'POST')
-      return restCreate(ctx, cwd, fields, inputs, read, refuse);
+      return restCreate(ctx, endpoint, fields, inputs, read, refuse);
     if (!inRepo) return;
     if (/(^|\/)(pulls|merges|git\/refs)(\/|$)/.test(path)) refuse('bypassFlags', AROUND);
     return;
@@ -605,11 +605,17 @@ function apiChecks(ctx, cwd, inRepo, ghRepo, given, givenDynamic, stdin, refuse)
 // The body and draft flag of a REST pull request create: from --input's JSON when given (gh then sends the fields
 // as the query string), else from -f/-F fields. -F body=@file reads a file; -F draft=true is the boolean GitHub needs
 // (-f draft=true is the string "true"). A body the hooks cannot read counts as no body.
-function restCreate(ctx, cwd, fields, inputs, read, refuse) {
+// Refused outright when GitHub could use a body or draft flag the hooks did not read: a query in the route, fields
+// beside --input (gh sends them as the query string), or `issue` (the pull request takes that issue's title and body).
+function restCreate(ctx, endpoint, fields, inputs, read, refuse) {
+  const SHOWN = 'Open it with the body and draft flag in the call itself: no ? in the route, no fields beside --input, no issue.';
+  if (endpoint.includes('?') || (inputs.length && fields.length) || fields.some((f) => f.key.split('[')[0] === 'issue'))
+    return refuse('prBody', SHOWN);
   let body = null; let draft = false;
   if (inputs.length) {
     let json = null;
     try { json = inputs.length === 1 ? JSON.parse(read(inputs[0].value, inputs[0].dyn)) : null; } catch { json = null; }
+    if (json && typeof json === 'object' && 'issue' in json) return refuse('prBody', SHOWN);
     if (json && typeof json.body === 'string') body = json.body;
     draft = json?.draft === true;
   } else {
