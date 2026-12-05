@@ -102,3 +102,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 16:49 UTC: never promise how long a check takes (no "a day or two", "same day"); say "We'll tell you soon" instead.
 - 2026-12-05 16:32 UTC: "I don't like V1 features plan as a name, it's just our plan; let's have one master plan document and we stick to it" (`docs/superpowers/plan.md`). Maker studio is the next mockup topic ("we need to create that page next"). Achievements on a new game just say "New".
 - 2026-12-05 16:42 UTC: "maker studio should be the combination between game submission and post-game creation, game submission was mostly solved with V1".
+- 2026-12-05 16:52 UTC: a maker is a studio that can have more than one person; the studio needs fleshing out for teams.
+- 2026-12-05 16:53 UTC (card): age ratings come from questions: the maker taps what is in the game (like "A few rude words"), Ruken works out the age and shows a short note players see.
+- 2026-12-05 16:53 UTC (card): a studio is a team with roles: invite people by their Ruken name, each is Owner, Can edit, or Can see numbers; money shares stay a separate screen.
