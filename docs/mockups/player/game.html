@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game page</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* The game page (owner, 00:02 UTC): everything a Steam store page has, in plain words, and the maker can dress it
+     like an itch.io page (colours, font, banner). Reached by tapping a clip in the feed (not Play), or Game page in
+     the Play card. #ruken is the plain Ruken look, #custom a maker's own colours, #edit the maker changing them. */
+  html, body { overflow: auto; height: auto; }
+  :root { --pg-bg: radial-gradient(ellipse at 50% 0%, #1d4a43, var(--felt-deep) 70%); --pg-card: rgb(255 255 255 / .07); --pg-text: var(--chalk); --pg-soft: var(--sage); --pg-accent: #ffd23f; --pg-line: rgb(255 255 255 / .12); --pg-font: var(--font-display); }
+  body.custom, body.edit { --pg-bg: linear-gradient(#f4ecd8, #efe3c6); --pg-card: rgb(255 255 255 / .6); --pg-text: #3b2a1a; --pg-soft: #7a6146; --pg-accent: #c0662b; --pg-line: rgb(59 42 26 / .14); --pg-font: "Young Serif", Georgia, serif; }
+  body.custom .tag, body.edit .tag, body.custom .chip, body.edit .chip { background: rgb(79 138 58 / .16); }
+  body.custom .text-ink, body.edit .text-ink { text-shadow: none; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--pg-bg); color: var(--pg-text); }
+  .banner { display: none; height: 120px; background: linear-gradient(90deg, #4f8a3a, #8bbf5c 40%, #f2c14e); }
+  body.custom .banner, body.edit .banner { display: block; }
+  .top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+  .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+  .top .ttl { font: 600 1.05rem/1 var(--font-text); margin-right: auto; opacity: 0; }
+  .wrap { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 0 0 48px; display: grid; gap: 22px; }
+  .hero { position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; box-shadow: 0 20px 50px rgb(0 0 0 / .35); }
+  .hero .clip { position: absolute; inset: 0; display: block !important; }
+  .hero .playclip { position: absolute; left: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
+  .thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .thumbs span { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
+  .thumbs span .clip { position: absolute; inset: 0; display: block !important; }
+  .thumbs .on { box-shadow: 0 0 0 3px var(--pg-accent); }
+  h1 { font: 400 2.6rem/1.05 var(--pg-font); }
+  .maker { display: flex; align-items: center; gap: 12px; font: 600 1.1rem/1 var(--font-text); }
+  .maker .follow { margin-left: 6px; min-height: 44px; padding: 0 16px; border-radius: 16px; box-shadow: inset 0 0 0 2px currentColor; }
+  .line { font: 400 1.15rem/1.45 var(--font-text); color: var(--pg-soft); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 8px 14px; border-radius: 14px; background: var(--pg-card); font: 600 .95rem/1 var(--font-text); }
+  .acts { display: grid; grid-template-columns: 1fr repeat(3, 64px); gap: 10px; }
+  .acts .play { min-height: 72px; padding: 0; }
+  .acts .ib { min-height: 72px; border-radius: 22px; display: grid; place-items: center; background: var(--pg-card); }
+  body.custom .acts .ib .icon, body.edit .acts .ib .icon { filter: none; }
+  .box { border-radius: 26px; background: var(--pg-card); padding: 20px; display: grid; gap: 12px; }
+  .box h2 { font: 400 1.6rem/1.1 var(--pg-font); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .facts div { display: grid; gap: 4px; }
+  .facts small { font: 400 .9rem/1 var(--font-text); color: var(--pg-soft); }
+  .facts b { font: 600 1.05rem/1.25 var(--font-text); }
+  .facts .score { color: var(--pg-accent); }
+  .about p { font: 400 1.05rem/1.55 var(--font-text); }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .shots span { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; }
+  .shots .clip { position: absolute; inset: 0; display: block !important; }
+  .post { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--pg-line); }
+  .post b { font: 600 1.1rem/1.2 var(--font-text); }
+  .post small, .meta { font: 400 .9rem/1.2 var(--font-text); color: var(--pg-soft); }
+  .badges { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .badges span { aspect-ratio: 1; border-radius: 30%; display: grid; place-items: center; font-size: 1.6rem; background: var(--pg-card); box-shadow: inset 0 0 0 2px var(--pg-line); }
+  .badges .got { background: linear-gradient(135deg, #ffd23f, #ff9f43); }
+  .sum { display: flex; align-items: center; gap: 16px; }
+  .sum .n { font: 400 3rem/1 var(--pg-font); }
+  .sum .w { font: 600 1.1rem/1.2 var(--font-text); color: var(--pg-accent); }
+  .rev { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--pg-line); }
+  .rev .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); }
+  .rev .who .avatar { width: 32px; height: 32px; }
+  .rev .st { margin-left: auto; color: var(--pg-accent); }
+  .rev p { font: 400 1rem/1.45 var(--font-text); }
+  .wide { min-height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 1.05rem/1 var(--font-text); background: var(--pg-card); box-shadow: inset 0 0 0 1px var(--pg-line); }
+  .wide.write { background: var(--pg-text); color: var(--felt-deep); }
+  body.custom .wide.write, body.edit .wide.write { color: #f4ecd8; }
+  .wide.write .icon { filter: none; }
+  .talk { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding-top: 10px; border-top: 1px solid var(--pg-line); font: 600 1.02rem/1.25 var(--font-text); }
+  .talk small { grid-column: 1; font: 400 .9rem/1 var(--font-text); color: var(--pg-soft); }
+  .talk .c { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--pg-soft); font-weight: 400; }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+  .tile { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; }
+  .tile .clip { position: absolute; inset: 0; display: block !important; }
+  .tile span { position: absolute; left: 10px; bottom: 8px; font: 600 .95rem/1 var(--font-text); color: #fff; text-shadow: var(--glass-ink); }
+  .report { justify-self: center; min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--pg-soft); }
+  .main, .side-col { display: grid; gap: 22px; align-content: start; }
+  .head { display: grid; gap: 14px; }
+
+  /* The maker changing the look, like itch.io's theme editor. */
+  .edit-panel { display: none; }
+  body.edit .edit-panel { display: grid; position: fixed; right: 16px; bottom: 16px; z-index: 5; width: 360px; gap: 12px; padding: 18px; border-radius: 30px; background: linear-gradient(170deg, rgb(0 92 81 / .95), rgb(17 47 44 / .97)); color: var(--chalk); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+  .edit-panel h2 { font: 400 1.5rem/1 var(--font-display); }
+  .edit-panel .opt { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 48px; font: 600 1rem/1 var(--font-text); border-top: 1px solid rgb(255 255 255 / .1); }
+  .sw { display: flex; gap: 6px; }
+  .sw i { width: 30px; height: 30px; border-radius: 35%; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .5); }
+  .sw .on { box-shadow: 0 0 0 3px var(--pay-light); }
+  .edit-panel .val { color: var(--sage); font-weight: 400; }
+  .edit-panel .done { min-height: 56px; border-radius: 20px; background: var(--glass-pay); font: 600 1.15rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .wrap { width: calc(100% - 24px); gap: 16px; }
+    h1 { font-size: 2rem; }
+    .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .thumbs span:nth-child(5) { display: none; }
+    .acts { grid-template-columns: 1fr repeat(3, 54px); } .acts .play, .acts .ib { min-height: 60px; } .acts .play { font-size: 1.4rem; }
+    .badges { grid-template-columns: repeat(4, minmax(0, 1fr)); } .badges span:nth-child(n+5) { display: none; }
+    .row .tile:nth-child(3) { display: none; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .box { padding: 16px; }
+    body.edit .edit-panel { left: 12px; right: 12px; width: auto; bottom: 12px; }
+  }
+  /* Sideways and computer: Steam's two columns. The left holds the clip, the story and the reviews; the right holds
+     Play and the facts, and stays in view. */
+  @media (orientation: landscape) {
+    .wrap { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 26px; align-items: start; }
+    .main { grid-column: 1; grid-row: 1 / span 3; }
+    .side-col { grid-column: 2; position: sticky; top: 84px; }
+    .shots { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .wrap { grid-template-columns: minmax(0, 1fr) 300px; width: calc(100% - 24px); gap: 14px; }
+    .side-col { top: 70px; gap: 12px; }
+    h1 { font-size: 1.7rem; }
+    .acts .play, .acts .ib { min-height: 56px; } .acts { grid-template-columns: 1fr repeat(3, 48px); }
+    .box { padding: 14px; }
+    .top .round { width: 44px; height: 44px; }
+    body.edit .edit-panel { width: 320px; padding: 12px; gap: 6px; } .edit-panel .opt { min-height: 38px; } .edit-panel .done { min-height: 44px; }
+  }
+</style>
+</head>
+<body class="ruken">
+<main class="screen" data-state="ready">
+  <div class="banner" aria-hidden="true"></div>
+  <header class="top">
+    <button class="round glass" aria-label="Back to the feed"><i data-icon="back"></i></button>
+    <span class="ttl">Moss Runner</span>
+    <button class="round glass" aria-label="Search"><i data-icon="search"></i></button>
+  </header>
+  <div class="wrap">
+    <div class="main">
+      <div class="hero"><div class="clip" data-scene="mossWide"></div><button class="playclip glass" aria-label="Sound on"><i data-icon="muted"></i></button></div>
+      <div class="thumbs">
+        <span class="on"><div class="clip" data-scene="mossWide"></div></span>
+        <span><div class="clip" data-scene="moss"></div></span>
+        <span><div class="clip" data-scene="mossWide"></div></span>
+        <span><div class="clip" data-scene="moss"></div></span>
+        <span><div class="clip" data-scene="mossWide"></div></span>
+      </div>
+      <section class="box about">
+        <h2>About this game</h2>
+        <p>Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</p>
+        <p>Made by one person in a little garden shed. New levels every month.</p>
+      </section>
+      <section class="box">
+        <h2>Pictures</h2>
+        <div class="shots"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="moss"></div></span><span><div class="clip" data-scene="mossWide"></div></span></div>
+      </section>
+      <section class="box">
+        <h2>Reviews</h2>
+        <div class="sum"><span class="n">4.6</span><div><div class="w">★★★★★ Players love it</div><div class="meta">128 reviews · 94% say yes</div></div></div>
+        <button class="wide write"><i data-icon="star"></i>Write a review</button>
+        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p></article>
+        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
+        <button class="wide">All 128 reviews<i data-icon="next"></i></button>
+      </section>
+      <section class="box">
+        <h2>What's new</h2>
+        <div class="post"><b>Level 6: the frog pond</b><small>3 days ago</small><span>A new level with lily pads that sink if you wait too long.</span></div>
+        <div class="post"><b>Saves your spot now</b><small>2 weeks ago</small><span>Leave mid-level and come back where you were.</span></div>
+      </section>
+      <section class="box">
+        <h2>Talk about it</h2>
+        <div class="talk">How do I get past the purple things?<small>Ava · 12 replies</small><span class="c">›</span></div>
+        <div class="talk">Ideas for level 7<small>Pixel Fern (maker) · 31 replies</small><span class="c">›</span></div>
+        <button class="wide">All 34 talks<i data-icon="next"></i></button>
+      </section>
+      <section class="box">
+        <h2>More from Pixel Fern</h2>
+        <div class="row"><a class="tile"><div class="clip" data-scene="tavern"></div><span>Frog Inn</span></a><a class="tile"><div class="clip" data-scene="mossWide"></div><span>Coin Hill</span></a><a class="tile"><div class="clip" data-scene="neon"></div><span>Night Lap</span></a></div>
+      </section>
+      <section class="box">
+        <h2>More like this</h2>
+        <div class="row"><a class="tile"><div class="clip" data-scene="neon"></div><span>Neon Drift</span></a><a class="tile"><div class="clip" data-scene="tavern"></div><span>Tiny Tavern</span></a><a class="tile"><div class="clip" data-scene="mossWide"></div><span>Leaf Jump</span></a></div>
+      </section>
+      <button class="report">Report this game</button>
+    </div>
+    <aside class="side-col">
+      <div class="head">
+        <h1>Moss Runner</h1>
+        <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<button class="follow">Follow</button></div>
+        <p class="line">Jump, grab the coins, don't touch the purple things.</p>
+        <div class="tags"><span class="tag">Jumping</span><span class="tag">Cute</span><span class="tag">Short levels</span><span class="tag">For everyone</span></div>
+      </div>
+      <div class="acts"><button class="play"><i data-icon="play"></i>Play</button><button class="ib" aria-label="Like"><i data-icon="heart"></i></button><button class="ib" aria-label="Save"><i data-icon="save"></i></button><button class="ib" aria-label="Share"><i data-icon="share"></i></button></div>
+      <section class="box">
+        <div class="facts">
+          <div><small>Reviews</small><b class="score">★ 4.6 Players love it</b></div>
+          <div><small>Played</small><b>12,400 times</b></div>
+          <div><small>Out since</small><b>November 2026</b></div>
+          <div><small>Last update</small><b>3 days ago</b></div>
+          <div><small>Plays with</small><b>Touch, keyboard, controller</b></div>
+          <div><small>Players</small><b>Just you</b></div>
+          <div><small>Words in</small><b>English, Spanish</b></div>
+          <div><small>Ready in</small><b>About 5 seconds</b></div>
+        </div>
+      </section>
+      <section class="box">
+        <h2>Badges to earn</h2>
+        <div class="badges"><span class="got">🪙</span><span class="got">🐸</span><span>⭐</span><span>🍄</span><span>🏃</span><span>🌙</span></div>
+        <span class="meta">You have 2 of 12</span>
+      </section>
+    </aside>
+  </div>
+
+  <aside class="edit-panel" aria-label="Make it yours">
+    <h2>Make it yours</h2>
+    <div class="opt">Background<span class="sw"><i class="on" style="background:#f4ecd8"></i><i style="background:#112f2c"></i><i style="background:#1d1b3a"></i></span></div>
+    <div class="opt">Text<span class="sw"><i class="on" style="background:#3b2a1a"></i><i style="background:#fff"></i></span></div>
+    <div class="opt">Buttons and stars<span class="sw"><i class="on" style="background:#c0662b"></i><i style="background:#ffd23f"></i><i style="background:#7cc4ff"></i></span></div>
+    <div class="opt">Title font<span class="val">Young Serif ›</span></div>
+    <div class="opt">Banner picture<span class="val">Change ›</span></div>
+    <button class="done">Save my page</button>
+  </aside>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#ruken').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>

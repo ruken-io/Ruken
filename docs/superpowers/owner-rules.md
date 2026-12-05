@@ -33,3 +33,8 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 23:42 UTC: Play tab is just the R, short and more see-through; no logo in the sidebar; sidebar carries Game Pass-style options (sound, full screen, touch buttons, start over, report a problem).
 - 2026-12-04 23:52 UTC (card): apply Fable's Play critique but keep the small see-through R tab: compact green card, Keep playing as the one main action, no X or Leave game.
 - 2026-12-05 00:00 UTC: Play card drops Touch buttons, Like, Save and Share; add Reviews.
+- 2026-12-05 00:02 UTC: the clips screen is called "feed". Play card goes to the Game page; there is a game page with everything a Steam page has, plus itch.io-style maker customization.
+- 2026-12-05 00:03 UTC: tapping the clip in the feed (not Play) opens the game page.
+- 2026-12-05 00:05 UTC: at build time, anime.js micro-animations and page transitions everywhere; native-app feel with gamepad support.
+- 2026-12-05 00:07 UTC: buttons must never overlap content (More ways panel fixed).
+- 2026-12-05 00:08 UTC: password hint reads "At least 8 characters".

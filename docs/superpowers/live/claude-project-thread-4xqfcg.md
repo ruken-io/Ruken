@@ -1,4 +1,4 @@
-- Current task: queue task 2, mockups of the player screens in direction A; every screen in the spec list is drawn at all four sizes, with icon-only menu and wide clips sideways.
-- Last commit: 811181a (2026-12-04 23:36 UTC)
-- Next step: record the maker and You picks in spec section 3; open the PR once the hook allows it.
-- Open decisions: owner cards for maker tiles (square or wide) and You page (one page or tabs); no PR yet (hook vs GraphQL 403, reported).
+- Current task: queue task 2, mockups of the player screens in direction A; now with the game page (Steam-style, maker colours) and Play's Reviews view.
+- Last commit: 2f5da1a (2026-12-05 00:10 UTC)
+- Next step: owner looks at the game page and Reviews; record the maker and You picks; open the PR once the hook allows it.
+- Open decisions: maker tiles (square or wide), You page (one page or tabs), what a review holds and who can write one; no PR yet (hook vs GraphQL 403, reported).
