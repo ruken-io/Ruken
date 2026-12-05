@@ -93,3 +93,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 15:55 UTC: a Fable pass of the whole game page (applied: Play near the top on phones, one Reviews tile, no second videos tile, store after reviews, one blue Buy, Ask to playtest a real button, Stop asking, banner picture, Make it yours closes, reply box pinned, clearer copy).
 - 2026-12-05 16:15 UTC (card): achievements have no icons; the left spot shows how rare each one is in big digits ("12%" over "have it"), filled in the main colour for the ones you have, with a tick and Got it.
 - 2026-12-05 16:17 UTC: the four numbers (reviews, this week, out since, ready in) move into the title panel, 2 by 2 under Repost and Share; on phones they come after the tags.
+- 2026-12-05 16:29 UTC: the game page mockups are approved visually ("it's gold").
