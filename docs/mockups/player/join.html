@@ -47,6 +47,11 @@
   .main { min-height: 68px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.3rem/1 var(--font-text); }
   .quiet { min-height: 52px; font: 600 1.1rem/1 var(--font-text); color: var(--pay-light); }
   .fine { font: 400 .98rem/1.45 var(--font-text); color: var(--sage); }
+  .plan.off { opacity: .5; box-shadow: inset 0 0 0 2px rgb(180 205 194 / .18); cursor: not-allowed; }
+  .plan.off .price { font-size: 1.6rem; }
+  .beta { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 20px; corner-shape: squircle; background: rgb(167 212 228 / .12); box-shadow: inset 0 0 0 2px rgb(167 212 228 / .45); font: 400 .98rem/1.4 var(--font-text); color: var(--sage); }
+  .beta b { color: var(--chalk); font-weight: 600; }
+  .beta i { flex-shrink: 0; color: var(--pay-light); margin-top: 1px; }
   .fine b { color: var(--chalk); font-weight: 600; }
 
   /* Pay: our summary on the left, Coinflow's card form (embedded, in our colours) on the right. */
@@ -100,14 +105,14 @@
   <div class="wrap">
     <section id="join" class="step">
       <div class="col">
-        <div class="wall"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="neon"></div></span><span><div class="clip" data-scene="tavern"></div></span><b class="count">240 games</b></div>
+        <div class="wall"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="neon"></div></span><span><div class="clip" data-scene="tavern"></div></span></div>
         <span class="kick">Membership</span>
         <h1>Join Ruken to play</h1>
         <p class="lede">Every game here, made by small makers, right in your browser.</p>
         <div class="gets">
-          <div class="get"><i data-icon="games"></i><b>Every game</b><small>All 240, and every new one</small></div>
+          <div class="get"><i data-icon="games"></i><b>Every game</b><small>Every game here, and every new one</small></div>
           <div class="get"><i data-icon="noads"></i><b>No ads</b><small>Not before, during or after</small></div>
-          <div class="get"><i data-icon="devices"></i><b>Phone and computer</b><small>Pick up where you left off</small></div>
+          <div class="get"><i data-icon="devices"></i><b>Phone, tablet and computer</b><small>Pick up where you left off</small></div>
         </div>
       </div>
       <div class="col">
@@ -115,10 +120,10 @@
           <h2>Pick how you pay</h2>
           <div class="plans" role="radiogroup" aria-label="Plan">
             <button class="plan on" role="radio" aria-checked="true"><b>Monthly</b><span class="price">$0</span><small>a month</small></button>
-            <button class="plan" role="radio" aria-checked="false"><b>Yearly</b><span class="price">$0</span><small>a year</small></button>
+            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small>When paid plans start</small></button>
           </div>
           <button class="main solid">Continue</button>
-          <p class="fine"><b>Free for now.</b> Stop any time in You. Changed your mind? Money back within 14 days.</p>
+          <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b> When paid plans start, we'll text you first. You can stop any time.</span></p>
         </div>
         <button class="quiet">Not now</button>
       </div>
@@ -133,7 +138,7 @@
           <div class="sumrow"><span>Each month</span><span>$0.00</span></div>
           <div class="sumrow total"><span>Today</span><span>$0.00</span></div>
         </div>
-        <p class="fine">Money back within 14 days if you change your mind.</p>
+        <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b> We'll text you before it ever costs money.</span></p>
       </div>
       <div class="col">
         <div class="card">
