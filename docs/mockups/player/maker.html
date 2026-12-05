@@ -137,6 +137,28 @@
     .step { min-height: 54px; } .steps { grid-template-columns: 1fr 1fr 1fr; } .step { flex-direction: column; align-items: flex-start; padding: 12px; gap: 8px; }
   }
   @media (max-width: 600px) and (orientation: portrait) { body.saved .savednote { white-space: normal; width: calc(100% - 32px); } .step { flex-wrap: wrap; padding: 14px 16px; } .step div { flex: 1 1 calc(100% - 60px); } .step .go2 { margin-left: 54px; } .eq h2 { font-size: 1.7rem; } .eq .body { padding-top: 22px; } .eq .foot .bk { flex-basis: 96px; } }
+  /* Every card has three rows (owner, 21:17 UTC 12-05): a top row (the title, close on the right), the content, then
+     a bottom row with the main buttons and links. The rows never overlap: only the content scrolls. */
+  .eq .top { flex: none; gap: 16px; padding: 18px 0 14px; width: min(620px, 100% - 44px); margin: 0 auto; }
+  .eq .top .t { min-width: 0; display: grid; gap: 6px; text-align: left; }
+  .eq .top .t small { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .eq .top h2 { font-size: 1.9rem; }
+  .eq .top button { flex: none; min-height: 48px; }
+  .eq .bar { flex: none; width: min(620px, 100% - 44px); margin: 0 auto; }
+  .eq .body { padding-top: 22px; }
+  .eq .foot { flex: none; border-top: 1px solid rgb(180 205 194 / .18); }
+  #start .step { cursor: pointer; } #start .step .go { flex: none; width: 24px; height: 24px; color: var(--sage); }
+  #start .step.done { cursor: default; }
+  .rpanel { overflow: hidden; }
+  .ptop, .pbody, .pbot { align-self: stretch; }
+  .ptop { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .ptop h2 { min-height: 52px; margin: 0; padding: 0 !important; display: flex; align-items: center; }
+  .ptop .x { position: static; margin-left: 12px; }
+  .pbody { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: inherit; }
+  .pbot { flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .rpanel .q, .rpanel .pbody > p { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
+  @media (max-width: 600px) and (orientation: portrait) { .eq .top { padding: 14px 0 12px; width: calc(100% - 32px); } #start .step { flex-wrap: nowrap; } .eq .top h2 { font-size: 1.45rem; } .eq .bar { width: calc(100% - 32px); } .eq .body { padding-top: 16px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .eq .top { padding: 8px 0; width: calc(100% - 32px); } .eq .top h2 { font-size: 1.3rem; } .eq .top .t small { font-size: .85rem; } .eq .top button { min-height: 40px; } .eq .bar { width: calc(100% - 32px); } .eq .body { padding-top: 10px; } .ptop h2 { min-height: 44px; } .pbot { gap: 6px; } }
 </style>
 </head>
 <body class="grid">
@@ -181,63 +203,64 @@
   </nav>
 </main>
   <section class="eq" id="e-pic" role="dialog" aria-label="Change your page, step 1 of 4">
-    <div class="top"><span>Your page · 1 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:25%"></i></div>
-    <div class="body"><h2>Your picture and background</h2><p>Players see these at the top of your page.</p>
+    <header class="top"><div class="t"><small>Your page · 1 of 4</small><h2>Your picture and background</h2></div><button>Finish later</button></header><div class="bar"><i style="width:25%"></i></div>
+    <div class="body"><p>Players see these at the top of your page.</p>
       <div class="pics"><span class="pic"></span><div><button><i data-icon="image"></i>Pick a photo</button></div></div>
       <div><div class="banner"><div class="clip" data-scene="moss"></div><span>Background: your newest clip, blurred</span></div></div>
       <div class="two3"><button class="opt"><i data-icon="image"></i>Pick a picture</button><button class="opt">Use my clip</button></div>
       <p class="note">We check new photos before anyone sees them.</p></div>
-    <div class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></div>
+    <footer class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></footer>
   </section>
   <section class="eq" id="e-line" role="dialog" aria-label="Change your page, step 2 of 4">
-    <div class="top"><span>Your page · 2 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:50%"></i></div>
-    <div class="body"><h2>Say what you make, in one line</h2><p>This sits under your name.</p>
+    <header class="top"><div class="t"><small>Your page · 2 of 4</small><h2>Say what you make, in one line</h2></div><button>Finish later</button></header><div class="bar"><i style="width:50%"></i></div>
+    <div class="body"><p>This sits under your name.</p>
       <span class="fld">Small bright games about moss, coins and frogs. New one every month.</span><p class="note">68 of 120 letters</p></div>
-    <div class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></div>
+    <footer class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></footer>
   </section>
   <section class="eq" id="e-links" role="dialog" aria-label="Change your page, step 3 of 4">
-    <div class="top"><span>Your page · 3 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:75%"></i></div>
-    <div class="body"><h2>Your links</h2><p>Big buttons under your name, in this order. Most makers add 2 or 3.</p>
+    <header class="top"><div class="t"><small>Your page · 3 of 4</small><h2>Your links</h2></div><button>Finish later</button></header><div class="bar"><i style="width:75%"></i></div>
+    <div class="body"><p>Big buttons under your name, in this order. Most makers add 2 or 3.</p>
       <div class="lk"><span class="mark" style="background:#5865f2">D</span><span class="u">Discord<small>discord.gg/pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
       <div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span class="u">itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
       <div class="lk"><span class="mark" style="background:#ff0033">▶</span><span class="u">YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
       <button class="add"><i data-icon="plus"></i>Add a link</button><p class="note">We check links before players see them.</p></div>
-    <div class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></div>
+    <footer class="foot"><button class="bk">Back</button><button class="nx solid">Next</button></footer>
   </section>
   <section class="eq" id="e-games" role="dialog" aria-label="Change your page, step 4 of 4">
-    <div class="top"><span>Your page · 4 of 4</span><button>Finish later</button></div><div class="bar"><i style="width:100%"></i></div>
-    <div class="body"><h2>How should your games show?</h2>
+    <header class="top"><div class="t"><small>Your page · 4 of 4</small><h2>How should your games show?</h2></div><button>Finish later</button></header><div class="bar"><i style="width:100%"></i></div>
+    <div class="body">
       <div class="two3"><button class="shape on"><i class="s" style="grid-template-columns:1fr 1fr"><b style="height:54px"></b><b style="height:54px"></b></i>Square, two a row</button><button class="shape"><i class="s"><b style="height:26px"></b><b style="height:26px"></b></i>Wide, one a row</button></div>
       <p>Your newest game goes first. Drag to change the order.</p>
       <div class="lk"><i data-icon="more"></i><span class="u">Moss Runner<small>New</small></span></div><div class="lk"><i data-icon="more"></i><span class="u">Neon Drift</span></div><div class="lk"><i data-icon="more"></i><span class="u">Tiny Tavern</span></div></div>
-    <div class="foot"><button class="bk">Back</button><button class="nx solid">Save my page</button></div>
+    <footer class="foot"><button class="bk">Back</button><button class="nx solid">Save my page</button></footer>
   </section>
   <section class="eq" id="start" role="dialog" aria-label="Welcome, maker">
-    <div class="top"><span>Welcome, maker</span><button>Finish later</button></div>
-    <div class="body"><h2>Three steps and your games are on Ruken</h2><p>Do them in any order. Players can't see your page until your first game is in.</p>
+    <header class="top"><div class="t"><small>Welcome, maker</small><h2>Three steps and your games are on Ruken</h2></div><button>Finish later</button></header>
+    <div class="body"><p>Do them in any order. Players can't see your page until your first game is in.</p>
       <div class="steps">
         <div class="step done"><span class="n"><i data-icon="check"></i></span><div><b>Pick your address</b><small>ruken.io/pixelfern</small></div></div>
-        <div class="step"><span class="n">2</span><div><b>Make your page</b><small>Picture, one line, your links</small></div><button class="go2 solid">Start</button></div>
-        <div class="step"><span class="n">3</span><div><b>Add your first game</b><small>A few questions and a clip</small></div><button class="go2" style="background:var(--felt);">Add a game</button></div>
+        <button class="step"><span class="n">2</span><div><b>Make your page</b><small>Picture, one line, your links</small></div><i class="go" data-icon="next"></i></button>
+        <button class="step"><span class="n">3</span><div><b>Add your first game</b><small>A few questions and a clip</small></div><i class="go" data-icon="next"></i></button>
       </div></div>
+    <footer class="foot"><button class="nx solid">Make your page</button></footer>
   </section>
   <div class="savednote" role="status"><i data-icon="check"></i>Saved. Your new photo shows once we've checked it.</div>
   <div class="rdim"></div>
   <section id="vinfo" class="rpanel" role="dialog" aria-labelledby="vih">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="vih"><span class="vb"><i data-icon="verified"></i></span>&nbsp;Verified maker</h2>
-    <p>Ruken checked that Pixel Fern is really who it says. Ticks are free, and nobody can buy one.</p>
-    <p class="hint"><span class="vb studio"><i data-icon="business"></i></span> A lilac square tick means a verified studio, a registered company.</p>
-    <button class="go">Got it</button>
+    <header class="ptop"><h2 id="vih"><span class="vb"><i data-icon="verified"></i></span>&nbsp;Verified maker</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody"><p>Ruken checked that Pixel Fern is really who it says. Ticks are free, and nobody can buy one.</p>
+    <p class="hint"><span class="vb studio"><i data-icon="business"></i></span> A lilac square tick means a verified studio, a registered company.</p></div>
+    <footer class="pbot"><button class="go">Got it</button></footer>
   </section>
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="rph">Report Pixel Fern</h2>
+    <header class="ptop"><h2 id="rph">Report Pixel Fern</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody">
     <div class="what"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span>Their page, links and games</span></div>
-    <p class="hint">What's wrong?</p>
+    <p class="q">What's wrong?</p>
     <div class="why"><button>Their games or page aren't OK for kids</button><button>They're mean or hateful</button><button class="on">They're pretending to be someone else</button><button>A link goes somewhere bad</button><button>They took someone else's game</button><button>Something else</button></div>
     <div class="also"><span>Hide everything from Pixel Fern<small>Their games won't come up in your feed.</small></span><i class="sw"></i></div>
-    <button class="go">Send report</button>
+    </div>
+    <footer class="pbot"><button class="go">Send report</button></footer>
   </section>
 <script>const v = () => { document.body.className = (location.hash || '#grid').slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>

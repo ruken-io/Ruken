@@ -164,6 +164,20 @@
   .pn { box-shadow: none; }
   @media (orientation: portrait) { .pn::before { content: ""; align-self: center; width: 44px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .28); margin: -10px 0 2px; flex: none; } }
   @media (max-height: 500px) and (orientation: landscape) { .pn .x { width: 44px; height: 44px; } }
+  /* Owner 21:17 UTC 12-05: every card, sheet and panel is a top row (title, back on the left, close on the right),
+     the content, then a bottom row (main actions and links), so nothing overlaps. Only the middle scrolls. */
+  .pn { overflow: hidden; }
+  .ptop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgb(180 205 194 / .18); flex: none; }
+  .pn .ptop h3 { padding-right: 0; min-width: 0; }
+  .pn .x { position: static; flex: none; }
+  .pmid { display: flex; flex-direction: column; gap: 14px; overflow: auto; min-height: 0; flex: 1 1 auto; }
+  .pbot { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid rgb(180 205 194 / .18); flex: none; }
+  .sp .hd { padding-bottom: 14px; border-bottom: 1px solid rgb(180 205 194 / .18); }
+  .sbot { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid rgb(180 205 194 / .18); }
+  .abot { display: grid; gap: 4px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ptop { padding-bottom: 10px; } .pbot { padding-top: 10px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .pmid { gap: 10px; }
+  }
 </style>
 </head>
 <body class="one">
@@ -210,9 +224,9 @@
         <button class="row" onclick="location.hash='cookies'"><b>Cookies</b><span class="val">On</span><i data-icon="next" class="chev"></i></button>
         <button class="row teenrow" onclick="location.href='sheets.html#parent'"><b>Ask a parent</b><span class="val">Not asked yet</span><i data-icon="next" class="chev"></i></button>
       </div>
-      <button class="out glass">Sign out</button>
-      <button class="del" onclick="location.hash='delete'">Delete my account</button>
-      <div class="gone" role="status"><b>Your account goes away on 19 December</b><span>Change your mind before then and everything stays: your games, saves and reviews.</span><button>Keep my account</button></div>
+      <div class="abot"><button class="out glass">Sign out</button>
+      <button class="del" onclick="location.hash='delete'">Delete my account</button></div>
+      <div class="gone" role="status"><b class="gtop">Your account goes away on 19 December</b><span>Change your mind before then and everything stays: your games, saves and reviews.</span><button>Keep my account</button></div>
     </section>
   </div>
   <nav class="side" aria-label="Main">
@@ -227,32 +241,32 @@
     <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button><button class="on" aria-label="You"><i data-icon="you"></i></button>
   </nav>
   <div class="dimbg"></div>
-  <section class="pn" id="pname" role="dialog" aria-labelledby="h1n"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1n">Change your name</h3>
+  <section class="pn" id="pname" role="dialog" aria-labelledby="h1n"><div class="ptop"><h3 id="h1n">Change your name</h3><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button></div><div class="pmid">
     <label>Name<span class="fld">Sam Rivera</span></label><label>Member address<span class="fld"><span class="cc">ruken.io/@</span>samr</span></label>
-    <p class="note">Your old member address keeps working for 30 days, so links you shared still open.</p><button class="go solid">Save</button></section>
-  <section class="pn" id="pphone" role="dialog" aria-labelledby="h1p"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1p">Change your phone number</h3>
+    <p class="note">Your old member address keeps working for 30 days, so links you shared still open.</p></div><div class="pbot"><button class="go solid">Save</button></div></section>
+  <section class="pn" id="pphone" role="dialog" aria-labelledby="h1p"><div class="ptop"><h3 id="h1p">Change your phone number</h3><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button></div><div class="pmid">
     <p>We text a code to the new number to check it's yours. You sign in with the new number after that.</p>
-    <label>New phone number<span class="fld"><span class="cc">+1</span><span>(555) 388-2914</span></span></label><button class="go solid">Text me the code</button></section>
-  <section class="pn" id="ppass" role="dialog" aria-labelledby="h1w"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1w">Change your password</h3>
+    <label>New phone number<span class="fld"><span class="cc">+1</span><span>(555) 388-2914</span></span></label></div><div class="pbot"><button class="go solid">Text me the code</button></div></section>
+  <section class="pn" id="ppass" role="dialog" aria-labelledby="h1w"><div class="ptop"><h3 id="h1w">Change your password</h3><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button></div><div class="pmid">
     <div class="two2" style="display:grid;gap:12px"><label>Your password now<span class="fld">••••••••••</span></label><label>New password<span class="fld empty">At least 8 characters</span></label></div>
-    <button class="go solid">Save</button><button class="plain">I forgot my password</button></section>
-  <section class="pn" id="pcomp" role="dialog" aria-labelledby="h1c"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1c">Where you're signed in</h3>
+    </div><div class="pbot"><button class="go solid">Save</button><button class="plain">I forgot my password</button></div></section>
+  <section class="pn" id="pcomp" role="dialog" aria-labelledby="h1c"><div class="ptop"><h3 id="h1c">Where you're signed in</h3><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button></div><div class="pmid">
     <div><div class="dev"><i data-icon="devices"></i><div><b>This phone</b><small>iPhone · Safari</small></div><span class="here">You're here</span></div>
     <div class="dev"><i data-icon="devices"></i><div><b>Windows computer</b><small>Chrome · 2 days ago · Texas</small></div><button>Sign out</button></div>
     <div class="dev"><i data-icon="devices"></i><div><b>iPad</b><small>Safari · 3 weeks ago · Texas</small></div><button>Sign out</button></div></div>
-    <p class="note">Don't know one of these? Sign it out, then change your password.</p><button class="plain">Sign out everywhere else</button></section>
-  <section class="pn" id="plang" role="dialog" aria-labelledby="h1l"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1l">Language</h3>
+    <p class="note">Don't know one of these? Sign it out, then change your password.</p></div><div class="pbot"><button class="plain">Sign out everywhere else</button></div></section>
+  <section class="pn" id="plang" role="dialog" aria-labelledby="h1l"><div class="ptop"><h3 id="h1l">Language</h3><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button></div><div class="pmid">
     <p class="note">Ruken picked English from your phone. Pick another and every screen changes right away.</p>
     <span class="fld empty"><i data-icon="search"></i>Find a language</span>
-    <div class="langs"><button class="on">English<i data-icon="check"></i></button><button>Español<small>Spanish</small></button><button>Português<small>Portuguese</small></button><button>Français<small>French</small></button><button>Deutsch<small>German</small></button><button>日本語<small>Japanese</small></button></div></section>
-  <section class="pn" id="pcook" role="dialog" aria-labelledby="h1k"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1k">Cookies</h3>
+    <div class="langs"><button class="on">English<i data-icon="check"></i></button><button>Español<small>Spanish</small></button><button>Português<small>Portuguese</small></button><button>Français<small>French</small></button><button>Deutsch<small>German</small></button><button>日本語<small>Japanese</small></button></div></div></section>
+  <section class="pn" id="pcook" role="dialog" aria-labelledby="h1k"><div class="ptop"><h3 id="h1k">Cookies</h3><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button></div><div class="pmid">
     <p>We save a few small things in your browser: that you're signed in, your place in games, who sent you, and counts of how people use Ruken without your name.</p>
     <div class="ckrow"><b>Cookies are on</b><span class="sw on" aria-label="On"><i></i></span></div>
     <p class="note">If you turn them off, you're signed out and can only watch clips. No ads. We never sell your data.</p>
-    <button class="plain">Read the whole Cookies page</button></section>
-  <section class="pn" id="pdel" role="dialog" aria-labelledby="h1d"><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button><h3 id="h1d">Delete your account?</h3>
+    </div><div class="pbot"><button class="plain">Read the whole Cookies page</button></div></section>
+  <section class="pn" id="pdel" role="dialog" aria-labelledby="h1d"><div class="ptop"><h3 id="h1d">Delete your account?</h3><button class="x" aria-label="Close" onclick="location.hash='one'"><i data-icon="close"></i></button></div><div class="pmid">
     <p>We wait 14 days before deleting it. Sign in before then and nothing is lost. After that, your saves, reviews, talks and anything you bought are gone for good.</p>
-    <button class="go red">Delete my account</button><button class="plain">Keep my account</button></section>
+    </div><div class="pbot"><button class="go red">Delete my account</button><button class="plain">Keep my account</button></div></section>
   <section class="sp" id="sp-played" aria-label="Everything you played"><div class="in2"><div class="hd"><button class="bk" aria-label="Back" onclick="location.hash='one'"><i data-icon="back"></i></button><h1>Everything you played</h1></div>
     <div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><div><b>Moss Runner</b><small>2 hours · today</small></div><button class="solid"><i data-icon="play"></i>Play</button></div>
     <div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><div><b>Tiny Tavern</b><small>40 minutes · yesterday</small></div><button class="solid"><i data-icon="play"></i>Play</button></div>
@@ -276,8 +290,8 @@
     <div class="learned"><h3>More of</h3><div class="chips2"><span>Jumping games<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Cute<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Pixel Fern<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Short games<i aria-label="Remove"><i data-icon="close"></i></i></span></div>
     <h3>Less of</h3><div class="chips2"><span>Racing<i aria-label="Remove"><i data-icon="close"></i></i></span><span>Scary<i aria-label="Remove"><i data-icon="close"></i></i></span></div></div>
     <div class="swrow"><span>Learn from what I watch<small>Off: everyone's Fresh games, nothing about you</small></span><i class="sw2"></i></div>
-    <button class="startover">Start my feed fresh</button>
-    <button class="startover" style="background:none;color:var(--pay-light)">How the feed works</button></div></section>
+    <div class="sbot"><button class="startover">Start my feed fresh</button>
+    <button class="startover" style="background:none;color:var(--pay-light)">How the feed works</button></div></div></section>
 </main>
 <script>const v = () => { document.body.className = (location.hash || '#one').slice(1).split('.').join(' '); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>

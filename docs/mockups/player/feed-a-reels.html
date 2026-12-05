@@ -377,6 +377,28 @@
   body.hints :is(.top .snd, .rail .sound .round) { box-shadow: 0 0 0 4px #fff, 0 0 0 10px rgb(255 255 255 / .3); }
   @media (min-width: 1100px) and (min-height: 600px) { .hint .hph { display: none; } .hint .hpc { display: inline; } }
   @media (max-height: 500px) and (orientation: landscape) { .hint { top: 42%; padding: 14px 22px; gap: 6px; } .hint .up, .hint .up .icon { width: 40px; height: 40px; } .hint b { font-size: 1.25rem; } }
+
+  /* Every card has three rows (owner, 21:17 UTC 12-05): a top row (back on the left if there is one, the title,
+     close on the right), the content, then a bottom row with the main buttons and links. The rows never overlap:
+     only the content scrolls when a card is too tall for the screen. */
+  .panel, .rpanel { overflow: hidden; }
+  .panel { max-height: calc(100vh - 24px); }
+  .ptop, .pbody, .pbot { align-self: stretch; }
+  .ptop { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .ptop h2 { grid-column: 2; min-height: 52px; margin: 0; padding: 0 !important; display: flex; align-items: center; }
+  .ptop .back { grid-column: 1; position: static; margin-right: 12px; }
+  .ptop .x { grid-column: 3; position: static; margin-left: 12px; }
+  :is(#ways, #qr, .fail, .rpanel.done) .ptop h2 { justify-content: center; text-align: center; }
+  .pbody { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .pbody:not(.apps) { display: flex; flex-direction: column; gap: inherit; }
+  .pbot { flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .done .pbody { align-items: center; text-align: center; }
+  /* A centered title beside a close button keeps the same room on its left, so it sits in the middle. */
+  #ask .ptop h2 { padding-left: 64px !important; }
+  @media (max-width: 600px) and (orientation: portrait) { #ask .ptop h2 { padding-left: 60px !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { #ask .ptop h2 { padding-left: 56px !important; } }
+  .rpanel .q { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
+  @media (max-height: 500px) and (orientation: landscape) { .ptop h2 { min-height: 44px; } .pbot { gap: 6px; } .fail .pbody p { display: block; font-size: .95rem; } }
 </style>
 </head>
 <body>
@@ -390,7 +412,7 @@
   <div class="social" aria-label="Leo reposted this"><span class="face"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><span class="badge rp"><i data-icon="repost"></i></span><span class="badge lk"><i data-icon="heart"></i></span><span class="badge sd"><i data-icon="share"></i></span></span></div>
 
   <div class="wait" role="status" aria-label="Loading the clip"></div>
-  <div class="fail glass-heavy" role="alert"><h2>This clip won't play</h2><p>It may be your connection. Try again, or go to the next one.</p><button class="play"><i data-icon="restart"></i>Try again</button><button class="nx glass">Next clip</button></div>
+  <div class="fail glass-heavy" role="alert"><div class="ptop"><h2>This clip won't play</h2></div><div class="pbody"><p>It may be your connection. Try again, or go to the next one.</p></div><div class="pbot"><button class="play"><i data-icon="restart"></i>Try again</button><button class="nx glass">Next clip</button></div></div>
 
   <section class="who">
     <div class="row">
@@ -429,19 +451,18 @@
   </aside>
   <div class="dim"></div>
   <section id="taste" class="panel glass-heavy" role="dialog" aria-labelledby="ta">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="ta">More or less like this?</h2>
+    <header class="ptop"><h2 id="ta">More or less like this?</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody">
     <div class="trow"><span><b>Moss Runner</b><small>This game</small></span><button class="glass">Less</button><button class="glass lot on"><i data-icon="check"></i>More</button></div>
     <div class="trow"><span><b>Pixel Fern</b><small>The maker</small></span><button class="glass">Less</button><button class="glass lot">More</button></div>
     <div class="trow"><span><b>Jumping games</b><small>The kind</small></span><button class="glass">Less</button><button class="glass lot">More</button></div>
     <div class="trow"><span><b>Bright and happy</b><small>The mood</small></span><button class="glass">Less</button><button class="glass lot">More</button></div>
-    <button class="rptrow"><i data-icon="flag"></i>Report this game</button>
+    </div>
+    <footer class="pbot"><button class="rptrow"><i data-icon="flag"></i>Report this game</button></footer>
   </section>
   <section id="ways" class="panel glass-heavy" role="dialog" aria-labelledby="wy">
-    <button class="back" aria-label="Back to Share"><i data-icon="back"></i></button>
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="wy">More ways to share</h2>
-    <div class="apps">
+    <header class="ptop"><button class="back" aria-label="Back to Share"><i data-icon="back"></i></button><h2 id="wy">More ways to share</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody apps">
       <button class="app"><span style="background:#34c759">T</span>Text message</button>
       <button class="app"><span style="background:#2a7de1">@</span>Email</button>
       <button class="app"><span style="background:#25d366">W</span>WhatsApp</button>
@@ -453,8 +474,8 @@
     </div>
   </section>
   <section id="share" class="panel glass-heavy" role="dialog" aria-labelledby="sh">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="sh">Share Moss Runner</h2>
+    <header class="ptop"><h2 id="sh">Share Moss Runner</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody">
     <p class="o0">Pick one friend or more. It shows up in their Your turn.</p><p class="o1 alt">Copy the link, or send it with another app.</p>
     <div class="faces">
       <span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span>
@@ -463,19 +484,22 @@
       <span class="face"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span>
       <span class="face"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span>
     </div>
+    </div>
+    <footer class="pbot">
     <button class="send solid"><span class="s0">Send to Ava</span><span class="s1 alt"><i data-icon="check"></i>Sent to Ava</span><span class="s2 alt">Send to 3 friends</span><span class="s3 alt"><i data-icon="check"></i>Sent to 3 friends</span></button>
     <div class="two">
       <button class="glass cp"><span class="c0"><i data-icon="link"></i>Copy link</span><span class="c1 alt"><i data-icon="check"></i>Copied</span></button>
       <button class="glass"><i data-icon="more"></i>More ways</button>
     </div>
     <button class="signrow o1 alt">Sign in to send it to friends</button>
+    </footer>
   </section>
   <section id="qr" class="panel glass-heavy" role="dialog" aria-labelledby="qrh">
-    <button class="back" aria-label="Back to More ways"><i data-icon="back"></i></button>
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="qrh">QR code</h2>
+    <header class="ptop"><button class="back" aria-label="Back to More ways"><i data-icon="back"></i></button><h2 id="qrh">QR code</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody">
     <svg class="qrimg" viewBox="-2 -2 29 29" aria-label="QR code for Moss Runner"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="M8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM18 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM1 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM3 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#111"/><rect x="0" y="0" width="7" height="7" fill="#111"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3" fill="#111"/><rect x="18" y="0" width="7" height="7" fill="#111"/><rect x="19" y="1" width="5" height="5" fill="#fff"/><rect x="20" y="2" width="3" height="3" fill="#111"/><rect x="0" y="18" width="7" height="7" fill="#111"/><rect x="1" y="19" width="5" height="5" fill="#fff"/><rect x="2" y="20" width="3" height="3" fill="#111"/></svg>
     <p>Point a phone's camera at this to open Moss Runner.</p>
+    </div>
   </section>
   <section class="empty" aria-live="polite">
     <div class="e e1"><span class="big"><i data-icon="you"></i></span><h2>No makers yet</h2><p>Follow a maker and their games show up here.</p><button class="solid">Find games</button></div>
@@ -520,27 +544,24 @@
 </main>
   <div class="rdim"></div>
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="rph">Report this game</h2>
+    <header class="ptop"><h2 id="rph">Report this game</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody">
     <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span>by Pixel Fern</span></div>
-    <p class="hint">What's wrong with it?</p>
+    <p class="q">What's wrong with it?</p>
     <div class="why"><button>It doesn't work</button><button class="on">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button>Something else</button></div>
     <div class="also"><span>Stop showing me this game<small>It won't come up in your feed again.</small></span><i class="sw"></i></div>
-    <button class="go">Send report</button>
+    </div>
+    <footer class="pbot"><button class="go">Send report</button></footer>
   </section>
   <section id="reported" class="rpanel done" role="dialog" aria-labelledby="rdh">
-    <span class="big"><i data-icon="check"></i></span>
-    <h2 id="rdh">Thanks for telling us</h2>
-    <p>We'll look at it soon. You won't see this game in your feed again.</p>
-    <button class="go">Done</button>
+    <header class="ptop"><h2 id="rdh">Thanks for telling us</h2></header>
+    <div class="pbody"><span class="big"><i data-icon="check"></i></span><p>We'll look at it soon. You won't see this game in your feed again.</p></div>
+    <footer class="pbot"><button class="go">Done</button></footer>
   </section>
   <section id="ask" class="rpanel done" role="dialog" aria-labelledby="akh">
-    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <div class="icons"><span><i data-icon="heart"></i></span><span><i data-icon="save"></i></span><span><i data-icon="repost"></i></span></div>
-    <h2 id="akh">Sign in first</h2>
-    <p>Then you can like games, save them, repost them and follow makers.</p>
-    <button class="go">Sign in</button>
-    <button class="alt2">Make an account</button>
+    <header class="ptop"><h2 id="akh">Sign in first</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody"><div class="icons"><span><i data-icon="heart"></i></span><span><i data-icon="save"></i></span><span><i data-icon="repost"></i></span></div><p>Then you can like games, save them, repost them and follow makers.</p></div>
+    <footer class="pbot"><button class="go">Sign in</button><button class="alt2">Make an account</button></footer>
   </section>
 <script>const v = () => { document.body.className = location.hash.slice(1).split(".").join(" "); }; v(); addEventListener("hashchange", v);</script>
 <script src="shared.js"></script>
