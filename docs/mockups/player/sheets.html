@@ -106,6 +106,14 @@
      where a country has none. #about (United States) #about.ca (Canada) #about.sg (Singapore) */
   #about .ca, #about .sg { display: none; } body.ca #about .us, body.sg #about .us { display: none; }
   body.ca #about .ca { display: inline; } body.sg #about .sg { display: inline; } body.sg #about .st2 { display: none; }
+  /* Country, state and birthday are our own drop-down lists (owner 19:45 UTC 12-05), never the system's. #about.pick */
+  .field.dd { justify-content: space-between; } .field.dd .icon { width: 20px; height: 20px; color: #4d5f5a; flex: none; }
+  .ddlist { display: none; } body.pick .ddlist { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; max-height: 260px; overflow: auto; border-radius: 16px; background: #fff; color: var(--felt-deep); box-shadow: 0 16px 40px rgb(0 0 0 / .45); padding: 6px; }
+  .ddlist .srch { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 12px; background: #eef2f0; color: #6b7a76; font: 400 1rem/1 var(--font-text); margin-bottom: 4px; }
+  .ddlist button { min-height: 46px; padding: 0 12px; border-radius: 10px; text-align: left; font: 400 1.05rem/1 var(--font-text); display: flex; justify-content: space-between; align-items: center; color: var(--felt-deep); }
+  .ddlist button.on { background: #dcebf1; font-weight: 600; } .ddlist .icon { width: 18px; height: 18px; }
+  .st2 .field.dd { position: relative; } body.pick .st2 .field.dd { box-shadow: 0 0 0 3px var(--pay-light); }
+  @media (max-height: 500px) and (orientation: landscape) { body.pick .ddlist { max-height: 150px; } }
 </style>
 </head>
 <body class="signin">
@@ -137,7 +145,7 @@
       <label>Phone number<span class="field"><span class="cc">+1</span>(555) 201-0142</span></label>
       <label>Pick a password<span class="field empty">At least 8 characters</span></label>
     </div>
-    <label>Your birthday<span class="three"><span class="field">March</span><span class="field">14</span><span class="field">2009</span></span></label>
+    <label>Your birthday<span class="three"><span class="field dd">March<i data-icon="down"></i></span><span class="field dd">14<i data-icon="down"></i></span><span class="field dd">2009<i data-icon="down"></i></span></span></label>
     <p class="note">We text you a code to check it's your phone. You must be 13 or older.</p>
     <button class="main solid">Text me the code</button>
   </section>
@@ -202,8 +210,8 @@
     <h2 id="ab">About you</h2>
     <p>We filled this in from your phone number. Fix it if it's wrong.</p>
     <div class="row2">
-      <label>Country<span class="field"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span></span></label>
-      <label class="st2"><span class="us">State</span><span class="ca">Province</span><span class="field"><span class="us">Texas</span><span class="ca">Ontario</span></span></label>
+      <label>Country<span class="field dd"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span><i data-icon="down"></i></span></label>
+      <label class="st2"><span class="us">State</span><span class="ca">Province</span><span class="field dd"><span class="us">Texas</span><span class="ca">Ontario</span><i data-icon="down"></i><span class="ddlist" role="listbox"><span class="srch"><i data-icon="search"></i>Find your state</span><button>Tennessee</button><button class="on">Texas<i data-icon="check"></i></button><button>Utah</button><button>Vermont</button><button>Virginia</button></span></span></label>
     </div>
     <div class="ro"><span>Birthday</span><b>March 14, 2009</b></div>
     <p class="note">This helps games pick a server near you. Your birthday stays private.</p>
