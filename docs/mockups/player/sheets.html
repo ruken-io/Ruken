@@ -322,6 +322,11 @@
     .sheet .hd:has(> .x:not([aria-label^="Back"])) .ln { margin-right: 16px !important; }
   }
   @media (max-height: 500px) and (orientation: landscape) { .sheet .hd .big { width: 44px; height: 44px; } #signup .swap { position: static !important; align-self: center; } }
+  /* Full pages (the parent's link, no connection) use the app's own felt page, like Inbox and You (owner 21:34 UTC 12-05). */
+  body:is(.parentask, .parentdone) .dim { background: var(--felt) !important; }
+  #parentask, #parentdone { background: transparent !important; box-shadow: none !important; }
+  .loaded { background: var(--felt) !important; }
+  #offline.solidcard { background: var(--felt-raised) !important; box-shadow: none !important; }
 </style>
 </head>
 <body class="signin">
