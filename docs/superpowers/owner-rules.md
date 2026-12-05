@@ -83,3 +83,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 09:44 UTC: the floating reposted-game card was awful; a reposted game looks like any feed clip (its own trailer) with a small "reposted" line.
 - 2026-12-05 09:45 UTC: reposts and likes from people you follow show like Instagram Reels: a bubble in the upper right with their face and a repost or heart badge.
 - 2026-12-05 09:48 UTC: the repost/like bubble has no words (not everything needs a caption); it floats between the video and the buttons.
+- 2026-12-05 09:52-09:53 UTC: the repost/like bubble sits out in the clip, behind and away from the buttons (never over the UI), on the left side.
