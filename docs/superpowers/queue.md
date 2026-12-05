@@ -17,7 +17,7 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 | Mockups of every V1 feature, one page per topic (13 topics, `specs/2026-12-05-v1-features-back.md`); each topic is done before its slice starts | 1 | nothing; runs beside the build | waiting |
 | Slice 7: People (player pages, friends' activity, block, mute, restrict, settings) | 3 | slice 6 merged; Social, and You, library and settings mockups approved | waiting |
 | Slice 8: Staff (admin portal, authenticator sign-in, AI review and appeals, reports queue, image and link checks) | 3 | slice 7 merged; Staff mockups approved | waiting |
-| Slice 9: Store (DLC and subscriptions on the game page, buy card, Extras while playing, Ruken hooks and achievements, cancel, refunds) | 3 | slice 8 merged; Store mockups approved | waiting |
+| Slice 9: Store (DLC and subscriptions on the game page, buy card, Extras while playing, Ruken hooks and achievements, cancel, membership refunds only) | 3 | slice 8 merged; Store mockups approved | waiting |
 | Slice 10: Maker money (splits, ledger, pool, statements, bank, payouts) | 3 | slice 9 merged; Maker money mockups approved | waiting |
 | Slice 11: Texts, help and apps (notices by text, help chat, phone and computer apps, store purchases, push) | 3 | slice 10 merged; Texts and Apps mockups approved | waiting |
 | Slice 12: Public launch (carriers and app stores say yes; wishlisters told) | 3 | slice 11 merged | waiting |

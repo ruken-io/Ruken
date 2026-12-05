@@ -119,6 +119,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-05 07:42 UTC, owner: replies to talk comments must look clearly attached to what they answer; Report is added throughout the app (new feature).
 - 2026-12-05 07:47 UTC, owner: game page thumbnails mark screenshots apart from videos; the game page gets a store (DLC and subscriptions, new); the V1 plan comes back in full (everything V1 said it would build), mocked up before it is built; the screens page is split into one page per topic.
 - 2026-12-05 08:42 UTC, owner (card): **a game's subscription is a season pass, bought once, never renewing** (as in V1), not a monthly club. Drawn in `game.html#store` as Moss Pass.
+- 2026-12-05 08:55 UTC, owner: "No refunds, only refunds for the app itself." **Extras and season passes are never refunded; only Ruken membership can be.** This replaces V1's refund for extras bought in the 14 days before a game comes off. The store and buy card say "Extras can't be refunded".
 - 2026-12-05 07:16 UTC, owner: a game page that the maker has not changed uses Ruken's default palette.
 - 2026-12-05 07:16 UTC, owner: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
 - 2026-12-05 07:16 UTC: Ruken's own colours already come from Wada's book (Deep Slate Green, Dusky Green, Black, Blue, Glaucous Green, Scarlet); the light blue changes from #7cc4ff to Pale King's Blue #a7d4e4 to stay in it.
@@ -326,7 +327,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] The buy card from the game page, from Extras while playing, or opened by the game; back in the game with it unlocked
 - [ ] Making an extra on one short form; staff check it, playing to see it unlocks
 - [ ] Ruken hooks: achievements, stats, anonymous player analytics for makers, and the buy card request, from one script
-- [ ] Cancel and join again; refunds for extras bought in the 14 days before a game comes off
+- [ ] Cancel and join again; no refunds for extras or season passes, only for Ruken membership (owner, 2026-12-05 08:55 UTC)
 
 **Slice 10: Maker money** (V1 roadmap slice 5, money model)
 - [ ] Splits: who shares a game's money and in what shares
