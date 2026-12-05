@@ -11,7 +11,9 @@
      changes are held for a quick check), redrawn in V2's look: solid green panels, solid blue main button, squircles.
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
-     #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq */
+     #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
+     #q-line #q-about #q-facts #q-adult #agree; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
   .scr { display: none; }
@@ -276,6 +278,19 @@
   body.copy #s-q-files .qbtns .main { background: var(--felt-raised) !important; color: var(--sage); }
   body.throwq .rdim { display: block; } body.throwq #throwq { display: flex; }
   @media (max-height: 500px) and (orientation: landscape) { #s-golive .clipbox { width: auto !important; height: 46vh; } }
+
+  /* The V1 questions redrawn, empty rooms, the maker's share (16:45-16:46 UTC 12-05). */
+  body.q-line #s-q-line, body.q-about #s-q-about, body.q-facts #s-q-facts, body.q-adult #s-q-adult, body.agree #s-agree { display: block; }
+  .fgroup { display: grid; gap: 10px; } .fgroup h3 { font: 600 1.1rem/1 var(--font-text); color: var(--sage); }
+  .tags button .icon { width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
+  #s-q-about .area { min-height: 200px; font: 400 1.2rem/1.5 var(--font-text); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  #s-q-about .caret { display: inline-block; width: 2px; height: 1.2em; vertical-align: -3px; background: var(--pay-light); }
+  #s-q-line .box { font-size: 1.3rem; line-height: 1.3; padding: 16px 22px; }
+  .deal { gap: 16px; } .deal p { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; font: 400 1.1rem/1.45 var(--font-text); }
+  .deal .icon { width: 24px; height: 24px; color: var(--pay-light); margin-top: 2px; } .deal b { font-weight: 600; }
+  .prices small { color: #a8eab3; }
+  .none1 { display: none !important; }
+  body.nothing .none1 { display: grid !important; } body.nothing p.none1 { display: block !important; } body.nothing .has1 { display: none !important; }
 </style>
 </head>
 <body class="games">
@@ -287,7 +302,7 @@
   <div class="col">
     <div class="head"><h1>Your games</h1><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
     <button class="game"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
-    <button class="game"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you in a day or two.</small></span><i data-icon="next"></i></button>
+    <button class="game"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you soon.</small></span><i data-icon="next"></i></button>
     <button class="game"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button>
   </div>
 </section>
@@ -301,10 +316,10 @@
 
 <!-- Questions, one per screen -->
 <section class="scr q" id="s-q-name">
-  <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 1 of 10</span>
+    <span class="count">Question 1 of 9</span>
     <h1>What's your game called?</h1>
     <div class="box">Moss Runner<span class="caret"></span></div>
     <p class="hint">You can change it later.</p>
@@ -312,10 +327,10 @@
   </div>
 </section>
 <section class="scr q" id="s-q-clips">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 4 of 10</span>
+    <span class="count">Question 4 of 9</span>
     <h1>Add clips of Moss Runner</h1>
     <p class="lede">These play in the feed. Show the game being played, 15 to 60 seconds each. Add at least one.</p>
     <div class="clips card">
@@ -331,10 +346,10 @@
   </div>
 </section>
 <section class="scr q" id="s-q-kind">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 6 of 10</span>
+    <span class="count">Question 6 of 9</span>
     <h1>What kind of game is it?</h1>
     <p class="lede">Pick up to 3. Players find games this way.</p>
     <div class="tags"><button class="on">Jumping</button><button class="on">Cute</button><button class="on">Short levels</button><button>Puzzle</button><button>Racing</button><button>Scary</button><button>Story</button><button>Shooting</button><button>Cozy</button><button>Fighting</button><button>Cards</button><button>Sports</button><button>With friends</button><button>Funny</button><button>Hard</button></div>
@@ -342,10 +357,10 @@
   </div>
 </section>
 <section class="scr q" id="s-q-age">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 8 of 10</span>
+    <span class="count">Question 8 of 9</span>
     <h1>Who is Moss Runner for?</h1>
     <div class="choices">
       <button class="choice on"><b>Everyone</b><span>Fine for anyone.</span></button>
@@ -358,10 +373,10 @@
   </div>
 </section>
 <section class="scr q" id="s-q-when">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 9 of 10</span>
+    <span class="count">Question 9 of 9</span>
     <h1>When can people play it?</h1>
     <div class="choices">
       <button class="choice"><b>Right away</b><span>As soon as we've checked it.</span></button>
@@ -371,8 +386,75 @@
       <div class="mo"><button aria-label="Last month"><i data-icon="back"></i></button>January 2027<button aria-label="Next month"><i data-icon="next"></i></button></div>
       <div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="on">30</span><span>31</span></div>
     </div>
-    <p class="hint">Comes out 30 January. You can move the day later.</p>
+    <div class="fgroup"><h3>At what time? (Central Time, CST)</h3><div class="tags"><button>9 AM</button><button class="on">12 PM</button><button>5 PM</button><button>8 PM</button><button>Another time</button></div></div>
+    <p class="hint">Comes out 30 January at 12 PM CST, the same moment for everyone. You can move it later.</p>
     <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+
+
+<!-- The V1 questions, redrawn (owner 16:45 UTC 12-05) -->
+<section class="scr q" id="s-q-line">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 2 of 9</span>
+    <h1>What's Moss Runner about, in one line?</h1>
+    <div class="box">Jump, grab the coins, don't touch the purple things.<span class="caret"></span></div>
+    <p class="hint">It shows under the name in the feed. 51 of 60 letters.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-about">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 5 of 9</span>
+    <h1>Tell players about Moss Runner</h1>
+    <label class="field"><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span class="caret"></span></div></label>
+    <p class="hint">It goes on your game page. 212 of 1,000 letters. You can change it later.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-facts">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 7 of 9</span>
+    <h1>Good to know about Moss Runner</h1>
+    <p class="lede">Tap everything that's true. Players see this on the game page.</p>
+    <div class="fgroup"><h3>Plays with</h3><div class="tags"><button class="on">Touch</button><button class="on">Keyboard</button><button>Mouse</button><button class="on">Controller</button></div></div>
+    <div class="fgroup"><h3>How many can play</h3><div class="tags"><button class="on">Just you</button><button>Two on one screen</button><button>Online with others</button></div></div>
+    <div class="fgroup"><h3>Words in</h3><div class="tags"><button class="on">English</button><button class="on">Spanish</button><button><i data-icon="plus"></i>Add a language</button></div></div>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-adult">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">One more, because it's 18 and up</span>
+    <h1>What does Night Lap have?</h1>
+    <p class="lede">Tap all that's in it. We show it on the game page, and only grown-ups can open it.</p>
+    <div class="tags"><button class="on">Blood and gore</button><button>Sex or nudity</button><button class="on">Drugs</button><button>None of these</button></div>
+    <p class="hint">Games with real-money betting can't go on Ruken.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-agree">
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Almost done · first game only</span>
+    <h1>The maker deal</h1>
+    <div class="card deal">
+      <p><i data-icon="check"></i><span><b>It's still your game.</b> You keep it, and you can take it off Ruken any time.</span></p>
+      <p><i data-icon="check"></i><span><b>We check every game and every change</b> before players see it.</span></p>
+      <p><i data-icon="check"></i><span><b>You keep 70% of each sale.</b> Card fees and tax come off first.</span></p>
+      <p><i data-icon="check"></i><span><b>Players can't get refunds on extras,</b> so they must work as you say.</span></p>
+      <p><i data-icon="check"></i><span><b>We can take a game off</b> if it breaks the rules. We always tell you why.</span></p>
+    </div>
+    <a class="link"><i data-icon="info"></i>Read the whole deal</a>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">I agree</button></div>
   </div>
 </section>
 
@@ -382,8 +464,8 @@
   <div class="two">
     <div class="left">
       <h1><span class="ck0">Check it, then send</span><span class="ck1">Moss Runner is waiting for a check</span></h1>
-      <p class="lede ck0">We look at every game before players see it. It usually takes a day or two.</p>
-      <div class="waitline"><p class="lede">We'll tell you in Your turn as soon as it's done, usually in a day or two.</p><button class="plain">Back to your games</button></div>
+      <p class="lede ck0">We look at every game before players see it.</p>
+      <div class="waitline"><p class="lede">We'll tell you in Your turn as soon as it's done.</p><button class="plain">Back to your games</button></div>
       <button class="main solid sendbtn">Send for a check</button>
       <button class="throw">Throw this game away</button>
       </div>
@@ -396,7 +478,8 @@
       <div class="ans"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><button class="chg">Change</button></div>
       <div class="ans"><small>Good to know</small><b>Touch, keyboard, controller · Just you · English, Spanish</b><button class="chg">Change</button></div>
       <div class="ans"><small>Who it's for</small><b>Everyone</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Comes out</small><b>30 January 2027</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Comes out</small><b>30 January 2027, 12 PM CST</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Uses other websites</small><b>None</b><button class="chg">Change</button></div>
     </div>
   </div>
 </section>
@@ -450,11 +533,12 @@
   <div class="toast" role="status"><i data-icon="check"></i>Sent. Players see it once we've checked it.</div>
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later">See the page</button></header>
   <div class="col">
-    <div class="rhd"><h1>Game page</h1><p class="lede">Everything players read about Moss Runner. Changes show after we check them, usually the same day.</p></div>
+    <div class="rhd"><h1>Game page</h1><p class="lede">Everything players read about Moss Runner. Changes show once we've checked them.</p></div>
     <div class="note heldnote"><i data-icon="info"></i><span>Your new About text is waiting for a check. Players still see the old one until then.</span></div>
     <div class="card"><div class="row2"><h2>What's new</h2><button class="plain"><i data-icon="plus"></i>Post an update</button></div>
-      <div class="post"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg">Change</button></div>
-      <div class="post"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg">Change</button></div></div>
+      <p class="quiet none1">No updates yet. Post one when you add something new, and players see it on your game page.</p>
+      <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg">Change</button></div>
+      <div class="post has1"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg">Change</button></div></div>
     <div class="card"><h2>About this game</h2><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</div><span class="quiet">412 of 1,000 letters</span></div>
     <div class="card"><div class="row2"><h2>Clips and pictures</h2><button class="plain">Change</button></div>
       <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div></div>
@@ -471,7 +555,7 @@
     <label class="field"><span>What's new</span><div class="area"><span class="ph">Tell players what changed. Keep it short.</span></div></label>
     <button class="plain" style="justify-self:start"><i data-icon="image"></i>Add a picture</button>
     <div class="sw card"><b>Tell my followers</b><small>It shows up in the feed of people who follow Pixel Fern.</small><i></i></div>
-    <button class="main solid">Send for a check</button><p class="hint" style="text-align:center">Players see it once we've checked it, usually the same day.</p>
+    <button class="main solid">Send for a check</button><p class="hint" style="text-align:center">Players see it once we've checked it. We'll tell you soon.</p>
   </div>
 </section>
 
@@ -479,9 +563,10 @@
 <section class="scr" id="s-r-store">
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head"><h1>Store</h1><button class="main solid"><i data-icon="plus"></i>Add an extra</button></div>
-    <p class="lede">Things players can buy for Moss Runner.</p>
-    <div class="card">
+    <div class="head"><h1>Store</h1><button class="main solid has1"><i data-icon="plus"></i>Add an extra</button></div>
+    <p class="lede has1">Things players can buy for Moss Runner.</p>
+    <div class="empty none1"><span class="big"><i data-icon="bag"></i></span><h2>Nothing on sale yet</h2><p class="lede">Sell extra levels, a new mode or a season pass. Players buy once and keep it.</p><button class="main solid"><i data-icon="plus"></i>Add an extra</button></div>
+    <div class="card has1">
       <button class="xtra"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Moss Pass</b><small>Season pass · until 31 March</small></span><span class="side"><span class="price">$4.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
       <button class="xtra"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price">$2.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
       <button class="xtra"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price">$1.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
@@ -509,8 +594,8 @@
   <div class="col">
     <span class="count">Question 4 of 5</span>
     <h1>How much is Hat Pack?</h1>
-    <div class="prices"><button>$0.99</button><button class="on">$1.99</button><button>$2.99</button><button>$3.99</button><button>$4.99</button><button>$6.99</button><button>$9.99</button><button>$14.99</button></div>
-    <p class="hint">Players pay once. You can change the price later.</p>
+    <div class="prices"><button>$0.99<small>You get $0.46</small></button><button class="on">$1.99<small>You get $1.14</small></button><button>$2.99<small>You get $1.82</small></button><button>$3.99<small>You get $2.50</small></button><button>$4.99<small>You get $3.18</small></button><button>$6.99<small>You get $4.54</small></button><button>$9.99<small>You get $6.58</small></button><button>$14.99<small>You get $9.98</small></button></div>
+    <p class="hint">You get about $1.14 from each $1.99 sale. Card fees and tax come off first, then you keep 70%. You can change the price later.</p>
     <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
@@ -519,9 +604,10 @@
 <section class="scr" id="s-r-ach">
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head"><h1>Achievements</h1><button class="main solid"><i data-icon="plus"></i>Add an achievement</button></div>
-    <p class="lede">Your game tells Ruken when a player earns one. Copy its code into your game.</p>
-    <div class="card">
+    <div class="head"><h1>Achievements</h1><button class="main solid has1"><i data-icon="plus"></i>Add an achievement</button></div>
+    <p class="lede has1">Your game tells Ruken when a player earns one. Copy its code into your game.</p>
+    <div class="empty none1"><span class="big"><i data-icon="star"></i></span><h2>No achievements yet</h2><p class="lede">Give players something to aim for, like "Grab 100 coins". Your game tells Ruken when they get it.</p><button class="main solid"><i data-icon="plus"></i>Add an achievement</button></div>
+    <div class="card has1">
       <button class="ach"><span class="rare"><b>64%</b><small>have it</small></span><span class="nm"><b>Coin Keeper</b><small>Grab 100 coins · <code>coin-keeper</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
       <button class="ach"><span class="rare"><b>38%</b><small>have it</small></span><span class="nm"><b>Frog Friend</b><small>Help the frog home · <code>frog-friend</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
       <button class="ach"><span class="rare"><b>2%</b><small>have it</small></span><span class="nm"><b>Secret: Moon Jump</b><small>Hidden until a player earns it · <code>moon-jump</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
@@ -549,14 +635,15 @@
 <section class="scr" id="s-r-numbers">
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="rhd"><h1>Numbers</h1><p class="lede">The last 7 days.</p></div>
-    <div class="stats"><div class="stat"><small>People played</small><b>1,240</b><span>+18% on last week</span></div><div class="stat"><small>Time played</small><b>310 hours</b><span>+9%</span></div><div class="stat"><small>New wishlists</small><b>86</b><span>+4%</span></div></div>
-    <div class="card chart"><h2>People played each day</h2>
+    <div class="rhd"><h1>Numbers</h1><p class="lede has1">The last 7 days.</p></div>
+    <div class="empty none1"><span class="big"><i data-icon="games"></i></span><h2>No numbers yet</h2><p class="lede">Once people play Moss Runner, you'll see how many played and where they found it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
+    <div class="stats has1"><div class="stat"><small>People played</small><b>1,240</b><span>+18% on last week</span></div><div class="stat"><small>Time played</small><b>310 hours</b><span>+9%</span></div><div class="stat"><small>New wishlists</small><b>86</b><span>+4%</span></div></div>
+    <div class="card chart has1"><h2>People played each day</h2>
       <div class="bars7"><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
       <div class="bars7lab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
-    <div class="card"><h2>Where they came from</h2>
+    <div class="card has1"><h2>Where they came from</h2>
       <div class="facts"><div class="fact"><small>The feed</small><b>71%</b></div><div class="fact"><small>Your page</small><b>14%</b></div><div class="fact"><small>Sent by a friend</small><b>11%</b></div><div class="fact"><small>Search</small><b>4%</b></div></div></div>
-    <div class="card sw"><b>Show how many people played it</b><small>Players see "1,240 people played this week" on your game page.</small><i></i></div>
+    <div class="card sw has1"><b>Show how many people played it</b><small>Players see "1,240 people played this week" on your game page.</small><i></i></div>
   </div>
 </section>
 
@@ -564,8 +651,9 @@
 <section class="scr" id="s-r-reviews">
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="rhd"><h1>Reviews</h1><p class="lede">4.6 from 128 reviews · 94% would tell a friend. You can answer a review, but not change or remove it.</p></div>
-    <div class="card">
+    <div class="rhd"><h1>Reviews</h1><p class="lede has1">4.6 from 128 reviews · 94% would tell a friend. You can answer a review, but not change or remove it.</p></div>
+    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No reviews yet</h2><p class="lede">Players can review Moss Runner once they've played it. Each new review shows up here, and you can answer it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
+    <div class="card has1">
       <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><p>Too hard for me on level 3. Maybe an easier way?</p><div class="acts"><button><i data-icon="reply"></i>Answer</button><button><i data-icon="flag"></i>Report</button></div></div>
       <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<span class="st">★★★★★</span></div><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="acts"><button><i data-icon="reply"></i>Answer</button><button><i data-icon="flag"></i>Report</button></div></div>
       <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><p>Fun, but I wish it saved my spot when I leave.</p><div class="reply"><b>You answered</b>Thank you! It saves your spot now, since the update two weeks ago.</div><div class="acts"><button><i data-icon="edit"></i>Change my answer</button></div></div>
@@ -577,8 +665,9 @@
 <section class="scr" id="s-r-talks">
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="rhd"><h1>Talks</h1><p class="lede">You can pin a talk to the top and hide a reply that breaks the rules. Ruken's team checks every report.</p></div>
-    <div class="card">
+    <div class="rhd"><h1>Talks</h1><p class="lede has1">You can pin a talk to the top and hide a reply that breaks the rules. Ruken's team checks every report.</p></div>
+    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><button class="main solid"><i data-icon="plus"></i>Start a talk</button></div>
+    <div class="card has1">
       <div class="rev flag"><span class="tag">Reported by 3 players</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button><i data-icon="close"></i>Hide it</button><button>It's fine</button></div></div>
       <div class="rev"><span class="pinned">Pinned</span><b style="font:600 1.1rem/1.25 var(--font-text)">Ideas for level 7</b><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button><i data-icon="reply"></i>Answer</button></div></div>
       <div class="rev"><b style="font:600 1.1rem/1.25 var(--font-text)">How do I get past the purple things?</b><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button>Pin it</button><button><i data-icon="reply"></i>Answer</button></div></div>
@@ -601,10 +690,10 @@
 </section>
 <!-- The game's files -->
 <section class="scr q" id="s-q-files">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 3 of 10</span>
+    <span class="count">Question 3 of 9</span>
     <h1>Where are Moss Runner's files?</h1>
     <div class="choices filechoice">
       <button class="choice on"><b>On GitHub</b><span>We copy your newest version each time you send it.</span></button>
