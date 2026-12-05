@@ -80,3 +80,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 09:30 UTC: game page pictures and videos are a scrolling carousel; no empty space under them.
 - 2026-12-05 09:32 UTC: Like and Save are for the feed, not the game page.
 - 2026-12-05 09:33 UTC: Repost can go on the game page; a game reposted without a feed clip needs its own plain repost card.
+- 2026-12-05 09:44 UTC: the floating reposted-game card was awful; a reposted game looks like any feed clip (its own trailer) with a small "reposted" line.

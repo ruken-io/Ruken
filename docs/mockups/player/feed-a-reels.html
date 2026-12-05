@@ -182,19 +182,14 @@
   body.playtest .ptchip { display: inline-flex; }
   body.playtest .wish { display: inline-flex !important; }
   body.playtest .who .play:not(.wish) { display: none; }
-  /* A game reposted from its game page has no feed clip of its own (owner, 09:33 UTC). The feed shows one plain
-     card for it: the game's own picture on its blurred colours, and who reposted it. Name, maker and Play stay
-     where they always are. */
-  .rcard { display: none; }
-  body.reposted .stage > .clip { filter: blur(30px) brightness(.5) saturate(1.2); transform: scale(1.15); }
-  body.reposted .rcard { display: grid; gap: 14px; justify-items: center; position: absolute; left: 50%; top: 13%; width: min(600px, 84vw); transform: translateX(-50%); z-index: 1; }
-  .rby { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 6px; border-radius: 999px; background: rgb(17 47 44 / .85); color: #fff; font: 400 1.05rem/1 var(--font-text); }
-  .rby b { font-weight: 700; } .rby .avatar { width: 32px; height: 32px; border-radius: 50%; }
-  .rart { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
-  .rart .clip { position: absolute; inset: 0; display: block !important; }
-  @media (max-width: 600px) and (orientation: portrait) { body.reposted .rcard { top: 12%; left: 14px; right: 74px; width: auto; transform: none; justify-items: start; } .rby { height: 38px; font-size: .95rem; } .rart { border-radius: 22px; } }
-  @media (max-height: 500px) and (orientation: landscape) { body.reposted .rcard { left: auto; right: 96px; top: 64px; width: 330px; transform: none; gap: 8px; } .rby { height: 34px; font-size: .9rem; } .rart { border-radius: 18px; } }
-  @media (min-width: 1000px) and (orientation: landscape) { body.reposted .rcard { left: auto; right: 160px; top: 50%; transform: translateY(-50%); width: 560px; } }
+  /* A game reposted from its game page has no feed clip of its own (owner, 09:33 UTC). Redone 09:44 UTC: it looks
+     like any other clip, playing the game's own trailer (the first video on its game page), with one small line
+     above the maker saying who reposted it. */
+  .rby { display: none; align-self: flex-start; align-items: center; gap: 8px; font: 400 1.05rem/1 var(--font-text); color: #fff; }
+  body.reposted .rby { display: inline-flex; }
+  .rby b { font-weight: 700; } .rby .avatar { width: 26px; height: 26px; border-radius: 50%; } .rby .icon { width: 20px; height: 20px; }
+  @media (max-width: 600px) and (orientation: portrait) { .rby { font-size: .95rem; } .rby .avatar { width: 22px; height: 22px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rby { font-size: .9rem; } }
 </style>
 </head>
 <body>
@@ -205,12 +200,9 @@
   <div class="clip tall" data-scene="moss"></div>
   <div class="clip wide" data-scene="mossWide"></div>
   <div class="shade"></div>
-  <div class="rcard" aria-label="Reposted game">
-    <span class="rby"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><b>Leo</b> reposted this game</span>
-    <span class="rart"><span class="clip" data-scene="mossWide"></span></span>
-  </div>
 
   <section class="who">
+    <span class="rby"><i data-icon="repost"></i><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><b>Leo</b> reposted</span>
     <div class="row">
       <span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>
       <span class="maker-name">Pixel Fern</span>
