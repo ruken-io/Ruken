@@ -143,3 +143,11 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:34 UTC: members get their own inbox for replies and game news (bell in the menu); Your turn stays games friends sent.
 - 2026-12-05 17:34 UTC: screens go where they belong: each topic has its own gallery, not one page.
 - 2026-12-05 17:34 UTC: in galleries for pages already approved, additions sit in a section marked New.
+- 2026-12-05 17:37 UTC (card): no private messages between players; people talk only in public talks and replies.
+- 2026-12-05 17:37 UTC (card): players get help from a game's studio with a Get help button on the game page; it lands in the Studio inbox and the answer comes to the player's inbox.
+- 2026-12-05 17:38 UTC (card): players can change their review any time; it shows the version it was written on ("Changed after 1.4").
+- 2026-12-05 17:38 UTC (card): makers can't hide or delete reviews; they can answer or report them, and Ruken decides.
+- 2026-12-05 17:38 UTC (card): makers can pin a talk and close it to new replies; removing anything goes through a report.
+- 2026-12-05 17:38 UTC (card): when a maker takes an extra out of the store, everyone who bought it keeps it.
+- 2026-12-05 17:39 UTC (card): gifting extras or passes to a friend comes later, not in the first release.
+- 2026-12-05 17:39 UTC (card): a removed achievement stays with players who earned it, marked Retired; nobody new can get it.

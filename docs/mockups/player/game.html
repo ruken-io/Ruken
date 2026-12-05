@@ -731,6 +731,13 @@
   body.ended .seasonover { display: block; } body.ended .passbuy { display: none !important; } body.ended .club .buy { visibility: hidden; }
   .sh1, .cp1 { display: none; } body.sent .sh0, body.copied .cp0 { display: none; } body.sent .sh1, body.copied .cp1 { display: inline-flex; align-items: center; gap: 8px; }
   body.sent #sharep .go { background: #2f7a4c !important; }
+  /* Get help from the studio (owner card 17:37 UTC): a private note to the Studio inbox; the answer comes to the player's inbox. */
+  div.t-report { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; } div.t-report .report { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 600 .95rem/1 var(--font-text); color: inherit; } div.t-report .icon { width: 18px; height: 18px; }
+  body:is(.helpask, .helpsent) .rdim { display: block; } body:is(.helpask, .helpsent) #helpp { display: flex; }
+  #helpp .chips { display: flex; flex-wrap: wrap; gap: 8px; } #helpp .chips button { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } #helpp .chips .on { background: var(--chalk); color: var(--felt-deep); }
+  #helpp .harea { min-height: 110px; padding: 14px; border-radius: 18px; background: var(--felt-raised); font: 400 1.05rem/1.4 var(--font-text); }
+  #helpp .h1 { display: none; } body.helpsent #helpp .h1 { display: flex; } body.helpsent #helpp :is(.h0, .chips, .harea) { display: none; }
+  #helpp p.h1 { align-items: center; gap: 10px; font: 600 1.1rem/1.35 var(--font-text); } #helpp p.h1 .icon { color: #a8eab3; }
 </style>
 </head>
 <body class="ruken">
@@ -793,9 +800,10 @@
     </section>
     <section class="t t-ach box">
       <h2>Achievements</h2>
-      <div class="ach-top"><span>You have 2 of 12</span><b style="--p:17%"></b></div>
+      <div class="ach-top"><span>You have 3 of 13</span><b style="--p:23%"></b></div>
       <div class="ach got"><span class="ic"><b class="pc">64%</b><small>have it</small><b class="nw">New</b></span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em><i data-icon="check"></i>Got it</em></div>
       <div class="ach got"><span class="ic"><b class="pc">38%</b><small>have it</small><b class="nw">New</b></span><div><b>Frog Friend</b><small>Help the frog home</small></div><em><i data-icon="check"></i>Got it</em></div>
+      <div class="ach got"><span class="ic"><b class="pc">9%</b><small>have it</small><b class="nw">New</b></span><div><b>Old Bridge</b><small>Retired. Nobody new can get it, and you keep yours.</small></div><em><i data-icon="check"></i>Got it</em></div>
       <div class="ach"><span class="ic"><b class="pc">12%</b><small>have it</small><b class="nw">New</b></span><div><b>Not Purple</b><small>Finish a level without a bump</small></div></div>
       <div class="ach"><span class="ic"><b class="pc">4%</b><small>have it</small><b class="nw">New</b></span><div><b>Night Run</b><small>Beat level 6 after dark</small></div></div>
       <button class="wide">All 12 achievements<i data-icon="next"></i></button>
@@ -830,8 +838,8 @@
         <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · just now</span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="own"><button><i data-icon="edit"></i>Edit</button><button>Delete</button></div></article>
         <div class="empty2"><b>No reviews yet</b><span>Be the first to say what you think.</span></div>
         <div class="sort"><button class="on">Most helpful</button><button>Newest</button><button>Lowest first</button></div>
-        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
-        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
+        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
+        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · Changed after 1.4 · 1 week ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <button class="wide">All 128 reviews<i data-icon="next"></i></button>
     </section>
     <section class="t t-new box">
@@ -854,7 +862,7 @@
       <h2>More like this</h2>
         <div class="row"><a class="tile"><div class="clip" data-scene="neon"></div><span>Neon Drift</span></a><a class="tile"><div class="clip" data-scene="tavern"></div><span>Tiny Tavern</span></a><a class="tile"><div class="clip" data-scene="mossWide"></div><span>Leaf Jump</span></a></div>
     </section>
-    <button class="report t-report"><i data-icon="flag"></i>Report this game</button>
+    <div class="t-report"><button class="report gethelp"><i data-icon="reply"></i>Get help from Pixel Fern</button><button class="report"><i data-icon="flag"></i>Report this game</button></div>
   </div>
 
 
@@ -875,14 +883,14 @@
     <div class="chips rsort"><button class="c-help">Most helpful</button><button class="c-new">Newest</button><button class="c-low">Lowest first</button><button class="c-pt">From playtesters</button></div>
     <div class="t sorted s-low"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 40 minutes · 1 day ago</span><p>Too hard for me on level 3. Maybe an easier way?</p></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★☆☆</span></div><span class="meta">Played 1 hour · 4 days ago</span><p>Cute, but over too fast. I want more levels.</p></article></div>
     <div class="t sorted s-pt"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Tested it before launch. The jump got much better since then.</p></article></div>
-    <div class="t"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button>Yes · 24</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p><div class="reply"><b>Pixel Fern (maker)</b>Thank you! It saves your spot now, since the update two weeks ago.</div><div class="help">Helpful? <button>Yes · 9</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 15 minutes · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
+    <div class="t"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button>Yes · 24</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · Changed after 1.4 · 1 week ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="reply"><b>Pixel Fern (maker)</b>Thank you! It saves your spot now, since the update two weeks ago.</div><div class="help">Helpful? <button>Yes · 9</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 15 minutes · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <button class="wide">Show more reviews</button>
   </section>
   <section class="sub" id="talks" aria-label="All talks">
     <div class="hd"><small>Moss Runner</small><h1>34 talks</h1></div>
     <button class="main solid"><i data-icon="plus"></i>Start a talk</button>
     <div class="chips"><button class="on">Busy now</button><button>Newest</button><button>From the maker</button></div>
-    <div class="t"><div class="tk"><span class="pin">From the maker</span><b>Ideas for level 7</b><small>Pixel Fern · last reply 1 hour ago</small><span class="n">31<small>replies</small></span></div><div class="tk"><b>How do I get past the purple things?</b><small>Ava · last reply 20 minutes ago</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · last reply yesterday</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · last reply 2 days ago</small><span class="n">5<small>replies</small></span></div><div class="tk"><b>The frog is the best part</b><small>Sam · last reply 4 days ago</small><span class="n">3<small>replies</small></span></div></div>
+    <div class="t"><div class="tk"><span class="pin">From the maker</span><b>Ideas for level 7</b><small>Pixel Fern · last reply 1 hour ago</small><span class="n">31<small>replies</small></span></div><div class="tk"><b>How do I get past the purple things?</b><small>Ava · last reply 20 minutes ago</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · last reply yesterday</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · last reply 2 days ago</small><span class="n">5<small>replies</small></span></div><div class="tk"><b>The frog is the best part</b><small>Sam · last reply 4 days ago</small><span class="n">3<small>replies</small></span></div><div class="tk"><span class="pin">Closed by the maker</span><b>Version 1.3 bugs</b><small>Pixel Fern · closed 2 days ago · you can still read it</small><span class="n">58<small>replies</small></span></div></div>
     <button class="wide">Show more talks</button>
   </section>
   <section class="sub" id="achievements" aria-label="All achievements">
@@ -999,6 +1007,16 @@
     <h2 id="tbh">Stop asking to playtest?</h2>
     <p>Pixel Fern won't see it any more. You can ask again later.</p>
     <button class="go">Yes, stop asking</button><button class="alt2">Keep asking</button>
+  </section>
+  <section id="helpp" class="rpanel" role="dialog" aria-labelledby="hph">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="hph">Get help from Pixel Fern</h2>
+    <p class="h0">Only Pixel Fern's team sees this. Their answer comes to your inbox.</p>
+    <div class="chips hpick"><button class="on">It won't start</button><button>Something I bought</button><button>My save</button><button>Something else</button></div>
+    <div class="harea">My Hat Pack isn't showing in the game.<span class="caret"></span></div>
+    <button class="go h0">Send to Pixel Fern</button>
+    <p class="h1"><i data-icon="check"></i>Sent. Pixel Fern's answer will be in your inbox.</p>
+    <button class="alt2 h1">Done</button>
   </section>
   <section id="delreply" class="rpanel done" role="dialog" aria-labelledby="drh">
     <h2 id="drh">Delete your reply?</h2>
