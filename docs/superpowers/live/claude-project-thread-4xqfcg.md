@@ -1,7 +1,7 @@
 # Live state
 
 One file per writing branch, deleted before review or merge (CLAUDE.md, Live state in a file).
-- Current task: queue task 2, mockups; 07:40-07:47 changes (palette subpages, answers, Report, store, video vs picture) built; screens page split into 9 topic pages (index at the old link).
-- Last commit: 3d93536 (2026-12-05 08:56 UTC)
-- Next step: owner looks at the 9 topic pages; draw what the V1-plan list (PR 6) assigns to these topics.
+- Current task: queue task 2, mockups; Join redone in our palette with Coinflow checkout (owner 09:05).
+- Last commit: 2b6de4a (2026-12-05 09:09 UTC)
+- Next step: owner looks at the store page's Join, Pay and You're in boards.
 - Open decisions: maker tiles (square or wide), You page (one page or tabs), what a review holds and who can write one.
