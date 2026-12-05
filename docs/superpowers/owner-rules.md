@@ -112,3 +112,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 16:55 UTC (card): the last Owner can't leave a studio until they make someone else Owner; a studio always has one.
 - 2026-12-05 16:55 UTC: if the last Owner has nobody to hand a studio to, its games go to Ruken or are removed (the Owner picks).
 - 2026-12-05 16:57 UTC: the studio and game name questions show the page address they make (ruken.io/pixelfern, ruken.io/g/moss-runner).
+- 2026-12-05 16:58 UTC: everything in the maker studio must also work from the ruken CLI (npx ruken); find and close the gaps.
