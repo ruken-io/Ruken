@@ -87,6 +87,11 @@
   }
   @media (orientation: landscape) { body.grid .tile, body.rows .tile { aspect-ratio: 16 / 9; } body.grid .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media not ((max-height: 500px) and (orientation: landscape)) { .col > .who, .col > .rest { display: contents; } }
+  .team { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .team button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 6px; border-radius: 22px; background: rgb(0 0 0 / .28); font: 600 1rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+  .team .avatar { width: 32px; height: 32px; border-radius: 50%; corner-shape: round !important; }
+  h1 .vb { font-size: .8em; }
+  body.vinfo .rdim { display: block; } body.vinfo #vinfo { display: flex; }
 </style>
 </head>
 <body class="grid">
@@ -96,9 +101,10 @@
   <div class="col">
     <div class="who">
       <span class="pic" role="img" aria-label="Pixel Fern's picture"></span>
-      <h1>Pixel Fern</h1>
+      <h1>Pixel Fern <button class="vb" aria-label="Verified maker: what this means"><i data-icon="verified"></i></button></h1>
       <p class="line">Small bright games about moss, coins and frogs. New one every month.</p>
       <button class="follow-big">Follow</button>
+      <div class="team"><button><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Mia</button><button><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Leo</button><button><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam</button></div>
     </div>
     <div class="rest">
       <nav class="links" aria-label="Pixel Fern's links">
@@ -127,6 +133,13 @@
   </nav>
 </main>
   <div class="rdim"></div>
+  <section id="vinfo" class="rpanel" role="dialog" aria-labelledby="vih">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="vih"><span class="vb"><i data-icon="verified"></i></span>&nbsp;Verified maker</h2>
+    <p>Ruken checked that Pixel Fern is really who it says. Ticks are free, and nobody can buy one.</p>
+    <p class="hint">A square tick means a verified business.</p>
+    <button class="go">Got it</button>
+  </section>
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="rph">Report Pixel Fern</h2>
