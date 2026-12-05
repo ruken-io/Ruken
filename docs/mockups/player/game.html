@@ -747,10 +747,15 @@
   .sub .solidw { background: var(--pay) !important; color: #fff !important; box-shadow: none !important; border: 0 !important; }
   #helpp .harea { margin-bottom: 12px; }
   @media (max-width: 600px) and (orientation: portrait) { .sub > .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .sub > .chips button { flex: none; } }
+  /* All reviews opened from the Play card (owner 19:22 UTC 12-05): the game stays paused; one bar takes you back. */
+  .pausebar { display: none; position: sticky; top: 0; z-index: 30; align-items: center; gap: 12px; padding: 10px 16px; background: #1f6b4f; color: #fff; font: 600 1rem/1.2 var(--font-text); }
+  .pausebar span { flex: 1; } .pausebar button { min-height: 44px; padding: 0 18px; border-radius: 16px; background: #fff; color: #10302b; display: flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--font-text); }
+  body.fromplay .pausebar { display: flex; }
 </style>
 </head>
 <body class="ruken">
 <main class="screen solidpage" data-state="ready">
+  <div class="pausebar" role="status"><span>Moss Runner is paused</span><button><i data-icon="play"></i>Back to the game</button></div>
   <div class="banner" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
   <header class="top">
     <button class="round glass" aria-label="Back"><i data-icon="back"></i></button>

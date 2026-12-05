@@ -153,3 +153,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:39 UTC (card): a removed achievement stays with players who earned it, marked Retired; nobody new can get it.
 - 2026-12-05 17:43 UTC: for everything new, check every screen has all its action states end to end, then a Fable pass.
 - 2026-12-05 17:55 UTC: screens pages go back to one page per app page (feed, game page and so on), in flow order; new screens sit in place marked New; filter by device, with an All view showing the sizes in a row.
+- 2026-12-05 19:22 UTC: every button on a screen shows what it opens (Play card: Write a review, All reviews, Start over, Report a problem).
+- 2026-12-05 19:23 UTC: keep drawing missing screens page by page, in slice order.
