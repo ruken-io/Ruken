@@ -62,3 +62,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 07:16 UTC: draw the full views of Write a review, All reviews, All talks and All achievements; Fable reviews the changes.
 - 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same body, draft and open-limit checks as `gh pr create`.
 - 2026-12-05 07:34 UTC: the feed playtest sign is just the gamepad icon as a badge next to the game name ("they'll figure it out").
+- 2026-12-05 07:38 UTC: show the thread for a talk (one talk opened: first post, replies, reply box).
