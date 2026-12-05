@@ -1,6 +1,6 @@
 # Ruken
 
-Linktree meets Xbox Game Pass (but local) meets Instagram Reels. Anyone swipes game clips; tapping Play opens the game right there in the browser; makers get a page with their links and game tiles. The approved design, scope and roadmap are in `docs/superpowers/specs/2026-12-04-ruken-fresh-start-design.md`, and work follows its roadmap (section 12) in order.
+Linktree meets Xbox Game Pass (but local) meets Instagram Reels. Anyone swipes game clips; tapping Play opens the game right there in the browser; makers get a page with their links and game tiles. The one plan is `docs/superpowers/plan.md` (roadmap by slice, queue, mockup topics, every feature), and work follows it in order; the approved design behind it is `docs/superpowers/specs/2026-12-04-ruken-fresh-start-design.md`.
 
 This codebase is yours to keep building on. How it is built is your call, inside the rules below. What it is for, and anything new, is the owner's call.
 
@@ -18,7 +18,7 @@ This codebase is yours to keep building on. How it is built is your call, inside
 - **The brief** is what the work is judged against and authorized by: the request plus the pull request's acceptance criteria on the short path, the spec on the staged path, with its boundaries, budget and duration.
 - **The short path is the default.** Risk, uncertainty and dependencies decide the process, never the number of tasks or files. Work whose outcome is clear, that is easy to undo and that needs nothing it does not have yet takes one session, even a whole feature across many files. Ask only when a decision that is the owner's blocks you. Uncertain, dependent or hard-to-undo work takes the staged path (`staged-path`). The path follows how uncertain the work is; the reviews follow its lane.
 - **The loop.** One piece of work is one pull request, and its acceptance criteria are its stop condition:
-  1. **Pick:** the coordinator takes the next item from `docs/superpowers/queue.md` and starts a builder thread with the item, its criteria and the files to read.
+  1. **Pick:** the coordinator takes the next item from the queue in `docs/superpowers/plan.md` and starts a builder thread with the item, its criteria and the files to read.
   2. **Plan:** A plan is written only when the approach is not obvious. Short plans live in the pull request body; the staged path puts them in the spec. Every plan is audited by a fresh session. The same auditor rechecks what changed. After 3 failed audits, the plan session tries one new approach, then the owner gets one card.
   3. **Reaches:** the builder asks Graphify what the change reaches (files, callers, tests, journeys, screens) and writes it under `## Reaches` in the body.
   4. **Test first:** the failing test comes first, the hardest to fool first (`build`).
