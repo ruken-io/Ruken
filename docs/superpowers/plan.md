@@ -206,7 +206,7 @@ One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thre
 | 4 | Sign-in and accounts | Drawn (`sheets.html`: cookies, sign-in, sign-up, code, name, about you, parent, under 13, country, password reset, language) |
 | 5 | You, library and settings | Part (`you.html`: account, Language, delete, library, Your feed); notifications, People and video quality settings still to draw (slice 7) |
 | 6 | Maker page and its editor | Drawn (`maker.html`: page, your own page, the editor, a new maker's three steps) |
-| 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`); test videos still to draw |
+| 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`) |
 | 8 | Social (follow, friends, sends, block, report) | Part (share and report panels) |
 | 9 | Store: membership, DLC and season passes | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
@@ -321,7 +321,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Sent back with reasons; the Accepted screen; the acceptance rate label (decision day 5) | 4 | Drawn: `studio.html` (2026-12-05) |
 | A live game's home, a list of rooms; changing a live game, held for review (maker screens redesign 10.3; everything editable A) | 4 | Drawn: `studio.html` (2026-12-05) |
 | A maker's numbers: wishlists, plays, play time; "Show how many people played it" switch (wishlist; game page and play shell) | 4 | Drawn: `studio.html` (2026-12-05) |
-| Test videos before they go out (learned feed E) | 4 | Needs |
+| Test videos before they go out (learned feed E) | 4 | Drawn: studio `#clips` |
 | Playtesters page: switch, invite link, Asking, Playing, Stop (playtesting) | 4 | Drawn: playtesters `#list` `#empty` `#invite` `#stop` |
 | Edit the game page: about, what's new, release date, facts (controls, players, languages), genres and moods, the game's colours, clips and pictures (owner, 2026-12-05 16:32 UTC) | 4 | Drawn: `studio.html` (2026-12-05) |
 | Look after talks: reply as the maker, hide, report (owner, 2026-12-05 16:32 UTC) | 5 | Drawn: `studio.html` (2026-12-05) |
