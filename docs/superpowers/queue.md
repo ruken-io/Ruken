@@ -14,3 +14,7 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 | Slice 4: Makers (submission port, review, /api/v1 games) | 3 | slice 3 merged | waiting |
 | Slice 5: Actions, Followed, sends, Your turn | 2 | slice 4 merged | waiting |
 | Slice 6: Launch (legal pages, ruken.io switch, RukenApp archived) | 3 | slice 5 merged and 20 green runs on main | waiting |
+| Hooks: read the pull request body the call really sends (end a heredoc only on the shell's exact line, refuse a body file an earlier command in the same call writes, keep a `cd` inside `( )` there); from the [PR 3 review](https://github.com/ruken-io/Ruken/pull/3#issuecomment-7433970324), finding 4 | 3 | nothing | waiting |
+| Hooks: judge `gh api` writes to this repo's `pulls`, `merges` and `git/refs` from any folder, and resolve or refuse `repositories/<id>/…`; PR 3 review, finding 5 | 3 | nothing | waiting |
+| Hooks: decide whether `eval`, `bash -c` and `curl` to api.github.com are read or refused; PR 3 review, finding 6 | 3 | nothing | waiting |
+| Hooks: a refused REST create names `-F body=@file` and `-F draft=true`, not `--body` and `--draft`; PR 3 review, nit 2 (done when `rules.mjs` is next touched) | 3 | nothing | waiting |
