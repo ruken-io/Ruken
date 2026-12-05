@@ -129,3 +129,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:25 UTC (card): fair prices in other countries are on by default; the maker can change any of them.
 - 2026-12-05 17:25 UTC: the entire app must be easy to translate.
 - 2026-12-05 17:25 UTC: for now Ruken is only for countries both Coinflow and our texts (Twilio) support.
+- 2026-12-05 17:26 UTC (card): makers can run a sale any time, at most once a month per game.
+- 2026-12-05 17:26 UTC (card): games add the Ruken kit with one script line, plus packages for the big engines.
