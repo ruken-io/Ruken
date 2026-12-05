@@ -121,6 +121,41 @@
     .sum .big { font-size: 2.2rem; } .rv header h2 { font-size: 1.3rem; } .rv .bk { width: 40px; height: 40px; }
     .foot { gap: 8px; } .foot .two { grid-template-columns: 1fr 1fr; gap: 8px; } .all, .write { min-height: 44px; font-size: .9rem; } .rv .go { min-height: 52px; }
   }
+  /* Write a review from the Play card (owner 19:22 UTC 12-05): the form opens in the same card, the game stays paused. */
+  .wr { display: none; position: absolute; top: 12px; left: 12px; width: 440px; max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 18px; padding: 24px 24px 22px; border-radius: 34px; background: var(--felt); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+  body.write #wr, body.restart #rs, body.problem #pb, body.problemsent #ps { display: flex; }
+  body:is(.write, .restart, .problem, .problemsent) .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  .wr p.say { font: 400 1.05rem/1.45 var(--font-text); }
+  .wr .pick { display: grid; gap: 10px; } .wr .pick button { min-height: 56px; border-radius: 18px; background: var(--felt-raised); text-align: left; padding: 0 18px; font: 600 1rem/1.2 var(--font-text); } .wr .pick .on { background: #fff; color: var(--felt); }
+  .wr .big { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #1f6b4f; } .wr .big .icon { width: 34px; height: 34px; }
+  .wr.small { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 420px; max-height: none; }
+  .wr header { display: flex; align-items: center; gap: 10px; } .wr header h2 { font: 400 1.7rem/1 var(--font-display); }
+  .wr .bk { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  .wr .q { display: block; font: 600 1.05rem/1.2 var(--font-text); margin-bottom: 10px; }
+  .wr .stars5 { display: flex; gap: 6px; } .wr .stars5 button { width: 52px; height: 52px; border-radius: 16px; background: var(--felt-raised); font-size: 1.7rem; color: rgb(255 255 255 / .35); }
+  .wr .stars5 .on { color: var(--pay-light); } .wr .says { display: block; margin-top: 8px; color: var(--sage); font: 400 .95rem/1 var(--font-text); }
+  .wr .yn { display: flex; gap: 10px; } .wr .yn button { flex: 1; min-height: 52px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .wr .yn .on { background: #fff; color: var(--felt); }
+  .wr .area { min-height: 96px; border-radius: 18px; background: var(--felt-raised); padding: 14px 16px; color: var(--sage); font: 400 1rem/1.4 var(--font-text); }
+  .wr .kind { display: block; margin-top: 8px; color: var(--sage); font: 400 .9rem/1 var(--font-text); }
+  .wr .post { min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font: 600 1.25rem/1 var(--font-text); flex: none; }
+  .wr .later { min-height: 44px; font: 600 1rem/1 var(--font-text); color: var(--sage); flex: none; }
+  /* Under 15 minutes played: a plain note replaces the Write button. After posting: thanks, and your review on top. */
+  .rv .cant, .rv .thanks, .rv .rev.me, .rv .chg { display: none; }
+  .rv .cant { font: 400 .95rem/1.4 var(--font-text); color: var(--sage); text-align: center; align-self: center; padding: 0 6px; }
+  body.short .rv .cant { display: block; } body.short .rv .two { grid-template-columns: 1fr; } body.short .rv .write { display: none; }
+  body.posted .rv .thanks { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px; background: #1f6b4f; font: 600 1rem/1.2 var(--font-text); flex: none; }
+  body.posted .rv .rev.me { display: flex; } body.posted .rv .w0 { display: none; } body.posted .rv .chg { display: inline; }
+  @media (max-width: 600px) and (orientation: portrait) { .wr.small { inset: auto; top: 50%; left: 50%; width: calc(100% - 32px); height: auto; border-radius: 30px; transform: translate(-50%, -50%); } .wr:not(.small) { inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; padding: 20px 20px 24px; } .wr .stars5 button { width: 48px; height: 48px; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.write #wr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 12px; width: calc(100% - 24px); padding: 14px 18px; align-content: start; }
+    .wr header { grid-column: 1 / -1; } .wr header h2 { font-size: 1.3rem; } .wr .bk { width: 40px; height: 40px; }
+    .wr .stars5 button { width: 44px; height: 44px; font-size: 1.4rem; } .wr .yn button { min-height: 44px; } .wr .area { min-height: 64px; }
+    .wr .post { min-height: 52px; } .wr .tx { grid-column: 2; grid-row: 2 / span 2; }
+    .rv .thanks { grid-column: 1; grid-row: 3; align-self: start; } .rv .write span { white-space: nowrap; } body.posted .rv .two { grid-template-columns: 1fr; } body.posted .rv :is(.all, .write) { min-height: 40px; }
+    body.problem #pb { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 10px; width: calc(100% - 24px); padding: 14px 18px; align-content: start; }
+    #pb header { grid-column: 1 / -1; } #pb .pick { grid-row: 2 / span 2; gap: 8px; } #pb .pick button { min-height: 44px; } #pb .tx { grid-column: 2; grid-row: 2; } #pb .post { grid-column: 2; grid-row: 3; }
+    .wr.small { padding: 16px 20px; gap: 10px; } .wr .big { width: 44px; height: 44px; }
+  }
 </style>
 </head>
 <body class="closed">
@@ -149,23 +184,52 @@
       <button class="reviews" onclick="location.hash='reviews'"><i data-icon="star" class="fill"></i><span>4.6 · 128 reviews</span><i data-icon="next" class="tr"></i></button>
       <button class="back"><i data-icon="back"></i><span>Back to game page</span></button>
     </div>
-    <div class="links"><button>Start over</button><button>Report a problem</button></div>
+    <div class="links"><button onclick="location.hash='restart'">Start over</button><button onclick="location.hash='problem'">Report a problem</button></div>
   </aside>
   <section class="rv" aria-label="Reviews of Moss Runner">
     <header><button class="bk" aria-label="Back to the menu"><i data-icon="back"></i></button><h2>Reviews</h2></header>
     <div class="sum"><span class="big">4.6</span><span><span class="word">★★★★★ Players love it</span><span class="cnt">128 reviews · 94% say yes</span></span></div>
+    <div class="thanks"><i data-icon="check"></i>Thanks! Your review is up.</div>
     <div class="list">
+      <article class="rev me"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9bd3ff,#2a7de1)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · Just now</span><p>Fun and cute. I keep coming back for one more run.</p></article>
       <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p></article>
       <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
       <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p></article>
     </div>
     <div class="foot">
-      <div class="two"><button class="all">All 128 reviews<i data-icon="next"></i></button><button class="write"><i data-icon="star"></i>Write a review</button></div>
+      <div class="two"><button class="all" onclick="location.href='game.html#reviews.fromplay'">All 128 reviews<i data-icon="next"></i></button><button class="write" onclick="location.hash='write'"><i data-icon="star"></i><span class="w0">Write a review</span><span class="chg">Change your review</span></button><p class="cant">You can write a review after playing 15 minutes. 9 more minutes to go.</p></div>
       <button class="go solid"><i data-icon="play"></i>Keep playing</button>
     </div>
   </section>
+  <section class="wr" id="wr" aria-label="Write a review of Moss Runner">
+    <header><button class="bk" aria-label="Back to reviews" onclick="location.hash='reviews'"><i data-icon="back"></i></button><h2>Write a review</h2></header>
+    <div><span class="q">How many stars?</span><div class="stars5"><button class="on">★</button><button class="on">★</button><button class="on">★</button><button class="on">★</button><button>★</button></div><span class="says">4 stars: really good</span></div>
+    <div><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="on">Yes</button><button>No</button></div></div>
+    <div class="tx"><span class="q">What did you think?</span><div class="area">What did you like? What could be better?</div><span class="kind">Be kind. Others will read this.</span></div>
+    <button class="post solid" onclick="location.hash='reviews.posted'">Post my review</button>
+    <button class="later">Keep playing, write it later</button>
+  </section>
+  <section class="wr small" id="rs" role="dialog" aria-labelledby="rsh">
+    <header><h2 id="rsh">Start over?</h2></header>
+    <p class="say">Moss Runner goes back to its first screen. Anything the game saved for you stays saved.</p>
+    <button class="post solid"><i data-icon="restart"></i>Start over</button>
+    <button class="later" onclick="location.hash='open'">Keep playing</button>
+  </section>
+  <section class="wr" id="pb" role="dialog" aria-labelledby="pbh">
+    <header><button class="bk" aria-label="Back to the menu" onclick="location.hash='open'"><i data-icon="back"></i></button><h2 id="pbh">What's wrong?</h2></header>
+    <div class="pick"><button class="on">It froze or won't load</button><button>No sound, or the picture is wrong</button><button>The buttons don't work</button><button>Something not okay is in it</button></div>
+    <div class="tx"><span class="q">Tell us more (you can skip this)</span><div class="area">What happened?</div></div>
+    <button class="post solid" onclick="location.hash='problemsent'">Send</button>
+  </section>
+  <section class="wr small" id="ps" role="dialog" aria-labelledby="psh">
+    <span class="big"><i data-icon="check"></i></span>
+    <header><h2 id="psh">Thanks, we got it</h2></header>
+    <p class="say">Pixel Fern and Ruken will look at it. We'll tell you in your inbox what happens.</p>
+    <button class="post solid"><i data-icon="play"></i>Keep playing</button>
+    <button class="later">Back to game page</button>
+  </section>
 </main>
-<script>const v = () => { document.body.className = (location.hash || "#closed").slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { document.body.className = (location.hash || "#closed").slice(1).split(".").join(" "); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
 </body>
 </html>
