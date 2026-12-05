@@ -44,11 +44,10 @@
   .sw i { grid-column: 2; grid-row: 1 / span 2; width: 58px; height: 34px; border-radius: 17px; background: var(--pay-light); position: relative; corner-shape: round !important; }
   .sw i::after { content: ""; position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
   .sw.off i { background: rgb(255 255 255 / .2); } .sw.off i::after { right: auto; left: 4px; }
-  #s-pings .col > .sw { border-radius: 22px; background: var(--felt-raised); display: grid; }
   @media (max-width: 600px) and (orientation: portrait) { h1 { font-size: 2.3rem; } .ib .when { grid-column: 2; grid-row: auto; } .ib { grid-template-columns: 48px minmax(0, 1fr); } }
   body.signedout #s-out, body.helpthread #s-help { display: block; }
   body.replies .chips button:first-child { background: var(--felt-raised); color: inherit; } body.replies .chips button:nth-child(2) { background: var(--chalk); color: var(--felt-deep); }
-  body.replies #s-inbox .ib:not(.rep) { display: none; } body.replies #s-inbox .card:has(.ib.rep) h2 { display: none; } body.replies #s-inbox .card:not(:has(.ib.rep)) { display: none; }
+  body.replies #s-inbox .ib:not(.rep) { display: none; } body.replies #s-inbox .card:has(.ib.rep) .cnt { display: none; } body.replies #s-inbox .card:not(:has(.ib.rep)) { display: none; }
   .out { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 60px 20px; } .out .big { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } .out .big .icon { width: 36px; height: 36px; }
   .main { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 28px; font: 600 1.2rem/1 var(--font-text); color: #fff; width: min(420px, 100%); }
   .plain { min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: 20px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); width: min(420px, 100%); }
@@ -88,6 +87,31 @@
   /* A parent's answer reaches the kid here (owner 19:57 UTC audit). #inbox shows the yes, #inbox.pnope the no. */
   .pn2 { display: none; } body.pnope .py { display: none; } body.pnope .pn2 { display: inline; }
   .ib.pk .ri { background: #1f6b4f; color: #fff; } body.pnope .ib.pk .ri { background: var(--felt); color: var(--pay-light); } body.pnope .ib.pk .ri .pn2 { display: block; }
+  /* Owner 21:17 UTC 12-05: every card, sheet and panel is a top row (title; back on the left, close on the right),
+     the content, then a bottom row (main actions and links), so nothing overlaps. */
+  .ctop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgb(180 205 194 / .18); }
+  .ctop h2, .card .ctop h2 { padding: 0; min-width: 0; }
+  .ctop .cnt { color: var(--sage); font: 600 .98rem/1.2 var(--font-text); }
+  .cbot { display: grid; gap: 10px; justify-items: center; padding-top: 16px; border-top: 1px solid rgb(180 205 194 / .18); }
+  .cbot:empty { display: none; }
+  .ctop .x { width: 48px; height: 48px; display: grid; place-items: center; background: var(--felt-raised); flex: none; } .ctop .x .icon { width: 20px; height: 20px; }
+  /* What we tell you about: one card, its title on top, a switch per row. */
+  .card.swc { padding: 8px 20px 4px; } .swc .sw { display: grid; padding: 16px 0; } .swc .sw + .sw { border-top: 1px solid rgb(255 255 255 / .1); }
+  /* Signed out: one card, the bell and title on top, why in the middle, Sign in at the bottom. */
+  .out { padding: 0 24px 24px; gap: 0; border-radius: 28px; background: var(--felt-raised); width: min(560px, 100%); margin: 24px auto 0; }
+  .out .otop { display: grid; justify-items: center; gap: 12px; padding: 28px 0 18px; width: 100%; border-bottom: 1px solid rgb(180 205 194 / .18); }
+  .out .big { background: var(--felt); } .out .lede { padding: 18px 0; } .out .cbot { width: 100%; } .out .plain { background: var(--felt); }
+  /* A message: who and when on top, then what they said. */
+  .msg .mtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .msg .mtop small { margin-left: auto; }
+  .msg.me .mtop { justify-content: flex-end; }
+  /* The thread's actions sit together in a bottom row under the messages. */
+  .hbot { display: grid; gap: 10px; justify-items: center; padding-top: 18px; border-top: 1px solid rgb(180 205 194 / .18); }
+  body.writing #s-help .hbot, body.person #s-ruken .hbot { display: none; }
+  .wbox { padding: 4px 20px 20px; border-radius: 26px; background: var(--felt-raised); } .wbox .area2 { background: var(--felt); } .wbox .cbot { padding-top: 14px; }
+  /* Ask Ruken instead: title and Close on top, the three steps, then the two choices at the bottom. */
+  .askq { gap: 0; } .askq .ctop { padding: 0 0 14px; } .askq .amid { display: grid; gap: 14px; padding: 16px 0; overflow: auto; min-height: 0; }
+  .askq .cbot { padding-top: 16px; } .askq .ctop .x { background: var(--felt-raised); }
+  @media (max-height: 500px) and (orientation: landscape) { .askq .ctop { padding-bottom: 8px; } .askq .amid { padding: 10px 0; gap: 8px; } .askq .cbot { padding-top: 10px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body class="inbox">
@@ -98,14 +122,14 @@
   <div class="col">
     <div class="rhd"><h1>Inbox</h1><p class="lede">Answers to you and news about your games.</p></div>
     <div class="chips"><button class="on">Everything</button><button>Replies</button><button>Games</button></div>
-    <div class="card"><h2>New</h2>
+    <div class="card"><div class="ctop"><h2>New</h2><span class="cnt">5 new</span></div>
       <button class="ib new pk"><span class="ri"><i class="py" data-icon="check"></i><i class="pn2" data-icon="you"></i></span><b><span class="py">Your parent said yes</span><span class="pn2">Your parent said no</span></b><small><span class="py">Your feed now learns which games you like.</span><span class="pn2">You still see the same games as everyone. You can ask again from your You page.</span></small><span class="when">Just now</span></button>
       <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5 minutes ago</span></button>
       <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="q">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="when">30 minutes ago</span></button>
       <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1 hour ago</span></button>
       <button class="ib new gm"><span class="ri"><i data-icon="pad"></i></span><b>You can playtest Frog Inn</b><small>Pixel Fern said yes. It's in your games now.</small><span class="when">2 hours ago</span></button>
     </div>
-    <div class="card"><h2>Earlier</h2>
+    <div class="card"><div class="ctop"><h2>Earlier</h2></div>
       <button class="ib gm"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
       <button class="ib"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
       <button class="ib gm"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Monday</span></button>
@@ -120,17 +144,18 @@
   <header class="top"><button class="round" aria-label="Back to your inbox"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
   <div class="col">
     <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
-    <div class="card sw"><b>Answers to you</b><small>Replies to your reviews, talks and questions</small><i></i></div>
-    <div class="card sw"><b>Playtest invites</b><small>When a maker lets you in</small><i></i></div>
-    <div class="card sw"><b>Wishlist games coming out</b><small>On the day they're out</small><i></i></div>
-    <div class="card sw off"><b>Updates to games you follow</b><small>Only in your inbox</small><i></i></div>
-    <div class="card sw off"><b>Likes and new followers</b><small>Only in your inbox</small><i></i></div>
+    <div class="card swc"><div class="ctop"><h2>Also send to my phone</h2></div>
+    <div class="sw"><b>Answers to you</b><small>Replies to your reviews, talks and questions</small><i></i></div>
+    <div class="sw"><b>Playtest invites</b><small>When a maker lets you in</small><i></i></div>
+    <div class="sw"><b>Wishlist games coming out</b><small>On the day they're out</small><i></i></div>
+    <div class="sw off"><b>Updates to games you follow</b><small>Only in your inbox</small><i></i></div>
+    <div class="sw off"><b>Likes and new followers</b><small>Only in your inbox</small><i></i></div></div>
   </div>
 </section>
 
 <section class="scr" id="s-out">
   <header class="top"><button class="round" aria-label="Back to the feed"><i data-icon="back"></i></button><span class="where">Feed</span></header>
-  <div class="col"><div class="out"><span class="big"><i data-icon="bell"></i></span><h1>Your inbox</h1><p class="lede">Sign in to see answers to you and news about games you follow.</p><button class="main solid">Sign in</button><button class="plain">Make an account</button></div></div>
+  <div class="col"><div class="out"><div class="otop"><span class="big"><i data-icon="bell"></i></span><h1>Your inbox</h1></div><p class="lede">Sign in to see answers to you and news about games you follow.</p><div class="cbot"><button class="main solid">Sign in</button><button class="plain">Make an account</button></div></div></div>
 </section>
 
 <section class="scr" id="s-help">
@@ -138,22 +163,22 @@
   <div class="col">
     <div class="rhd"><h1>Your question</h1><p class="lede">Only you and Pixel Fern's team see this.</p></div>
     <div class="about"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span></div>
-    <div class="msg me"><small>You · 1 hour ago</small><p>My Hat Pack isn't showing in the game.</p></div>
-    <div class="msg ans2"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><p>Sorry! It's fixed now. Start the game again and it'll be there.</p><small>30 minutes ago</small></div>
+    <div class="msg me"><span class="mtop"><small>You · 1 hour ago</small></span><p>My Hat Pack isn't showing in the game.</p></div>
+    <div class="msg ans2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>30 minutes ago</small></span><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
     <p class="wait"><i data-icon="info"></i>Pixel Fern hasn't answered yet. If they don't, you can ask Ruken instead.</p>
-    <button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0"><i data-icon="reply"></i>Write back</button>
-    <div class="wbox"><div class="area2">It worked on my phone but not on my computer.<span class="caret"></span></div><button class="main solid">Send to Pixel Fern</button></div><button class="rptl ans2"><i data-icon="flag"></i>Report this answer</button>
+    <div class="wbox"><div class="ctop"><h2>Write back to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px">It worked on my phone but not on my computer.<span class="caret"></span></div><div class="cbot"><button class="main solid">Send to Pixel Fern</button></div></div>
+    <div class="hbot"><button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0"><i data-icon="reply"></i>Write back</button>
     <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p>
-    <button class="plain wait wb"><i data-icon="reply"></i>Add more</button><button class="rptl wait" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button>
+    <button class="plain wait wb"><i data-icon="reply"></i>Add more</button><button class="rptl wait" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button><button class="rptl ans2"><i data-icon="flag"></i>Report this answer</button></div>
   </div>
 </section>
 
 <div class="dimq"></div>
 <section class="askq" role="dialog" aria-labelledby="aqh">
-  <h2 id="aqh">Ask Ruken instead?</h2>
-  <p>Pixel Fern hasn't answered in 2 days. Ruken can look at it now.</p>
-  <div class="steps3"><span><b>1</b>Ruken's helper, an AI, answers right away.</span><span><b>2</b>If that doesn't fix it, a person at Ruken takes over.</span><span><b>3</b>Pixel Fern still sees your question and can answer too.</span></div>
-  <button class="main solid" onclick="location.hash='ruken'">Ask Ruken</button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting for Pixel Fern</button>
+  <div class="ctop"><h2 id="aqh">Ask Ruken instead?</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread.waiting'"><i data-icon="close"></i></button></div>
+  <div class="amid"><p>Pixel Fern hasn't answered in 2 days. Ruken can look at it now.</p>
+  <div class="steps3"><span><b>1</b>Ruken's helper, an AI, answers right away.</span><span><b>2</b>If that doesn't fix it, a person at Ruken takes over.</span><span><b>3</b>Pixel Fern still sees your question and can answer too.</span></div></div>
+  <div class="cbot"><button class="main solid" onclick="location.hash='ruken'">Ask Ruken</button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting for Pixel Fern</button></div>
 </section>
 
 <section class="scr" id="s-ruken">
@@ -161,14 +186,14 @@
   <div class="col">
     <div class="rhd"><h1>Your question</h1><p class="lede">Now with Ruken. Pixel Fern's team still sees it.</p></div>
     <div class="about"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span></div>
-    <div class="msg me"><small>You · 2 days ago</small><p>My Hat Pack isn't showing in the game.</p></div>
-    <div class="msg"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. Try this: in Moss Runner, tap the R on the edge, then Start over. The hats should be there.</p><small>2 hours ago</small></div>
-    <button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>
-    <div class="msg me p1"><small>You · 2 hours ago</small><p>I still need help</p></div>
+    <div class="msg me"><span class="mtop"><small>You · 2 days ago</small></span><p>My Hat Pack isn't showing in the game.</p></div>
+    <div class="msg"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small>2 hours ago</small></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. Try this: in Moss Runner, tap the R on the edge, then Start over. The hats should be there.</p></div>
+    <div class="msg me p1"><span class="mtop"><small>You · 2 hours ago</small></span><p>I still need help</p></div>
     <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
-    <div class="msg p2"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p><small>1 hour ago</small></div>
+    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>1 hour ago</small></span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p></div>
+    <div class="hbot"><button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>
     <button class="main solid p2 p4">That fixed it</button><button class="plain p2 p4"><i data-icon="reply"></i>Write back</button>
-    <p class="fixd1 k1" style="justify-self:center"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p>
+    <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p></div>
   </div>
 </section>
 
