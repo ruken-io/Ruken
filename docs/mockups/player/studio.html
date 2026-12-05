@@ -12,7 +12,7 @@
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
      #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
-     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty #helpans(.sent) #bundle #shares(.asked) #langcheck #verify.vno #sale.toosoon; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -400,6 +400,13 @@
   .undonote { display: none; } body.undone .undonote { display: flex; } body.undone #s-history .hist:nth-child(2) b { text-decoration: line-through; opacity: .7; } body.undone #s-history .hist:nth-child(2) .hundo { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { .hist .hbtns { grid-column: 2; } }
   body.history.undone #s-history { display: block; }
+  /* Audit 17:45 UTC */
+  body.helpans #s-helpans, body.bundle #s-bundle, body.shares #s-shares, body.langcheck #s-langcheck { display: block; }
+  #s-helpans .a1 { display: none; } body.sent #s-helpans .a1 { display: flex; } body.sent #s-helpans .a0 { display: none; }
+  #s-shares .s1 { display: none; } body.asked #s-shares .s1 { display: grid; } body.asked #s-shares .s0 { display: none; }
+  .ok100 { color: #a8eab3; } .acts.tr { display: flex; gap: 10px; } .acts.tr .plain { min-height: 48px; }
+  .vnonote { display: none; } body.vno .vnonote { display: grid; } body.vno #s-verify :is(.sticky, .choices, .steps) { display: none; }
+  .toosoonnote { display: none !important; } body.toosoon .toosoonnote { display: flex !important; } body.toosoon #s-sale .sticky { opacity: .45; }
 </style>
 </head>
 <body class="games">
@@ -978,6 +985,7 @@
     </div>
     <button class="main solid notyet sticky">Finish 2 things first</button>
     <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in your studio inbox.</span></div>
+    <div class="card vnonote"><h2>Not yet</h2><p class="quiet" style="color:var(--chalk)">We couldn't find ruken.io/pixelfern on the website you gave us, so we can't be sure it's you.</p><button class="main solid">Try again</button><button class="plain">Ask us to look again</button></div>
     <p class="quiet">We can take a tick away if a studio pretends to be someone else or breaks the rules.</p>
   </div>
 </section>
@@ -1017,6 +1025,48 @@
       <div class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo joined Pixel Fern</b><small>Can edit</small><span class="when">Sun</span></div>
     </div>
     <div class="ibempty empty-room"><h2>Nothing new</h2><p class="lede">Checks, reports, reviews and team news show up here.</p></div>
+  </div>
+</section>
+
+
+<!-- Audit 17:45 UTC: the missing ends of new actions -->
+<section class="scr" id="s-helpans">
+  <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Ava needs help</h1><p class="lede">Only Ava and your team see this. Your answer goes to Ava's inbox.</p></div>
+    <div class="card"><div class="ans"><small>Moss Runner · Something I bought · 1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
+    <label class="field a0"><div class="area">Sorry! It's fixed now. Start the game again and it'll be there.<span class="caret"></span></div></label>
+    <button class="main solid a0">Send to Ava</button>
+    <div class="note a1"><i data-icon="check"></i><span>Sent. It's in Ava's inbox now.</span></div>
+    <p class="quiet a0">Something you can't fix? <button class="link">Pass it to Ruken</button></p>
+  </div>
+</section>
+<section class="scr" id="s-bundle">
+  <header class="top"><button class="round" aria-label="Back to the sale"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Make a bundle</h1><p class="lede">Put extras together for one lower price. People who own some of them pay less.</p></div>
+    <div class="fgroup"><h3>What's in it</h3><div class="tags"><button class="on">Frog Island</button><button class="on">Hat Pack</button><button class="on">Night Mode</button><button>Moss Pass</button></div></div>
+    <div class="card"><div class="ans"><small>On their own</small><b>$5.97</b></div><div class="ans"><small>Bundle price</small><b>$3.99 · you get about $2.50</b></div><div class="ans"><small>Someone who owns Hat Pack pays</small><b>$3.00</b></div></div>
+    <label class="field"><span>Name</span><div class="area one">Moss Runner Extras<span class="caret"></span></div></label>
+    <button class="main solid sticky">Add the bundle</button>
+  </div>
+</section>
+<section class="scr" id="s-shares">
+  <header class="top"><button class="round" aria-label="Back to Money"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Change shares</h1><p class="lede">Who gets what from Pixel Fern's money. Starts next month, after everyone says yes.</p></div>
+    <div class="card"><div class="ans"><small>Mia</small><b>50%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><div class="ans"><small>Sam</small><b>10%</b></div><p class="quiet ok100"><i data-icon="check"></i> Adds up to 100%</p></div>
+    <button class="main solid s0">Ask everyone</button>
+    <div class="card s1"><h2>Waiting for yeses</h2><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b>Waiting</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div><p class="quiet">Until everyone says yes, the old shares stay.</p></div>
+  </div>
+</section>
+<section class="scr" id="s-langcheck">
+  <header class="top"><button class="round" aria-label="Back to Languages"><i data-icon="back"></i></button><span class="where">Moss Runner · Languages</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. 3 of 12 looked at.</p></div>
+    <div class="card"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="acts tr"><button class="plain">Looks right</button><button class="plain">Change it</button></div></div>
+    <div class="card"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Pack de chapeaux</b></div><div class="acts tr"><button class="plain">Looks right</button><button class="plain">Change it</button></div></div>
+    <button class="main solid sticky">Put it on the page</button>
   </div>
 </section>
 
@@ -1117,6 +1167,7 @@
     <div class="fgroup"><h3>How much off</h3><div class="tags one"><button>10%</button><button>25%</button><button class="on">40%</button><button>50%</button><button>75%</button></div></div>
     <div class="fgroup"><h3>When (CST)</h3><div class="tags one"><button class="on">Fri 12 Dec, 12 PM to Mon 15 Dec, 12 PM</button><button>Pick days</button></div></div>
     <p class="quiet">One sale a month for each game. After this one, the next can start on 12 January.</p>
+    <div class="note toosoonnote"><i data-icon="info"></i><span>Moss Runner had a sale this month. Your next one can start on 12 January.</span></div>
     <div class="card"><div class="ans"><small>Frog Island</small><b>$2.99 → $1.79 · you get about $0.97</b></div><div class="ans"><small>Hat Pack</small><b>$0.99 → $0.59 · you get about $0.19</b></div></div>
     <div class="card sw"><b>Fair prices in other countries</b><small>We set each country's price from yours, so players in Mexico or Brazil pay what feels fair there. You can change any of them.</small><i></i></div>
     <button class="plain" style="justify-self:start"><i data-icon="plus"></i>Make a bundle</button>
