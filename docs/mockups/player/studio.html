@@ -353,6 +353,10 @@
   @media (max-width: 1100px) { .stats.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (orientation: portrait) { .ncards { grid-template-columns: 1fr; } }
   @media (max-width: 600px) and (orientation: portrait) { .stats.six { grid-template-columns: 1fr 1fr; } .stats.six .stat:last-child { grid-column: auto; } .hb { grid-template-columns: 7.5em minmax(0, 1fr) auto; } }
+  /* Acceptance rate (owner 17:12 UTC; V1 decision day 5.2-5.3: "A person checks every game." until 20 are decided). */
+  .hgrp { display: grid; gap: 8px; } .rate { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px; background: rgb(167 212 228 / .14); color: var(--pay-light); font: 600 .95rem/1 var(--font-text); } .rate .icon { width: 16px; height: 16px; }
+  .accepted { position: relative; z-index: 1; min-height: 100vh; align-content: center; justify-items: center; text-align: center; } .accepted h1 { font-size: 4rem; } .rate.big { justify-self: center; font-size: 1.05rem; padding: 8px 14px; }
+  #s-golive .livebg { position: fixed; } .accepted .clipbox { max-height: 30vh; width: auto !important; } .accepted { gap: 14px; }
 </style>
 </head>
 <body class="games">
@@ -362,7 +366,7 @@
 <section class="scr" id="s-games">
   <header class="top"><button class="round" aria-label="Back to You"><i data-icon="back"></i></button><button class="switcher"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<i data-icon="down"></i></button></header>
   <div class="col">
-    <div class="head"><h1>Your games</h1><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
+    <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
     <button class="studio"><span class="faces"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Your studio · 3 people</small></span><span class="plain">Team</span></button>
     <button class="askrow"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's page</b><small>It needs your OK before we check it.</small></span><span class="plain">Look at it</span></button>
     <button class="game"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
@@ -373,8 +377,8 @@
 <section class="scr" id="s-gamesempty">
   <header class="top"><button class="round" aria-label="Back to You"><i data-icon="back"></i></button><span class="where">Maker studio</span></header>
   <div class="col">
-    <h1>Your games</h1>
-    <div class="empty"><span class="big"><i data-icon="games"></i></span><h2>Make games? Put yours on Ruken.</h2><p class="lede">Answer a few questions, add a clip, and we check it. Then anyone can swipe to it and play.</p><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
+    <span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span>
+    <div class="empty"><span class="big"><i data-icon="games"></i></span><h2>Make games? Put yours on Ruken.</h2><p class="lede">Answer a few questions, add a clip, and a person checks it. Only the best get in: 12% of games so far. Then anyone can swipe to it and play.</p><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
   </div>
 </section>
 
@@ -518,7 +522,7 @@
   <div class="two">
     <div class="left">
       <h1><span class="ck0">Check it, then send</span><span class="ck1">Moss Runner is waiting for a check</span></h1>
-      <p class="lede ck0">We look at every game before players see it.</p>
+      <p class="lede ck0">A person looks at every game before players see it. 12% of games get in.</p>
       <div class="waitline"><p class="lede">We'll tell you in Your turn as soon as it's done.</p><button class="plain">Back to your games</button></div>
       <button class="main solid sendbtn">Send for a check</button>
       <button class="throw">Throw this game away</button>
@@ -795,13 +799,14 @@
 </section>
 <!-- Passed the check -->
 <section class="scr" id="s-golive">
-  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
-  <div class="col" style="text-align:center;justify-items:center">
+  <div class="livebg" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
+  <div class="col accepted">
+    <span class="rate big"><i data-icon="star"></i>Only 12% of games get in</span>
+    <h1>You're in.</h1>
+    <p class="lede">Moss Runner is live on Ruken. It's one of 8 games that got in this week.</p>
     <span class="clipbox" style="width:min(520px,100%);aspect-ratio:16/9;border-radius:24px"><div class="clip" data-scene="mossWide"></div></span>
-    <h1>Moss Runner is on Ruken</h1>
-    <p class="lede">It passed the check. Players can swipe to it and play now.</p>
-    <button class="main solid" style="width:min(420px,100%)"><i data-icon="share"></i>Share it</button>
-    <button class="plain" style="width:min(420px,100%)">See it on Ruken</button>
+    <button class="main solid" style="width:min(420px,100%)">See your game</button>
+    <button class="plain" style="width:min(420px,100%)"><i data-icon="share"></i>Share the news</button>
   </div>
 </section>
 <!-- New version room -->
