@@ -52,3 +52,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 00:37 UTC: keep the screens page organized and easy to navigate (sections).
 - 2026-12-05 00:44 UTC: no weird (old-style) numbers anywhere: digits use the plain text font. More breathing room; scrolling is fine; phone portrait must not be cramped.
 - 2026-12-05 00:58 UTC: Play card felt off; reworked from a Fable critique (grouped, no rings, one left edge).
+- 2026-12-05 01:02 UTC: no drop shadow on the Play card (and its Reviews view).
