@@ -135,3 +135,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:27 UTC: the five engine guides (and kit packages) are Unity, Godot, Unreal, GameMaker and Bevy; no Construct or Phaser.
 - 2026-12-05 17:27 UTC (card): the machine check stops a game from being sent only for real problems (it won't start, unsafe code); smaller notes are warnings.
 - 2026-12-05 17:27 UTC (card): going back to an old version needs no check; it goes live at once.
+- 2026-12-05 17:28 UTC (card): a game's private Try it first link opens for the studio team and the game's playtesters.
