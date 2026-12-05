@@ -624,7 +624,6 @@
   .t-about, .t-ach { align-self: start; }
   .bento { grid-template-areas:
     "hero hero hero hero hero hero hero hero head head head head"
-    "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
     "about about about about about about about facts facts facts facts facts"
     "rev rev rev rev rev rev rev rev ach ach ach ach"
     "store store store store store store store store store store store store"
@@ -632,12 +631,12 @@
     "more more more more more more like like like like like like"
     "report report report report report report report report report report report report" !important; }
   @media (orientation: portrait) {
-    .bento { grid-template-areas: "hero hero hero hero hero hero" "head head head head head head" "s1 s1 s1 s2 s2 s2" "s3 s3 s3 s4 s4 s4"
+    .bento { grid-template-areas: "hero hero hero hero hero hero" "head head head head head head"
       "about about about about about about" "rev rev rev rev rev rev" "ach ach ach facts facts facts" "store store store store store store"
       "new new new talk talk talk" "more more more more more more" "like like like like like like" "report report report report report report" !important; }
   }
   @media (max-width: 600px) and (orientation: portrait) {
-    .bento { grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "more more" "like like" "report report" !important; }
+    .bento { grid-template-areas: "hero hero" "head head" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "more more" "like like" "report report" !important; }
     /* Phone: the pass and See the whole store only. */
     .t-store .dlcs { display: none; }
     /* Phone: Play comes right after the name and maker; the line and tags follow it. Thumbnails are smaller. */
@@ -649,7 +648,7 @@
     .t-head { gap: 12px; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
-    .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head" "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+    .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head"
       "about about about about about about about facts facts facts facts facts" "rev rev rev rev rev rev rev rev ach ach ach ach"
       "store store store store store store store store store store store store"
       "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report" !important; }
@@ -692,6 +691,15 @@
   .ach.got .ic { background: var(--pg-main) !important; color: var(--pg-main-ink); } .ach.got .ic small { color: inherit; opacity: .8; }
   .ach em { display: inline-flex; align-items: center; gap: 6px; } .ach em .icon { width: 18px; height: 18px; }
   @media (max-width: 600px) and (orientation: portrait) { .ach { grid-template-columns: 64px minmax(0, 1fr); } .ach em { grid-column: 2; justify-self: start; text-align: left; } }
+
+  /* The four numbers sit inside the title panel, 2 by 2 under Repost and Share (owner, 16:17 UTC 12-05). */
+  .t-head .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .t-head .stats .stat { grid-area: auto !important; background: var(--pg-inner); border-radius: 18px; padding: 12px 14px; gap: 4px; }
+  .t-head .stats .stat b { font-size: 1.5rem; } .t-head .stats .stat small { font-size: .85rem; } .t-head .stats .stat span { font-size: .9rem; }
+  .t-head .stats .stat b .stars { display: none; }
+  @media (orientation: portrait) and (min-width: 601px) { .t-head .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 600px) and (orientation: portrait) { .t-head .stats { order: 8; } }
+  @media (max-height: 500px) and (orientation: landscape) { .t-head .stats .stat { padding: 8px 10px; } .t-head .stats .stat b { font-size: 1.2rem; } .t-head .stats .stat span { display: none; } }
 </style>
 </head>
 <body class="ruken">
@@ -735,12 +743,14 @@
       <div class="stopped-note"><b>Your playtest has ended</b>Pixel Fern finished testing. Thanks for helping! You can play when it comes out.</div>
       <div class="pcnote"><b>This game needs a computer</b>It needs a keyboard and a big screen. Open ruken.io on a computer to play.</div>
       <button class="pcbtn solid"><i data-icon="link"></i>Copy the link</button>
+      <div class="stats">
+        <section class="t stat score"><small>Reviews</small><b>4.6 <span class="stars">★★★★★</span></b><span>Players love it</span><span class="new alt">New</span></section>
+        <section class="t stat played"><small>This week</small><b>1,240</b><span>people played</span></section>
+        <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Last update 3 days ago</span></section>
+        <section class="t stat out-soon"><small>Comes out</small><b>30 Jan</b><span>2027</span></section>
+        <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
+      </div>
     </section>
-    <section class="t stat score"><small>Reviews</small><b>4.6 <span class="stars">★★★★★</span></b><span>Players love it</span><span class="new alt">New</span></section>
-    <section class="t stat played"><small>This week</small><b>1,240</b><span>people played</span></section>
-    <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Last update 3 days ago</span></section>
-    <section class="t stat out-soon"><small>Comes out</small><b>30 Jan</b><span>2027</span></section>
-    <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
     <section class="t t-about box">
       <h2>About this game</h2>
         <p>Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</p>
