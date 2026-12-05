@@ -24,7 +24,7 @@
   body.open .card, body.openright .card { display: flex; }
   /* Card after Fable's second critique (owner, 00:58 UTC: "feels off"): one left edge, one row height, no rings, and
      three groups (who, what to do, where to go) spaced 28px apart with 8px inside. */
-  .card { position: absolute; top: 12px; width: min(400px, 100% - 24px); max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 28px; padding: 24px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 18px 50px rgb(0 0 0 / .45); }
+  .card { position: absolute; top: 12px; width: min(400px, 100% - 24px); max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 28px; padding: 24px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3); }
   body.open .card { left: 12px; }
   body.openright .card { right: 12px; }
   .hd { display: grid; gap: 6px; }
@@ -75,7 +75,7 @@
      rules; the back arrow returns to the card. */
   /* Reviews in the card is a glance (Fable's critique, 00:11 UTC): the score, three top reviews to read, a way to the
      game page's full list, and Keep playing pinned at the foot. Sorting, votes and star bars live on the game page. */
-  .rv { display: none; position: absolute; top: 12px; left: 12px; width: 400px; max-height: calc(100% - 24px); overflow: hidden; flex-direction: column; gap: 12px; padding: 18px 20px 20px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 18px 50px rgb(0 0 0 / .45); }
+  .rv { display: none; position: absolute; top: 12px; left: 12px; width: 400px; max-height: calc(100% - 24px); overflow: hidden; flex-direction: column; gap: 12px; padding: 18px 20px 20px; border-radius: 34px; background: linear-gradient(170deg, rgb(0 92 81 / .94), rgb(0 79 70 / .95) 40%, rgb(17 47 44 / .97)); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3); }
   body.reviews .rv { display: flex; }
   body.reviews .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
   .rv header { display: flex; align-items: center; gap: 10px; flex: none; }
