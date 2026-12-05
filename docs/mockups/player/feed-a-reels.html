@@ -399,6 +399,139 @@
   @media (max-height: 500px) and (orientation: landscape) { #ask .ptop h2 { padding-left: 56px !important; } }
   .rpanel .q { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
   @media (max-height: 500px) and (orientation: landscape) { .ptop h2 { min-height: 44px; } .pbot { gap: 6px; } .fail .pbody p { display: block; font-size: .95rem; } }
+  /* End-to-end pass (owner 23:08 UTC 12-05): every action and state drawn. Owner cards 23:16-23:17 UTC: the face
+     bubble and the playtest badge are marks, not buttons; every signed-out tap gets the one sign-in card; a clip
+     that won't play keeps its game; All friends opens a list; Share opens with nobody ticked; Sent can be undone
+     while the card is open; Something else gets a box. */
+  /* Sound on. */
+  .mon { display: none; } body.soundon .moff { display: none; } body.soundon .mon { display: inline-block; }
+  /* Counts after a tap. */
+  .count .n1 { display: none; } body.tapped:not(.nosave) .count .n0 { display: none; } body.tapped:not(.nosave) .count .n1 { display: inline; }
+  body.nosave .rail [aria-label] { color: inherit !important; background: var(--glass-bg) !important; } body.nosave .rail .icon { fill: none !important; }
+  /* A note at the bottom: didn't save, removed, stopped following. */
+  .toast { display: none; position: absolute; z-index: 7; left: 50%; bottom: 112px; transform: translateX(-50%); align-items: center; gap: 14px; padding: 10px 10px 10px 20px; border-radius: 26px; background: var(--felt); color: var(--chalk); font: 600 1.05rem/1.2 var(--font-text); white-space: nowrap; max-width: calc(100vw - 24px); }
+  .toast > * { display: none; } .toast button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--felt-raised); }
+  body:is(.nosave, .removed, .unfollowed) .toast { display: flex; }
+  body.nosave .toast :is(.t1, .tr), body.removed .toast :is(.t2, .tu), body.unfollowed .toast :is(.t3, .tu) { display: inline-flex; align-items: center; }
+  body.unfollowed .follow .f0 { display: inline !important; } body.unfollowed .follow .f1 { display: none !important; }
+  .toast { bottom: auto; top: 112px; }
+  @media (max-width: 600px) and (orientation: portrait) { .toast { top: 72px; font-size: .95rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .toast { top: 66px; } }
+  body.pad.hints .hint { top: 48%; } @media (max-width: 600px) and (orientation: portrait) { body.pad.failed .fail { top: 34%; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.pad.failed .fail { top: 50%; } body.pad.hints .hint { top: 56%; } }
+  /* The playtest badge is a mark: an icon beside the name, no button look. */
+  .ptchip { width: auto; height: auto; background: none; border-radius: 0; margin-left: 8px; } .ptchip .icon { width: 30px; height: 30px; }
+  /* A clip that won't play: only the clip fails; the game's name, maker and Play stay. */
+  body.failed .who { visibility: visible; } body.failed .who .caption { display: none; }
+  @media (max-height: 500px) and (orientation: landscape) { .fail { top: 36%; } }
+  /* First open: the arrow points the way the words say; with a gamepad, the stick. */
+  .hint .hpd { display: none; } .hint .up kbd.dp { width: 44px; height: 44px; }
+  .hint .up .icon.hpc { display: none; }
+  @media (min-width: 1100px) and (min-height: 600px) { .hint .up .icon.hph { display: none; } .hint .up .icon.hpc { display: inline-block; } }
+  body.pad.hints .hint :is(.hph, .hpc, .icon) { display: none !important; } body.pad.hints .hint .hpd { display: inline; } body.pad.hints .hint .up kbd.hpd { display: inline-grid; }
+  body.pad.hints .hint .s { display: none; }
+  /* First clip: nothing above it. */
+  body:is(.hints, .fresh) .updown button:first-child { opacity: .4; }
+  /* Gamepad on the feed: one ring (3px, 2px out, no glow), hints clear of the tabs, Wishlist chosen on a game not out. */
+  body.pad .pf, body.pad:is(.soon, .playtest):not(.padlike) .who .wish { transform: none !important; box-shadow: none !important; outline: 3px solid #fff !important; outline-offset: 2px; }
+  .padbar .hp1, .padbar .hp2 { display: none; } body:is(.soon, .playtest) .padbar .hp0 { display: none; } body:is(.soon, .playtest) .padbar .hp1 { display: inline; }
+  body.padlike .who .pf { outline: none !important; } body.padlike .rail [aria-label="Like"] { outline: 3px solid #fff; outline-offset: 2px; }
+  body.padlike .padbar .hp0, body.padlike .padbar .hp1 { display: none !important; } body.padlike .padbar .hp2 { display: inline; }
+  @media (min-width: 601px) and (min-height: 501px) { body.pad .padbar.fpad { top: 104px; } }
+  /* With a card open, the feed's hints step aside; each card carries its own as its last line. */
+  body.pad:is(.taste, .share, .ways, .friends, .qr, .ask, .report, .reported, .failed, .followedempty, .yourturnempty, .end, .followedout, .yourturnout, .search, .searchstart, .searchnone, .searchwait, .searchfail) .padbar.fpad { display: none; }
+  body.pad:is(.taste, .share, .ways, .friends, .qr, .ask, .report, .reported, .failed, .search, .searchnone, .searchfail) .who .pf { outline: none !important; }
+  body.pad .padbar.inl { display: flex; } .padbar.inl { display: none; }
+  /* Cards: four round corners on a tablet; one close and back button colour; the chosen answer in blue. */
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .panel { border-radius: 44px !important; } }
+  .panel :is(.x, .back) { background: var(--felt-raised); }
+  #taste .trow .glass.on, body.less #taste .trow .glass.ls { background: var(--pay) !important; color: #fff !important; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  #taste .trow .ls .icon { display: none; } body.less #taste .trow .ls .icon { display: inline-block; width: 18px; height: 18px; }
+  body.less #taste .trow:first-child .lot.on { background: rgb(255 255 255 / .10) !important; } body.less #taste .trow:first-child .lot.on .icon { display: none; }
+  .rmrow { display: none; } body.yourturn #taste .rmrow { display: flex; }
+  @media (max-width: 600px) and (orientation: portrait) { body.yourturn .rail .more { display: flex; } body.yourturn .rail .rm { display: none !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel { width: min(640px, 100% - 24px) !important; } }
+  /* The sign-in card: left like every card, with four marks. */
+  #ask .ptop h2 { justify-content: flex-start !important; text-align: left; padding-left: 0 !important; }
+  #ask, #ask .pbody { align-items: stretch !important; text-align: left !important; }
+  body.ask .ibell .dot, body:is(.shareout, .followedout, .yourturnout) .ibell .dot { display: none; }
+  /* Share: nobody ticked when it opens; then Ava; sending, failed, undo; no friends yet; All friends. */
+  .face { background: none; color: inherit; } .face.on::after { display: none; }
+  body:is(.picked, .sent, .sending, .sendfail) .face.on::after { display: block; }
+  .face.on span:first-child { box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+  body:is(.picked, .sending, .sendfail) .face.on span:first-child { box-shadow: 0 0 0 4px var(--pay-light); }
+  .send .s0, .send .s5, .send .s9 { display: none; }
+  body.share:not(:is(.picked, .sent, .sending, .sendfail, .multi)) .send .s9 { display: inline; }
+  body.share:not(:is(.picked, .sent, .sending, .sendfail, .multi)) #share .send { background: #0b4a72 !important; color: rgb(255 255 255 / .82); }
+  body:is(.picked, .sendfail):not(.multi) .send .s0 { display: inline; }
+  body.sending:not(.multi) .send .s5 { display: inline-flex; align-items: center; } body.sending #share .send { background: #045e95 !important; }
+  .spin { width: 20px; height: 20px; margin-right: 12px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; display: inline-block; corner-shape: round !important; }
+  #share .sbad { display: none; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); } body.sendfail #share .sbad { display: block; }
+  .linkish { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); }
+  #share .undo { display: none; } body.sent #share .undo { display: block; }
+  body.sending #share :is(.two button) { opacity: .55; }
+  .faces { gap: 12px; } .face { min-width: 72px; }
+  .face.all span:first-child { display: grid; place-items: center; background: var(--felt-raised); box-shadow: none; }
+  body.nofriends #share :is(.faces, .send, .fr) { display: none; } body.nofriends #share .nf { display: block !important; }
+  body.nofriends #share .cp { background: var(--pay) !important; color: #fff; }
+  @media (max-width: 600px) and (orientation: portrait) { .faces { gap: 12px; } #share .face:is(.f4, .f5) { display: none; } }
+  body.friends .dim { display: block; position: absolute; inset: 0; z-index: 5; background: rgb(0 0 0 / .45); } body.friends #friends { display: flex; }
+  .fsrch { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 18px; background: rgb(255 255 255 / .94); color: #55635f; font: 400 1.05rem/1 var(--font-text); }
+  .fsrch .icon { width: 20px; height: 20px; filter: none; }
+  .flist { display: flex; flex-direction: column; overflow: auto; max-height: 40vh; }
+  .fr { display: flex; align-items: center; gap: 14px; min-height: 60px; font: 600 1.1rem/1 var(--font-text); text-align: left; border-top: 1px solid rgb(255 255 255 / .1); }
+  .fr .av { width: 40px; height: 40px; border-radius: 50%; corner-shape: round; flex: none; } .fr .icon { margin-left: auto; color: var(--pay-light); width: 22px; height: 22px; }
+  .fr.on { color: var(--pay-light); }
+  @media (max-height: 500px) and (orientation: landscape) { .flist { max-height: 30vh; } .fr { min-height: 48px; } .fsrch { min-height: 44px; } }
+  /* More ways: one-word labels. */
+  .app { color: inherit; }
+  /* Empty tabs and ends: one more per tab; signed out tabs; no Sound button where nothing plays. */
+  body.end:is(.followed, .yourturn) .e3 { display: none; } body.end.followed .e4, body.end.yourturn .e5 { display: flex; }
+  body.end.followed .tab:nth-child(1), body.end.yourturn .tab:nth-child(1) { background: none !important; color: var(--chalk) !important; }
+  body.end.followed .tab:nth-child(2), body.end.yourturn .tab:nth-child(3) { background: var(--chalk) !important; color: var(--felt-deep) !important; }
+  body:is(.followedout, .yourturnout) .empty { display: flex; } body:is(.followedout, .yourturnout) .e6 { display: flex; }
+  body:is(.followedout, .yourturnout) :is(.stage, .rail, .updown, .glow) { display: none !important; }
+  body:is(.followedout, .yourturnout) :is(.glass, .side) { background: var(--felt-raised) !important; backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; }
+  body:is(.followedout, .yourturnout) :is(.top, .nav, .side) { z-index: 3; }
+  body:is(.followedout, .yourturnout) .tab:nth-child(1) { background: none !important; color: var(--chalk) !important; }
+  body.followedout .tab:nth-child(2), body.yourturnout .tab:nth-child(3) { background: var(--chalk) !important; color: var(--felt-deep) !important; }
+  .e6 .t-yo, body.yourturnout .e6 .t-fo { display: none; } body.yourturnout .e6 .t-yo { display: inline; }
+  .empty .alt2 { min-height: 56px; padding: 0 32px; border-radius: 28px; background: var(--felt-raised); font: 600 1.1rem/1 var(--font-text); margin-top: 0; }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.followedempty, .yourturnempty, .end, .followedout, .yourturnout) .top .snd { visibility: hidden; } }
+  body.pad .empty .pf { outline-offset: 3px; }
+  /* Tabs on a phone: each sized to its word, with room either side. */
+  @media (max-width: 600px) and (orientation: portrait) { .tabs { grid-template-columns: auto auto auto; } .tab { padding: 0 10px; font-size: .82rem; } }
+  /* Search: every result reachable, a maker row opens their page, Following after a tap, looking, failed, one kind. */
+  #search .mkl { display: contents; color: inherit; text-decoration: none; }
+  #search .fw .f1 { display: none; } body.tapped #search .mk1 .fw .f0 { display: none; }
+  body.tapped #search .mk1 .fw { background: var(--felt); } body.tapped #search .mk1 .fw .f1 { display: inline-flex; align-items: center; gap: 6px; }
+  #search .fw .icon { width: 16px; height: 16px; }
+  @media (max-width: 600px) and (orientation: portrait) { #search .games .g:nth-child(3) { display: flex; } }
+  body:is(.searchwait, .searchfail) #search { display: flex; } body.searchwait #search .s3, body.searchfail #search .s4 { display: flex; }
+  body:is(.searchwait, .searchfail) .typed2 { display: none; } body:is(.searchwait, .searchfail) .ph { display: none; }
+  .swait { width: 56px; height: 56px; border-radius: 50%; border: 5px solid rgb(255 255 255 / .3); border-top-color: #fff; corner-shape: round !important; }
+  #search .s4 .solid { min-height: 60px; padding: 0 40px; }
+  body.gamesonly #search .s1 > :is(h3:nth-of-type(2), .mk) { display: none; }
+  #search .clr { width: 44px; height: 44px; } #search .g { border-radius: 20px; }
+  /* Report: nothing picked yet, Something else with a box, sending, failed; the switch always in sight. */
+  .otherbox { display: none; flex-direction: column; gap: 8px; font: 600 1rem/1.2 var(--font-text); }
+  .otherbox .field { min-height: 54px; display: flex; align-items: center; padding: 0 16px; border-radius: 18px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.05rem/1 var(--font-text); }
+  body.other #report .otherbox { display: flex; } body.other #report .why .k { outline: none; } body.other #report .why .k::before { border-color: var(--sage); background: none; }
+  body.other #report .why .oth { outline: 2px solid var(--pay-light); outline-offset: -2px; } body.other #report .why .oth::before { border-color: var(--pay-light); background: radial-gradient(circle, var(--pay-light) 0 6px, transparent 7px); }
+  body.none #report .why .k { outline: none; } body.none #report .why .k::before { border-color: var(--sage); background: none; }
+  #report .go > * { display: none; } #report .go .g0 { display: inline; }
+  body.none #report .go .g0 { display: none; } body.none #report .go .g2 { display: inline; } body.none #report .go { background: #0b4a72; color: rgb(255 255 255 / .82); }
+  body.sending #report .go .g0 { display: none; } body.sending #report .go .g1 { display: inline-flex; align-items: center; } body.sending #report .go { background: #045e95; }
+  #report .rf { display: none; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); } body.rfail #report .rf { display: block; }
+  #report .pbot .also { min-height: 52px; }
+  body.keep #reported .hid { display: none; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .why { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } #report .why button { min-height: 48px; padding: 0 10px; gap: 8px; font-size: .9rem; } #report .why button::before { width: 18px; height: 18px; } #report .q { display: none; } }
+  body.pad #report .why .pf { outline: 3px solid #fff !important; outline-offset: 2px; }
+  /* Gamepad keyboard under the search box. */
+  .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; width: max-content; max-width: 100%; margin: 0 auto 4px; padding: 6px 10px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 600 .82rem/1 var(--font-text); }
+  .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; background: transparent no-repeat center / contain; }
+  .pk-abc { display: flex; flex-direction: column; gap: 6px; } .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  body.searchstart.keys #search .s0 { display: none; }
 </style>
 </head>
 <body>
@@ -409,10 +542,10 @@
   <div class="clip tall" data-scene="moss"></div>
   <div class="clip wide" data-scene="mossWide"></div>
   <div class="shade"></div>
-  <div class="social" aria-label="Leo reposted this"><span class="face"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><span class="badge rp"><i data-icon="repost"></i></span><span class="badge lk"><i data-icon="heart"></i></span><span class="badge sd"><i data-icon="share"></i></span></span></div>
+  <div class="social" aria-hidden="true"><span class="face"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><span class="badge rp"><i data-icon="repost"></i></span><span class="badge lk"><i data-icon="heart"></i></span><span class="badge sd"><i data-icon="share"></i></span></span></div>
 
   <div class="wait" role="status" aria-label="Loading the clip"></div>
-  <div class="fail glass-heavy" role="alert"><div class="ptop"><h2>This clip won't play</h2></div><div class="pbody"><p>It may be your connection. Try again, or go to the next one.</p></div><div class="pbot"><button class="play"><i data-icon="restart"></i>Try again</button><button class="nx glass">Next clip</button></div></div>
+  <div class="fail glass-heavy" role="alert"><div class="ptop"><h2>This clip won't play</h2></div><div class="pbody"><p>It may be your connection. Try again, or go to the next one.</p></div><div class="pbot"><button class="play pf"><i data-icon="restart"></i>Try again</button><button class="nx glass">Next clip</button></div></div>
 
   <section class="who">
     <div class="row">
@@ -420,19 +553,20 @@
       <span class="maker-name">Pixel Fern</span>
       <button class="follow glass"><span class="f0">Follow</span><span class="f1 alt"><i data-icon="check"></i>Following</span></button>
     </div>
-    <h1 class="game-name">Moss Runner<span class="ptchip" aria-label="You can playtest this"><i data-icon="pad"></i></span></h1>
+    <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span></h1>
     <p class="caption">Jump, grab the coins, don't touch the purple things.</p>
     <button class="play pf"><i data-icon="play"></i>Play</button>
     <button class="play wish"><span class="w0"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button>
   </section>
   </div>
 
-  <div class="hint glass-heavy" role="status"><span class="up"><i data-icon="up"></i></span><b><span class="hph">Swipe up for the next game</span><span class="hpc">Scroll down for the next game</span></b><span class="s"><i data-icon="muted"></i>Tap the sound button</span></div>
+  <div class="toast" role="status"><span class="t1">That didn't save. Try again.</span><span class="t2">Removed from Your turn</span><span class="t3">You stopped following Pixel Fern</span><button class="tu">Undo</button><button class="tr">Try again</button></div>
+  <div class="hint glass-heavy" role="status"><span class="up"><i data-icon="up" class="hph"></i><i data-icon="down" class="hpc"></i><kbd class="dp hpd"></kbd></span><b><span class="hph">Swipe up for the next game</span><span class="hpc">Scroll down for the next game</span><span class="hpd">Push the stick down for the next game</span></b><span class="s"><i data-icon="muted"></i><span class="hph">Tap here for sound</span><span class="hpc">Click here for sound</span></span></div>
 
-  <div class="padbar" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd>Play</span><span><kbd class="fb n" title="Top button"></kbd>Game page</span><span><kbd class="dp" title="Stick or arrows">↕</kbd>Next game</span><span><kbd class="sh l" title="Left shoulder button"></kbd><kbd class="sh r" title="Right shoulder button"></kbd>Tabs</span></div>
+  <div class="padbar fpad" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd><span class="hp0">Play</span><span class="hp1">Wishlist</span><span class="hp2">Choose</span></span><span><kbd class="fb n" title="Top button"></kbd>Game page</span><span><kbd class="dp" title="Stick or arrows">↕</kbd>Up, down: next game</span><span><kbd class="dp" title="Stick or arrows"></kbd>Sideways: buttons</span><span><kbd class="sh l" title="Left shoulder button"></kbd><kbd class="sh r" title="Right shoulder button"></kbd>Tabs</span></div>
   <header class="top">
     <span class="wordmark">Ruken</span>
-    <button class="round glass snd" aria-label="Turn sound on"><i data-icon="muted"></i></button>
+    <button class="round glass snd" aria-label="Turn sound on"><i data-icon="muted" class="moff"></i><i data-icon="sound" class="mon"></i></button>
     <nav class="tabs glass" aria-label="Feeds">
       <button class="tab on">Fresh</button><button class="tab">Followed</button><button class="tab">Your turn</button>
     </nav>
@@ -441,11 +575,11 @@
 
   <aside class="rail" aria-label="Clip actions">
     <div class="item"><button class="round glass" aria-label="Like"><i data-icon="heart"></i></button><span class="count">1.2k</span></div>
-    <div class="item"><button class="round glass" aria-label="Save"><i data-icon="save"></i></button><span class="count">318</span></div>
-    <div class="item"><button class="round glass" aria-label="Repost"><i data-icon="repost"></i></button><span class="count">96</span></div>
+    <div class="item"><button class="round glass" aria-label="Save"><i data-icon="save"></i></button><span class="count"><span class="n0">318</span><span class="n1">319</span></span></div>
+    <div class="item"><button class="round glass" aria-label="Repost"><i data-icon="repost"></i></button><span class="count"><span class="n0">96</span><span class="n1">97</span></span></div>
     <div class="item"><button class="round glass" aria-label="Share"><i data-icon="share"></i></button><span class="count">Share</span></div>
     <div class="item taste"><button class="round glass" aria-label="More or less like this"><i data-icon="taste"></i></button><span class="count">Settings</span></div>
-    <div class="item sound"><button class="round glass" aria-label="Turn sound on"><i data-icon="muted"></i></button><span class="count">Sound</span></div>
+    <div class="item sound"><button class="round glass" aria-label="Turn sound on"><i data-icon="muted" class="moff"></i><i data-icon="sound" class="mon"></i></button><span class="count">Sound</span></div>
     <div class="item rm"><button class="round glass" aria-label="Remove from Your turn"><i data-icon="close"></i></button><span class="count">Remove</span></div>
     <div class="item more"><button class="round glass" aria-label="More"><i data-icon="more"></i></button></div>
   </aside>
@@ -453,17 +587,17 @@
   <section id="taste" class="panel glass-heavy" role="dialog" aria-labelledby="ta">
     <header class="ptop"><h2 id="ta">More or less like this?</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
     <div class="pbody">
-    <div class="trow"><span><b>Moss Runner</b><small>This game</small></span><button class="glass">Less</button><button class="glass lot on"><i data-icon="check"></i>More</button></div>
+    <div class="trow"><span><b>Moss Runner</b><small>This game</small></span><button class="glass ls"><i data-icon="check"></i>Less</button><button class="glass lot on pf"><i data-icon="check"></i>More</button></div>
     <div class="trow"><span><b>Pixel Fern</b><small>The maker</small></span><button class="glass">Less</button><button class="glass lot">More</button></div>
     <div class="trow"><span><b>Jumping games</b><small>The kind</small></span><button class="glass">Less</button><button class="glass lot">More</button></div>
     <div class="trow"><span><b>Bright and happy</b><small>The mood</small></span><button class="glass">Less</button><button class="glass lot">More</button></div>
     </div>
-    <footer class="pbot"><button class="rptrow"><i data-icon="flag"></i>Report this game</button></footer>
+    <footer class="pbot"><button class="rptrow rmrow"><i data-icon="close"></i>Remove from Your turn</button><button class="rptrow"><i data-icon="flag"></i>Report this game</button></footer>
   </section>
   <section id="ways" class="panel glass-heavy" role="dialog" aria-labelledby="wy">
-    <header class="ptop"><button class="back" aria-label="Back to Share"><i data-icon="back"></i></button><h2 id="wy">More ways to share</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <header class="ptop"><button class="back" aria-label="Back to Share"><i data-icon="back"></i></button><h2 id="wy">More ways</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
     <div class="pbody apps">
-      <button class="app"><span style="background:#34c759">T</span>Text message</button>
+      <button class="app pf"><span style="background:#34c759">T</span>Text</button>
       <button class="app"><span style="background:#2a7de1">@</span>Email</button>
       <button class="app"><span style="background:#25d366">W</span>WhatsApp</button>
       <button class="app"><span style="background:#5865f2">D</span>Discord</button>
@@ -476,23 +610,42 @@
   <section id="share" class="panel glass-heavy" role="dialog" aria-labelledby="sh">
     <header class="ptop"><h2 id="sh">Share Moss Runner</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
     <div class="pbody">
-    <p class="o0">Pick one friend or more. It shows up in their Your turn.</p><p class="o1 alt">Copy the link, or send it with another app.</p>
+    <p class="o0 fr">Pick one friend or more. They'll see it in Your turn.</p><p class="nf alt">No friends yet. Friends are people you follow who follow you back.</p><p class="o1 alt">Copy the link, or send it with another app.</p>
     <div class="faces">
-      <span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span>
-      <span class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span>
-      <span class="face m"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span>
-      <span class="face"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span>
-      <span class="face"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span>
+      <button class="face on pf"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</button>
+      <button class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</button>
+      <button class="face m"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</button>
+      <button class="face f4"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</button>
+      <button class="face f5"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</button>
+      <button class="face all" onclick="location.hash='friends'"><span><i data-icon="more"></i></span>All friends</button>
     </div>
     </div>
     <footer class="pbot">
-    <button class="send solid"><span class="s0">Send to Ava</span><span class="s1 alt"><i data-icon="check"></i>Sent to Ava</span><span class="s2 alt">Send to 3 friends</span><span class="s3 alt"><i data-icon="check"></i>Sent to 3 friends</span></button>
+    <button class="send solid"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span><span class="s5"><span class="spin"></span>Sending</span><span class="s1 alt"><i data-icon="check"></i>Sent to Ava</span><span class="s2 alt">Send to 3 friends</span><span class="s3 alt"><i data-icon="check"></i>Sent to 3 friends</span></button>
+    <p class="sbad sf">That didn't send. Check your Wi-Fi or data, then try again.</p>
+    <button class="linkish undo">Undo</button>
     <div class="two">
       <button class="glass cp"><span class="c0"><i data-icon="link"></i>Copy link</span><span class="c1 alt"><i data-icon="check"></i>Copied</span></button>
       <button class="glass"><i data-icon="more"></i>More ways</button>
     </div>
     <button class="signrow o1 alt">Sign in to send it to friends</button>
     </footer>
+  </section>
+  <section id="friends" class="panel glass-heavy" role="dialog" aria-labelledby="frh">
+    <header class="ptop"><button class="back" aria-label="Back to Share" onclick="location.hash='share'"><i data-icon="back"></i></button><h2 id="frh">All friends</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody">
+      <span class="fsrch"><i data-icon="search"></i>Find a friend</span>
+      <div class="flist">
+        <button class="fr on pf"><span class="av" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<i data-icon="check"></i></button>
+        <button class="fr"><span class="av" style="background:linear-gradient(135deg,#ff9f43,#c0392b)"></span>Ben</button>
+        <button class="fr"><span class="av" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</button>
+        <button class="fr"><span class="av" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</button>
+        <button class="fr"><span class="av" style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</button>
+        <button class="fr"><span class="av" style="background:linear-gradient(135deg,#f6d365,#fda085)"></span>Sam</button>
+        <button class="fr"><span class="av" style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</button>
+      </div>
+    </div>
+    <footer class="pbot"><button class="send solid">Send to Ava</button></footer>
   </section>
   <section id="qr" class="panel glass-heavy" role="dialog" aria-labelledby="qrh">
     <header class="ptop"><button class="back" aria-label="Back to More ways"><i data-icon="back"></i></button><h2 id="qrh">QR code</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
@@ -502,25 +655,30 @@
     </div>
   </section>
   <section class="empty" aria-live="polite">
-    <div class="e e1"><span class="big"><i data-icon="you"></i></span><h2>No makers yet</h2><p>Follow a maker and their games show up here.</p><button class="solid">Find games</button></div>
-    <div class="e e2"><span class="big"><i data-icon="share"></i></span><h2>Nothing sent to you yet</h2><p>When a friend sends you a game, it shows up here.</p><button class="solid">Back to Fresh</button></div>
-    <div class="e e3"><span class="big"><i data-icon="check"></i></span><h2>That's all for now</h2><p>You've seen every new game. More come in every day.</p><button class="solid">Watch them again</button></div>
+    <div class="e e1"><span class="big"><i data-icon="you"></i></span><h2>No makers yet</h2><p>Follow a maker and their games show up here.</p><button class="solid pf">Back to Fresh</button></div>
+    <div class="e e2"><span class="big"><i data-icon="share"></i></span><h2>Nothing sent to you yet</h2><p>When a friend sends you a game, it shows up here.</p><button class="solid pf">Back to Fresh</button></div>
+    <div class="e e3"><span class="big"><i data-icon="check"></i></span><h2>That's all for now</h2><p>You've seen every new game. More are on the way.</p><button class="solid pf">Watch them again</button></div>
+    <div class="e e4"><span class="big"><i data-icon="check"></i></span><h2>That's all from your makers</h2><p>You've seen every game from makers you follow.</p><button class="solid pf">Back to Fresh</button></div>
+    <div class="e e5"><span class="big"><i data-icon="check"></i></span><h2>That's all your friends sent</h2><p>You've seen every game friends sent you.</p><button class="solid pf">Back to Fresh</button></div>
+    <div class="e e6"><span class="big"><i data-icon="you"></i></span><h2><span class="t-fo">Sign in to see makers you follow</span><span class="t-yo">Sign in to see games friends send</span></h2><p>It's free. You only need a phone number.</p><button class="solid pf">Sign in</button><button class="alt2">Make an account</button></div>
   </section>
   <section id="search" aria-label="Search">
-    <div class="bar"><button class="bk" aria-label="Back to the feed"><i data-icon="back"></i></button><label class="box"><i data-icon="search"></i><span class="hph">A game or a maker</span><span class="typed typed1">moss</span><span class="typed typed2">zzqx</span><span class="caret"></span><button class="clr typed" aria-label="Clear"><i data-icon="close"></i></button></label></div>
+    <div class="bar"><button class="bk" aria-label="Back to the feed"><i data-icon="back"></i></button><label class="box"><i data-icon="search"></i><span class="ph">A game or a maker</span><span class="typed typed1">moss</span><span class="typed typed2">zzqx</span><span class="caret"></span><button class="clr typed" aria-label="Clear"><i data-icon="close"></i></button></label></div>
     <div class="s s0 msg"><span class="big"><i data-icon="search"></i></span><h2>Find a game</h2><p>Type the name of a game or a maker.</p></div>
     <div class="s s1">
       <h3>Games</h3>
       <div class="games">
-        <button class="g"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><small>Pixel Fern</small></button>
+        <button class="g pf"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><small>Pixel Fern</small></button>
         <button class="g"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Moss Racers</b><small>Leo Park</small></button>
         <button class="g"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Mossy Tavern</b><small>Bramble Co</small></button>
       </div>
       <h3>Makers</h3>
-      <div class="mk"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Moss Works</b><small>4 games</small></span><button class="fw">Follow</button></div>
-      <div class="mk"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#c98b5b)"></span><span><b>Mossy Mia</b><small>1 game</small></span><button class="fw">Follow</button></div>
+      <div class="mk mk1"><a class="mkl" href="maker.html"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Moss Works</b><small>4 games</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
+      <div class="mk"><a class="mkl" href="maker.html"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#c98b5b)"></span><span><b>Mossy Mia</b><small>1 game</small></span></a><button class="fw">Follow</button></div>
     </div>
     <div class="s s2 msg"><span class="big"><i data-icon="search"></i></span><h2>Nothing found</h2><p>Check the spelling, or try a shorter word.</p></div>
+    <div class="s s3 msg"><span class="swait" role="status" aria-label="Looking"></span><p>Looking</p></div>
+    <div class="s s4 msg"><span class="big"><i data-icon="close"></i></span><h2>Search isn't working</h2><p>Check your Wi-Fi or data, then try again.</p><button class="solid pf">Try again</button></div>
   </section>
 
 
@@ -548,22 +706,41 @@
     <div class="pbody">
     <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span>by Pixel Fern</span></div>
     <p class="q">What's wrong with it?</p>
-    <div class="why"><button>It doesn't work</button><button class="on">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button>Something else</button></div>
-    <div class="also"><span>Stop showing me this game<small>It won't come up in your feed again.</small></span><i class="sw"></i></div>
+    <div class="why"><button>It doesn't work</button><button class="on k pf">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button class="oth">Something else</button></div>
     </div>
-    <footer class="pbot"><button class="go">Send report</button></footer>
+    <footer class="pbot"><label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my address</span></label><div class="also"><span>Stop showing me this game<small>It won't come up in your feed again.</small></span><i class="sw"></i></div><p class="sbad rf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g1"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span></button></footer>
   </section>
   <section id="reported" class="rpanel done" role="dialog" aria-labelledby="rdh">
     <header class="ptop"><h2 id="rdh">Thanks for telling us</h2></header>
-    <div class="pbody"><span class="big"><i data-icon="check"></i></span><p>We'll look at it soon. You won't see this game in your feed again.</p></div>
-    <footer class="pbot"><button class="go">Done</button></footer>
+    <div class="pbody"><span class="big"><i data-icon="check"></i></span><p>We'll look at it soon.<span class="hid"> You won't see this game in your feed again.</span></p></div>
+    <footer class="pbot"><button class="go pf">Done</button></footer>
   </section>
   <section id="ask" class="rpanel done" role="dialog" aria-labelledby="akh">
     <header class="ptop"><h2 id="akh">Sign in first</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
-    <div class="pbody"><div class="icons"><span><i data-icon="heart"></i></span><span><i data-icon="save"></i></span><span><i data-icon="repost"></i></span></div><p>Then you can like games, save them, repost them and follow makers.</p></div>
-    <footer class="pbot"><button class="go">Sign in</button><button class="alt2">Make an account</button></footer>
+    <div class="pbody"><div class="icons"><span><i data-icon="heart"></i></span><span><i data-icon="save"></i></span><span><i data-icon="repost"></i></span><span><i data-icon="you"></i></span></div><p>Ruken keeps what you pick: likes, saves, reposts, your wishlist, the makers you follow, your feed settings and reports.</p></div>
+    <footer class="pbot"><button class="go pf">Sign in</button><button class="alt2">Make an account</button></footer>
   </section>
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Search</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button class="on">m</button><button class="w2"><i data-icon="del"></i>Delete</button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Search</button></div>
+    </div>
+  </div>
 <script>const v = () => { document.body.className = location.hash.slice(1).split(".").join(" "); }; v(); addEventListener("hashchange", v);</script>
+<script>
+/* Gamepad on every card (owner 19:41 UTC): the card's main thing wears the ring; its hints are the card's last line. */
+document.querySelectorAll('.panel, .rpanel, .fail, .empty .e, #search .s1, #search .s4').forEach(c => {
+  const host = c.querySelector('.pbot') || c;
+  const fld = false;
+  const right = c.querySelector('.back') ? 'Back' : (c.querySelector('.x') || c.closest('#search')) ? (c.closest('#search') ? 'Back' : 'Close') : '';
+  const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<span><kbd class="fb s"></kbd>' + (c.closest('#search') && c.classList.contains('s1') ? 'Open' : 'Choose') + '</span>' + (right ? '<span><kbd class="fb e"></kbd>' + right + '</span>' : '') + '<span><kbd class="dp"></kbd>Move</span>';
+  host.appendChild(d);
+});
+</script>
 <script src="shared.js"></script>
 </body>
 </html>
