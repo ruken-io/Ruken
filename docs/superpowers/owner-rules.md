@@ -155,3 +155,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:55 UTC: screens pages go back to one page per app page (feed, game page and so on), in flow order; new screens sit in place marked New; filter by device, with an All view showing the sizes in a row.
 - 2026-12-05 19:22 UTC: every button on a screen shows what it opens (Play card: Write a review, All reviews, Start over, Report a problem).
 - 2026-12-05 19:23 UTC: keep drawing missing screens page by page, in slice order.
+- 2026-12-05 19:30 UTC: the cookie notice (the first thing a new person sees) has the language button too, not only sign-in.
