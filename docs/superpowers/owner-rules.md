@@ -84,3 +84,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 09:45 UTC: reposts and likes from people you follow show like Instagram Reels: a bubble in the upper right with their face and a repost or heart badge.
 - 2026-12-05 09:48 UTC: the repost/like bubble has no words (not everything needs a caption); it floats between the video and the buttons.
 - 2026-12-05 09:52-09:53 UTC: the repost/like bubble sits out in the clip, behind and away from the buttons (never over the UI), on the left side.
+- 2026-12-05 09:55 UTC: every feed action is drawn end to end (what each tap leads to, tapped, empty, signed-out, loading and failed states), not only the resting screen.
+- 2026-12-05 09:58 UTC: a Fable design pass on the whole feed once its states are drawn.
