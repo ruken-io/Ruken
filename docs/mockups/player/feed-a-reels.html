@@ -348,6 +348,19 @@
     .panel { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(600px, 100% - 64px); border-radius: 40px; padding: 28px 32px; }
     .panel::before { display: none; }
   }
+
+  /* Several friends at once (owner asked 14:56 UTC 12-05): tap more faces; each one gets a tick and the button
+     counts them. Every friend gets the game in their own Your turn. #share.multi and #share.multi.sent. */
+  .face { position: relative; }
+  .face.on::after { content: ""; position: absolute; top: 0; right: 6px; width: 24px; height: 24px; border-radius: 50%; corner-shape: round; background: var(--pay) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: 0 0 0 2px #0d2a26; }
+  body.multi .face.m span:first-child { box-shadow: 0 0 0 4px var(--pay-light); }
+  body.multi .face.m::after { content: ""; position: absolute; top: 0; right: 6px; width: 24px; height: 24px; border-radius: 50%; corner-shape: round; background: var(--pay) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: 0 0 0 2px #0d2a26; }
+  body.multi .send .s0, body.multi .send .s1 { display: none !important; }
+  body.multi:not(.sent) .send .s2 { display: inline-flex !important; }
+  body.multi.sent .send .s3 { display: inline-flex !important; align-items: center; gap: 10px; }
+  body.multi.sent .face.m span:first-child { box-shadow: 0 0 0 4px #2e9e6e; }
+  body.sent .face.on::after, body.multi.sent .face.m::after { background-color: #2e9e6e; }
+  @media (max-width: 600px) and (orientation: portrait) { .face.on::after, body.multi .face.m::after { right: 0; width: 20px; height: 20px; background-size: 13px; } }
 </style>
 </head>
 <body>
@@ -390,7 +403,7 @@
     <div class="item"><button class="round glass" aria-label="Save"><i data-icon="save"></i></button><span class="count">318</span></div>
     <div class="item"><button class="round glass" aria-label="Repost"><i data-icon="repost"></i></button><span class="count">96</span></div>
     <div class="item"><button class="round glass" aria-label="Share"><i data-icon="share"></i></button><span class="count">Share</span></div>
-    <div class="item taste"><button class="round glass" aria-label="More or less like this"><i data-icon="taste"></i></button><span class="count">Taste</span></div>
+    <div class="item taste"><button class="round glass" aria-label="More or less like this"><i data-icon="taste"></i></button><span class="count">Settings</span></div>
     <div class="item sound"><button class="round glass" aria-label="Turn sound on"><i data-icon="muted"></i></button><span class="count">Sound</span></div>
     <div class="item rm"><button class="round glass" aria-label="Remove from Your turn"><i data-icon="close"></i></button><span class="count">Remove</span></div>
     <div class="item more"><button class="round glass" aria-label="More"><i data-icon="more"></i></button></div>
@@ -419,20 +432,19 @@
       <button class="app"><span style="background:#ff4500">R</span>Reddit</button>
       <button class="app"><span style="background:#fff;color:#111">▦</span>QR code</button>
     </div>
-    <p class="note" style="font-size:.95rem;color:var(--sage);text-align:center">Each one opens that app with the game's link ready to send.</p>
   </section>
   <section id="share" class="panel glass-heavy" role="dialog" aria-labelledby="sh">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="sh">Share Moss Runner</h2>
-    <p class="o0">Send it to a friend. It shows up in their Your turn.</p><p class="o1 alt">Copy the link, or send it with another app.</p>
+    <p class="o0">Pick one friend or more. It shows up in their Your turn.</p><p class="o1 alt">Copy the link, or send it with another app.</p>
     <div class="faces">
       <span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span>
-      <span class="face"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span>
-      <span class="face"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span>
+      <span class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span>
+      <span class="face m"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span>
       <span class="face"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span>
       <span class="face"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span>
     </div>
-    <button class="send solid"><span class="s0">Send to Ava</span><span class="s1 alt"><i data-icon="check"></i>Sent to Ava</span></button>
+    <button class="send solid"><span class="s0">Send to Ava</span><span class="s1 alt"><i data-icon="check"></i>Sent to Ava</span><span class="s2 alt">Send to 3 friends</span><span class="s3 alt"><i data-icon="check"></i>Sent to 3 friends</span></button>
     <div class="two">
       <button class="glass cp"><span class="c0"><i data-icon="link"></i>Copy link</span><span class="c1 alt"><i data-icon="check"></i>Copied</span></button>
       <button class="glass"><i data-icon="more"></i>More ways</button>
