@@ -126,3 +126,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 
 /* Squircle corners on everything that has a corner, not only buttons and panels (owner, 00:18 UTC). */
 :root:is(:not([data-curve]), [data-curve="squircle"]) *, :root:is(:not([data-curve]), [data-curve="squircle"]) *::before, :root:is(:not([data-curve]), [data-curve="squircle"]) *::after { corner-shape: squircle; }
+
+/* No shadow on icons or words that sit on a solid panel, card or page (owner, 01:02 and 01:07 UTC). The dark halo
+   is only for things floating straight over a clip or a game, where it keeps them readable. */
+:is(.solid, .card, .rv, .panel, .sheet, .ask, .t, .box, .plan, .sum, .list, .grp, .row) :is(.icon, svg) { filter: none !important; }
+:is(.solid, .card, .rv, .panel, .sheet, .ask, .t, .box) :is(button, span, b, p, h1, h2, h3, a) { text-shadow: none !important; }
