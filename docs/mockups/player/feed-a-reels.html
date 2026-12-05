@@ -182,19 +182,20 @@
   body.playtest .ptchip { display: inline-flex; }
   body.playtest .wish { display: inline-flex !important; }
   body.playtest .who .play:not(.wish) { display: none; }
-  /* Reposts and likes from people you follow, like Instagram Reels (owner, 09:45 UTC): a small bubble in the upper
-     right with their face and a repost or heart badge. A game reposted from its game page plays its own trailer
-     (09:44 UTC). #reposted and #liked show the two kinds. */
-  .social { display: none; position: absolute; top: 96px; right: 16px; z-index: 3; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 6px; border-radius: 999px; color: #fff; font: 400 1rem/1 var(--font-text); }
-  body.reposted .social, body.liked .social { display: inline-flex; }
-  .social b { font-weight: 700; } .social .say { display: none; } body.reposted .say.rp, body.liked .say.lk { display: inline; }
-  .social .face { position: relative; display: block; flex: 0 0 auto; min-width: 0 !important; max-width: 36px; width: 36px !important; height: 36px !important; } .social .face .avatar { position: absolute; left: 0; top: 0; corner-shape: round; } .social .badge { corner-shape: round !important; } .social .avatar { display: block; width: 36px !important; height: 36px !important; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
-  .social .badge { display: none; position: absolute; right: -6px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; place-items: center; background: var(--pay); color: #fff; box-shadow: 0 0 0 2px #fff; }
+  /* Reposts and likes from people you follow, like Instagram Reels (owner, 09:45 UTC): their face with a repost or
+     heart badge, floating in the upper right between the video and the buttons, with no words (09:48 UTC). It sits
+     inside the stage, above the shade and under every control. A game reposted from its game page plays its own
+     trailer (09:44 UTC). #reposted and #liked show the two kinds. */
+  .social { display: none; position: absolute; top: 104px; right: 24px; z-index: 1; filter: drop-shadow(0 6px 16px rgb(0 0 0 / .35)); }
+  body.reposted .social, body.liked .social { display: block; }
+  .social .face { position: relative; display: block; width: 52px !important; min-width: 0 !important; max-width: 52px !important; height: 52px; }
+  .social .avatar { position: absolute; left: 0; top: 0; width: 52px !important; height: 52px !important; border-radius: 50%; corner-shape: round; box-shadow: 0 0 0 3px #fff; }
+  .social .badge { display: none; position: absolute; right: -6px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; corner-shape: round !important; place-items: center; background: var(--pay); color: #fff; box-shadow: 0 0 0 2px #fff; }
   .social .badge.lk { background: #e0475b; }
   body.reposted .badge.rp, body.liked .badge.lk { display: grid; }
-  .social .badge .icon { width: 12px; height: 12px; stroke-width: 2.6; filter: none !important; }
-  @media (max-width: 600px) and (orientation: portrait) { .social { top: 64px; right: 12px; height: 40px; font-size: .9rem; gap: 8px; } .social .face, .social .avatar { width: 30px !important; max-width: 30px; height: 30px !important; } }
-  @media (max-height: 500px) and (orientation: landscape) { .social { top: 56px; right: 12px; height: 38px; font-size: .9rem; } .social .face, .social .avatar { width: 28px !important; max-width: 28px; height: 28px !important; } }
+  .social .badge .icon { width: 15px; height: 15px; stroke-width: 2.6; filter: none !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .social { top: 72px; right: 18px; } .social .face, .social .avatar { width: 40px !important; max-width: 40px !important; height: 40px !important; } .social .badge { width: 22px; height: 22px; } .social .badge .icon { width: 13px; height: 13px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .social { top: 60px; right: 18px; } .social .face, .social .avatar { width: 36px !important; max-width: 36px !important; height: 36px !important; } .social .badge { width: 20px; height: 20px; } .social .badge .icon { width: 12px; height: 12px; } }
 </style>
 </head>
 <body>
@@ -205,6 +206,7 @@
   <div class="clip tall" data-scene="moss"></div>
   <div class="clip wide" data-scene="mossWide"></div>
   <div class="shade"></div>
+  <div class="social" aria-label="Leo reposted this"><span class="face"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><span class="badge rp"><i data-icon="repost"></i></span><span class="badge lk"><i data-icon="heart"></i></span></span></div>
 
   <section class="who">
     <div class="row">
@@ -219,10 +221,6 @@
   </section>
   </div>
 
-  <div class="social glass" aria-label="Leo reposted this">
-    <span class="face"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><span class="badge rp"><i data-icon="repost"></i></span><span class="badge lk"><i data-icon="heart"></i></span></span>
-    <span class="say rp"><b>Leo</b> reposted</span><span class="say lk"><b>Leo</b> liked</span>
-  </div>
   <header class="top">
     <span class="wordmark">Ruken</span>
     <button class="round glass snd" aria-label="Turn sound on"><i data-icon="muted"></i></button>
