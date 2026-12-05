@@ -116,3 +116,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: rgb(180 205 194 / .55); border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* On a solid panel or page, the main button is solid blue, not glass (owner, 00:14 UTC), with the same squircle corner as every other main button (00:15 UTC).
+   Glass is kept for controls that float over a clip or a game. */
+.solid { background: var(--pay) !important; box-shadow: none !important; text-shadow: none !important; border-radius: 30px !important; corner-shape: squircle; }
+
+/* Squircle corners on everything that has a corner, not only buttons and panels (owner, 00:18 UTC). */
+:root:is(:not([data-curve]), [data-curve="squircle"]) *, :root:is(:not([data-curve]), [data-curve="squircle"]) *::before, :root:is(:not([data-curve]), [data-curve="squircle"]) *::after { corner-shape: squircle; }
