@@ -8,7 +8,7 @@
 <style>
   /* The member inbox (owner, 17:31 UTC 12-05: "We need a member inbox too for things like replies"). Your turn stays
      games friends sent; this is everything else that happens to you as a player. Makers have their own Studio inbox.
-     Hashes: #inbox (default) #nothing (empty) #pings (what pings you) #inbox.replies (Replies chip) #signedout #helpthread (your question to a studio and its answer) #helpthread.waiting. A talk reply opens game.html#thread at that reply; game news opens the game page. */
+     Hashes: #inbox (default) #nothing (empty) #pings (what pings you) #inbox.replies (Replies chip) #signedout #helpthread (your question to a studio and its answer) #helpthread.waiting #helpthread.fixed #helpthread.writing #inbox.games. A talk reply opens game.html#thread at that reply; game news opens the game page. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
   .scr { display: none; }
@@ -32,10 +32,10 @@
   .ib .ri { display: grid; place-items: center; border-radius: 16px; background: var(--felt); color: var(--pay-light); } .ib .ri .icon { width: 22px; height: 22px; }
   .ib .thumb { position: relative; overflow: hidden; border-radius: 14px; } .ib .thumb .clip { position: absolute; inset: 0; display: block !important; }
   .ib b { font: 600 1.1rem/1.3 var(--font-text); } .ib small { grid-column: 2; color: var(--sage); font: 400 .98rem/1.35 var(--font-text); }
-  .ib .when { grid-column: 3; grid-row: 1 / span 2; color: var(--sage); font: 400 .95rem/1 var(--font-display); }
+  .ib .when { grid-column: 3; grid-row: 1 / span 2; color: var(--sage); font: 400 .95rem/1.2 var(--font-text); text-align: right; }
   .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
   .ib .q { grid-column: 2; margin-top: 4px; padding: 10px 14px; border-radius: 16px; background: var(--felt); font: 400 1rem/1.4 var(--font-text); }
-  .gear { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .gear { min-height: 52px; padding: 0 16px; border-radius: 18px; display: flex; align-items: center; gap: 8px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .gear .icon { width: 20px; height: 20px; }
   .none { display: none; justify-items: center; text-align: center; gap: 10px; padding: 40px 20px; }
   .none .big { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } .none .big .icon { width: 32px; height: 32px; }
   body.nothing .none { display: grid; } body.nothing #s-inbox .card, body.nothing .chips { display: none; }
@@ -57,39 +57,46 @@
   .about { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--felt-raised); } .about .thumb { position: relative; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex: none; } .about .thumb .clip { position: absolute; inset: 0; display: block !important; } .about b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .about small { color: var(--sage); }
   .wait { display: none; align-items: center; gap: 10px; color: var(--sage); font: 400 1rem/1.4 var(--font-text); } body.waiting .wait { display: flex; } body.waiting .ans2 { display: none; }
   .acts3 { display: flex; flex-wrap: wrap; gap: 10px; } .acts3.wait { display: none; } body.waiting .acts3.wait { display: flex; } .acts3 button { min-height: 48px; padding: 0 16px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); display: flex; align-items: center; gap: 8px; } .acts3 .icon { width: 18px; height: 18px; }
+  body.games .chips button:first-child { background: var(--felt-raised); color: inherit; } body.games .chips button:nth-child(3) { background: var(--chalk); color: var(--felt-deep); }
+  body.games #s-inbox .ib:not(.gm) { display: none; } body.games #s-inbox .card:not(:has(.ib.gm)) { display: none; }
+  .rptl { justify-self: center; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: var(--sage); font: 600 .98rem/1 var(--font-text); } .rptl .icon { width: 18px; height: 18px; }
+  #s-help .main, #s-help .plain { justify-self: center; } button.wait { display: none; } body.waiting button.wait { display: inline-flex; } body.waiting button.wait.plain { display: flex; }
+  .fixd1 { display: none; align-items: center; gap: 10px; justify-self: center; color: #a8eab3; font: 600 1.1rem/1.3 var(--font-text); } body.fixed .fixd1 { display: flex; } body.fixed .fixd0, body.fixed .rptl { display: none; }
+  .wbox { display: none; gap: 12px; } body.writing .wbox { display: grid; } body.writing .ans2.fixd0, body.writing .rptl { display: none; }
+  .area2 { min-height: 110px; padding: 14px; border-radius: 18px; background: var(--felt-raised); font: 400 1.05rem/1.4 var(--font-text); } .wbox .main { width: 100%; }
 </style>
 </head>
 <body class="inbox">
 <main class="screen solidpage" data-state="ready">
 
 <section class="scr" id="s-inbox">
-  <header class="top"><button class="round" aria-label="Back to the feed"><i data-icon="back"></i></button><span class="where">Feed</span><button class="gear" aria-label="What pings you"><i data-icon="bell"></i></button></header>
+  <header class="top"><button class="round" aria-label="Back to the feed"><i data-icon="back"></i></button><span class="where">Feed</span><button class="gear" aria-label="Alerts"><i data-icon="taste"></i><span>Alerts</span></button></header>
   <div class="col">
-    <div class="rhd"><h1>Inbox</h1><p class="lede">Replies, answers and news about games you care about. Games friends send you are in Your turn.</p></div>
+    <div class="rhd"><h1>Inbox</h1><p class="lede">Answers to you and news about your games.</p></div>
     <div class="chips"><button class="on">Everything</button><button>Replies</button><button>Games</button></div>
     <div class="card"><h2>New</h2>
-      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5m</span></button>
-      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="q">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="when">30m</span></button>
-      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1h</span></button>
-      <button class="ib new"><span class="ri"><i data-icon="pad"></i></span><b>You can playtest Frog Inn</b><small>Pixel Fern said yes. It's in your games now.</small><span class="when">2h</span></button>
+      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5 minutes ago</span></button>
+      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="q">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="when">30 minutes ago</span></button>
+      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1 hour ago</span></button>
+      <button class="ib new gm"><span class="ri"><i data-icon="pad"></i></span><b>You can playtest Frog Inn</b><small>Pixel Fern said yes. It's in your games now.</small><span class="when">2 hours ago</span></button>
     </div>
     <div class="card"><h2>Earlier</h2>
-      <button class="ib"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
+      <button class="ib gm"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
       <button class="ib"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
-      <button class="ib"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Mon</span></button>
-      <button class="ib"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sun</span></button>
-      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo started following you</b><small>ruken.io/jomakes</small><span class="when">Sat</span></button>
+      <button class="ib gm"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Monday</span></button>
+      <button class="ib"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sunday</span></button>
+      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo started following you</b><small>ruken.io/jomakes</small><span class="when">Saturday</span></button>
     </div>
-    <div class="none"><span class="big"><i data-icon="bell"></i></span><h2>Nothing new</h2><p class="lede">When someone answers you, or a game you follow has news, it shows up here.</p></div>
+    <div class="none"><span class="big"><i data-icon="bell"></i></span><h2>Nothing here yet</h2><p class="lede">When someone answers you, or a game you follow has news, it shows up here.</p></div>
   </div>
 </section>
 
 <section class="scr" id="s-pings">
   <header class="top"><button class="round" aria-label="Back to your inbox"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
   <div class="col">
-    <div class="rhd"><h1>What pings you</h1><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
-    <div class="card sw"><b>Answers to you</b><small>Replies to your reviews and talks</small><i></i></div>
-    <div class="card sw"><b>Playtests</b><small>When a maker says yes</small><i></i></div>
+    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
+    <div class="card sw"><b>Answers to you</b><small>Replies to your reviews, talks and questions</small><i></i></div>
+    <div class="card sw"><b>Playtest invites</b><small>When a maker lets you in</small><i></i></div>
     <div class="card sw"><b>Wishlist games coming out</b><small>On the day they're out</small><i></i></div>
     <div class="card sw off"><b>Updates to games you follow</b><small>Only in your inbox</small><i></i></div>
     <div class="card sw off"><b>Likes and new followers</b><small>Only in your inbox</small><i></i></div>
@@ -109,8 +116,10 @@
     <div class="msg me"><small>You · 1 hour ago</small><p>My Hat Pack isn't showing in the game.</p></div>
     <div class="msg ans2"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><p>Sorry! It's fixed now. Start the game again and it'll be there.</p><small>30 minutes ago</small></div>
     <p class="wait"><i data-icon="info"></i>Pixel Fern hasn't answered yet. If they don't, you can ask Ruken instead.</p>
-    <div class="acts3 ans2"><button><i data-icon="check"></i>That fixed it</button><button><i data-icon="reply"></i>Write back</button><button><i data-icon="flag"></i>Report</button></div>
-    <div class="acts3 wait"><button><i data-icon="reply"></i>Add more</button><button>Ask Ruken instead</button></div>
+    <button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0"><i data-icon="reply"></i>Write back</button>
+    <div class="wbox"><div class="area2">It worked on my phone but not on my computer.<span class="caret"></span></div><button class="main solid">Send to Pixel Fern</button></div><button class="rptl ans2"><i data-icon="flag"></i>Report this answer</button>
+    <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p>
+    <button class="plain wait wb"><i data-icon="reply"></i>Add more</button><button class="rptl wait">Ask Ruken instead</button>
   </div>
 </section>
 

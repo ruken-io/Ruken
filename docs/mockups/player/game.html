@@ -230,7 +230,7 @@
   .says { font: 400 1rem/1 var(--font-text); color: var(--pg-soft); }
   .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .yn button { min-height: 60px; border-radius: 20px; background: var(--pg-inner); font: 600 1.15rem/1 var(--font-text); display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .yn .on { box-shadow: inset 0 0 0 3px var(--pg-accent); }
+  .yn .on { box-shadow: none; background: var(--pg-text) !important; color: var(--pg-card); }
   .area { min-height: 180px; border-radius: 20px; padding: 16px; background: var(--pg-inner); box-shadow: inset 0 0 0 2px var(--pg-line); font: 400 1.1rem/1.5 var(--font-text); }
   .area .ph { color: var(--pg-soft); }
   .hint { font: 400 .95rem/1.3 var(--font-text); color: var(--pg-soft); }
@@ -548,7 +548,7 @@
   body.noreviews .stat.score b, body.noreviews .stat.score span:last-child { display: none; } body.noreviews .stat.score .new { display: block !important; }
   .empty2 { gap: 6px; padding: 14px 0 4px; } .empty2 b { font: 600 1.15rem/1.2 var(--font-text); } .empty2 span { font: 400 1rem/1.4 var(--font-text); color: var(--pg-soft); }
   .stat.score .new { font: 400 2rem/1 var(--pg-font); }
-  body.nostars #write .stars5 button { color: rgb(255 255 255 / .28); } body.nostars #write .says { display: none; } body.nostars #write .yn .on { background: var(--pg-card); color: var(--pg-text); }
+  body.nostars #write .stars5 button { color: rgb(255 255 255 / .28); } body.nostars #write .says { display: none; } body.nostars #write .yn .on { background: var(--pg-card) !important; color: var(--pg-text); }
   body.nostars #write .yn .on + button, body.nostars #write .yn button:first-child { box-shadow: none; }
   #write .need { display: none; padding: 12px 14px; border-radius: 16px; background: rgb(226 98 94 / .2); font: 600 1rem/1.3 var(--font-text); }
   body.nostars #write .need { display: block; } body.nostars #write .stars5 button { box-shadow: inset 0 0 0 2px rgb(226 98 94 / .7); }
@@ -736,13 +736,17 @@
   body:is(.helpask, .helpsent) .rdim { display: block; } body:is(.helpask, .helpsent) #helpp { display: flex; }
   #helpp .chips { display: flex; flex-wrap: wrap; gap: 8px; } #helpp .chips button { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } #helpp .chips .on { background: var(--chalk); color: var(--felt-deep); }
   #helpp .harea { min-height: 110px; padding: 14px; border-radius: 18px; background: var(--felt-raised); font: 400 1.05rem/1.4 var(--font-text); }
-  #helpp .h1 { display: none; } body.helpsent #helpp .h1 { display: flex; } body.helpsent #helpp :is(.h0, .chips, .harea) { display: none; }
+  #helpp .h1 { display: none; } body.helpsent #helpp .h1 { display: flex; } body.helpsent #helpp :is(.h0, .chips, .harea) { display: none; } #helpp .go { justify-content: center; align-items: center; }
   #helpp p.h1 { align-items: center; gap: 10px; font: 600 1.1rem/1.35 var(--font-text); } #helpp p.h1 .icon { color: #a8eab3; }
   /* Change a review after an update (card 17:37 UTC) #write.editing; a talk the maker closed (card 17:38 UTC) #thread.closed. */
   #write .e1 { display: none; } body.editing #write .e1 { display: inline; } body.editing #write .e0 { display: none; } body.editing #write .vnote.e1 { display: flex; }
   .vnote { gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: var(--pg-inner); color: var(--pg-text); font: 400 1rem/1.4 var(--font-text); } .vnote .icon { flex: none; width: 20px; height: 20px; }
-  .closedbar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 4; width: min(760px, 100% - 24px); margin: 0 auto; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 24px; background: var(--pg-inner); color: var(--pg-text); font: 600 1.05rem/1.35 var(--font-text); box-shadow: 0 -8px 30px rgb(0 0 0 / .3); }
+  .closedbar { display: none; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 24px; background: var(--pg-inner); color: var(--pg-text); font: 600 1.05rem/1.35 var(--font-text); }
   body.closed .closedbar { display: flex; } body.closed #thread .replybar, body.closed #thread .acts2 button:nth-child(2) { display: none; }
+  /* Fable pass 17:50 UTC */
+  .sub .solidw { background: var(--pay) !important; color: #fff !important; box-shadow: none !important; border: 0 !important; }
+  #helpp .harea { margin-bottom: 12px; }
+  @media (max-width: 600px) and (orientation: portrait) { .sub > .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .sub > .chips button { flex: none; } }
 </style>
 </head>
 <body class="ruken">
@@ -885,7 +889,7 @@
     <div class="hd"><small>Moss Runner</small><h1>128 reviews</h1></div>
     <div class="t"><div class="big2"><span class="n">4.6</span><div><span class="stars" style="color:var(--pg-accent);font-size:1.3rem;letter-spacing:2px">★★★★★</span><br><span class="meta">94% would tell a friend</span></div>
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div></div>
-      <button class="wide write"><i data-icon="star"></i>Write a review</button><p class="cantnote">Members can review after playing 15 minutes. You've played 6 so far.</p></div>
+      <button class="wide write solidw"><i data-icon="star"></i>Write a review</button><p class="cantnote">Members can review after playing 15 minutes. You've played 6 so far.</p></div>
     <div class="chips rsort"><button class="c-help">Most helpful</button><button class="c-new">Newest</button><button class="c-low">Lowest first</button><button class="c-pt">From playtesters</button></div>
     <div class="t sorted s-low"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 40 minutes · 1 day ago</span><p>Too hard for me on level 3. Maybe an easier way?</p></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★☆☆</span></div><span class="meta">Played 1 hour · 4 days ago</span><p>Cute, but over too fast. I want more levels.</p></article></div>
     <div class="t sorted s-pt"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Tested it before launch. The jump got much better since then.</p></article></div>
@@ -908,6 +912,7 @@
 
   <section class="sub" id="thread" aria-label="Talk">
     <div class="hd"><small>Moss Runner · Talk about it</small><h1>How do I get past the purple things?</h1></div>
+    <div class="closedbar"><i data-icon="lock"></i><span>Pixel Fern closed this talk. You can still read it.</span></div>
     <div class="t post1"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<small>Yesterday</small></div>
       <p>I keep bumping into the purple things on level 3. Is there a trick? I've tried jumping early and late.</p>
       <div class="pic"><div class="clip" data-scene="mossWide"></div></div>
@@ -925,7 +930,6 @@
     </div>
     <article class="rp minep"><span class="yours">Your reply · just now<span class="edt"> · edited</span></span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You</div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>That worked! Waiting for them to turn is the trick.</p><div class="acts2"><button><i data-icon="heart"></i>Like</button><button>Edit</button><button>Delete</button></div></article>
     <button class="wide">Show 6 more replies</button>
-    <div class="closedbar"><i data-icon="lock"></i><span>Pixel Fern closed this talk. You can still read it.</span></div>
     <div class="replybar"><span class="replyto"><i data-icon="reply"></i>Answering Leo<button aria-label="Stop answering Leo"><i data-icon="close"></i></button></span><div class="area"><span class="ph">Write a reply…</span><span class="ph2">Answer Leo…</span></div><button class="main solid">Send</button></div>
   </section>
   <section class="sub" id="store" aria-label="Store">
@@ -1017,13 +1021,13 @@
   </section>
   <section id="helpp" class="rpanel" role="dialog" aria-labelledby="hph">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
-    <h2 id="hph">Get help from Pixel Fern</h2>
-    <p class="h0">Only Pixel Fern's team sees this. Their answer comes to your inbox.</p>
-    <div class="chips hpick"><button class="on">It won't start</button><button>Something I bought</button><button>My save</button><button>Something else</button></div>
+    <h2 id="hph">Get help</h2>
+    <p>From Pixel Fern. Only their team sees this, and their answer comes to your inbox.</p>
+    <div class="chips hpick"><button>It won't start</button><button class="on">Something I bought</button><button>My save</button><button>Something else</button></div>
     <div class="harea">My Hat Pack isn't showing in the game.<span class="caret"></span></div>
     <button class="go h0">Send to Pixel Fern</button>
     <p class="h1"><i data-icon="check"></i>Sent. Pixel Fern's answer will be in your inbox.</p>
-    <button class="alt2 h1">Done</button>
+    <button class="go h1">Done</button>
   </section>
   <section id="delreply" class="rpanel done" role="dialog" aria-labelledby="drh">
     <h2 id="drh">Delete your reply?</h2>

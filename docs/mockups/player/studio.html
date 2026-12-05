@@ -12,7 +12,7 @@
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
      #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
-     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty #helpans(.sent) #bundle #shares(.asked) #langcheck #verify.vno #sale.toosoon; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty #helpans(.sent) #bundle #shares(.asked) #langcheck #verify.vno #sale.toosoon #sharesyes #undoq #closeq #live.prelaunch.held; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -397,7 +397,7 @@
   .launch .lnote { color: var(--sage); font: 400 .95rem/1.35 var(--font-text); }
   /* Undo from History (owner card 17:23 UTC). */
   .hbtns { display: flex; gap: 8px; align-items: center; } .hundo { min-height: 44px; padding: 0 14px; background: var(--felt); }
-  .undonote { display: none; } body.undone .undonote { display: flex; } body.undone #s-history .hist:nth-child(2) b { text-decoration: line-through; opacity: .7; } body.undone #s-history .hist:nth-child(2) .hundo { display: none; }
+  .undonote { display: none; } body.undone .undonote { display: flex; } .undrow, .undpill { display: none !important; } body.undone .undrow { display: grid !important; } body.undone .undpill { display: inline-flex !important; } .undpill { margin-left: 8px; padding: 3px 10px; border-radius: 10px; background: var(--felt); color: var(--sage); font: 600 .85rem/1.2 var(--font-text); vertical-align: 2px; } body.undone #s-history .hist:nth-child(3) .hundo:last-child { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { .hist .hbtns { grid-column: 2; } }
   body.history.undone #s-history { display: block; }
   /* Audit 17:45 UTC */
@@ -407,6 +407,22 @@
   .ok100 { color: #a8eab3; } .acts.tr { display: flex; gap: 10px; } .acts.tr .plain { min-height: 48px; }
   .vnonote { display: none; } body.vno .vnonote { display: grid; } body.vno #s-verify :is(.sticky, .choices, .steps) { display: none; }
   .toosoonnote { display: none !important; } body.toosoon .toosoonnote { display: flex !important; } body.toosoon #s-sale .sticky { opacity: .45; }
+  /* Fable pass 17:50 UTC */
+  .pl1 { display: none !important; } body.prelaunch .pl1 { display: inline !important; } body.prelaunch .state.pl1 { display: inline-flex !important; } body.prelaunch .pl0 { display: none !important; }
+  .ts1 { display: none; } body.toosoon .ts1 { display: inline; } body.toosoon .ts0 { display: none; }
+  .msgb { justify-self: end; display: grid; gap: 6px; max-width: 560px; padding: 16px 18px; border-radius: 22px; background: rgb(167 212 228 / .16); } .msgb small { color: var(--sage); } .msgb p { font: 400 1.08rem/1.45 var(--font-text); }
+  #s-helpans .msgb.a1, #s-helpans .main.a1 { display: none; } body.sent #s-helpans .msgb.a1 { display: grid; } body.sent #s-helpans .main.a1 { display: flex; }
+  .ibchips { display: flex; gap: 8px; flex-wrap: wrap; } .ibchips button { min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .ibchips .on { background: var(--chalk); color: var(--felt-deep); }
+  .ib .when { font: 400 .95rem/1.2 var(--font-text) !important; }
+  .pct { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; font: 600 1.1rem/1 var(--font-text); } .pct .box { min-width: 110px; min-height: 52px; display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 16px; border-radius: 16px; background: var(--felt); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18); font: 600 1.3rem/1 var(--font-display); } .pct .box small { color: var(--sage); font-size: 1rem; }
+  .ok100 { display: flex; align-items: center; gap: 8px; color: #a8eab3; font: 600 1rem/1.2 var(--font-text); } .ok100 .icon { width: 20px; height: 20px; }
+  .okd { display: flex; align-items: center; gap: 8px; color: #a8eab3; font: 600 1rem/1.2 var(--font-text); } .okd .link { margin-left: auto; }
+  .chip2 { min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 16px; background: var(--felt); font: 600 1rem/1 var(--font-text); } .chip2 .icon { width: 18px; height: 18px; }
+  .main.dim { opacity: .5; }
+  .ach .nm small { display: block; } .ach code { white-space: nowrap; } .rev.flag .tag { color: #fff !important; }
+  body.undoq .tdim, body.closeq .tdim { display: block; } body.undoq #undoq, body.closeq #closeq { display: flex; } body.undoq #s-history, body.closeq #s-r-talks { display: block; }
+  body.sharesyes #s-sharesyes { display: block; }
+  .heldnote { display: none !important; } body.held .heldnote { display: flex !important; } body.held .launch h2 { color: #ffb4ae; }
 </style>
 </head>
 <body class="games">
@@ -622,17 +638,18 @@
   <div class="col" style="width:min(1000px, 100% - 32px)">
     <div class="gamehead">
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
-      <div class="txt"><span class="state live on1">Live</span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1">Players can find it on Ruken.</span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p><button class="main solid on1"><i data-icon="play"></i>See it on Ruken</button><button class="main solid off1">Put it back on Ruken</button></div>
+      <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1">Coming soon · out 30 January</span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1">Players can find it and wishlist it.</span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p><button class="main solid on1"><i data-icon="play"></i><span class="pl0">See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1">Put it back on Ruken</button></div>
     </div>
-    <div class="card launch"><div class="row2"><h2>Needed before 30 January</h2><span class="state wait">Coming soon</span></div>
+    <div class="card launch"><div class="row2"><h2>Needed before 30 January</h2></div>
       <p class="ok"><i data-icon="check"></i><span>Clips and page checked by us</span></p>
       <p class="ok"><i data-icon="check"></i><span>Release day and time picked</span></p>
-      <p><i data-icon="next"></i><span>Moss Pass checked by us (only because you sell it)</span></p>
+      <p><i data-icon="todo"></i><span>Moss Pass checked by us (only because you sell it)</span></p>
       <small class="lnote">Moss Runner comes out on time once these 3 are done. If one isn't, the release waits until it is.</small>
+      <div class="note heldnote"><i data-icon="info"></i><span>30 January came, but Moss Pass isn't checked yet, so Moss Runner is waiting. It comes out as soon as the check is done.</span></div>
       <h2 class="lh2">Good ideas</h2>
-      <p><i data-icon="next"></i><span>Try it on a phone with your preview link</span></p>
-      <p><i data-icon="next"></i><span>Playtest with at least 5 people</span></p>
-      <p><i data-icon="next"></i><span>Check the Spanish words our AI wrote</span></p>
+      <p><i data-icon="todo"></i><span>Try it on a phone with your preview link</span></p>
+      <p><i data-icon="todo"></i><span>Playtest with at least 5 people</span></p>
+      <p><i data-icon="todo"></i><span>Check the Spanish words our AI wrote</span></p>
       <small class="lnote">You don't have to do these.</small></div>
     <div class="rooms">
       <button class="room"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button>
@@ -642,7 +659,7 @@
       <button class="room"><span class="ri"><i data-icon="games"></i></span><span><b>Numbers</b><small>1,240 played this week</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small>4.6 from 128 · 3 new</small></span><span class="dot">3</span></button>
       <button class="room"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button>
-      <button class="room"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small>Off · it's out now</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0">Off · it's out now</span><span class="pl1">Off</span></small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small>Live: 1.4 · try, send, or go back</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="pad"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="link"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="info"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
     </div>
     <button class="offbtn on1">Take Moss Runner off Ruken</button>
@@ -985,7 +1002,7 @@
     </div>
     <button class="main solid notyet sticky">Finish 2 things first</button>
     <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in your studio inbox.</span></div>
-    <div class="card vnonote"><h2>Not yet</h2><p class="quiet" style="color:var(--chalk)">We couldn't find ruken.io/pixelfern on the website you gave us, so we can't be sure it's you.</p><button class="main solid">Try again</button><button class="plain">Ask us to look again</button></div>
+    <div class="card vnonote"><h2>Not yet</h2><p class="quiet" style="color:var(--chalk)">We looked on pixelfern.com and couldn't find ruken.io/pixelfern. Put that link on your website, then check again.</p><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div>
     <p class="quiet">We can take a tick away if a studio pretends to be someone else or breaks the rules.</p>
   </div>
 </section>
@@ -1000,7 +1017,7 @@
       <button class="room"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small>Verified maker since 2 December</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="bag"></i></span><span><b>Money</b><small>$214.60 on 1 January</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="link"></i></span><span><b>AI helpers and keys</b><small>2 keys · GitHub sends on push</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="bell"></i></span><span><b>What pings you</b><small>Reviews, reports, sales</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="bell"></i></span><span><b>What we tell you about</b><small>Reviews, reports, sales</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="info"></i></span><span><b>History</b><small>Every change, by who</small></span><i data-icon="next"></i></button>
       <button class="room"><span class="ri"><i data-icon="reply"></i></span><span><b>Help from Ruken</b><small>Ask us, or ask us to look again</small></span><i data-icon="next"></i></button>
     </div>
@@ -1011,18 +1028,20 @@
 <section class="scr" id="s-inbox">
   <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
   <div class="col">
-    <div class="rhd"><h1>Studio inbox</h1><p class="lede">News for Pixel Fern. Everyone on the team sees it.</p></div>
+    <div class="rhd"><h1>Studio inbox</h1><p class="lede">News for Pixel Fern. Your whole team sees it.</p></div>
+    <div class="chips ibchips"><button class="on">Everything</button><button>Needs you</button><button>News</button></div>
     <div class="card"><h2>Needs you</h2>
-      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>It needs an Owner's OK before we check it.</small><button class="plain">Look at it</button></div>
-      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava needs help with Moss Runner</b><small>Something I bought: "My Hat Pack isn't showing in the game."</small><button class="plain">Answer</button></div>
-      <div class="ib new"><span class="ri"><i data-icon="flag"></i></span><b>A player reported a talk</b><small>Moss Runner · "Is the last boss fair?"</small><button class="plain">Look at it</button></div>
+      <div class="ib new"><span class="ri"><i data-icon="check"></i></span><b>Frog Inn passed our check</b><small>Pick the day players can play it · 3 hours ago</small><button class="plain">Pick a day</button></div>
+      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>Needs an Owner's OK before we check it · 10 minutes ago</small><button class="plain">Look at it</button></div>
+      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava needs help with Moss Runner</b><small>"My Hat Pack isn't showing in the game." · 1 hour ago</small><button class="plain">Answer</button></div>
+      <div class="ib new"><span class="ri"><i data-icon="flag"></i></span><b>A player reported a talk</b><small>Moss Runner · "Is the last boss fair?" · 2 hours ago</small><button class="plain">Look at it</button></div>
     </div>
     <div class="card"><h2>News</h2>
-      <div class="ib new"><span class="ri"><i data-icon="check"></i></span><b>Frog Inn got in</b><small>Pick when players can play it.</small><button class="plain">Open</button></div>
-      <div class="ib"><span class="ri"><i data-icon="reply"></i></span><b>Ruken answered your question</b><small>"My game shows a black screen"</small><span class="when">2h</span></div>
+      
+      <div class="ib"><span class="ri"><i data-icon="reply"></i></span><b>Ruken answered your question</b><small>"My game shows a black screen"</small><span class="when">2 hours ago</span></div>
       <div class="ib"><span class="ri"><i data-icon="star"></i></span><b>6 new reviews</b><small>Moss Runner · 5 stars on average</small><span class="when">Today</span></div>
-      <div class="ib"><span class="ri"><i data-icon="bag"></i></span><b>Your sale ended</b><small>Moss Pass sold 48 · you get $54.72</small><span class="when">Mon</span></div>
-      <div class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo joined Pixel Fern</b><small>Can edit</small><span class="when">Sun</span></div>
+      <div class="ib"><span class="ri"><i data-icon="bag"></i></span><b>Your sale ended</b><small>Moss Pass sold 48 · you get $54.72</small><span class="when">Monday</span></div>
+      <div class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo joined Pixel Fern</b><small>Can edit</small><span class="when">Sunday</span></div>
     </div>
     <div class="ibempty empty-room"><h2>Nothing new</h2><p class="lede">Checks, reports, reviews and team news show up here.</p></div>
   </div>
@@ -1034,11 +1053,22 @@
   <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
   <div class="col">
     <div class="rhd"><h1>Ava needs help</h1><p class="lede">Only Ava and your team see this. Your answer goes to Ava's inbox.</p></div>
-    <div class="card"><div class="ans"><small>Moss Runner · Something I bought · 1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
+    <div class="card"><div class="ans"><small>Moss Runner · Something I bought<br>1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
     <label class="field a0"><div class="area">Sorry! It's fixed now. Start the game again and it'll be there.<span class="caret"></span></div></label>
     <button class="main solid a0">Send to Ava</button>
+    <div class="msgb a1"><small>Pixel Fern · just now</small><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
     <div class="note a1"><i data-icon="check"></i><span>Sent. It's in Ava's inbox now.</span></div>
+    <button class="main solid a1">Back to Studio inbox</button>
     <p class="quiet a0">Something you can't fix? <button class="link">Pass it to Ruken</button></p>
+  </div>
+</section>
+<section class="scr" id="s-sharesyes">
+  <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Mia wants to change shares</h1><p class="lede">Pixel Fern's money, from next month. Nothing changes until everyone says yes.</p></div>
+    <div class="card"><div class="ans"><small>Mia</small><b>60% → 50%</b></div><div class="ans"><small>You (Leo)</small><b>40% → 40%</b></div><div class="ans"><small>Sam</small><b>new · 10%</b></div></div>
+    <button class="main solid">Yes, that's fine</button>
+    <button class="plain">No, keep it as it is</button>
   </div>
 </section>
 <section class="scr" id="s-bundle">
@@ -1055,18 +1085,18 @@
   <header class="top"><button class="round" aria-label="Back to Money"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
   <div class="col">
     <div class="rhd"><h1>Change shares</h1><p class="lede">Who gets what from Pixel Fern's money. Starts next month, after everyone says yes.</p></div>
-    <div class="card"><div class="ans"><small>Mia</small><b>50%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><div class="ans"><small>Sam</small><b>10%</b></div><p class="quiet ok100"><i data-icon="check"></i> Adds up to 100%</p></div>
+    <div class="card"><div class="pct"><span>Mia</span><span class="box">50<small>%</small></span></div><div class="pct"><span>Leo</span><span class="box">40<small>%</small></span></div><div class="pct"><span>Sam</span><span class="box">10<small>%</small></span></div><p class="ok100"><i data-icon="check"></i><span>Adds up to 100%</span></p></div>
     <button class="main solid s0">Ask everyone</button>
-    <div class="card s1"><h2>Waiting for yeses</h2><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b>Waiting</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div><p class="quiet">Until everyone says yes, the old shares stay.</p></div>
+    <div class="card s1"><h2>Waiting for yeses</h2><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b>Waiting</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div><p class="quiet">Until everyone says yes, the old shares stay.</p><button class="link" style="justify-self:start">Take it back</button></div>
   </div>
 </section>
 <section class="scr" id="s-langcheck">
   <header class="top"><button class="round" aria-label="Back to Languages"><i data-icon="back"></i></button><span class="where">Moss Runner · Languages</span></header>
   <div class="col">
     <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. 3 of 12 looked at.</p></div>
-    <div class="card"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="acts tr"><button class="plain">Looks right</button><button class="plain">Change it</button></div></div>
-    <div class="card"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Pack de chapeaux</b></div><div class="acts tr"><button class="plain">Looks right</button><button class="plain">Change it</button></div></div>
-    <button class="main solid sticky">Put it on the page</button>
+    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div>
+    <div class="card"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Pack de chapeaux</b></div><div class="acts tr"><button class="chip2"><i data-icon="check"></i>Looks right</button><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
+    <button class="main solid sticky dim">Put it on the page · 9 not looked at</button>
   </div>
 </section>
 
@@ -1136,6 +1166,16 @@
     <p class="quiet">Saves keep working when you go back. Each version stays for a year.</p>
   </div>
 </section>
+<section id="undoq" class="rpanel done" role="dialog" aria-labelledby="udh">
+  <h2 id="udh">Undo Mia's price change?</h2>
+  <p>Hat Pack goes back to $0.99 for players right away. Mia sees it in History.</p>
+  <button class="go">Undo it</button><button class="alt2">Keep $1.99</button>
+</section>
+<section id="closeq" class="rpanel done" role="dialog" aria-labelledby="clh">
+  <h2 id="clh">Close this talk?</h2>
+  <p>Nobody can add replies. Players can still read it, and you can open it again any time.</p>
+  <button class="go">Close it</button><button class="alt2">Keep it open</button>
+</section>
 <section id="rollq" class="rpanel done" role="dialog" aria-labelledby="rbh">
   <h2 id="rbh">Go back to 1.3?</h2>
   <p>Players get 1.3 right away. It was checked before, so it doesn't wait for us. You can go forward to 1.4 again any time.</p>
@@ -1162,16 +1202,14 @@
 <section class="scr" id="s-sale">
   <header class="top"><button class="round" aria-label="Back to Store"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
   <div class="col">
-    <div class="rhd"><h1>Put things on sale</h1><p class="lede">Pick what, how much off and for how long. Players who wishlisted it hear about it.</p></div>
+    <div class="rhd"><h1>Put things on sale</h1><p class="lede">Pick what, how much off and for how long. Players who wishlisted it hear about it. One sale a month for each game.</p></div>
+    <div class="note toosoonnote"><i data-icon="info"></i><span>Moss Runner had a sale this month. Your next one can start on 12 January.</span></div>
     <div class="fgroup"><h3>What</h3><div class="tags"><button class="on">Frog Island</button><button class="on">Hat Pack</button><button>Moss Pass</button><button>Night Mode</button></div></div>
     <div class="fgroup"><h3>How much off</h3><div class="tags one"><button>10%</button><button>25%</button><button class="on">40%</button><button>50%</button><button>75%</button></div></div>
-    <div class="fgroup"><h3>When (CST)</h3><div class="tags one"><button class="on">Fri 12 Dec, 12 PM to Mon 15 Dec, 12 PM</button><button>Pick days</button></div></div>
-    <p class="quiet">One sale a month for each game. After this one, the next can start on 12 January.</p>
-    <div class="note toosoonnote"><i data-icon="info"></i><span>Moss Runner had a sale this month. Your next one can start on 12 January.</span></div>
+    <div class="fgroup"><h3>When (CST)</h3><div class="tags one"><button class="on">Fri 12 Dec, 12 PM<br>to Mon 15 Dec, 12 PM</button><button>Pick days</button></div></div>
     <div class="card"><div class="ans"><small>Frog Island</small><b>$2.99 → $1.79 · you get about $0.97</b></div><div class="ans"><small>Hat Pack</small><b>$0.99 → $0.59 · you get about $0.19</b></div></div>
     <div class="card sw"><b>Fair prices in other countries</b><small>We set each country's price from yours, so players in Mexico or Brazil pay what feels fair there. You can change any of them.</small><i></i></div>
-    <button class="plain" style="justify-self:start"><i data-icon="plus"></i>Make a bundle</button>
-    <button class="main solid sticky">Start the sale</button>
+    <button class="main solid sticky"><span class="ts0">Start the sale</span><span class="ts1">You can start a sale on 12 January</span></button>
   </div>
 </section>
 
@@ -1210,12 +1248,13 @@
   <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
     <div class="rhd"><h1>History</h1><p class="lede">Every change anyone made, newest first. An Owner can undo any of them.</p></div>
-    <div class="note undonote"><i data-icon="check"></i><span>Hat Pack is back to $0.99. The undo shows here too.</span></div>
+    <div class="note undonote"><i data-icon="check"></i><span>Hat Pack is back to $0.99.</span></div>
     <div class="card">
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>OK'd by Mia · checked by Ruken · 2 hours ago</small></span><span class="hbtns"><button class="link">See it</button><button class="plain hundo">Undo</button></span></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia changed Hat Pack's price</b><small>$0.99 → $1.99 · yesterday</small></span><span class="hbtns"><button class="link">See it</button><button class="plain hundo">Undo</button></span></div>
+      <div class="hist undrow"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>You undid Mia's price change</b><small>Hat Pack $1.99 → $0.99 · just now</small></span><span class="hbtns"><button class="plain hundo">See it</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>OK'd by Mia · checked by Ruken · 2 hours ago</small></span><span class="hbtns"><button class="plain hundo">See it</button><button class="plain hundo">Undo</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia changed Hat Pack's price<span class="undpill">Undone</span></b><small>$0.99 → $1.99 · yesterday</small></span><span class="hbtns"><button class="plain hundo">See it</button><button class="plain hundo">Undo</button></span></div>
       <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia went back to version 1.3</b><small>Moss Runner · 3 days ago</small></span><button class="link">See it</button></div>
-      <div class="hist"><span class="ri sm"><i data-icon="link"></i></span><span><b>Claude on Mia's laptop sent version 1.4</b><small>Using Mia's key · 3 days ago</small></span><button class="link">See it</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="link"></i></span><span><b>Mia's AI helper sent version 1.4</b><small>Using Mia's key · 3 days ago</small></span><button class="link">See it</button></div>
       <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam joined the team</b><small>Can see numbers · last week</small></span></div>
     </div>
   </div>
@@ -1245,7 +1284,7 @@
 <section class="scr" id="s-notify">
   <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>What pings you</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or to your phone.</p></div>
+    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or to your phone.</p></div>
     <div class="card sw"><b>New reviews</b><small>Email, once a day</small><i></i></div>
     <div class="card sw"><b>Reports on your games</b><small>Phone, right away</small><i></i></div>
     <div class="card sw"><b>Sales</b><small>Email, once a day</small><i></i></div>

@@ -151,3 +151,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:38 UTC (card): when a maker takes an extra out of the store, everyone who bought it keeps it.
 - 2026-12-05 17:39 UTC (card): gifting extras or passes to a friend comes later, not in the first release.
 - 2026-12-05 17:39 UTC (card): a removed achievement stays with players who earned it, marked Retired; nobody new can get it.
+- 2026-12-05 17:43 UTC: for everything new, check every screen has all its action states end to end, then a Fable pass.
+- 2026-12-05 17:55 UTC: screens pages go back to one page per app page (feed, game page and so on), in flow order; new screens sit in place marked New; filter by device, with an All view showing the sizes in a row.
