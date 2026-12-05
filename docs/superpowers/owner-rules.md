@@ -3,7 +3,7 @@
 Every instruction the owner gives, one dated line each, written in the turn it is given (time from `date`), in the owner's words where they are short. Every session loads this file. A rule that changes how work runs also goes into the owner's own rule-change pull request that turn.
 
 - 2026-12-04 21:53 UTC: "let's just do a fresh restart entirely ... we work in order this time strictly, ask as many cards as possible".
-- 2026-12-04 22:03 UTC: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly" (the spec's section 12).
+- 2026-12-04 22:03 UTC: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly" (now section 1 of `plan.md`).
 - 2026-12-04 22:03 UTC: "we use software design patterns and architecture patterns wherever possible".
 - 2026-12-04 22:05 UTC: "we design it tablet portrait, phone portrait, phone landscape, desktop landscape; in that order".
 - 2026-12-04 22:24 UTC: "Let's use as many external services as possibles ... if something else can do it, let them do it".
@@ -100,3 +100,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 16:46 UTC (card): each extra's price shows the maker's take-home ("You get about $X") using V1's split: tax and payment fees off the top, then 70% to the maker, 30% to Ruken.
 - 2026-12-05 16:47 UTC: a game's release (when people can play it) includes a time of day, in Central Time (CST), shown to makers and players.
 - 2026-12-05 16:49 UTC: never promise how long a check takes (no "a day or two", "same day"); say "We'll tell you soon" instead.
+- 2026-12-05 16:32 UTC: "I don't like V1 features plan as a name, it's just our plan; let's have one master plan document and we stick to it" (`docs/superpowers/plan.md`). Maker studio is the next mockup topic ("we need to create that page next"). Achievements on a new game just say "New".
+- 2026-12-05 16:42 UTC: "maker studio should be the combination between game submission and post-game creation, game submission was mostly solved with V1".
