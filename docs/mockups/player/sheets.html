@@ -23,7 +23,7 @@
   label { display: flex; flex-direction: column; gap: 8px; font: 600 1.1rem/1 var(--font-text); }
   .field { min-height: 60px; border-radius: 16px; padding: 0 18px; display: flex; align-items: center; gap: 12px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.2rem/1 var(--font-text); }
   .field .cc { font-weight: 600; padding-right: 12px; border-right: 1px solid #c9d3cf; }
-  .field.empty { color: #6b7a76; }
+  .field.empty { color: #55635f; }
   .row2 { display: flex; flex-direction: column; gap: 12px; }
   .three { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 10px; }
   .main { min-height: 68px; border-radius: var(--radius-button); background: var(--glass-pay); box-shadow: var(--glass-edge); font: 600 1.35rem/1 var(--font-text); text-shadow: var(--glass-ink); }
@@ -108,7 +108,7 @@
   body.ca #about .ca { display: inline; } body.sg #about .sg { display: inline; } body.sg #about .st2 { display: none; }
   /* Country, state and birthday are our own drop-down lists (owner 19:45 UTC 12-05), never the system's. #about.pick */
   .field.dd { justify-content: space-between; } .field.dd .icon { width: 20px; height: 20px; color: #4d5f5a; flex: none; }
-  .ddlist .srch { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 12px; background: #eef2f0; color: #6b7a76; font: 400 1rem/1 var(--font-text); margin-bottom: 4px; }
+  .ddlist .srch { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 12px; background: #eef2f0; color: #55635f; font: 400 1rem/1 var(--font-text); margin-bottom: 4px; }
   .ddlist button { min-height: 46px; padding: 0 12px; border-radius: 10px; text-align: left; font: 400 1.05rem/1 var(--font-text); display: flex; justify-content: space-between; align-items: center; color: var(--felt-deep); }
   .ddlist button.on { background: #dcebf1; font-weight: 600; } .ddlist .icon { width: 18px; height: 18px; }
   .st2 .field.dd { position: relative; } 
@@ -122,8 +122,8 @@
   .addr .cc .icon { display: none; }
   /* Values a field can show. */
   .v-blank, .v-bad, .v-short, .v-own, .v-picked, .v-typed, .v-adult, .v-gone, .v-change, .v-told, .v-no, .said, .t-busy, .t-again, .l-es { display: none; }
-  #newpw .pw .v-blank { display: inline; } #newpw .pw, #signup .pw { color: #6b7a76; }
-  body.blank .v-full { display: none; } body.blank .v-blank { display: inline; } body.blank .field { color: #6b7a76; }
+  #newpw .pw .v-blank { display: inline; } #newpw .pw, #signup .pw { color: #55635f; }
+  body.blank .v-full { display: none; } body.blank .v-blank { display: inline; } body.blank .field { color: #55635f; }
   body.badphone .ph .v-full { display: none; } body.badphone .ph .v-bad { display: inline; }
   body.own .ph .v-full { display: none; } body.own .ph .v-own { display: inline; }
   body.short .pw :is(.v-full, .v-blank, .v-ph) { display: none !important; } body.short .pw .v-short { display: inline; } body.short .pw { color: var(--felt-deep) !important; }
@@ -148,7 +148,7 @@
   .s-locked, .s-taken, .s-resent, .s-nophone { display: none !important; }
   body.locked .s-locked, body.taken #signup .s-taken, body.resent .s-resent, body.nophone #forgot .s-nophone { display: flex !important; justify-content: center; align-items: center; }
   body.locked #signin .s-normal, body.taken #signup .s-normal, body.resent .s-normal, body.nophone #forgot .s-normal { display: none !important; }
-  body.locked .fgt { display: none !important; } body.nobday .bd .v-full { display: none; } body.nobday .bd .v-blank { display: inline; } body.nobday .bd .field { color: #6b7a76; }
+  body.locked .fgt { display: none !important; } body.nobday .bd .v-full { display: none; } body.nobday .bd .v-blank { display: inline; } body.nobday .bd .field { color: #55635f; }
   body:is(.taken, .short, .badphone, .nobday, .noconn, .pad) #signup .note { display: none; } body.locked #signin .field { opacity: .5; } .s-resent { opacity: .55; }
   body.many #code .main { opacity: .5; }
   .lower { display: flex; flex-direction: column; gap: 12px; } .lower > * { width: 100%; }
@@ -171,11 +171,11 @@
   .dl-yr { left: auto; right: 0; width: 200px; }
   body.pick:not(.ca) .dl-us, body.pick.ca .dl-ca, body.pickc .dl-country, body.yrpick .dl-yr, body.ccpick .dl-cc { display: flex !important; }
   body.pick .st2 .field.dd, body.pickc .cf, body.yrpick .yr, body.ccpick #signup .ph { box-shadow: 0 0 0 3px var(--pay-light); }
-  .ddlist button small { margin-left: auto; margin-right: 8px; color: #6b7a76; font: 400 .9rem/1 var(--font-text); } .ddlist .shut { color: #6b7a76; }
+  .ddlist button small { margin-left: auto; margin-right: 8px; color: #55635f; font: 400 .9rem/1 var(--font-text); } .ddlist .shut { color: #55635f; }
   .q1, .q2, .nofind { display: none; } body:is(.typed, .find) .q0, body:is(.nomatch, .nolang) .q0 { display: none; }
   body:is(.typed, .find) .q1, body:is(.nomatch, .nolang) .q2 { display: inline; color: var(--felt-deep); }
   body.typed .dl-us .nt, body.nomatch .dl-us button { display: none; } body.nomatch .dl-us .nofind { display: block; }
-  .nofind { padding: 14px 12px; color: #6b7a76; font: 400 1rem/1.35 var(--font-text); }
+  .nofind { padding: 14px 12px; color: #55635f; font: 400 1rem/1.35 var(--font-text); }
   body.sg #about .place { grid-template-columns: 1fr !important; }
   /* Parent's own screens: a card in the middle, on Ruken's felt, with the language button. */
   .sheet.mid { top: 50%; left: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); width: min(560px, 100% - 24px); max-height: calc(100vh - 24px); border-radius: 30px; }
@@ -189,7 +189,7 @@
   body.told #nocountry .v-ask { display: none; } body.told #nocountry .v-told { display: inline; } body.told #nocountry .big.v-told { display: grid; }
   /* Language. */
   #lg { display: flex; align-items: center; gap: 10px; } #lg .icon { width: 26px; height: 26px; }
-  .srchf { color: #6b7a76; } .langs { max-height: 44vh; overflow: auto; padding-right: 8px; }
+  .srchf { color: #55635f; } .langs { max-height: 44vh; overflow: auto; padding-right: 8px; }
   .langs .es .icon { display: none; } body.es .langs .en { color: inherit; } body.es .langs .en .icon { display: none; } body.es .langs .es { color: var(--pay-light); } body.es .langs .es .icon { display: inline-block; }
   .langs .en { color: var(--pay-light); }
   body.es .l-en { display: none; } body.es .l-es { display: inline; }
@@ -239,6 +239,72 @@
     body.keys .sheet { top: 8px; max-height: calc(100vh - 220px); }
   }
   @media (max-width: 600px) and (orientation: portrait) { .keeps div { padding: 7px 0; } .keeps span { font-size: .95rem; } #keep { gap: 10px; } }
+  /* Visual review fixes (owner 20:29 UTC, 14 Fable batches). */
+  .sheet h2, .card h1, .sheet .note, .sheet p.center { text-wrap: balance; } .sheet p, .ferr, .keeps span { text-wrap: pretty; }
+  .ferr { font-size: 1rem; } .sheet p.sbad { margin-top: -6px; } .said { font: 600 1rem/1.35 var(--font-text) !important; }
+  .sheet .ln, .sheet .x { background: var(--felt-raised); }
+  @media (min-width: 601px), (orientation: landscape) { .sheet .ln { left: 32px; top: 22px; } #signin h2, #signup h2, #consent h2 { margin-top: 60px; } }
+  .field .cc { align-self: stretch; min-width: 64px; margin-left: -18px; padding-left: 18px; }
+  .addr .cc { min-width: 0; }
+  /* A main button that can't be used yet, or is busy: a darker blue with clear words, never see-through. */
+  body.blank .sheet .main, body.many :is(#code, #forgot) .main, body.newpw:not(.typed):not(.short) #newpw .m-go { opacity: 1 !important; background: #0b4a72 !important; color: rgb(255 255 255 / .82); }
+  body:is(.sending, .checking, .saving, .trying) .main { opacity: 1 !important; background: #045e95 !important; }
+  body:is(.sending, .checking, .saving) .sheet .two .plain, body.many #code .s-normal { opacity: .55; }
+  .main .t-busy, .main .t-go { line-height: 1; } .main:has(.t-busy) { display: flex; align-items: center; justify-content: center; }
+  /* Pairs of buttons: same corners, words that fit. */
+  .two > .main, .two > .plain { border-radius: 30px !important; } .two .plain { line-height: 1.2; text-wrap: balance; }
+  @media (max-width: 400px) { .two .plain { font-size: 1rem; padding: 0 6px; } #parentask .two { grid-template-columns: 1fr; } }
+  /* The code's six boxes stay a tight row; rings have room. */
+  .s-old { display: none !important; } body.old .s-old { display: flex !important; justify-content: center; align-items: center; } body.old .m-go, body.old .two .s-normal { display: none; }
+  body.noconn #code .b4 { display: none; } body.noconn #code .b6 { display: grid; }
+  @media (max-width: 400px) { .boxes { padding: 0 3px; } }
+  /* Sign up: a filled-in form has a password; one sign-in prompt when taken. */
+  .v-pw { display: none; } body:is(.signup):not(.blank):not(.short) #signup .pw .v-ph { display: none; } body:is(.signup):not(.blank):not(.short) #signup .pw .v-pw { display: inline; } body.signup:not(.blank) #signup .pw { color: var(--felt-deep); }
+  body.taken #signup .swap { display: none; }
+  body.nobday .bd .field { box-shadow: inset 0 0 0 3px #ff8a78 !important; }
+  .three { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); } .three .field { min-width: 0; padding: 0 12px; }
+  body.failed #parent .ph { box-shadow: 0 0 0 3px #ff8a78; }
+  /* Lists: no shadow on the solid card, a clear gap, our own scrollbar showing, the picked row in view. */
+  .ddlist { box-shadow: none !important; border: 1px solid #c9d3cf; top: calc(100% + 10px) !important; bottom: auto !important; max-height: 232px; overflow-y: scroll !important; }
+  .ddlist::-webkit-scrollbar-thumb { background: #9fb3ab; } .ddlist .srch { color: #55635f; } .ddlist button small { color: #55635f; }
+  @media (max-width: 600px) and (orientation: portrait) { .ddlist { max-height: 200px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .ddlist { max-height: 150px; } .dl-yr { top: auto !important; bottom: calc(100% + 10px) !important; } }
+  .ro { min-height: 60px; border-radius: 18px; } @media (max-width: 600px) and (orientation: portrait) { .ro { min-height: 54px; } } @media (max-height: 500px) and (orientation: landscape) { .ro { min-height: 48px; } }
+  /* Language list: names in a column, the tick after, a half row showing that it scrolls. */
+  .langs button { padding: 0; gap: 12px; } .langs button small { margin-left: auto; } .langs { padding-right: 0; max-height: calc(56px * 5.5); }
+  @media (min-height: 1000px) { .langs { max-height: calc(56px * 8.5); } }
+  .langs .nofind { color: var(--sage); } body.find .langs { grid-template-columns: 1fr !important; }
+  body.pad .langs .pf { outline-offset: -4px !important; border-radius: 14px; padding: 0 12px; }
+  /* Searching languages on a phone: the phone's keyboard comes up. */
+  @media (orientation: portrait) and (max-width: 900px) { body:is(.find, .nolang) .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } body:is(.find, .nolang) #lang { bottom: 38vh; border-radius: 32px 32px 0 0; } }
+  body.typing #signin .x { display: none; }
+  /* Gamepad keyboard: the card sits right above it; only keys that do something here. */
+  body.code .pk-num .cc2 { display: none; } body.code .pk-num .w { grid-column: span 5; } body.code .pk-num .ok { grid-column: span 5 !important; }
+  @media (orientation: portrait) { body.keys .sheet { bottom: 156px; } body.keys.abc .sheet { bottom: 250px; } }
+  @media (orientation: landscape) { body.keys .sheet { top: auto !important; bottom: 196px; transform: translateX(-50%); max-height: calc(100vh - 210px); } body.keys.abc .sheet { bottom: 252px; max-height: calc(100vh - 266px); } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.keys .sheet { bottom: 188px; max-height: calc(100vh - 196px); padding: 10px 20px; gap: 8px; } body.keys.abc .sheet { bottom: 222px; max-height: calc(100vh - 230px); }
+    body.keys .sheet :is(h2, p, .ln, .x, .two, .chips, .note) { display: none !important; }
+    body.keys .sheet label:not(:has(.pf)) { display: none; } body.keys.pwd #signin label:not(:has(.pw)) { display: none; } body.keys.pwd #signin label:has(.pw) { display: flex !important; }
+    body.keys #signin .row2, body.keys #name .row2 { grid-template-columns: 1fr !important; }
+    .boxes { grid-template-columns: repeat(6, 46px); } .keeps div:nth-child(-n+2) { border-top: 0; }
+    .plain { font-size: 1rem; } body.locked .lower > .plain { grid-column: 1 / -1; }
+    .sheet { gap: 8px; } label { gap: 6px; }
+    body:is(.failed, .saidyes) #parentask .note { display: none; }
+  }
+  /* Parent's page: rounded all round, on Ruken's felt, the language button clear of the words. */
+  .sheet.mid { border-radius: 30px !important; } #parentask .from { margin-top: 52px; }
+  body.parentask .dim, body.parentdone .dim { background: radial-gradient(120% 80% at 50% 40%, var(--felt-raised) 0%, var(--felt) 55%, var(--felt-deep) 100%) !important; }
+  body.told #nocountry .big { align-self: flex-start; } .v-told.main { display: none; } body.told #nocountry .v-told.main { display: flex; justify-content: center; align-items: center; }
+  /* No connection: a solid card like the rest, a small clip above it with room between. */
+  #offline h2 { font: 400 2rem/1.1 var(--font-display); } #offline { top: 64%; }
+  .peek { top: 6%; height: 34%; width: auto; aspect-ratio: 9 / 16; opacity: .45; }
+  @media (orientation: landscape) { .peek { aspect-ratio: 16 / 9; height: 32%; top: 5%; } #offline { top: 66%; } }
+  @media (max-width: 600px) and (orientation: portrait) { #offline h2 { font-size: 1.6rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .peek { display: none; } #offline { top: 50%; } #offline h2 { font-size: 1.4rem; } }
+  /* Phone typing: the language chip and title step aside so the main button is never cut by the keyboard. */
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .sheet :is(.ln, .x) { display: none !important; } body.keys .sheet h2 { margin-top: 0 !important; } body.keys .sheet :is(h1, h2, h3, .two, p:not(.sbad)) { display: none !important; }
+    body.keys .sheet { bottom: 206px !important; max-height: calc(100vh - 214px) !important; } body.keys.abc .sheet { bottom: 310px !important; max-height: calc(100vh - 318px) !important; } }
 </style>
 </head>
 <body class="signin">
@@ -277,15 +343,15 @@
       <label>Phone number<span class="field ph"><span class="cc">+1<i data-icon="down"></i>
           <span class="ddlist dl-cc" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button class="on">United States<small>+1</small><i data-icon="check"></i></button><button>Canada<small>+1</small></button><button>Mexico<small>+52</small></button><button>United Kingdom<small>+44</small></button><button>Brazil<small>+55</small></button><button>India<small>+91</small></button><button>Philippines<small>+63</small></button></span></span>
           <span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span><span class="v-bad">(555) 201</span></span>
-        <span class="ferr e-taken">This number already has an account. Sign in instead.</span><span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span></label>
-      <label>Pick a password<span class="field pw"><span class="v-ph">At least 8 characters</span><span class="v-short">•••••</span></span>
+        <span class="ferr e-taken">This number already has an account.</span><span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span></label>
+      <label>Pick a password<span class="field pw"><span class="v-ph">At least 8 characters</span><span class="v-pw">••••••••••</span><span class="v-short">•••••</span></span>
         <span class="ferr e-short">Your password needs at least 8 characters.</span></label>
     </div>
     <label>Your birthday<span class="three bd">
       <span class="field dd"><span class="v-full">March</span><span class="v-blank">Month</span><i data-icon="down"></i></span>
       <span class="field dd"><span class="v-full">14</span><span class="v-blank">Day</span><i data-icon="down"></i></span>
       <span class="field dd yr"><span class="v-full">2010</span><span class="v-blank">Year</span><i data-icon="down"></i>
-        <span class="ddlist dl-yr" role="listbox"><span class="srch"><i data-icon="search"></i>Find your year</span><button>2013</button><button>2012</button><button>2011</button><button class="on">2010<i data-icon="check"></i></button><button>2009</button><button>2008</button><button>2007</button></span></span>
+        <span class="ddlist dl-yr" role="listbox"><span class="srch"><i data-icon="search"></i>Find your year</span><button>2011</button><button class="on">2010<i data-icon="check"></i></button><button>2009</button><button>2008</button><button>2007</button><button>2006</button></span></span>
     </span><span class="ferr e-nobday">Pick your birthday first.</span></label>
     <p class="note">We text you a code to check it's your phone. You must be 13 or older.</p>
     <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
@@ -364,8 +430,9 @@
     <p class="sbad e-many">Too many tries. Wait a little, then tap Send it again.</p>
     <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
     <p class="good">We sent a new code. Use the newest text.</p>
-    <button class="main solid"><span class="t-go">Check the code</span><span class="t-busy"><span class="spin"></span>Checking</span></button>
-    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Send again in 30 seconds</button><button class="plain glass" onclick="location.hash='signup'">Change my number</button></div>
+    <button class="main solid m-go"><span class="t-go">Check the code</span><span class="t-busy"><span class="spin"></span>Checking</span></button>
+    <button class="main solid s-old">Send me a new code</button>
+    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Wait 30 seconds</button><button class="plain glass" onclick="location.hash='signup'">Change number</button></div>
   </section>
 
   <section id="name" class="sheet glass-heavy" role="dialog" aria-labelledby="nm">
@@ -386,10 +453,10 @@
     <p>We guessed where you live from your phone number. Fix it if it's wrong.</p>
     <div class="row2 place">
       <label>Country<span class="field dd cf"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span><i data-icon="down"></i>
-        <span class="ddlist dl-country" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button>Brazil</button><button>Canada</button><button class="shut">China<small>Not open yet</small></button><button>Mexico</button><button class="on">United States<i data-icon="check"></i></button></span></span></label>
+        <span class="ddlist dl-country" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button>Mexico</button><button>Peru</button><button>Spain</button><button class="on">United States<i data-icon="check"></i></button><button>Uruguay</button><button class="shut">Venezuela<small>Not open yet</small></button><button>Vietnam</button></span></span></label>
       <label class="st2"><span class="us">State</span><span class="ca">Province</span><span class="field dd"><span class="us">Texas</span><span class="ca">Ontario</span><i data-icon="down"></i>
-        <span class="ddlist dl-us" role="listbox"><span class="srch"><i data-icon="search"></i><span class="q0">Find your state</span><span class="q1">te</span><span class="q2">zz</span></span><button class="ny">Tennessee</button><button class="on">Texas<i data-icon="check"></i></button><button class="nt">Utah</button><button class="nt">Vermont</button><button class="nt">Virginia</button><span class="nofind">Nothing found. Check the spelling.</span></span>
-        <span class="ddlist dl-ca" role="listbox"><span class="srch"><i data-icon="search"></i>Find your province</span><button>Manitoba</button><button>New Brunswick</button><button>Nova Scotia</button><button class="on">Ontario<i data-icon="check"></i></button><button>Quebec</button></span></span></label>
+        <span class="ddlist dl-us" role="listbox"><span class="srch"><i data-icon="search"></i><span class="q0">Find your state</span><span class="q1">te</span><span class="q2">zz</span></span><button class="ny">Tennessee</button><button class="on">Texas<i data-icon="check"></i></button><button class="nt">Utah</button><button class="nt">Vermont</button><button class="nt">Virginia</button><button class="nt">Washington</button><span class="nofind">Nothing found. Check the spelling.</span></span>
+        <span class="ddlist dl-ca" role="listbox"><span class="srch"><i data-icon="search"></i>Find your province</span><button>Nova Scotia</button><button class="on">Ontario<i data-icon="check"></i></button><button>Prince Edward Island</button><button>Quebec</button><button>Saskatchewan</button><button>Yukon</button></span></span></label>
     </div>
     <div class="ro"><span>Your birthday</span><b><span class="v-teen">March 14, 2010</span><span class="v-adult">June 2, 1990</span></b></div>
     <p class="note">This helps games run smoothly where you live. Your birthday stays private.</p>
@@ -413,7 +480,7 @@
     <p class="center">We sent the link to +1 (555) 201-7731. When they tap yes, your feed starts learning what you like. We'll tell you in your inbox.</p>
     <p class="good center">We sent it again.</p>
     <button class="main solid">Take me to the games</button>
-    <div class="two"><button class="plain glass">Send it again</button><button class="plain glass" onclick="location.hash='parent'">Change the number</button></div>
+    <div class="two"><button class="plain glass">Send it again</button><button class="plain glass" onclick="location.hash='parent'">Change number</button></div>
   </section>
   <section id="parentask" class="sheet glass-heavy mid" role="dialog" aria-labelledby="pq">
     <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button>
@@ -461,17 +528,19 @@
     <p class="good">We sent a new code. Use the newest text.</p>
     <label>New password<span class="field pw pf"><span class="v-blank">At least 8 characters</span><span class="v-short">•••••</span><span class="v-typed">••••••••••</span></span>
       <span class="ferr e-short">Your password needs at least 8 characters.</span></label>
-    <button class="main solid"><span class="t-go">Save and sign in</span><span class="t-busy"><span class="spin"></span>Saving</span></button>
-    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Send again in 30 seconds</button><button class="plain glass" onclick="location.hash='forgot'">Change my number</button></div>
+    <button class="main solid m-go"><span class="t-go">Save and sign in</span><span class="t-busy"><span class="spin"></span>Saving</span></button>
+    <button class="main solid s-old">Send me a new code</button>
+    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Wait 30 seconds</button><button class="plain glass" onclick="location.hash='forgot'">Change number</button></div>
   </section>
 
   <section id="nocountry" class="sheet glass-heavy" role="dialog" aria-labelledby="nc">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <span class="big v-told"><i data-icon="check"></i></span>
     <h2 id="nc"><span class="v-ask">Ruken isn't open in your country yet</span><span class="v-told">We'll tell you</span></h2>
-    <p><span class="v-ask">We can't make accounts there for now, so you can't play yet. You can still watch every clip.</span><span class="v-told">We'll text +1 (555) 201-0142 once when Ruken opens in your country. Until then, you can still watch every clip.</span></p>
+    <p><span class="v-ask">We can't make accounts there for now, so you can't play yet. You can still watch every clip.</span><span class="v-told">We'll send one text to +1 (555) 201-0142 when Ruken opens in your country. Until then, you can still watch every clip.</span></p>
     <button class="main solid v-ask" onclick="location.hash='nocountry.told'">Tell me when</button>
-    <button class="plain glass">Back to the clips</button>
+    <button class="plain glass v-ask">Back to the clips</button>
+    <button class="main solid v-told">Back to the clips</button>
     <button class="linkish v-ask" onclick="location.hash='signup'">Wrong number? Change it</button>
   </section>
   <section id="young" class="sheet glass-heavy" role="dialog" aria-labelledby="yg">
@@ -483,7 +552,7 @@
   <section id="lang" class="sheet glass-heavy" role="dialog" aria-labelledby="lg">
     <button class="x" aria-label="Close"><i data-icon="close"></i></button>
     <h2 id="lg"><i data-icon="globe"></i><span class="l-en">Language</span><span class="l-es">Idioma</span></h2>
-    <span class="field srchf"><i data-icon="search"></i><span class="q0">Find a language</span><span class="q1">po</span><span class="q2">klingon</span></span>
+    <span class="field srchf"><i data-icon="search"></i><span class="q0"><span class="l-en">Find a language</span><span class="l-es">Busca un idioma</span></span><span class="q1">port</span><span class="q2">klingon</span></span>
     <div class="langs">
       <button class="en">English<i data-icon="check"></i></button>
       <button class="es">Español<small>Spanish</small><i data-icon="check"></i></button>
@@ -519,13 +588,13 @@
     <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
     <div class="pk-num">
       <div class="r"><button>1</button><button>2</button><button>3</button><button>4</button><button class="on">5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div>
-      <div class="r"><button class="w">⌫ Delete</button><button class="w">+ Country</button><button class="w ok" style="grid-column: span 4">Done</button></div>
+      <div class="r"><button class="w"><i data-icon="del"></i>Delete</button><button class="w cc2">Country code</button><button class="w ok" style="grid-column: span 4">Done</button></div>
     </div>
     <div class="pk-abc">
       <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
       <div class="r"><button>a</button><button>s</button><button class="on">d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
-      <div class="r"><button class="w2">⇧ Capitals</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button>m</button><button class="w2">⌫ Delete</button></div>
-      <div class="r"><button class="w2">123 Numbers</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button>m</button><button class="w2"><i data-icon="del"></i>Delete</button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
     </div>
   </div>
 </main>
@@ -538,7 +607,8 @@ document.querySelectorAll('.sheet, #offline').forEach(sh => {
   if (f && !f.classList.contains('pf')) f.classList.add('pf');
   const fld = f && (f.classList.contains('field') || f.classList.contains('boxes'));
   const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = '<span><kbd class="fb s"></kbd>' + (fld ? 'Type' : 'Choose') + '</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span>';
+  const many = sh.querySelectorAll('button:not(.x):not(.ln), .field, .boxes').length > 1;
+  d.innerHTML = '<span><kbd class="fb s"></kbd>' + (fld ? 'Type' : 'Choose') + '</span><span><kbd class="fb e"></kbd>Back</span>' + (many ? '<span><kbd class="dp"></kbd>Move</span>' : '');
   sh.appendChild(d);
 });
 </script>

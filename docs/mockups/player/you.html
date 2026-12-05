@@ -94,7 +94,7 @@
   .ibell { position: relative; } .ibell .dot { position: absolute; top: 12px; right: calc(50% - 12px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0b3d36; corner-shape: round !important; }
   .dimbg { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 5; }
   .pn { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; max-height: 92vh; overflow: auto; flex-direction: column; gap: 14px; padding: 24px 24px 28px; border-radius: 32px 32px 0 0; background: var(--felt); box-shadow: 0 -10px 40px rgb(0 0 0 / .4); }
-  body:is(.name, .phone, .password, .computers, .language, .delete) .dimbg { display: block; }
+  body:is(.name, .phone, .password, .computers, .language, .delete, .cookies) .dimbg { display: block; }
   body.name #pname, body.phone #pphone, body.password #ppass, body.computers #pcomp, body.language #plang, body.delete #pdel, body.cookies #pcook { display: flex; }
   .pn h3 { font: 400 1.8rem/1.1 var(--font-display); padding-right: 56px; }
   .pn p { font: 400 1.05rem/1.45 var(--font-text); color: #e9f2ee; }
@@ -160,6 +160,10 @@
   .teenrow { display: none !important; } body.teen .teenrow { display: flex !important; }
   .ckrow { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 16px; border-radius: 18px; background: var(--felt-raised); font: 600 1.1rem/1 var(--font-text); }
   .ckrow .sw { width: 58px; height: 34px; border-radius: 17px; background: #1f8a5b; position: relative; corner-shape: round !important; } .ckrow .sw i { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+  /* Visual review fixes (owner 20:29 UTC 12-05): no shadow on solid panels, a grab bar on the phone sheet, 44px close sideways. */
+  .pn { box-shadow: none; }
+  @media (orientation: portrait) { .pn::before { content: ""; align-self: center; width: 44px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .28); margin: -10px 0 2px; flex: none; } }
+  @media (max-height: 500px) and (orientation: landscape) { .pn .x { width: 44px; height: 44px; } }
 </style>
 </head>
 <body class="one">
