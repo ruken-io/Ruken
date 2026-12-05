@@ -105,3 +105,10 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 16:52 UTC: a maker is a studio that can have more than one person; the studio needs fleshing out for teams.
 - 2026-12-05 16:53 UTC (card): age ratings come from questions: the maker taps what is in the game (like "A few rude words"), Ruken works out the age and shows a short note players see.
 - 2026-12-05 16:53 UTC (card): a studio is a team with roles: invite people by their Ruken name, each is Owner, Can edit, or Can see numbers; money shares stay a separate screen.
+- 2026-12-05 16:54 UTC: add verified badges (verified business and verified maker), like old Twitter: never paid for, earned through a review process.
+- 2026-12-05 16:54 UTC (card): one person can belong to several studios and switches between them; their own solo studio is one of them.
+- 2026-12-05 16:55 UTC (card): players see a studio's team on the studio's page (faces linking to their own pages); each person can hide themselves.
+- 2026-12-05 16:55 UTC (card): changes by Can edit people wait for an Owner's OK before going to Ruken's check.
+- 2026-12-05 16:55 UTC (card): the last Owner can't leave a studio until they make someone else Owner; a studio always has one.
+- 2026-12-05 16:55 UTC: if the last Owner has nobody to hand a studio to, its games go to Ruken or are removed (the Owner picks).
+- 2026-12-05 16:57 UTC: the studio and game name questions show the page address they make (ruken.io/pixelfern, ruken.io/g/moss-runner).

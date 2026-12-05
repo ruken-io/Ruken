@@ -424,6 +424,11 @@ Checked again 2026-12-05 against the Maker studio mockup (`docs/mockups/player/s
 | Where a play came from (feed, maker page, sent by a friend, search) for Numbers | 4 | V1's `PlaySession` has no source |
 | Extras: kind, price from the fixed list, picture, a season's last day, the code copied into the game, sold count | 9 | The maker's take-home is worked out from V1's split, not stored (owner's card, 16:46 UTC) |
 | An achievement's code, hidden until earned, waiting for a check | 3, 9 | |
+| Studios: a studio owns games and the page; people belong to several, each as Owner, Can edit or Can see numbers; invites; shown or hidden on the page | 4 | V1 ties games and `MakerPage` to one user (owner's cards, 16:53-16:55 UTC) |
+| A Can edit change waiting for an Owner's OK, with who changed what | 4 | Before the Ruken check (owner's card, 16:55 UTC) |
+| Leaving a studio: hand over to an Owner, or give the games to Ruken, or take them off | 4 | Owner, 16:55 UTC |
+| Verified ticks: maker or business, the request, what was checked, when given or taken away | 7 | Free, never bought (owner, 16:54 UTC); business needs a legal name, number and a company email |
+| Age worked out from answers: fighting, scary, rude words, grown-up things, and a free note | 4 | Replaces picking the age (owner's card, 16:53 UTC); V1's `ContentMark` has 3 values |
 
 Already in V1's database: drafts and where the maker stopped, the agreement (`MakerAgreement`), age rating and content marks (blood and gore, sex or nudity, drugs), other websites (`connectHosts`), the "show how many played" switch, new versions (`GamePull`), taken off and thrown away (`GameState`), wishlists, play time by day, the maker name and address (`MakerPage`).
 
