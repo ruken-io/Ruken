@@ -117,3 +117,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 17:02 UTC: verified makers and verified studios (businesses) get different tick colours.
 - 2026-12-05 17:08 UTC: audit the game page for every action drawn end to end, and the studio against what makers expect (first-time solo dev to AAA moving to the browser): easy, intuitive, agent first, seamless.
 - 2026-12-05 17:12 UTC: show Ruken's acceptance rate; being accepted should feel like an honour.
+- 2026-12-05 17:10 UTC (card): draw all 14 studio gaps from the audit. 17:16 UTC: ask a card for every choice made while drawing them.
