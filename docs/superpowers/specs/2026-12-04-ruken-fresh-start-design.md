@@ -44,7 +44,7 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 
 **In short:** the first release is the core loop. Signed out, anyone swipes game clips. Tapping Play asks them to sign in (phone and password), then the game plays in the browser. Makers have a page (the Linktree part) and add games through the ported submission form or the CLI. The feed keeps the learned ranking from RukenPrivate. Offline play gets its groundwork only. The database and the CLI are kept as they are.
 
-**Not in the first release:** membership and payments, payouts, playtests, actual offline play. (Sends were moved in at 22:03 UTC; see section 3.) Each comes back later as its own piece.
+**Not in the first release:** payouts, actual offline play (membership with a $0 price, its payment flow, playtests and wishlist were moved in at 00:10 UTC on 12-05; see section 3). (Sends were moved in at 22:03 UTC; see section 3.) Each comes back later as its own piece.
 
 **Anti-goals** (my proposal, from the first build's lessons): a release that works on Chromium but stalls on a Safari phone; tests that pass only sometimes; a feed that swaps clips while someone scrolls; a tap that saves after the screen has already moved on.
 - 2026-12-04 21:55 UTC, owner (card): **core loop first.** The first release is: swipe game clips, tap Play, play in the browser, and maker pages (the Linktree part). Money (membership, payouts), playtests and the rest come back later (sends are in the first release, section 3), one at a time, each on the proven base.
@@ -80,6 +80,56 @@ Everything this spec says to "port", "copy" or "keep" comes from two repos. The 
 - 2026-12-04 22:23 UTC, owner (card): **an outside analytics service counts from day one** (clip views, Play taps, plays started, sign-ups, follows, sends). It is a new vendor, so the Privacy and Cookies pages get a line for it (the one change to their ported words), and it only runs after the consent yes.
 - 2026-12-04 22:24 UTC, owner (card): **the service is PostHog, EU cloud.** Events: clip viewed, Play tapped, play started, signed up, followed, sent. Funnel: clip → Play → played. A PostHog project key is a new secret (owner sets it up).
 - 2026-12-04 22:05 UTC, owner: "we design it tablet portrait, phone portrait, phone landscape, desktop landscape; in that order". Every screen is designed, mocked up and built in that order: tablet portrait first, then phone portrait, phone landscape, desktop landscape.
+- 2026-12-04 23:06 UTC, owner (card): **the feed follows direction A, "Reels, clear glass"** (`docs/mockups/player/feed-a-reels.html`). The clip fills the screen and the controls float on it as separate pieces of heavier glass: the Fresh, Followed and Your turn tabs in one bar of equal-size items top middle, Search top right, Like, Save, Repost, Share, More or less like this and Sound down the right, the maker, game name, line and a big Play bottom left, Feed and You at the bottom. Phone portrait drops the wordmark for the tabs; phone landscape moves Feed and You to a column on the left and the actions to two columns; a computer shows the clip as a tall card on its own glow, with a menu on the left and the actions beside it (Reels on a computer). Every other player screen follows this look.
+- 2026-12-04 23:09 UTC, owner: phone landscape and computer were not good enough, so they were redrawn before any more screens. Phone landscape: the clip fills the screen, the menu is a small pill top left, the tabs top middle, the maker and Play bottom left, the actions in one row bottom right. Computer: the clip sits in the middle with the menu on the left and the actions beside it.
+- 2026-12-04 23:16 UTC, owner: **icons wherever they work**. The main menu is three icon-only buttons: Feed, a + to add a game, and You. **A screen held sideways shows a wide 16:9 clip**, not a tall one; tall clips are for screens held upright.
+- 2026-12-04 23:23 UTC, owner: **on a computer the clip fills the whole screen**, as on a phone held sideways: the menu floats top left, the tabs top middle, Search top right, the maker and Play bottom left, the actions in a row bottom right, up and down arrows on the right.
+- 2026-12-04 23:24 UTC, owner (card): **on a phone held upright, Sound sits top left and More or less like this moves into a … button** at the bottom of the actions; 23:26 UTC, owner: the … button opens a panel from the bottom with the More or less like this rows, not a small menu. 23:27 UTC, owner: Share opens the same kind of panel, and both panels show at every size (from the bottom when upright, a card in the middle when sideways).
+- 2026-12-04 23:31 UTC, owner (card): **corners are squircles** (smooth super-ellipse) on every button, bar, tile and panel, with bigger radii so they read as ours; round buttons become soft squares. Safari and Firefox do not draw `corner-shape` yet, so the build needs a fallback that draws the same shape there.
+- 2026-12-04 23:33 UTC, owner: **nothing native**. Share never opens the phone's own share menu: More ways opens our own panel with one button per app (Text message, Email, WhatsApp, Discord, Facebook, X, Reddit, QR code), each opening that app with the link ready. The clip and photo viewer and the scrollbars are our own too.
+- 2026-12-04 23:34 UTC, owner: **panels and sheets use the original Ruken felt green**, not near-black.
+- 2026-12-04 23:38 UTC, owner: **Play follows Xbox Game Pass**: the game fills the screen and Ruken keeps only a small R tab on the edge. Tapping it opens a sidebar (the game pauses): the game and maker with Follow, Keep playing, Like, Save, Share, Back to clips and Leave game. The tab can be dragged up and down the edge or across to the other side, and the sidebar then opens from that side. This replaces the earlier sidebar and top-bar options.
+- 2026-12-04 23:42 UTC, owner: the tab is just the R, short and see-through, and the sidebar has no logo. Following the Game Pass stream menu, the sidebar holds Keep playing; Sound, Full screen, Touch buttons and Start over; Like, Save, Share and Report a problem; Back to clips; Leave game.
+- 2026-12-04 23:52 UTC, owner (card): **apply Fable's Play critique, keeping the small see-through R.** The R sits near the top of the edge, clear of thumbs and the score. Tapping it pauses the game and grows a solid felt-green card, only as tall as its contents: Game paused and the name; Keep playing (the one main action); Sound, Full screen, Touch buttons; the maker and Follow; Like, Save, Share; Back to clips; Start over (asks first) and Report a problem as small links. No X and no separate Leave game; the drag tip shows only the first time.
+- 2026-12-05 00:00 UTC, owner: **the Play card drops Touch buttons, Like, Save and Share, and adds Reviews** (the game's star rating and review count, opening its reviews). Reviews is new to the product; what a review holds and who can write one is not yet decided.
+- 2026-12-05 00:02 UTC, owner: **the clips screen is called "feed"**. The Play card's way out is **Game page**, not back to the feed, and **there is a game page after all** (this replaces "no separate game page"): it has everything a Steam store page has, and the maker can restyle it the way itch.io allows (background, text and button colours, title font, banner). Tapping Reviews on the Play card opens the reviews in the same card (`play.html#reviews`, `game.html`).
+- 2026-12-05 00:03 UTC, owner: in the feed, **tapping the clip itself (not Play) opens the game page**.
+- 2026-12-05 00:05 UTC, owner, for the build: anime.js micro-animations and page transitions everywhere, a native-app feel, and gamepad support.
+- 2026-12-05 00:07 UTC, owner: the More ways panel's back and close buttons overlapped the apps; they now sit in the title row.
+- 2026-12-05 00:08 UTC, owner: the password hint says "At least 8 characters".
+- 2026-12-05 00:10 UTC, owner: "we need to add wishlist and playtesting back, that's too important, and we can design the payment flow, but we just make it $0 for sub". **Wishlist is added** (new), **playtests come back into the first release**, and **membership and its payment flow are designed and built, with the membership priced at $0**. This changes the scope line above and the after-launch list: payouts and offline play stay later.
+- 2026-12-05 00:11 UTC, owner: wishlist, playtests and membership follow **what Ruken V1 did** (V1 specs `2026-11-14-wishlist-before-launch-design.md`, `2026-11-28-playtesting-design.md`, and V1's `/join`), restyled to this look.
+- 2026-12-05 00:12 UTC, owner (card): **Reviews in the Play card is a glance**: the score, three top reviews to read, All reviews, a quieter Write a review and Keep playing pinned at the foot. Sorting, Helpful votes and star bars are on the game page only.
+- 2026-12-05 00:13 UTC, owner: **no gold in the UI.** It is not in Ruken's palette; stars, accents and badges use the palette's light blue. Gold coins inside a game's own art are fine.
+- 2026-12-05 00:14 to 00:15 UTC, owner: **on a solid panel or page the main button is solid blue, not glass.** Glass is kept for controls floating over a clip or a game. It has the same squircle corner as every other main button.
+- 2026-12-05 00:18 UTC, owner: **squircle corners on everything that has a corner**, not only buttons and panels.
+- 2026-12-05 00:20 UTC, owner: **Play card: the maker sits right under the game name**, then a gap before the rest, the same gap the game page uses. The link reads "Back to game page".
+- 2026-12-05 00:33 UTC, owner: **a game not out yet shows its own release date** on its game page (over Wishlist and in the numbers), not "Comes out when Ruken opens". The feed clip shows only Wishlist: no Playtest badge and no date. Everything about playtesting lives on the game page, following V1's flow.
+- 2026-12-05 00:34 UTC, owner: **Ruken gets a loading screen**: the wordmark on Ruken green with one bar while the app opens; a game getting ready shows its blurred clip, name, maker and the bar.
+- 2026-12-05 00:36 UTC, owner: **the game page is a bento grid**: each part is its own tile, sized by how much it matters. **Badges become achievements**: what you can earn, which you have, and how many players have each.
+- 2026-12-05 00:44 UTC, owner: **no old-style numbers.** Young Serif's digits dip and rise, so every number, even in a heading, uses the text font's plain digits. Panels get more breathing room and may scroll; nothing is squeezed to fit one screen, and the phone held upright gets the most room (the Play card's Reviews fills the screen there).
+- 2026-12-05 00:58 UTC, owner: the Play card "feels off"; reworked from Fable's critique. It has three groups (the game and maker; Keep playing with Sound and Full screen; Reviews "4.6 · 128 reviews" and Back to game page in one block), one left edge, rows 60px, no outline rings, a quiet filled Follow, and centred underlined links. Sideways: one short card with four equal tiles.
+- 2026-12-05 01:02 UTC, owner: no drop shadow under the Play card or its Reviews view.
+- 2026-12-05 01:07 UTC, owner: no shadow on icons or words on a solid panel, card or page.
+- 2026-12-05 01:08 UTC, owner: the drop shadow under the Play card and its Reviews view stays (replaces 01:02).
+- 2026-12-05 07:16 UTC, owner: the feed shows when a game can be playtested.
+- 2026-12-05 07:34 UTC, owner: that sign is just the gamepad icon as a badge next to the game name.
+- 2026-12-05 07:38 UTC, owner: a talk opens into its thread: the first post, the replies in order (the maker's stand out), Like and Reply, and a reply box.
+- 2026-12-05 07:40 UTC, owner: the game page's unmute button is a solid colour tuned to the game's palette (the one exception to glass over the clip); the game's subpages use the game's palette.
+- 2026-12-05 07:42 UTC, owner: replies to talk comments must look clearly attached to what they answer; Report is added throughout the app (new feature).
+- 2026-12-05 07:47 UTC, owner: game page thumbnails mark screenshots apart from videos; the game page gets a store (DLC and subscriptions, new); the V1 plan comes back in full (everything V1 said it would build), mocked up before it is built; the screens page is split into one page per topic.
+- 2026-12-05 08:42 UTC, owner (card): **a game's subscription is a season pass, bought once, never renewing** (as in V1), not a monthly club. Drawn in `game.html#store` as Moss Pass.
+- 2026-12-05 08:55 UTC, owner: "No refunds, only refunds for the app itself." **Extras and season passes are never refunded; only Ruken membership can be.** This replaces V1's refund for extras bought in the 14 days before a game comes off. The store and buy card say "Extras can't be refunded".
+- 2026-12-05 09:05 UTC, owner: Join Ruken was low effort and off palette; payment goes through Coinflow, which the owner understood to work like Stripe. **Players pay through Coinflow's checkout shown inside our page (its card form in a secure frame, Apple Pay and Google Pay), so card details never reach Ruken and nobody leaves the app.** Join, Pay and You're in are redone in the Ruken palette (join.html). Maker payouts still say Stripe Connect (slice 10) until the owner says otherwise.
+- 2026-12-05 09:12 UTC, owner: **Yearly is greyed out until paid plans are turned on; Join and Pay say membership is free only during the public beta; the device line reads "Phone, tablet and computer"; no made-up game count (Ruken does not have 240 games).**
+- 2026-12-05 09:14 UTC, owner: Coinflow was picked partly for its crypto options. **Pay offers Pay with crypto beside Apple Pay and Google Pay.** Coinflow turns crypto pay-ins on per merchant on request, and only through its SDK or checkout link; everything settles to USDC.
+- 2026-12-05 09:17 UTC, owner: **add a Quarterly plan, greyed out like Yearly until paid plans start.**
+- 2026-12-05 09:25 UTC, owner: the crypto button is just "Pay with crypto". 09:29: no "Video 1 of 2" label on the game page clip. 09:30: **the game page's pictures and videos are a scrolling carousel, with no empty space under it.** 09:32: **Like and Save belong to the feed, not the game page.** 09:33: Repost can go on the game page, with a plain repost card for a game reposted without a feed clip.
+- 2026-12-05 07:16 UTC, owner: a game page that the maker has not changed uses Ruken's default palette.
+- 2026-12-05 07:16 UTC, owner: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
+- 2026-12-05 07:16 UTC: Ruken's own colours already come from Wada's book (Deep Slate Green, Dusky Green, Black, Blue, Glaucous Green, Scarlet); the light blue changes from #7cc4ff to Pale King's Blue #a7d4e4 to stay in it.
+- 2026-12-05 07:16 UTC, owner: palettes are made only from combinations in A Dictionary of Color Combinations Vol. 1 (Sanzo Wada).
+- 2026-12-05 07:16 UTC, owner: draw the full views of Write a review, All reviews, All talks and All achievements; Fable reviews the changes.
 - 2026-12-04 22:06 UTC, owner: "do this in the new claude project, that'll be our 2nd task after setup". The mockups of the redesigned player screens are made in the new Claude project, as its second task, right after setup (roadmap, section 12). This spec records the screens' structure; the mockups settle their look.
 ## 4. Data
 - Kept: the Neon Postgres database, its data, and the prisma/ schema and migrations, copied into the new repo unchanged (section 0).
@@ -183,7 +233,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] RukenPrivate's worker type check pointed at the new repo
 
 **Mockups (task 2)**
-- [ ] Feed, tablet portrait: directions to pick from
+- [x] Feed, tablet portrait: directions to pick from (A picked, 23:06 UTC)
 - [ ] Feed: phone portrait, phone landscape, desktop landscape
 - [ ] Clip grown into the game, with its glass bar
 - [ ] Maker page, You page, sign-in and sign-up (with birth date), the offline note, the Share sheet with friends' faces, the taste sheet, the consent notice
@@ -226,7 +276,10 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games come off Ruken; the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
 - [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
 - [ ] Cookie consent notice and gating (ported)
-- [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; glass bar (leave, maker, back to swiping)
+- [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; the R tab on the edge opens the Play card (section 3, 23:38 UTC to 00:20 UTC); the tab drags along either edge
+- [ ] Game page as a bento grid (section 3, 00:02 and 00:36 UTC): opens from the Play card and from tapping the clip in the feed; achievements tile
+- [ ] Loading screens: Ruken opening, and a game getting ready
+- [ ] Membership at $0 with its payment flow, as V1's /join (section 3, 00:10 UTC): Join, our own Pay screen, You're a member
 - [ ] Play asks a signed-out person to sign in, then goes straight on to the game
 - [ ] Password reset by text
 - [ ] You page: account part (name, phone, password, computers, sign out)
@@ -242,6 +295,8 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] /api/v1 games, GitHub and agreement, with CLI contract tests
 - [ ] Maker page: links and game tiles
 - [ ] You page: My games for makers
+- [ ] Make it yours: the maker's own colours, title font and banner on their game page
+- [ ] Playtests, as V1 (section 3, 00:10 UTC): Ask to playtest, the maker's Playtesters page with invite link, Let them play and Stop; playtesters play free until Ruken opens
 
 **Slice 5: Actions, Followed, sends, Your turn**
 - [ ] As V1: follow a game; Your games (Continue, recently played, hours, what you own, your wishlist); Your feed (`/me/feed`); Report on reviews, replies and talks
@@ -250,6 +305,8 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Send a game to a friend; Your turn tab, with Remove confirmed by the server
 - [ ] Sideways swipe between tabs; equal-size top bar items
 - [ ] You page: saved, liked and sent games
+- [ ] Wishlist, as V1: a game not out yet shows Wishlist in place of Play on the feed and its game page; its release date shows on the game page only
+- [ ] Reviews: write one, the glance in the Play card, the full list with star bars, sorting and Helpful votes on the game page (what a review holds and who may write one is still the owner's to pick)
 
 **Slice 6: ruken.io switch** (was Launch; the public launch is slice 12)
 - [ ] As V1: the About page for players and makers, and How the feed works
@@ -275,7 +332,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] The buy card from the game page, from Extras while playing, or opened by the game; back in the game with it unlocked
 - [ ] Making an extra on one short form; staff check it, playing to see it unlocks
 - [ ] Ruken hooks: achievements, stats, anonymous player analytics for makers, and the buy card request, from one script
-- [ ] Cancel and join again; refunds for extras bought in the 14 days before a game comes off
+- [ ] Cancel and join again; no refunds for extras or season passes, only for Ruken membership (owner, 2026-12-05 08:55 UTC)
 
 **Slice 10: Maker money** (V1 roadmap slice 5, money model)
 - [ ] Splits: who shares a game's money and in what shares

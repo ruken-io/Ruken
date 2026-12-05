@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play: the clip grown into the game</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Play follows Xbox Game Pass (owner, 23:38 UTC): the game takes the whole screen and Ruken keeps only a small
+     see-through R on the edge (owner, 23:42). Tap it: the game pauses and a card grows out of it. Drag the R up or
+     down the edge, or across to the other side. Card layout after Fable's critique (23:51): one main action, no X,
+     no second way out, solid felt green. #closed #closedright #open #openright. */
+  .game { position: absolute; inset: 0; }
+  .hud { position: absolute; top: 20px; right: 24px; font: 700 2rem/1 monospace; color: #fff; text-shadow: 0 3px 0 #0b3b1f, 0 0 6px #0b3b1f; }
+  body.closedright .hud, body.openright .hud { right: auto; left: 24px; }
+  .tab, .card, .shadow { display: none; }
+
+  .tab { position: absolute; top: 96px; width: 48px; height: 56px; align-items: center; justify-content: center; background: rgb(0 79 70 / .28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 4px 16px rgb(0 0 0 / .2); }
+  .tab .wordmark { font-size: 1.7rem; }
+  body.closed .tab { display: flex; left: 0; border-radius: 0 26px 26px 0; }
+  body.closedright .tab { display: flex; right: 0; border-radius: 26px 0 0 26px; }
+
+  body.open .shadow, body.openright .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  body.open .card, body.openright .card { display: flex; }
+  /* Card after Fable's second critique (owner, 00:58 UTC: "feels off"): one left edge, one row height, no rings, and
+     three groups (who, what to do, where to go) spaced 28px apart with 8px inside. */
+  .card { position: absolute; top: 12px; width: min(400px, 100% - 24px); max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 28px; padding: 24px; border-radius: 34px; background: var(--felt); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+  body.open .card { left: 12px; }
+  body.openright .card { right: 12px; }
+  .hd { display: grid; gap: 6px; }
+  .paused { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .gname { font: 400 2.1rem/1.1 var(--font-display); }
+  .maker { display: flex; align-items: center; gap: 12px; margin-top: 8px; font: 600 1.06rem/1 var(--font-text); }
+  .maker .avatar { width: 36px; height: 36px; box-shadow: none; }
+  .maker .follow { margin-left: auto; min-height: 44px; padding: 0 18px; border-radius: 16px; background: var(--felt-raised); box-shadow: none; font: 600 1rem/1 var(--font-text); }
+  .card .go { min-height: 72px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.375rem/1 var(--font-text); margin-bottom: -20px; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 0; }
+  .row button { min-height: 60px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.06rem/1 var(--font-text); background: var(--felt-raised); }
+  .row .icon { width: 24px; height: 24px; }
+  .grp { display: grid; border-radius: 20px; background: var(--felt-raised); overflow: hidden; }
+  .grp button { min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 20px; font: 600 1.06rem/1 var(--font-text); text-align: left; }
+  .grp button + button { border-top: 1px solid rgb(255 255 255 / .1); }
+  .grp .icon { width: 24px; height: 24px; flex: none; }
+  .grp .reviews > .icon:first-child { fill: var(--pay-light); color: var(--pay-light); }
+  .grp .tr { margin-left: auto; opacity: .6; }
+  .links { display: flex; justify-content: center; gap: 32px; margin-top: -8px; }
+  .links button { min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .tab { top: 72px; width: 40px; height: 48px; } .tab .wordmark { font-size: 1.45rem; }
+    .card { padding: 20px; }
+    .gname { font-size: 1.9rem; }
+    .hud { font-size: 1.4rem; }
+  }
+  /* Phone held sideways (Fable, 00:58): name and maker share the top row, Keep playing runs the full width, then
+     four equal tiles, then the links. About 240px tall, so no scrolling. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .tab { top: 56px; width: 38px; height: 46px; } .tab .wordmark { font-size: 1.35rem; }
+    .card { width: 620px; padding: 14px; gap: 8px; display: none; }
+    body.open .card, body.openright .card { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hd { grid-column: 1 / -1; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; align-items: end; }
+    .paused { grid-column: 1; } .gname { grid-column: 1; font-size: 1.45rem; }
+    .maker { grid-column: 2; grid-row: 1 / span 2; margin: 0; } .maker .avatar { width: 30px; height: 30px; } .maker .follow { min-height: 40px; }
+    .card .go { grid-column: 1 / -1; min-height: 56px; margin: 0; font-size: 1.15rem; }
+    .row, .grp { display: contents; }
+    .row button, .grp button { min-height: 56px; border-radius: 18px; background: var(--felt-raised); flex-direction: column; justify-content: center; gap: 4px; padding: 4px; font-size: .85rem; text-align: center; }
+    .grp button + button { border-top: 0; }
+    .grp .tr { display: none; }
+    .grp .reviews span { white-space: nowrap; }
+    .links { grid-column: 1 / -1; margin: 0; } .links button { min-height: 36px; font-size: .85rem; }
+    .hud { font-size: 1.4rem; }
+  }
+
+  /* Reviews (owner, 00:02 UTC): tapping Reviews on the card swaps the card for the reviews, same place, same size
+     rules; the back arrow returns to the card. */
+  /* Reviews in the card is a glance (Fable's critique, 00:11 UTC): the score, three top reviews to read, a way to the
+     game page's full list, and Keep playing pinned at the foot. Sorting, votes and star bars live on the game page. */
+  .rv { display: none; position: absolute; top: 12px; left: 12px; width: 400px; max-height: calc(100% - 24px); overflow: hidden; flex-direction: column; gap: 12px; padding: 18px 20px 20px; border-radius: 34px; background: var(--felt); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+  body.reviews .rv { display: flex; }
+  body.reviews .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  .rv header { display: flex; align-items: center; gap: 10px; flex: none; }
+  .rv header h2 { font: 400 1.7rem/1 var(--font-display); }
+  .rv .bk { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  .sum { display: flex; align-items: center; gap: 14px; flex: none; }
+  .sum .big { font: 400 3rem/1 var(--font-display); }
+  .sum .word { font: 600 1.1rem/1.2 var(--font-text); color: var(--pay-light); display: block; }
+  .sum .cnt { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .list { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); padding-bottom: 20px; }
+  .rev { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .12); }
+  .rev .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); }
+  .rev .who .avatar { width: 32px; height: 32px; }
+  .rev .st { margin-left: auto; color: var(--pay-light); letter-spacing: 1px; }
+  .rev .meta { font: 400 .85rem/1 var(--font-text); color: var(--sage); }
+  .rev p { font: 400 1rem/1.4 var(--font-text); }
+  .all { min-height: 52px; border-radius: 18px; font: 600 1rem/1 var(--font-text); background: var(--felt-raised); display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; }
+  .write { min-height: 52px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1rem/1 var(--font-text); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .55); flex: none; }
+  .foot { display: grid; gap: 10px; flex: none; }
+  .foot .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rv .go { flex: none; min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.25rem/1 var(--font-text); }
+  /* Room to breathe (owner, 00:44 UTC): the card may scroll, so nothing is squeezed. */
+  .rv { width: 440px; gap: 18px; padding: 24px 24px 22px; }
+  .sum { gap: 16px; padding-bottom: 4px; }
+  .sum .word { margin-bottom: 4px; }
+  .list { -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent); mask-image: linear-gradient(#000 calc(100% - 36px), transparent); padding-bottom: 32px; }
+  .rev { gap: 8px; padding: 18px 0; }
+  .rev p { line-height: 1.5; }
+  .foot { gap: 12px; } .foot .two { gap: 12px; }
+  .all, .write { min-height: 56px; }
+  /* A phone held upright: the card takes the whole screen, and its buttons stack so none is squeezed. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .rv { inset: 0; top: 0; left: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; padding: 20px 20px 24px; gap: 16px; }
+    .foot .two { grid-template-columns: 1fr; }
+    .sum { flex-wrap: wrap; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .rv { width: calc(100% - 24px); padding: 14px 18px; gap: 10px; display: none; }
+    body.reviews .rv { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 28px; row-gap: 10px; }
+    .rv header { grid-column: 1; grid-row: 1; } .sum { grid-column: 1; grid-row: 2; } .foot { grid-column: 1; grid-row: 4; }
+    .list { grid-column: 2; grid-row: 1 / span 4; }
+    .rev:first-child { border-top: 0; padding-top: 4px; } .rev { padding: 12px 0; }
+    .sum .big { font-size: 2.2rem; } .rv header h2 { font-size: 1.3rem; } .rv .bk { width: 40px; height: 40px; }
+    .foot { gap: 8px; } .foot .two { grid-template-columns: 1fr 1fr; gap: 8px; } .all, .write { min-height: 44px; font-size: .9rem; } .rv .go { min-height: 52px; }
+  }
+</style>
+</head>
+<body class="closed">
+<main class="screen" data-state="playing">
+  <div class="game clip tall" data-scene="moss" title="Moss Runner, playing"></div>
+  <div class="game clip wide" data-scene="mossWide" title="Moss Runner, playing"></div>
+  <div class="hud" aria-hidden="true">x 24 ★★★</div>
+  <div class="shadow"></div>
+
+  <button class="tab" aria-label="Open the Ruken menu. Drag to move it.">
+    <span class="wordmark" aria-hidden="true">R</span>
+  </button>
+
+  <aside class="card" aria-label="Game paused">
+    <div class="hd">
+      <span class="paused">Game paused</span>
+      <h2 class="gname">Moss Runner</h2>
+      <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow">Follow</button></div>
+    </div>
+    <button class="go solid"><i data-icon="play"></i>Keep playing</button>
+    <div class="row">
+      <button><i data-icon="sound"></i>Sound on</button>
+      <button><i data-icon="full"></i>Full screen</button>
+    </div>
+    <div class="grp">
+      <button class="reviews" onclick="location.hash='reviews'"><i data-icon="star" class="fill"></i><span>4.6 · 128 reviews</span><i data-icon="next" class="tr"></i></button>
+      <button class="back"><i data-icon="back"></i><span>Back to game page</span></button>
+    </div>
+    <div class="links"><button>Start over</button><button>Report a problem</button></div>
+  </aside>
+  <section class="rv" aria-label="Reviews of Moss Runner">
+    <header><button class="bk" aria-label="Back to the menu"><i data-icon="back"></i></button><h2>Reviews</h2></header>
+    <div class="sum"><span class="big">4.6</span><span><span class="word">★★★★★ Players love it</span><span class="cnt">128 reviews · 94% say yes</span></span></div>
+    <div class="list">
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p></article>
+    </div>
+    <div class="foot">
+      <div class="two"><button class="all">All 128 reviews<i data-icon="next"></i></button><button class="write"><i data-icon="star"></i>Write a review</button></div>
+      <button class="go solid"><i data-icon="play"></i>Keep playing</button>
+    </div>
+  </section>
+</main>
+<script>const v = () => { document.body.className = (location.hash || "#closed").slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>

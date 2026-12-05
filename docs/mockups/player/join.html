@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Ruken</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Membership and its payment, from Ruken V1's /join (owner 00:10-00:11 UTC: design the payment flow, make the
+     membership $0, do what V1 did). Redone 09:05 UTC 12-05: the owner found it low effort and off our palette, and
+     payment goes through Coinflow. Coinflow's card form is embedded in our page (like Stripe's), set to our colours,
+     so nobody leaves Ruken. Colours: only Ruken's own Wada set (felt greens, chalk, sage, Pale King's Blue, pay blue).
+     #join picks, #pay pays, #done says it worked. */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); }
+  .top { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+  .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .top .mark { font: 400 1.6rem/1 var(--font-display); color: var(--chalk); }
+  .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; padding-bottom: 48px; }
+  .step { display: none; gap: 22px; }
+  body.join #join, body.pay #pay, body.done #done { display: grid; }
+  .col { display: grid; gap: 18px; align-content: start; min-width: 0; }
+
+  /* The wall of games: three real clips behind the title, so you see what you're joining. */
+  .wall { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; aspect-ratio: 16 / 10; border-radius: 32px; overflow: hidden; corner-shape: squircle; }
+  .wall > span { position: relative; overflow: hidden; border-radius: 18px; } .wall > span:first-child { grid-row: span 2; }
+  .wall .clip { position: absolute; inset: 0; display: block !important; }
+  .wall .count { position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: 8px 14px; border-radius: 999px; background: var(--felt); color: var(--chalk); font: 600 1rem/1 var(--font-text); text-shadow: none; }
+  .kick { font: 700 .85rem/1 var(--font-text); letter-spacing: .07em; text-transform: uppercase; color: var(--pay-light); }
+  h1 { font: 400 3rem/1.02 var(--font-display); color: var(--chalk); }
+  .lede { font: 400 1.2rem/1.45 var(--font-text); color: var(--sage); max-width: 30em; }
+  .gets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .get { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: 22px; background: var(--felt-raised); corner-shape: squircle; }
+  .get .icon { width: 30px; height: 30px; color: var(--pay-light); }
+  .get b { font: 600 1.1rem/1.2 var(--font-text); color: var(--chalk); }
+  .get small { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+
+  .card { display: grid; gap: 16px; padding: 22px; border-radius: 32px; background: var(--felt-raised); corner-shape: squircle; }
+  .card h2 { font: 400 1.6rem/1.1 var(--font-display); color: var(--chalk); }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .plan { position: relative; min-height: 112px; padding: 16px; border-radius: 24px; display: grid; gap: 6px; align-content: center; text-align: left; background: var(--felt); box-shadow: inset 0 0 0 2px rgb(180 205 194 / .25); corner-shape: squircle; }
+  .plan.on { box-shadow: inset 0 0 0 3px var(--pay-light); }
+  .plan.on::after { content: ""; position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; background: var(--pay-light); box-shadow: inset 0 0 0 6px var(--felt); outline: 2px solid var(--pay-light); }
+  .plan b { font: 600 1.1rem/1 var(--font-text); color: var(--chalk); }
+  .plan .price { font: 400 2.2rem/1 var(--font-display); color: var(--chalk); }
+  .plan small { font: 400 .95rem/1.2 var(--font-text); color: var(--sage); }
+  .main { min-height: 68px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.3rem/1 var(--font-text); }
+  .quiet { min-height: 52px; font: 600 1.1rem/1 var(--font-text); color: var(--pay-light); }
+  .fine { font: 400 .98rem/1.45 var(--font-text); color: var(--sage); }
+  .plan.off { opacity: .5; box-shadow: inset 0 0 0 2px rgb(180 205 194 / .18); cursor: not-allowed; }
+  .plan.off .price { font-size: 1.6rem; }
+  .beta { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 20px; corner-shape: squircle; background: rgb(167 212 228 / .12); box-shadow: inset 0 0 0 2px rgb(167 212 228 / .45); font: 400 .98rem/1.4 var(--font-text); color: var(--sage); }
+  .beta b { color: var(--chalk); font-weight: 600; }
+  .beta i { flex-shrink: 0; color: var(--pay-light); margin-top: 1px; }
+  .fine b { color: var(--chalk); font-weight: 600; }
+
+  /* Pay: our summary on the left, Coinflow's card form (embedded, in our colours) on the right. */
+  .sumrow { display: flex; justify-content: space-between; gap: 12px; font: 600 1.1rem/1.3 var(--font-text); color: var(--chalk); }
+  .sumrow span:first-child { color: var(--sage); font-weight: 400; }
+  .sumrow.total { padding-top: 14px; border-top: 1px solid rgb(180 205 194 / .25); } .sumrow.total span:last-child { font: 400 2rem/1 var(--font-display); }
+  .mini { display: flex; align-items: center; gap: 14px; } .mini .thumb { position: relative; width: 96px; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; flex: none; } .mini .clip { position: absolute; inset: 0; display: block !important; }
+  .mini b { font: 600 1.15rem/1.2 var(--font-text); color: var(--chalk); } .mini small { display: block; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); margin-top: 4px; }
+  .wallet.crypto { grid-column: 1 / -1; }
+  .wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wallet { min-height: 58px; border-radius: 18px; background: var(--chalk); color: var(--felt-deep); font: 600 1.1rem/1 var(--font-text); corner-shape: squircle; }
+  .or { display: flex; align-items: center; gap: 12px; font: 400 .95rem/1 var(--font-text); color: var(--sage); } .or::before, .or::after { content: ""; flex: 1; height: 1px; background: rgb(180 205 194 / .25); }
+  label { display: grid; gap: 8px; font: 600 1rem/1 var(--font-text); color: var(--sage); }
+  .field { min-height: 58px; border-radius: 18px; padding: 0 16px; display: flex; align-items: center; gap: 10px; background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 2px rgb(180 205 194 / .25); font: 400 1.15rem/1 var(--font-text); corner-shape: squircle; }
+  .field.focus { box-shadow: inset 0 0 0 3px var(--pay-light); }
+  .field.empty { color: rgb(180 205 194 / .6); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .by { display: flex; align-items: center; justify-content: center; gap: 8px; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); } .by .icon { width: 18px; height: 18px; }
+
+  #done { justify-items: center; text-align: center; padding-top: 5vh; gap: 18px; }
+  #done .big { width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: var(--pay-light); color: var(--felt); }
+  #done .big .icon { width: 52px; height: 52px; stroke-width: 3; }
+  #done p { font: 400 1.2rem/1.45 var(--font-text); color: var(--sage); max-width: 26em; }
+  #done .main { width: min(420px, 100%); }
+  #done .wall { width: min(560px, 100%); aspect-ratio: 16 / 7; }
+
+  @media (orientation: landscape) {
+    #join, #pay { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  }
+  @media (orientation: portrait) and (min-width: 601px) { .wrap { width: min(680px, 100% - 48px); } }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .wrap { width: calc(100% - 24px); } .step { gap: 16px; } h1 { font-size: 2.2rem; } .lede { font-size: 1.05rem; }
+    .gets { grid-template-columns: 1fr; gap: 8px; } .get { grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 14px; } .get .icon { grid-row: span 2; align-self: center; }
+    .card { padding: 16px; border-radius: 28px; } .plan { min-height: 100px; padding: 12px; } .plan .price { font-size: 1.8rem; }
+    .main { min-height: 62px; font-size: 1.2rem; } .field { min-height: 54px; } 
+    .wall { aspect-ratio: 16 / 11; border-radius: 26px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .wrap { width: calc(100% - 24px); } .step { gap: 12px; } h1 { font-size: 1.9rem; } .lede { font-size: 1rem; }
+    .top { padding: 8px 12px; } .top .round { width: 44px; height: 44px; }
+    .col { gap: 12px; } .gets { gap: 8px; } .get { padding: 10px 12px; gap: 6px; } .get .icon { width: 24px; height: 24px; } .get b { font-size: 1rem; } .get small { display: none; }
+    .wall { aspect-ratio: 16 / 7; } .card { padding: 14px; gap: 10px; border-radius: 26px; }
+    .plan { min-height: 80px; padding: 10px 12px; } .plan .price { font-size: 1.6rem; }
+    .main { min-height: 54px; font-size: 1.1rem; } .field { min-height: 48px; } .wallet { min-height: 50px; } label { gap: 6px; }
+    #done { padding-top: 2vh; gap: 10px; } #done .big { width: 64px; height: 64px; } #done .big .icon { width: 32px; height: 32px; } #done .wall { display: none; }
+  }
+  /* Fable review of Pay and You're in (09:16 UTC 12-05). */
+  .screen :is(.icon, svg) { filter: none !important; } .screen :is(button, span, b, p, h1, h2, a) { text-shadow: none !important; }
+  .head { display: grid; gap: 10px; } @media (orientation: landscape) { #pay .head { grid-column: 1 / -1; } }
+  .safe { display: flex; align-items: center; gap: 8px; font: 600 1rem/1.2 var(--font-text); color: var(--chalk); } .safe .icon { width: 20px; height: 20px; color: var(--pay-light); }
+  .wallet { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.2rem; } .wallet .icon { width: 24px; height: 24px; }
+  .wallet.crypto { min-height: 58px; background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 2px rgb(180 205 194 / .25); }
+  .wallet.crypto b { font: 600 1.1rem/1 var(--font-text); } .wallet.crypto small { font: 400 .9rem/1.2 var(--font-text); color: var(--sage); }
+  .nocharge { font: 400 .98rem/1.4 var(--font-text); color: var(--chalk); text-align: center; text-wrap: balance; }
+  .by { text-align: center; text-wrap: balance; }
+  .beta :is(i, svg, .icon) { width: 22px; height: 22px; min-width: 22px; }
+  #pay .back { justify-self: start; }
+  @media (min-width: 1000px) { .mini .thumb { width: 160px; } }
+  body.done .top .round { visibility: hidden; }
+  #done { min-height: calc(100vh - 124px); align-content: center; padding-top: 0; gap: 16px; }
+  #done .wall { width: min(680px, 100%); aspect-ratio: 16 / 8; }
+  #done .big { width: 104px; height: 104px; border-radius: 30%; margin-top: -68px; z-index: 1; box-shadow: 0 0 0 8px var(--felt); animation: pop .3s ease-out both; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #done .big { animation: none; } }
+  @media (max-width: 600px) and (orientation: portrait) { #done p { max-width: 100%; font-size: 1.05rem; text-wrap: balance; } #done { min-height: calc(100vh - 100px); } }
+  @media (max-height: 500px) and (orientation: landscape) { #done .wall { display: grid; aspect-ratio: 16 / 3.2; width: min(560px, 100%); } #done .big { margin-top: -40px; box-shadow: 0 0 0 6px var(--felt); } #done { min-height: calc(100vh - 80px); } }
+  /* Quarterly added, greyed out like Yearly (owner, 09:17 UTC). */
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 600px) and (orientation: portrait) { .plans { grid-template-columns: 1fr 1fr; } .plan.on { grid-column: 1 / -1; } }
+  @media (max-height: 500px) and (orientation: landscape) { .plans { grid-template-columns: 1fr 1fr; } .plan.on { grid-column: 1 / -1; min-height: 64px; } .plan.off { min-height: 72px; } }
+</style>
+</head>
+<body class="join">
+<main class="screen solidpage" data-state="ready">
+  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="mark">Ruken</span></header>
+  <div class="wrap">
+    <section id="join" class="step">
+      <div class="col">
+        <div class="wall"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="neon"></div></span><span><div class="clip" data-scene="tavern"></div></span></div>
+        <span class="kick">Membership</span>
+        <h1>Join Ruken to play</h1>
+        <p class="lede">Every game here, made by small makers, right in your browser.</p>
+        <div class="gets">
+          <div class="get"><i data-icon="games"></i><b>Every game</b><small>Every game here, and every new one</small></div>
+          <div class="get"><i data-icon="noads"></i><b>No ads</b><small>Not before, during or after</small></div>
+          <div class="get"><i data-icon="devices"></i><b>Phone, tablet and computer</b><small>Pick up where you left off</small></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h2>Pick how you pay</h2>
+          <div class="plans" role="radiogroup" aria-label="Plan">
+            <button class="plan on" role="radio" aria-checked="true"><b>Monthly</b><span class="price">$0</span><small>a month</small></button>
+            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Quarterly</b><span class="price">Later</span><small>When paid plans start</small></button>
+            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small>When paid plans start</small></button>
+          </div>
+          <button class="main solid">Continue</button>
+          <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b> When paid plans start, we'll text you first. You can stop any time.</span></p>
+        </div>
+        <button class="quiet">Not now</button>
+      </div>
+    </section>
+
+    <section id="pay" class="step">
+      <div class="head"><span class="kick">Step 2 of 2</span><h1>Join free</h1></div>
+      <div class="col">
+        <div class="card">
+          <div class="mini"><span class="thumb"><div class="clip" data-scene="mossWide"></div></span><div><b>Ruken membership</b><small>Monthly · stop any time</small></div></div>
+          <div class="sumrow total"><span>Today</span><span>$0.00</span></div>
+        </div>
+        <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b> We'll text you before it ever costs money.</span></p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <p class="safe"><i data-icon="lock"></i>Safe payment by Coinflow</p>
+          <div class="wallets"><button class="wallet"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto">Pay with crypto</button></div>
+          <span class="or">or a card</span>
+          <p class="nocharge">We won't charge this card. We'll text you before it ever costs money.</p>
+          <label>Card number<span class="field focus">4242 4242 4242 4242</span></label>
+          <div class="two">
+            <label>Expires<span class="field empty">MM / YY</span></label>
+            <label>Code on the back<span class="field empty">123</span></label>
+          </div>
+          <label>Name on card<span class="field">Dana Reed</span></label>
+          <button class="main solid">Join free</button>
+          <p class="by">Your card is kept safe by Coinflow, a payment company.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="done" class="step">
+      <div class="wall"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="neon"></div></span><span><div class="clip" data-scene="tavern"></div></span></div>
+      <span class="big"><i data-icon="check"></i></span>
+      <h1>You're in</h1>
+      <p>Every game on Ruken is yours to play.</p>
+      <button class="main solid"><i data-icon="play"></i>Start playing</button>
+    </section>
+  </div>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#join').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>

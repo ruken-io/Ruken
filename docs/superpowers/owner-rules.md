@@ -18,4 +18,71 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 22:45 UTC (card): the organization's login is `ruken-io`.
 - 2026-12-04 22:45 UTC: "use claude for chrome to do all that, I'll do the owner commands when everything is ready for me to paste" (web steps are done in the browser; the owner's commands come once, paste-ready, with no secret prompts).
 - 2026-12-04 22:55 UTC: "Rename the old RukenApp to RukenAppV1 and archive private it" (done the same minute: `ruken-io/RukenAppV1`, private and archived; it is still the read-only source to port from).
+- 2026-12-04 23:06 UTC (card): the feed follows direction A, "Reels, clear glass"; every other player screen follows its look.
+- 2026-12-04 23:09 UTC: "Roll back a bit, phone landscape and computer are ugly, let's fix that first" (the feed's phone landscape and computer layouts are redone before more screens).
+- 2026-12-04 23:17 UTC: "use icons when we can use icons - feed, you, and add submit should be icons" and "on landscape, we should use a horizontal video not portrait" (Feed, You and a new + to add a game are icon-only; sideways layouts show a wide 16:9 clip).
+- 2026-12-04 23:23 UTC: on a computer the feed clip fills the whole screen, like phone landscape.
+- 2026-12-04 23:24 UTC (card): phone portrait feed puts Sound top left and More or less like this under a … button.
+- 2026-12-04 23:26 UTC: the phone portrait … button opens a panel from the bottom with the More or less like this rows, not a small menu.
+- 2026-12-04 23:27 UTC: Share opens a panel like More or less like this, shown over the feed at every size.
+- 2026-12-04 23:27 UTC: rounded buttons and panels get our own custom corner curve, so Ruken does not look like other apps.
+- 2026-12-04 23:31 UTC (card): corners are squircles everywhere (buttons, bars, tiles, panels).
+- 2026-12-04 23:33 UTC: nothing native: our own share panel (More ways included), clip/photo viewer and scrollbars.
+- 2026-12-04 23:34 UTC: panels and sheets use the original Ruken felt green, not near-black.
+- 2026-12-04 23:38 UTC: Play follows Xbox Game Pass: a small edge tab that opens into a sidebar; the tab can be dragged along the edge or to the other side.
+- 2026-12-04 23:42 UTC: Play tab is just the R, short and more see-through; no logo in the sidebar; sidebar carries Game Pass-style options (sound, full screen, touch buttons, start over, report a problem).
+- 2026-12-04 23:52 UTC (card): apply Fable's Play critique but keep the small see-through R tab: compact green card, Keep playing as the one main action, no X or Leave game.
+- 2026-12-05 00:00 UTC: Play card drops Touch buttons, Like, Save and Share; add Reviews.
+- 2026-12-05 00:02 UTC: the clips screen is called "feed". Play card goes to the Game page; there is a game page with everything a Steam page has, plus itch.io-style maker customization.
+- 2026-12-05 00:03 UTC: tapping the clip in the feed (not Play) opens the game page.
+- 2026-12-05 00:05 UTC: at build time, anime.js micro-animations and page transitions everywhere; native-app feel with gamepad support.
+- 2026-12-05 00:07 UTC: buttons must never overlap content (More ways panel fixed).
+- 2026-12-05 00:08 UTC: password hint reads "At least 8 characters".
+- 2026-12-05 00:10 UTC: add wishlist and bring playtesting back into the first release; design and build the payment flow, with the membership priced at $0.
+- 2026-12-05 00:11 UTC: wishlist, playtests and membership follow what Ruken V1 did.
+- 2026-12-05 00:12 UTC (card): Play card Reviews is a glance with Keep playing pinned; sorting, votes and bars only on the game page.
+- 2026-12-05 00:13 UTC: no gold in the UI; use the palette's light blue (gold in a game's own art is fine).
+- 2026-12-05 00:14 UTC: on a solid panel or page the main button is solid blue, not glass; glass only over a clip or game.
+- 2026-12-05 00:15 UTC: that button keeps the same squircle curvature as every other main button.
+- 2026-12-05 00:18 UTC: squircle corners everywhere.
+- 2026-12-05 00:20 UTC: Play card: maker under the game name, a game-page-sized gap after; "Back to game page".
+- 2026-12-05 00:33 UTC: release date on the game page, not "when Ruken opens"; feed shows only Wishlist; playtesting on the game page only, as V1.
+- 2026-12-05 00:34 UTC: Ruken needs a loading screen.
+- 2026-12-05 00:36 UTC: game page is a bento grid; badges are achievements.
+- 2026-12-05 00:37 UTC: keep the screens page organized and easy to navigate (sections).
+- 2026-12-05 00:44 UTC: no weird (old-style) numbers anywhere: digits use the plain text font. More breathing room; scrolling is fine; phone portrait must not be cramped.
+- 2026-12-05 00:58 UTC: Play card felt off; reworked from a Fable critique (grouped, no rings, one left edge).
+- 2026-12-05 01:02 UTC: no drop shadow on the Play card (and its Reviews view).
+- 2026-12-05 01:07 UTC: no shadow on icons or words that sit on a solid panel, card or page.
+- 2026-12-05 01:08 UTC: the drop shadow under the Play card itself stays (overrides 01:02 for the card).
+- 2026-12-05 07:16 UTC: the feed shows when a game can be playtested.
+- 2026-12-05 07:16 UTC: a game page that the maker has not changed uses Ruken's default palette.
+- 2026-12-05 07:16 UTC: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
+- 2026-12-05 07:16 UTC: palettes are made only from combinations in A Dictionary of Color Combinations Vol. 1 (Sanzo Wada).
+- 2026-12-05 07:16 UTC: draw the full views of Write a review, All reviews, All talks and All achievements; Fable reviews the changes.
 - 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same body, draft and open-limit checks as `gh pr create`.
+- 2026-12-05 07:34 UTC: the feed playtest sign is just the gamepad icon as a badge next to the game name ("they'll figure it out").
+- 2026-12-05 07:38 UTC: show the thread for a talk (one talk opened: first post, replies, reply box).
+- 2026-12-05 07:40 UTC: on the game page the unmute button is uniquely a solid colour tuned to the game's palette, and the subpages (Write a review, All reviews, All talks, All achievements, one talk) take the game's palette too.
+- 2026-12-05 07:42 UTC: how replies to talk comments look is unclear; make it clear. Reporting is missing throughout the app; add it.
+- 2026-12-05 07:47 UTC: the game page's thumbnails make clear which are screenshots and which are videos.
+- 2026-12-05 07:47 UTC: the game page needs a store (games have DLC and subscriptions).
+- 2026-12-05 07:47 UTC: bring back the V1 plan and build everything it said it would; V1's problem was not mocking up first.
+- 2026-12-05 07:47 UTC: split the screens page by topic; each topic is its own mockup page.
+- 2026-12-05 08:42 UTC (card): a game's subscription is a season pass bought once that never renews, as in V1 (not a monthly club).
+- 2026-12-05 08:55 UTC: no refunds for extras or season passes; refunds only for the app itself (Ruken membership).
+- 2026-12-05 09:05 UTC: redo Join Ruken in our palette; players pay through Coinflow (its checkout inside our page, like Stripe), not our own card form.
+- 2026-12-05 09:12 UTC: Yearly greyed out until paid plans are on; say membership is free only during the public beta; "Phone, tablet and computer"; no made-up game counts.
+- 2026-12-05 09:14 UTC: keep Coinflow's crypto options; Pay shows Pay with crypto beside Apple Pay and Google Pay.
+- 2026-12-05 09:17 UTC: add Quarterly to the membership plans, greyed out like Yearly until paid plans start.
+- 2026-12-05 09:25 UTC: the crypto button needs no "Digital money, like Bitcoin" line; it just says Pay with crypto.
+- 2026-12-05 09:29 UTC: no "Video 1 of 2" label on the game page clip.
+- 2026-12-05 09:30 UTC: game page pictures and videos are a scrolling carousel; no empty space under them.
+- 2026-12-05 09:32 UTC: Like and Save are for the feed, not the game page.
+- 2026-12-05 09:33 UTC: Repost can go on the game page; a game reposted without a feed clip needs its own plain repost card.
+- 2026-12-05 09:44 UTC: the floating reposted-game card was awful; a reposted game looks like any feed clip (its own trailer) with a small "reposted" line.
+- 2026-12-05 09:45 UTC: reposts and likes from people you follow show like Instagram Reels: a bubble in the upper right with their face and a repost or heart badge.
+- 2026-12-05 09:48 UTC: the repost/like bubble has no words (not everything needs a caption); it floats between the video and the buttons.
+- 2026-12-05 09:52-09:53 UTC: the repost/like bubble sits out in the clip, behind and away from the buttons (never over the UI), on the left side.
+- 2026-12-05 09:55 UTC: every feed action is drawn end to end (what each tap leads to, tapped, empty, signed-out, loading and failed states), not only the resting screen.
+- 2026-12-05 09:58 UTC: a Fable design pass on the whole feed once its states are drawn.

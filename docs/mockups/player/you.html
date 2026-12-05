@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* The You page follows an Instagram profile: picture and name on top, a row of tabs over a three-across grid
+     of games (Saved, Liked, Reposts, Sent), then the account in one glass list. Makers also get My games.
+     #one keeps it all on one page (the spec); #split puts Games and Account on two tabs at the top. */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: radial-gradient(ellipse at 50% 0%, var(--felt-raised), var(--felt-deep) 70%); }
+  .col { width: min(640px, 100% - 32px); margin: 0 auto; padding: 32px 0 140px; display: flex; flex-direction: column; gap: 18px; }
+  .head { display: flex; align-items: center; gap: 18px; }
+  .pic { width: 96px; height: 96px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #ffb37a, #e8455f); box-shadow: 0 0 0 3px rgb(255 255 255 / .9); }
+  h1 { font: 400 2.2rem/1.05 var(--font-display); }
+  .sub { color: var(--sage); font: 400 1.05rem/1.3 var(--font-text); margin-top: 4px; }
+  .mygames { min-height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.15rem/1 var(--font-text); }
+  .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px; border-radius: 20px; }
+  .seg button { min-height: 50px; border-radius: 15px; font: 600 1.05rem/1 var(--font-text); }
+  .seg .on { background: rgb(255 255 255 / .92); color: var(--felt-deep); text-shadow: none; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .t { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .16); }
+  .t .clip { position: absolute; inset: 0; }
+  .t span { position: absolute; left: 8px; right: 8px; bottom: 8px; font: 600 .95rem/1.15 var(--font-text); text-shadow: var(--glass-ink); }
+  h2 { font: 400 1.6rem/1 var(--font-display); margin-top: 10px; }
+  .list { border-radius: 22px; padding: 6px; display: flex; flex-direction: column; }
+  .row { min-height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-radius: 16px; text-align: left; font: 400 1.1rem/1.2 var(--font-text); }
+  .row + .row { border-top: 1px solid rgb(255 255 255 / .1); border-radius: 0; }
+  .row b { font-weight: 600; flex: 1; }
+  .row .val { color: var(--sage); }
+  .row .chev { opacity: .7; }
+  .out { min-height: 60px; border-radius: 18px; font: 600 1.15rem/1 var(--font-text); }
+  .del { min-height: 52px; color: #ff9aa8; font: 600 1.05rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+  .acct { display: flex; flex-direction: column; gap: 12px; }
+  .top2 { display: none; }
+  body.split .top2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 20px; }
+  body.split .top2 button { min-height: 52px; border-radius: 15px; font: 600 1.1rem/1 var(--font-text); }
+  body.split .top2 .on { background: rgb(255 255 255 / .92); color: var(--felt-deep); text-shadow: none; }
+  body.split .acct { display: none; }
+  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 26px; z-index: 2; }
+  .nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 88px; min-height: 64px; border-radius: 20px; font: 600 1.125rem/1 var(--font-text); }
+  .nav .on { background: rgb(255 255 255 / 0.18); }
+  .side { display: none; }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .col { padding-top: 20px; gap: 14px; }
+    .pic { width: 72px; height: 72px; }
+    h1 { font-size: 1.7rem; }
+    .seg button { font-size: .9rem; min-height: 46px; }
+    .grid { gap: 6px; }
+    .t span { font-size: .8rem; }
+    .row { min-height: 58px; font-size: 1rem; }
+    .nav { bottom: 12px; }
+    .nav button { min-width: 72px; min-height: 52px; }
+  }
+  /* Phone landscape: who and the account on the left, the games on the right. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .col { width: calc(100% - 32px); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px 20px; align-items: start; padding: 64px 0 24px; }
+    .col > * { grid-column: 2; }
+    .head, .mygames, .acct { grid-column: 1; }
+    .head { grid-row: 1; } .mygames { grid-row: 2; }
+    .acct { grid-row: 3 / span 6; display: flex; flex-direction: column; gap: 10px; }
+    .seg { grid-row: 1; } .grid { grid-row: 2 / span 6; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pic { width: 60px; height: 60px; }
+    h1 { font-size: 1.5rem; }
+    .sub { font-size: .9rem; }
+    .row { min-height: 50px; font-size: .95rem; }
+    h2 { display: none; }
+    .nav { left: 12px; top: 10px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; }
+    .nav button { min-width: 52px; min-height: 44px; padding: 0 6px; border-radius: 14px; }
+    .nav .icon { width: 24px; height: 24px; }
+  }
+  /* Computer: the feed's menu on the left; who on top; games and account side by side. */
+  @media (min-width: 1100px) and (min-height: 600px) {
+    .nav { display: none; }
+    .side { display: flex; position: fixed; top: 24px; left: 24px; width: 80px; flex-direction: column; align-items: center; gap: 10px; z-index: 2; }
+    .side .wordmark { padding: 8px 0 26px; font-size: 2.4rem; }
+    .side button { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border-radius: 18px; font: 600 1.2rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+    .side .on { background: var(--glass-bg); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); }
+    .col { width: 1000px; margin-left: max(150px, 50% - 460px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px 32px; align-items: start; padding-top: 40px; }
+    .col > * { grid-column: 1; }
+    .head { grid-column: 1 / -1; }
+    .mygames { grid-column: 2; grid-row: 2; }
+    .acct { grid-column: 2; grid-row: 3 / span 4; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    h2 { margin-top: 0; }
+  }
+  @media (orientation: landscape) { .t { aspect-ratio: 16 / 9; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+</style>
+</head>
+<body class="one">
+<main class="screen solidpage" data-state="ready">
+  <div class="col">
+    <div class="head">
+      <span class="pic" role="img" aria-label="Your picture"></span>
+      <div><h1>Sam Rivera</h1><p class="sub">@samr · makes games too</p></div>
+    </div>
+    <nav class="top2 glass" aria-label="You"><button class="on">Games</button><button>Account</button></nav>
+    <button class="mygames glass"><i data-icon="play"></i>My games</button>
+    <nav class="seg glass" aria-label="Your games">
+      <button class="on">Saved</button><button>Liked</button><button>Reposts</button><button>Sent</button>
+    </nav>
+    <div class="grid">
+      <a class="t"><div class="clip tall" data-scene="moss"></div><div class="clip wide" data-scene="mossWide"></div><span>Moss Runner</span></a>
+      <a class="t"><div class="clip" data-scene="neon"></div><span>Neon Drift</span></a>
+      <a class="t"><div class="clip" data-scene="tavern"></div><span>Tiny Tavern</span></a>
+      <a class="t"><div class="clip" data-scene="neon"></div><span>Night Lap</span></a>
+      <a class="t"><div class="clip" data-scene="tavern"></div><span>Frog Inn</span></a>
+      <a class="t"><div class="clip tall" data-scene="moss"></div><div class="clip wide" data-scene="mossWide"></div><span>Coin Hill</span></a>
+    </div>
+    <section class="acct">
+      <h2>Account</h2>
+      <div class="list glass">
+        <button class="row"><b>Name</b><span class="val">Sam Rivera</span><i data-icon="next" class="chev"></i></button>
+        <button class="row"><b>Phone</b><span class="val">•••• 0142</span><i data-icon="next" class="chev"></i></button>
+        <button class="row"><b>Password</b><span class="val">Change</span><i data-icon="next" class="chev"></i></button>
+        <button class="row"><b>Computers</b><span class="val">2 signed in</span><i data-icon="next" class="chev"></i></button>
+      </div>
+      <button class="out glass">Sign out</button>
+      <button class="del">Delete my account</button>
+    </section>
+  </div>
+  <nav class="side" aria-label="Main">
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="on" aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+  <nav class="nav glass" aria-label="Main">
+    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="on" aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#one').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>
