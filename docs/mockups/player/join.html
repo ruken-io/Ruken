@@ -103,7 +103,7 @@
   .head { display: grid; gap: 10px; } @media (orientation: landscape) { #pay .head { grid-column: 1 / -1; } }
   .safe { display: flex; align-items: center; gap: 8px; font: 600 1rem/1.2 var(--font-text); color: var(--chalk); } .safe .icon { width: 20px; height: 20px; color: var(--pay-light); }
   .wallet { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.2rem; } .wallet .icon { width: 24px; height: 24px; }
-  .wallet.crypto { display: grid; gap: 4px; align-content: center; min-height: 64px; background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 2px rgb(180 205 194 / .25); }
+  .wallet.crypto { min-height: 58px; background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 2px rgb(180 205 194 / .25); }
   .wallet.crypto b { font: 600 1.1rem/1 var(--font-text); } .wallet.crypto small { font: 400 .9rem/1.2 var(--font-text); color: var(--sage); }
   .nocharge { font: 400 .98rem/1.4 var(--font-text); color: var(--chalk); text-align: center; text-wrap: balance; }
   .by { text-align: center; text-wrap: balance; }
@@ -167,7 +167,7 @@
       <div class="col">
         <div class="card">
           <p class="safe"><i data-icon="lock"></i>Safe payment by Coinflow</p>
-          <div class="wallets"><button class="wallet"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto"><b>Pay with crypto</b><small>Digital money, like Bitcoin</small></button></div>
+          <div class="wallets"><button class="wallet"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto">Pay with crypto</button></div>
           <span class="or">or a card</span>
           <p class="nocharge">We won't charge this card. We'll text you before it ever costs money.</p>
           <label>Card number<span class="field focus">4242 4242 4242 4242</span></label>
