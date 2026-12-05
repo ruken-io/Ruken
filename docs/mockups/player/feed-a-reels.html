@@ -472,7 +472,7 @@
   body.sending #share :is(.two button) { opacity: .55; }
   .faces { gap: 12px; } .face { min-width: 72px; }
   .face.all span:first-child { display: grid; place-items: center; background: var(--felt-raised); box-shadow: none; }
-  body.nofriends #share :is(.faces, .send, .fr) { display: none; } body.nofriends #share .nf { display: block !important; }
+  body.nofriends #share :is(.faces, .send, .sh0) { display: none; } body.nofriends #share .nf { display: block !important; }
   body.nofriends #share .cp { background: var(--pay) !important; color: #fff; }
   @media (max-width: 600px) and (orientation: portrait) { .faces { gap: 12px; } #share .face:is(.f4, .f5) { display: none; } }
   body.friends .dim { display: block; position: absolute; inset: 0; z-index: 5; background: rgb(0 0 0 / .45); } body.friends #friends { display: flex; }
@@ -532,6 +532,126 @@
   .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; background: transparent no-repeat center / contain; }
   .pk-abc { display: flex; flex-direction: column; gap: 6px; } .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
   body.searchstart.keys #search .s0 { display: none; }
+
+  /* Consistency pass (owner 23:08 UTC 12-05: "how we do things one place is how we do it another place"). */
+  /* One card shell: Report, Sign in first and Thanks take the Share card's numbers (Getting in's rule). */
+  .rdim { background: rgb(0 0 0 / .45); }
+  .rpanel { box-shadow: none; }
+  @media (orientation: landscape), (min-width: 700px) and (min-height: 1000px) { .rpanel { width: min(560px, 100% - 32px); border-radius: 44px; max-height: calc(100vh - 24px); } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .rpanel { width: min(600px, 100% - 64px); } }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel { gap: 10px; } .rpanel .x { width: 44px; height: 44px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel { border-radius: 44px; padding: 14px 22px; gap: 6px; } }
+  .rpanel h2, .fail h2, .empty h2, #search .msg h2 { font: 400 2rem/1.1 var(--font-display); text-wrap: balance; }
+  .rpanel .pbody p, .rpanel .q, .otherbox > span:first-child, .fail p, .fail .pbody p, .empty p, #search .msg p { font: 400 1.1rem/1.45 var(--font-text); color: #e9f2ee; }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel h2, .fail h2, .empty h2, #search .msg h2 { font-size: 1.6rem; } .rpanel .pbody p, .rpanel .q, .otherbox > span:first-child, .fail p, .fail .pbody p, .empty p, #search .msg p { font-size: 1rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel h2, .fail h2, .empty h2, #search .msg h2 { font-size: 1.4rem; } .rpanel .pbody p, .rpanel .q, .otherbox > span:first-child, .fail p, .fail .pbody p, .empty p, #search .msg p { font-size: .95rem; } }
+  /* One main button and one second button, at every size. */
+  .rpanel .go, #share .send, #friends .send, .fail .play, .empty .solid, #search .s4 .solid, body:is(.nofriends, .shareout) #share .cp { min-height: 68px; border-radius: 30px; font: 600 1.35rem/1 var(--font-text); color: #fff; }
+  #share .two button, #share .signrow, .fail .nx, .empty .alt2, #ask .alt2 { min-height: 60px; border-radius: 30px; font: 600 1.15rem/1 var(--font-text); }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel .go, #share .send, #friends .send, .fail .play, .empty .solid, #search .s4 .solid, body:is(.nofriends, .shareout) #share .cp { min-height: 60px; font-size: 1.2rem; } #share .two button, #share .signrow, .fail .nx, .empty .alt2, #ask .alt2 { min-height: 60px; font-size: 1.05rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .go, #share .send, #friends .send, .fail .play, .empty .solid, #search .s4 .solid, body:is(.nofriends, .shareout) #share .cp { min-height: 52px; font-size: 1.1rem; } #share .two button, #share .signrow, .fail .nx, .empty .alt2, #ask .alt2 { min-height: 48px; font-size: 1rem; } }
+  .send { display: flex; align-items: center; justify-content: center; }
+  .signrow { background: var(--felt-raised) !important; color: var(--chalk); }
+  body:is(.nofriends, .shareout) #share .two { grid-template-columns: 1fr; }
+  /* One done green (Getting in's) for Sent, Copied and the Thanks tick. */
+  body.sent #share .send, body.copied #share .cp.glass, body.copied #share .cp { background: #1f6b4f !important; color: #fff; box-shadow: none !important; }
+  body.sent .face.on span:first-child, body.multi.sent .face.m span:first-child, body.multi.sent .face.on span:first-child { box-shadow: 0 0 0 4px #1f6b4f; }
+  body.sent .face.on::after, body.multi.sent .face.m::after, body.multi.sent .face.on::after { background-color: #1f6b4f; }
+  /* Share: Ava counts in "Send to 3 friends"; faces are whole squircles from the card's left edge, never squashed. */
+  body.multi .face.on::after { display: block; }
+  body.multi:not(.sent) .face.on span:first-child { box-shadow: 0 0 0 4px var(--pay-light); }
+  .faces { padding: 6px; margin: -6px; flex: none; } .face span:first-child { flex: none; } .face.all { white-space: nowrap; }
+  @media (max-width: 600px) and (orientation: portrait) { .face { min-width: 54px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .face { min-width: 48px; } }
+  body.sending #share .faces { opacity: .6; } body.sending #share :is(.two button, .linkish) { opacity: .55; }
+  /* All friends: nobody ticked until a friend is picked; faces are squircles with the same edge as Share. */
+  .fr .av { corner-shape: squircle; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+  body:not(.picked) #friends .fr.on { color: inherit; } body:not(.picked) #friends .fr.on .icon { display: none; }
+  body.friends:not(.picked) #friends .send .s9 { display: inline; } body.friends:not(.picked) #friends .send { background: #0b4a72 !important; color: rgb(255 255 255 / .82); }
+  /* One white field for typing (Getting in's). */
+  .fsrch, .otherbox .field { min-height: 60px; padding: 0 18px; border-radius: 16px; font: 400 1.2rem/1 var(--font-text); }
+  @media (max-width: 600px) and (orientation: portrait) { .fsrch, .otherbox .field { min-height: 54px; font-size: 1.05rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .fsrch, .otherbox .field { min-height: 44px; font-size: 1rem; } }
+  .otherbox { gap: 8px; }
+  /* The gamepad ring: one ring (3px, 2px out), whole, round on what it is on; Play keeps its glass edge. */
+  .panel .pbody, .rpanel .pbody { margin: -6px; padding: 6px; }
+  body.pad :is(.face, .app).pf { outline: none !important; }
+  body.pad :is(.face, .app).pf > span:first-child { outline: 3px solid #fff; outline-offset: 2px; }
+  body.pad #friends .fr.pf { transform: none; box-shadow: none !important; outline: 3px solid #fff !important; outline-offset: -3px; border-radius: 14px; }
+  body.pad :is(.who, .fail) .play { box-shadow: var(--glass-edge) !important; }
+  body.pad .empty .pf { outline-offset: 2px; }
+  .padkeys button.on { outline-offset: 2px; }
+  body.keys .padkeys { box-shadow: none; }
+  /* First open with a gamepad: the stick is drawn, one ring only, clear of the maker row. */
+  .hint kbd.dp { padding: 0; border-radius: 0; color: transparent; font-size: 0; background: transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M12%202.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.22%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M12%202.5h8V12h-8zM12%2020h8v9.5h-8z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M16%205.5l2.6%203.6h-5.2zM16%2026.5l2.6-3.6h-5.2z%22%20fill%3D%22%230b2421%22/%3E%3C/svg%3E") no-repeat center / contain; }
+  body.hints.pad :is(.top .snd, .rail .sound .round) { box-shadow: var(--glass-edge); }
+  @media (max-width: 600px) and (orientation: portrait) { body.pad.hints .hint { top: 40%; } }
+  .padbar kbd.dp.h { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z' fill='%23fff' fill-opacity='.22' stroke='%23fff' stroke-opacity='.5' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M2.5 12H12v8H2.5zM20 12h9.5v8H20z' fill='%23fff'/%3E%3Cpath d='M5.5 16l3.6-2.6v5.2zM26.5 16l-3.6-2.6v5.2z' fill='%230b2421'/%3E%3C/svg%3E"); }
+  /* Things that float under the top bar: one look and one place; the hints step down under a note. */
+  body.pad .padbar.fpad { background: var(--felt); border-radius: 26px; box-shadow: none; }
+  @media (min-width: 601px) and (min-height: 501px) { body.pad .padbar.fpad { top: 112px; } body.pad:is(.nosave, .removed, .unfollowed) .padbar.fpad { top: 188px; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.pad:is(.nosave, .removed, .unfollowed) .padbar.fpad { top: 160px; } .toast { white-space: normal; width: max-content; } .toast button { flex: none; } }
+  @media (max-height: 500px) and (orientation: landscape) { .toast, body.pad .padbar.fpad { top: 68px; } body.pad:is(.nosave, .removed, .unfollowed) .padbar.fpad { top: 138px; } }
+  /* After a tap: every round button stays glass and its icon changes; a failed save puts all four back. */
+  body.tapped:not(.nosave) .rail [aria-label="Repost"] { background: var(--glass-bg); color: var(--pay-light); }
+  body.nosave .follow .f0 { display: inline !important; } body.nosave .follow .f1 { display: none !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .rail .count { margin-top: 4px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rail .item { gap: 6px; } }
+  .ptchip { margin-block: -4px; }
+  /* The top bar and the bottom row share their side edges. */
+  @media (max-width: 600px) and (orientation: portrait) { .who { left: 12px; } .rail { right: 12px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .who { left: 12px; } .rail { right: 12px; } }
+  @media (min-width: 601px) and (min-height: 501px) { .rail { right: 32px; } }
+  @media (min-width: 1100px) and (min-height: 600px) { .who { left: 24px; } .rail, .updown { right: 24px; } }
+  /* Your turn: Remove joins at the far end, so the other buttons stay put; the card row is for an upright phone only. */
+  .rail .rm { order: -1; }
+  body.yourturn #taste .rmrow { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { body.yourturn #taste .rmrow { display: flex; } #taste .trow button { min-width: 80px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .trow { min-height: 46px; } #taste .pbody { gap: 0; } .rptrow { min-height: 44px; } }
+  /* Settings: an answer not picked keeps the normal look; links are pale blue as everywhere. */
+  body.less #taste .trow:first-child .lot.on { background: var(--felt-raised) !important; }
+  .rptrow { color: var(--pay-light); }
+  /* Titles sit left on every card. */
+  :is(#ways, #qr, .fail) .ptop h2 { justify-content: flex-start; text-align: left; }
+  /* The clip that won't play: the card rule (44px corners, left words), under the top bar, clear of the maker row. */
+  .fail { border-radius: 44px; text-align: left; align-items: stretch; }
+  @media (max-width: 600px) and (orientation: portrait) { body.failed .fail, body.pad.failed .fail { top: 72px; transform: translateX(-50%); padding: 16px 22px; } body.failed .fail .ptop h2 { min-height: 0; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.failed .fail, body.pad.failed .fail { top: 68px; left: calc(50% + 24px); transform: translateX(-50%); padding: 14px 22px; } }
+  @media (min-width: 601px) and (min-height: 501px) { body.failed .who .caption { display: block; visibility: hidden; } }
+  /* Thanks for telling us: a done card, the green tick in the top row, words on the left, close on the right. */
+  #reported, #reported .pbody { align-items: stretch !important; text-align: left !important; }
+  #reported .ptop h2 { justify-content: flex-start; text-align: left; }
+  #reported .ptop .big { grid-column: 1; width: 52px; height: 52px; margin-right: 12px; border-radius: 50%; display: grid; place-items: center; background: #1f6b4f; color: #fff; }
+  #reported .ptop .big .icon { width: 60%; height: 60%; }
+  @media (max-width: 600px) and (orientation: portrait) { #reported .ptop .big { width: 44px; height: 44px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #reported .ptop .big { width: 44px; height: 44px; } }
+  /* Report: the picked reason is marked like every list (pale blue words, a tick at the end); busy fades the rest. */
+  .rpanel .why button::before { display: none; }
+  .rpanel .why button.on, body.other #report .why .oth { outline: none; color: var(--pay-light); }
+  .rpanel .why button.on::after, body.other #report .why .oth::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  body:is(.none, .other) #report .why .k { color: var(--chalk); } body:is(.none, .other) #report .why .k::after { display: none; }
+  body.sending #report :is(.why, .otherbox .field, .also) { opacity: .6; }
+  .rpanel .also small { font-size: .95rem; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .what, #report .also small { display: none; } #report .why button, #report .also { min-height: 44px; } #report .otherbox { gap: 4px; } }
+  /* Empty pages and Search messages: one size; the picture keeps its place; no shadows on a solid page. */
+  .empty { justify-content: flex-start; padding-top: 24vh; }
+  @media (max-height: 500px) and (orientation: landscape) { .empty { padding-top: 70px; } }
+  .empty .e, #search .msg { gap: 16px; }
+  #search .msg .big { width: 96px; height: 96px; } #search .msg .big .icon { width: 48px; height: 48px; }
+  @media (max-height: 500px) and (orientation: landscape) { .empty .e, #search .msg { gap: 10px; } #search .msg .big { width: 64px; height: 64px; } #search .msg .big .icon { width: 32px; height: 32px; } }
+  .empty .e button { min-width: 260px; } .empty .alt2 { margin-top: -6px; background: var(--felt-raised); }
+  #search .s4 .solid { margin-top: 8px; padding: 0 40px; }
+  body:is(.followedempty, .yourturnempty, .end, .followedout, .yourturnout) .tab { text-shadow: none !important; }
+  body:is(.followedout, .yourturnout) .icon { filter: none !important; }
+  /* Search: the feed's edges and round buttons; headings in sentence case; hints whole and in sight. */
+  #search .padbar kbd.s { display: inline-grid; }
+  #search h3 { text-transform: none; letter-spacing: 0; font: 600 1.05rem/1 var(--font-text); }
+  #search :is(.bk, .clr, .mk .avatar) { corner-shape: squircle; }
+  #search .bk { width: 64px; height: 64px; }
+  #search .mk .mkl > span { min-width: 0; } #search .mk b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 600px) and (orientation: portrait) { #search { padding: 14px 12px; } #search .bk { width: 48px; height: 48px; } #search .mk .fw { padding: 0 14px; } body.pad #search .s1 .padbar.inl { position: sticky; bottom: 0; }
+    .pk-hints { gap: 6px 8px; font-size: .78rem; } .pk-hints kbd { width: 24px !important; min-width: 24px !important; height: 24px !important; } .padkeys > * { max-width: 100%; min-width: 0; } }
+  @media (max-height: 500px) and (orientation: landscape) { #search { padding: 10px 12px; } #search .bk { width: 48px; height: 48px; } #search .box { min-height: 52px; } #search .games { align-items: start; } #search .s1 > .padbar { grid-column: 1 / -1; justify-self: center; } }
 </style>
 </head>
 <body>
@@ -545,7 +665,7 @@
   <div class="social" aria-hidden="true"><span class="face"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><span class="badge rp"><i data-icon="repost"></i></span><span class="badge lk"><i data-icon="heart"></i></span><span class="badge sd"><i data-icon="share"></i></span></span></div>
 
   <div class="wait" role="status" aria-label="Loading the clip"></div>
-  <div class="fail glass-heavy" role="alert"><div class="ptop"><h2>This clip won't play</h2></div><div class="pbody"><p>It may be your connection. Try again, or go to the next one.</p></div><div class="pbot"><button class="play pf"><i data-icon="restart"></i>Try again</button><button class="nx glass">Next clip</button></div></div>
+  <div class="fail glass-heavy" role="alert"><div class="ptop"><h2>This clip won't play</h2></div><div class="pbody"><p>Check your Wi-Fi or data, then try again, or go to the next game.</p></div><div class="pbot"><button class="play pf"><i data-icon="restart"></i>Try again</button><button class="nx glass">Next game</button></div></div>
 
   <section class="who">
     <div class="row">
@@ -560,10 +680,10 @@
   </section>
   </div>
 
-  <div class="toast" role="status"><span class="t1">That didn't save. Try again.</span><span class="t2">Removed from Your turn</span><span class="t3">You stopped following Pixel Fern</span><button class="tu">Undo</button><button class="tr">Try again</button></div>
+  <div class="toast" role="status"><span class="t1">That didn't save</span><span class="t2">Removed from Your turn</span><span class="t3">Stopped following Pixel Fern</span><button class="tu">Undo</button><button class="tr">Try again</button></div>
   <div class="hint glass-heavy" role="status"><span class="up"><i data-icon="up" class="hph"></i><i data-icon="down" class="hpc"></i><kbd class="dp hpd"></kbd></span><b><span class="hph">Swipe up for the next game</span><span class="hpc">Scroll down for the next game</span><span class="hpd">Push the stick down for the next game</span></b><span class="s"><i data-icon="muted"></i><span class="hph">Tap here for sound</span><span class="hpc">Click here for sound</span></span></div>
 
-  <div class="padbar fpad" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd><span class="hp0">Play</span><span class="hp1">Wishlist</span><span class="hp2">Choose</span></span><span><kbd class="fb n" title="Top button"></kbd>Game page</span><span><kbd class="dp" title="Stick or arrows">↕</kbd>Up, down: next game</span><span><kbd class="dp" title="Stick or arrows"></kbd>Sideways: buttons</span><span><kbd class="sh l" title="Left shoulder button"></kbd><kbd class="sh r" title="Right shoulder button"></kbd>Tabs</span></div>
+  <div class="padbar fpad" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd><span class="hp0">Play</span><span class="hp1">Wishlist</span><span class="hp2">Choose</span></span><span><kbd class="fb n" title="Top button"></kbd>Game page</span><span><kbd class="dp" title="Stick or arrows">↕</kbd>Up, down: next game</span><span><kbd class="dp h" title="Stick or arrows"></kbd>Sideways: buttons</span><span><kbd class="sh l" title="Left shoulder button"></kbd><kbd class="sh r" title="Right shoulder button"></kbd>Tabs</span></div>
   <header class="top">
     <span class="wordmark">Ruken</span>
     <button class="round glass snd" aria-label="Turn sound on"><i data-icon="muted" class="moff"></i><i data-icon="sound" class="mon"></i></button>
@@ -610,7 +730,7 @@
   <section id="share" class="panel glass-heavy" role="dialog" aria-labelledby="sh">
     <header class="ptop"><h2 id="sh">Share Moss Runner</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
     <div class="pbody">
-    <p class="o0 fr">Pick one friend or more. They'll see it in Your turn.</p><p class="nf alt">No friends yet. Friends are people you follow who follow you back.</p><p class="o1 alt">Copy the link, or send it with another app.</p>
+    <p class="o0 sh0">Pick one friend or more. They'll see it in Your turn.</p><p class="nf alt">No friends yet. Friends are people you follow who follow you back.</p><p class="o1 alt">Copy the link, or send it with another app.</p>
     <div class="faces">
       <button class="face on pf"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</button>
       <button class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</button>
@@ -621,14 +741,14 @@
     </div>
     </div>
     <footer class="pbot">
-    <button class="send solid"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span><span class="s5"><span class="spin"></span>Sending</span><span class="s1 alt"><i data-icon="check"></i>Sent to Ava</span><span class="s2 alt">Send to 3 friends</span><span class="s3 alt"><i data-icon="check"></i>Sent to 3 friends</span></button>
     <p class="sbad sf">That didn't send. Check your Wi-Fi or data, then try again.</p>
-    <button class="linkish undo">Undo</button>
+    <button class="send solid"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span><span class="s5"><span class="spin"></span>Sending</span><span class="s1 alt"><i data-icon="check"></i>Sent to Ava</span><span class="s2 alt">Send to 3 friends</span><span class="s3 alt"><i data-icon="check"></i>Sent to 3 friends</span></button>
     <div class="two">
       <button class="glass cp"><span class="c0"><i data-icon="link"></i>Copy link</span><span class="c1 alt"><i data-icon="check"></i>Copied</span></button>
       <button class="glass"><i data-icon="more"></i>More ways</button>
     </div>
     <button class="signrow o1 alt">Sign in to send it to friends</button>
+    <button class="linkish undo">Undo</button>
     </footer>
   </section>
   <section id="friends" class="panel glass-heavy" role="dialog" aria-labelledby="frh">
@@ -645,7 +765,7 @@
         <button class="fr"><span class="av" style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</button>
       </div>
     </div>
-    <footer class="pbot"><button class="send solid">Send to Ava</button></footer>
+    <footer class="pbot"><button class="send solid"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span></button></footer>
   </section>
   <section id="qr" class="panel glass-heavy" role="dialog" aria-labelledby="qrh">
     <header class="ptop"><button class="back" aria-label="Back to More ways"><i data-icon="back"></i></button><h2 id="qrh">QR code</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
@@ -707,12 +827,13 @@
     <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span>by Pixel Fern</span></div>
     <p class="q">What's wrong with it?</p>
     <div class="why"><button>It doesn't work</button><button class="on k pf">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button class="oth">Something else</button></div>
+    <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my address</span></label>
     </div>
-    <footer class="pbot"><label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my address</span></label><div class="also"><span>Stop showing me this game<small>It won't come up in your feed again.</small></span><i class="sw"></i></div><p class="sbad rf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g1"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span></button></footer>
+    <footer class="pbot"><div class="also"><span>Stop showing me this game<small>It won't come up in your feed again.</small></span><i class="sw"></i></div><p class="sbad rf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g1"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span></button></footer>
   </section>
   <section id="reported" class="rpanel done" role="dialog" aria-labelledby="rdh">
-    <header class="ptop"><h2 id="rdh">Thanks for telling us</h2></header>
-    <div class="pbody"><span class="big"><i data-icon="check"></i></span><p>We'll look at it soon.<span class="hid"> You won't see this game in your feed again.</span></p></div>
+    <header class="ptop"><span class="big"><i data-icon="check"></i></span><h2 id="rdh">Thanks for telling us</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div class="pbody"><p>We'll look at it soon.<span class="hid"> You won't see this game in your feed again.</span></p></div>
     <footer class="pbot"><button class="go pf">Done</button></footer>
   </section>
   <section id="ask" class="rpanel done" role="dialog" aria-labelledby="akh">
@@ -729,7 +850,7 @@
       <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Search</button></div>
     </div>
   </div>
-<script>const v = () => { document.body.className = location.hash.slice(1).split(".").join(" "); }; v(); addEventListener("hashchange", v);</script>
+<script>const v = () => { document.body.className = location.hash.slice(1).split(".").join(" "); const rb = document.querySelector('#report .pbody'); if (rb) requestAnimationFrame(() => { rb.scrollTop = document.body.classList.contains('other') ? rb.scrollHeight : 0; }); }; v(); addEventListener("hashchange", v);</script>
 <script>
 /* Gamepad on every card (owner 19:41 UTC): the card's main thing wears the ring; its hints are the card's last line. */
 document.querySelectorAll('.panel, .rpanel, .fail, .empty .e, #search .s1, #search .s4').forEach(c => {
