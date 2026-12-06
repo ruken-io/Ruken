@@ -183,3 +183,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 01:30 UTC: A player can delete their own review: a Delete link in Change your review removes it right away, no Undo.
 - 2026-12-06 01:37 UTC: When Fable runs out, reviewer (and other Fable) sessions run on Opus 5.5, high effort.
 - 2026-12-06 02:29 UTC: Play is done ("Play is gold") and Join is done too. Next: the game page, all 3 passes (E2E, consistency, visual).
+- 2026-12-06 02:48 UTC: When a maker stops one playtester, that player is not told: the studio keeps "They won't be told" and the game page just goes back to Not out yet, with no note.
+- 2026-12-06 02:48 UTC: Deleting your own talk reply works like deleting your review: it goes right away, with no question and no Undo.

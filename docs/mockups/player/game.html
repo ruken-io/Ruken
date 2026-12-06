@@ -810,6 +810,144 @@
   @media (max-width: 600px) and (orientation: portrait) { .sub > .chips { margin-right: -12px; padding-right: 12px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); } }
   /* Play consistency pass: the paused bar's Keep playing is the main blue, as in Play; the bar is dark, not done green. */
   .pausebar button { background: var(--pay); color: #fff; border-radius: 30px; min-height: 48px; } .pausebar { background: #0b2421; }
+
+  /* ===== Game page end-to-end pass (Opus 5.5 high reports, 02:46 UTC 12-06) ===== */
+  /* One card shell, the approved one (Getting in, Feed, Inbox, Play): 560 wide (600 on a tablet, 640 sideways), 44px corners,
+     no shadow, the page dimmed 45%, words on the left; a done card has the green tick in the top row. */
+  .rdim { background: rgb(0 0 0 / .45); }
+  .rpanel { box-shadow: none; }
+  @media (orientation: landscape), (min-width: 700px) and (min-height: 1000px) { .rpanel { width: min(560px, 100% - 32px); border-radius: 44px; max-height: calc(100vh - 24px); } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .rpanel { width: min(600px, 100% - 64px); } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel { width: min(640px, 100% - 24px); border-radius: 44px; padding: 14px 22px; gap: 8px; } }
+  .rpanel.done, .rpanel.done > p { text-align: left; align-items: stretch; }
+  .rpanel > p { color: #e9f2ee; font: 400 1.1rem/1.45 var(--font-text); text-wrap: pretty; }
+  .rpanel .rtop .big { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #1f6b4f; color: #fff; }
+  .rpanel .rtop .big .icon { width: 60%; height: 60%; }
+  .rpanel .rtop .big.age { background: var(--felt-raised); color: #ffb4a8; font: 700 1.05rem/1 var(--font-text); }
+  .rpanel .rbot { box-shadow: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop .big { width: 44px; height: 44px; } .rpanel > p { font-size: 1rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rtop .big { width: 44px; height: 44px; } .rpanel > p { font-size: .95rem; } }
+  .spin { width: 20px; height: 20px; margin-right: 12px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; display: inline-block; corner-shape: round !important; }
+  .rpanel .sbad { display: none; margin: 0; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); text-wrap: balance; }
+  .rpanel .go > span { display: none; align-items: center; justify-content: center; gap: 10px; }
+  .rpanel .go > .g0, .rpanel .go > .s9 { display: inline-flex; }
+  .rpanel .go .icon { width: 22px; height: 22px; }
+  .linkish { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); justify-self: center; }
+  body.busy .rpanel .go { background: #045e95 !important; } body.busy .rpanel .go > .g0, body.busy .rpanel .go > .g2 { display: none; } body.busy .rpanel .go > .g5 { display: inline-flex; }
+  body.sendfail .rpanel .sbad, body.nosave .rpanel .sbad { display: block; } body:is(.sendfail, .nosave) .rpanel .go > .g0 { display: none; } body:is(.sendfail, .nosave) .rpanel .go > .g1 { display: inline-flex; }
+  /* Gamepad: the small gamepad ? button opens the help card; every card keeps its Choose / Close / Move row. */
+  .padq { display: none !important; position: relative; }
+  body.pad .padq { display: grid !important; place-items: center; }
+  body.pad:is(.sub-open) .padq { display: none !important; }
+  .padq b { position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #fff; color: #0b2421; font: 800 .8rem/20px var(--font-text); text-align: center; }
+  body.padhelp .rdim, body.padhelp #padhelp { display: flex; } body.padhelp .rdim { display: block; }
+  body.padhelp .padq { outline: 3px solid #fff; outline-offset: 2px; }
+  #padhelp .pfig { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 520 / 300; }
+  #padhelp .pdraw { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #padhelp .pl { position: absolute; white-space: nowrap; font: 600 .95rem/1.2 var(--font-text); color: #fff; background: #10302c; padding: 2px 6px; border-radius: 8px; }
+  @media (max-width: 600px) and (orientation: portrait) { #padhelp .pl { font-size: .74rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { #padhelp .pfig { max-width: 400px; } #padhelp .pl { font-size: .78rem; } }
+  body.pad .pf { transform: none !important; box-shadow: none !important; outline: 3px solid #fff !important; outline-offset: 2px; }
+  body.pad.padhelp .pf, body.pad:is(.sharep, .needsign, .signin, .takeback, .helpask, .helpsent, .report, .reported, .buy, .bought, .adult) .bento .pf { outline: none !important; }
+  body.pad .rpanel .padbar.inl, body.pad .ebot .padbar.inl { display: flex; }
+  .rpanel .padbar.inl, .ebot .padbar.inl { display: none; }
+  body.pad .padbar.inl kbd.dp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z' fill='%23fff'/%3E%3Cpath d='M16 5.5l2.6 3.6h-5.2zM16 26.5l2.6-3.6h-5.2zM5.5 16l3.6-2.6v5.2zM26.5 16l-3.6-2.6v5.2z' fill='%230b2421'/%3E%3C/svg%3E"); }
+  /* Typing: the phone's own keyboard (a grey stand-in) or our gamepad keyboard; the card sits on it. */
+  .osk { display: none; }
+  @media (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 45; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } }
+  @media (max-height: 500px) and (orientation: landscape) { body.typing .osk { height: 52vh; } }
+  @media (max-width: 900px) and (orientation: portrait) { body.typing .rpanel { top: auto !important; bottom: 38vh !important; transform: translateX(-50%) !important; left: 50% !important; max-height: calc(62vh - 12px); } body.typing .rpanel .padbar { display: none; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.typing .rpanel { left: 0 !important; transform: none !important; width: 100% !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.typing .rpanel { top: 6px !important; transform: translateX(-50%) !important; max-height: calc(48vh - 12px); } }
+  body.keys .padkeys { z-index: 46; }
+  body.keys .rpanel { top: auto !important; bottom: calc(var(--kb, 260px) + 8px) !important; transform: translateX(-50%) !important; left: 50% !important; max-height: calc(100vh - var(--kb, 260px) - 16px); }
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .rpanel { left: 0 !important; transform: none !important; width: 100% !important; bottom: var(--kb, 260px) !important; border-radius: 30px 30px 0 0; } }
+  body.keys .rpanel .padbar.inl { display: none; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--pay-light); }
+
+  /* Buy: Frog Island or the pass; Change shows Coinflow's ways to pay; a new card; paying; declined; no connection. */
+  #buy .bp1, #bought .bp1, #buy .bc1, #buy .wallets, #buy .cards2, #buy .cform, #buy .warn, #buy .usecard { display: none; }
+  body.pass :is(#buy, #bought) .bp0 { display: none; } body.pass :is(#buy, #bought) .bp1 { display: inline; } body.pass #buy .what.bp1 { display: grid; }
+  #buy .pw { display: grid; gap: 4px; } #buy .pw small { font: 400 .9rem/1 var(--font-text); color: var(--sage); } #buy .pw b { margin: 0; }
+  #buy .wallets { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #buy .wallet { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 56px; border-radius: 18px; background: var(--chalk); color: var(--felt-deep); font: 600 1.15rem/1 var(--font-text); }
+  #buy .wallet .icon { width: 24px; height: 24px; } #buy .wallet.crypto { grid-column: 1 / -1; background: var(--felt-raised); color: var(--chalk); }
+  #buy .cards2 { gap: 8px; } #buy .crd { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 18px; border-radius: 18px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); }
+  #buy .crd.on { color: var(--pay-light); } #buy .crd.on::after { content: "✓"; margin-left: auto; color: var(--pay-light); }
+  #buy .cform { gap: 10px; } #buy .cform label { display: grid; gap: 6px; font: 600 1rem/1.2 var(--font-text); } #buy .two2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #buy .field { display: flex; align-items: center; min-height: 54px; padding: 0 16px; border-radius: 16px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.05rem/1 var(--font-text); } #buy .field.empty { color: #6b7a76; }
+  body.change #buy :is(.bp0, .bp1, .pays) { display: none !important; } body.change #buy .bc1 { display: inline; } body.change #buy :is(.wallets, .cards2) { display: grid; }
+  body.change #buy .go > .g0 { display: none; } body.change #buy .go > .g6 { display: inline-flex; }
+  body.newcard #buy .pays .payrow:first-child { display: none; } body.newcard #buy :is(.wallets, .cform) { display: grid; }
+  body.paying #buy .go { background: #045e95 !important; } body.paying #buy .go > .g0 { display: none; } body.paying #buy .go > .g5 { display: inline-flex; } body.paying #buy :is(.pays, .what, .x) { opacity: .6; }
+  body.failed #buy .w1, body.offbuy #buy .w2 { display: block; } body:is(.failed, .offbuy) #buy .go > .g0 { display: none; } body:is(.failed, .offbuy) #buy .go > .g1 { display: inline-flex; } body.failed #buy .usecard { display: flex; }
+  body.offbuy .rdim, body.change .rdim, body.newcard .rdim, body.paying .rdim { display: block; }
+  @media (max-height: 500px) and (orientation: landscape) { #buy .what { display: none !important; } #buy .wallet, #buy .crd, #buy .field { min-height: 44px; } }
+  /* Share: as the feed's card. */
+  #sharep .nf, #sharep .o1, #sharep .undo, #sharep .signrow, #sharep .st1, #sharep .go .sh1 > span { display: none; }
+  body.ontalk #sharep .st0 { display: none; } body.ontalk #sharep .st1 { display: inline; }
+  #sharep .faces { gap: 12px; overflow: visible; flex-wrap: nowrap; }
+  #sharep .face > span { border-radius: 22px; corner-shape: squircle; box-shadow: none; }
+  #sharep .face.all > span { display: grid; place-items: center; background: var(--felt-raised); } #sharep .face.all .icon { width: 26px; height: 26px; }
+  #sharep .face.on::after { display: none; } #sharep .face.on > span { box-shadow: none; }
+  body:is(.picked, .sent, .busy, .sendfail, .multi) #sharep .face.on::after, body.multi #sharep .face.m::after { display: block; }
+  body.multi #sharep .face.m::after { content: ""; position: absolute; top: 0; right: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--pay) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-8.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  body:is(.picked, .busy, .sendfail, .multi) #sharep .face.on > span, body.multi #sharep .face.m > span { box-shadow: 0 0 0 4px var(--pay-light); }
+  body.sharep:not(.picked, .sent, .busy, .sendfail, .multi) #sharep .send { background: #0b4a72 !important; color: rgb(255 255 255 / .82); }
+  body:is(.picked, .sendfail):not(.multi) #sharep .send > .s9, body.multi #sharep .send > .s9, body.sent #sharep .send > .s9, body.busy #sharep .send > .s9 { display: none; }
+  body.picked:not(.multi) #sharep .send > .s0 { display: inline-flex; } body.multi:not(.sent, .busy) #sharep .send > .s2 { display: inline-flex; }
+  body.busy #sharep .send > .s5 { display: inline-flex; } body.sendfail #sharep .send > .s3 { display: inline-flex; }
+  body.sent #sharep .send > .sh1 { display: inline-flex; } body.sent:not(.multi) #sharep .s1a, body.sent.multi #sharep .s1b { display: inline; }
+  body.sent #sharep .send, body.copied #sharep .cp { background: #1f6b4f !important; color: #fff; }
+  body.sent #sharep .undo { display: block; }
+  #sharep .cp > span { display: inline-flex; align-items: center; gap: 10px; } #sharep .cp1 { display: none !important; } body.copied #sharep .cp0 { display: none !important; } body.copied #sharep .cp1 { display: inline-flex !important; }
+  body.busy #sharep :is(.faces, .two button) { opacity: .6; }
+  body:is(.nofriends, .shareout) #sharep :is(.faces, .send, .o0) { display: none; } body.nofriends #sharep .nf, body.shareout #sharep .o1 { display: block; }
+  body:is(.nofriends, .shareout) #sharep .cp { background: var(--pay) !important; color: #fff; min-height: 64px; } body:is(.nofriends, .shareout) #sharep .two { grid-template-columns: 1fr; }
+  body.shareout #sharep .signrow { display: block; }
+  @media (max-width: 600px) and (orientation: portrait) { #sharep .face:is(.f4, .f5) { display: none; } #sharep .face > span { border-radius: 18px; } }
+  /* Sign in first: one card; Buy says what it was for. */
+  #ask .icons { display: flex; gap: 10px; } #ask .icons span { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } #ask .icons .icon { width: 26px; height: 26px; }
+  #ask .sg1 { display: none; } body.signin #ask .sg0 { display: none; } body.signin #ask .sg1 { display: inline; }
+  body.signin #ask { display: flex; } body.signin .rdim { display: block; }
+  @media (max-height: 500px) and (orientation: landscape) { #ask .icons { display: none; } }
+  /* Stop asking: plain words; saving; didn't save. */
+  #takeback .go > span { display: none; } #takeback .go > .g0 { display: inline-flex; }
+  #takeback .sbad { margin: 0; }
+  /* Get help: empty when it opens; sent is a done card. */
+  #helpp .h1 { display: none !important; } body.helpsent #helpp .h1 { display: flex !important; } body.helpsent #helpp p.h1 { display: block !important; } body.helpsent #helpp .h0 { display: none !important; }
+  body.helpsent #helpp h2 .h1 { display: inline !important; } #helpp .rtop .big.h1 { display: none !important; } body.helpsent #helpp .rtop .big.h1 { display: grid !important; }
+  #helpp .htx { display: inline; } #helpp .hph { display: none; color: var(--sage); }
+  body.fresh #helpp .htx, body.fresh #helpp .caret { display: none; } body.fresh #helpp .hph { display: inline; } body.fresh #helpp .hpick .on { background: var(--felt-raised); color: var(--chalk); }
+  body.fresh #helpp .go.h0 { background: #0b4a72 !important; color: rgb(255 255 255 / .82); } body.fresh #helpp .go > .g0 { display: none; } body.fresh #helpp .go > .g2 { display: inline-flex; }
+  #helpp .caret { display: none; } body:is(.typing, .keys) #helpp .caret { display: inline-block; }
+  body.busy #helpp :is(.hpick, .harea) { opacity: .6; }
+  body.keys #helpp :is(p.h0, .hpick) { display: none !important; }
+  /* Report: one card for a reply, a review, a talk or the game. */
+  #report :is(.rq1, .rq2, .rq3), #report .hn1, #report .hn3, #reported :is(.hn1, .hn3), #report .xg, #report .otherbox { display: none; }
+  body.onrev #report .rq0, body.ontalk #report .rq0, body.ongame #report .rq0 { display: none; }
+  body.onrev #report .rq1, body.ontalk #report .rq2, body.ongame #report .rq3 { display: inline; } body.onrev #report .what.rq1, body.ontalk #report .what.rq2, body.ongame #report .what.rq3 { display: grid; }
+  body:is(.onrev, .ongame) :is(#report, #reported) .hn0 { display: none; } body.onrev :is(#report, #reported) .hn1, body.ongame :is(#report, #reported) .hn3 { display: inline; }
+  body.ontalk #report .hn0 { display: none; } body.ontalk #report .hn1 { display: inline; } body.ontalk #reported .hn0 { display: none; } body.ontalk #reported .hn1 { display: inline; }
+  body.ongame #report .xg { display: flex; } body.ongame #report .xp { display: none; }
+  body.ongame #report .why .k { color: var(--chalk); } body.ongame #report .why .k::after { display: none; } body.ongame #report .why .kd { color: var(--pay-light); } body.ongame #report .why .kd::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .rpanel .why button::before { display: none; }
+  .rpanel .why button.on, body.other #report .why .oth { outline: none; color: var(--pay-light); }
+  .rpanel .why button.on::after, body.other #report .why .oth::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  body:is(.none, .other) #report .why .k { color: var(--chalk); } body:is(.none, .other) #report .why .k::after { display: none; }
+  body.other #report .otherbox { display: flex; flex-direction: column; gap: 8px; font: 600 1rem/1.2 var(--font-text); }
+  #report .otherbox .field { min-height: 54px; display: flex; align-items: center; padding: 0 16px; border-radius: 16px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.05rem/1 var(--font-text); }
+  body.none #report .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82); } body.none #report .go > .g0 { display: none; } body.none #report .go > .g2 { display: inline-flex; }
+  body.busy #report :is(.why, .otherbox, .also) { opacity: .6; }
+  #report .rbot .also { min-height: 52px; }
+  #reported .hid { display: inline; } body.nohide #reported .hid { display: none; }
+  body.pad #report .why .pf { outline: 3px solid #fff !important; outline-offset: 2px; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .what, #report .also small, #report .q { display: none !important; } #report .why button, #report .also { min-height: 44px; } #report .why { grid-template-columns: repeat(3, 1fr); } #report .why button { font-size: .9rem; padding: 0 12px; } }
+  @media (max-width: 600px) and (orientation: portrait) { #report .what span { -webkit-line-clamp: 1; } #report .why button { min-height: 50px; } }
+  /* 18+: a signed-in player under 18 can't go on; a signed-in grown-up never sees this card. */
+  #adult .ag1 { display: none; } body.teen #adult .ag0 { display: none; } body.teen #adult .ag1 { display: inline; }
+  #adult .marks { justify-content: flex-start; margin-bottom: 4px; }
+  body.teen #adult .alt2 { background: var(--pay); color: #fff; } body.teen.pad #adult .alt2 { outline: 3px solid #fff; outline-offset: 2px; }
 </style>
 </head>
 <body class="ruken">
@@ -820,6 +958,7 @@
     <button class="round glass" aria-label="Back"><i data-icon="back"></i></button>
     <span class="ttl">Moss Runner</span>
     <button class="round glass" aria-label="Search"><i data-icon="search"></i></button>
+    <button class="round glass padq" aria-label="Gamepad buttons" onclick="location.hash='ruken.pad.padhelp'"><i data-icon="pad"></i><b>?</b></button>
   </header>
   <div class="wrap bento">
     <section class="t t-hero">
@@ -1051,90 +1190,138 @@
     <div class="strip"><span class="s0"><div class="clip" data-scene="mossWide"></div></span><span class="s1 on"><div class="clip" data-scene="mossWide"></div></span><span class="s2"><div class="clip" data-scene="moss"></div></span><span class="s3"><div class="clip" data-scene="mossWide"></div></span><span class="s4"><div class="clip" data-scene="moss"></div></span><span class="s5"><div class="clip" data-scene="mossWide"></div></span><span class="s6"><div class="clip" data-scene="moss"></div></span><span class="s7"><div class="clip" data-scene="mossWide"></div></span></div>
   </section>
   <section id="buy" class="rpanel" role="dialog" aria-labelledby="byh">
-    <div class="rtop"><h2 id="byh">Buy Frog Island</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
-    <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Frog Island</b><span>8 new levels for Moss Runner</span></div>
-    <div class="pays"><div class="payrow"><span>Pay with</span><b>Card ending 4242</b><button>Change</button></div>
-    <div class="payrow total"><span>Total</span><b>$2.99</b></div></div>
-    <div class="warn alt">Your card didn't go through, so nothing was taken. Try another card.</div>
-    <div class="rbot"><button class="go"><span class="g0">Pay $2.99</span><span class="g1 alt">Try again</span></button>
-    <p class="hint" style="text-align:center">Pay once. It shows up in the game right away. Extras can't be refunded.</p></div>
+    <div class="rtop"><h2 id="byh"><span class="bp0">Buy Frog Island</span><span class="bp1">Buy Moss Pass</span><span class="bc1">How you pay</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="what bp0"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Frog Island</b><span>8 new levels for Moss Runner</span></div>
+    <div class="what bp1"><span class="thumb"><span class="clip" data-scene="moss"></span></span><b>Moss Pass</b><span>4 new levels and a frog hat. It never renews.</span></div>
+    <div class="wallets"><button class="wallet"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto">Pay with crypto</button></div>
+    <div class="cards2"><button class="crd on">Card ending 4242</button><button class="crd">Card ending 1881</button><button class="crd add"><i data-icon="plus"></i>Add a card</button></div>
+    <div class="cform"><label>Card number<span class="field focus">4242 4242 4242 4242<span class="caret"></span></span></label><div class="two2"><label>Expires<span class="field empty">MM / YY</span></label><label>Code on the back<span class="field empty">123</span></label></div></div>
+    <div class="pays"><div class="payrow"><span class="pw"><small>Pay with</small><b>Card ending 4242</b></span><button>Change</button></div>
+    <div class="payrow total"><span>Total</span><b><span class="bp0">$2.99</span><span class="bp1">$4.99</span></b></div></div>
+    <div class="warn w1">Your card didn't go through, so nothing was taken. Try again, or use another card.</div>
+    <div class="warn w2">No connection, so nothing was taken. Check your Wi-Fi or data, then try again.</div>
+    <div class="rbot"><button class="go pf"><span class="g0">Pay <span class="bp0">$2.99</span><span class="bp1">$4.99</span></span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g5"><span class="spin"></span>Paying</span><span class="g6">Use this card</span></button><button class="alt2 usecard">Use another card</button>
+    <p class="hint coin">Your card is kept safe by Coinflow. Pay once. Extras can't be refunded.</p></div>
   </section>
   <section id="bought" class="rpanel done" role="dialog" aria-labelledby="bth">
-    <div class="rtop"><h2 id="bth">Frog Island is yours</h2></div>
-    <span class="big"><i data-icon="check"></i></span>
-    <p>It's in Moss Runner now. Look for the island on the level map.</p>
-    <div class="rbot"><button class="go">Play it now</button>
+    <div class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="bth"><span class="bp0">Frog Island is yours</span><span class="bp1">Moss Pass is yours</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p><span class="bp0">It's in Moss Runner now. Look for the island on the level map.</span><span class="bp1">New levels come as Pixel Fern adds them. The frog hat is in the game now.</span></p>
+    <div class="rbot"><button class="go pf">Play it now</button>
     <button class="back">Back to the store</button></div>
   </section>
   <div class="rdim"></div>
   <section id="sharep" class="rpanel" role="dialog" aria-labelledby="shh">
-    <div class="rtop"><h2 id="shh">Share Moss Runner</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
-    <p>Pick one friend or more. They'll get it in Your turn.</p>
-    <div class="faces"><span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span><span class="face"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span><span class="face"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span><span class="face"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span><span class="face"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span></div>
-    <div class="rbot"><button class="go"><span class="sh0">Send to Ava</span><span class="sh1"><i data-icon="check"></i>Sent to Ava</span></button>
-    <div class="two"><button><i data-icon="link"></i><span class="cp0">Copy link</span><span class="cp1">Copied</span></button><button><i data-icon="more"></i>More ways</button></div></div>
+    <div class="rtop"><h2 id="shh"><span class="st0">Share Moss Runner</span><span class="st1">Share this talk</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p class="o0">Pick one friend or more. They'll see it in Your turn.</p><p class="nf">No friends yet. Friends are people you follow who follow you back.</p><p class="o1">Copy the link, or send it with another app.</p>
+    <div class="faces"><span class="face on pf"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span><span class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span><span class="face m"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span><span class="face f4"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span><span class="face f5"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span><a class="face all" href="feed-a-reels.html#friends"><span><i data-icon="more"></i></span>All friends</a></div>
+    <div class="rbot"><p class="sbad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go send"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span><span class="s2">Send to 3 friends</span><span class="s5"><span class="spin"></span>Sending</span><span class="s3"><i data-icon="restart"></i>Try again</span><span class="sh1"><i data-icon="check"></i><span class="s1a">Sent to Ava</span><span class="s1b">Sent to 3 friends</span></span></button>
+    <div class="two"><button class="cp"><span class="cp0"><i data-icon="link"></i>Copy link</span><span class="cp1"><i data-icon="check"></i>Copied</span></button><button onclick="location.href='feed-a-reels.html#ways'"><i data-icon="more"></i>More ways</button></div>
+    <button class="linkish undo">Undo</button><button class="linkish signrow" onclick="location.hash='needsign'">Sign in to send it to friends</button></div>
   </section>
   <section id="ask" class="rpanel done" role="dialog" aria-labelledby="akh2">
     <div class="rtop"><h2 id="akh2">Sign in first</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
-    <span class="big"><i data-icon="you"></i></span>
-    <p>Then you can follow makers, repost, wishlist, review and talk.</p>
-    <div class="rbot"><button class="go">Sign in</button><button class="alt2">Make an account</button></div>
-  </section>
-  <section id="signin" class="rpanel done" role="dialog" aria-labelledby="sih">
-    <div class="rtop"><h2 id="sih">Sign in to buy</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
-    <span class="big"><i data-icon="bag"></i></span>
-    <p>Then Frog Island stays with your account, on every device.</p>
-    <div class="rbot"><button class="go">Sign in</button><button class="alt2">Make an account</button></div>
+    <div class="icons"><span><i data-icon="heart"></i></span><span><i data-icon="bell"></i></span><span><i data-icon="bag"></i></span><span><i data-icon="you"></i></span></div>
+    <p><span class="sg0">Ruken keeps what you pick: your wishlist, reviews, talks, the makers you follow and what you buy.</span><span class="sg1">Then Frog Island stays with your account. After you sign in, you go straight back to buying it.</span></p>
+    <div class="rbot"><button class="go pf" onclick="location.href='sheets.html#signin'">Sign in</button><button class="alt2" onclick="location.href='sheets.html#signup'">Make an account</button></div>
   </section>
   <section id="takeback" class="rpanel done" role="dialog" aria-labelledby="tbh">
     <div class="rtop"><h2 id="tbh">Stop asking to playtest?</h2></div>
     <p>Pixel Fern won't see it any more. You can ask again later.</p>
-    <div class="rbot"><button class="go">Yes, stop asking</button><button class="alt2">Keep asking</button></div>
+    <p class="sbad">That didn't save. Check your Wi-Fi or data, then try again.</p><div class="rbot"><button class="go"><span class="g0">Yes, stop asking</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 pf">Keep asking</button></div>
   </section>
   <section id="helpp" class="rpanel" role="dialog" aria-labelledby="hph">
-    <div class="rtop"><h2 id="hph">Get help</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
-    <p>From Pixel Fern. Only their team sees this, and their answer comes to your inbox.</p>
-    <div class="chips hpick"><button>It won't start</button><button class="on">Something I bought</button><button>My save</button><button>Something else</button></div>
-    <div class="harea">My Hat Pack isn't showing in the game.<span class="caret"></span></div>
-    <p class="h1"><i data-icon="check"></i>Sent. Pixel Fern's answer will be in your inbox.</p>
-    <div class="rbot"><button class="go h0">Send to Pixel Fern</button><button class="go h1">Done</button></div>
-  </section>
-  <section id="delreply" class="rpanel done" role="dialog" aria-labelledby="drh">
-    <div class="rtop"><h2 id="drh">Delete your reply?</h2></div>
-    <p>It's gone for good. Answers to it stay, marked "reply deleted".</p>
-    <div class="rbot"><button class="go" style="background:#c8463f">Delete it</button><button class="alt2">Keep it</button></div>
-  </section>
-  <section id="deleteq" class="rpanel done" role="dialog" aria-labelledby="dqh">
-    <div class="rtop"><h2 id="dqh">Delete your review?</h2></div>
-    <p>It's gone for good. You can write a new one any time.</p>
-    <div class="rbot"><button class="go" style="background:#c8463f">Delete it</button><button class="alt2">Keep it</button></div>
+    <div class="rtop"><span class="big h1"><i data-icon="check"></i></span><h2 id="hph"><span class="h0">Ask Pixel Fern for help</span><span class="h1">Sent to Pixel Fern</span></h2><button class="x h0" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p class="h0">Only their team sees it. Their answer comes to your inbox.</p>
+    <div class="chips hpick h0"><button class="pf">It won't start</button><button class="on">Something I bought</button><button>My save</button><button>Something else</button></div>
+    <div class="harea h0"><span class="hph">What happened?</span><span class="htx">My Hat Pack isn't showing in the game.</span><span class="caret"></span></div>
+    <p class="h1">Their answer will come to your inbox.</p>
+    <div class="rbot"><p class="sbad h0">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go h0"><span class="g0">Send to Pixel Fern</span><span class="g2">Pick what it's about</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go h1 pf">Done</button></div>
   </section>
   <section id="adult" class="rpanel done" role="dialog" aria-labelledby="adh">
-    <div class="rtop"><h2 id="adh">This game is for grown-ups</h2></div>
-    <span class="big" style="font:600 1.6rem/1 var(--font-text)">18+</span>
-    <p>It's for 18 and over. It has:</p>
+    <div class="rtop"><span class="big age">18+</span><h2 id="adh">This game is for <span style="white-space:nowrap">grown-ups</span></h2></div>
+    <p><span class="ag0">It has:</span><span class="ag1">You can play it when you're 18. It has:</span></p>
     <div class="marks"><span>Blood and gore</span><span>Drugs</span></div>
-    <div class="rbot"><button class="go">I'm 18 or over</button><button class="alt2">Go back</button></div>
+    <div class="rbot"><button class="go ag0 pf">I'm 18 or over</button><button class="alt2 ag2">Go back</button></div>
   </section>
 
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
-    <div class="rtop"><h2 id="rph">Report this reply</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
-    <div class="what"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span><b>freecoinz88</b><span>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</span></div>
-    <p class="hint">What's wrong with it?</p>
-    <div class="why"><button>It's mean or bullying</button><button>It's hateful</button><button>It's not OK for kids</button><button class="on">It's spam or a scam</button><button>It shares someone's private info</button><button>Something else</button></div>
-    <div class="also"><span>Hide everything from freecoinz88<small>You won't see their posts any more.</small></span><i class="sw"></i></div>
-    <div class="rbot"><button class="go">Send report</button></div>
+    <div class="rtop"><h2 id="rph"><span class="rq0">Report this reply</span><span class="rq1">Report this review</span><span class="rq2">Report this talk</span><span class="rq3">Report Moss Runner</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="what rq0"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span><b>freecoinz88</b><span>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</span></div>
+    <div class="what rq1"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava</b><span>So cute and so hard to put down. The coin jumps on level 4 are perfect.</span></div>
+    <div class="what rq2"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>How do I get past the purple things?</b><span>Ava's talk</span></div>
+    <div class="what rq3"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span>by Pixel Fern</span></div>
+    <p class="hint q">What's wrong with it?</p>
+    <div class="why"><button class="xg">It doesn't work</button><button class="xp">It's mean or bullying</button><button>It's hateful</button><button class="kd">It's not OK for kids</button><button class="on k pf">It's spam or a scam</button><button class="xg">It's someone else's game</button><button class="xp">It shares someone's private info</button><button class="oth">Something else</button></div>
+    <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my password</span></label>
+    <div class="rbot"><div class="also"><span><span class="hn0">Hide everything from freecoinz88</span><span class="hn1">Hide everything from Ava</span><span class="hn3">Stop showing me this game</span><small><span class="hn0 hn1">You won't see their posts any more.</span><span class="hn3">It won't come up in your feed again.</span></small></span><i class="sw"></i></div>
+    <p class="sbad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></div>
   </section>
   <section id="reported" class="rpanel done" role="dialog" aria-labelledby="rdh">
-    <div class="rtop"><h2 id="rdh">Thanks for telling us</h2></div>
-    <span class="big"><i data-icon="check"></i></span>
-    <p>We'll look at it soon. We hid it for you, so you won't see it again.</p>
-    <div class="rbot"><button class="go">Done</button></div>
+    <div class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="rdh">Thanks for telling us</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>We'll look at it soon.<span class="hid"><span class="hn0"> You won't see anything from freecoinz88 again.</span><span class="hn1"> You won't see anything from Ava again.</span><span class="hn3"> Moss Runner won't come up in your feed again.</span></span></p>
+    <div class="rbot"><button class="go pf">Done</button></div>
   </section>
 
-<div class="padbar low" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd>Choose</span><span><kbd class="fb e" title="Right button"></kbd>Back</span><span><kbd class="sh l" title="Left shoulder button"></kbd><kbd class="sh r" title="Right shoulder button"></kbd>Reviews, talks, store</span></div>
+  <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
+    <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="pfig">
+    <svg class="pdraw" viewBox="0 0 520 300" aria-hidden="true"><g transform="translate(50 0)">
+      <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+        <rect x="96" y="34" width="48" height="34" rx="12"/><rect x="276" y="34" width="48" height="34" rx="12"/>
+        <rect x="88" y="62" width="62" height="20" rx="10"/><rect x="270" y="62" width="62" height="20" rx="10"/>
+        <path d="M120 78h180c42 0 62 26 70 70l14 74c6 34-26 52-48 30l-40-42H126l-40 42c-22 22-54 4-48-30l14-74c8-44 28-70 68-70z"/>
+      </g>
+      <path d="M134 140h18v18h18v18h-18v18h-18v-18h-18v-18h18z" fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="286" cy="144" r="10"/><circle cx="310" cy="167" r="10"/><circle cx="262" cy="167" r="10"/></g>
+      <circle cx="286" cy="190" r="10" fill="#fff"/>
+      <g fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2"><rect x="186" y="124" width="18" height="11" rx="5.5"/><rect x="216" y="124" width="18" height="11" rx="5.5"/></g></g>
+      <g stroke="#bfe3ff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M200 72L246 20"/><path d="M320 72L274 20"/><path d="M245 122L245 108"/><path d="M146 50L104 50"/><path d="M374 50L416 50"/><path d="M370 167L428 167"/><path d="M336 201L336 268"/><path d="M193 196L193 268"/></g>
+      <g fill="#bfe3ff"><circle cx="200" cy="72" r="3"/><circle cx="320" cy="72" r="3"/><circle cx="146" cy="50" r="3"/><circle cx="374" cy="50" r="3"/><circle cx="245" cy="122" r="3"/><circle cx="370" cy="167" r="3"/><circle cx="336" cy="201" r="3"/><circle cx="193" cy="196" r="3"/></g>
+    </svg>
+    <span class="pl" style="left:50%;top:5%;transform:translate(-50%,-50%)">Reviews, talks, store</span>
+    <span class="pl" style="left:47%;top:32%;transform:translate(-50%,-50%)">This help</span>
+    <span class="pl" style="right:80.4%;top:16.7%;transform:translateY(-50%)">Up the page</span><span class="pl" style="left:80.4%;top:16.7%;transform:translateY(-50%)">Down the page</span>
+    <span class="pl" style="left:83%;top:55.7%;transform:translateY(-50%)">Back</span>
+    <span class="pl" style="right:62.9%;top:94%;transform:translate(10px,-50%)">Move</span>
+    <span class="pl" style="left:64.6%;top:94%;transform:translate(-10px,-50%)">Play, choose</span>
+    </div>
+  </section>
+  <div class="osk" aria-hidden="true"><span>Keyboard</span></div>
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button class="on">m</button><button class="w2" aria-label="Delete"><i data-icon="del"></i></button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
+  </div>
 </main>
-<script>const v = () => { document.body.className = (location.hash || '#ruken').slice(1).split('.').join(' '); scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 30); }; v(); addEventListener('hashchange', v); addEventListener('load', () => scrollTo(0, 0));</script>
+<script>
+/* A state that lives lower on the page scrolls there, so its shot shows it (E2E pass 12-06). */
+const AT = [['helped', '.t-reviews'], ['noreviews', '.t-reviews'], ['mine', '.t-reviews'], ['notalks', '.t-talk'], ['newgame', '.t-ach'], ['nostore', '.t-facts'], ['noach', '.t-store'], ['unfollowed', '.t-head'], ['ended', '.t-store'], ['passown', '.t-store'], ['clipfail', '.t-hero'], ['updates0', '.t-new']];
+const SUBAT = [['liked', '#leo'], ['replying', '#leo'], ['posted', '.rp.minep'], ['editing', '.rp.minep'], ['more', '.kids'], ['gonereply', '#leo .kids'], ['reported', '#sam'], ['reviewsmine', '#reviews .rev.mine']];
+const v = () => {
+  const b = document.body; b.className = (location.hash || '#ruken').slice(1).split('.').join(' ');
+  requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
+  const go = () => {
+    scrollTo(0, 0);
+    const c = b.classList; let t = null;
+    for (const [k, sel] of SUBAT) if (c.contains(k) && (c.contains('thread') || c.contains('reviews'))) t = document.querySelector(sel);
+    if (!t && !c.contains('thread') && !c.contains('reviews') && !c.contains('store') && !c.contains('achievements') && !c.contains('talks') && !c.contains('write') && !c.contains('newtalk') && !c.contains('updates')) for (const [k, sel] of AT) if (c.contains(k)) t = document.querySelector(sel);
+    if (t) { const top = t.getBoundingClientRect().top + scrollY - (c.contains('thread') ? 140 : 76); scrollTo(0, Math.max(0, top)); }
+  };
+  go(); setTimeout(go, 40);
+};
+v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeout(v, 0));
+/* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
+document.querySelectorAll('.rpanel .rbot, .edit-panel .ebot').forEach(host => {
+  const c = host.closest('.rpanel, .edit-panel'); const right = c.querySelector('.x, .eclose') ? 'Close' : '';
+  const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span>' + (right ? '<span><kbd class="fb e"></kbd>' + right + '</span>' : '') + '<span><kbd class="dp"></kbd>Move</span>';
+  host.appendChild(d);
+});
+</script>
 <script src="shared.js"></script>
 </body>
 </html>
