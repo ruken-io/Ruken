@@ -187,10 +187,10 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 | Slice 10: Maker money (splits, ledger, pool, statements, bank, payouts) | 3 | slice 9 merged; Maker money mockups approved | waiting |
 | Slice 11: Texts, help and apps (notices by text, help chat, phone and computer apps, store purchases, push) | 3 | slice 10 merged; Texts and Apps mockups approved | waiting |
 | Slice 12: Public launch (carriers and app stores say yes; wishlisters told) | 3 | slice 11 merged | waiting |
-| Hooks: read the pull request body the call really sends (end a heredoc only on the shell's exact line, refuse a body file an earlier command in the same call writes, keep a `cd` inside `( )` there); from the [PR 3 review](https://github.com/ruken-io/Ruken/pull/3#issuecomment-7433970324), finding 4 | 3 | nothing | waiting |
-| Hooks: judge `gh api` writes to this repo's `pulls`, `merges` and `git/refs` from any folder, and resolve or refuse `repositories/<id>/…`; PR 3 review, finding 5 | 3 | nothing | waiting |
-| Hooks: decide whether `eval`, `bash -c` and `curl` to api.github.com are read or refused; PR 3 review, finding 6 | 3 | nothing | waiting |
-| Hooks: a refused REST create names `-F body=@file` and `-F draft=true`, not `--body` and `--draft`; PR 3 review, nit 2 (done when `rules.mjs` is next touched) | 3 | nothing | waiting |
+| Hooks: read the pull request body the call really sends (end a heredoc only on the shell's exact line, refuse a body file an earlier command in the same call writes, keep a `cd` inside `( )` there); from the [PR 3 review](https://github.com/ruken-io/Ruken/pull/3#issuecomment-7433970324), finding 4; still open after kit v18 | 3 | nothing | waiting |
+| Hooks: judge `gh api` writes to this repo's `merges`, `git/refs` and `pulls` (other than opening one, or editing its title and body, which kit v18 judges from any folder) from any folder, and resolve or refuse `repositories/<id>/…`; PR 3 review, finding 5 | 3 | nothing | waiting |
+| Hooks: decide whether `eval`, `bash -c` and `curl` to api.github.com are read or refused; PR 3 review, finding 6; still open after kit v18 | 3 | nothing | waiting |
+| Hooks: a refused REST create names `-F body=@file` and `-F draft=true`, not `--body` and `--draft` (kit v18's `createChecks` still says `--body`/`--draft`, so this is a kit change); PR 3 review, nit 2 | 3 | nothing | waiting |
 
 ## 3. Mockup topics
 

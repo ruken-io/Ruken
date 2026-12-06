@@ -517,6 +517,9 @@ const API_VALUE_FLAGS = /^(-[XfFHqtp]|--method|--field|--raw-field|--header|--in
 const GATED_MUTATIONS = /\b(mergePullRequest|enablePullRequestAutoMerge|markPullRequestReadyForReview)\b/;
 const PR_MUTATIONS = /\b(createPullRequest|updatePullRequest|createRef|updateRef|deleteRef)\b/;
 const GATED_REST = /^(?:repos\/)?([^/]+)\/([^/]+)\/pulls\/(\d+)\/(merge|ccr\/auto_merge|ccr\/ready_for_review)$/;
+const CREATE_FIELDS = ['title', 'head', 'head_repo', 'base', 'body', 'draft', 'maintainer_can_modify'];
+// The only fields a session may change on its own open pull request over REST (the owner's card, 2026-12-04 15:39 UTC).
+const EDIT_FIELDS = ['title', 'body'];
 const AROUND = 'Use gh pr and git push for pull requests, merges and branches, so the hooks can check them.';
 const UNSEEN = 'so they cannot check the review a merge needs. Write it out in the command (a variable in double quotes), or use gh pr merge --merge.';
 
@@ -580,14 +583,56 @@ function apiChecks(ctx, cwd, inRepo, ghRepo, given, givenDynamic, stdin, refuse)
     const here = (ghRepo ? slugOf(cwd, ghRepo) : slugOf(cwd))?.split('/') ?? [];
     const fill = (part, key) => (part === `{${key}}` || part === `:${key}` ? here[key === 'owner' ? 0 : 1] : part);
     const slug = [fill(owner, 'owner'), fill(name, 'repo')];
-    if (slug.includes(undefined)) return gated ? refuse('prFlow', `The hooks cannot tell which repository ${path} names, ${UNSEEN}`) : undefined;
+    // Opening a pull request is checked too (below), so a route whose repository cannot be told is refused.
+    const opens = /^repos\/[^/]+\/[^/]+\/pulls$/.test(path) && (methodDyn || (method ?? 'POST') === 'POST');
+    if (slug.includes(undefined)) return gated || opens ? refuse('prFlow', `The hooks cannot tell which repository ${path} names, ${UNSEEN}`) : undefined;
     if (!sameSlug(slug.join('/'), slugOf(ctx.root))) return ctx.handoff({ slug: slug.join('/'), gated: !!gated && !off });
   }
+  // Opening a pull request (POST repos/<owner>/<repo>/pulls) meets the same checks as gh pr create, from any folder,
+  // since gh pr create needs GraphQL, which some hosts refuse. Every other write to pulls, merges or refs still goes
+  // through gh pr and git push.
+  if (!gated && owner && /^repos\/[^/]+\/[^/]+\/pulls$/.test(path) && methodDyn)
+    return refuse('prFlow', `The hooks cannot read the method of this gh api call to ${path}, ${UNSEEN}`);
+  if (!gated && owner && /^repos\/[^/]+\/[^/]+\/pulls$/.test(path) && (method ?? 'POST') === 'POST') {
+    if (inputs.length || endpoint.includes('?'))
+      return refuse('prBody', 'Open the pull request with -f and -F fields (-F body=@<file>), with no --input and no ? in the route, so the hooks can read the body.');
+    // Only the fields that keep the body the one checked: issue would take the title and body from an issue.
+    const other = fields.find((f) => !CREATE_FIELDS.includes(f.key));
+    if (other) return refuse('prBody', `Open the pull request without the ${other.key} field, so the body the hooks check is the one used.`);
+    if (['body', 'draft'].some((key) => fields.filter((f) => f.key === key).length > 1))
+      return refuse('prBody', 'Give body and draft once each, so the hooks read the values gh sends.');
+    const last = (key) => fields.filter((f) => f.key === key).at(-1);
+    const b = last('body'); const d = last('draft');
+    const body = !b || b.dyn ? null : !b.raw && b.value.startsWith('@') ? read(b.value.slice(1), false) : b.value;
+    createChecks(ctx, body, !!d && !d.raw && !d.dyn && d.value === 'true', slugOf(ctx.root), refuse);
+    return;
+  }
+  // Editing a pull request's title or body (PATCH repos/<owner>/<repo>/pulls/<n>), since gh pr edit needs GraphQL,
+  // which some hosts refuse (the owner's card, 2026-12-04 15:39 UTC: sessions edit the text of pull requests they
+  // opened). Only title and body, only on the pull request whose head is this folder's branch, and the new body meets
+  // the same checks as one given at create. Closing, reopening or retargeting still goes through gh pr.
+  const edit = /^repos\/[^/]+\/[^/]+\/pulls\/(\d+)$/.exec(path);
+  if (!gated && owner && edit && method === 'PATCH' && !methodDyn) {
+    if (inputs.length || endpoint.includes('?'))
+      return refuse('prBody', 'Edit the pull request with -f and -F fields (-F body=@<file>), with no --input and no ? in the route, so the hooks can read it.');
+    const other = fields.find((f) => !EDIT_FIELDS.includes(f.key));
+    if (other) return refuse('bypassFlags', `Only the title and body of a pull request are edited over gh api, not ${other.key}. ${AROUND}`);
+    if (!fields.length) return refuse('prBody', 'Give the title or body to change.');
+    if (EDIT_FIELDS.some((key) => fields.filter((f) => f.key === key).length > 1))
+      return refuse('prBody', 'Give title and body once each, so the hooks read the values gh sends.');
+    const branch = git(ctx.cwd, 'branch', '--show-current');
+    const slug = slugOf(ctx.root);
+    const pr = restJson(cwd, `repos/${slug}/pulls/${edit[1]}`);
+    const head = pr?.head?.ref;
+    // The branch must be this repository's own (a fork can use the same name) and the pull request still open (a
+    // closed one's branch name can be reused).
+    if (!branch || head !== branch || !sameSlug(pr?.head?.repo?.full_name, slug) || pr?.state !== 'open')
+      return refuse('prFlow', `Edit only the open pull request this session opened: #${edit[1]} is ${pr?.state ?? 'unreadable'}, from ${pr?.head?.repo?.full_name ?? '?'}:${head ?? '?'}; this folder is ${slug}:${branch || 'no branch'}.`);
+    const b = fields.find((f) => f.key === 'body');
+    if (b) bodyChecks(ctx, b.dyn ? null : !b.raw && b.value.startsWith('@') ? read(b.value.slice(1), false) : b.value, refuse);
+    return;
+  }
   if (!gated) {
-    // Opening a pull request with POST repos/o/r/pulls (cloud sessions, where gh pr create needs GraphQL): the same
-    // checks as gh pr create, on the body and draft flag the call sends (owner, 2026-12-05).
-    if (owner && /^repos\/[^/]+\/[^/]+\/pulls$/.test(path) && (method ?? 'POST') === 'POST')
-      return restCreate(ctx, endpoint, fields, inputs, read, refuse);
     if (!inRepo) return;
     if (/(^|\/)(pulls|merges|git\/refs)(\/|$)/.test(path)) refuse('bypassFlags', AROUND);
     return;
@@ -600,31 +645,6 @@ function apiChecks(ctx, cwd, inRepo, ghRepo, given, givenDynamic, stdin, refuse)
     if (inputs.length || endpoint.includes('?') || !way || way.dyn || way.value !== 'merge') refuse('mergeMethod', 'Merge with a merge commit: give -f merge_method=merge, with no --input and no ? in the route.');
   }
   gateChecks(ctx, number, slugOf(ctx.root), merging, refuse);
-}
-
-// The body and draft flag of a REST pull request create: from --input's JSON when given (gh then sends the fields
-// as the query string), else from -f/-F fields. -F body=@file reads a file; -F draft=true is the boolean GitHub needs
-// (-f draft=true is the string "true"). A body the hooks cannot read counts as no body.
-// Refused outright when GitHub could use a body or draft flag the hooks did not read: a query in the route, fields
-// beside --input (gh sends them as the query string), or `issue` (the pull request takes that issue's title and body).
-function restCreate(ctx, endpoint, fields, inputs, read, refuse) {
-  const SHOWN = 'Open it with the body and draft flag in the call itself: no ? in the route, no fields beside --input, no issue.';
-  if (endpoint.includes('?') || (inputs.length && fields.length) || fields.some((f) => f.key.split('[')[0] === 'issue'))
-    return refuse('prBody', SHOWN);
-  let body = null; let draft = false;
-  if (inputs.length) {
-    let json = null;
-    try { json = inputs.length === 1 ? JSON.parse(read(inputs[0].value, inputs[0].dyn)) : null; } catch { json = null; }
-    if (json && typeof json === 'object' && 'issue' in json) return refuse('prBody', SHOWN);
-    if (json && typeof json.body === 'string') body = json.body;
-    draft = json?.draft === true;
-  } else {
-    const b = fields.filter((f) => f.key === 'body').at(-1);
-    if (b && !b.dyn) body = !b.raw && b.value.startsWith('@') ? read(b.value.slice(1), false) : b.value;
-    const d = fields.filter((f) => f.key === 'draft').at(-1);
-    draft = !!d && !d.raw && !d.dyn && d.value === 'true';
-  }
-  createChecks(ctx, body, draft, slugOf(ctx.root), refuse);
 }
 
 function mcpChecks(ctx, tool, input, refuse) {
