@@ -737,6 +737,10 @@
   body.pad .tabs kbd.pk.l { left: -8px; } body.pad .tabs kbd.pk.r { right: -8px; }
   body.pad:is(.taste, .share, .ways, .friends, .qr, .ask, .report, .reported, .failed, .followedempty, .yourturnempty, .end, .followedout, .yourturnout, .search, .searchstart, .searchnone, .searchwait, .searchfail) kbd.pk { display: none !important; }
   @media (max-width: 600px) and (orientation: portrait) { body.pad .game-name kbd.pk { width: 18px; height: 18px; } }
+  /* Owner 00:25 UTC 12-06: no words for sound; the Sound button just pulses. */
+  body.hints .hint { display: none !important; }
+  @keyframes soundpulse { from { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(255 255 255 / .45); } to { box-shadow: 0 0 0 2px #fff, 0 0 0 12px rgb(255 255 255 / 0); } }
+  body.hints :is(.top .snd, .rail .sound .round), body.hints.pad :is(.top .snd, .rail .sound .round) { animation: soundpulse 1.4s ease-out infinite; box-shadow: 0 0 0 2px #fff, 0 0 0 7px rgb(255 255 255 / .25); }
 </style>
 </head>
 <body>
