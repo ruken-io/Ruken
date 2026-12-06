@@ -324,62 +324,374 @@
   @media (max-width: 600px) and (orientation: portrait) { .cover { width: calc(100% - 24px); height: 150px; border-radius: 26px; } .who > .face { margin-top: -62px; } }
   @media (max-height: 500px) and (orientation: landscape) { .cover { width: calc(100% - 24px); height: 96px; border-radius: 22px; margin-bottom: 8px; } .who > .face { margin-top: 0; } .song { min-height: 44px; } .song .art, .song .sp { width: 34px; height: 34px; } }
   @media (min-width: 1100px) and (min-height: 600px) { .cover { width: min(1180px, 100% - 240px); height: 240px; margin-bottom: 20px; } .who > .face { margin-top: -90px; } .who { margin-top: -40px; }  }
+
+  /* ===== End-to-end pass (8 Opus 5.5 high reports, 19:22 UTC 12-06) =====
+     Every tap keeps the page you are on: go('x') builds the hash from the page type, its layout and mine/signedout/pad.
+     New states. Page: .followed .unfollowed .ffail .soundon .songfail .clipfail .pload .pfail .pgone .nobanner .newmk
+     .rpnone .rvnone .svnone .lvnone .wnone .saved .held .needsign .padhelp .wview(.wvid). Cards: report(.rnone .rother
+     .busy .sendfail) .reported, work.mailonly, look.pinp, settings(.kept .deleting), sname(.taken .badaddr .busy .nosave
+     .snamedone .keys .typing), sphone(.shortph .usedph .busy .toomany .noconn .phonedone), scode, spass(.wrongpw .shortpw
+     .busy .nosave .passdone), sdev(.devout .devall), slang(.lq1 .lq2 .les), scook.cookq, sdel(.busy .nosave), played/wish/
+     owned/feedme(.lnone), wish.wrm, feedme(.fresh .teen .pyes .pnope), editp(.eow .owoff .busy .nosave .bademail .keys
+     .leaveq .picp(.bpic .bvid) .addlink(.badlink) .addwork .morecol), songpick(.songwait .songnone .songfail .songhear
+     .keys), nump(.nrange .numnew .numfail), fol/folg(.pfol .unfollowed .fq .fnomatch .lnone .lload .lfail .keys), qr.copied.
+     A teen's page looks like anyone's (owner 15:18 UTC 12-06); only Your feed differs (.feedme.teen).
+     Out of Ruken, not drawn: link chips and link rows, Email (their mail app), Their website, a Link piece of work,
+     Read the whole Cookies page (a legal page). */
+  .rdim { background: rgb(0 0 0 / .45); }
+  .rpanel { box-shadow: none; }
+  @media (orientation: landscape), (min-width: 700px) and (min-height: 1000px) { .rpanel { width: min(560px, 100% - 32px); border-radius: 44px; max-height: calc(100vh - 24px); } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .rpanel { width: min(600px, 100% - 64px); } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel { width: min(640px, 100% - 24px); border-radius: 44px; padding: 14px 22px; gap: 8px; } }
+  .rpanel .rtop .big { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #1f6b4f; color: #fff; corner-shape: round !important; }
+  .rpanel .rtop .big .icon { width: 60%; height: 60%; }
+  .rpanel .rtop .big.tkb { background: var(--felt-raised); color: var(--pay-light); } body.team .rpanel .rtop .big.tkb { color: #c9b6ff; border-radius: 16px; corner-shape: squircle !important; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .rpanel .rtop .big { width: 44px; height: 44px; } }
+  .spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; display: inline-block; corner-shape: round !important; animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(1turn); } }
+  .rpanel .sbad { display: none; margin: 0; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); text-wrap: balance; }
+  .rpanel .go > span { display: none; align-items: center; justify-content: center; gap: 10px; }
+  .rpanel .go > .g0 { display: inline-flex; } .rpanel .go .icon { width: 22px; height: 22px; }
+  .linkish { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); justify-self: center; align-self: center; text-decoration: none; display: inline-flex; align-items: center; }
+  body.busy .rpanel .go { background: #045e95 !important; } body.busy .rpanel .go > :is(.g0, .g2) { display: none; } body.busy .rpanel .go > .g5 { display: inline-flex; }
+  body:is(.nosave, .sendfail, .noconn) .rpanel .sbad:not(.e-many, .nf, .sfail) { display: block; } body:is(.nosave, .sendfail, .noconn) .rpanel .go > .g0 { display: none; } body:is(.nosave, .sendfail, .noconn) .rpanel .go > .g1 { display: inline-flex; }
+  .rpanel .ferr { display: none; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); }
+  .caret { display: none; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--felt-deep); }
+  .rpanel .fld .icon, .langs .icon, .rpanel .fld svg { filter: none !important; } .rpanel .fld .icon { color: #55635f; }
+  .rpanel .fld .empty, .rpanel .fld.empty { color: #6b7772; }
+  .sw { background: var(--pay); } .sw.off { background: rgb(255 255 255 / .2); } .sw.off::after { right: auto; left: 4px; }
+  .tgl { width: 100%; text-align: left; }
+  .lockline { display: flex; align-items: center; gap: 8px; font: 400 .98rem/1.3 var(--font-text); color: var(--sage); } .lockline .icon { width: 18px; height: 18px; flex: none; }
+  .mynote { display: none !important; }
+
+  /* Cards open: each one by its body state; a card opened from another hides the first. */
+  body:is(.work, .look, .pinp, .settings, .sname, .sphone, .scode, .spass, .sdev, .slang, .scook, .sdel, .played, .wish, .owned, .feedme, .editp, .vinfo, .nump, .fol, .folg, .qr, .songpick, .report, .reported, .needsign, .padhelp) .rdim { display: block; }
+  body.work #workp, body.look #lookp, body.pinp #pinp, body.settings #setp, body.sname #namep, body.sphone #phonep, body.scode #codep, body.spass #passp, body.sdev #devp, body.slang #langp, body.scook #cookp, body.cookq #cookq,
+  body.sdel #delp, body.played #playedp, body.wish #wishp, body.owned #ownedp, body.feedme #feedp, body.editp #editp, body.picp #picp, body.addlink #addlinkp, body.addwork #addworkp, body.morecol #morecolp, body.leaveq #leaveq,
+  body.vinfo #vinfop, body.nump #nump, body:is(.fol, .folg) #folp, body.qr #qrp, body.songpick #songp, body.report #report, body.reported #reported, body.needsign #askp, body.padhelp #padhelp { display: flex; }
+  body:is(.picp, .addlink, .addwork, .morecol, .leaveq) #editp, body.pinp #lookp, body.cookq #cookp, body:is(.sphone.phonedone) #codep { display: none !important; }
+  body.reported #report { display: none !important; }
+  body.cardon .acts .follow { outline: none !important; }
+
+  /* Gamepad: the help card, focus on the first thing in a card, and the card's Choose / Close / Move row. */
+  .padq { place-items: center; } body.padhelp .padq { outline: 3px solid #fff; outline-offset: 2px; }
+  #padhelp .pfig { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 520 / 330; }
+  #padhelp .pdraw { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #padhelp .pl { position: absolute; white-space: nowrap; font: 600 .95rem/1.2 var(--font-text); color: #fff; background: #10302c; padding: 2px 6px; border-radius: 8px; }
+  @media (max-width: 600px) and (orientation: portrait) { #padhelp .pl { font-size: .74rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { #padhelp .pfig { max-width: 400px; } #padhelp .pl { font-size: .78rem; } }
+  body.pad.cardon .rpanel .pf { outline: 3px solid #fff !important; outline-offset: 2px; }
+  body.pad .rpanel .padbar.inl { display: flex; } .rpanel .padbar.inl { display: none; } body.keys .rpanel .padbar.inl { display: none; }
+  .rpanel .rbot .padbar.inl { justify-self: center; }
+  body.pad .padbar.inl kbd.dp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z' fill='%23fff'/%3E%3Cpath d='M16 5.5l2.6 3.6h-5.2zM16 26.5l2.6-3.6h-5.2zM5.5 16l3.6-2.6v5.2zM26.5 16l-3.6-2.6v5.2z' fill='%230b2421'/%3E%3C/svg%3E"); }
+  body.pad.tposts:not(.cardon) .seg .s1, body.pad.treviews:not(.cardon) .seg .s2 { outline: 3px solid #fff; outline-offset: 2px; }
+  /* Typing: the phone's keyboard (a grey stand-in) or our gamepad keyboard; the card sits on it, its box and button in view. */
+  .osk { display: none; }
+  @media (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 45; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } }
+  @media (max-height: 500px) and (orientation: landscape) { body.typing .osk { height: 52vh; } body.typing .rpanel { top: 6px !important; bottom: auto !important; transform: translateX(-50%) !important; max-height: calc(48vh - 12px); } }
+  @media (max-width: 900px) and (orientation: portrait) { body.typing .rpanel { top: auto !important; bottom: 38vh !important; transform: translateX(-50%) !important; left: 50% !important; max-height: calc(62vh - 12px); } }
+  @media (max-width: 600px) and (orientation: portrait) { body.typing .rpanel { left: 0 !important; transform: none !important; width: 100% !important; } }
+  body.keys .padkeys { z-index: 46; }
+  body.keys .rpanel { top: auto !important; bottom: calc(var(--kb, 260px) + 8px) !important; transform: translateX(-50%) !important; left: 50% !important; max-height: calc(100vh - var(--kb, 260px) - 16px); }
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .rpanel { left: 0 !important; transform: none !important; width: 100% !important; bottom: var(--kb, 260px) !important; border-radius: 30px 30px 0 0; } }
+  .pk-abc { display: flex; flex-direction: column; gap: 6px; } .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; width: max-content; max-width: 100%; margin: 0 auto 4px; padding: 6px 10px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 600 .82rem/1 var(--font-text); }
+  .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; }
+  @media (max-height: 500px) and (orientation: landscape) { body.keys .padkeys { width: calc(100% - 24px); } .padkeys button { min-height: 30px; } }
+  body:is(.typing, .keys) .caret { display: inline-block; }
+  body.keys.editp #editp .bio2, body.keys.sname #namep .adr, body.keys.fol #folp .fqx, body.keys.songpick #songp .rmid > .fld, body.keys.report #report .field { box-shadow: 0 0 0 3px var(--pay-light); }
+  body.keys.editp #editp .rmid > :not(:nth-child(-n+2)) { display: none; }
+
+  /* Toasts in our colors (felt green, raised edge). */
+  .gtoast { display: none; position: fixed; z-index: 40; left: 50%; bottom: 112px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 10px 10px 10px 20px; border-radius: 26px; background: var(--felt); box-shadow: inset 0 0 0 2px var(--felt-raised); color: var(--chalk); font: 600 1.05rem/1.2 var(--font-text); }
+  .gtoast > span { display: none; align-items: center; gap: 12px; min-height: 44px; } .gtoast .icon { flex: none; width: 22px; height: 22px; color: #a8eab3; filter: none; }
+  .gtoast button { min-height: 44px; padding: 0 14px; margin-left: 6px; border-radius: 14px; background: var(--felt-raised); color: #cfe8ff; font: 600 1rem/1 var(--font-text); display: inline-flex; align-items: center; gap: 8px; }
+  .gtoast .bad { color: #ffb4a8; }
+  body:is(.unfollowed, .saved, .held, .kept, .devout, .ffail) .gtoast { display: block; }
+  body.unfollowed .t-unf, body.saved .t-saved, body.held .t-held, body.kept .t-kept, body.devout .t-dev, body.ffail .t-ffail { display: inline-flex; }
+  body:is(.fol, .folg).unfollowed .gtoast { z-index: 60; }
+  @media (max-height: 500px) and (orientation: landscape) { .gtoast { bottom: 16px; } }
+  @media (min-width: 1100px) and (min-height: 600px) { .gtoast { bottom: 32px; } }
+
+  /* Top row: Sign in sits beside Search; the You button is lit on your own page; no inbox dot when signed out. */
+  body.mine :is(.nav, .side) .me { background: rgb(255 255 255 / .18); } @media (min-width: 1100px) and (min-height: 600px) { body.mine .side .me { background: var(--felt-raised); } }
+  body.signedout .ibell .dot { display: none; }
+  body.cardon .acts .follow, body.cardon.pad .acts .follow { outline: none; }
+
+  /* The banner and the song: the chip is glass over the moving banner, no shadow. No "Video" label for visitors. */
+  .cover .ckind { display: none !important; }
+  .cover .song { box-shadow: none; background: rgb(0 0 0 / .28); color: #fff; } .cover .song small { color: rgb(255 255 255 / .85); }
+  .cover .song .sp { background: rgb(255 255 255 / .2); }
+  .song .sk1 { display: none; } body.songfail .song .sk0, body.songfail .song .sp { display: none !important; } body.songfail .song .sk1 { display: block; color: #ffd2c9; }
+  body.songfail .song .art { opacity: .5; }
+  body.nobanner .cover { display: none; } body.nobanner .who > .face { margin-top: 0 !important; } body.nobanner .who { margin-top: 0 !important; }
+  /* Game sound and the song never play together: game sound on stops the song. */
+  .feat .sd1 { display: none; } body.soundon .feat .sd0 { display: none; } body.soundon .feat .sd1 { display: inline; }
+  .feat .snd span { display: grid; place-items: center; }
+  .feat .hfail { display: none; position: absolute; inset: 0; z-index: 2; place-content: center; justify-items: center; gap: 12px; background: #0b2421; color: #fff; }
+  body.clipfail .feat .hfail { display: grid; } body.clipfail .feat :is(.fbar, .snd) { display: none; }
+  .feat .hfail b { font: 600 1.15rem/1.2 var(--font-text); } .hfail .solid, .pm .solid { min-height: 52px; padding: 0 22px; border-radius: 22px; display: inline-flex; align-items: center; gap: 10px; background: var(--pay) !important; color: #fff; font: 600 1.05rem/1 var(--font-text); }
+  .feat .fbar span b { font: 600 1.3rem/1.1 var(--font-text); }
+
+  /* Page loading, not loading, not there. */
+  .pmsg { display: none; } body:is(.pload, .pfail, .pgone) .pmsg { display: grid; } body:is(.pload, .pfail, .pgone) :is(.cover, .page) { display: none; }
+  .pmsg { width: min(720px, 100% - 32px); margin: 0 auto; padding: 8px 0 140px; justify-items: center; }
+  .skel { display: none; width: 100%; gap: 14px; justify-items: center; } body.pload .skel { display: grid; }
+  .skel i { display: block; border-radius: 22px; background: var(--felt-raised); } .skel .k1 { width: 100%; height: 160px; border-radius: 32px; } .skel .k2 { width: 104px; height: 104px; border-radius: 32px; margin-top: -60px; box-shadow: 0 0 0 4px var(--felt); }
+  .skel .k3 { width: 50%; height: 30px; } .skel .k4 { width: 70%; height: 18px; } .skel .k5 { width: 100%; height: 220px; border-radius: 32px; margin-top: 10px; }
+  .pm { display: none; justify-items: center; gap: 12px; padding: 80px 20px; text-align: center; } .pm b { font: 400 2rem/1.1 var(--font-display); } .pm span { font: 400 1.1rem/1.4 var(--font-text); color: var(--sage); }
+  body.pfail .pfail0, body.pgone .pgone0 { display: grid; }
+
+  /* Follow: Follow turns into Following; tapping Following stops, with Undo in a toast. Signed out asks you to sign in. */
+  .acts .follow .f1 { display: none; } body.followed .acts .follow .f0 { display: none; } body.followed .acts .follow .f1 { display: inline-flex; align-items: center; gap: 8px; }
+  body.followed .acts .follow { background: var(--felt-raised) !important; color: var(--chalk); }
+  .who h1 .vb { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; margin: -6px 0; border-radius: 50%; corner-shape: round !important; }
+  .who h1 .vb.studio { color: #c9b6ff; }
+  .who h1 .vb .icon { width: .9em; height: .9em; }
+  body.pad:not(.cardon) .who h1 .vb.pf { outline: 3px solid #fff; }
+
+  /* Where things sit. Buttons right under the name; the maker's layout follows; your own part comes after it. */
+  .who > .acts { order: 1; } .who > .bio { order: 2; } .who > .facts { order: 3; } .who > .marks { order: 4; }
+  body.lgrid .who { order: -3; } body.lgrid :is(.seg, .onlyyou, .tabnone, .grid, .works, .revs, .people) { order: -2; }
+  .feat { max-height: 460px; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .cover { height: 112px; } .who > .face { width: 80px; height: 80px; border-radius: 26px; margin-top: -46px; }
+    .who { gap: 8px; } .who h1 { font-size: 1.8rem; } .bio { font-size: 1rem; line-height: 1.35; } .acts button { min-height: 52px; }
+    .facts { gap: 6px 16px; font-size: .95rem; } .owork, .inteam { min-height: 40px; font-size: .92rem; }
+    .feat { aspect-ratio: 4 / 3; }
+  }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .cover { height: 170px; } .feat { aspect-ratio: 16 / 9; max-height: 380px; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .who { position: static; } .who > .acts { order: 1; } .acts button { min-height: 46px; }
+    .kprow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  .seg { grid-auto-columns: minmax(max-content, 1fr); overflow-x: auto; scrollbar-width: none; } .seg button { padding: 0 14px; white-space: nowrap; }
+  @media (max-width: 600px) and (orientation: portrait) { .seg button { padding: 0 12px; font-size: 1rem; } }
+
+  /* Tiles are links now. A repost tab doesn't need a Repost badge on each tile. */
+  a.tile, a.rv, a.wk { color: inherit; text-decoration: none; display: block; } a.rv { display: grid; } button.wk { display: grid; }
+  .grid .lv { display: none; } body.tliked .grid .sv { display: none !important; } body.tliked .grid .lv { display: block !important; }
+  body.tsaved .grid .lv { display: none !important; }
+  .tile .badge:has(.icon):not(:has(+ b + *)) { padding: 6px; }
+  .person { cursor: pointer; } .person b .vb { font-size: .9em; color: var(--pay-light); vertical-align: -2px; }
+  .pp b .vb { font-size: .9em; color: var(--pay-light); } .pp b .vb.studio { color: #c9b6ff; }
+  /* Empty tabs: one short line, and on your own page a button to fill it. */
+  .tabnone { display: none; justify-items: center; gap: 12px; padding: 24px 0; text-align: center; font: 400 1.1rem/1.4 var(--font-text); color: var(--sage); } .tabnone > span, .tabnone > button { display: none; }
+  .tabnone > button { min-height: 52px; padding: 0 22px; border-radius: 26px; align-items: center; gap: 10px; font: 600 1.05rem/1 var(--font-text); }
+  body.newmk:not(.tposts, .treviews, .tworks, .tsaved, .tliked) .tabnone, body.rpnone:is(.tposts, .player:not(.treviews)) .tabnone, body.rvnone.treviews .tabnone, body.svnone.tsaved .tabnone, body.lvnone.tliked .tabnone, body.wnone.tworks .tabnone { display: grid; }
+  body.newmk:not(.tposts, .treviews, .tworks, .tsaved, .tliked) .e-gm, body.rpnone .e-rp, body.rvnone .e-rv, body.svnone .e-sv, body.lvnone .e-lv, body.wnone .e-wk { display: block; }
+  body.mine.newmk .e-add, body.mine.wnone .e-addw { display: inline-flex; }
+  body.newmk:not(.tposts, .treviews, .tworks, .tsaved, .tliked) .grid, body.rpnone .grid, body.rvnone .revs, body.svnone.tsaved .grid, body.lvnone.tliked .grid, body.wnone .works { display: none !important; }
+  body.newmk :is(.feat, .chips) { display: none !important; } body.newmk .bigl { display: grid; } body.newmk .bigl .lgame { display: none; } body.newmk .facts .f-mk:nth-child(3) b::before { content: "0"; } body.newmk .facts .f-mk:nth-child(3) b { font-size: 0; } body.newmk .facts .f-mk:nth-child(3) b::before { font-size: 1rem; }
+  body.newmk :is(.kprow, .who .owork) { display: none; } .kpnone { display: none; font: 400 1rem/1.3 var(--font-text); color: var(--sage); } body.newmk .kpnone { display: block; }
+  body.newmk .rnum .val, body.newmk .rp1 .val { visibility: hidden; }
+
+  /* Your own part: a lock line; a player has no layout or numbers; a studio's own page has its people and numbers. */
+  .rw.rtm { display: none; } body.team .yours :is(.kp, .kprow, .kpnone, .rp1) { display: none !important; } body.team .rw.rtm { display: flex; }
+  body.player :is(.acts .layb, .rw.rnum) { display: none !important; }
+  @media (max-width: 600px) and (orientation: portrait) { body.player.mine .acts .editme { flex: 1; } }
+
+  /* Their work: a viewer of our own. */
+  .wviewer { display: none; position: fixed; inset: 0; z-index: 50; background: #0b2421; }
+  body.wview .wviewer { display: block; } .wviewer > .clip { position: absolute; inset: 0; display: block !important; } .wviewer .wv1 { display: none !important; } body.wvid .wviewer .wv1 { display: block !important; } body.wvid .wviewer .wv0 { display: none !important; }
+  .wviewer span.wv1, .wviewer b .wv1, .wviewer small .wv1 { display: none !important; } body.wvid .wviewer :is(span, b, small) > .wv1, body.wvid .wvn .wv1 { display: inline !important; } body.wvid .wviewer :is(span, b, small) > .wv0, body.wvid .wvn .wv0 { display: none !important; }
+  .wvx { position: absolute; top: 16px; right: 16px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+  .wvn { position: absolute; top: 22px; left: 16px; padding: 8px 14px; border-radius: 16px; font: 600 1rem/1 var(--font-text); display: inline-flex; align-items: center; }
+  .wvp, .wvq { position: absolute; top: 50%; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; transform: translateY(-50%); } .wvp { left: 16px; } .wvq { right: 16px; }
+  body.wvid :is(.wvp, .wvq) { display: none; }
+  .wvcap { position: absolute; left: 16px; right: 16px; bottom: 20px; padding: 12px 16px; border-radius: 22px; display: grid; gap: 4px; } .wvcap b { font: 600 1.15rem/1.2 var(--font-text); } .wvcap small { font: 400 1rem/1.2 var(--font-text); opacity: .9; }
+  @media (min-width: 1100px) { .wvcap { left: 50%; right: auto; transform: translateX(-50%); width: 560px; } }
+
+  /* Cards. */
+  body.mailonly #workp .wsite { display: none; }
+  .lay.on { outline: none; } .lay .tk { display: none !important; }
+  body:not(.llinks, .lgrid) #lookp .l1, body.llinks #lookp .l2, body.lgrid #lookp .l3 { outline: 3px solid var(--pay-light); outline-offset: -3px; }
+  body:not(.llinks, .lgrid) #lookp .l1 .tk, body.llinks #lookp .l2 .tk, body.lgrid #lookp .l3 .tk { display: grid !important; }
+  body:is(.llinks, .lgrid) #lookp .pinrow { display: none; }
+  .lay .pv .g + i { height: 14px; width: 60%; justify-self: center; }
+  .gl .glk { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+  .gl .glk > span:not(.th) { min-width: 0; display: grid; gap: 4px; } .gl b, .gl small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gl .rmx { width: 44px; min-width: 44px; padding: 0; justify-content: center; border-radius: 50%; corner-shape: round !important; }
+  .pinrow button { background: var(--felt) !important; }
+  .pick { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 6px 12px 6px 6px; border-radius: 20px; text-align: left; font: 600 1.08rem/1.2 var(--font-text); } .pick + .pick { margin-top: -6px; }
+  .pick .th { position: relative; width: 96px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; flex: none; } .pick .th .clip { position: absolute; inset: 0; display: block !important; }
+  .pick b { flex: 1; font-weight: 600; } .pick .icon { display: none; color: var(--pay-light); width: 22px; height: 22px; } .pick.on { color: var(--pay-light); } .pick.on .icon { display: block; }
+  /* Settings: going away sits on top with Keep my account as the main button; Sign out and Delete at the bottom. */
+  #setp .gone { order: -1; background: var(--felt-raised); } #setp .gone b { color: #ffb4a8; } #setp .gone span { color: var(--sage); }
+  #setp .keep, body.deleting #setp :is(.sout, .del) { display: none; } body.deleting #setp .keep { display: flex; }
+  #setp .del { color: #ffb4a8; } #setp .rbot { justify-items: stretch; }
+  .la-es, .rpanel .la-es { display: none; } body.les .la-es { display: inline; } body.les .la-en { display: none; }
+  /* Done cards: the tick in the top row. */
+  .nd1, .rpanel .go .g9, .rtop .big.nd1 { display: none !important; }
+  body:is(.snamedone, .phonedone, .passdone) .nd0 { display: none !important; } body:is(.snamedone, .phonedone, .passdone) .nd1 { display: block !important; }
+  body:is(.snamedone, .phonedone, .passdone) h2 .nd1 { display: inline !important; } body:is(.snamedone, .phonedone, .passdone) .rtop .big.nd1 { display: grid !important; }
+  body:is(.snamedone, .phonedone, .passdone) .rpanel .go > .g0 { display: none; } body:is(.snamedone, .phonedone, .passdone) .rpanel .go > .g9 { display: inline-flex !important; }
+  body.snamedone #namep .fl, body.passdone #passp .fl, body.phonedone #phonep .fl { display: none; }
+  #namep .a1, #namep .sugg { display: none; } body:is(.taken) #namep .sugg { display: flex; } body.badaddr #namep .a0 { display: none; } body.badaddr #namep .a1 { display: inline; }
+  body.taken .e-taken, body.badaddr .e-bad, body.shortph .e-short, body.usedph .e-used, body.toomany .e-many, body.wrongpw .e-wrong, body.shortpw .e-shortpw, body.bademail .e-mail, body.badlink .e-link { display: block !important; }
+  body.taken #namep .adr, body.badaddr #namep .adr, body.shortph #phonep .fld, body.usedph #phonep .fld, body.wrongpw #passp .fl:first-child .fld, body.shortpw #passp .fl:nth-child(2) .fld, body.bademail #editp .mail, body.badlink #addlinkp .fld { box-shadow: 0 0 0 3px #ff8a78; }
+  .sugg { flex-wrap: wrap; gap: 8px; } .sugg button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); }
+  body.noconn #phonep .nc { display: block; }
+  .ccd { display: inline-flex; align-items: center; gap: 2px; padding-right: 10px; margin-right: 4px; border-right: 1px solid #c9d2cf; } .ccd .icon { width: 16px; height: 16px; color: #55635f; }
+  .boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } .boxes span { aspect-ratio: 1; max-height: 64px; border-radius: 14px; background: rgb(255 255 255 / .94); color: var(--felt-deep); display: grid; place-items: center; font: 600 1.6rem/1 var(--font-text); } .boxes span.cur { box-shadow: 0 0 0 3px var(--pay-light); }
+  /* Where you're signed in. */
+  .d-pc { display: none; } @media (min-width: 1100px) and (min-height: 600px) { .d-pc { display: inline; } .d-ph { display: none; } }
+  .dv1 { display: none; } body.devall .dv1 { display: block; } body.devall .dv0 { display: none !important; } body:is(.devout, .devall) #devp .d2, body.devall #devp .d3 { display: none; }
+  /* Language: typing, nothing found, picking Español. */
+  #langp .q1, #langp .q2 { display: none; } body:is(.lq1, .lq2) #langp .q0 { display: none; } body.lq1 #langp .q1, body.lq2 #langp .fld .q2 { display: inline; } body.lq2 #langp p.q2 { display: block; }
+  body.lq1 #langp .langs button:not(.lg-pt), body.lq2 #langp .langs { display: none; }
+  .langs button .icon { display: none; } body:not(.les) .langs .lg-en, body.les .langs .lg-es { color: var(--pay-light); } body:not(.les) .langs .lg-en .icon, body.les .langs .lg-es .icon { display: block; margin-left: 10px; }
+  .langs button small { margin-left: auto; } .langs button:has(small) .icon { margin-left: 10px; }
+  @media (max-height: 500px) and (orientation: landscape) { .langs button .icon { margin-left: auto; } }
+  /* Delete: what goes, for a maker what stays; busy and failed come from the shared button. */
+  body:not(.maker) #delp .mkdel { display: none; }
+  /* Lists: empty states; Your wishlist without Night Lap; Your feed started fresh, and the teen's parent row. */
+  .lempty { display: none; font: 400 1.05rem/1.4 var(--font-text); color: var(--sage); } body.lnone .rpanel .lempty { display: block; }
+  body.lnone #playedp :is(.gl, .lockline), body.lnone #wishp :is(.gl, .fine), body.lnone #ownedp :is(.gl, .fine), body.lnone #feedp :is(.fl0, .fd1), body.lnone #nump :is(.nums, .nbars, .rng) { display: none !important; }
+  body.lnone.nump .nm b { color: var(--sage); }
+  .w2 { display: none; } body.wrm .w2 { display: inline; } body.wrm .w3 { display: none; } body.wrm #wishp .wn { display: none; }
+  .fd1, .tgt, .askpa, .pa0, .pa1, .pa2 { display: none !important; } body.fresh #feedp .fd0 { display: none !important; } body.fresh #feedp .fd1 { display: flex !important; }
+  .donebox { align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: #1f6b4f; font: 600 1.05rem/1.35 var(--font-text); } .donebox .icon { flex: none; width: 24px; height: 24px; }
+  body.teen #feedp .tg0 { display: none; } body.teen #feedp .tgt { display: flex !important; } body.teen:not(.pyes, .pnope) #feedp .pa0, body.teen.pyes #feedp .pa1, body.teen.pnope #feedp .pa2 { display: block !important; }
+  body.teen:not(.pyes) #feedp .askpa { display: flex !important; } body.teen:not(.pyes) #feedp .fl0 { display: none; } body.teen.pyes #feedp .tgt .sw { background: var(--pay); } body.teen.pyes #feedp .tgt .sw::after { left: auto; right: 4px; }
+  body.teen .askpa span { display: none !important; } body.teen:not(.pnope) .askpa .pa0, body.teen.pnope .askpa .pa2 { display: inline !important; }
+  /* Edit your page: a player has no links or Open to work; Open to work off hides its parts. */
+  body.player #editp .mko { display: none !important; }
+  .ow1 { display: none; } body.owoff #editp .ow0 { display: none !important; } body.owoff #editp .ow1 { display: block; } body.owoff #editp .owt .sw { background: rgb(255 255 255 / .2); } body.owoff #editp .owt .sw::after { right: auto; left: 4px; }
+  .owsec { display: flex; flex-direction: column; gap: 14px; } .owsec h3 { margin-bottom: 8px; }
+  .e-mk, .e-pl, .e-st { display: none !important; } body.maker .ebanner .e-mk, body.player .ebanner .e-pl, body.team .ebanner .e-st { display: block !important; }
+  .two2 .on { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--pay-light); } .two2 .on .icon:last-child { width: 18px; height: 18px; }
+  .ebanner span:not(.clip) { display: none; }
+  .fonts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .fr { min-height: 54px; padding: 0 10px; border-radius: 18px; background: var(--felt-raised); font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 6px; } .fr .icon { display: none; width: 18px; height: 18px; } .fr.on { color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); } .fr.on .icon { display: block; }
+  .lk button + button { margin-left: -6px; }
+  .wkrow { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 8px 6px 6px; border-radius: 18px; background: var(--felt-raised); font: 600 1.02rem/1.2 var(--font-text); } .wkrow + .wkrow { margin-top: 8px; } .owsec .addl { margin-top: 10px; }
+  .wkrow .th { position: relative; width: 72px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; flex: none; } .wkrow .th .clip { position: absolute; inset: 0; display: block !important; }
+  .wkrow > span:not(.th) { flex: 1; min-width: 0; display: grid; gap: 4px; } .wkrow small { font: 400 .9rem/1 var(--font-text); color: var(--sage); } .wkrow button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .08); flex: none; }
+  .crop { position: relative; height: 240px; border-radius: 24px; overflow: hidden; } .crop .clip { position: absolute; inset: 0; display: block !important; }
+  .crop .frame { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; transform: translate(-50%, -50%); border-radius: 52px; box-shadow: 0 0 0 999px rgb(0 0 0 / .5), inset 0 0 0 3px #fff; }
+  body:is(.bpic, .bvid) .crop .frame { width: calc(100% - 32px); height: 110px; border-radius: 24px; }
+  .pc1, .pc2 { display: none !important; } body.bpic .pc0, body.bvid .pc0 { display: none !important; } body.bpic .pc1, body.bvid .pc2 { display: inline !important; } body.bpic p.pc1, body.bvid p.pc2 { display: block !important; }
+  #addlinkp .l1 { display: none; } body.badlink #addlinkp .l1 { display: inline; } body.badlink #addlinkp .l0 { display: none !important; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .three button { min-height: 56px; border-radius: 18px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .three .on { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--pay-light); }
+  #morecolp .pals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-height: 500px) and (orientation: landscape) { #editp .rmid { display: block; columns: 2; column-gap: 20px; } #editp .rmid > * { break-inside: avoid; margin-bottom: 12px; } #editp .owsec { display: block; } #editp .owsec > * { margin-bottom: 10px; } #morecolp .pals { grid-template-columns: repeat(4, minmax(0, 1fr)); } .crop { height: 150px; } }
+  /* Pick a song: the picked song in pale blue with a tick; one width for Pick. */
+  .sr .pkw { flex: none; width: 84px; display: grid; justify-items: end; } .sr .pk { width: 84px; } .sr .pkw .icon { display: none; width: 24px; height: 24px; color: var(--pay-light); }
+  .sr.on b { color: var(--pay-light); } .sr.on .pk { display: none; } .sr.on .pkw .icon { display: block; margin-right: 18px; }
+  .sr .pv .h1 { display: none; } body.songhear .sr.hear .pv .h0 { display: none; } body.songhear .sr.hear .pv .h1 { display: grid; } body.songhear .sr.hear .pv { background: var(--pay); }
+  .pv span { display: grid; place-items: center; }
+  .sq1, .sload, .snone, #songp .sfail { display: none; } body:is(.songnone) #songp .sq0 { display: none; } body:is(.songnone) #songp .sq1 { display: inline; }
+  body.songwait #songp .songs, body:is(.songnone, .songfail) #songp .songs { display: none; } body.songwait #songp .sload { display: grid; } body.songnone #songp .snone, body.songfail #songp .sfail { display: block; }
+  @media (max-height: 500px) and (orientation: landscape) { .sr { min-height: 54px; } .sr .art { width: 40px; height: 40px; } #songp .rbot { grid-template-columns: 1fr 1fr; } }
+  /* Numbers: pick a range, a new page, didn't load. */
+  .rng { position: relative; align-self: flex-start; } .rlist { display: none; position: absolute; z-index: 2; top: 50px; left: 0; min-width: 220px; padding: 6px; border-radius: 20px; background: var(--felt-raised); box-shadow: 0 0 0 2px var(--felt); }
+  body.nrange .rlist { display: grid; } .rlist button { min-height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border-radius: 14px; font: 600 1rem/1 var(--font-text); text-align: left; } .rlist .on { color: var(--pay-light); } .rlist .icon { width: 18px; height: 18px; }
+  .nm em { font-weight: 400; color: #9fe0bf; line-height: 1.25; } .nm em.dn { color: #ffb4a8; }
+  body.lfail.nump #nump :is(.nums, .nbars) { display: none; } body.lfail #nump .nf { display: block; } body.lfail #nump .go .g0 { display: none; } body.lfail #nump .go .g1 { display: inline-flex; }
+  @media (max-height: 500px) and (orientation: landscape) { #nump .rmid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-content: start; } #nump .rmid > :is(.rng, .fine, .lempty, .sbad) { grid-column: 1 / -1; } #nump .nums { grid-template-columns: 1fr 1fr; } #nump .nm { padding: 10px 12px; } #nump .nm b { font-size: 1.4rem; } }
+  /* Follower lists: one height, so switching tabs never moves the top; rows open the person's page. */
+  #folp { height: min(720px, calc(100vh - 24px)); } @media (max-width: 600px) and (orientation: portrait) { #folp { height: 88vh; } }
+  .folhead { display: grid; gap: 12px; } @media (max-height: 500px) and (orientation: landscape) { .folhead { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .ppl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; } .ppl > span:not(.face) { min-width: 0; display: grid; gap: 4px; }
+  .pp button { display: inline-flex; align-items: center; gap: 6px; } .pp button .f1 { display: none; } .pp button .icon { width: 18px; height: 18px; }
+  body.pfol #folp .pp-mia button { background: var(--felt-raised); } body.pfol #folp .pp-mia .f0 { display: none; } body.pfol #folp .pp-mia .f1 { display: inline-flex; align-items: center; gap: 6px; }
+  body.unfollowed #folp .fg0 .pp-nora button { background: var(--pay); } body.unfollowed #folp .fg0 .pp-nora button .icon { display: none; } body.unfollowed #folp .fg0 .pp-nora button { font-size: 0; } body.unfollowed #folp .fg0 .pp-nora button::after { content: "Follow"; font: 600 .98rem/1 var(--font-text); }
+  .fg1.l-pl, .fg1.l-st { display: none !important; } body.folg.player .fg1.l-mk, body.folg.team .fg1.l-mk { display: none !important; } body.folg.player .fg1.l-pl, body.folg.team .fg1.l-st { display: grid !important; }
+  .fq1, .fq2, .fnone, .fload, .nf, .g1t { display: none; } body:is(.fq, .fnomatch) #folp .fq0 { display: none; } body.fq #folp .fq1, body.fnomatch #folp .fq2 { display: inline; }
+  body.fq #folp .pl > .pp:not(.pp-mia):not(.pp-lumi), body.fnomatch #folp .pl:not(.fload), body:is(.lload, .lfail, .lnone) #folp .pl:not(.fload) { display: none !important; } body.fnomatch #folp .fnone { display: block; }
+  body.lload #folp .fload { display: grid; gap: 10px; } .fload i { display: block; height: 56px; border-radius: 18px; background: var(--felt-raised); }
+  body.lfail #folp .nf { display: block; } body.lfail #folp button.nf { display: flex; } body.folg .g0t { display: none; } body.folg .g1t { display: inline; }
+  .fmore { text-align: center; } body:is(.fq, .fnomatch, .lload, .lfail, .lnone, .player, .team) #folp .fmore { display: none; }
+  /* QR: Copied turns the button done green; sideways, the code and the address side by side. */
+  #qrp .qq { width: 220px; height: 220px; display: block; } #qrp .qrbox > span:is(.n-mk, .n-pl, .n-st) { line-height: 0; }
+  body.player .qrbox .qface { background: linear-gradient(135deg, #ffb37a, #e8455f); } body.team .qrbox .qface { background: linear-gradient(135deg, #00b49b, #1c4286); border-radius: 12px; }
+  .cp1 { display: none !important; } body.copied #qrp .cp0 { display: none !important; } body.copied #qrp .cp1 { display: inline-flex !important; align-items: center; gap: 10px; } body.copied #qrp .cp { background: #1f6b4f !important; }
+  #qrp .cp > span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+  @media (max-width: 600px) and (orientation: portrait) { #qrp .qq { width: 190px; height: 190px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #qrp .qrbox { grid-template-columns: auto auto; align-items: center; } #qrp .qq { width: 120px; height: 120px; } #qrp .qrbox > span:is(.n-mk, .n-pl, .n-st) { grid-row: auto; } #qrp .rbot { grid-template-columns: 1fr 1fr; } }
+  /* The tick card. */
+  .tk2 { display: flex; align-items: center; gap: 12px; } .tk2 .vb { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--felt-raised); color: var(--pay-light); } .tk2 .vb.studio { color: #c9b6ff; border-radius: 12px; }
+  .tk2 .icon { width: 22px; height: 22px; } .mineonly { display: none !important; } body.mine .mineonly { display: inline-flex !important; }
+  /* Report: the picked reason in pale blue with a tick; Something else opens a box; Pick a reason when none is picked. */
+  #report .why { display: grid; gap: 8px; } .rpanel .why button::before { display: none; }
+  .rpanel .why button.on, body.rother #report .why .oth { outline: none; color: var(--pay-light); }
+  .rpanel .why button.on::after, body.rother #report .why .oth::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  body:is(.rnone, .rother) #report .why .k { color: inherit; } body:is(.rnone, .rother) #report .why .k::after { display: none; }
+  body.rnone #report .go > .g0 { display: none; } body.rnone #report .go > .g2 { display: inline-flex; } body.rnone #report .go { background: var(--felt-raised) !important; color: var(--sage); }
+  #report .otherbox { display: none; } body.rother #report .otherbox { display: flex; flex-direction: column; gap: 8px; font: 600 1rem/1.2 var(--font-text); }
+  #report .otherbox .field { min-height: 54px; display: flex; align-items: center; padding: 0 16px; border-radius: 16px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.05rem/1 var(--font-text); }
+  body.busy #report :is(.why, .otherbox, .also) { opacity: .6; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .why { grid-template-columns: 1fr 1fr; } #report .why button { min-height: 44px; } #report .also small { display: none; } }
+  /* Their own colors: the song chip, the sound button, Sign in and the inbox dot follow them; the picked title font shows. */
+  body.custom .feat .snd { background: rgb(0 0 0 / .35) !important; color: #fff; } body.custom .feat .snd :is(.icon, svg) { color: #fff; }
+  body.custom .top .signbtn { background: #ebd3a2 !important; color: #34454c; } body.custom .ibell .dot { background: #34454c; }
+  body.custom .who h1 .pname { font-family: Georgia, serif; } body.custom .who h1 .vb { color: #34454c; }
+  @media (min-width: 1100px) and (min-height: 600px) { body.custom .who h1 .vb { color: #1c4286; } }
+  body.custom .cover .song { color: #fff; } body.custom .cover .song small { color: rgb(255 255 255 / .85); }
+  body.custom.followed .acts .follow { background: #ebd3a2 !important; color: #34454c; }
+  body:not(.team) .who h1 .vb.n-st, body:not(.maker) .who h1 .vb.n-mk { display: none; }
+  .who h1 .pname > span { display: none; } body.maker .who h1 .pname .n-mk, body.player .who h1 .pname .n-pl, body.team .who h1 .pname .n-st { display: inline; }
+  .ebanner .clip:is(.e-mk, .e-pl, .e-st) { display: none !important; } body.maker .ebanner .clip.e-mk, body.player .ebanner .clip.e-pl, body.team .ebanner .clip.e-st { display: block !important; }
+  .feat .snd .sd1 { display: none; } body.soundon .feat .snd .sd0 { display: none; } body.soundon .feat .snd .sd1 { display: grid; }
+  @media (max-width: 600px) and (orientation: portrait) { .cover { height: 104px; } .who { gap: 6px; } .owork, .inteam { padding: 0 12px 0 8px; gap: 8px; font-size: .88rem; } .inteam .face { width: 24px; height: 24px; border-radius: 8px; } .marks { gap: 6px; flex-wrap: nowrap; } .acts button { min-height: 50px; } }
+  /* E2E fixes round 2 */
+  .gtoast .t-unf .tx { min-width: 0; } .gtoast .t-unf { align-items: center; gap: 10px; }
+  body.custom .rpanel { --felt-raised: #5a6036; --sage: #e2d3b0; }
+  @media (max-width: 600px) and (orientation: portrait) { #qrp .qq { width: 170px; height: 170px; } #qrp .qrbox small, #qrp .qrbox b { overflow-wrap: anywhere; } }
+  .pp b, .pp small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pp > span { min-width: 0; } .pp button { flex: none; }
+  body:not(.lfail) #folp .nf { display: none !important; }
+  a.wk { display: grid; }
+  body.keys.report #report :is(.why, .lede) { display: none; }
+  .nbars { display: grid; gap: 10px; }
+  .person b { white-space: nowrap; }
+  .dev .d-pc { display: none !important; } @media (min-width: 1100px) and (min-height: 600px) { .dev .d-pc { display: inline !important; } .dev .d-ph { display: none !important; } }
+  .dev b > span, .dev small > span { display: none; } .dev b > span.d-ph, .dev small > span.d-ph { display: inline; }
+  @media (min-width: 1100px) and (min-height: 600px) { .dev b > span.d-ph, .dev small > span.d-ph { display: none; } .dev b > span.d-pc, .dev small > span.d-pc { display: inline; } }
+  body.busy .rpanel .go.red { background: #a8322a !important; }
+  @media (max-width: 600px) { .gl .th { width: 64px; } .gl b, .gl small { white-space: normal; } }
+  .who .acts button, .who .acts a { white-space: nowrap; }
 </style>
 </head>
 <body class="maker lbig">
 <main class="screen solidpage" data-state="ready">
   <header class="top">
-    <button class="round glass" aria-label="Back"><i data-icon="back"></i></button>
+    <button class="round glass" aria-label="Back" onclick="history.length > 1 ? history.back() : location.href='feed-a-reels.html'"><i data-icon="back"></i></button>
     <span class="ttl"></span>
-    <button class="round glass" aria-label="Search"><i data-icon="search"></i></button>
-    <button class="round glass" aria-label="Share this page" onclick="location.hash='maker.lbig.qr'"><i data-icon="share"></i></button>
-    <button class="round glass gear" aria-label="Settings" onclick="location.hash='maker.lbig.mine.settings'"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-    <button class="glass signbtn">Sign in</button>
-    <button class="round glass padq" aria-label="Gamepad buttons"><i data-icon="pad"></i><b>?</b></button>
+    <button class="round glass" aria-label="Search" onclick="location.href='feed-a-reels.html#search'"><i data-icon="search"></i></button>
+    <button class="glass signbtn" onclick="location.href='sheets.html#signin'">Sign in</button>
+    <button class="round glass" aria-label="Share this page" onclick="go('qr')"><i data-icon="share"></i></button>
+    <button class="round glass gear" aria-label="Settings" onclick="go('settings')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="round glass padq" aria-label="Gamepad buttons" onclick="go('padhelp')"><i data-icon="pad"></i><b>?</b></button>
   </header>
-  <div class="cover" aria-label="Banner"><div class="clip cv-mk" data-scene="mossWide"></div><div class="clip cv-pl" data-scene="tavern"></div><div class="clip cv-st" data-scene="neon"></div><span class="ckind glass cv-mk"><i data-icon="play"></i>Video</span>
-    <button class="song" onclick="location.hash=document.body.classList.contains('songon')?'maker.lbig':'maker.lbig.songon'"><span class="art"></span><span class="stx"><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="from">Spotify</span></small></span><span class="eq3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp sp0" aria-label="Play the song"><i data-icon="play"></i></span><span class="sp sp1" aria-label="Stop the song"><i data-icon="pause"></i></span></button>
+  <div class="cover" aria-label="Banner"><div class="clip cv-mk" data-scene="mossWide"></div><div class="clip cv-pl" data-scene="tavern"></div><div class="clip cv-st" data-scene="neon"></div>
+    <button class="song glass" onclick="go(document.body.classList.contains('songon') ? '' : 'songon')"><span class="art"></span><span class="stx"><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small class="sk0"><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="from">Spotify</span></small><small class="sk1">Can't play it right now</small></span><span class="eq3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp sp0" aria-label="Play the song"><i data-icon="play"></i></span><span class="sp sp1" aria-label="Stop the song"><i data-icon="pause"></i></span></button>
+  </div>
+  <div class="pmsg"><span class="skel"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span>
+    <div class="pm pfail0"><b>This page didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid"><i data-icon="restart"></i>Try again</button></div>
+    <div class="pm pgone0"><b>This page isn't here</b><span>It moved, or it was taken down.</span><button class="solid" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i>Go to the feed</button></div>
   </div>
   <div class="page">
     <section class="who">
       <span class="face" role="img" aria-label="Their picture"></span>
-      <h1><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> <span class="vb n-mk" title="Verified maker" onclick="location.hash='maker.lbig.vinfo'"><i data-icon="verified"></i></span><span class="vb studio n-st" title="Verified studio"><i data-icon="business"></i></span></h1>
-      <span class="handle"><span class="n-mk">ruken.io/pixelfern</span><span class="n-pl">ruken.io/rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
-      <p class="bio"><span class="b-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
-      <div class="facts"><a class="f-mk fcount" href="#maker.lbig.fol"><b>12.4K</b>followers</a><a class="f-mk fcount" href="#maker.lbig.folg"><b>180</b>following</a><span class="f-mk"><b>3</b>games</span><a class="f-pl fcount" href="#player.fol"><b>210</b>followers</a><span class="f-pl"><b>38</b>reviews</span><span class="f-st"><b>3</b>people</span><span class="f-st"><b>5</b>games</span><a class="f-st fcount" href="#team.fol"><b>31K</b>followers</a></div>
-      <div class="marks">
-        <button class="owork" onclick="location.hash='maker.lbig.work'"><span class="dot"></span>Open to work</button>
-        <button class="inteam" onclick="location.hash='team'"><span class="face"></span>Fern &amp; Frog</button>
-      </div>
-      <p class="mynote">This is your page. Everyone sees it like this.</p>
+      <h1><span class="pname"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span> <button class="vb n-mk" aria-label="Verified maker" onclick="go('vinfo')"><i data-icon="verified"></i></button><button class="vb studio n-st" aria-label="Verified studio" onclick="go('vinfo')"><i data-icon="business"></i></button></h1>
+      <span class="handle"><span class="n-mk">ruken.io/@pixelfern</span><span class="n-pl">ruken.io/@rosa</span><span class="n-st">ruken.io/@fernandfrog</span></span>
       <div class="acts">
-        <button class="follow solid">Follow</button>
-        <button class="contact" onclick="location.hash='maker.lbig.work'">Contact</button>
-        <button class="editme solid" onclick="location.hash='maker.lbig.mine.editp'"><i data-icon="edit"></i>Edit page</button>
-        <button class="editme layb" onclick="location.hash='maker.lbig.mine.look'"><i data-icon="games"></i>Layout</button>
+        <button class="follow solid" onclick="fol()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button>
+        <button class="contact" onclick="go('work')">Contact</button>
+        <button class="editme solid" onclick="go('editp')"><i data-icon="edit"></i>Edit page</button>
+        <button class="editme layb" onclick="go('look')"><i data-icon="games"></i>Layout</button>
+      </div>
+      <p class="bio"><span class="b-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
+      <div class="facts"><a class="f-mk fcount" href="javascript:go('fol')"><b>12.4K</b>followers</a><a class="f-mk fcount" href="javascript:go('folg')"><b>180</b>following</a><span class="f-mk"><b>4</b>games</span><a class="f-pl fcount" href="javascript:go('fol')"><b>210</b>followers</a><a class="f-pl fcount" href="javascript:go('folg')"><b>96</b>following</a><span class="f-pl"><b>38</b>reviews</span><a class="f-st fcount" href="javascript:go('tpeople')"><b>3</b>people</a><span class="f-st"><b>5</b>games</span><a class="f-st fcount" href="javascript:go('fol')"><b>31K</b>followers</a></div>
+      <div class="marks">
+        <button class="owork" onclick="go(document.body.classList.contains('mine') ? 'editp.eow' : 'work')"><span class="dot"></span>Open to work</button>
+        <button class="inteam" onclick="location.hash='team'"><span class="face"></span>Part of Fern &amp; Frog</button>
       </div>
     </section>
-
-
-
-    <section class="yours" aria-label="Only you see this">
-      <h2>Keep playing</h2>
-      <div class="kprow">
-        <button class="kc"><div class="clip" data-scene="mossWide"></div><span class="in glass"><span><b>Moss Runner</b><small>Played 2 hours</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
-        <button class="kc"><div class="clip" data-scene="tavern"></div><span class="in glass"><span><b>Tiny Tavern</b><small>Played 40 minutes</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
-      </div>
-      <div class="rows">
-        <button class="rw" onclick="location.hash='maker.lbig.mine.played'"><b>Everything you played</b><span class="val">7 games</span><i data-icon="next"></i></button>
-        <button class="rw" onclick="location.hash='maker.lbig.mine.wish'"><b>Your wishlist</b><span class="val">3 games</span><i data-icon="next"></i></button>
-        <button class="rw" onclick="location.hash='maker.lbig.mine.owned'"><b>What you own</b><span class="val">2</span><i data-icon="next"></i></button>
-        <button class="rw" onclick="location.hash='maker.lbig.mine.feedme'"><b>Your feed</b><i data-icon="next"></i></button>
-        <button class="rw rnum" onclick="location.hash='maker.lbig.mine.nump'"><b>Page numbers</b><span class="val">1,240 visits this week</span><i data-icon="next"></i></button>
-      </div>
-    </section>
-    <section class="feat" aria-label="Pinned game">
+    <section class="feat" aria-label="Their game, playing">
       <div class="clip" data-scene="mossWide"></div>
-      <button class="snd glass" aria-label="Sound on"><i data-icon="muted"></i></button>
-      <div class="fbar glass"><span><small>Pinned</small><b>Moss Runner</b></span><button class="play solid"><i data-icon="play"></i>Play</button></div>
+      <button class="snd glass" aria-label="Sound" onclick="go(document.body.classList.contains('soundon') ? '' : 'soundon')"><span class="sd0"><i data-icon="muted"></i></span><span class="sd1"><i data-icon="sound"></i></span></button>
+      <div class="fbar glass"><span><b>Moss Runner</b></span><button class="play solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div>
+      <div class="hfail"><b>This video won't play</b><button class="solid" onclick="go('')"><i data-icon="restart"></i>Try again</button></div>
     </section>
     <nav class="chips" aria-label="Their links">
       <a href="#"><span class="mark" style="background:#5865f2">D</span>Discord</a>
@@ -387,214 +699,318 @@
       <a href="#"><span class="mark" style="background:#ff0033">▶</span>YouTube</a>
     </nav>
     <nav class="bigl" aria-label="Their links">
-      <a class="lgame" href="#"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span>Play Moss Runner<small>Pinned game</small></span><i data-icon="play"></i></a>
+      <a class="lgame" href="loading.html#game"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span>Play Moss Runner<small>Their newest game</small></span><i data-icon="play"></i></a>
       <a href="#"><span class="mark" style="background:#5865f2">D</span><span>Discord</span><i data-icon="next"></i></a>
       <a href="#"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io</span><i data-icon="next"></i></a>
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
+    <section class="yours" aria-label="Only you see this">
+      <p class="lockline"><i data-icon="lock"></i>Only you see this part.</p>
+      <h2 class="kp">Keep playing</h2>
+      <div class="kprow">
+        <button class="kc" onclick="location.href='loading.html#game'"><div class="clip" data-scene="mossWide"></div><span class="in glass"><span><b>Moss Runner</b><small>Played 2 hours</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
+        <button class="kc" onclick="location.href='loading.html#game'"><div class="clip" data-scene="tavern"></div><span class="in glass"><span><b>Tiny Tavern</b><small>Played 40 minutes</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
+      </div>
+      <p class="kpnone">Games you play show up here.</p>
+      <div class="rows">
+        <button class="rw rp1" onclick="go('played')"><b>Everything you played</b><span class="val">7 games</span><i data-icon="next"></i></button>
+        <button class="rw rp1" onclick="go('wish')"><b>Your wishlist</b><span class="val"><span class="w3">3 games</span><span class="w2">2 games</span></span><i data-icon="next"></i></button>
+        <button class="rw rp1" onclick="go('owned')"><b>What you own</b><span class="val">2 extras</span><i data-icon="next"></i></button>
+        <button class="rw rp1" onclick="go('feedme')"><b>Your feed</b><i data-icon="next"></i></button>
+        <button class="rw rtm" onclick="location.href='studio.html#team'"><b>Your people</b><span class="val">3 people</span><i data-icon="next"></i></button>
+        <button class="rw rnum" onclick="go('nump')"><b>Page numbers</b><span class="val">1,240 visits this week</span><i data-icon="next"></i></button>
+      </div>
+    </section>
 
-    <div class="seg" role="tablist"><button class="s0">Games</button><button class="s1">Reposts</button><button class="s2">Reviews</button><button class="s4">People</button><button class="s7">Work</button><button class="s5"><i data-icon="save"></i>Saved</button><button class="s6"><i data-icon="heart"></i>Liked</button></div>
+    <div class="seg" role="tablist"><button class="s0" onclick="go('')">Games</button><button class="s1" onclick="go('tposts')">Reposts</button><button class="s2" onclick="go('treviews')">Reviews</button><button class="s4" onclick="go('tpeople')">People</button><button class="s7" onclick="go('tworks')">Work</button><button class="s5" onclick="go('tsaved')"><i data-icon="save"></i>Saved</button><button class="s6" onclick="go('tliked')"><i data-icon="heart"></i>Liked</button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
+    <p class="tabnone"><span class="e-gm">No games yet.</span><span class="e-rp"><span class="n-mk">No reposts yet.</span><span class="n-pl">Rosa hasn't reposted anything yet.</span><span class="n-st">No reposts yet.</span></span><span class="e-rv">No reviews yet.</span><span class="e-sv">Nothing saved yet.</span><span class="e-lv">Nothing liked yet.</span><span class="e-wk">No work here yet.</span>
+      <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow')"><i data-icon="plus"></i>Add your work</button></p>
     <div class="grid">
-      <article class="tile gm"><div class="clip" data-scene="moss"></div><span class="badge glass">New</span><b>Moss Runner</b></article>
-      <article class="tile gm"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></article>
-      <article class="tile gm"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></article>
-      <article class="tile gm"><div class="clip" data-scene="moss"></div><span class="badge glass">Playtest</span><b>Frog Pond</b></article>
-      <article class="tile rp"><div class="clip" data-scene="neon"></div><span class="badge glass"><i data-icon="repost"></i>Repost</span><b>Neon Drift</b></article>
-      <article class="tile rp"><div class="clip" data-scene="tavern"></div><span class="badge glass"><i data-icon="repost"></i>Repost</span><b>Tiny Tavern</b></article>
-      <article class="tile rp"><div class="clip" data-scene="moss"></div><span class="badge glass"><i data-icon="repost"></i>Repost</span><b>Moss Runner</b></article>
-      <article class="tile sv"><div class="clip" data-scene="tavern"></div><b>Frog Inn</b></article>
-      <article class="tile sv"><div class="clip" data-scene="neon"></div><b>Night Lap</b></article>
-      <article class="tile sv"><div class="clip" data-scene="moss"></div><b>Coin Hill</b></article>
+      <a class="tile gm" href="game.html"><div class="clip" data-scene="moss"></div><span class="badge glass">New</span><b>Moss Runner</b></a>
+      <a class="tile gm" href="game.html"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></a>
+      <a class="tile gm" href="game.html"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></a>
+      <a class="tile gm" href="game.html#soon"><div class="clip" data-scene="moss"></div><span class="badge glass">Playtest</span><b>Frog Pond</b></a>
+      <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></a>
+      <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><b>Night Lap</b></a>
+      <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="moss"></div><b>Leaf Jump</b></a>
+      <a class="tile sv" href="game.html"><div class="clip" data-scene="tavern"></div><b>Frog Inn</b></a>
+      <a class="tile sv" href="game.html"><div class="clip" data-scene="neon"></div><b>Night Lap</b></a>
+      <a class="tile sv" href="game.html"><div class="clip" data-scene="moss"></div><b>Coin Hill</b></a>
+      <a class="tile lv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="moss"></div><span class="badge glass"><i data-icon="heart"></i></span><b>Leaf Jump</b></a>
+      <a class="tile lv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><span class="badge glass"><i data-icon="heart"></i></span><b>Tiny Tavern</b></a>
     </div>
     <div class="works">
-      <article class="wk"><span class="wth"><span class="clip" data-scene="mossWide"></span><span class="kind glass"><i data-icon="image"></i>Pictures</span></span><b>Pixel art for Leaf Jump</b><small>Characters and tiles</small></article>
-      <article class="wk"><span class="wth"><span class="clip" data-scene="neon"></span><span class="kind glass"><i data-icon="play"></i>Video</span></span><b>Trailer for Night Lap</b><small>Cut and music</small></article>
-      <article class="wk"><span class="wth"><span class="clip" data-scene="tavern"></span><span class="kind glass"><i data-icon="link"></i>Link</span></span><b>Frog Pond, a jam game</b><small>Made in 48 hours</small></article>
+      <button class="wk" onclick="go('tworks.wview')"><span class="wth"><span class="clip" data-scene="mossWide"></span><span class="kind glass"><i data-icon="image"></i>Pictures</span></span><b>Pixel art for Leaf Jump</b><small>Characters and tiles</small></button>
+      <button class="wk" onclick="go('tworks.wview.wvid')"><span class="wth"><span class="clip" data-scene="neon"></span><span class="kind glass"><i data-icon="play"></i>Video</span></span><b>Trailer for Night Lap</b><small>Cut and music</small></button>
+      <a class="wk" href="https://fernandfrog.itch.io/frog-pond" target="_blank" rel="noopener"><span class="wth"><span class="clip" data-scene="tavern"></span><span class="kind glass"><i data-icon="link"></i>Link</span></span><b>Frog Pond, a jam game</b><small>Made in 48 hours</small></a>
     </div>
     <div class="revs">
-      <article class="rv"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span class="st">★★★★★</span><p>Short levels, lovely music. The frog at the end made me smile.</p></article>
-      <article class="rv"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Neon Drift</b><span class="st">★★★★☆</span><p>Fast and pretty. The last track is too hard for me.</p></article>
-      <article class="rv"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Tiny Tavern</b><span class="st">★★★★★</span><p>I played it three nights in a row.</p></article>
+      <a class="rv" href="game.html#reviews"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span class="st">★★★★★</span><p>Short levels, lovely music. The frog at the end made me smile.</p></a>
+      <a class="rv" href="game.html#reviews"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Neon Drift</b><span class="st">★★★★☆</span><p>Fast and pretty. The last track is too hard for me.</p></a>
+      <a class="rv" href="game.html#reviews"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Tiny Tavern</b><span class="st">★★★★★</span><p>I played it three nights in a row.</p></a>
     </div>
     <div class="people">
-      <article class="person"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern</b><small>Art and levels</small></span><button class="owork"><span class="dot"></span>Open to work</button></article>
-      <article class="person"><span class="face" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>Music</small></span></article>
-      <article class="person"><span class="face" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Code</small></span></article>
+      <div class="person" onclick="location.hash='maker.lbig'"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb"><i data-icon="verified"></i></span></b><small>Art and levels</small></span><button class="owork" onclick="event.stopPropagation(); location.hash='maker.lbig.work'"><span class="dot"></span>Open to work</button></div>
+      <div class="person" onclick="location.hash='player'"><span class="face" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>Music</small></span></div>
+      <div class="person" onclick="location.hash='player'"><span class="face" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Code</small></span></div>
     </div>
-    <button class="rptlink" onclick="location.hash='maker.lbig.report'"><i data-icon="flag"></i>Report this page</button>
+    <button class="rptlink" onclick="go(document.body.classList.contains('signedout') ? 'needsign' : 'report')"><i data-icon="flag"></i>Report this page</button>
   </div>
 
   <nav class="side" aria-label="Main">
     <span class="wordmark" aria-label="Ruken">R</span>
-    <button aria-label="Feed"><i data-icon="home"></i></button>
-    <button aria-label="Search"><i data-icon="search"></i></button>
-    <button aria-label="Add a game"><i data-icon="plus"></i></button>
-    <button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button>
-    <button aria-label="You"><i data-icon="you"></i></button>
+    <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button>
+    <button aria-label="Search" onclick="location.href='feed-a-reels.html#search'"><i data-icon="search"></i></button>
+    <button aria-label="Add a game" onclick="location.href='studio.html#games'"><i data-icon="plus"></i></button>
+    <button class="ibell" aria-label="Inbox, 3 new" onclick="location.href='inbox.html'"><i data-icon="bell"></i><span class="dot"></span></button>
+    <button class="me" aria-label="You" onclick="location.hash='maker.lbig.mine'"><i data-icon="you"></i></button>
   </nav>
   <nav class="nav glass" aria-label="Main">
-    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
+    <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button><button aria-label="Add a game" onclick="location.href='studio.html#games'"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new" onclick="location.href='inbox.html'"><i data-icon="bell"></i><span class="dot"></span></button><button class="me" aria-label="You" onclick="location.hash='maker.lbig.mine'"><i data-icon="you"></i></button>
   </nav>
+  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved</span><span class="t-held"><i data-icon="check"></i>Saved. Others see the new picture once we've checked it.</span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i>Signed out of the Windows computer</span><span class="t-ffail bad">That didn't save<button onclick="go('')"><i data-icon="restart"></i>Try again</button></span></div>
+  <div class="wviewer" role="dialog" aria-label="Their work">
+    <div class="clip wv0" data-scene="mossWide"></div><div class="clip wv1" data-scene="neon"></div>
+    <button class="round glass wvx" aria-label="Close" onclick="go('tworks')"><i data-icon="close"></i></button>
+    <span class="wvn glass"><span class="wv0">1 of 4</span><span class="wv1"><i data-icon="sound"></i></span></span>
+    <button class="round glass wvp" aria-label="Before"><i data-icon="back"></i></button><button class="round glass wvq" aria-label="Next"><i data-icon="next"></i></button>
+    <div class="wvcap glass"><b><span class="wv0">Pixel art for Leaf Jump</span><span class="wv1">Trailer for Night Lap</span></b><small><span class="wv0">Characters and tiles</span><span class="wv1">Cut and music</span></small></div>
+  </div>
 </main>
 
 <div class="rdim"></div>
-<!-- Open to work (owner card 18:22 UTC 12-06): a badge and a way to reach them. Talking and paying happen outside Ruken. -->
-<section id="workp" class="rpanel" role="dialog" aria-labelledby="wkh">
-  <header class="rtop"><h2 id="wkh">Pixel Fern is open to work</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+<section id="workp" class="rpanel" role="dialog" aria-labelledby="workph">
+  <header class="rtop"><h2 id="workph">Pixel Fern is open to work</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <p class="lede">They make games and help other makers with:</p>
+    <p class="lede">Pixel Fern can help with:</p>
     <div class="skills"><span>Pixel art</span><span>Levels</span><span>Godot</span><span>Small games for brands</span></div>
-    <p class="fine">You talk and pay outside Ruken.</p>
-  </div>
-  <footer class="rbot"><button class="go">Email Pixel Fern</button><button class="alt2"><i data-icon="link"></i>Their website</button></footer>
+    <p class="fine">You talk and pay outside Ruken.</p></div>
+  <footer class="rbot"><button class="go pf">Email Pixel Fern</button><button class="alt2 wsite"><i data-icon="link"></i>Their website</button></footer>
 </section>
-<!-- The maker picks how the top of their page looks (owner 18:22 UTC 12-06), like Linktree's layouts. -->
-<section id="lookp" class="rpanel" role="dialog" aria-labelledby="lkh">
-  <header class="rtop"><h2 id="lkh">How your page starts</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+<section id="lookp" class="rpanel" role="dialog" aria-labelledby="lookph">
+  <header class="rtop"><h2 id="lookph">How your page starts</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <div class="lays">
-      <button class="lay on"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><i class="f"></i><i></i><i></i></span>A game playing</button>
-      <button class="lay"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><i></i><i></i><i></i><i></i></span>Your links</button>
-      <button class="lay"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><span class="g"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>Your games</button>
+      <button class="lay l1 pf" onclick="lay('lbig')"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><i class="f"></i><i></i><i></i></span>A game playing</button>
+      <button class="lay l2" onclick="lay('llinks')"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><i></i><i></i><i></i><i></i></span>Your links</button>
+      <button class="lay l3" onclick="lay('lgrid')"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><span class="g"><i></i><i></i><i></i><i></i><i></i><i></i></span><i></i></span>Your games</button>
     </div>
-    <p class="fine">The game playing is Moss Runner. Pin another one from its tile.</p>
-  </div>
-  <footer class="rbot"><button class="go">Save</button></footer>
+    <div class="gl pinrow"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Playing on top</small></span><button onclick="go('look.pinp')">Change</button></div></div>
+  <footer class="rbot"><button class="go" onclick="go('saved')">Save</button></footer>
+</section>
+<section id="pinp" class="rpanel" role="dialog" aria-labelledby="pinph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('look')"><i data-icon="back"></i></button><h2 id="pinph">Which game plays?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><button class="pick on pf"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><i data-icon="check"></i></button><button class="pick"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Neon Drift</b><i data-icon="check"></i></button><button class="pick"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Tiny Tavern</b><i data-icon="check"></i></button><button class="pick"><span class="th"><span class="clip" data-scene="moss"></span></span><b>Frog Pond</b><i data-icon="check"></i></button></div>
+  <footer class="rbot"><button class="go" onclick="go('look')">Done</button></footer>
 </section>
 <section id="setp" class="rpanel" role="dialog" aria-labelledby="setph">
-  <header class="rtop"><h2 id="setph">Settings</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><h2 id="setph">Settings</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
+    <div class="gone" role="status"><b>Your account goes away on 19 December</b><span>Changed your mind? Tap Keep my account.</span></div>
     <div class="rows">
-      <button class="rw" onclick="location.hash='maker.lbig.mine.sname'"><b>Name</b><span class="val">Pixel Fern</span><i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='maker.lbig.mine.sphone'"><b>Phone</b><span class="val">•••• 0142</span><i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='maker.lbig.mine.spass'"><b>Password</b><i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='maker.lbig.mine.sdev'"><b>Signed in on</b><span class="val">3 places</span><i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='maker.lbig.mine.slang'"><b>Language</b><span class="val">English</span><i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='maker.lbig.mine.scook'"><b>Cookies</b><span class="val">On</span><i data-icon="next"></i></button>
-    </div>
-    <div class="rows"><button class="rw"><b>Sign out</b></button><button class="rw danger" onclick="location.hash='maker.lbig.mine.sdel'"><b>Delete my account</b></button></div>
-    <div class="gone" role="status"><b>Your account goes away on 19 December</b><span>Sign in before then and everything stays.</span><button>Keep my account</button></div></div>
-  
+      <button class="rw pf" onclick="go('sname')"><b>Name</b><span class="val">Pixel Fern</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('sphone')"><b>Phone</b><span class="val">•••• 0142</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('spass')"><b>Password</b><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('sdev')"><b>Where you're signed in</b><span class="val">3 places</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('slang')"><b>Language</b><span class="val"><span class="la-en">English</span><span class="la-es">Español</span></span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('scook')"><b>Cookies</b><span class="val">On</span><i data-icon="next"></i></button>
+    </div></div>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go keep" onclick="go('settings.kept')"><span class="g0">Keep my account</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 sout" onclick="location.href='feed-a-reels.html'">Sign out</button><button class="linkish del" onclick="go('sdel')">Delete my account</button></footer>
 </section>
 <section id="namep" class="rpanel" role="dialog" aria-labelledby="nameph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="nameph">Your name</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="nameph"><span class="nd0">Your name</span><span class="nd1">Saved</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <label class="fl">Name<span class="fld">Pixel Fern</span></label><label class="fl">Address<span class="fld"><span class="cc">ruken.io/</span>pixelfern</span></label>
-    <p class="fine">Your old address keeps working for 30 days.</p></div>
-  <footer class="rbot"><button class="go">Save</button></footer>
+    <label class="fl">Name<span class="fld">Pixel Fern</span></label>
+    <label class="fl">Your member address<span class="fld adr"><span class="cc">ruken.io/@</span><span class="a0">pixelfern</span><span class="a1">pixel fern!</span><span class="caret"></span></span>
+      <span class="ferr e-taken">Someone already has @pixelfern. Tap one of these, or type another:</span><span class="ferr e-bad">Use letters, numbers and dots only.</span></label>
+    <div class="sugg e-taken"><button>pixelfern.games</button><button>pixel.fern</button><button>pixelfern2</button></div>
+    <p class="fine nd0">Your old address keeps working for 30 days.</p>
+    <p class="lede nd1">Your page is now ruken.io/@pixelfern. Your old address keeps working for 30 days.</p></div>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('sname.snamedone')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button></footer>
 </section>
 <section id="phonep" class="rpanel" role="dialog" aria-labelledby="phoneph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="phoneph">Your phone number</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="phoneph"><span class="nd0">Your phone number</span><span class="nd1">Your phone number is changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <label class="fl">New phone number<span class="fld"><span class="cc">+1</span>(555) 388-2914</span></label>
-    <p class="fine">We text a code to check it's yours.</p></div>
-  <footer class="rbot"><button class="go">Text me the code</button></footer>
+    <p class="fine nd0">Now •••• 0142</p>
+    <label class="fl nd0">New phone number<span class="fld"><span class="cc ccd">+1<i data-icon="down"></i></span>(555) 388-2914</span>
+      <span class="ferr e-short">That phone number looks too short. Check it and try again.</span><span class="ferr e-used">This number already has an account.</span></label>
+    <p class="sbad e-many">You asked for a lot of codes. Wait a little, then try again.</p>
+    <p class="fine nd0">We text a code to check it's yours.</p>
+    <p class="lede nd1">From now on, sign in with (555) 388-2914.</p></div>
+  <footer class="rbot"><p class="sbad nc">No connection. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('scode')"><span class="g0">Text me the code</span><span class="g5"><span class="spin"></span>Texting you</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button></footer>
+</section>
+<section id="codep" class="rpanel" role="dialog" aria-labelledby="codeph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('sphone')"><i data-icon="back"></i></button><h2 id="codeph">Type the code we texted you</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <p class="lede">We sent it to (555) 388-2914.</p>
+    <div class="boxes"><span>4</span><span>8</span><span>2</span><span class="cur"></span><span></span><span></span></div></div>
+  <footer class="rbot"><button class="go" onclick="go('sphone.phonedone')"><span class="g0">Check the code</span><span class="g5"><span class="spin"></span>Checking</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="linkish">Send me a new code</button></footer>
 </section>
 <section id="passp" class="rpanel" role="dialog" aria-labelledby="passph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="passph">Your password</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="passph"><span class="nd0">Your password</span><span class="nd1">Password changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <label class="fl">Your password now<span class="fld">••••••••••</span></label><label class="fl">New password<span class="fld empty">At least 8 letters or numbers</span></label></div>
-  <footer class="rbot"><button class="go">Save</button><button class="alt2" onclick="location.href='sheets.html#forgot'">I forgot my password</button></footer>
+    <label class="fl nd0">Your password now<span class="fld">••••••••••</span><span class="ferr e-wrong">That password doesn't match. Try again, or tap Forgot your password?</span></label>
+    <label class="fl nd0">New password<span class="fld empty">At least 8 characters</span><span class="ferr e-shortpw">At least 8 characters, please.</span></label>
+    <p class="lede nd1">Use your new password next time you sign in.</p></div>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('spass.passdone')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button><button class="alt2 nd0" onclick="location.href='sheets.html#forgot'">Forgot your password?</button></footer>
 </section>
 <section id="devp" class="rpanel" role="dialog" aria-labelledby="devph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="devph">Where you're signed in</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="devph">Where you're signed in</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <div><div class="dev"><i data-icon="devices"></i><span><b>This phone</b><small>iPhone</small></span><span class="here">You're here</span></div>
-    <div class="dev"><i data-icon="devices"></i><span><b>Windows computer</b><small>2 days ago · Texas</small></span><button>Sign out</button></div>
-    <div class="dev"><i data-icon="devices"></i><span><b>iPad</b><small>3 weeks ago · Texas</small></span><button>Sign out</button></div></div>
-    <p class="fine">Don't know one? Sign it out, then change your password.</p></div>
-  <footer class="rbot"><button class="alt2">Sign out everywhere else</button></footer>
+    <div class="devs"><div class="dev"><i data-icon="devices"></i><span><b><span class="d-ph">This phone</span><span class="d-pc">This computer</span></b><small><span class="d-ph">iPhone</span><span class="d-pc">Mac</span></small></span><span class="here">You're here</span></div>
+    <div class="dev d2"><i data-icon="devices"></i><span><b><span class="d-ph">Windows computer</span><span class="d-pc">iPhone</span></b><small>2 days ago · Texas</small></span><button class="pf" onclick="go('sdev.devout')">Sign out</button></div>
+    <div class="dev d3"><i data-icon="devices"></i><span><b>iPad</b><small>3 weeks ago · Texas</small></span><button>Sign out</button></div></div>
+    <p class="fine dv0">Don't know one? Sign it out, then change your password.</p>
+    <p class="lede dv1">You're only signed in here.</p></div>
+  <footer class="rbot"><button class="alt2 dv0" onclick="go('sdev.devall')">Sign out everywhere else</button></footer>
 </section>
 <section id="langp" class="rpanel" role="dialog" aria-labelledby="langph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="langph">Language</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="langph"><span class="la-en">Language</span><span class="la-es">Idioma</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <span class="fld empty"><i data-icon="search"></i>Find a language</span>
-    <div class="langs"><button class="on">English<i data-icon="check"></i></button><button>Español<small>Spanish</small></button><button>Português<small>Portuguese</small></button><button>Français<small>French</small></button><button>Deutsch<small>German</small></button><button>日本語<small>Japanese</small></button></div></div>
-  
+    <span class="fld"><i data-icon="search"></i><span class="q0 empty"><span class="la-en">Find a language</span><span class="la-es">Busca un idioma</span></span><span class="q1">port</span><span class="q2">klingon</span></span>
+    <div class="langs"><button class="lg-en pf" onclick="go('slang.les')">English<i data-icon="check"></i></button><button class="lg-es" onclick="go('slang.les')">Español<small>Spanish</small><i data-icon="check"></i></button><button class="lg-pt" onclick="go('slang.les')">Português<small>Portuguese</small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Français<small>French</small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Deutsch<small>German</small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">日本語<small>Japanese</small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Italiano<small>Italian</small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Bahasa Indonesia<small>Indonesian</small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Tiếng Việt<small>Vietnamese</small><i data-icon="check"></i></button></div>
+    <p class="lede q2">No language called klingon yet.</p></div>
 </section>
 <section id="cookp" class="rpanel" role="dialog" aria-labelledby="cookph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="cookph">Cookies</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="cookph">Cookies</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <p class="lede">We keep a few small things in your browser: that you're signed in, your place in games, and counts without your name.</p>
-    <div class="tgl"><span>Cookies are on<small>Off signs you out. You can still watch clips.</small></span><i class="sw"></i></div>
+    <p class="lede">We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you.</p>
+    <button class="tgl pf" onclick="go('scook.cookq')"><span>Cookies are on<small>Off signs you out. You can still watch clips.</small></span><i class="sw"></i></button>
     <p class="fine">No ads. We never sell your data.</p></div>
-  <footer class="rbot"><button class="alt2">The whole Cookies page</button></footer>
+  <footer class="rbot"><button class="linkish">Read the whole Cookies page</button></footer>
+</section>
+<section id="cookq" class="rpanel" role="dialog" aria-labelledby="cookqh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('scook')"><i data-icon="back"></i></button><h2 id="cookqh">Turn cookies off?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">This signs you out. You can still watch clips.</p></div>
+  <footer class="rbot"><button class="go pf" onclick="location.href='feed-a-reels.html'">Turn them off</button><button class="alt2" onclick="go('scook')">Keep them on</button></footer>
 </section>
 <section id="delp" class="rpanel" role="dialog" aria-labelledby="delph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="delph">Delete your account?</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="delph">Delete your account?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <p class="lede">We wait 14 days. Sign in before then and nothing is lost. After that, your saves, reviews, talks and anything you bought are gone for good.</p></div>
-  <footer class="rbot"><button class="go red" onclick="location.hash='maker.lbig.mine.settings.deleting'">Delete my account</button><button class="alt2" onclick="location.hash='maker.lbig.mine.settings'">Keep my account</button></footer>
+    <p class="lede">We wait 14 days. Change your mind before then and nothing is lost. After that, your saves, reviews, talks and anything you bought are gone for good.</p>
+    <p class="lede mkdel">Your games stay up. Fern &amp; Frog takes them over, or Ruken if nobody does. Players keep what they bought, and we pay you what you're owed first.</p>
+    <p class="lede memb">Your membership stops on 19 December.</p></div>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go red" onclick="go('settings.deleting')"><span class="g0">Delete my account</span><span class="g5"><span class="spin"></span>Deleting</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2" onclick="go('settings')">Keep my account</button></footer>
 </section>
 <section id="playedp" class="rpanel" role="dialog" aria-labelledby="playedph">
-  <header class="rtop"><h2 id="playedph">Everything you played</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
-  <div class="rmid"><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>2 hours · today</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Tiny Tavern</b><small>40 minutes · yesterday</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Neon Drift</b><small>3 hours · last week</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Coin Hill</b><small>15 minutes · 2 weeks ago</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><p class="fine">Only you see this.</p></div>
-  
+  <header class="rtop"><h2 id="playedph">Everything you played</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lockline"><i data-icon="lock"></i>Only you see this.</p><div class="gl pf"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Played 2 hours · today</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Tiny Tavern</b><small>Played 40 minutes · yesterday</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Neon Drift</b><small>Played 3 hours · last week</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="moss"></span></span><span><b>Coin Hill</b><small>Played 15 minutes · 2 weeks ago</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Leaf Jump</b><small>Played 1 hour · last month</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><small>Played 20 minutes · in October</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small>Played 5 minutes · in September</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><p class="lempty">Nothing played yet.</p></div>
 </section>
 <section id="wishp" class="rpanel" role="dialog" aria-labelledby="wishph">
-  <header class="rtop"><h2 id="wishph">Your wishlist</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
-  <div class="rmid"><div class="gl"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small>Out 30 January</small></span><button>Remove</button></div><div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn 2</b><small>Out in spring</small></span><button>Remove</button></div><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Leaf Jump</b><small>Out now</small></span><button class="solid"><i data-icon="play"></i>Play</button></div></div>
-  
+  <header class="rtop"><h2 id="wishph">Your wishlist</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="gl wn pf"><a class="glk" href="game.html#soon.wished"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small>Out 30 January</small></span></a><button class="rmx" aria-label="Take it off"><i data-icon="close"></i></button></div><div class="gl"><a class="glk" href="game.html#soon.wished"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn 2</b><small>Out in spring</small></span></a><button class="rmx" aria-label="Take it off"><i data-icon="close"></i></button></div><div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Leaf Jump</b><small>Out now</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button><button class="rmx" aria-label="Take it off"><i data-icon="close"></i></button></div><p class="fine">We'll tell you in your inbox the day each one comes out.</p><p class="lempty">No games on your wishlist yet.</p></div>
 </section>
 <section id="ownedp" class="rpanel" role="dialog" aria-labelledby="ownedph">
-  <header class="rtop"><h2 id="ownedph">What you own</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
-  <div class="rmid"><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Pass</b><small>Moss Runner · season pass</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>The Cellar</b><small>Tiny Tavern · extra</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><p class="fine">Yours on every phone and computer you sign in on.</p></div>
-  
+  <header class="rtop"><h2 id="ownedph">What you own</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="gl pf"><a class="glk" href="game.html#store"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Pass</b><small>Moss Runner · season pass · bought 2 November</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><div class="gl"><a class="glk" href="game.html#store"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>The Cellar</b><small>Tiny Tavern · extra · bought 14 October</small></span></a><button class="solid" onclick="location.href='loading.html#game'"><i data-icon="play"></i>Play</button></div><p class="fine">Yours on every phone and computer you sign in on.</p><p class="lempty">No extras yet.</p></div>
 </section>
 <section id="feedp" class="rpanel" role="dialog" aria-labelledby="feedph">
-  <header class="rtop"><h2 id="feedph">Your feed</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><h2 id="feedph">Your feed</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <h3>More of</h3><div class="chips2"><span>Jumping games<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Cute<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Pixel Fern<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Short games<button aria-label="Remove"><i data-icon="close"></i></button></span></div>
-    <h3>Less of</h3><div class="chips2"><span>Racing<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Scary<button aria-label="Remove"><i data-icon="close"></i></button></span></div>
-    <div class="tgl"><span>Learn from what I watch<small>Off: everyone gets the same fresh games.</small></span><i class="sw"></i></div></div>
-  <footer class="rbot"><button class="alt2">Start my feed fresh</button></footer>
+    <p class="lede fd0">Your feed learns from what you watch, play and tap. Take anything away and it stops.</p>
+    <div class="donebox fd1"><i data-icon="check"></i>Done. Your feed starts fresh, like the first day.</div>
+    <h3 class="fd0 fl0">More of</h3><div class="chips2 fd0 fl0"><span class="pf">Jumping games<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Cute<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Lumi<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Short games<button aria-label="Take it off"><i data-icon="close"></i></button></span></div>
+    <h3 class="fd0 fl0">Less of</h3><div class="chips2 fd0 fl0"><span>Racing<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Scary<button aria-label="Take it off"><i data-icon="close"></i></button></span></div>
+    <p class="lempty">Nothing yet. Watch a few clips and it learns.</p>
+    <div class="tgl tg0"><span>Learn from what I watch<small>Off: everyone gets the same fresh games.</small></span><i class="sw"></i></div>
+    <div class="tgl tgt"><span>Learn from what I watch<small class="pa0">A parent says yes first.</small><small class="pa1">Your parent said yes.</small><small class="pa2">Your parent said no.</small></span><i class="sw off"></i></div>
+    <button class="alt2 askpa" onclick="location.href='sheets.html#parent'"><span class="pa0">Ask a parent</span><span class="pa2">Ask again</span></button></div>
+  <footer class="rbot"><button class="alt2 fd0" onclick="go('feedme.fresh')">Start my feed fresh</button></footer>
 </section>
 <section id="editp" class="rpanel" role="dialog" aria-labelledby="editph">
-  <header class="rtop"><h2 id="editph">Edit your page</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><h2 id="editph">Edit your page</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <div class="epic"><span class="face"></span><button><i data-icon="image"></i>New picture</button></div>
-    <label class="fl">One line about you<span class="fld">Small bright games about moss, coins and frogs.</span></label>
-
+    <div class="epic"><span class="face"></span><button class="pf" onclick="go('editp.picp')"><i data-icon="image"></i>New picture</button></div>
+    <label class="fl">One line about you<span class="fld bio2"><span class="n-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="n-pl">Cozy games after work. I review everything I finish.</span><span class="n-st">Three friends making short, happy games.</span><span class="caret"></span></span></label>
     <h3>Banner</h3>
-    <div class="ebanner"><span class="clip" data-scene="mossWide"></span><span><i data-icon="play"></i>Video, plays without sound</span></div>
-    <div class="two2"><button><i data-icon="image"></i>Picture</button><button><i data-icon="play"></i>Video</button></div>
+    <div class="ebanner"><span class="clip e-mk" data-scene="mossWide"></span><span class="clip e-pl" data-scene="tavern"></span><span class="clip e-st" data-scene="neon"></span></div>
+    <div class="two2"><button onclick="go('editp.picp.bpic')"><i data-icon="image"></i>Picture</button><button class="on" onclick="go('editp.picp.bvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button></div>
+    <button class="linkish nob">No banner</button>
     <h3>Song</h3>
-    <div class="esong"><span class="art"></span><span><b>Moss Waltz</b><small>Lumi · Spotify</small></span><button onclick="location.hash='maker.lbig.mine.songpick'">Change</button></div>
-    <h3>Colours</h3>
+    <div class="esong"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · Spotify</small></span><button onclick="go('songpick')">Change</button></div>
+    <h3>Title font</h3>
+    <div class="fonts"><button class="fr on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></button><button class="fr" style="font-family:Georgia,serif">Old Book<i data-icon="check"></i></button><button class="fr" style="font-family:var(--font-text);font-weight:700">Plain Bold<i data-icon="check"></i></button></div>
+    <h3>Colors</h3>
     <div class="pals">
       <button class="pal on"><i><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i>Ruken</button>
       <button class="pal"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i>Olive</button>
-      <button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbour</button>
+      <button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button>
       <button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button>
     </div>
-    <h3>Links</h3>
-    <div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small>discord.gg/pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
-    <div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
-    <div class="lk"><span class="mark" style="background:#ff0033">▶</span><span>YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
-    <button class="addl"><i data-icon="plus"></i>Add a link</button>
-    <div class="tgl"><span>Open to work<small>Shows a badge and a Contact button.</small></span><i class="sw"></i></div>
-    <label class="fl">How to reach you<span class="fld">hello@pixelfern.com</span></label>
+    <button class="linkish" onclick="go('editp.morecol')">More colors</button>
+    <h3 class="mko">Links</h3>
+    <div class="mko lkl"><div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small>discord.gg/pixelfern</small></span><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#ff0033">▶</span><span>YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div></div>
+    <button class="addl mko" onclick="go('editp.addlink')"><i data-icon="plus"></i>Add a link</button>
+    <div class="owsec mko">
+      <button class="tgl owt" onclick="go(document.body.classList.contains('owoff') ? 'editp.eow' : 'editp.eow.owoff')"><span>Open to work<small>Shows a badge, a Contact button and your work.</small></span><i class="sw"></i></button>
+      <p class="fine ow1">Your work stays saved. Visitors don't see it.</p>
+      <div class="ow0"><h3>What you can help with</h3><div class="chips2"><span>Pixel art<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Levels<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Godot<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Small games for brands<button aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="linkish">Add one</button></div>
+      <label class="fl ow0">How to reach you<span class="fld mail">hello@pixelfern.com</span><span class="ferr e-mail">That email doesn't look right. Check it and try again.</span></label>
+      <label class="fl ow0">Your website<span class="fld">pixelfern.com</span></label>
+      <div class="ow0"><h3>Your work</h3>
+        <div class="wkrow"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span>Pixel art for Leaf Jump<small>Pictures</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
+        <div class="wkrow"><span class="th"><span class="clip" data-scene="neon"></span></span><span>Trailer for Night Lap<small>Video</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
+        <div class="wkrow"><span class="th"><span class="clip" data-scene="tavern"></span></span><span>Frog Pond, a jam game<small>Link</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
+        <button class="addl" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add work</button></div>
+    </div>
     <p class="fine">We check new pictures and links before others see them.</p></div>
-  <footer class="rbot"><button class="go">Save</button></footer>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
-<section id="vinfop" class="rpanel" role="dialog" aria-labelledby="vih">
-  <header class="rtop"><h2 id="vih">Verified maker</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
-  <div class="rmid"><p class="lede">Ruken checked that Pixel Fern is who they say. Ticks are free. Nobody can buy one.</p>
-  <p class="lede"><span class="vb studio"><i data-icon="business"></i></span> A lilac square tick means a verified studio.</p></div>
-  <footer class="rbot"><button class="go" onclick="location.hash='maker.lbig'">Got it</button></footer>
+<section id="picp" class="rpanel" role="dialog" aria-labelledby="picph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="picph"><span class="pc0">New picture</span><span class="pc1">Banner picture</span><span class="pc2">Banner video</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="crop"><span class="clip" data-scene="mossWide"></span><span class="frame"></span></div>
+    <p class="fine pc0">Drag to move it. Pinch to make it bigger.</p><p class="fine pc1">Drag to move it. Pinch to make it bigger.</p><p class="fine pc2">It plays without sound, over and over.</p>
+    <button class="alt2 pf"><i data-icon="image"></i><span class="pc0">Pick another picture</span><span class="pc1">Pick another picture</span><span class="pc2">Pick another video</span></button></div>
+  <footer class="rbot"><button class="go" onclick="go('editp')">Use this</button></footer>
+</section>
+<section id="addlinkp" class="rpanel" role="dialog" aria-labelledby="addlinkph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="addlinkph">Add a link</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <label class="fl">Paste the link<span class="fld"><span class="l0">discord.gg/pixelfern</span><span class="l1">discord pixelfern</span></span><span class="ferr e-link">That link doesn't work. Check it and try again.</span></label>
+    <div class="lk l0"><span class="mark" style="background:#5865f2">D</span><span>Discord<small>discord.gg/pixelfern</small></span></div></div>
+  <footer class="rbot"><button class="go pf" onclick="go('editp')">Add link</button></footer>
+</section>
+<section id="addworkp" class="rpanel" role="dialog" aria-labelledby="addworkph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="addworkph">Add work</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="three"><button class="on pf"><i data-icon="image"></i>Pictures</button><button><i data-icon="play"></i>Video</button><button><i data-icon="link"></i>Link</button></div>
+    <label class="fl">What is it?<span class="fld empty">For example: Art for Leaf Jump</span></label>
+    <label class="fl">One more line (you can leave it empty)<span class="fld empty">For example: Characters and tiles</span></label></div>
+  <footer class="rbot"><button class="go" onclick="go('editp.eow')">Add it</button></footer>
+</section>
+<section id="morecolp" class="rpanel" role="dialog" aria-labelledby="morecolph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="morecolph">More colors</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="pals"><button class="pal on pf"><i><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i>Ruken</button><button class="pal"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i>Olive</button><button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button><button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button><button class="pal"><i><b style="background:#23734a"></b><b style="background:#e9e2c8"></b><b style="background:#1d2a22"></b><b style="background:#e2b540"></b></i>Moss</button><button class="pal"><i><b style="background:#f48067"></b><b style="background:#fde9d9"></b><b style="background:#3b1f2b"></b><b style="background:#00b49b"></b></i>Coral</button><button class="pal"><i><b style="background:#1d1f3d"></b><b style="background:#c7c9f0"></b><b style="background:#f4f0e6"></b><b style="background:#ff6b8b"></b></i>Night</button><button class="pal"><i><b style="background:#c9a66b"></b><b style="background:#f6efe1"></b><b style="background:#4a3a28"></b><b style="background:#2a7de1"></b></i>Sand</button></div><p class="fine">Every set comes from a Japanese color book from 1933.</p></div>
+  <footer class="rbot"><button class="go" onclick="go('editp')">Done</button></footer>
+</section>
+<section id="leaveq" class="rpanel" role="dialog" aria-labelledby="leaveqh">
+  <header class="rtop"><h2 id="leaveqh">Leave without saving?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">Your changes go away.</p></div>
+  <footer class="rbot"><button class="go pf" onclick="go('')">Leave without saving</button><button class="alt2" onclick="go('editp')">Keep editing</button></footer>
+</section>
+<section id="vinfop" class="rpanel" role="dialog" aria-labelledby="vinfoph">
+  <header class="rtop"><span class="big tkb"><span class="n-mk"><i data-icon="verified"></i></span><span class="n-pl"></span><span class="n-st"><i data-icon="business"></i></span></span><h2 id="vinfoph"><span class="n-mk">Verified maker</span><span class="n-pl"></span><span class="n-st">Verified studio</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <p class="lede"><span class="n-mk">Ruken checked that Pixel Fern is who they say.</span><span class="n-pl"></span><span class="n-st">Ruken checked that Fern &amp; Frog is a real studio.</span> Ticks are free. Nobody can buy one.</p>
+    <p class="lede tk2"><span class="vb"><i data-icon="verified"></i></span>A pale blue round tick means a verified maker.</p>
+    <p class="lede tk2"><span class="vb studio"><i data-icon="business"></i></span>A lilac square tick means a verified studio.</p>
+    <a class="linkish mineonly" href="studio.html#verify">How to ask for a tick</a></div>
+  <footer class="rbot"><button class="go pf" onclick="go('')">Got it</button></footer>
 </section>
 <section id="nump" class="rpanel" role="dialog" aria-labelledby="numph">
-  <header class="rtop"><h2 id="numph">Page numbers</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><h2 id="numph">Page numbers</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <button class="range">Last 7 days<i data-icon="down"></i></button>
+    <div class="rng"><button class="range pf" onclick="go(document.body.classList.contains('nrange') ? 'nump' : 'nump.nrange')"><span class="r7">Last 7 days</span><i data-icon="down"></i></button>
+      <div class="rlist"><button class="on">Last 7 days<i data-icon="check"></i></button><button>Last 30 days</button><button>Last year</button></div></div>
     <div class="nums">
-      <div class="nm"><small>Visits</small><b>1,240</b><em>+18%</em></div>
-      <div class="nm"><small>Link taps</small><b>312</b><em>+6%</em></div>
-      <div class="nm"><small>Contact taps</small><b>18</b><em>+4</em></div>
-      <div class="nm"><small>New followers</small><b>46</b><em>+12</em></div>
+      <div class="nm"><small>Visits</small><b>1,240</b><em>18% more than the week before</em></div>
+      <div class="nm"><small>Link taps</small><b>312</b><em>6% more than the week before</em></div>
+      <div class="nm"><small>Contact taps</small><b>18</b><em class="dn">3 fewer than the week before</em></div>
+      <div class="nm"><small>New followers</small><b>46</b><em>12 more than the week before</em></div>
     </div>
-    <h3>Where visitors came from</h3>
+    <div class="nbars"><h3>Where visitors came from</h3>
     <div class="bars">
       <div class="bar2">The feed<span>52%</span><i><b style="width:52%"></b></i></div>
       <div class="bar2">Game pages<span>21%</span><i><b style="width:21%"></b></i></div>
@@ -606,43 +1022,128 @@
       <div class="bar2">Discord<span>164</span><i><b style="width:100%"></b></i></div>
       <div class="bar2">itch.io<span>98</span><i><b style="width:60%"></b></i></div>
       <div class="bar2">YouTube<span>50</span><i><b style="width:30%"></b></i></div>
-    </div>
-    <p class="fine">Only you and your team see these.</p></div>
-  
+    </div></div>
+    <p class="lempty">No visits yet. Share your page and they show up here.</p>
+    <p class="sbad nf">These didn't load. Check your Wi&#8209;Fi or data, then try again.</p>
+    <p class="fine"><span class="n-mk">Only you see these.</span><span class="n-pl"></span><span class="n-st">Only your team sees these.</span></p></div>
+  <footer class="rbot"><button class="go" onclick="go('')"><span class="g0">Done</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
 <section id="folp" class="rpanel" role="dialog" aria-labelledby="folph">
-  <header class="rtop"><h2 id="folph"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><h2 id="folph"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <div class="seg2"><button class="g0" onclick="location.hash='maker.lbig.fol'"><span class="n-mk">12.4K</span><span class="n-pl">210</span><span class="n-st">31K</span> followers</button><button class="g1" onclick="location.hash='maker.lbig.folg'"><span class="n-mk">180</span><span class="n-pl">96</span><span class="n-st">40</span> following</button></div>
-    <span class="fld empty"><i data-icon="search"></i>Find someone</span>
-    <div class="pl fg0"><div class="pp"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>ruken.io/nora</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small>Follows you</small></span><button>Follow</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>ruken.io/leo</small></span><button>Follow</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>ruken.io/sam</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#1c4286)"></span><span><b>Kai</b><small>ruken.io/kai</small></span><button>Follow</button></div></div>
-    <div class="pl fg1"><div class="pp"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog</b><small>Studio</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>Maker</small></span><button>Follow</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>Maker</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi</b><small>Maker</small></span><button>Follow</button></div></div></div>
-  
+    <div class="folhead"><div class="seg2"><button class="g0" onclick="go('fol')"><span class="n-mk">12.4K</span><span class="n-pl">210</span><span class="n-st">31K</span> followers</button><button class="g1" onclick="go('folg')"><span class="n-mk">180</span><span class="n-pl">96</span><span class="n-st">40</span> following</button></div>
+    <span class="fld fqx"><i data-icon="search"></i><span class="fq0">Find someone</span><span class="fq1">mi<span class="caret"></span></span><span class="fq2">zzz<span class="caret"></span></span></span></div>
+    <div class="pl fg0"><div class="pp pp-nora"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>ruken.io/@nora</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><i data-icon="check"></i>Following</button></div><div class="pp pp-mia"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small>Follows you</small></span></a><button class="pf" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-leo"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>ruken.io/@leo</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-sam"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>ruken.io/@sam</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><i data-icon="check"></i>Following</button></div><div class="pp pp-kai"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#1c4286)"></span><span><b>Kai</b><small>ruken.io/@kai</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div></div>
+    <div class="pl fg1 l-mk"><div class="pp pp-ff"><a class="ppl" href="profile.html#team" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog <span class="vb studio"><i data-icon="business"></i></span></b><small>ruken.io/@fernandfrog</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><i data-icon="check"></i>Following</button></div><div class="pp pp-neon"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>ruken.io/@neonkit</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-toad"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>ruken.io/@toadhall</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><i data-icon="check"></i>Following</button></div><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>ruken.io/@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div></div><div class="pl fg1 l-pl"><div class="pp pp-fern"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb"><i data-icon="verified"></i></span></b><small>ruken.io/@pixelfern</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><i data-icon="check"></i>Following</button></div><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>ruken.io/@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-nora"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>ruken.io/@nora</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ff"><a class="ppl" href="profile.html#team" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog <span class="vb studio"><i data-icon="business"></i></span></b><small>ruken.io/@fernandfrog</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><i data-icon="check"></i>Following</button></div></div><div class="pl fg1 l-st"><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>ruken.io/@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-toad"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>ruken.io/@toadhall</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><i data-icon="check"></i>Following</button></div><div class="pp pp-neon"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>ruken.io/@neonkit</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div></div>
+    <div class="pl fload"><i></i><i></i><i></i><i></i></div>
+    <p class="lempty"><span class="g0t">No followers yet.</span><span class="g1t">Not following anyone yet.</span></p>
+    <p class="lede fnone">Nobody called zzz here.</p>
+    <p class="sbad nf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 nf"><i data-icon="restart"></i>Try again</button>
+    <p class="fine fmore">Scroll for more.</p></div>
 </section>
 <section id="qrp" class="rpanel" role="dialog" aria-labelledby="qrph">
-  <header class="rtop"><h2 id="qrph">Share Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><h2 id="qrph">Share&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <div class="qrbox"><svg viewBox="-2 -2 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for ruken.io/pixelfern"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#111314"/></svg><span class="qface"></span><b>ruken.io/pixelfern</b></div></div>
-  <footer class="rbot"><button class="go"><i data-icon="link"></i>Copy link</button><button class="alt2"><i data-icon="share"></i>Share</button></footer>
+    <p class="lede">Point a phone's camera at this to open <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span>'s page.</p>
+    <div class="qrbox"><span class="n-mk"><svg class="qq q-mk" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM14 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM15 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z" fill="#0b2421"/></svg></span><span class="n-pl"><svg class="qq q-pl" viewBox="-2 -2 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#0b2421"/></svg></span><span class="n-st"><svg class="qq q-st" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z" fill="#0b2421"/></svg></span><span class="qface"></span><b><span class="n-mk">ruken.io/@pixelfern</span><span class="n-pl">ruken.io/@rosa</span><span class="n-st">ruken.io/@fernandfrog</span></b></div></div>
+  <footer class="rbot"><button class="go cp pf" onclick="go('qr.copied')"><span class="cp0"><i data-icon="link"></i>Copy link</span><span class="cp1"><i data-icon="check"></i>Copied</span></button><button class="alt2" onclick="location.href='feed-a-reels.html#ways'"><i data-icon="more"></i>More ways</button></footer>
 </section>
 <section id="songp" class="rpanel" role="dialog" aria-labelledby="songph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.editp'"><i data-icon="back"></i></button><h2 id="songph">Pick a song</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="songph">Pick a song</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <span class="fld"><i data-icon="search"></i>moss</span>
-    <div class="songs"><div class="sr on"><span class="art" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Moss Waltz</b><small>Lumi</small></span><button class="pv" aria-label="Hear a bit"><i data-icon="play"></i></button><button class="pk">Picked</button></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Moss and Stone</b><small>The Ponds</small></span><button class="pv" aria-label="Hear a bit"><i data-icon="play"></i></button><button class="pk">Pick</button></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#f48067,#9b6bff)"></span><span><b>Mossy Morning</b><small>June Fields</small></span><button class="pv" aria-label="Hear a bit"><i data-icon="play"></i></button><button class="pk">Pick</button></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Moss Lullaby</b><small>Leo Hart</small></span><button class="pv" aria-label="Hear a bit"><i data-icon="play"></i></button><button class="pk">Pick</button></div></div>
-    <p class="fine">Songs come from Spotify. Visitors hear a short part.</p>
-    <button class="alt2">No song</button>
-  </div>
+    <span class="fld"><i data-icon="search"></i><span class="sq0">moss</span><span class="sq1">mosz</span><span class="caret"></span></span>
+    <div class="songs"><div class="sr on"><span class="art" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Moss Waltz</b><small>Lumi</small></span><button class="pv pf" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><button class="pk">Pick</button><i data-icon="check"></i></span></div><div class="sr hear"><span class="art" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Moss and Stone</b><small>The Ponds</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><button class="pk">Pick</button><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#f48067,#9b6bff)"></span><span><b>Mossy Morning</b><small>June Fields</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><button class="pk">Pick</button><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Moss Lullaby</b><small>Leo Hart</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><button class="pk">Pick</button><i data-icon="check"></i></span></div></div>
+    <div class="pl fload sload"><i></i><i></i><i></i></div>
+    <p class="lede snone">No songs called mosz.</p>
+    <p class="sbad sfail">Spotify isn't answering. Try again.</p>
+    <p class="fine">Songs come from Spotify. Visitors hear a short part.</p></div>
+  <footer class="rbot"><button class="go" onclick="go('editp')">Done</button><button class="alt2" onclick="go('editp')">No song</button></footer>
 </section>
-<section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
-  <header class="rtop"><h2 id="rph">Report Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+<section id="report" class="rpanel" role="dialog" aria-labelledby="reporth">
+  <header class="rtop"><h2 id="reporth">Report&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <p class="lede">What's wrong?</p>
-    <div class="why"><button>Their page isn't OK for kids</button><button>They're mean or hateful</button><button class="on">They're pretending to be someone else</button><button>A link goes somewhere bad</button><button>Something else</button></div>
-  </div>
-  <footer class="rbot"><button class="go">Send report</button></footer>
+    <p class="lede">What's wrong with this page?</p>
+    <div class="why"><button>It's not OK for kids</button><button>It's mean or hateful</button><button class="on k pf">It's pretending to be someone else</button><button>A link goes somewhere bad</button><button class="oth">Something else</button></div>
+    <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">Their links go to a fake shop<span class="caret"></span></span></label></div>
+  <footer class="rbot"><div class="also"><span>Hide everything from&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span><small>You won't see their posts any more.</small></span><i class="sw"></i></div><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('reported')"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick a reason</span></button></footer>
 </section>
-<script>const v = () => { document.body.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' '); scrollTo(0, 0); }; v(); addEventListener('hashchange', v);</script>
+<section id="reported" class="rpanel" role="dialog" aria-labelledby="reportedh">
+  <header class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="reportedh">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">We'll look at it soon. You won't see anything from <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> again.</p></div>
+  <footer class="rbot"><button class="go pf" onclick="go('')">Done</button></footer>
+</section>
+<section id="askp" class="rpanel" role="dialog" aria-labelledby="askph">
+  <header class="rtop"><h2 id="askph">Sign in first</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">Ruken keeps what you pick: the people you follow, your wishlist, reviews and what you buy.</p></div>
+  <footer class="rbot"><button class="go pf" onclick="location.href='sheets.html#signin'">Sign in</button><button class="alt2" onclick="location.href='sheets.html#signup'">Make an account</button></footer>
+</section>
+  <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
+    <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></div>
+    <div class="pfig">
+    <svg class="pdraw" viewBox="0 0 520 330" aria-hidden="true">
+    <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M150 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/><path d="M308 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/></g>
+    <path d="M170 78h180c42 0 62 26 70 70l14 74c6 34-26 52-48 30l-40-42H176l-40 42c-22 22-54 4-48-30l14-74c8-44 28-70 68-70z" fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="132" y="64" width="92" height="22" rx="11"/><rect x="296" y="64" width="92" height="22" rx="11"/></g>
+    <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="2.5"><circle cx="166" cy="140" r="17"/><circle cx="308" cy="190" r="15"/></g>
+    <circle cx="166" cy="140" r="6" fill="rgb(255 255 255 / .55)"/><circle cx="308" cy="190" r="6" fill="rgb(255 255 255 / .55)"/>
+    <path d="M206 172h12v14h14v12h-14v14h-12v-14h-14v-12h14z" fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="354" cy="120" r="9"/><circle cx="334" cy="140" r="9"/><circle cx="374" cy="140" r="9"/></g><circle cx="354" cy="160" r="9" fill="#fff"/>
+    <g fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2"><rect x="236" y="116" width="18" height="11" rx="5.5"/><rect x="266" y="116" width="18" height="11" rx="5.5"/></g>
+    <g stroke="#bfe3ff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M242 22L224 68"/><path d="M278 22L296 68"/><path d="M245 114L245 104"/><path d="M383 140L428 140"/><path d="M354 169L354 280"/><path d="M166 157L166 280"/><path d="M212 212L212 280"/><path d="M308 205L308 306"/></g>
+    <g fill="#bfe3ff"><circle cx="224" cy="68" r="3"/><circle cx="296" cy="68" r="3"/><circle cx="245" cy="114" r="3"/><circle cx="383" cy="140" r="3"/><circle cx="354" cy="169" r="3"/><circle cx="166" cy="157" r="3"/><circle cx="212" cy="212" r="3"/><circle cx="308" cy="205" r="3"/></g>
+    </svg>
+    <span class="pl" style="left:50.0%;top:4.2%;transform:translate(-50%,-50%)">Tabs</span>
+    <span class="pl" style="left:47.1%;top:28.5%;transform:translate(-50%,-50%)">This help</span>
+    <span class="pl" style="left:83.5%;top:42.4%;transform:translateY(-50%)">Back</span>
+    <span class="pl" style="left:66.2%;top:87.9%;transform:translateY(-50%)">Choose</span>
+    <span class="pl" style="right:57.3%;top:87.9%;transform:translateY(-50%)">Move</span>
+    <span class="pl" style="left:59.2%;top:96.4%;transform:translate(-50%,-50%)">Scroll</span>
+    </div>
+  </section>
+  <div class="osk" aria-hidden="true"><span>Keyboard</span></div>
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button class="on">m</button><button class="w2" aria-label="Delete"><i data-icon="del"></i></button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
+  </div>
+<script>
+/* Every tap keeps the page you are on (E2E pass 12-06): go('x') = this page's type, layout and mine/signed out/gamepad, then x. */
+const base = () => { const c = document.body.classList; const t = c.contains('player') ? 'player' : c.contains('team') ? 'team' : 'maker'; let h = t;
+  if (t === 'maker') h += '.' + (['llinks', 'lgrid'].find(x => c.contains(x)) || 'lbig');
+  for (const k of ['mine', 'signedout', 'pad', 'custom', 'notopen', 'les']) if (c.contains(k)) h += '.' + k; return h; };
+const go = s => { location.hash = base() + (s ? '.' + s : ''); };
+const lay = l => { location.hash = base().replace(/\.(lbig|llinks|lgrid)/, '.' + l) + '.look'; };
+const signed = () => !document.body.classList.contains('signedout');
+const fol = () => signed() ? go(document.body.classList.contains('followed') ? 'unfollowed' : 'followed') : go('needsign');
+const fol2 = () => signed() ? go((document.body.classList.contains('folg') ? 'folg' : 'fol') + '.pfol') : go('needsign');
+/* A state lower on the page scrolls there, so its shot shows it. */
+const AT = [['tposts', '.seg'], ['treviews', '.seg'], ['tpeople', '.seg'], ['tsaved', '.seg'], ['tliked', '.seg'], ['tworks', '.seg']];
+const v = () => {
+  const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' ');
+  requestAnimationFrame(() => {
+    b.classList.toggle('cardon', [...document.querySelectorAll('.rpanel')].some(p => getComputedStyle(p).display !== 'none'));
+    b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px');
+    scrollTo(0, 0); let t = null;
+    if (!b.classList.contains('player') || [...b.classList].some(k => k !== 'tposts' && AT.some(a => a[0] === k))) for (const [k, sel] of AT) if (b.classList.contains(k)) t = document.querySelector(sel);
+    if (t) scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10));
+    const ow = document.querySelector('#editp .owsec'), m = document.querySelector('#editp .rmid');
+    if (m) m.scrollTop = b.classList.contains('eow') && ow ? ow.offsetTop - m.offsetTop - 8 : 0;
+    const sp = document.querySelector('#setp .rmid'); if (sp) sp.scrollTop = 0;
+    const sg = document.querySelector('.seg'), on = { tworks: '.s7', tsaved: '.s5', tliked: '.s6' }; if (sg) { sg.scrollLeft = 0; for (const k in on) if (b.classList.contains(k)) { const e = sg.querySelector(on[k]); if (e) sg.scrollLeft = e.offsetLeft - sg.offsetLeft - 12; } }
+  });
+};
+v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeout(v, 0));
+/* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
+document.querySelectorAll('.rpanel .rbot').forEach(host => {
+  const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span>';
+  host.appendChild(d);
+});
+</script>
 <script src="shared.js"></script>
 </body>
 </html>
