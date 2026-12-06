@@ -8,7 +8,8 @@
 <style>
   /* The member inbox (owner, 17:31 UTC 12-05: "We need a member inbox too for things like replies"). Your turn stays
      games friends sent; this is everything else that happens to you as a player. Makers have their own Studio inbox.
-     Hashes: #inbox (default) #nothing (empty) #pings (what pings you) #inbox.replies (Replies chip) #signedout #helpthread (your question to a studio and its answer) #helpthread.waiting #helpthread.fixed #helpthread.writing #inbox.games. A talk reply opens game.html#thread at that reply; game news opens the game page. */
+     Hashes: #inbox (default) #inbox.loading #inbox.failed #inbox.seen #inbox.morerows (the bottom, more loading) #inbox.replies (Answers chip) #inbox.replies.nomatch #inbox.games #inbox.pnope #inbox.pad #nothing #pings (Alerts) #pings.alertsoff #pings.failed #pings.pad #signedout #signedout.pad #helpthread (your question to a studio and its answer) #helpthread.loading #helpthread.failed #helpthread.writing (.empty .busy .failed .pad) #helpthread.sent #helpthread.fixed #helpthread.waiting (2 days, no answer) #helpthread.waiting.writing #helpthread.report #helpthread.reported #helpthread.pad.
+     Where rows go: parent yes/no -> you.html#one.teen.pyes / .pnope; talk reply -> game.html#thread; studio answer to a review -> game.html#mine.answered; likes -> game.html#mine; playtest yes -> game.html#tester; wishlist game out -> game.html#ruken.outnow; game news -> game.html; Jo at Ruken -> #ruken.personans; new follower -> that member's page (not drawn yet: the You/Maker pass); the report row is plain text. Menu bar on the list and signed out, Inbox lit; the back triggers move along it. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
   .scr { display: none; }
@@ -28,7 +29,7 @@
   .ib { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; text-align: left; width: 100%; }
   .ib + .ib { border-top: 1px solid rgb(255 255 255 / .1); }
   .ib .ri, .ib .avatar, .ib .thumb { grid-row: 1 / span 2; width: 48px; height: 48px; }
-  .ib .avatar { border-radius: 50%; corner-shape: round !important; }
+  .ib .avatar { border-radius: 14px; }
   .ib .ri { display: grid; place-items: center; border-radius: 16px; background: var(--felt); color: var(--pay-light); } .ib .ri .icon { width: 22px; height: 22px; }
   .ib .thumb { position: relative; overflow: hidden; border-radius: 14px; } .ib .thumb .clip { position: absolute; inset: 0; display: block !important; }
   .ib b { font: 600 1.1rem/1.3 var(--font-text); } .ib small { grid-column: 2; color: var(--sage); font: 400 .98rem/1.35 var(--font-text); }
@@ -50,9 +51,9 @@
   body.replies #s-inbox .ib:not(.rep) { display: none; } body.replies #s-inbox .card:has(.ib.rep) .cnt { display: none; } body.replies #s-inbox .card:not(:has(.ib.rep)) { display: none; }
   .out { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 60px 20px; } .out .big { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } .out .big .icon { width: 36px; height: 36px; }
   .main { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 28px; font: 600 1.2rem/1 var(--font-text); color: #fff; width: min(420px, 100%); }
-  .plain { min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: 20px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); width: min(420px, 100%); }
+  .plain { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border-radius: 20px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); width: min(420px, 100%); }
   .msg { display: grid; gap: 6px; padding: 16px 18px; border-radius: 22px; background: var(--felt-raised); max-width: 560px; } .msg.me { justify-self: end; background: rgb(167 212 228 / .16); } .msg small { color: var(--sage); font: 400 .95rem/1.2 var(--font-text); } .msg p { font: 400 1.08rem/1.45 var(--font-text); }
-  .msg .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); } .msg .who .avatar { width: 32px; height: 32px; border-radius: 50%; corner-shape: round !important; }
+  .msg .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); } .msg .who .avatar { width: 32px; height: 32px; border-radius: 10px; }
   .about { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--felt-raised); } .about .thumb { position: relative; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex: none; } .about .thumb .clip { position: absolute; inset: 0; display: block !important; } .about b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .about small { color: var(--sage); }
   .wait { display: none; align-items: center; gap: 10px; color: var(--sage); font: 400 1rem/1.4 var(--font-text); } body.waiting .wait { display: flex; } body.waiting .ans2 { display: none; }
   .acts3 { display: flex; flex-wrap: wrap; gap: 10px; } .acts3.wait { display: none; } body.waiting .acts3.wait { display: flex; } .acts3 button { min-height: 48px; padding: 0 16px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); display: flex; align-items: center; gap: 8px; } .acts3 .icon { width: 18px; height: 18px; }
@@ -67,7 +68,7 @@
      it can't fix it (plan: the help chat). #helpthread.waiting.asking #ruken #ruken.person #ruken.personans #ruken.done */
   .dimq { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 5; }
   .askq { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; flex-direction: column; gap: 14px; padding: 26px 24px 28px; border-radius: 30px 30px 0 0; background: var(--felt); box-shadow: 0 -10px 40px rgb(0 0 0 / .4); }
-  body.asking .dimq { display: block; } body.asking .askq { display: flex; }
+  body:is(.asking, .report, .reported) .dimq { display: block; } body.asking #askq, body.report #rptq, body.reported #rptd { display: flex; }
   .askq h2 { font: 400 1.8rem/1.1 var(--font-display); } .askq p { font: 400 1.05rem/1.45 var(--font-text); color: #e3ede8; }
   .askq .main, .askq .plain { width: 100%; }
   .steps3 { display: grid; gap: 10px; } .steps3 span { display: flex; align-items: center; gap: 12px; font: 400 1rem/1.35 var(--font-text); }
@@ -106,99 +107,234 @@
   .msg.me .mtop { justify-content: flex-end; }
   /* The thread's actions sit together in a bottom row under the messages. */
   .hbot { display: grid; gap: 10px; justify-items: center; padding-top: 18px; border-top: 1px solid rgb(180 205 194 / .18); }
-  body.writing #s-help .hbot, body.person #s-ruken .hbot { display: none; }
+  body.writing #s-help .hbot, body.person #s-ruken .hbot > :not(.addr) { display: none !important; }
   .wbox { padding: 4px 20px 20px; border-radius: 26px; background: var(--felt-raised); } .wbox .area2 { background: var(--felt); } .wbox .cbot { padding-top: 14px; }
   /* Ask Ruken instead: title and Close on top, the three steps, then the two choices at the bottom. */
   .askq { gap: 0; } .askq .ctop { padding: 0 0 14px; } .askq .amid { display: grid; gap: 14px; padding: 16px 0; overflow: auto; min-height: 0; }
   .askq .cbot { padding-top: 16px; } .askq .ctop .x { background: var(--felt-raised); }
   @media (max-height: 500px) and (orientation: landscape) { .askq .ctop { padding-bottom: 8px; } .askq .amid { padding: 10px 0; gap: 8px; } .askq .cbot { padding-top: 10px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+
+  /* Inbox end-to-end pass (2026-12-06): menu bar, list states, Alerts states, thread states, gamepad. */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #s-inbox .top { padding: 16px 16px 6px; } #s-inbox .top h1 { margin-right: auto; }
+  #s-inbox .col, #s-out .col { padding-bottom: 130px; }
+  .ibell { position: relative; } .ibell .dot { position: absolute; top: 12px; right: calc(50% - 12px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--felt-raised); }
+  body.seen .ibell .dot { display: none; }
+  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; border-radius: 26px; z-index: 4; }
+  .nav button { display: flex; align-items: center; justify-content: center; min-width: 88px; min-height: 64px; border-radius: 20px; }
+  .nav .on { background: rgb(255 255 255 / 0.18); }
+  .side { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .nav { bottom: 12px; } .nav button { min-width: 72px; min-height: 52px; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .nav { left: 12px; top: 10px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; }
+    .nav button { min-width: 52px; min-height: 44px; padding: 0 6px; border-radius: 14px; } .nav .icon { width: 24px; height: 24px; }
+    #s-inbox .top, #s-out .top { padding: 10px 16px 6px 270px; min-height: 64px; }
+    #s-inbox .col, #s-out .col { padding-bottom: 32px; }
+    h1 { font-size: 1.8rem; } .col { gap: 12px; } .rhd { gap: 4px; } .lede { font-size: 1rem; }
+    .out { margin-top: 0; } .out .otop { grid-auto-flow: column; justify-content: center; align-items: center; padding: 12px 0; } .out .big { width: 56px; height: 56px; } .out .lede { padding: 10px 0; } .out .cbot { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-top: 12px; } .out .main { min-height: 54px; }
+  }
+  @media (min-width: 1100px) and (min-height: 600px) {
+    .nav { display: none; }
+    .side { display: flex; position: fixed; top: 24px; left: 24px; width: 80px; flex-direction: column; align-items: center; gap: 10px; z-index: 4; }
+    .side .wordmark { padding: 8px 0 26px; font-size: 2.4rem; }
+    .side button { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border-radius: 18px; }
+    .side .on { background: rgb(255 255 255 / .14); }
+    #s-inbox .col, #s-out .col { padding-bottom: 64px; }
+  }
+  /* The list's states */
+  .rkav { display: grid; place-items: center; background: #0f5a4e; color: #fff; font: 400 1.2rem/1 var(--font-display); }
+  .more, .tload, .dots3 { display: none; justify-content: center; gap: 8px; padding: 18px 0 10px; }
+  .more span, .tload span, .dots3 span { width: 10px; height: 10px; border-radius: 50%; background: var(--sage); animation: dot 1s ease-in-out infinite alternate; }
+  .more span:nth-child(2), .tload span:nth-child(2), .dots3 span:nth-child(2) { animation-delay: .2s; } .more span:nth-child(3), .tload span:nth-child(3), .dots3 span:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot { from { opacity: .3; } to { opacity: 1; } }
+  body.morerows .more { display: flex; }
+  .none1 { display: none; padding: 20px 4px; color: var(--sage); font: 400 1.1rem/1.4 var(--font-text); }
+  body.nomatch .none1 { display: block; } body.nomatch #s-inbox .card { display: none !important; }
+  .skel, .failc { display: none; } .skel .ib { pointer-events: none; }
+  .skel .ri, .skel b, .skel small { background: rgb(255 255 255 / .08); border-radius: 10px; } .skel b { height: 18px; width: 70%; } .skel small { height: 14px; width: 45%; }
+  body.inbox.loading .skel, body.inbox.failed .failc { display: grid; } body.inbox:is(.loading, .failed) :is(.cnew, .cold) { display: none; } body.inbox.failed .chips { display: none; }
+  .failc .fl { padding: 14px 0 0; } .failc .cbot { margin-top: 14px; padding-bottom: 16px; } .failc .main { width: min(420px, 100%); }
+  body.seen .cnew { display: none; }
+  .ib.flat { cursor: default; }
+  /* Alerts */
+  .offc { display: none; } body.alertsoff .offc { display: grid; } body.alertsoff .swc { opacity: .45; }
+  .offc .fl { padding: 12px 0 0; } .offc .cbot { margin-top: 12px; padding-bottom: 16px; }
+  .swbad { display: none; grid-column: 1 / -1; color: #ffc7b8; font: 600 .98rem/1.3 var(--font-text); }
+  body.pings.failed .swbad { display: block; } body.pings.failed .sw.s1 i { background: rgb(255 255 255 / .2); } body.pings.failed .sw.s1 i::after { right: auto; left: 4px; }
+  /* The studio thread */
+  .about { width: 100%; text-align: left; } .about > .icon { margin-left: auto; width: 20px; height: 20px; color: var(--sage); }
+  .d2, .w1, .wq, .snt, .addm, .askr, .again, .again2, .addr, .ph, .b1, .b2, .sbad2, .think, .pfm, .rsnt, .rwb { display: none !important; }
+  body.waiting .d1 { display: none; } body.waiting .d2 { display: inline !important; }
+  .wt { display: none; } body.waiting .wt, body.sent .wt { display: flex; } body.sent .w0 { display: none; } body.sent .w1 { display: inline !important; }
+  body.waiting:not(.writing) .addm, body.sent .addm { display: flex !important; } body.waiting:not(.writing) .askr { display: inline-flex !important; }
+  body.sent .snt { display: grid !important; } body.sent #s-help .ans2.fixd0, body.sent .rpa { display: none !important; }
+  body.waiting .wa { display: none; } body.waiting .wq { display: inline !important; }
+  body.fixed .again, body.done .again2 { display: inline-flex !important; }
+  body.writing #s-help .hbot { display: none; }
+  body.empty .tx { display: none; } body.empty .ph { display: inline !important; color: var(--sage); } body.empty .sendb, body.busy .sendb { opacity: .45; }
+  body.busy .b0, body.failed .wbox .b0, body.asking.failed .b0 { display: none; } body.busy .b1 { display: inline !important; } body.writing.failed .b2, body.asking.failed .b2 { display: inline !important; }
+  body.writing.failed .wbox .sbad2, body.asking.failed .qf { display: block !important; }
+  .sbad2 { color: #ffc7b8; font: 600 .98rem/1.3 var(--font-text); padding-top: 10px; } .qf { padding: 0; }
+  .wbox .ctop .x { background: var(--felt); }
+  body.helpthread.loading .tbody, body.helpthread.failed:not(.writing) .tbody { display: none; }
+  .tbody { display: grid; gap: 18px; } .tf { display: none; }
+  body.helpthread.loading .tload { display: flex; } body.helpthread.failed:not(.writing) .tf { display: grid; }
+  /* Report this answer */
+  .why2 { display: grid; gap: 8px; } .why2 button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 18px; border-radius: 18px; background: var(--felt-raised); font: 600 1.05rem/1.2 var(--font-text); text-align: left; }
+  .why2 .on { color: var(--pay-light); } .why2 .on::after { content: ""; flex: none; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .area2.opt { min-height: 72px; background: var(--felt-raised); } .opt .ph { display: inline !important; color: var(--sage); }
+  #rptd .tick { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: #1f6b4f; color: #fff; } #rptd .amid p { font: 400 1.1rem/1.45 var(--font-text); }
+  @media (min-width: 601px) { .askq { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(600px, 100% - 48px); max-height: calc(100vh - 48px); overflow: auto; border-radius: 44px; } }
+  @media (min-width: 1100px) { .askq { width: 560px; } }
+  /* The Ruken thread */
+  body.thinking .think { display: grid !important; } body.thinking .aians, body.thinking #s-ruken .hbot { display: none !important; } .dots3 { display: flex; justify-content: flex-start; padding: 6px 0 2px; }
+  body.now .aians .d1 { display: none; } body.now .aians .d2 { display: inline !important; }
+  body.person .addr, body.personans.sent .addr { display: flex !important; }
+  body.studio .pfm { display: grid !important; }
+  body.ruken.writing .rwb { display: grid !important; } body.ruken.writing #s-ruken .hbot { display: none; }
+  body.ruken.sent .rsnt { display: grid !important; } body.ruken.sent .p4 { display: none !important; }
+  body.done.helper .p1, body.done.helper .p2 { display: none !important; }
+  /* Gamepad: the same screens, one thing glows; cards keep their Choose, Close, Move row. */
+  body.pad.inbox:not(.loading, .failed) .cnew .ib:first-of-type, body.pad.pings .sw.s1, body.pad.signedout .out .main, body.pad.helpthread:not(.writing, .asking, .report) .hbot .main, body.pad.helpthread.writing .wbox .area2, body.pad.asking #askq .main, body.pad.ruken .hbot .k0.main, body.pad.inbox.failed .failc .main { outline: 3px solid #fff; outline-offset: 2px; border-radius: 18px; }
+  body.pad .padbar.inl { margin-top: 4px; }
+  @media (min-width: 1100px) and (min-height: 600px) { #s-inbox .top, #s-out .top { padding-left: 150px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .why2 { grid-template-columns: 1fr 1fr; gap: 6px; } .why2 button { min-height: 46px; font-size: .95rem; } .area2.opt { min-height: 46px; } #rptq .amid { gap: 8px; } }
 </style>
 </head>
 <body class="inbox">
 <main class="screen solidpage" data-state="ready">
 
 <section class="scr" id="s-inbox">
-  <header class="top"><button class="round" aria-label="Back to the feed"><i data-icon="back"></i></button><span class="where">Feed</span><button class="gear" aria-label="Alerts"><i data-icon="taste"></i><span>Alerts</span></button></header>
+  <header class="top"><h1>Inbox</h1><button class="gear" aria-label="Alerts" onclick="location.hash='pings'"><i data-icon="bell"></i><span>Alerts</span></button></header>
   <div class="col">
-    <div class="rhd"><h1>Inbox</h1><p class="lede">Answers to you and news about your games.</p></div>
-    <div class="chips"><button class="on">Everything</button><button>Replies</button><button>Games</button></div>
-    <div class="card"><div class="ctop"><h2>New</h2><span class="cnt">5 new</span></div>
-      <button class="ib new pk"><span class="ri"><i class="py" data-icon="check"></i><i class="pn2" data-icon="you"></i></span><b><span class="py">Your parent said yes</span><span class="pn2">Your parent said no</span></b><small><span class="py">Your feed now learns which games you like.</span><span class="pn2">You still see the same games as everyone. You can ask again from your You page.</span></small><span class="when">Just now</span></button>
-      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5 minutes ago</span></button>
-      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="q">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="when">30 minutes ago</span></button>
-      <button class="ib new rep"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1 hour ago</span></button>
-      <button class="ib new gm"><span class="ri"><i data-icon="pad"></i></span><b>You can playtest Frog Inn</b><small>Pixel Fern said yes. It's in your games now.</small><span class="when">2 hours ago</span></button>
+    <div class="chips"><button class="on">Everything</button><button>Answers</button><button>Games</button></div>
+    <div class="card cnew"><div class="ctop"><h2>New</h2></div>
+      <button class="ib new pk" onclick="location.href='you.html#one.teen.pyes'"><span class="ri"><i class="py" data-icon="check"></i><i class="pn2" data-icon="you"></i></span><b><span class="py">Your parent said yes</span><span class="pn2">Your parent said no</span></b><small><span class="py">Your feed now learns which games you like.</span><span class="pn2">You still see the same games as everyone. You can ask again from your You page.</span></small><span class="when">Just now</span></button>
+      <button class="ib new rep" onclick="location.href='game.html#thread'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5 minutes ago</span></button>
+      <button class="ib new rep" onclick="location.hash='helpthread'"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="q">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="when">30 minutes ago</span></button>
+      <button class="ib new rep" onclick="location.href='game.html#mine.answered'"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1 hour ago</span></button>
+      <button class="ib new gm" onclick="location.href='game.html#tester'"><span class="ri"><i data-icon="pad"></i></span><b>You can playtest Frog Inn</b><small>Pixel Fern said yes.</small><span class="when">2 hours ago</span></button>
     </div>
-    <div class="card"><div class="ctop"><h2>Earlier</h2></div>
-      <button class="ib gm"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
-      <button class="ib"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
-      <button class="ib gm"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Monday</span></button>
-      <button class="ib"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sunday</span></button>
-      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo started following you</b><small>ruken.io/jomakes</small><span class="when">Saturday</span></button>
+    <div class="card cold"><div class="ctop"><h2>Earlier</h2></div>
+      <button class="ib gm" onclick="location.href='game.html#ruken.outnow'"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
+      <button class="ib rep" onclick="location.hash='ruken.personans'"><span class="avatar rkav">R</span><b>Jo at Ruken answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="when">Yesterday</span></button>
+      <button class="ib" onclick="location.href='game.html#mine'"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
+      <button class="ib gm" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Monday</span></button>
+      <div class="ib flat"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sunday</span></div>
+      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo started following you</b><small>ruken.io/@jo</small><span class="when">Saturday</span></button>
+      <div class="more" aria-label="Loading more"><span></span><span></span><span></span></div>
     </div>
+    <p class="none1">No answers yet.</p>
     <div class="none"><span class="big"><i data-icon="bell"></i></span><h2>Nothing here yet</h2><p class="lede">When someone answers you, or a game you follow has news, it shows up here.</p></div>
+    <div class="card skel" aria-label="Loading"><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div></div>
+    <div class="card failc"><div class="ctop"><h2>Your inbox didn't load</h2></div><p class="lede fl">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
   </div>
+  <nav class="side" aria-label="Main">
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button>
+    <button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+  <nav class="nav glass" aria-label="Main">
+    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
 </section>
 
 <section class="scr" id="s-pings">
-  <header class="top"><button class="round" aria-label="Back to your inbox"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
   <div class="col">
-    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
-    <div class="card swc"><div class="ctop"><h2>Also send to my phone</h2></div>
-    <div class="sw"><b>Answers to you</b><small>Replies to your reviews, talks and questions</small><i></i></div>
+    <div class="rhd"><h1>Alerts</h1><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
+    <div class="card offc"><div class="ctop"><h2>Your phone has alerts off for Ruken</h2></div><p class="lede fl">Until they're on, everything stays in your inbox.</p><div class="cbot"><button class="main solid">Turn on alerts</button></div></div>
+    <div class="card swc">
+    <div class="sw s1"><b>Answers to you</b><small>Replies to your reviews, talks and questions</small><i></i><p class="swbad">That didn't save. Try again.</p></div>
     <div class="sw"><b>Playtest invites</b><small>When a maker lets you in</small><i></i></div>
-    <div class="sw"><b>Wishlist games coming out</b><small>On the day they're out</small><i></i></div>
-    <div class="sw off"><b>Updates to games you follow</b><small>Only in your inbox</small><i></i></div>
-    <div class="sw off"><b>Likes and new followers</b><small>Only in your inbox</small><i></i></div></div>
+    <div class="sw"><b>Wishlist games coming out</b><i></i></div>
+    <div class="sw off"><b>Updates to games you follow</b><small>New versions and news</small><i></i></div>
+    <div class="sw off"><b>Likes and new followers</b><i></i></div></div>
   </div>
 </section>
 
 <section class="scr" id="s-out">
-  <header class="top"><button class="round" aria-label="Back to the feed"><i data-icon="back"></i></button><span class="where">Feed</span></header>
-  <div class="col"><div class="out"><div class="otop"><span class="big"><i data-icon="bell"></i></span><h1>Your inbox</h1></div><p class="lede">Sign in to see answers to you and news about games you follow.</p><div class="cbot"><button class="main solid">Sign in</button><button class="plain">Make an account</button></div></div></div>
+  <header class="top"><h1 class="vh">Inbox</h1></header>
+  <div class="col"><div class="out"><div class="otop"><span class="big"><i data-icon="bell"></i></span><h1>Your inbox</h1></div><p class="lede">Sign in to see answers to you and news about games you follow.</p><div class="cbot"><button class="main solid" onclick="location.href='sheets.html#signin'">Sign in</button><button class="plain" onclick="location.href='sheets.html#signup'">Make an account</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div></div></div></div>
+  <nav class="side" aria-label="Main">
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button>
+    <button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+  <nav class="nav glass" aria-label="Main">
+    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
 </section>
 
 <section class="scr" id="s-help">
-  <header class="top"><button class="round" aria-label="Back to your inbox"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
   <div class="col">
     <div class="rhd"><h1>Your question</h1><p class="lede">Only you and Pixel Fern's team see this.</p></div>
-    <div class="about"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span></div>
-    <div class="msg me"><span class="mtop"><small>You · 1 hour ago</small></span><p>My Hat Pack isn't showing in the game.</p></div>
+    <div class="tload" aria-label="Loading"><span></span><span></span><span></span></div>
+    <div class="card failc tf"><div class="ctop"><h2>This didn't load</h2></div><p class="lede fl">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div>
+    <div class="tbody">
+    <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
+    <div class="msg me"><span class="mtop"><small><span class="d1">You · 1 hour ago</span><span class="d2">You · 2 days ago</span></small></span><p>My Hat Pack isn't showing in the game.</p></div>
     <div class="msg ans2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>30 minutes ago</small></span><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
-    <p class="wait"><i data-icon="info"></i>Pixel Fern hasn't answered yet. If they don't, you can ask Ruken instead.</p>
-    <div class="wbox"><div class="ctop"><h2>Write back to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px">It worked on my phone but not on my computer.<span class="caret"></span></div><div class="cbot"><button class="main solid">Send to Pixel Fern</button></div></div>
-    <div class="hbot"><button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0"><i data-icon="reply"></i>Write back</button>
-    <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p>
-    <button class="plain wait wb"><i data-icon="reply"></i>Add more</button><button class="rptl wait" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button><button class="rptl ans2"><i data-icon="flag"></i>Report this answer</button></div>
+    <div class="msg me snt"><span class="mtop"><small>You · Just now</small></span><p>It worked on my phone but not on my computer.</p></div>
+    <p class="wait wt"><i data-icon="info"></i><span class="w0">Pixel Fern hasn't answered in 2 days.</span><span class="w1">Pixel Fern has it. We'll tell you in your inbox when they answer.</span></p>
+    <div class="wbox"><div class="ctop"><h2><span class="wa">Write back to Pixel Fern</span><span class="wq">Add to your question</span></h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px"><span class="tx">It worked on my phone but not on my computer.</span><span class="ph">Write here…</span><span class="caret"></span></div><p class="sbad2">That didn't send. Your words are still here.</p><div class="cbot"><button class="main solid sendb"><span class="b0">Send to Pixel Fern</span><span class="b1">Sending…</span><span class="b2">Try again</span></button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+    <div class="hbot"><button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0" onclick="location.hash='helpthread.writing'"><i data-icon="reply"></i>Write back</button>
+    <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p><button class="rptl again" onclick="location.hash='helpthread.writing'">It's still broken</button>
+    <button class="plain addm" onclick="location.hash='helpthread.waiting.writing'"><i data-icon="reply"></i>Add more</button><button class="rptl askr" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button><button class="rptl ans2 rpa" onclick="location.hash='helpthread.report'"><i data-icon="flag"></i>Report this answer</button></div>
+    </div>
   </div>
 </section>
 
 <div class="dimq"></div>
-<section class="askq" role="dialog" aria-labelledby="aqh">
+<section class="askq" id="askq" role="dialog" aria-labelledby="aqh">
   <div class="ctop"><h2 id="aqh">Ask Ruken instead?</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread.waiting'"><i data-icon="close"></i></button></div>
   <div class="amid"><p>Pixel Fern hasn't answered in 2 days. Ruken can look at it now.</p>
-  <div class="steps3"><span><b>1</b>Ruken's helper, an AI, answers right away.</span><span><b>2</b>If that doesn't fix it, a person at Ruken takes over.</span><span><b>3</b>Pixel Fern still sees your question and can answer too.</span></div></div>
-  <div class="cbot"><button class="main solid" onclick="location.hash='ruken'">Ask Ruken</button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting for Pixel Fern</button></div>
+  <div class="steps3"><span><b>1</b>Ruken's helper, an AI, answers first.</span><span><b>2</b>If that doesn't fix it, a person at Ruken takes over.</span><span><b>3</b>Pixel Fern still sees your question and can answer too.</span></div></div>
+  <div class="cbot"><p class="sbad2 qf">That didn't send. Try again.</p><button class="main solid" onclick="location.hash='ruken'"><span class="b0">Ask Ruken</span><span class="b2">Try again</span></button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
+</section>
+
+<section class="askq" id="rptq" role="dialog" aria-labelledby="rqh">
+  <div class="ctop"><h2 id="rqh">Report this answer</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div>
+  <div class="amid"><div class="why2"><button>It's mean or rude</button><button class="on">It asks for my password or money</button><button>It's spam</button><button>Something else</button></div>
+  <div class="area2 opt"><span class="ph">Tell us more (you can leave this empty)</span></div></div>
+  <div class="cbot"><button class="main solid">Send report</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
+</section>
+<section class="askq" id="rptd" role="dialog" aria-labelledby="rdh2">
+  <div class="ctop"><h2 id="rdh2">Thanks for telling us</h2><span class="tick"><i data-icon="check"></i></span></div>
+  <div class="amid"><p>Someone at Ruken will look at it. Your question stays open.</p></div>
+  <div class="cbot"><button class="main solid" onclick="location.hash='helpthread'">Done</button></div>
 </section>
 
 <section class="scr" id="s-ruken">
-  <header class="top"><button class="round" aria-label="Back to your inbox"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
   <div class="col">
     <div class="rhd"><h1>Your question</h1><p class="lede">Now with Ruken. Pixel Fern's team still sees it.</p></div>
-    <div class="about"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span></div>
+    <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
     <div class="msg me"><span class="mtop"><small>You · 2 days ago</small></span><p>My Hat Pack isn't showing in the game.</p></div>
-    <div class="msg"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small>2 hours ago</small></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. Try this: in Moss Runner, tap the R on the edge, then Start over. The hats should be there.</p></div>
+    <div class="msg think"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span></span><span class="dots3"><span></span><span></span><span></span></span></div>
+    <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">2 hours ago</span><span class="d2">Just now</span></small></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</p></div>
     <div class="msg me p1"><span class="mtop"><small>You · 2 hours ago</small></span><p>I still need help</p></div>
     <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
     <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>1 hour ago</small></span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p></div>
+    <div class="msg pfm"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>30 minutes ago</small></span><p>Sorry we were slow! Jo's fix is right. We've stopped it happening to anyone else.</p></div>
+    <div class="msg me rsnt"><span class="mtop"><small>You · Just now</small></span><p>It's there now on my phone. Will it show on my computer too?</p></div>
+    <div class="wbox rwb"><div class="ctop"><h2>Write back to Ruken</h2><button class="x" aria-label="Close" onclick="location.hash='ruken.personans'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px">It's there now on my phone. Will it show on my computer too?<span class="caret"></span></div><div class="cbot"><button class="main solid">Send to Ruken</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
     <div class="hbot"><button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>
-    <button class="main solid p2 p4">That fixed it</button><button class="plain p2 p4"><i data-icon="reply"></i>Write back</button>
-    <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p></div>
+    <button class="main solid p2 p4">That fixed it</button><button class="plain p2 p4" onclick="location.hash='ruken.personans.writing'"><i data-icon="reply"></i>Write back</button>
+    <button class="plain addr"><i data-icon="reply"></i>Add more</button>
+    <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p><button class="rptl again2">It's still broken</button></div>
   </div>
 </section>
 
 </main>
-<script>const v = () => { document.body.className = (location.hash || '#inbox').slice(1).split('.').join(' '); scrollTo(0, 0); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => scrollTo(0, down ? document.documentElement.scrollHeight : 0)); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
 </body>
 </html>

@@ -177,3 +177,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 00:34 UTC: Gamepad: the back triggers move along the menu bar (Home, Add, Inbox, You); shoulders stay Tabs.
 - 2026-12-06 00:34 UTC: Cards keep their Choose, Close, Move hint row.
 - 2026-12-06 00:41 UTC: Feed is done ("Feed is gold"). Next page in gallery order.
+- 2026-12-06 00:48 UTC: "Ask Ruken instead" on a studio question shows only after 2 days with no answer from the studio.
