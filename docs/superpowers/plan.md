@@ -158,6 +158,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Connect your bank, what you're owed, payouts through Coinflow ($25 minimum; to a bank where Coinflow pays out, else USDC to a wallet; owner card 2026-12-05 17:25 UTC), the staff money screens with a second person
 - [ ] The public split page and questions about a line
 - [ ] Money held as USDC in the middle; Ruken and each maker pick how they cash out: cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC). Crypto payments stay. How it works is looked into when this slice starts, not before (owner: "no research now")
+- [ ] Ruken's own money on the staff side: how the business is doing (money in, Ruken's share, what's owed to makers and creators, payouts, Ruken's cash-out) (owner, 2026-12-06 21:28 UTC)
 - [ ] The money screens still to draw: add a bank or a crypto wallet through Coinflow, the tax form, one month's statement, the public split page, a question about a line, the cash-out choice
 
 **Slice 10a: Creators** (owner, 2026-12-06 20:50 to 21:09 UTC; drawn too early in commit `fb90f54` and taken out again, so nothing of it is drawn now)
@@ -213,7 +214,7 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 
 One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thread owns them; each topic is approved before its slice starts.
 
-Mockup order from here (owner, 2026-12-06 21:25 UTC, "move that up": the Creator studio sits beside the Maker studio behind +, so it is drawn with it, not at slice 10a): 0. the Fable reruns of the three passes on every page that ran them on Opus (Play's visual pass, and its consistency pass if that was Opus; the game page, Join and the profile page), once Fable is back (owner, 21:27 UTC); 1. the profile page is signed off with its Fable rerun; 2. Studio and creators: the Maker studio's three passes, and all of topic 14 drawn except the money (the Creator studio: Post a clip, the creator's clips, linked Twitch or Kick; fan clips and live streams in the feed, game page and profile; the playing-now pulse; the maker's fan clips switch), then its three passes (owner, 21:27 UTC: the rest of Creators is rolled into this step); 3. Ruken's own pages (slice 6); 4. People (7); 5. Staff (8); 6. Store (9); 7. Maker and creator money: the maker's money screens, the maker's share for creators and the clips-to-streams split, and what a creator earned (10, 10a; owner, 21:27 UTC); 8. Texts, help and apps (11). Building still follows section 1: creator pay needs slice 10's payouts.
+Mockup order from here (owner, 2026-12-06 21:25 UTC, "move that up": the Creator studio sits beside the Maker studio behind +, so it is drawn with it, not at slice 10a): 0. the Fable reruns of the three passes on every page that ran them on Opus (Play's visual pass, and its consistency pass if that was Opus; the game page, Join and the profile page), once Fable is back (owner, 21:27 UTC); 1. the profile page is signed off with its Fable rerun; 2. Studio and creators: the Maker studio's three passes, and all of topic 14 drawn except the money (the Creator studio: Post a clip, the creator's clips, linked Twitch or Kick; fan clips and live streams in the feed, game page and profile; the playing-now pulse; the maker's fan clips switch), then its three passes (owner, 21:27 UTC: the rest of Creators is rolled into this step); 3. Ruken's own pages (slice 6); 4. People (7); 5. Staff (8); 6. Store (9); 7. Maker and creator money: the maker's money screens, the maker's share for creators and the clips-to-streams split, and what a creator earned (10, 10a; owner, 21:27 UTC), and Ruken's own money for staff: how the business is doing (money in, Ruken's share, what's owed to makers and creators, payouts, cash out as cash, Bitcoin or Solana) (10; owner, 21:28 UTC); 8. Texts, help and apps (11). Building still follows section 1: creator pay needs slice 10's payouts.
 
 | # | Topic | Status |
 |---|---|---|
@@ -417,6 +418,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Part: studio `#money` `#shares`; adding a bank or wallet, the tax form and a statement still to draw |
 | Money held as USDC in the middle; Ruken and makers cash out as cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC) | 10 | Needs; looked into when slice 10 starts |
 | The public split page and questions about a line (V1 slice 5) | 10 | Needs |
+| Ruken's own money for staff: how the business is doing (owner, 2026-12-06 21:28 UTC) | 10 | Needs |
 
 ### Topic 11: Staff
 

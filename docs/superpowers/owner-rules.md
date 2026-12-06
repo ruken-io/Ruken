@@ -231,3 +231,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 21:25 UTC: "Move that up": the Creator studio is drawn next, with the Maker studio (both behind +), not at slice 10a.
 - 2026-12-06 21:27 UTC: the Fable reruns come first (step 0 of the mockup order); the profile page is signed off with its Fable rerun.
 - 2026-12-06 21:27 UTC: mockup order: step 7 is maker and creator money together; the rest of the creators work (old step 8) is rolled into step 2, Studio.
+- 2026-12-06 21:28 UTC: mockup step 7 (maker and creator money) also includes Ruken's own money for staff, so we know how the business is doing.
