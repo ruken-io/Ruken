@@ -1261,7 +1261,7 @@
   body.edit.failed .ebot .d2 { display: inline-flex; }
   body.edit.busy .edit-panel > :not(.ephd, .ebot), body.edit.busy .notnow { opacity: .6; }
   body.saved .edit-panel .done, body.copied .pcbtn { background: #1f6b4f !important; color: #fff !important; }
-  .edit-panel .ebad { order: 0; } body.edit.failed .ebot::before { content: "That didn't save. Check your Wi-Fi or data, then try again."; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); grid-column: 1 / -1; }
+  .edit-panel .ebad { order: 0; } body.edit.failed .ebot::before { content: "That didn't save. Check your Wi&#8209;Fi or data, then try again."; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); grid-column: 1 / -1; }
   body.edit.failed .edit-panel > .ebad { display: none !important; }
   .h5 { display: none; } body.leaveq .edit-panel h2 .h0 { display: none; } body.leaveq .edit-panel h2 .h5 { display: inline; } body.leaveq .edit-panel .eclose { display: none; }
   body.leaveq .edit-panel > :is(.opt, .morecol, .allsets) { display: none !important; }
@@ -1283,6 +1283,232 @@
   .spin { margin-right: 10px; }
   .pcnote { background: var(--pg-inner); }
   body.computer .pcbtn { min-height: 72px; font-size: 1.35rem; }
+
+  /* ===== Game page visual pass (23 Opus 5.5 high reports, 04:32 UTC 12-06) ===== */
+  /* Maker's colours: small words and the accent words pass 4.5:1. */
+  body.custom, body.edit { --pg-soft: #34454c; }
+  body:is(.custom, .edit) :is(.have, .kicker, .rev .st, .t-score .stars, .rev.mine .yours, .ach em) { color: #34454c !important; }
+  body:is(.custom, .edit) div.t-report .report, body:is(.custom, .edit) .pglance .line { background: var(--pg-card); color: var(--pg-text); padding: 0 14px; border-radius: 14px; }
+  body:is(.custom, .edit) .pglance .line { padding: 8px 14px; }
+  /* The clip keeps 16:9 whatever the title tile holds; sideways the pictures tile ends under its thumbnails. */
+  .t-hero .hero { flex: none; aspect-ratio: 16 / 9; } .t-hero { align-self: start; }
+  /* Follow and the bell share one line on every size. */
+  .maker .mbr { display: block; flex-basis: 100%; height: 0; } .maker .follow { margin-left: 0; }
+  /* Tags and thumbnails are big enough to tap. */
+  .tag { min-height: 44px; display: inline-flex; align-items: center; }
+  @media (max-width: 600px) and (orientation: portrait) { .t-hero .thumbs span { flex-basis: calc((100% - 24px) / 3.4) !important; } .tnext { width: 44px !important; height: 44px !important; } }
+  .ownbar { flex-wrap: wrap; } .ownbar > span { flex: 1 1 200px; }
+  @media (max-width: 600px) and (orientation: portrait) { .t-head .ownbar { order: 9; } }
+  .stat > span, .rpanel > p { text-wrap: pretty; }
+  body.clipfail .hero .vbar { display: none; }
+  body.pad .t-head .acts { row-gap: 14px; }
+  @media (max-height: 500px) and (orientation: landscape) { .ach em { grid-column: 2; justify-self: start; } .ach { grid-template-columns: 64px minmax(0, 1fr); } }
+  /* Get help: no tick before a pick; while typing on a phone or sideways the box shows, not the reasons. */
+  body.fresh #helpp .chips .on::after { display: none; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body:is(.typing, .keys) #helpp :is(p.h0, .hpick) { display: none !important; } }
+  body.typing #helpp { bottom: calc(38vh + 8px); }
+  /* Cards: the bottom row keeps the card's padding under the main button; a fade says the list goes on. */
+  .rpanel .rbot { padding-bottom: 28px; bottom: -28px; }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot { padding-bottom: 14px; bottom: -14px; } }
+  .rpanel .rbot::before { content: ""; position: absolute; left: 0; right: 0; top: -28px; height: 28px; background: linear-gradient(transparent, var(--felt)); pointer-events: none; }
+  .rpanel .icon { filter: none !important; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .why { grid-template-columns: 1fr 1fr; } body.pad .rpanel .rbot { gap: 14px; } }
+  /* Toasts: their own layer (darker fill and an edge, no shadow), over the clip at every size. */
+  .gtoast, .saved-toast { background: var(--felt-deep); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .16) !important; text-wrap: balance; }
+  .gtoast { top: 86px; bottom: auto; }
+  @media (orientation: landscape) and (min-height: 501px) { .gtoast { left: calc(16px + (100% - 32px) * 7 / 24); } }
+  @media (max-height: 500px) and (orientation: landscape) { .gtoast { top: 70px; left: 25%; } }
+  @media (max-width: 600px) and (orientation: portrait) { .gtoast, .saved-toast { left: 20px; right: 20px; top: 86px; } }
+  /* Stats: every value the number size, every label soft. */
+  .stat b span:not(.stars) { font: inherit !important; color: inherit !important; } .stat small span { font: inherit !important; color: inherit !important; }
+  /* The viewer: tall videos and phones keep controls under the picture, on glass over clips; bigger thumbs on phones. */
+  body.tallvid .viewer .media { width: min(100%, calc((100vh - 286px) * 9 / 16)); }
+  body.tallvid .viewer .vctl { left: calc((100% - 100vw) / 2 + 16px); right: calc((100% - 100vw) / 2 + 16px); bottom: -76px; }
+  body.tallvid .viewer .media .clip { overflow: hidden; corner-shape: squircle; }
+  @media (max-height: 500px) and (orientation: landscape) { body.tallvid .viewer .media { width: calc((100vh - 84px) * 9 / 16); } body.tallvid .viewer .vctl { bottom: 8px; left: calc((100% - 100vw) / 2 + 90px); right: calc((100% - 100vw) / 2 + 90px); } }
+  @media (max-width: 600px) and (orientation: portrait) { .viewer .media { overflow: visible; } .viewer .vctl { bottom: -68px; } .viewer .strip span { width: 72px; } .viewer .strip .kind { left: 4px; bottom: 4px; height: 20px; padding: 0 5px; font-size: .72rem; } .viewer .strip { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); } }
+  .viewer .vctl .vb { background: var(--glass-bg); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); } .viewer .vctl .icon { filter: var(--glass-icon); } .viewer .vctl small { text-shadow: var(--glass-ink); }
+  @media (max-width: 600px) and (orientation: portrait) { .viewer .vctl .vb { background: rgb(255 255 255 / .14); backdrop-filter: none; box-shadow: none; } .viewer .vctl .icon { filter: none; } }
+  .viewer .vload { background: rgb(0 0 0 / .65); } @media (min-width: 700px) { .viewer .vload .spin { width: 64px; height: 64px; border-width: 5px; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.viewing.pad .viewer .nav2.r { display: none !important; } body.viewing.pad .viewer .vctl .vb:first-child { outline: 3px solid #fff; outline-offset: 2px; } }
+  body.viewing.sharep .viewer :is(.vtop, .vctl, .nav2) { visibility: hidden; }
+  body.updates0 .t-new .empty2 { align-content: center; justify-items: center; text-align: center; flex: 1; }
+  /* Subpages: Back sits on the column's edge, on a solid band; no glass shadows on solid pages. */
+  body:is(.write, .reviews, .talks, .achievements, .thread, .updates, .store, .newtalk) > .screen > .top { width: auto; margin: 0; padding-inline: calc((100% - min(760px, 100% - 32px)) / 2); background: var(--pg-bg); }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.write, .reviews, .talks, .achievements, .thread, .updates, .store, .newtalk) > .screen > .top { padding-inline: 12px; } }
+  body:is(.write, .reviews, .talks, .achievements, .thread, .updates, .store, .newtalk) :is(.screen > .top, .sub) .icon { filter: none; }
+  /* Share: names on one line, rings inside the face, a stronger gamepad ring, the sign-in button full width. */
+  #sharep .face { white-space: nowrap; text-align: center; } @media (min-width: 1024px) { #sharep .faces { gap: 10px; } }
+  body:is(.picked, .busy, .sendfail, .multi, .sent) #sharep .face.on > span, body.multi #sharep .face.m > span { box-shadow: inset 0 0 0 4px var(--pay-light) !important; }
+  body.pad #sharep .face.pf > span { outline: 4px solid #fff; outline-offset: 4px; }
+  body.shareout #sharep .signrow { justify-self: stretch; padding: 0 24px; }
+  @media (max-height: 500px) and (orientation: landscape) { #sharep .face > span { width: 56px !important; height: 56px !important; } #sharep { gap: 10px; } }
+  .rpanel .two button, .rpanel .rbot .alt2 { min-height: 64px; }
+  @media (min-width: 1200px) and (min-height: 700px) { .rpanel .two button, .rpanel .rbot .alt2 { min-height: 68px; font-size: 1.35rem; } }
+  body.busy #takeback .alt2 { opacity: .6; pointer-events: none; }
+  /* Not out yet: the note people came for sits above the main button on phones; tablet notes go under the buttons. */
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+    .t-head .outnow-note, body.invited .t-head .invite-note, body.declined .t-head .declined-note { order: 3 !important; padding: 10px 14px; }
+  }
+  @media (orientation: portrait) { .t-head .asked-note, .t-head .declined-note, .t-head .invite-note { order: 10; } }
+  body.tester .acts .play .tag2 { background: #fff; color: var(--pay); }
+  .invite-note .solid { min-height: 72px; border-radius: 30px; font-size: 1.35rem; }
+  @media (max-width: 600px) and (orientation: portrait) { .invite-note .solid { min-height: 64px; font-size: 1.25rem; } }
+  .opens .cd { white-space: nowrap; }
+  /* Reviews. */
+  @media (max-width: 600px) and (orientation: portrait) { #reviews > .rsort { display: grid; grid-template-columns: 1fr 1fr; } #reviews > .rsort button { justify-content: center; } }
+  @media (max-height: 500px) and (orientation: landscape) { #reviews > .t:first-of-type { grid-template-columns: 1fr auto; align-items: center; } #reviews > .t:first-of-type .write { width: auto; padding: 0 24px; } }
+  #reviews .rmine { padding: 0; background: none; box-shadow: none; }
+  body.more #reviews .s-all { border-bottom-left-radius: 0; border-bottom-right-radius: 0; } body.more #reviews .rmore { margin-top: -18px; border-top-left-radius: 0; border-top-right-radius: 0; box-shadow: inset 0 1px 0 var(--pg-line); }
+  .help button:first-of-type { min-width: 84px; font-variant-numeric: tabular-nums; }
+  .wide .spin { margin-right: 0; }
+  body.loading #reviews .rshow { visibility: hidden; }
+  body.cantreview #reviews .write { color: rgb(255 255 255 / .82) !important; } body.cantreview .t-reviews .wide.write { box-shadow: none; }
+  body.reported.onrev:not(.nohide) .rev.ava { display: none; }
+  /* Write: a solid Post row; above the keyboard while typing; Post live once a star is picked. */
+  .wbot { bottom: 0; padding: 8px 0 12px; background: var(--pg-bg); box-shadow: 0 -12px 0 var(--pg-bg); }
+  body.typing #write .wbot { bottom: calc(38vh + 0px); } body.typing #write { padding-bottom: 38vh; }
+  @media (max-height: 500px) and (orientation: landscape) { body.typing #write .wbot { bottom: 52vh; } body.typing #write { padding-bottom: 52vh; } }
+  @media (min-width: 901px) and (orientation: landscape) and (min-height: 501px) { body.typing #write .wbot { bottom: 0; } body.typing #write { padding-bottom: 56px; } }
+  body.typing #write .wgo { background: var(--pg-main) !important; color: var(--pg-main-ink) !important; }
+  body.typing #write .yn .y { box-shadow: none; background: var(--pg-text) !important; color: var(--pg-card); }
+  body.typing #write .area { box-shadow: inset 0 0 0 2px var(--pg-accent); }
+  body.write.pad #write .stars5 { gap: 12px; }
+  #write .stars5 button { color: rgb(255 255 255 / .42); }
+  body:is(.custom, .edit) #write .stars5 button { color: rgb(52 69 76 / .45); }
+  /* Write (visual 11): the error sits over Try again; Delete is a link under the pinned row; gamepad keyboard leaves the box in view. */
+  .wbot .wbad { margin: 0; }
+  #write > .wdel { margin-top: 8px; }
+  body.busy #write > :is(.t, .vnote) { opacity: .6; }
+  body.write.keys #write { padding-bottom: calc(var(--kb) + 16px); }
+  body.write.keys #write .ph.e0 { display: none; } body.write.keys #write .wtyp { display: inline; } body.write.keys #write .area { box-shadow: inset 0 0 0 2px var(--pg-accent); }
+  body.editing:not(.typing, .keys) #write .wtx .caret { display: none; }
+  @media (max-height: 500px) and (orientation: landscape) { body.keys .padkeys { width: calc(100% - 24px); } .padkeys button { min-height: 44px; } }
+  .sub .vnote .icon { filter: none !important; }
+  /* Toasts get the done tick on Saved. */
+  @media (max-height: 500px) and (orientation: landscape) { body:is(.posted, .changed) .gtoast { top: 12px; } }
+  .gtoast .tu5 .icon { width: 24px; height: 24px; padding: 3px; border-radius: 50%; background: #1f6b4f; color: #fff; filter: none; margin-right: 8px; vertical-align: -6px; }
+  /* Reviews tile (visual 12). */
+  body.helped.no .t-reviews .rev:not(:has(.y1)) .help .n1 { background: var(--pg-inner) !important; color: var(--pg-text) !important; box-shadow: none !important; }
+  body.noreviews .t-reviews { align-self: start; } body.noreviews .t-reviews .tbot { margin-top: 20px; }
+  .rev .sans { background: var(--pg-inner); } #reviews .reply.sans { display: grid; margin-top: 8px; }
+  .sans .sw2 .mkb { margin-left: 2px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ach { grid-template-columns: 64px minmax(0, 1fr); } .ach em { grid-column: 2; justify-self: start; }
+    .maker { flex-wrap: wrap; } .maker .mbr { display: block; flex-basis: 100%; height: 0; }
+  }
+  .stat > span { text-wrap: balance; }
+  /* Start a talk (visual 12, 13). */
+  #newtalk .ntgo { position: sticky; bottom: 12px; z-index: 3; box-shadow: 0 -12px 0 var(--pg-bg), 0 12px 0 var(--pg-bg); }
+  body.newtalk.notitle #newtalk .area .ph { display: none; } body.notitle #newtalk .ntyp { display: inline; } body.notitle #newtalk .ntyp .caret { display: none; }
+  body.newtalk.notitle #newtalk .ntgo { background: var(--pay) !important; color: #fff !important; }
+  #newtalk .area, #newtalk .field2 { box-shadow: none; }
+  body.typing #newtalk .area { box-shadow: inset 0 0 0 2px var(--pg-accent); }
+  body.withpic #newtalk .npic { max-width: 420px; }
+  body.busy #newtalk .t { opacity: .6; pointer-events: none; }
+  @media (max-width: 900px) and (orientation: portrait) { body.newtalk.typing #newtalk { padding-bottom: 38vh; } body.newtalk.typing #newtalk .ntgo { bottom: calc(38vh + 12px); } }
+  @media (max-height: 500px) and (orientation: landscape) { body.newtalk.typing #newtalk { padding-bottom: 52vh; } body.newtalk.typing #newtalk .ntgo { bottom: calc(52vh + 8px); } }
+  /* All talks: Start a talk on the title row sideways. */
+  @media (max-height: 500px) and (orientation: landscape) { #talks { grid-template-columns: 1fr auto; } #talks > :not(.hd, .main) { grid-column: 1 / -1; } #talks > .main { width: auto; padding: 0 24px; align-self: end; min-height: 56px; } }
+  /* Thread (visual 13, 14): a flat bar as wide as the cards, on a felt strip; replies never show under it. */
+  .replybar { box-shadow: none !important; }
+  body.thread:not(.viewing, .closed)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 104px; background: var(--pg-bg); z-index: 3; pointer-events: none; }
+  body.thread:is(.replying, .posted.editing)::after { height: 150px; }
+  body.thread:is(.typing, .keys, .posted.editing)::after { display: none; }
+  #thread .replybar { width: min(var(--col, 760px), 100% - 24px); }
+  @media (max-height: 500px) and (orientation: landscape) { #thread .replybar { width: auto; left: 12px; right: 12px; flex-wrap: wrap; } #thread .replybar .tbad { order: -1; flex: 1 0 100%; } }
+  @media (max-width: 600px) and (orientation: portrait) {
+    body:is(.busy, .sendfail, .posted.editing) #thread .replybar { grid-template-columns: 1fr; } body:is(.busy, .sendfail, .posted.editing) #thread .replybar .rsend { width: 100%; }
+    #thread .replybar { left: 0; right: 0; bottom: 0; width: 100%; border-radius: 26px 26px 0 0; }
+    body.typing #thread .replybar { bottom: 38vh; } body.keys #thread .replybar { bottom: var(--kb); }
+    .kids .acts2 { flex-wrap: wrap; } .kids .acts2 .rpt span { display: inline; }
+    #thread .kid .who { flex-wrap: wrap; } #thread .kid .who small { flex-basis: 100%; margin-left: 0; order: 3; }
+  }
+  @media (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.posted.editing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 45; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } body.posted.editing #thread .replybar { bottom: calc(38vh + 12px); } }
+  @media (max-height: 500px) and (orientation: landscape) { body.posted.editing .osk { height: 52vh; } body.posted.editing #thread .replybar { bottom: calc(52vh + 8px); } }
+  @media (max-width: 600px) and (orientation: portrait) { body.posted.editing #thread .replybar { bottom: 38vh; } }
+  .replybar .replyto button { width: 44px; height: 44px; }
+  .replybar .replyto .ra0, body.posted.editing .replybar .replyto .ra1 { display: inline-flex; align-items: center; gap: 6px; } .replybar .replyto .ra1 { display: none; } .replybar .replyto .icon, .closedbar .icon { filter: none; }
+  body.posted.editing .replybar .replyto .ra0 { display: none; } body.posted.editing .replybar .replyto .ra1 { display: inline-flex; }
+  body:is(.typing, .keys, .posted.editing) #thread .replybar .area { box-shadow: inset 0 0 0 2px var(--pg-accent); }
+  .rp.minep .edw { display: none; } body.edited .rp.minep .edw { display: inline; }
+  body.posted.editing #thread .rp.minep .acts2 .mb:not(.mdel) { display: none; }
+  body.mytalk .post1 .avatar { background: linear-gradient(135deg,#00b49b,#1c4286) !important; }
+  body.thread.viewing .viewer .media .vclip { display: block !important; } body.thread.viewing .viewer .media .pclip { display: none !important; }
+  /* Report card (visual 15, 16). */
+  body.reported:not(.nohide) .conv:has(#spam) { display: none; }
+  #report :is(.why button, .also > span > span) { text-wrap: balance; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .why button:last-child:nth-child(odd) { grid-column: span 2; } }
+  body.pad .rpanel .rbot { padding-bottom: 16px; bottom: 0; }
+  #sharep .face.all > span { box-shadow: 0 0 0 2px var(--felt-raised) !important; }
+  @media (max-width: 600px) and (orientation: portrait) { body.other #report { max-height: 92vh; } body.other #report .q, body.other #report .what { display: none; } }
+  /* Achievements (visual 16, 17). */
+  .sub .t.achs { column-gap: 40px; row-gap: 0; }
+  body.notalks .t-talk { align-self: start; }
+  @media (max-width: 600px) and (orientation: portrait) { .sub > .chips { padding: 6px 12px 6px 6px; margin: -6px -12px -6px -6px; } }
+  body:is(.gotten, .toget) .achchips .c-all { background: var(--pg-card) !important; color: var(--pg-text); }
+  body.noach .t-ach { align-self: stretch; } body.noach .t-ach .achnone { align-content: center; }
+  .ach.got .ic small { opacity: 1; }
+  @media not ((max-width: 600px) and (orientation: portrait)) { body.toget .achs .ach.got + .ach:not(.got) + .ach { border-top: 0; } }
+  body.signedout .ach .keep { display: none; }
+  body.newgame .ach.old { display: none; }
+  body.signedout .achchips .c-have { display: none; }
+  .ach-top .sg1 { display: none; align-items: center; gap: 6px; } body.signedout .ach-top .sg1 { display: inline-flex; }
+  .ach-top .sg1 .icon { width: 18px; height: 18px; filter: none; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.achievements #achievements { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+    #achievements > :not(.chips, .t:has(.ach-top)) { grid-column: 1 / -1; } #achievements > .t:has(.ach-top) { padding: 10px 14px; } #achievements > .chips { align-self: center; }
+  }
+  /* Store (visual 17-19). */
+  .clubbig li { align-items: flex-start; } .clubbig li .icon { margin-top: 1px; }
+  .dlclist .dlc small, #buy .warn, .rpanel .hint, #buy .hint { text-wrap: pretty; }
+  .clubbig .art { height: auto; aspect-ratio: 16 / 9; max-height: 360px; }
+  @media (max-height: 500px) and (orientation: landscape) { #store .clubbig { grid-template-columns: minmax(0, 34%) 1fr; } #store .clubbig h2 { font-size: 1.6rem; } #store .clubbig ul { gap: 4px; } #store .clubbig .art { aspect-ratio: auto; height: 100%; max-height: none; } }
+  body.custom { --pg-ink: #fff; --pg-ink-soft: #fff; }
+  body.custom .dlclist .buy { background: rgb(52 69 76 / .2) !important; box-shadow: inset 0 0 0 2px #34454c; color: #34454c; }
+  .rpanel .icon, .solidpage .icon { filter: none !important; }
+  #buy .bback { width: 52px; height: 52px; border-radius: 18px; corner-shape: squircle; place-items: center; background: var(--felt-raised); }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #buy .bback { width: 44px; height: 44px; } }
+  body.change #buy .x { display: grid; } body.newcard #buy .bback { display: grid; }
+  @media (max-height: 500px) and (orientation: landscape) { #buy .wallets { grid-template-columns: 1fr 1fr 1.4fr; } #buy .wallet.crypto { grid-column: auto; } body.newcard #buy .fields { grid-template-columns: 2fr 1fr 1fr; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.newcard #buy .what { display: none; } }
+  #buy .go .g0 { gap: .28em; } .go .spin { margin-right: 0; }
+  #buy .field.focus { box-shadow: 0 0 0 3px var(--pay-light); } #buy .caret { background: var(--pay); }
+  body.bought.pass .dlc.fi .buy { display: inline-flex !important; } body.bought.pass .dlc.fi .gotnow { display: none !important; }
+  body.bought.pass :is(.club .buy, .passbuy) { display: none !important; } body.bought.pass .passhave { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--font-text); }
+  @media (orientation: portrait) and (min-width: 601px) { body.passown .club .passhave { grid-column: 2; align-self: start; } }
+  body.loading .club, body.loading .dlclist { min-height: 0; }
+  /* Make it yours (visual 20, 21). */
+  @media (max-width: 600px) and (orientation: portrait) { .ebot { grid-template-columns: 1fr auto; } body.edit .edit-panel { max-height: calc(100vh - 160px); } .edit-panel .col small { display: none; } body.edit .hero .playclip { visibility: hidden; } body.edit .saved-toast { top: 12px; } }
+  .allsets i { display: flex; height: 44px; } .allsets i b { flex: 1; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); } .sets i { height: 44px; }
+  body.edit.tried { --pg-bg: #00b49b; --pg-card: #004f46; --pg-text: #fff; --pg-soft: rgb(255 255 255 / .82); --pg-accent: #ffdd00; --pg-line: rgb(255 255 255 / .16); --pg-inner: rgb(0 0 0 / .18); --pg-main: #ffdd00; --pg-main-ink: #004f46; --pg-ink: #004f46; --pg-ink-soft: #004f46; }
+  body.edit.tried .acts .play { background: #ffdd00 !important; color: #004f46; } body.edit.tried .top .round { background: #004f46 !important; color: #fff; }
+  .estep small, .allsets small, .edit-panel .col small { text-wrap: balance; }
+  @media (min-width: 1100px) { body.edit .wrap { margin: 0 392px 0 24px; width: auto; max-width: none; } body.edit .edit-panel { max-height: calc(100vh - 232px); } }
+  @media (min-width: 601px) and (orientation: portrait), (min-width: 1100px) { body.edit .edit-panel { height: min(600px, calc(100vh - 232px)); align-content: start; grid-template-rows: auto auto 1fr auto; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ebot::after { content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px; background: linear-gradient(transparent, var(--felt)); pointer-events: none; } .ebot { position: sticky; }
+    .edit-panel .opt { min-height: 44px; }
+    body.edit .saved-toast { left: 16px; right: 368px; width: auto; max-width: none; transform: none; }
+    body.edit .top .round:not(:first-child) { visibility: hidden; }
+  }
+  body.leaveq .rdim { display: block; }
+  @media not ((max-width: 600px) and (orientation: portrait)) { body.leaveq .edit-panel { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); width: min(560px, calc(100% - 24px)); height: auto; z-index: 7; } }
+  body.teen #adult .rbot { grid-template-columns: 1fr; }
+  #adult .handle, #adult .grab { display: none; }
+  body.noextras .t-store .sh small { display: none; }
+  /* Needs a computer (visual 22). */
+  @media (max-width: 600px) and (orientation: portrait) { body.computer .t-head .pcbtn { order: 4; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.computer .t-head .pcnote { order: 2; padding: 8px 12px; } .pcnote .pc2 { display: none; } }
+  @media (orientation: portrait) and (min-width: 601px) { body.computer .t-head .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px), (max-height: 500px) and (orientation: landscape) { body.computer .t-head .stats .out-now { grid-column: span 2; } }
+  body.copied .pcbtn { box-shadow: inset 0 0 0 2px #5fc99a !important; }
+  /* Message pages (visual 22, 23). */
+  .msgpage h1, .msgpage p { text-wrap: balance; }
+  .msgpage .bigi { background: none; } .msgpage .bigi .icon { width: 64px; height: 64px; }
+  body.missing .top [aria-label="Search"] { display: none; }
+  #offline2 .of3 { display: none; margin: 0; } body.still #offline2 .of3 { display: block; }
+  #offline2 .solid .spin { width: 26px; height: 26px; margin-right: 0; border-width: 3px; }
 </style>
 </head>
 <body class="ruken">
@@ -1327,11 +1553,11 @@
       <div class="invite-note"><b>You're in the playtest</b>Pixel Fern picked you. Play it before everyone else.<button class="solid pf"><i data-icon="play"></i>Start playtesting</button></div>
       <p class="free">Free until it comes out.</p>
       <div class="declined-note"><b>Not this time</b>Pixel Fern picked other playtesters. You can play when it comes out, and it's still on your wishlist.</div>
-      <div class="pcnote"><b>This game needs a computer</b>It needs a keyboard and a big screen. Open ruken.io on a computer to play.</div>
+      <div class="pcnote"><b>This game needs a computer</b><span class="pc2">It needs a keyboard and a big screen. Open ruken.io on a computer to play.</span></div>
       <div class="stats">
         <section class="t stat score"><small><span class="pr0">Reviews</span><span class="pr1">From playtesters</span></small><b>4.6 <span class="stars">★★★★★</span></b><span class="verdict">Players love it</span><span class="new alt">New</span></section>
         <section class="t stat played"><small>This week</small><b>1,240</b><span>people played</span></section>
-        <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Last update 3 days ago</span></section>
+        <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Updated 3 days ago</span></section>
         <section class="t stat out-soon"><small>Comes out</small><b><span class="d0">30 Jan</span><span class="d1">Today</span></b><span><span class="d0">2027</span><span class="d1">12 PM CST</span></span></section>
         <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
       </div>
@@ -1347,7 +1573,7 @@
       <div class="stats">
         <section class="t stat score"><small><span class="pr0">Reviews</span><span class="pr1">From playtesters</span></small><b>4.6 <span class="stars">★★★★★</span></b><span class="verdict">Players love it</span><span class="new alt">New</span></section>
         <section class="t stat played"><small>This week</small><b>1,240</b><span>people played</span></section>
-        <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Last update 3 days ago</span></section>
+        <section class="t stat out-now"><small>Out since</small><b>Nov 2026</b><span>Updated 3 days ago</span></section>
         <section class="t stat out-soon"><small>Comes out</small><b><span class="d0">30 Jan</span><span class="d1">Today</span></b><span><span class="d0">2027</span><span class="d1">12 PM CST</span></span></section>
         <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
       </div>
@@ -1360,10 +1586,10 @@
     <section class="t t-ach box">
       <h2>Achievements</h2>
       <div class="empty2 achnone"><b>No achievements</b><span>This game doesn't have any.</span></div>
-      <div class="ach-top"><span class="sg0">You have 3 of 13</span><span class="sg1">Sign in to keep the ones you get</span><b style="--p:23%"></b></div>
+      <div class="ach-top"><span class="sg0">You have 3 of 13</span><span class="sg1">Sign in to keep the ones you get<i data-icon="next"></i></span><b style="--p:23%"></b></div>
       <div class="ach got"><span class="ic"><b class="pc">64%</b><small>have it</small><b class="nw">New</b></span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em><i data-icon="check"></i>Got it</em></div>
       <div class="ach got"><span class="ic"><b class="pc">38%</b><small>have it</small><b class="nw">New</b></span><div><b>Frog Friend</b><small>Help the frog home</small></div><em><i data-icon="check"></i>Got it</em></div>
-      <div class="ach got"><span class="ic"><b class="pc">9%</b><small>have it</small><b class="nw">New</b></span><div><b>Old Bridge</b><small>Retired. Nobody new can get it, and you keep yours.</small></div><em><i data-icon="check"></i>Got it</em></div>
+      <div class="ach got"><span class="ic"><b class="pc">9%</b><small>have it</small><b class="nw">New</b></span><div><b>Old Bridge</b><small>Retired. Nobody new can get it<span class="keep">, and you keep yours</span>.</small></div><em><i data-icon="check"></i>Got it</em></div>
       <div class="ach"><span class="ic"><b class="pc">12%</b><small>have it</small><b class="nw">New</b></span><div><b>Not Purple</b><small>Finish a level without a bump</small></div></div>
       <div class="ach"><span class="ic"><b class="pc">4%</b><small>have it</small><b class="nw">New</b></span><div><b>Night Run</b><small>Beat level 6 after dark</small></div></div>
       <div class="tbot"><button class="wide">All 13 achievements<i data-icon="next"></i></button></div>
@@ -1395,11 +1621,11 @@
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div>
       <div class="empty2"><b>No stars yet</b><span>The score shows after 3 reviews.</span></div>
         </div>
-        <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · On 1.4 · <span class="mj">just now</span><span class="ma">2 days ago</span></span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="own"><button onclick="location.hash='write.editing'"><i data-icon="edit"></i>Change</button></div><div class="sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><small>1 hour ago</small></span><p>Thanks! The fix for the frog bug is in version 1.4.</p></div></article>
+        <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · On 1.4 · <span class="mj">just now</span><span class="ma">2 days ago</span></span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="own"><button onclick="location.hash='write.editing'"><i data-icon="edit"></i>Change</button></div><div class="sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span class="mkb">Maker</span><small>1 hour ago</small></span><p>Thanks! The fix for the frog bug is in version 1.4.</p></div></article>
         <div class="empty2"><b>No reviews yet</b><span>Be the first to say what you think.</span></div>
-        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
-        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · Changed after 1.4 · 1 week ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
-        <p class="cantnote tilenote">You can write a review after playing 15&nbsp;minutes.</p>
+        <article class="rev ava"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
+        <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played&nbsp;40&nbsp;minutes · Changed&nbsp;after&nbsp;1.4 · 1&nbsp;week&nbsp;ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
+        <p class="cantnote tilenote">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p>
         <div class="tbot"><button class="wide write"><i data-icon="star"></i>Write a review</button><button class="wide">All 128 reviews<i data-icon="next"></i></button></div>
     </section>
     <section class="t t-new box">
@@ -1430,13 +1656,12 @@
 
   <section class="sub" id="write" aria-label="Write a review">
     <div class="hd"><small>Moss Runner</small><h1><span class="e0">Write a review</span><span class="e1">Change your review</span></h1></div>
-    <div class="vnote e1"><i data-icon="info"></i><span>Moss Runner has changed since you wrote this. Your review will say "Changed after 1.4."</span></div>
+    <div class="vnote e1"><i data-icon="info"></i><span>Moss Runner has changed since you wrote this. Your review will say “Changed after 1.4.”</span></div>
     <div class="t"><span class="q">How many stars?</span><div class="stars5"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div><span class="says">4 stars: really good</span><div class="need">Pick how many stars first.</div></div>
     <div class="t"><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="y">Yes</button><button>No</button></div></div>
     <div class="t"><span class="q">What did you think?</span><div class="area"><span class="ph e0">What did you like? What could be better?</span><span class="e1 wtx">Fun, but I wish it saved my spot when I leave.<span class="caret"></span></span><span class="wtyp">So cute! Level 3 is hard<span class="caret"></span></span></div><span class="hint">Be kind. Others will read this.</span>
       <div class="tog">Show that I played for 2 hours<i></i></div></div>
-        <p class="sbad wbad">That didn't send. Check your Wi-Fi or data, then try again.</p>
-    <div class="wbot"><button class="main solid wgo"><span class="spin"></span><span class="e0 w0">Post my review</span><span class="e1 w0">Save changes</span><span class="w5">Posting</span><span class="w1"><i data-icon="restart"></i>Try again</span></button><button class="wdel e1" onclick="location.hash='reviews'"><!-- Deletes at once, no question and no Undo (owner 01:30 UTC 12-06). -->Delete my review</button></div>
+    <div class="wbot"><p class="sbad wbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="main solid wgo"><span class="spin"></span><span class="e0 w0">Post my review</span><span class="e1 w0">Save changes</span><span class="w5">Posting</span><span class="w1"><i data-icon="restart"></i>Try again</span></button></div><button class="wdel e1" onclick="location.hash='reviews'"><!-- Deletes at once, no question and no Undo (owner 01:30 UTC 12-06). -->Delete my review</button>
   </section>
   <section class="sub" id="reviews" aria-label="All reviews">
     <div class="hd"><small>Moss Runner</small><h1>128 reviews</h1></div>
@@ -1447,17 +1672,17 @@
     <div class="t rmine"><article class="rev mine2"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · On 1.4 · 2 days ago</span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="own"><button onclick="location.hash='write.editing'"><i data-icon="edit"></i>Change</button></div></article></div>
     <div class="t sorted s-low"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 40 minutes · 1 day ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 3</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★☆☆</span></div><span class="meta">Played 1 hour · 4 days ago</span><p>Cute, but over too fast. I want more levels.</p><div class="help">Helpful? <button>Yes · 3</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <div class="t sorted s-pt"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Tested it before launch. The jump got much better since then.</p><div class="help">Helpful? <button>Yes · 3</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
-    <div class="t s-all"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button>Yes · 24</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · Changed after 1.4 · 1 week ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="reply"><b>Pixel Fern (maker)</b>Thank you! It saves your spot now, since the update two weeks ago.</div><div class="help">Helpful? <button>Yes · 9</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 15 minutes · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
+    <div class="t s-all"><article class="rev ava"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button>Yes · 24</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played&nbsp;40&nbsp;minutes · Changed&nbsp;after&nbsp;1.4 · 1&nbsp;week&nbsp;ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="reply sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span class="mkb">Maker</span></span><p>Thank you! It saves your spot now, since the update two weeks ago.</p></div><div class="help">Helpful? <button>Yes · 9</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 15 minutes · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <div class="t sorted s-new"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 25 minutes · On 1.4 · 10 minutes ago</span><p>The new frog pond level is lovely.</p><div class="help">Helpful? <button>Yes · 0</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 40 minutes · On 1.4 · 1 day ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 2</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <div class="t rmore"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<span class="st">★★★★☆</span></div><span class="meta">Played 1 hour · On 1.3 · 2 weeks ago</span><p>Short and sweet. I finished it on the bus.</p><div class="help">Helpful? <button>Yes · 6</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#bb7125,#ffdd00)"></span>Kai<span class="st">★★★★★</span></div><span class="meta">Played 3 hours · On 1.3 · 3 weeks ago</span><p>My kids fight over who gets to play it.</p><div class="help">Helpful? <button>Yes · 11</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
-    <p class="sbad rbad">We can't load more. Check your Wi-Fi or data, then try again.</p>
+    <p class="sbad rbad">We can't load more. Check your Wi&#8209;Fi or data, then try again.</p>
     <button class="wide rshow"><span class="spin"></span><span class="m0">Show more reviews</span><span class="m5">Loading</span><span class="m1"><i data-icon="restart"></i>Try again</span></button>
   </section>
   <section class="sub" id="talks" aria-label="All talks">
     <div class="hd"><small>Moss Runner</small><h1>34 talks</h1></div>
     <button class="main solid"><i data-icon="plus"></i>Start a talk</button>
     <div class="chips"><button class="on">Busy now</button><button>Newest</button><button>From the maker</button></div>
-    <div class="t"><div class="tk"><span class="pin">From the maker</span><b>Ideas for level 7</b><small>Pixel Fern · last reply 1 hour ago</small><span class="n">31<small>replies</small></span></div><div class="tk"><b>How do I get past the purple things?</b><small>Ava · last reply 20 minutes ago</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · last reply yesterday</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · last reply 2 days ago</small><span class="n">5<small>replies</small></span></div><div class="tk"><b>The frog is the best part</b><small>Sam · last reply 4 days ago</small><span class="n">3<small>replies</small></span></div><div class="tk"><span class="pin">Closed by the maker</span><b>Version 1.3 bugs</b><small>Pixel Fern · closed 2 days ago · you can still read it</small><span class="n">58<small>replies</small></span></div></div>
+    <div class="t"><div class="tk"><b>Ideas for level 7</b><small>Pixel Fern <span class="mkb">Maker</span> · last reply 1 hour ago</small><span class="n">31<small>replies</small></span></div><div class="tk"><b>How do I get past the purple things?</b><small>Ava · last reply 20 minutes ago</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · last reply yesterday</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · last reply 2 days ago</small><span class="n">5<small>replies</small></span></div><div class="tk"><b>The frog is the best part</b><small>Sam · last reply 4 days ago</small><span class="n">3<small>replies</small></span></div><div class="tk"><span class="pin">Closed by the maker</span><b>Version 1.3 bugs</b><small>Pixel Fern · closed 2 days ago</small><span class="n">58<small>replies</small></span></div></div>
     <button class="wide">Show more talks</button>
   </section>
   <section class="sub" id="updates" aria-label="What's new">
@@ -1467,10 +1692,10 @@
   </section>
   <section class="sub" id="achievements" aria-label="All achievements">
     <div class="hd"><small>Moss Runner</small><h1>Achievements</h1></div>
-    <div class="t"><div class="ach-top"><span class="sg0">You have 3 of 13</span><span class="sg1">Sign in to keep the ones you get</span><b style="--p:23%"></b></div>
+    <div class="t"><div class="ach-top"><span class="sg0">You have 3 of 13</span><span class="sg1">Sign in to keep the ones you get<i data-icon="next"></i></span><b style="--p:23%"></b></div>
     </div>
     <div class="chips achchips"><button class="c-all">All 13</button><button class="c-have">I have</button><button class="c-get">Still to get</button></div>
-    <div class="t achs"><div class="ach got"><span class="ic"><b class="pc">64%</b><small>have it</small><b class="nw">New</b></span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em class="when"><i data-icon="check"></i>Got it 3 days ago</em></div><div class="ach got"><span class="ic"><b class="pc">38%</b><small>have it</small><b class="nw">New</b></span><div><b>Frog Friend</b><small>Help the frog home</small></div><em class="when"><i data-icon="check"></i>Got it yesterday</em></div><div class="ach got old"><span class="ic"><b class="pc">9%</b><small>have it</small><b class="nw">New</b></span><div><b>Old Bridge</b><small>Retired. Nobody new can get it, and you keep yours.</small></div><em class="when"><i data-icon="check"></i>Got it in May</em></div><div class="ach"><span class="ic"><b class="pc">12%</b><small>have it</small><b class="nw">New</b></span><div><b>Not Purple</b><small>Finish a level without a bump</small></div></div><div class="ach"><span class="ic"><b class="pc">4%</b><small>have it</small><b class="nw">New</b></span><div><b>Night Run</b><small>Beat level 6 after dark</small></div></div><div class="ach"><span class="ic"><b class="pc">21%</b><small>have it</small><b class="nw">New</b></span><div><b>Quick Feet</b><small>Finish level 1 in 30 seconds</small></div></div><div class="ach"><span class="ic"><b class="pc">9%</b><small>have it</small><b class="nw">New</b></span><div><b>Lily Hopper</b><small>Cross the frog pond without sinking</small></div></div><div class="ach"><span class="ic"><b class="pc">15%</b><small>have it</small><b class="nw">New</b></span><div><b>All Coins</b><small>Grab every coin in one level</small></div></div><div class="ach"><span class="ic"><b class="pc">7%</b><small>have it</small><b class="nw">New</b></span><div><b>Explorer</b><small>Find all 3 hidden rooms</small></div></div><div class="ach"><span class="ic"><b class="pc">11%</b><small>have it</small><b class="nw">New</b></span><div><b>Back Again</b><small>Play 7 days in a row</small></div></div><div class="ach"><span class="ic"><b class="pc">30%</b><small>have it</small><b class="nw">New</b></span><div><b>Rainy Day</b><small>Play a level in the rain</small></div></div><div class="ach secret"><span class="ic"><b class="pc">2%</b><small>have it</small><b class="nw">New</b></span><div><b>Secret</b><small>Keep playing to find out</small></div></div><div class="ach secret"><span class="ic"><b class="pc">1%</b><small>have it</small><b class="nw">New</b></span><div><b>Secret</b><small>Keep playing to find out</small></div></div></div>
+    <div class="t achs"><div class="ach got"><span class="ic"><b class="pc">64%</b><small>have it</small><b class="nw">New</b></span><div><b>Coin Keeper</b><small>Grab 100 coins</small></div><em class="when"><i data-icon="check"></i>Got it 3 days ago</em></div><div class="ach got"><span class="ic"><b class="pc">38%</b><small>have it</small><b class="nw">New</b></span><div><b>Frog Friend</b><small>Help the frog home</small></div><em class="when"><i data-icon="check"></i>Got it yesterday</em></div><div class="ach got old"><span class="ic"><b class="pc">9%</b><small>have it</small><b class="nw">New</b></span><div><b>Old Bridge</b><small>Retired. Nobody new can get it<span class="keep">, and you keep yours</span>.</small></div><em class="when"><i data-icon="check"></i>Got it in May</em></div><div class="ach"><span class="ic"><b class="pc">12%</b><small>have it</small><b class="nw">New</b></span><div><b>Not Purple</b><small>Finish a level without a bump</small></div></div><div class="ach"><span class="ic"><b class="pc">4%</b><small>have it</small><b class="nw">New</b></span><div><b>Night Run</b><small>Beat level 6 after dark</small></div></div><div class="ach"><span class="ic"><b class="pc">21%</b><small>have it</small><b class="nw">New</b></span><div><b>Quick Feet</b><small>Finish level 1 in 30 seconds</small></div></div><div class="ach"><span class="ic"><b class="pc">9%</b><small>have it</small><b class="nw">New</b></span><div><b>Lily Hopper</b><small>Cross the frog pond without sinking</small></div></div><div class="ach"><span class="ic"><b class="pc">15%</b><small>have it</small><b class="nw">New</b></span><div><b>All Coins</b><small>Grab every coin in one level</small></div></div><div class="ach"><span class="ic"><b class="pc">7%</b><small>have it</small><b class="nw">New</b></span><div><b>Explorer</b><small>Find all 3 hidden rooms</small></div></div><div class="ach"><span class="ic"><b class="pc">11%</b><small>have it</small><b class="nw">New</b></span><div><b>Back Again</b><small>Play 7 days in a row</small></div></div><div class="ach"><span class="ic"><b class="pc">30%</b><small>have it</small><b class="nw">New</b></span><div><b>Rainy Day</b><small>Play a level in the rain</small></div></div><div class="ach secret"><span class="ic"><b class="pc">2%</b><small>have it</small><b class="nw">New</b></span><div><b>Secret</b><small>Keep playing to find out</small></div></div><div class="ach secret"><span class="ic"><b class="pc">1%</b><small>have it</small><b class="nw">New</b></span><div><b>Secret</b><small>Keep playing to find out</small></div></div></div>
   </section>
 
   <section class="sub" id="thread" aria-label="Talk">
@@ -1486,7 +1711,7 @@
         <div class="kids">
           <article class="rp kid mk"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<span class="mkb">Maker</span><small>14 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>Leo is right! And a tip: if you hold jump, you go higher. I'll make the first purple thing slower in the next update.</p><div class="acts2"><button><i data-icon="heart"></i>31</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
           <article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<small>6 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Pixel Fern</span><p>Holding jump changed everything. Thank you both!</p><div class="acts2"><button><i data-icon="heart"></i>5</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
-          <article class="rp kid minep"><span class="yours">Your reply</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<small>just now<span class="edt"> · edited</span></small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>That worked! Waiting for them to turn is the trick.</p><div class="acts2"><button class="mb" onclick="location.hash='thread.posted.editing'"><i data-icon="edit"></i>Change</button><button class="mb mdel" onclick="location.hash='thread'"><!-- Deletes at once: no question, no Undo (owner 02:48 UTC 12-06). -->Delete</button></div></article>
+          <article class="rp kid minep"><span class="yours">Your reply</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<small>just now<span class="edt"> · edited</span></small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>That worked! Waiting for them to turn is the trick.<span class="edw"> Thanks Leo!</span></p><div class="acts2"><button class="mb" onclick="location.hash='thread.posted.editing'"><i data-icon="edit"></i>Change</button><button class="mb mdel" onclick="location.hash='thread'"><!-- Deletes at once: no question, no Undo (owner 02:48 UTC 12-06). -->Delete</button></div></article>
           <div class="morek"><article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#bb7125,#ffdd00)"></span>Kai<small>5 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>Same here, two seconds is right.</p><div class="acts2"><button><i data-icon="heart"></i>2</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<small>3 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>This should be in the game's tips.</p><div class="acts2"><button><i data-icon="heart"></i>1</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
           <button class="more-kids">Show 2 more answers to Leo</button>
         </div></div>
@@ -1494,14 +1719,14 @@
       <div class="conv"><article class="rp" id="spam"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88<small>5 minutes ago</small></div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts2"><button><i data-icon="heart"></i>Like</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     </div>
     <button class="wide">Show 6 more replies</button>
-    <div class="replybar"><span class="replyto"><span class="ra0"><i data-icon="reply"></i>Answering Leo</span><span class="ra1"><i data-icon="edit"></i>Changing your reply</span><button aria-label="Stop"><i data-icon="close"></i></button></span><div class="area"><span class="ph">Write a reply…</span><span class="ph2">Answer Leo…</span><span class="rtyp">Thanks, that helped<span class="caret"></span></span><span class="redt">That worked! Waiting for them to turn is the trick.<span class="caret"></span></span></div><p class="sbad tbad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="main solid rsend"><span class="spin"></span><span class="s0">Send</span><span class="s6">Save changes</span><span class="s5">Sending</span><span class="s1"><i data-icon="restart"></i>Try again</span></button></div>
+    <div class="replybar"><span class="replyto"><span class="ra0"><i data-icon="reply"></i>Answering Leo</span><span class="ra1"><i data-icon="edit"></i>Changing your reply</span><button aria-label="Stop"><i data-icon="close"></i></button></span><div class="area"><span class="ph">Write a reply…</span><span class="ph2">Answer Leo…</span><span class="rtyp">Thanks, that helped<span class="caret"></span></span><span class="redt">That worked! Waiting for them to turn is the trick. Thanks Leo!<span class="caret"></span></span></div><p class="sbad tbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="main solid rsend"><span class="spin"></span><span class="s0">Send</span><span class="s6">Save changes</span><span class="s5">Sending</span><span class="s1"><i data-icon="restart"></i>Try again</span></button></div>
   </section>
   <section class="sub" id="store" aria-label="Store">
     <div class="hd"><small>Moss Runner</small><h1>Store</h1></div>
     <div class="t clubbig"><span class="art"><div class="clip" data-scene="moss"></div></span>
       <span class="kicker">Season pass</span><h2>Moss Pass</h2>
-      <ul><li><i data-icon="check"></i>4 new levels, one at a time until March. The first is out now.</li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
-      <button class="main solid passbuy">Buy Moss Pass · $4.99</button><span class="have passhave big3"><i data-icon="check"></i>You have this</span><small class="fine passbuy">Pay once. It never renews, and it's yours to keep.</small><div class="seasonover"><b>This season is over</b>Moss Pass ended on 31 March. Everyone who bought it keeps every level. Pixel Fern may start a new season.</div></div>
+      <div class="seasonover"><b>This season is over</b>Moss Pass ended on 31 March. Everyone who bought it keeps every level. Pixel Fern may start a new season.</div><ul><li><i data-icon="check"></i>4 new levels, one at a time until March. The first is out now.</li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
+      <button class="main solid passbuy">Buy Moss Pass · $4.99</button><span class="have passhave big3"><i data-icon="check"></i>You have this</span><small class="fine passbuy">Pay once. It never renews, and it's yours to keep.</small></div>
     <span class="count addons">More extras</span>
     <div class="t dlclist">
       <article class="dlc fi"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy">Buy · $2.99</button><span class="have gotnow"><i data-icon="check"></i>You have this</span></article>
@@ -1518,11 +1743,11 @@
     <div class="opt" onclick="location.hash='edit.swap'">Swap colors<span class="val"><i data-icon="next"></i></span></div>
     <div class="opt" onclick="location.hash='edit.font'">Title font<span class="val">Young Serif<i data-icon="next"></i></span></div>
     <div class="opt" onclick="location.hash='edit.banner'">Banner picture<span class="val">Change<i data-icon="next"></i></span></div>
-    <div class="estep es-swap"><small>Tap two colors to swap them.</small><div class="srow"><b style="background:#6b7140"></b>Page</div><div class="srow on"><b style="background:#ebd3a2"></b>Tiles<i data-icon="check"></i></div><div class="srow"><b style="background:#34454c"></b>Words</div><div class="srow"><b style="background:#bb7125"></b>Buttons</div></div>
-    <div class="estep es-font"><div class="frow on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></div><div class="frow" style="font-family:Georgia,serif">Old Book</div><div class="frow" style="font-family:var(--font-text);font-weight:700">Plain Bold</div><div class="frow" style="font-family:'Comic Sans MS',cursive">Hand Drawn</div></div>
+    <div class="estep es-swap"><small>Tap two colors to swap them.</small><div class="srow"><b style="background:#6b7140"></b>Page</div><div class="srow on"><b style="background:#ebd3a2"></b>Tiles<i data-icon="check"></i></div><div class="srow"><b style="background:#34454c"></b>Words and buttons</div><div class="srow"><b style="background:#bb7125"></b>Stars and Play</div></div>
+    <div class="estep es-font"><div class="frow on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></div><div class="frow" style="font-family:Georgia,serif">Old Book</div><div class="frow" style="font-family:var(--font-text);font-weight:700">Plain Bold</div></div>
     <div class="estep es-ban"><small>We check every new banner before players see it.</small><div class="bgrid"><span class="on"><span class="clip" data-scene="moss"></span></span><span><span class="clip" data-scene="mossWide"></span></span><span><span class="clip" data-scene="tavern"></span></span></div><button class="bup"><i data-icon="image"></i>Use my own picture</button></div>
     <div class="estep es-leave"><p>Your changes will be lost.</p></div>
-    <p class="sbad ebad">That didn't save. Check your Wi-Fi or data, then try again.</p>
+    <p class="sbad ebad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p>
     <div class="allsets"><small>Every set comes from a classic color book, so they always go together. Tap one to try it.</small><div class="grid"><i class="on"><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><i><b style="background:#112f2c"></b><b style="background:#fbe6a0"></b><b style="background:#f48067"></b></i><i><b style="background:#004f46"></b><b style="background:#00b49b"></b><b style="background:#ffdd00"></b><b style="background:#e2625e"></b></i><i><b style="background:#34454c"></b><b style="background:#b5decc"></b><b style="background:#eeb480"></b><b style="background:#ae5224"></b></i><i><b style="background:#1c4286"></b><b style="background:#ebd3a2"></b><b style="background:#e2b540"></b></i><i><b style="background:#762c19"></b><b style="background:#b5decc"></b><b style="background:#f8ed43"></b></i><i><b style="background:#2f6f8f"></b><b style="background:#f1e2c4"></b><b style="background:#e88a54"></b><b style="background:#31403a"></b></i><i><b style="background:#5b2a42"></b><b style="background:#f2c6b4"></b><b style="background:#9fb88e"></b><b style="background:#2d2a32"></b></i><i><b style="background:#1e3d33"></b><b style="background:#c9e4ca"></b><b style="background:#f6bd60"></b><b style="background:#a44a3f"></b></i><i><b style="background:#3a2e5c"></b><b style="background:#f5d0a9"></b><b style="background:#7fb7be"></b><b style="background:#d36060"></b></i><i><b style="background:#264653"></b><b style="background:#e9c46a"></b><b style="background:#f4a261"></b><b style="background:#2a9d8f"></b></i><i><b style="background:#40375c"></b><b style="background:#e6d5b8"></b><b style="background:#c06e52"></b><b style="background:#6a8d73"></b></i></div></div>
     <div class="ebot"><button class="done solid"><span class="spin"></span><span class="d0">Save my page</span><span class="d5">Saving</span><span class="d2"><i data-icon="restart"></i>Try again</span><span class="d3">Leave</span><span class="d1 alt"><i data-icon="check"></i>Saved</span></button><button class="notnow"><span class="nn0">Not now</span><span class="nn1">Done</span><span class="nn2">Keep editing</span></button></div>
   </aside>
@@ -1533,14 +1758,14 @@
       <span class="q">Say more</span><div class="area"><span class="ph">Ask a question, share a tip or a funny moment.</span><span class="ntyp">I'd love to make my own levels<span class="caret"></span></span></div>
       <div class="npic"><span class="clip" data-scene="mossWide"></span><button aria-label="Take the picture off"><i data-icon="close"></i></button></div>
       <button class="addpic"><i data-icon="image"></i>Add a picture</button><span class="hint">Be kind. Others will read this.</span></div>
-    <p class="sbad ntfail">That didn't send. Check your Wi-Fi or data, then try again.</p>
+    <p class="sbad ntfail">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p>
     <button class="main solid ntgo"><span class="spin"></span><span class="n0">Post my talk</span><span class="n5">Posting</span><span class="n1"><i data-icon="restart"></i>Try again</span></button>
   </section>
   <section class="msgpage" id="gone"><span class="gthumb"><span class="clip" data-scene="mossWide"></span></span><span class="bigi gdown"><i data-icon="flag"></i></span><h1><span class="gt0">Moss Runner isn't on Ruken right now</span><span class="gt1">Moss Runner isn't on Ruken</span></h1><p class="p0">Pixel Fern took it off for now. Anything you bought and your saves are kept.</p><p class="p1 alt">We took it down because it broke our rules. Your saves are kept.</p><button class="solid pf">Back to the feed</button></section>
   <section class="msgpage" id="missing"><span class="bigi"><i data-icon="search"></i></span><h1>We can't find that game</h1><p>The link may be wrong, or the game may have a new name.</p><button class="solid pf"><i data-icon="search"></i>Search for it</button></section>
-  <section class="msgpage" id="offline2"><span class="bigi"><i data-icon="restart"></i></span><h1>No connection</h1><p><span class="of0">Check your Wi-Fi or data, then try again.</span><span class="of2">Still no connection. Check your Wi-Fi or data, then try again.</span></p><button class="solid pf"><span class="spin"></span><span class="of0"><i data-icon="restart"></i>Try again</span><span class="of1">Trying</span><span class="of2"><i data-icon="restart"></i>Try again</span></button></section>
+  <section class="msgpage" id="offline2"><span class="bigi"><i data-icon="restart"></i></span><h1>No connection</h1><p>Check your Wi&#8209;Fi or data, then try again.</p><p class="sbad of3">Still no connection.</p><button class="solid pf"><span class="spin"></span><span class="of0"><i data-icon="restart"></i>Try again</span><span class="of1">Trying</span><span class="of2"><i data-icon="restart"></i>Try again</span></button></section>
   <div class="saved-toast" role="status"><span class="sv0">Saved. Players see it now.</span><span class="sv1">Saved. We'll check your new banner before players see it.</span></div>
-  <div class="gtoast" role="status"><span class="tu1">Stopped following Pixel Fern<button>Undo</button></span><span class="tu2">Taken off your page<button>Undo</button></span><span class="tu3">That didn't save<button><i data-icon="restart"></i>Try again</button></span><span class="tu4">Thanks! Your review is up.</span><span class="tu5">Saved.</span><span class="tu6">News about Moss Runner will come to your inbox.</span><span class="tu7">News about Moss Runner will come to your inbox, and when it comes out.</span></div>
+  <div class="gtoast" role="status"><span class="tu1">Stopped following <span style="white-space:nowrap">Pixel Fern</span><button>Undo</button></span><span class="tu2">Taken off your page<button>Undo</button></span><span class="tu3">That didn't save<button><i data-icon="restart"></i>Try again</button></span><span class="tu4">Thanks! Your review is up.</span><span class="tu5"><i data-icon="check"></i>Saved.</span><span class="tu6">News about Moss Runner will come to your inbox.</span><span class="tu7">We'll send Moss Runner news to your inbox, and tell you when it comes out.</span></div>
   <section class="viewer" aria-label="Videos and pictures">
     <div class="vtop"><b></b><button class="vb padq2" aria-label="Gamepad buttons"><i data-icon="pad"></i></button><button class="vb" aria-label="Share"><i data-icon="share"></i></button><button class="vb" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="stage2"><div class="media"><div class="clip vclip" data-scene="mossWide"></div><div class="clip pclip" data-scene="moss"></div><div class="vctl"><button class="vb" aria-label="Pause"><span class="pz0"><i data-icon="pause"></i></span><span class="pz1"><i data-icon="play"></i></span></button><span class="bar"></span><small>0:24 / 1:05</small><button class="vb" aria-label="Sound"><span class="pz0"><i data-icon="sound"></i></span><span class="mu1"><i data-icon="muted"></i></span></button></div><div class="vload"><span class="spin"></span></div><div class="vfail"><b>This video won't play</b><button class="solid pf"><i data-icon="restart"></i>Try again</button></div></div>
@@ -1557,9 +1782,9 @@
     <div class="pays"><div class="payrow"><span class="pw"><small>Pay with</small><b>Card ending 4242</b></span><button>Change</button></div>
     <div class="payrow total"><span>Total</span><b><span class="bp0">$2.99</span><span class="bp1">$4.99</span></b></div></div>
     <div class="warn w1">Your card didn't go through, so nothing was taken. Try again, or use another card.</div>
-    <div class="warn w2">No connection, so nothing was taken. Check your Wi-Fi or data, then try again.</div>
+    <div class="warn w2">No connection, so nothing was taken. Check your Wi&#8209;Fi or data, then try again.</div>
     <div class="rbot"><button class="go pf"><span class="g0">Pay <span class="bp0">$2.99</span><span class="bp1">$4.99</span></span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g5"><span class="spin"></span>Paying</span><span class="g6">Use this card</span></button><button class="alt2 usecard">Use another card</button>
-    <p class="hint coin">Your card is kept safe by Coinflow. Pay once. Extras can't be refunded.</p></div>
+    <p class="hint coin">Coinflow keeps your card safe. This can't be refunded.</p></div>
   </section>
   <section id="bought" class="rpanel done" role="dialog" aria-labelledby="bth">
     <div class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="bth"><span class="bp0">Frog Island is yours</span><span class="bp1">Moss Pass is yours</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
@@ -1572,7 +1797,7 @@
     <div class="rtop"><h2 id="shh"><span class="st0">Share Moss Runner</span><span class="st1">Share this talk</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p class="o0">Pick one friend or more. They'll see it in Your turn.</p><p class="nf">No friends yet. Friends are people you follow who follow you back.</p><p class="o1">Copy the link, or send it with another app.</p>
     <div class="faces"><span class="face on pf"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span><span class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span><span class="face m"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span><span class="face f4"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span><span class="face f5"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span><a class="face all" href="feed-a-reels.html#friends"><span><i data-icon="more"></i></span>All friends</a></div>
-    <div class="rbot"><p class="sbad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go send"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span><span class="s2">Send to 3 friends</span><span class="s5"><span class="spin"></span>Sending</span><span class="s3"><i data-icon="restart"></i>Try again</span><span class="sh1"><i data-icon="check"></i><span class="s1a">Sent to Ava</span><span class="s1b">Sent to 3 friends</span></span></button>
+    <div class="rbot"><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go send"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span><span class="s2">Send to 3 friends</span><span class="s5"><span class="spin"></span>Sending</span><span class="s3"><i data-icon="restart"></i>Try again</span><span class="sh1"><i data-icon="check"></i><span class="s1a">Sent to Ava</span><span class="s1b">Sent to 3 friends</span></span></button>
     <div class="two"><button class="cp"><span class="cp0"><i data-icon="link"></i>Copy link</span><span class="cp1"><i data-icon="check"></i>Copied</span></button><button onclick="location.href='feed-a-reels.html#ways'"><i data-icon="more"></i>More ways</button></div>
     <button class="linkish undo">Undo</button><button class="linkish signrow" onclick="location.hash='needsign'">Sign in to send it to friends</button></div>
   </section>
@@ -1585,7 +1810,7 @@
   <section id="takeback" class="rpanel done" role="dialog" aria-labelledby="tbh">
     <div class="rtop"><h2 id="tbh">Stop asking to playtest?</h2></div>
     <p>Pixel Fern won't see it any more. You can ask again later.</p>
-    <p class="sbad">That didn't save. Check your Wi-Fi or data, then try again.</p><div class="rbot"><button class="go"><span class="g0">Yes, stop asking</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 pf">Keep asking</button></div>
+    <p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><div class="rbot"><button class="go"><span class="g0">Yes, stop asking</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 pf">Keep asking</button></div>
   </section>
   <section id="helpp" class="rpanel" role="dialog" aria-labelledby="hph">
     <div class="rtop"><span class="big h1"><i data-icon="check"></i></span><h2 id="hph"><span class="h0">Get help from Pixel Fern</span><span class="h1">Sent to Pixel Fern</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
@@ -1593,7 +1818,7 @@
     <div class="chips hpick h0"><button class="pf">It won't start</button><button class="on">Something I bought</button><button>My save</button><button>Something else</button></div>
     <div class="harea h0"><span class="hph">What happened?</span><span class="htx">My Hat Pack isn't showing in the game.</span><span class="caret"></span></div>
     <p class="h1">Their answer will come to your inbox.</p>
-    <div class="rbot"><p class="sbad h0">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go h0"><span class="g0">Send to Pixel Fern</span><span class="g2">Pick what it's about</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go h1 pf">Done</button></div>
+    <div class="rbot"><p class="sbad h0">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go h0"><span class="g0">Send to Pixel Fern</span><span class="g2">Pick what it's about</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go h1 pf">Done</button></div>
   </section>
   <section id="adult" class="rpanel done" role="dialog" aria-labelledby="adh">
     <div class="rtop"><span class="big age">18+</span><h2 id="adh"><span>This game is for&nbsp;grown-ups</span></h2></div>
@@ -1612,7 +1837,7 @@
     <div class="why"><button class="xg">It doesn't work</button><button class="kd">It's not OK for kids</button><button>It's mean or hateful</button><button class="on k pf">It's a scam or asks for passwords</button><button class="xg">It's someone else's game</button><button class="xp">It shares someone's private info</button><button class="oth">Something else</button></div>
     <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my password</span></label>
     <div class="rbot"><div class="also"><span><span class="hn0">Hide everything from freecoinz88</span><span class="hn1">Hide everything from Ava</span><span class="hn3">Stop showing me this game</span><small><span class="hn0">You won't see their posts any more.</span><span class="hn1">You won't see their posts any more.</span><span class="hn3">It won't come up in your feed again.</span></small></span><i class="sw"></i></div>
-    <p class="sbad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></div>
+    <p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></div>
   </section>
   <section id="reported" class="rpanel done" role="dialog" aria-labelledby="rdh">
     <div class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="rdh">Thanks for telling us</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
@@ -1657,8 +1882,8 @@
 </main>
 <script>
 /* A state that lives lower on the page scrolls there, so its shot shows it (E2E pass 12-06). */
-const AT = [['helped', '.t-reviews'], ['noreviews', '.t-reviews'], ['mine', '.t-reviews'], ['cantreview', '.t-reviews'], ['notalks', '.t-talk'], ['newgame', '.t-ach'], ['noach', '.t-ach'], ['noextras', '.t-store'], ['ended', '.t-store'], ['passown', '.t-store'], ['clipfail', '.t-hero'], ['updates0', '.t-new']];
-const SUBAT = [['liked', '#leo', 'thread'], ['replying', '#leo', 'thread'], ['typing', '#leo', 'thread'], ['posted', '.rp.minep', 'thread'], ['more', '#leo ~ .kids', 'thread'], ['gonereply', '#sam', 'thread'], ['reported', '#sam', 'thread'], ['more', '#reviews .rmore', 'reviews'], ['moreoff', '#reviews .rmore', 'reviews'], ['mine', '#reviews .rmine', 'reviews'], ['withpic', '#newtalk .npic', 'newtalk'], ['busy', '#newtalk .ntgo', 'newtalk'], ['sendfail', '#newtalk .ntfail', 'newtalk'], ['newest', '#reviews .rsort', 'reviews'], ['lowest', '#reviews .rsort', 'reviews'], ['testers', '#reviews .rsort', 'reviews']];
+const AT = [['helped', '.t-reviews .rev:not(.mine) .help'], ['noreviews', '.t-reviews'], ['mine', '.t-reviews .rev.mine'], ['cantreview', '.t-reviews .tilenote'], ['notalks', '.t-talk'], ['newgame', '.t-ach'], ['noach', '.t-ach'], ['noextras', '.t-store'], ['ended', '.t-store'], ['passown', '.t-store'], ['clipfail', '.t-hero'], ['updates0', '.t-new']];
+const SUBAT = [['liked', '#leo', 'thread'], ['replying', '#leo', 'thread'], ['typing', '#leo', 'thread'], ['posted', '.rp.minep', 'thread'], ['more', '#leo ~ .kids', 'thread'], ['gonereply', '#sam', 'thread'], ['reported', '#sam', 'thread'], ['more', '#reviews .rmore', 'reviews'], ['moreoff', '#reviews .rmore', 'reviews'], ['mine', '#reviews .rmine', 'reviews'], ['withpic', '#newtalk .npic', 'newtalk'], ['busy', '#newtalk .ntgo', 'newtalk'], ['sendfail', '#newtalk .ntfail', 'newtalk'], ['newest', '#reviews .rsort', 'reviews'], ['lowest', '#reviews .rsort', 'reviews'], ['testers', '#reviews .rsort', 'reviews'], ['typing', '#write .area', 'write'], ['keys', '#write .area', 'write'], ['typing', '#newtalk .area', 'newtalk']];
 const v = () => {
   const b = document.body; b.className = (location.hash || '#ruken').slice(1).split('.').join(' ');
   requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
@@ -1667,14 +1892,21 @@ const v = () => {
     const c = b.classList; let t = null;
     for (const [k, sel, pg] of SUBAT) if (c.contains(k) && c.contains(pg)) t = document.querySelector(sel);
     if (!t && !c.contains('thread') && !c.contains('reviews') && !c.contains('store') && !c.contains('achievements') && !c.contains('talks') && !c.contains('write') && !c.contains('newtalk') && !c.contains('updates')) for (const [k, sel] of AT) if (c.contains(k)) t = document.querySelector(sel);
-    if (t) { const top = t.getBoundingClientRect().top + scrollY - (c.contains('thread') ? 140 : 76); scrollTo(0, Math.max(0, top)); }
+    if (t) {
+      const side = innerHeight < 500, bar = document.querySelector('#thread .replybar');
+      let off = c.contains('thread') ? (side ? 70 : 140) : (c.contains('posted') || c.contains('changed')) && !side ? 140 : 76;
+      let top = t.getBoundingClientRect().top + scrollY - off;
+      /* Typing a reply: the post you answer sits just above the bar (visual pass 12-06). */
+      if (c.contains('thread') && (c.contains('typing') || c.contains('keys')) && bar) top = t.getBoundingClientRect().bottom + scrollY - (bar.getBoundingClientRect().top - 8);
+      scrollTo(0, Math.max(0, top));
+    }
   };
   go(); setTimeout(go, 40);
 };
 v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeout(v, 0));
 /* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
 document.querySelectorAll('.rpanel .rbot, .edit-panel .ebot').forEach(host => {
-  const c = host.closest('.rpanel, .edit-panel'); const right = c.querySelector('.x, .eclose') ? 'Close' : '';
+  const c = host.closest('.rpanel, .edit-panel'); const right = c.querySelector('.x, .eclose') ? 'Close' : (c.querySelector('.alt2')?.textContent.trim() || '');
   const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
   d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span>' + (right ? '<span><kbd class="fb e"></kbd>' + right + '</span>' : '') + '<span><kbd class="dp"></kbd>Move</span>';
   host.appendChild(d);
