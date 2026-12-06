@@ -229,3 +229,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 21:09 UTC: the creators work (`fb90f54`) drew things not built yet. Put every screen and feature not yet built into `plan.md` instead of drawing new pages, and keep the existing pages to what exists.
 - 2026-12-06 21:24 UTC: "The + icon is for studio, maker studio and creator studio should both be there": the + button opens Studio, holding both the Maker studio and the Creator studio.
 - 2026-12-06 21:25 UTC: "Move that up": the Creator studio is drawn next, with the Maker studio (both behind +), not at slice 10a.
+- 2026-12-06 21:27 UTC: the Fable reruns come first (step 0 of the mockup order); the profile page is signed off with its Fable rerun.
