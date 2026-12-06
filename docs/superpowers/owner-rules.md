@@ -212,3 +212,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:45 UTC (card): makers group their clips into named pinned rows (Devlog, Trailers) under the top of their page, like Instagram highlights; no feed posts for now.
 - 2026-12-06 18:45 UTC (card): full follower lists: tapping followers or following on a profile opens who follows them and who they follow, for anyone.
 - 2026-12-06 18:45 UTC: add the QR code too: Share on a profile opens a card with the page's QR code.
+- 2026-12-06 18:51 UTC: a profile has a banner (picture or a silent video) and can show a song from Spotify, like Instagram.
