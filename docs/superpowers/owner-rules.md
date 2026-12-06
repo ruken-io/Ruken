@@ -173,3 +173,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 00:19 UTC: Feed first open: no "swipe up for the next game" hint (people know how vertical reels work); keep only the sound hint.
 - 2026-12-06 00:22 UTC: Gamepad hints on the feed sit on the buttons themselves (Play/Wishlist, the game name, the tabs ends), no always-on hint bar.
 - 2026-12-06 00:25 UTC: No words where a picture or motion already says it (no subtitles for everything; do not talk down to players). First open: the Sound button just pulses, no sound hint card.
+- 2026-12-06 00:28 UTC: Gamepad: no button pictures on the feed; one small gamepad ? button (with a gamepad only) opens a card with a gamepad picture and arrows to what each control does. The Menu button jumps the glow to the menu bar.
