@@ -794,9 +794,10 @@
     .pglance .line { color: var(--pg-ink-soft); } .pglance .tags .tag { background: var(--pg-card); }
     .bento { grid-template-areas: "hero hero" "head head" "glance glance" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "more more" "like like" "report report" !important; }
   }
+  .ma { display: none; } body.answered .mj { display: none; } body.answered .ma { display: inline; }
   /* A studio's answer under your review (Inbox pass 2026-12-06): #mine.answered */
-  .rev .sans { display: none; gap: 6px; margin-top: 4px; padding: 12px 14px; border-radius: 16px; background: rgb(0 0 0 / .18); border-left: 3px solid var(--pay-light); }
-  body.answered .rev.mine .sans { display: grid; } .sans .sw2 { display: flex; align-items: center; gap: 8px; font: 600 .98rem/1.2 var(--font-text); } .sans .sw2 small { margin-left: auto; color: var(--sage); font-weight: 400; } .sans .avatar { width: 26px; height: 26px; border-radius: 8px; } .sans p { font: 400 1rem/1.4 var(--font-text); }
+  .rev .sans { display: none; gap: 6px; margin-top: 4px; padding: 12px 14px; border-radius: 16px; background: rgb(0 0 0 / .18); }
+  body.answered .rev.mine .sans { display: grid; } .sans .sw2 { display: flex; align-items: center; gap: 10px; font: 600 1rem/1.2 var(--font-text); } .sans .sw2 small { margin-left: auto; color: var(--sage); font: 400 .95rem/1.2 var(--font-text); } .sans .avatar { width: 32px; height: 32px; border-radius: 10px; box-shadow: none; } .sans p { font: 400 1rem/1.4 var(--font-text); }
 </style>
 </head>
 <body class="ruken">
@@ -907,7 +908,7 @@
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div>
       <div class="empty2"><b>No stars yet</b><span>The score shows after 3 reviews.</span></div>
         </div>
-        <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · just now</span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><small>1 hour ago</small></span><p>Thanks! The fix for the frog bug is in version 1.4.</p></div><div class="own"><button><i data-icon="edit"></i>Edit</button><button>Delete</button></div></article>
+        <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · <span class="mj">just now</span><span class="ma">2 days ago</span></span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><small>1 hour ago</small></span><p>Thanks! The fix for the frog bug is in version 1.4.</p></div><div class="own"><button><i data-icon="edit"></i>Edit</button><button>Delete</button></div></article>
         <div class="empty2"><b>No reviews yet</b><span>Be the first to say what you think.</span></div>
         <div class="sort"><button class="on">Most helpful</button><button>Newest</button><button>Lowest first</button></div>
         <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button>No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>

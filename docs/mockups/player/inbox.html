@@ -8,7 +8,7 @@
 <style>
   /* The member inbox (owner, 17:31 UTC 12-05: "We need a member inbox too for things like replies"). Your turn stays
      games friends sent; this is everything else that happens to you as a player. Makers have their own Studio inbox.
-     Hashes: #inbox (default) #inbox.loading #inbox.failed #inbox.seen #inbox.morerows (the bottom, more loading) #inbox.replies (Answers chip) #inbox.replies.nomatch #inbox.games #inbox.pnope #inbox.pad #nothing #pings (Alerts) #pings.alertsoff #pings.failed #pings.pad #signedout #signedout.pad #helpthread (your question to a studio and its answer) #helpthread.loading #helpthread.failed #helpthread.writing (.empty .busy .failed .pad) #helpthread.sent #helpthread.fixed #helpthread.waiting (2 days, no answer) #helpthread.waiting.writing #helpthread.report #helpthread.reported #helpthread.pad.
+     Hashes: #inbox (default) #inbox.loading #inbox.failed #inbox.seen #inbox.morerows (the bottom, more loading) #inbox.replies (Answers chip) #inbox.replies.nomatch #inbox.games #inbox.pnope #inbox.pad #nothing #pings (Alerts) #pings.alertsoff #pings.failed #pings.pad #signedout #signedout.pad #helpthread (your question to a studio and its answer) #helpthread.loading #helpthread.failed #helpthread.writing (.empty .busy .failed .pad) #helpthread.sent #helpthread.fixed #helpthread.waiting (2 days, no answer) #helpthread.waiting.writing #helpthread.report #helpthread.report.other #helpthread.reported #helpthread.pad.
      Where rows go: parent yes/no -> you.html#one.teen.pyes / .pnope; talk reply -> game.html#thread; studio answer to a review -> game.html#mine.answered; likes -> game.html#mine; playtest yes -> game.html#tester; wishlist game out -> game.html#ruken.outnow; game news -> game.html; Jo at Ruken -> #ruken.personans; new follower -> that member's page (not drawn yet: the You/Maker pass); the report row is plain text. Menu bar on the list and signed out, Inbox lit; the back triggers move along it. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -176,9 +176,9 @@
   body.writing.failed .wbox .sbad2, body.asking.failed .qf { display: block !important; }
   .sbad2 { color: #ffc7b8; font: 600 .98rem/1.3 var(--font-text); padding-top: 10px; } .qf { padding: 0; }
   .wbox .ctop .x { background: var(--felt); }
-  body.helpthread.loading .tbody, body.helpthread.failed:not(.writing) .tbody { display: none; }
+  body.helpthread.loading .tbody, body.helpthread.failed:not(.writing, .asking) .tbody { display: none; }
   .tbody { display: grid; gap: 18px; } .tf { display: none; }
-  body.helpthread.loading .tload { display: flex; } body.helpthread.failed:not(.writing) .tf { display: grid; }
+  body.helpthread.loading .tload { display: flex; } body.helpthread.failed:not(.writing, .asking) .tf { display: grid; }
   /* Report this answer */
   .why2 { display: grid; gap: 8px; } .why2 button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 18px; border-radius: 18px; background: var(--felt-raised); font: 600 1.05rem/1.2 var(--font-text); text-align: left; }
   .why2 .on { color: var(--pay-light); } .why2 .on::after { content: ""; flex: none; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -206,6 +206,90 @@
   .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; }
   body.keys .screen { padding-bottom: calc(var(--kb, 260px) + 12px); } body.keys .wbox .padbar.inl { display: none !important; }
   @media (max-height: 500px) and (orientation: landscape) { body.keys .padkeys { gap: 3px; padding: 6px 8px; } body.keys .pk-abc, body.keys .pk-abc .r { gap: 3px; } body.keys .padkeys button { min-height: 28px; font-size: .85rem; } body.keys .pk-hints { padding: 3px 8px; margin-bottom: 2px; font-size: .75rem; } body.keys .pk-hints kbd { width: 20px; height: 20px; } body.keys .wbox .cbot { display: none; } body.keys .wbox .area2 { min-height: 60px; } body.keys .wbox { padding-bottom: 12px; } }
+
+  /* Inbox consistency pass (2026-12-06): match the approved Getting in and Feed looks. */
+  /* Titles in the top row beside Back */
+  .top h1 { font: 400 2rem/1.1 var(--font-display); min-width: 0; }
+  .top .round { width: 52px; height: 52px; flex: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .top h1 { font-size: 1.7rem; } .top .round { width: 44px; height: 44px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .top h1 { font-size: 1.5rem; } .top .round { width: 44px; height: 44px; } }
+  @media (min-width: 1100px) and (min-height: 600px) { #s-inbox .top { padding-left: max(150px, (100% - 760px) / 2); padding-right: max(16px, (100% - 760px) / 2); } }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { #s-inbox .top { padding-left: max(16px, (100% - 760px) / 2); padding-right: max(16px, (100% - 760px) / 2); } }
+  /* The menu bar: same place and lit look as the Feed and You */
+  .nav { bottom: 28px; } @media (max-width: 600px) and (orientation: portrait) { .nav { bottom: 12px; } } @media (max-height: 500px) and (orientation: landscape) { .nav { bottom: auto; } }
+  .side .on { background: var(--felt-raised); }
+  body:is(.seen, .nothing, .signedout) .ibell .dot { display: none; }
+  /* Chips are one bar, like the You page's */
+  .chips { display: inline-flex; flex-wrap: nowrap; justify-self: start; gap: 4px; padding: 5px; border-radius: 30px; background: var(--felt-raised); }
+  .chips button { min-height: 50px; padding: 0 20px; border-radius: 24px; background: none; font: 600 1.05rem/1 var(--font-text); }
+  .chips button.on, body.replies .chips button:nth-child(2), body.games .chips button:nth-child(3) { background: rgb(255 255 255 / .92); color: var(--felt-deep); }
+  body:is(.replies, .games) .chips button:first-child { background: none; color: inherit; }
+  @media (max-width: 600px) and (orientation: portrait) { .chips button { min-height: 44px; padding: 0 14px; font-size: .98rem; } }
+  /* One line between rows, never two */
+  .card:is(.cnew, .cold) .ctop { border-bottom: 0; } .card:is(.cnew, .cold) .ib { border-top: 1px solid rgb(255 255 255 / .1); }
+  /* Rows: one tile corner, no clip ring on faces, one small-text size, round dots */
+  .ib .ri, .ib .avatar, .ib .thumb, .skel .ri { border-radius: 14px; } .ib .avatar, .msg .who .avatar { box-shadow: none; }
+  .ib small, .msg small, .about small, .ib .when { font-size: .95rem; }
+  .ibell .dot, .ib.new b::before, .more span, .dots3 span, .spin { corner-shape: round !important; border-radius: 50%; }
+  body.pad .cnew .ib:first-of-type, body.pad .sw.s1 { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+  /* Nothing to show: one look */
+  .n1 { display: none; } body.nomatch .none { display: grid; } body.nomatch .n0 { display: none; } body.nomatch .n1 { display: inline; }
+  .none .big { width: 96px; height: 96px; } .none .big .icon { width: 48px; height: 48px; } .none .lede { font-size: 1rem; color: #e9f2ee; }
+  /* Loading: placeholder shapes, the same as the list */
+  .tskel { display: none; gap: 14px; } .tskel span { display: block; border-radius: 22px; background: rgb(255 255 255 / .07); } .tskel .s1 { height: 72px; } .tskel .s2 { height: 64px; width: 70%; justify-self: end; } .tskel .s3 { height: 96px; width: 80%; }
+  body.helpthread.loading .tskel { display: grid; }
+  .tbody { gap: inherit; }
+  /* Cards on the page: the card rule (44px corners, title in the top row, card text, buttons full width) */
+  .failc, .offc, .wbox, .out { border-radius: 44px; padding: 16px 22px 22px; }
+  .failc .ctop, .offc .ctop, .out .ctop, .wbox .ctop { border-bottom: 0; padding: 4px 0 0; }
+  .failc .cbot, .offc .cbot, .out .cbot, .wbox .cbot { border-top: 0; padding: 14px 0 0; margin: 0; justify-items: stretch; }
+  :is(.failc, .offc, .wbox, .out, .askq) h2 { font: 400 2rem/1.15 var(--font-display); }
+  :is(.failc, .offc, .out, .askq) :is(.lede, .amid p) { font: 400 1.1rem/1.45 var(--font-text); color: #e9f2ee; padding: 10px 0 0; }
+  .out { text-align: left; justify-items: stretch; display: grid; } .out .lede { padding: 10px 0 0; }
+  .failc .main, .offc .main, .out .main, .out .plain, .askq .main, .askq .plain, .wbox .main { width: 100%; }
+  .cbot .padbar.inl { grid-column: 1 / -1; justify-self: center; }
+  @media (max-width: 600px) and (orientation: portrait) { :is(.failc, .offc, .wbox, .out, .askq) h2 { font-size: 1.6rem; } :is(.failc, .offc, .out, .askq) :is(.lede, .amid p) { font-size: 1rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { :is(.failc, .offc, .wbox, .out, .askq) h2 { font-size: 1.4rem; } :is(.failc, .offc, .out, .askq) :is(.lede, .amid p) { font-size: .95rem; } }
+  /* Buttons: the approved sizes */
+  .main { min-height: 68px; border-radius: 30px; font-size: 1.3rem; } .plain { min-height: 60px; border-radius: 30px; }
+  @media (max-width: 600px) and (orientation: portrait) { .main { min-height: 60px; font-size: 1.2rem; } .plain { min-height: 60px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .main { min-height: 52px; font-size: 1.1rem; } .plain { min-height: 48px; } }
+  .ctop .x { width: 52px; height: 52px; } .ctop .x .icon { width: 24px; height: 24px; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .ctop .x { width: 44px; height: 44px; } }
+  .wbox .ctop .x { background: var(--felt); } .wbox .padbar.inl { background: var(--felt); }
+  /* Busy and can't-use-yet: Getting in's looks */
+  body.empty .sendb { opacity: 1; background: #0b4a72 !important; color: rgb(255 255 255 / .82); } body.busy .sendb { opacity: 1; background: #045e95 !important; }
+  .spin { width: 20px; height: 20px; margin-right: 12px; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; display: inline-block; vertical-align: -4px; }
+  .b1, .b2 { align-items: center; gap: 10px; } body.busy .b1 { display: inline-flex !important; } body.writing.failed .b2, body.asking.failed .b2 { display: inline-flex !important; }
+  /* Error words: one pink, left, under what failed */
+  .sbad2, .swbad, .askq .sbad2 { color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); text-align: left; justify-self: stretch; }
+  /* Links: the approved pale blue */
+  .rptl { min-height: 48px; color: var(--pay-light); font: 600 1.05rem/1 var(--font-text); }
+  /* Notes in a thread: left, above the bottom row, one icon size */
+  .wait .icon, .fixd1 .icon { flex: none; width: 22px; height: 22px; }
+  .fixd1 { justify-self: start; color: #9fe3b0; }
+  .rhas { display: none !important; } body.ruken.sent .rhas { display: flex !important; }
+  body:is(.person, .sent, .done, .thinking) .rpa2 { display: none !important; } .rpa2 { display: inline-flex; } body.done .rpa2 { display: none !important; }
+  .msg.me { justify-self: stretch; max-width: none; }
+  .about { border-radius: 22px; }
+  /* Switches: the Feed's */
+  .sw i { width: 56px; height: 32px; border-radius: 16px; background: var(--pay); } .sw i::after { top: 4px; width: 24px; height: 24px; corner-shape: round !important; }
+  /* The bottom cards: the Feed's card shell (grab bar on a phone, no lines, no shadow) */
+  .dimq { background: rgb(0 0 0 / .45); }
+  .askq { box-shadow: none; border-radius: 48px 48px 0 0; padding: 12px 18px 22px; gap: 12px; }
+  .askq .ctop { border-bottom: 0; padding: 0; } .askq .cbot { border-top: 0; padding-top: 4px; justify-items: stretch; } .askq .amid { padding: 0; }
+  .askq::before { content: ""; align-self: center; width: 44px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .3); flex: none; }
+  @media (min-width: 601px) { .askq::before { display: none; } .askq { padding: 28px 32px; border-radius: 44px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .askq { width: min(640px, 100% - 32px); padding: 14px 22px 18px; } }
+  .askq .q2 { color: #e9f2ee; padding: 0 !important; }
+  .why2 button { font-size: 1.02rem; } .why2 .on::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .otherbox { display: none; flex-direction: column; gap: 8px; font: 600 1rem/1.2 var(--font-text); }
+  .otherbox .field { min-height: 54px; display: flex; align-items: center; padding: 0 16px; border-radius: 18px; background: rgb(255 255 255 / .94); color: var(--felt-deep); }
+  body.other .otherbox { display: flex; } body.other .why2 .k { color: inherit; } body.other .why2 .k::after { display: none; } body.other .why2 .so { color: var(--pay-light); } body.other .why2 .so::after { content: ""; flex: none; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #rptd .ctop { justify-content: flex-start; } #rptd .ctop h2 { flex: 1; } #rptd .tick { width: 52px; height: 52px; border-radius: 50%; corner-shape: round !important; flex: none; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #rptd .tick { width: 44px; height: 44px; } }
+  /* Ask Ruken didn't send: the thread stays behind the card */
+  body.asking.failed .tbody { display: grid !important; } body.asking.failed .tf { display: none !important; }
 </style>
 </head>
 <body class="inbox">
@@ -224,15 +308,14 @@
     </div>
     <div class="card cold"><div class="ctop"><h2>Earlier</h2></div>
       <button class="ib gm" onclick="location.href='game.html#ruken.outnow'"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
-      <button class="ib rep" onclick="location.hash='ruken.personans'"><span class="avatar rkav">R</span><b>Jo at Ruken answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="when">Yesterday</span></button>
+      <button class="ib rep" onclick="location.hash='ruken.personans'"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span><b>Jo at Ruken answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="when">Yesterday</span></button>
       <button class="ib" onclick="location.href='game.html#mine'"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
       <button class="ib gm" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Monday</span></button>
       <div class="ib flat"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sunday</span></div>
-      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo started following you</b><small>ruken.io/@jo</small><span class="when">Saturday</span></button>
+      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Mia started following you</b><small>ruken.io/@mia</small><span class="when">Saturday</span></button>
       <div class="more" aria-label="Loading more"><span></span><span></span><span></span></div>
     </div>
-    <p class="none1">No answers yet.</p>
-    <div class="none"><span class="big"><i data-icon="bell"></i></span><h2>Nothing here yet</h2><p class="lede">When someone answers you, or a game you follow has news, it shows up here.</p></div>
+        <div class="none"><span class="big"><i data-icon="bell"></i></span><h2><span class="n0">Nothing here yet</span><span class="n1">No answers yet</span></h2><p class="lede n0">When someone answers you, or a game you follow has news, it shows up here.</p></div>
     <div class="card skel" aria-label="Loading"><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div></div>
     <div class="card failc"><div class="ctop"><h2>Your inbox didn't load</h2></div><p class="lede fl">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
   </div>
@@ -250,12 +333,12 @@
 </section>
 
 <section class="scr" id="s-pings">
-  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Alerts</h1></header>
   <div class="col">
-    <div class="rhd"><h1>Alerts</h1><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
+    <div class="rhd"><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
     <div class="card offc"><div class="ctop"><h2>Your phone has alerts off for Ruken</h2></div><p class="lede fl">Until they're on, everything stays in your inbox.</p><div class="cbot"><button class="main solid">Turn on alerts</button></div></div>
     <div class="card swc">
-    <div class="sw s1"><b>Answers to you</b><small>Replies to your reviews, talks and questions</small><i></i><p class="swbad">That didn't save. Try again.</p></div>
+    <div class="sw s1"><b>Answers to you</b><small>To your reviews, talks and questions</small><i></i><p class="swbad">That didn't save. Try again.</p></div>
     <div class="sw"><b>Playtest invites</b><small>When a maker lets you in</small><i></i></div>
     <div class="sw"><b>Wishlist games coming out</b><i></i></div>
     <div class="sw off"><b>Updates to games you follow</b><small>New versions and news</small><i></i></div>
@@ -265,7 +348,7 @@
 
 <section class="scr" id="s-out">
   <header class="top"><h1 class="vh">Inbox</h1></header>
-  <div class="col"><div class="out"><div class="otop"><span class="big"><i data-icon="bell"></i></span><h1>Your inbox</h1></div><p class="lede">Sign in to see answers to you and news about games you follow.</p><div class="cbot"><button class="main solid" onclick="location.href='sheets.html#signin'">Sign in</button><button class="plain" onclick="location.href='sheets.html#signup'">Make an account</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div></div></div></div>
+  <div class="col"><div class="out"><div class="ctop"><h2>Your inbox</h2></div><p class="lede">Sign in to see answers to you and news about games you follow.</p><div class="cbot"><button class="main solid" onclick="location.href='sheets.html#signin'">Sign in</button><button class="plain" onclick="location.href='sheets.html#signup'">Make an account</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div></div></div></div>
   <nav class="side" aria-label="Main">
     <span class="wordmark" aria-label="Ruken">R</span>
     <button aria-label="Feed"><i data-icon="home"></i></button>
@@ -280,21 +363,21 @@
 </section>
 
 <section class="scr" id="s-help">
-  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Your question</h1></header>
   <div class="col">
-    <div class="rhd"><h1>Your question</h1><p class="lede">Only you and Pixel Fern's team see this.</p></div>
-    <div class="tload" aria-label="Loading"><span></span><span></span><span></span></div>
-    <div class="card failc tf"><div class="ctop"><h2>This didn't load</h2></div><p class="lede fl">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div>
+    <div class="rhd"><p class="lede">Only you and Pixel Fern's team see this.</p></div>
+    <div class="tskel" aria-label="Loading"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+    <div class="card failc tf"><div class="ctop"><h2>Your question didn't load</h2></div><p class="lede fl">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div>
     <div class="tbody">
     <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
     <div class="msg me"><span class="mtop"><small><span class="d1">You · 1 hour ago</span><span class="d2">You · 2 days ago</span></small></span><p>My Hat Pack isn't showing in the game.</p></div>
     <div class="msg ans2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>30 minutes ago</small></span><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
-    <div class="msg me snt"><span class="mtop"><small>You · Just now</small></span><p>It worked on my phone but not on my computer.</p></div>
+    <div class="msg me snt"><span class="mtop"><small>You · just now</small></span><p>It worked on my phone but not on my computer.</p></div>
     <p class="wait wt"><i data-icon="info"></i><span class="w0">Pixel Fern hasn't answered in 2 days.</span><span class="w1">Pixel Fern has it. We'll tell you in your inbox when they answer.</span></p>
-    <div class="wbox"><div class="ctop"><h2><span class="wa">Write back to Pixel Fern</span><span class="wq">Add to your question</span></h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px"><span class="tx">It worked on my phone but not on my computer.</span><span class="ph">Write here…</span><span class="caret"></span></div><p class="sbad2">That didn't send. Your words are still here.</p><div class="cbot"><button class="main solid sendb"><span class="b0">Send to Pixel Fern</span><span class="b1">Sending…</span><span class="b2">Try again</span></button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
-    <div class="hbot"><button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0" onclick="location.hash='helpthread.writing'"><i data-icon="reply"></i>Write back</button>
-    <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p><button class="rptl again" onclick="location.hash='helpthread.writing'">It's still broken</button>
-    <button class="plain addm" onclick="location.hash='helpthread.waiting.writing'"><i data-icon="reply"></i>Add more</button><button class="rptl askr" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button><button class="rptl ans2 rpa" onclick="location.hash='helpthread.report'"><i data-icon="flag"></i>Report this answer</button></div>
+    <div class="wbox"><div class="ctop"><h2><span class="wa">Write back to Pixel Fern</span><span class="wq">Add to your question</span></h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px"><span class="tx">It worked on my phone but not on my computer.</span><span class="ph">Write here…</span><span class="caret"></span></div><p class="sbad2">That didn't send. Your words are still here.</p><div class="cbot"><button class="main solid sendb"><span class="b0">Send to Pixel Fern</span><span class="b1"><span class="spin"></span>Sending</span><span class="b2"><i data-icon="restart"></i>Try again</span></button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+    <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p>
+    <div class="hbot"><button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0" onclick="location.hash='helpthread.writing'"><i data-icon="reply"></i>Write back</button><button class="rptl again" onclick="location.hash='helpthread.writing'">I still need help</button>
+    <button class="plain addm" onclick="location.hash='helpthread.waiting.writing'"><i data-icon="reply"></i>Add more</button><button class="rptl askr" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button><button class="rptl ans2 rpa" onclick="location.hash='helpthread.report'">Report this answer</button></div>
     </div>
   </div>
 </section>
@@ -304,39 +387,40 @@
   <div class="ctop"><h2 id="aqh">Ask Ruken instead?</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread.waiting'"><i data-icon="close"></i></button></div>
   <div class="amid"><p>Pixel Fern hasn't answered in 2 days. Ruken can look at it now.</p>
   <div class="steps3"><span><b>1</b>Ruken's helper, an AI, answers first.</span><span><b>2</b>If that doesn't fix it, a person at Ruken takes over.</span><span><b>3</b>Pixel Fern still sees your question and can answer too.</span></div></div>
-  <div class="cbot"><p class="sbad2 qf">That didn't send. Try again.</p><button class="main solid" onclick="location.hash='ruken'"><span class="b0">Ask Ruken</span><span class="b2">Try again</span></button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
+  <div class="cbot"><p class="sbad2 qf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="main solid" onclick="location.hash='ruken'"><span class="b0">Ask Ruken</span><span class="b2"><i data-icon="restart"></i>Try again</span></button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
 </section>
 
 <section class="askq" id="rptq" role="dialog" aria-labelledby="rqh">
   <div class="ctop"><h2 id="rqh">Report this answer</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div>
-  <div class="amid"><div class="why2"><button>It's mean or rude</button><button class="on">It asks for my password or money</button><button>It's spam</button><button>Something else</button></div>
-  <div class="area2 opt"><span class="ph">Tell us more (you can leave this empty)</span></div></div>
+  <div class="amid"><p class="q2">What's wrong with it?</p><div class="why2"><button>It's mean or rude</button><button class="on k">It asks for my password or money</button><button>It's spam</button><button class="so">Something else</button></div>
+  <label class="otherbox">Tell us what's wrong (you can leave it empty)<span class="field"></span></label></div>
   <div class="cbot"><button class="main solid">Send report</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
 </section>
 <section class="askq" id="rptd" role="dialog" aria-labelledby="rdh2">
-  <div class="ctop"><h2 id="rdh2">Thanks for telling us</h2><span class="tick"><i data-icon="check"></i></span></div>
+  <div class="ctop"><span class="tick"><i data-icon="check"></i></span><h2 id="rdh2">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div>
   <div class="amid"><p>Someone at Ruken will look at it. Your question stays open.</p></div>
   <div class="cbot"><button class="main solid" onclick="location.hash='helpthread'">Done</button></div>
 </section>
 
 <section class="scr" id="s-ruken">
-  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Your question</h1></header>
   <div class="col">
-    <div class="rhd"><h1>Your question</h1><p class="lede">Now with Ruken. Pixel Fern's team still sees it.</p></div>
+    <div class="rhd"><p class="lede">Now with Ruken. Pixel Fern's team still sees it.</p></div>
     <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
     <div class="msg me"><span class="mtop"><small>You · 2 days ago</small></span><p>My Hat Pack isn't showing in the game.</p></div>
     <div class="msg think"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span></span><span class="dots3"><span></span><span></span><span></span></span></div>
-    <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">2 hours ago</span><span class="d2">Just now</span></small></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</p></div>
-    <div class="msg me p1"><span class="mtop"><small>You · 2 hours ago</small></span><p>I still need help</p></div>
+    <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">Yesterday</span><span class="d2">Just now</span></small></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</p></div>
+    <div class="msg me p1"><span class="mtop"><small>You · yesterday</small></span><p>I still need help</p></div>
     <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
-    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>1 hour ago</small></span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p></div>
-    <div class="msg pfm"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>30 minutes ago</small></span><p>Sorry we were slow! Jo's fix is right. We've stopped it happening to anyone else.</p></div>
-    <div class="msg me rsnt"><span class="mtop"><small>You · Just now</small></span><p>It's there now on my phone. Will it show on my computer too?</p></div>
+    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>Yesterday</small></span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p></div>
+    <div class="msg pfm"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>Today</small></span><p>Sorry we were slow! Jo's fix is right. We've stopped it happening to anyone else.</p></div>
+    <div class="msg me rsnt"><span class="mtop"><small>You · just now</small></span><p>It's there now on my phone. Will it show on my computer too?</p></div>
     <div class="wbox rwb"><div class="ctop"><h2>Write back to Ruken</h2><button class="x" aria-label="Close" onclick="location.hash='ruken.personans'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px">It's there now on my phone. Will it show on my computer too?<span class="caret"></span></div><div class="cbot"><button class="main solid">Send to Ruken</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+    <p class="wait rhas"><i data-icon="info"></i>Jo has it. We'll tell you in your inbox when they answer.</p>
+    <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p>
     <div class="hbot"><button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>
     <button class="main solid p2 p4">That fixed it</button><button class="plain p2 p4" onclick="location.hash='ruken.personans.writing'"><i data-icon="reply"></i>Write back</button>
-    <button class="plain addr"><i data-icon="reply"></i>Add more</button>
-    <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p><button class="rptl again2">It's still broken</button></div>
+    <button class="plain addr"><i data-icon="reply"></i>Add more</button><button class="rptl again2">I still need help</button><button class="rptl rpa2">Report this answer</button></div>
   </div>
 </section>
 
