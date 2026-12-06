@@ -199,3 +199,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:14 UTC: Join is done ("join is gold").
 - 2026-12-06 18:14 UTC: the You page, the maker page and the studio share one page; only the sections shown differ by account type (like Instagram's personal, creator and business accounts). It is Linktree inspired, a hybrid of a portfolio, a Linktree page and an Instagram profile; Contra (the freelance service) is a good reference. Ask questions on how to modernize it for Ruken.
 - 2026-12-06 18:21 UTC (card): a person has one page (player or maker); a studio is a separate team page that lists its people.
+- 2026-12-06 18:22 UTC: the top of a maker's page is a layout the maker picks, like Linktree's layouts: one big playing game (the default), link buttons first, or a grid first.
+- 2026-12-06 18:22 UTC (card): makers can show an Open to work badge with a way to contact them; no paid jobs or payments on the page.
+- 2026-12-06 18:22 UTC (card): other people see only a player's reposts and reviews on the player's page.
