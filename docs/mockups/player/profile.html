@@ -108,9 +108,6 @@
   .f-mk, .f-pl, .f-st { display: none; } body.maker .f-mk, body.player .f-pl, body.studio .f-st { display: flex; }
 
   /* Your own page: Change your page and the settings gear, no Follow or Report. */
-  .minebar { display: none; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 24px; background: var(--felt-raised); text-align: left; }
-  .minebar span { flex: 1; display: grid; gap: 4px; font: 400 1rem/1.3 var(--font-text); color: var(--sage); } .minebar b { color: var(--chalk); font: 600 1.05rem/1.2 var(--font-text); }
-  .minebar button { min-height: 52px; padding: 0 20px; border-radius: 26px; font: 600 1.05rem/1 var(--font-text); background: var(--felt); display: inline-flex; align-items: center; gap: 8px; }
   body.mine .minebar { display: flex; } body.mine .rptlink { display: none; }
   body.signedout .acts .follow { opacity: 1; }
 
@@ -118,7 +115,7 @@
   .rpanel .rtop { display: flex; align-items: center; gap: 12px; flex: none; min-height: 52px; }
   .rpanel .rtop h2 { flex: 1; min-width: 0; min-height: 0; padding: 0 !important; text-wrap: balance; }
   .rpanel .rtop .x { position: static; flex: none; }
-  .rpanel .rmid { display: grid; gap: 14px; min-height: 0; overflow: auto; }
+  .rpanel .rmid { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; overflow: auto; } .rpanel .rmid > * { flex: none; min-width: 0; }
   .rpanel .rbot { display: grid; gap: 10px; flex: none; }
   .rpanel .go { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .rpanel .alt2 { min-height: 58px; border-radius: 30px; background: var(--felt-raised); font: 600 1.2rem/1 var(--font-text); display: flex; align-items: center; justify-content: center; gap: 10px; }
@@ -154,8 +151,7 @@
     .bigl a { min-height: 64px; font-size: 1.1rem; }
     .lays { gap: 8px; } .lay { padding: 8px; font-size: .92rem; }
     .nav { bottom: 12px; } .nav button { min-width: 72px; min-height: 52px; }
-    .minebar { flex-wrap: wrap; } .minebar button { flex: 1; justify-content: center; }
-  }
+    }
   /* Sideways phone and computer: the person stays on the left, the rest scrolls on the right, like a portfolio. */
   @media (max-height: 500px) and (orientation: landscape) {
     .top { padding: 8px 12px 8px 260px; } .top .round { width: 44px; height: 44px; }
@@ -168,8 +164,7 @@
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tile { aspect-ratio: 3 / 4; }
     .nav { left: 12px; top: 8px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; z-index: 6; }
     .nav button { min-width: 52px; min-height: 44px; padding: 0 6px; border-radius: 14px; } .nav .icon { width: 24px; height: 24px; }
-    .minebar { padding: 8px 12px; } .minebar button { min-height: 44px; }
-    .lay .pv { aspect-ratio: 16 / 9; } .lay { padding: 8px; gap: 6px; }
+      .lay .pv { aspect-ratio: 16 / 9; } .lay { padding: 8px; gap: 6px; }
   }
   @media (min-width: 1100px) and (min-height: 600px) {
     .nav { display: none; }
@@ -185,6 +180,65 @@
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .chips { justify-content: flex-start; }
   }
+
+  /* Brought over from the old You and maker pages (owner 18:32 UTC 12-06). Only you see these on your own page:
+     Keep playing, your lists, Saved and Liked tabs, Settings and every account card, and the Edit page card.
+     ...mine.settings .sname .sphone .spass .sdev .slang .scook .sdel .deleting, .played .wish .owned .feedme,
+     .editp, .tsaved .tliked; anyone: .vinfo (the tick). */
+  .yours { display: none; gap: 12px; } body.mine .yours { display: grid; }
+  .yours h2 { font: 400 1.6rem/1.1 var(--font-display); }
+  .kprow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kc { position: relative; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; text-align: left; }
+  .kc .clip { position: absolute; inset: 0; display: block !important; }
+  .kc .in { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 8px 8px 12px; border-radius: 16px; display: flex; align-items: center; gap: 8px; }
+  .kc .in > span:first-child { flex: 1; min-width: 0; } .kc b { display: block; font: 600 1rem/1.15 var(--font-text); } .kc small { font: 400 .85rem/1.2 var(--font-text); opacity: .9; }
+  .kc .cont { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--pay); flex: none; }
+  .rows { display: grid; border-radius: 24px; background: var(--felt-raised); overflow: hidden; }
+  .rw { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 16px 0 18px; text-align: left; font: 600 1.08rem/1.2 var(--font-text); }
+  .rw + .rw { border-top: 1px solid rgb(255 255 255 / .1); }
+  .rw b { flex: 1; font-weight: 600; } .rw .val { font: 400 1rem/1.2 var(--font-text); color: var(--sage); } .rw > .icon { color: var(--sage); width: 22px; height: 22px; flex: none; }
+  .rw.danger b { color: #ffb4a8; }
+  .seg .s5, .seg .s6 { display: none; } body.mine .seg :is(.s5, .s6) { display: block; }
+  .seg .s5 .icon, .seg .s6 .icon { width: 16px; height: 16px; margin-right: 6px; vertical-align: -2px; }
+  body.tsaved .seg .s5, body.tliked .seg .s6 { background: var(--chalk) !important; color: var(--felt-deep); }
+  body:is(.tsaved, .tliked) .seg :is(.s0, .s1) { background: none !important; color: var(--sage) !important; }
+  .grid .sv { display: none; } body:is(.tsaved, .tliked) .grid > :not(.sv) { display: none !important; } body:is(.tsaved, .tliked) .grid .sv { display: block; }
+  .onlyyou { display: none; } body:is(.tsaved, .tliked) .onlyyou { display: flex; align-items: center; gap: 8px; font: 400 .98rem/1.3 var(--font-text); color: var(--sage); } .onlyyou .icon { width: 18px; height: 18px; }
+  .rpanel .fl { display: grid; gap: 8px; font: 600 1rem/1 var(--font-text); color: var(--sage); }
+  .rpanel .fld { min-height: 56px; border-radius: 16px; padding: 0 18px; display: flex; align-items: center; gap: 8px; background: #fff; color: var(--felt-deep); font: 400 1.15rem/1.3 var(--font-text); }
+  .rpanel .fld .cc { color: #5b6b66; } .rpanel .fld.empty { color: #6b7772; }
+  .rpanel .dev { display: flex; align-items: center; gap: 12px; min-height: 66px; } .rpanel .dev + .dev { border-top: 1px solid rgb(255 255 255 / .1); }
+  .rpanel .dev span { flex: 1; display: grid; gap: 4px; } .rpanel .dev b { font: 600 1.05rem/1.2 var(--font-text); } .rpanel .dev small { color: var(--sage); font: 400 .95rem/1.3 var(--font-text); }
+  .rpanel .dev button { min-height: 48px; padding: 0 16px; border-radius: 24px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .rpanel .dev .here { flex: none; color: var(--pay-light); font: 600 .95rem/1 var(--font-text); }
+  .langs { display: grid; } .langs button { min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 6px; text-align: left; font: 600 1.1rem/1 var(--font-text); } .langs button + button { border-top: 1px solid rgb(255 255 255 / .1); }
+  .langs small { margin-left: auto; font: 400 .95rem/1 var(--font-text); color: var(--sage); } .langs .on { color: var(--pay-light); } .langs .on .icon { margin-left: auto; }
+  .tgl { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px 10px 18px; border-radius: 20px; background: var(--felt-raised); font: 600 1.08rem/1.25 var(--font-text); }
+  .tgl > span { flex: 1; } .tgl small { display: block; margin-top: 4px; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .sw { flex: none; width: 58px; height: 34px; border-radius: 17px; background: #1f6b4f; position: relative; corner-shape: round !important; } .sw::after { content: ""; position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; corner-shape: round !important; }
+  .gl { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 20px; background: var(--felt-raised); }
+  .gl .th { position: relative; width: 104px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; flex: none; } .gl .th .clip { position: absolute; inset: 0; display: block !important; }
+  .gl > span:not(.th) { flex: 1; min-width: 0; display: grid; gap: 4px; } .gl b { font: 600 1.08rem/1.2 var(--font-text); } .gl small { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .gl button { flex: none; min-height: 48px; padding: 0 16px; border-radius: 24px; display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--font-text); background: var(--felt); }
+  .gl .solid { background: var(--pay) !important; }
+  .chips2 { display: flex; flex-wrap: wrap; gap: 8px; } .chips2 span { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 6px 0 16px; border-radius: 23px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); }
+  .chips2 button { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); } .chips2 .icon { width: 16px; height: 16px; }
+  .rpanel h3 { font: 600 1.05rem/1 var(--font-text); color: var(--sage); }
+  .rpanel .red { background: #b3261e !important; color: #fff; }
+  .gone { display: none; gap: 10px; padding: 16px 18px; border-radius: 20px; background: #5a1f2c; } .gone b { font: 600 1.1rem/1.3 var(--font-text); } .gone span { font: 400 1rem/1.4 var(--font-text); color: #f3d9de; }
+  .gone button { min-height: 52px; border-radius: 26px; background: #fff; color: #5a1f2c; font: 600 1.05rem/1 var(--font-text); }
+  body.deleting .gone { display: grid; } body.deleting .rw.danger { display: none; }
+  .lk { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 8px 0 12px; border-radius: 20px; background: var(--felt-raised); font: 600 1.08rem/1.2 var(--font-text); }
+  .lk > span:not(.mark) { flex: 1; min-width: 0; display: grid; gap: 4px; } .lk small { font: 400 .9rem/1 var(--font-text); color: var(--sage); }
+  .lk button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .08); flex: none; }
+  .addl { min-height: 56px; border-radius: 28px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); font: 600 1.08rem/1 var(--font-text); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .epic { display: flex; align-items: center; gap: 16px; } .epic .face { width: 84px; height: 84px; border-radius: 26px; box-shadow: none; flex: none; } .epic button { flex: 1; min-height: 56px; border-radius: 28px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .who h1 .vb { cursor: pointer; }
+  body:is(.settings, .sname, .sphone, .spass, .sdev, .slang, .scook, .sdel, .played, .wish, .owned, .feedme, .editp, .vinfo) .rdim { display: block; }
+  body.settings #setp, body.sname #namep, body.sphone #phonep, body.spass #passp, body.sdev #devp, body.slang #langp, body.scook #cookp, body.sdel #delp,
+  body.played #playedp, body.wish #wishp, body.owned #ownedp, body.feedme #feedp, body.editp #editp, body.vinfo #vinfop { display: flex; }
+  .rpanel .rtop .x:first-child { margin-right: 4px; }
+  @media (max-width: 600px) and (orientation: portrait) { .gl .th { width: 80px; } .gl button { padding: 0 12px; } .kc b { font-size: .92rem; } .kc .cont { width: 40px; height: 40px; } .kprow { gap: 8px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .kprow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rw { min-height: 50px; } .langs { grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button + button { border-top: 0; } .rpanel .rmid { gap: 10px; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -194,14 +248,14 @@
     <span class="ttl"></span>
     <button class="round glass" aria-label="Search"><i data-icon="search"></i></button>
     <button class="round glass" aria-label="Share this page"><i data-icon="share"></i></button>
-    <button class="round glass gear" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+    <button class="round glass gear" aria-label="Settings" onclick="location.hash='maker.lbig.mine.settings'"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
     <button class="glass signbtn">Sign in</button>
     <button class="round glass padq" aria-label="Gamepad buttons"><i data-icon="pad"></i><b>?</b></button>
   </header>
   <div class="page">
     <section class="who">
       <span class="face" role="img" aria-label="Their picture"></span>
-      <h1><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> <span class="vb n-mk" title="Verified maker"><i data-icon="verified"></i></span><span class="vb n-st" title="Verified studio"><i data-icon="business"></i></span></h1>
+      <h1><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> <span class="vb n-mk" title="Verified maker" onclick="location.hash='maker.lbig.vinfo'"><i data-icon="verified"></i></span><span class="vb n-st" title="Verified studio"><i data-icon="business"></i></span></h1>
       <span class="handle"><span class="n-mk">ruken.io/pixelfern</span><span class="n-pl">ruken.io/rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
       <p class="bio"><span class="b-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
       <div class="facts"><span class="f-mk"><b>12.4K</b>followers</span><span class="f-mk"><b>3</b>games</span><span class="f-mk"><b>48K</b>plays</span><span class="f-pl"><b>210</b>followers</span><span class="f-pl"><b>38</b>reviews</span><span class="f-st"><b>3</b>people</span><span class="f-st"><b>5</b>games</span><span class="f-st"><b>31K</b>followers</span></div>
@@ -213,12 +267,26 @@
       <div class="acts">
         <button class="follow solid">Follow</button>
         <button class="contact" onclick="location.hash='maker.lbig.work'">Contact</button>
-        <button class="editme solid"><i data-icon="edit"></i>Edit page</button>
+        <button class="editme solid" onclick="location.hash='maker.lbig.mine.editp'"><i data-icon="edit"></i>Edit page</button>
         <button class="editme layb" onclick="location.hash='maker.lbig.mine.look'"><i data-icon="games"></i>Layout</button>
       </div>
     </section>
 
 
+
+    <section class="yours" aria-label="Only you see this">
+      <h2>Keep playing</h2>
+      <div class="kprow">
+        <button class="kc"><div class="clip" data-scene="mossWide"></div><span class="in glass"><span><b>Moss Runner</b><small>Played 2 hours</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
+        <button class="kc"><div class="clip" data-scene="tavern"></div><span class="in glass"><span><b>Tiny Tavern</b><small>Played 40 minutes</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
+      </div>
+      <div class="rows">
+        <button class="rw" onclick="location.hash='maker.lbig.mine.played'"><b>Everything you played</b><span class="val">7 games</span><i data-icon="next"></i></button>
+        <button class="rw" onclick="location.hash='maker.lbig.mine.wish'"><b>Your wishlist</b><span class="val">3 games</span><i data-icon="next"></i></button>
+        <button class="rw" onclick="location.hash='maker.lbig.mine.owned'"><b>What you own</b><span class="val">2</span><i data-icon="next"></i></button>
+        <button class="rw" onclick="location.hash='maker.lbig.mine.feedme'"><b>Your feed</b><i data-icon="next"></i></button>
+      </div>
+    </section>
     <section class="feat" aria-label="Pinned game">
       <div class="clip" data-scene="mossWide"></div>
       <button class="snd glass" aria-label="Sound on"><i data-icon="muted"></i></button>
@@ -236,7 +304,8 @@
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
 
-    <div class="seg" role="tablist"><button class="s0">Games</button><button class="s1">Reposts</button><button class="s2">Reviews</button><button class="s4">People</button></div>
+    <div class="seg" role="tablist"><button class="s0">Games</button><button class="s1">Reposts</button><button class="s2">Reviews</button><button class="s4">People</button><button class="s5"><i data-icon="save"></i>Saved</button><button class="s6"><i data-icon="heart"></i>Liked</button></div>
+    <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <div class="grid">
       <article class="tile gm"><div class="clip" data-scene="moss"></div><span class="badge glass">New</span><b>Moss Runner</b></article>
       <article class="tile gm"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></article>
@@ -245,6 +314,9 @@
       <article class="tile rp"><div class="clip" data-scene="neon"></div><span class="badge glass"><i data-icon="repost"></i>Repost</span><b>Neon Drift</b></article>
       <article class="tile rp"><div class="clip" data-scene="tavern"></div><span class="badge glass"><i data-icon="repost"></i>Repost</span><b>Tiny Tavern</b></article>
       <article class="tile rp"><div class="clip" data-scene="moss"></div><span class="badge glass"><i data-icon="repost"></i>Repost</span><b>Moss Runner</b></article>
+      <article class="tile sv"><div class="clip" data-scene="tavern"></div><b>Frog Inn</b></article>
+      <article class="tile sv"><div class="clip" data-scene="neon"></div><b>Night Lap</b></article>
+      <article class="tile sv"><div class="clip" data-scene="moss"></div><b>Coin Hill</b></article>
     </div>
     <div class="revs">
       <article class="rv"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span class="st">★★★★★</span><p>Short levels, lovely music. The frog at the end made me smile.</p></article>
@@ -295,6 +367,115 @@
     <p class="fine">The game playing is Moss Runner. Pin another one from its tile.</p>
   </div>
   <footer class="rbot"><button class="go">Save</button></footer>
+</section>
+<section id="setp" class="rpanel" role="dialog" aria-labelledby="setph">
+  <header class="rtop"><h2 id="setph">Settings</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="rows">
+      <button class="rw" onclick="location.hash='maker.lbig.mine.sname'"><b>Name</b><span class="val">Pixel Fern</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='maker.lbig.mine.sphone'"><b>Phone</b><span class="val">•••• 0142</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='maker.lbig.mine.spass'"><b>Password</b><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='maker.lbig.mine.sdev'"><b>Signed in on</b><span class="val">3 places</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='maker.lbig.mine.slang'"><b>Language</b><span class="val">English</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='maker.lbig.mine.scook'"><b>Cookies</b><span class="val">On</span><i data-icon="next"></i></button>
+    </div>
+    <div class="rows"><button class="rw"><b>Sign out</b></button><button class="rw danger" onclick="location.hash='maker.lbig.mine.sdel'"><b>Delete my account</b></button></div>
+    <div class="gone" role="status"><b>Your account goes away on 19 December</b><span>Sign in before then and everything stays.</span><button>Keep my account</button></div></div>
+  
+</section>
+<section id="namep" class="rpanel" role="dialog" aria-labelledby="nameph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="nameph">Your name</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <label class="fl">Name<span class="fld">Pixel Fern</span></label><label class="fl">Address<span class="fld"><span class="cc">ruken.io/</span>pixelfern</span></label>
+    <p class="fine">Your old address keeps working for 30 days.</p></div>
+  <footer class="rbot"><button class="go">Save</button></footer>
+</section>
+<section id="phonep" class="rpanel" role="dialog" aria-labelledby="phoneph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="phoneph">Your phone number</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <label class="fl">New phone number<span class="fld"><span class="cc">+1</span>(555) 388-2914</span></label>
+    <p class="fine">We text a code to check it's yours.</p></div>
+  <footer class="rbot"><button class="go">Text me the code</button></footer>
+</section>
+<section id="passp" class="rpanel" role="dialog" aria-labelledby="passph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="passph">Your password</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <label class="fl">Your password now<span class="fld">••••••••••</span></label><label class="fl">New password<span class="fld empty">At least 8 letters or numbers</span></label></div>
+  <footer class="rbot"><button class="go">Save</button><button class="alt2" onclick="location.href='sheets.html#forgot'">I forgot my password</button></footer>
+</section>
+<section id="devp" class="rpanel" role="dialog" aria-labelledby="devph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="devph">Where you're signed in</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div><div class="dev"><i data-icon="devices"></i><span><b>This phone</b><small>iPhone</small></span><span class="here">You're here</span></div>
+    <div class="dev"><i data-icon="devices"></i><span><b>Windows computer</b><small>2 days ago · Texas</small></span><button>Sign out</button></div>
+    <div class="dev"><i data-icon="devices"></i><span><b>iPad</b><small>3 weeks ago · Texas</small></span><button>Sign out</button></div></div>
+    <p class="fine">Don't know one? Sign it out, then change your password.</p></div>
+  <footer class="rbot"><button class="alt2">Sign out everywhere else</button></footer>
+</section>
+<section id="langp" class="rpanel" role="dialog" aria-labelledby="langph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="langph">Language</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <span class="fld empty"><i data-icon="search"></i>Find a language</span>
+    <div class="langs"><button class="on">English<i data-icon="check"></i></button><button>Español<small>Spanish</small></button><button>Português<small>Portuguese</small></button><button>Français<small>French</small></button><button>Deutsch<small>German</small></button><button>日本語<small>Japanese</small></button></div></div>
+  
+</section>
+<section id="cookp" class="rpanel" role="dialog" aria-labelledby="cookph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="cookph">Cookies</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <p class="lede">We keep a few small things in your browser: that you're signed in, your place in games, and counts without your name.</p>
+    <div class="tgl"><span>Cookies are on<small>Off signs you out. You can still watch clips.</small></span><i class="sw"></i></div>
+    <p class="fine">No ads. We never sell your data.</p></div>
+  <footer class="rbot"><button class="alt2">The whole Cookies page</button></footer>
+</section>
+<section id="delp" class="rpanel" role="dialog" aria-labelledby="delph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="location.hash='maker.lbig.mine.settings'"><i data-icon="back"></i></button><h2 id="delph">Delete your account?</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <p class="lede">We wait 14 days. Sign in before then and nothing is lost. After that, your saves, reviews, talks and anything you bought are gone for good.</p></div>
+  <footer class="rbot"><button class="go red" onclick="location.hash='maker.lbig.mine.settings.deleting'">Delete my account</button><button class="alt2" onclick="location.hash='maker.lbig.mine.settings'">Keep my account</button></footer>
+</section>
+<section id="playedp" class="rpanel" role="dialog" aria-labelledby="playedph">
+  <header class="rtop"><h2 id="playedph">Everything you played</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>2 hours · today</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Tiny Tavern</b><small>40 minutes · yesterday</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Neon Drift</b><small>3 hours · last week</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Coin Hill</b><small>15 minutes · 2 weeks ago</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><p class="fine">Only you see this.</p></div>
+  
+</section>
+<section id="wishp" class="rpanel" role="dialog" aria-labelledby="wishph">
+  <header class="rtop"><h2 id="wishph">Your wishlist</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="gl"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small>Out 30 January</small></span><button>Remove</button></div><div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn 2</b><small>Out in spring</small></span><button>Remove</button></div><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Leaf Jump</b><small>Out now</small></span><button class="solid"><i data-icon="play"></i>Play</button></div></div>
+  
+</section>
+<section id="ownedp" class="rpanel" role="dialog" aria-labelledby="ownedph">
+  <header class="rtop"><h2 id="ownedph">What you own</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="gl"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Pass</b><small>Moss Runner · season pass</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><div class="gl"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>The Cellar</b><small>Tiny Tavern · extra</small></span><button class="solid"><i data-icon="play"></i>Play</button></div><p class="fine">Yours on every phone and computer you sign in on.</p></div>
+  
+</section>
+<section id="feedp" class="rpanel" role="dialog" aria-labelledby="feedph">
+  <header class="rtop"><h2 id="feedph">Your feed</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <h3>More of</h3><div class="chips2"><span>Jumping games<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Cute<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Pixel Fern<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Short games<button aria-label="Remove"><i data-icon="close"></i></button></span></div>
+    <h3>Less of</h3><div class="chips2"><span>Racing<button aria-label="Remove"><i data-icon="close"></i></button></span><span>Scary<button aria-label="Remove"><i data-icon="close"></i></button></span></div>
+    <div class="tgl"><span>Learn from what I watch<small>Off: everyone gets the same fresh games.</small></span><i class="sw"></i></div></div>
+  <footer class="rbot"><button class="alt2">Start my feed fresh</button></footer>
+</section>
+<section id="editp" class="rpanel" role="dialog" aria-labelledby="editph">
+  <header class="rtop"><h2 id="editph">Edit your page</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="epic"><span class="face"></span><button><i data-icon="image"></i>New picture</button></div>
+    <label class="fl">One line about you<span class="fld">Small bright games about moss, coins and frogs.</span></label>
+    <h3>Links</h3>
+    <div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small>discord.gg/pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
+    <div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
+    <div class="lk"><span class="mark" style="background:#ff0033">▶</span><span>YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
+    <button class="addl"><i data-icon="plus"></i>Add a link</button>
+    <div class="tgl"><span>Open to work<small>Shows a badge and a Contact button.</small></span><i class="sw"></i></div>
+    <label class="fl">How to reach you<span class="fld">hello@pixelfern.com</span></label>
+    <p class="fine">We check new pictures and links before others see them.</p></div>
+  <footer class="rbot"><button class="go">Save</button></footer>
+</section>
+<section id="vinfop" class="rpanel" role="dialog" aria-labelledby="vih">
+  <header class="rtop"><h2 id="vih">Verified maker</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">Ruken checked that Pixel Fern is who they say. Ticks are free. Nobody can buy one.</p>
+  <p class="lede"><span class="vb" style="color:#c9b6ff"><i data-icon="business"></i></span> A lilac square tick means a verified studio.</p></div>
+  <footer class="rbot"><button class="go" onclick="location.hash='maker.lbig'">Got it</button></footer>
 </section>
 <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
   <header class="rtop"><h2 id="rph">Report Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>

@@ -203,3 +203,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:22 UTC (card): makers can show an Open to work badge with a way to contact them; no paid jobs or payments on the page.
 - 2026-12-06 18:22 UTC (card): other people see only a player's reposts and reviews on the player's page.
 - 2026-12-06 18:30 UTC: cut the old You page and maker page mockups; the shared profile page replaces them.
+- 2026-12-06 18:32 UTC: bring everything from the old You and maker pages that belongs on the profile page (Keep playing, your lists, Saved and Liked, Settings and account cards, Edit page, the tick card).
