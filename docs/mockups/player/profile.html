@@ -104,7 +104,7 @@
   .n-mk, .n-pl, .n-st { display: none; } body.maker .n-mk, body.player .n-pl, body.team .n-st { display: inline; }
   .h-mk, .h-pl, .h-st { display: none; } body.maker .h-mk, body.player .h-pl, body.team .h-st { display: flex; }
   .b-mk, .b-pl, .b-st { display: none; } body.maker .b-mk, body.player .b-pl, body.team .b-st { display: block; }
-  .f-mk, .f-pl, .f-st { display: none; } body.maker .f-mk, body.player .f-pl, body.team .f-st { display: flex; }
+  .f-mk, .f-pl, .f-st { display: none !important; } body.maker .f-mk, body.player .f-pl, body.team .f-st { display: inline !important; }
 
   /* Your own page: Change your page and the settings gear, no Follow or Report. */
   body.mine .minebar { display: flex; } body.mine .rptlink { display: none; }
@@ -238,6 +238,66 @@
   .rpanel .rtop .x:first-child { margin-right: 4px; }
   @media (max-width: 600px) and (orientation: portrait) { .gl .th { width: 80px; } .gl button { padding: 0 12px; } .kc b { font-size: .92rem; } .kc .cont { width: 40px; height: 40px; } .kprow { gap: 8px; } }
   @media (max-height: 500px) and (orientation: landscape) { .kprow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rw { min-height: 50px; } .langs { grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button + button { border-top: 0; } .rpanel .rmid { gap: 10px; } }
+
+  /* Owner cards 18:44-18:45 UTC 12-06: Wada colours (#...custom), page numbers for makers and studios (.nump),
+     a Work tab only while open to work (.tworks; .notopen turns Open to work off), pinned clip rows (.rowp opens
+     one), full follower lists (.fol .folg), and Share opens the page's QR code (.qr). */
+  body.custom { --felt: #6b7140; --felt-raised: #ebd3a2; --sage: #ebd3a2; }
+  body.custom .screen { background: #6b7140; color: #ebd3a2; }
+  body.custom .who .handle, body.custom .facts, body.custom .mynote { color: rgb(235 211 162 / .85); } body.custom .facts b { color: #ebd3a2; }
+  body.custom :is(.owork, .inteam, .chips a, .bigl a, .seg, .rv, .person, .rows, .acts .contact, .acts .layb, .top .round, .nav, .hli .hth) { background: #ebd3a2 !important; color: #34454c; }
+  body.custom :is(.owork, .inteam, .chips a, .bigl a, .rv, .person, .rows, .acts .contact, .acts .layb, .top .round, .nav) :is(.icon, svg) { color: #34454c; filter: none !important; }
+  body.custom :is(.rv p, .person small, .rw .val, .bigl a small) { color: #6b7140; } body.custom .rv .st { color: #bb7125; }
+  body.custom .seg button { color: #6b7140; } body.custom .seg button:is(.s0, .s1, .s2, .s4, .s5, .s6, .s7) { background: none; }
+  body.custom:not(.tposts, .treviews, .tpeople, .tsaved, .tliked, .tworks) .seg .s0 { background: #34454c !important; color: #ebd3a2 !important; }
+  body.custom .solid, body.custom .feat .play { background: #bb7125 !important; color: #fff; }
+  body.custom .hli b { color: #ebd3a2; } body.custom .feat .fbar { color: #34454c; } body.custom .feat .fbar :is(.icon, svg) { filter: none; }
+  @media (min-width: 1100px) and (min-height: 600px) { body.custom .who { background: #ebd3a2; color: #34454c; } body.custom .who :is(.handle, .facts, .mynote) { color: #6b7140; } body.custom .who .facts b { color: #34454c; } body.custom .who :is(.owork, .inteam, .acts .contact, .acts .layb) { background: #6b7140 !important; color: #ebd3a2; } }
+  .pals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pal { display: grid; gap: 8px; padding: 8px; border-radius: 18px; background: var(--felt-raised); font: 600 .9rem/1.1 var(--font-text); text-align: left; }
+  .pal i { display: grid; grid-template-columns: repeat(4, 1fr); height: 34px; border-radius: 10px; overflow: hidden; } .pal i b { display: block; }
+  .pal.on { outline: 3px solid var(--pay-light); outline-offset: -3px; }
+  .facts .fcount { color: inherit; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: 4px; }
+  /* Pinned clip rows: a maker's named groups of clips, under the top. */
+  .hl { display: flex; gap: 14px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+  .hli { flex: none; display: grid; justify-items: center; gap: 8px; width: 84px; font: 600 .95rem/1.1 var(--font-text); text-align: center; }
+  .hli .hth { position: relative; width: 76px; height: 76px; border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 3px var(--felt), 0 0 0 5px var(--pay-light); }
+  .hli .hth .clip { position: absolute; inset: 0; display: block !important; }
+  body.player .hl, body.lgrid .hl { display: none; }
+  .rowclips { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+  .rowclips span { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; } .rowclips .clip { position: absolute; inset: 0; display: block !important; }
+  .rowclips small { position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; border-radius: 8px; background: rgb(0 0 0 / .45); font: 600 .85rem/1 var(--font-text); }
+  /* Work: other work, shown only while Open to work is on. */
+  .seg .s7 { display: none; } body.maker:not(.notopen) .seg .s7 { display: block; } body.tworks .seg .s7 { background: var(--chalk) !important; color: var(--felt-deep); }
+  body.tworks .seg :is(.s0, .s1) { background: none !important; color: var(--sage) !important; }
+  .works { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } body.tworks .works { display: grid; } body.tworks .grid { display: none; }
+  .wk { display: grid; gap: 8px; text-align: left; } .wk .wth { position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; } .wk .wth .clip { position: absolute; inset: 0; display: block !important; }
+  .wk .wth .kind { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; font: 600 .85rem/1 var(--font-text); } .wk .wth .kind .icon { width: 16px; height: 16px; }
+  .wk b { font: 600 1.05rem/1.2 var(--font-text); } .wk small { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  body.notopen :is(.marks .owork, .acts .contact) { display: none !important; }
+  /* Numbers (makers and studios only). */
+  .nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nm { display: grid; gap: 6px; padding: 14px 16px; border-radius: 20px; background: var(--felt-raised); } .nm small { font: 400 .95rem/1.2 var(--font-text); color: var(--sage); } .nm b { font: 400 2rem/1 var(--font-display); } .nm em { font: 600 .9rem/1 var(--font-text); font-style: normal; color: #9fe0bf; }
+  .bars { display: grid; gap: 10px; } .bar2 { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font: 600 1rem/1.2 var(--font-text); } .bar2 span { color: var(--sage); font-weight: 400; }
+  .bar2 i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: var(--felt-raised); overflow: hidden; } .bar2 i b { display: block; height: 100%; border-radius: 5px; background: var(--pay-light); }
+  .range { align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); display: inline-flex; align-items: center; gap: 8px; }
+  /* Follower lists, for anyone. */
+  .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 22px; background: var(--felt-raised); }
+  .seg2 button { min-height: 48px; border-radius: 17px; font: 600 1.02rem/1 var(--font-text); color: var(--sage); }
+  body:not(.folg) .seg2 .g0, body.folg .seg2 .g1 { background: var(--chalk); color: var(--felt-deep); }
+  .pl { display: grid; } .pp { display: flex; align-items: center; gap: 12px; min-height: 68px; } .pp + .pp { border-top: 1px solid rgb(255 255 255 / .1); }
+  .pp .face { width: 48px; height: 48px; border-radius: 16px; box-shadow: none; flex: none; } .pp > span:not(.face) { flex: 1; min-width: 0; display: grid; gap: 4px; } .pp b { font: 600 1.05rem/1.2 var(--font-text); } .pp small { font: 400 .92rem/1.2 var(--font-text); color: var(--sage); }
+  .pp button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; font: 600 .98rem/1 var(--font-text); background: var(--pay); } .pp button.ing { background: var(--felt-raised); }
+  .fg1 { display: none; } body.folg .fg0 { display: none; } body.folg .fg1 { display: grid; }
+  /* QR (owner 18:45 UTC 12-06). */
+  .qrbox { align-self: center; display: grid; justify-items: center; gap: 12px; padding: 22px; border-radius: 32px; background: #fff; color: var(--felt-deep); }
+  .qrbox svg { width: 220px; height: 220px; display: block; } .qrbox b { font: 600 1.05rem/1 var(--font-text); }
+  .qrbox .qface { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #9b6bff, #ff6b8b); margin-top: -4px; }
+  body:is(.nump, .rowp, .fol, .folg, .qr) .rdim { display: block; }
+  body.nump #nump, body.rowp #rowp, body:is(.fol, .folg) #folp, body.qr #qrp { display: flex; }
+  @media (max-width: 600px) and (orientation: portrait) { .pals { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qrbox svg { width: 190px; height: 190px; } .hli { width: 76px; } .hli .hth { width: 68px; height: 68px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .qrbox { padding: 10px 14px; gap: 6px; grid-template-columns: auto auto; align-items: center; } .qrbox svg { width: 110px; height: 110px; grid-row: span 2; } .qrbox .qface { display: none; } .nums { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nm b { font-size: 1.5rem; } .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) and (min-height: 600px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body class="maker lbig">
@@ -246,7 +306,7 @@
     <button class="round glass" aria-label="Back"><i data-icon="back"></i></button>
     <span class="ttl"></span>
     <button class="round glass" aria-label="Search"><i data-icon="search"></i></button>
-    <button class="round glass" aria-label="Share this page"><i data-icon="share"></i></button>
+    <button class="round glass" aria-label="Share this page" onclick="location.hash='maker.lbig.qr'"><i data-icon="share"></i></button>
     <button class="round glass gear" aria-label="Settings" onclick="location.hash='maker.lbig.mine.settings'"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button class="glass signbtn">Sign in</button>
     <button class="round glass padq" aria-label="Gamepad buttons"><i data-icon="pad"></i><b>?</b></button>
@@ -257,7 +317,7 @@
       <h1><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> <span class="vb n-mk" title="Verified maker" onclick="location.hash='maker.lbig.vinfo'"><i data-icon="verified"></i></span><span class="vb studio n-st" title="Verified studio"><i data-icon="business"></i></span></h1>
       <span class="handle"><span class="n-mk">ruken.io/pixelfern</span><span class="n-pl">ruken.io/rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
       <p class="bio"><span class="b-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
-      <div class="facts"><span class="f-mk"><b>12.4K</b>followers</span><span class="f-mk"><b>3</b>games</span><span class="f-mk"><b>48K</b>plays</span><span class="f-pl"><b>210</b>followers</span><span class="f-pl"><b>38</b>reviews</span><span class="f-st"><b>3</b>people</span><span class="f-st"><b>5</b>games</span><span class="f-st"><b>31K</b>followers</span></div>
+      <div class="facts"><a class="f-mk fcount" href="#maker.lbig.fol"><b>12.4K</b>followers</a><a class="f-mk fcount" href="#maker.lbig.folg"><b>180</b>following</a><span class="f-mk"><b>3</b>games</span><a class="f-pl fcount" href="#player.fol"><b>210</b>followers</a><span class="f-pl"><b>38</b>reviews</span><span class="f-st"><b>3</b>people</span><span class="f-st"><b>5</b>games</span><a class="f-st fcount" href="#team.fol"><b>31K</b>followers</a></div>
       <div class="marks">
         <button class="owork" onclick="location.hash='maker.lbig.work'"><span class="dot"></span>Open to work</button>
         <button class="inteam" onclick="location.hash='team'"><span class="face"></span>Fern &amp; Frog</button>
@@ -284,6 +344,7 @@
         <button class="rw" onclick="location.hash='maker.lbig.mine.wish'"><b>Your wishlist</b><span class="val">3 games</span><i data-icon="next"></i></button>
         <button class="rw" onclick="location.hash='maker.lbig.mine.owned'"><b>What you own</b><span class="val">2</span><i data-icon="next"></i></button>
         <button class="rw" onclick="location.hash='maker.lbig.mine.feedme'"><b>Your feed</b><i data-icon="next"></i></button>
+        <button class="rw rnum" onclick="location.hash='maker.lbig.mine.nump'"><b>Page numbers</b><span class="val">1,240 visits this week</span><i data-icon="next"></i></button>
       </div>
     </section>
     <section class="feat" aria-label="Pinned game">
@@ -303,7 +364,13 @@
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
 
-    <div class="seg" role="tablist"><button class="s0">Games</button><button class="s1">Reposts</button><button class="s2">Reviews</button><button class="s4">People</button><button class="s5"><i data-icon="save"></i>Saved</button><button class="s6"><i data-icon="heart"></i>Liked</button></div>
+    <nav class="hl" aria-label="Clip rows">
+      <button class="hli" onclick="location.hash='maker.lbig.rowp'"><span class="hth"><span class="clip" data-scene="moss"></span></span>Devlog</button>
+      <button class="hli"><span class="hth"><span class="clip" data-scene="neon"></span></span>Trailers</button>
+      <button class="hli"><span class="hth"><span class="clip" data-scene="tavern"></span></span>Art</button>
+      <button class="hli"><span class="hth"><span class="clip" data-scene="mossWide"></span></span>Jams</button>
+    </nav>
+    <div class="seg" role="tablist"><button class="s0">Games</button><button class="s1">Reposts</button><button class="s2">Reviews</button><button class="s4">People</button><button class="s7">Work</button><button class="s5"><i data-icon="save"></i>Saved</button><button class="s6"><i data-icon="heart"></i>Liked</button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <div class="grid">
       <article class="tile gm"><div class="clip" data-scene="moss"></div><span class="badge glass">New</span><b>Moss Runner</b></article>
@@ -316,6 +383,11 @@
       <article class="tile sv"><div class="clip" data-scene="tavern"></div><b>Frog Inn</b></article>
       <article class="tile sv"><div class="clip" data-scene="neon"></div><b>Night Lap</b></article>
       <article class="tile sv"><div class="clip" data-scene="moss"></div><b>Coin Hill</b></article>
+    </div>
+    <div class="works">
+      <article class="wk"><span class="wth"><span class="clip" data-scene="mossWide"></span><span class="kind glass"><i data-icon="image"></i>Pictures</span></span><b>Pixel art for Leaf Jump</b><small>Characters and tiles</small></article>
+      <article class="wk"><span class="wth"><span class="clip" data-scene="neon"></span><span class="kind glass"><i data-icon="play"></i>Video</span></span><b>Trailer for Night Lap</b><small>Cut and music</small></article>
+      <article class="wk"><span class="wth"><span class="clip" data-scene="tavern"></span><span class="kind glass"><i data-icon="link"></i>Link</span></span><b>Frog Pond, a jam game</b><small>Made in 48 hours</small></article>
     </div>
     <div class="revs">
       <article class="rv"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span class="st">★★★★★</span><p>Short levels, lovely music. The frog at the end made me smile.</p></article>
@@ -460,6 +532,14 @@
   <div class="rmid">
     <div class="epic"><span class="face"></span><button><i data-icon="image"></i>New picture</button></div>
     <label class="fl">One line about you<span class="fld">Small bright games about moss, coins and frogs.</span></label>
+
+    <h3>Colours</h3>
+    <div class="pals">
+      <button class="pal on"><i><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i>Ruken</button>
+      <button class="pal"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i>Olive</button>
+      <button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbour</button>
+      <button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button>
+    </div>
     <h3>Links</h3>
     <div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small>discord.gg/pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
     <div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Remove"><i data-icon="close"></i></button></div>
@@ -475,6 +555,53 @@
   <div class="rmid"><p class="lede">Ruken checked that Pixel Fern is who they say. Ticks are free. Nobody can buy one.</p>
   <p class="lede"><span class="vb studio"><i data-icon="business"></i></span> A lilac square tick means a verified studio.</p></div>
   <footer class="rbot"><button class="go" onclick="location.hash='maker.lbig'">Got it</button></footer>
+</section>
+<section id="nump" class="rpanel" role="dialog" aria-labelledby="numph">
+  <header class="rtop"><h2 id="numph">Page numbers</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig.mine'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <button class="range">Last 7 days<i data-icon="down"></i></button>
+    <div class="nums">
+      <div class="nm"><small>Visits</small><b>1,240</b><em>+18%</em></div>
+      <div class="nm"><small>Link taps</small><b>312</b><em>+6%</em></div>
+      <div class="nm"><small>Contact taps</small><b>18</b><em>+4</em></div>
+      <div class="nm"><small>New followers</small><b>46</b><em>+12</em></div>
+    </div>
+    <h3>Where visitors came from</h3>
+    <div class="bars">
+      <div class="bar2">The feed<span>52%</span><i><b style="width:52%"></b></i></div>
+      <div class="bar2">Game pages<span>21%</span><i><b style="width:21%"></b></i></div>
+      <div class="bar2">Links outside Ruken<span>19%</span><i><b style="width:19%"></b></i></div>
+      <div class="bar2">Search<span>8%</span><i><b style="width:8%"></b></i></div>
+    </div>
+    <h3>Most tapped links</h3>
+    <div class="bars">
+      <div class="bar2">Discord<span>164</span><i><b style="width:100%"></b></i></div>
+      <div class="bar2">itch.io<span>98</span><i><b style="width:60%"></b></i></div>
+      <div class="bar2">YouTube<span>50</span><i><b style="width:30%"></b></i></div>
+    </div>
+    <p class="fine">Only you and your team see these.</p></div>
+  
+</section>
+<section id="rowp" class="rpanel" role="dialog" aria-labelledby="rowph">
+  <header class="rtop"><h2 id="rowph">Devlog</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="rowclips"><span><span class="clip" data-scene="moss"></span><small>0:24</small></span><span><span class="clip" data-scene="neon"></span><small>0:41</small></span><span><span class="clip" data-scene="tavern"></span><small>0:18</small></span></div></div>
+  <footer class="rbot"><button class="go"><i data-icon="play"></i>Play them all</button></footer>
+</section>
+<section id="folp" class="rpanel" role="dialog" aria-labelledby="folph">
+  <header class="rtop"><h2 id="folph"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="seg2"><button class="g0" onclick="location.hash='maker.lbig.fol'"><span class="n-mk">12.4K</span><span class="n-pl">210</span><span class="n-st">31K</span> followers</button><button class="g1" onclick="location.hash='maker.lbig.folg'"><span class="n-mk">180</span><span class="n-pl">96</span><span class="n-st">40</span> following</button></div>
+    <span class="fld empty"><i data-icon="search"></i>Find someone</span>
+    <div class="pl fg0"><div class="pp"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>ruken.io/nora</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small>Follows you</small></span><button>Follow</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>ruken.io/leo</small></span><button>Follow</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>ruken.io/sam</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#1c4286)"></span><span><b>Kai</b><small>ruken.io/kai</small></span><button>Follow</button></div></div>
+    <div class="pl fg1"><div class="pp"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog</b><small>Studio</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>Maker</small></span><button>Follow</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>Maker</small></span><button class="ing">Following</button></div><div class="pp"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi</b><small>Maker</small></span><button>Follow</button></div></div></div>
+  
+</section>
+<section id="qrp" class="rpanel" role="dialog" aria-labelledby="qrph">
+  <header class="rtop"><h2 id="qrph">Share Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="qrbox"><svg viewBox="-2 -2 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for ruken.io/pixelfern"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#111314"/></svg><span class="qface"></span><b>ruken.io/pixelfern</b></div></div>
+  <footer class="rbot"><button class="go"><i data-icon="link"></i>Copy link</button><button class="alt2"><i data-icon="share"></i>Share</button></footer>
 </section>
 <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
   <header class="rtop"><h2 id="rph">Report Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
