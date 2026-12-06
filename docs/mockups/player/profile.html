@@ -307,6 +307,7 @@
   .eq3 { display: none; gap: 3px; align-items: flex-end; height: 14px; } .eq3 i { width: 3px; border-radius: 2px; background: #9fe0bf; } .eq3 i:nth-child(1) { height: 60%; } .eq3 i:nth-child(2) { height: 100%; } .eq3 i:nth-child(3) { height: 40%; }
   body.songon .eq3 { display: inline-flex; } body.songon .song { box-shadow: inset 0 0 0 2px #9fe0bf; }
   .song .from { font: 600 .78rem/1 var(--font-text); color: #9fe0bf; }
+  .cover .song { position: absolute; left: 12px; top: 12px; z-index: 1; max-width: calc(100% - 24px); box-shadow: 0 6px 18px rgb(0 0 0 / .3); }
   body.player .song .art { background: linear-gradient(135deg, #f48067, #9b6bff); } body.team .song .art { background: linear-gradient(135deg, #00b49b, #a7d4e4); }
   .s-mk, .s-pl, .s-st { display: none; } body.maker .s-mk, body.player .s-pl, body.team .s-st { display: inline; }
   .ebanner { position: relative; height: 96px; border-radius: 20px; overflow: hidden; } .ebanner .clip { position: absolute; inset: 0; display: block !important; }
@@ -322,7 +323,7 @@
   body.songpick .rdim { display: block; } body.songpick #songp { display: flex; }
   @media (max-width: 600px) and (orientation: portrait) { .cover { width: calc(100% - 24px); height: 150px; border-radius: 26px; } .who > .face { margin-top: -62px; } }
   @media (max-height: 500px) and (orientation: landscape) { .cover { width: calc(100% - 24px); height: 96px; border-radius: 22px; margin-bottom: 8px; } .who > .face { margin-top: 0; } .song { min-height: 44px; } .song .art, .song .sp { width: 34px; height: 34px; } }
-  @media (min-width: 1100px) and (min-height: 600px) { .cover { width: min(1180px, 100% - 240px); height: 240px; margin-bottom: 20px; } .who > .face { margin-top: -90px; } .who { margin-top: -40px; } .song { background: var(--felt); } }
+  @media (min-width: 1100px) and (min-height: 600px) { .cover { width: min(1180px, 100% - 240px); height: 240px; margin-bottom: 20px; } .who > .face { margin-top: -90px; } .who { margin-top: -40px; }  }
 </style>
 </head>
 <body class="maker lbig">
@@ -336,14 +337,15 @@
     <button class="glass signbtn">Sign in</button>
     <button class="round glass padq" aria-label="Gamepad buttons"><i data-icon="pad"></i><b>?</b></button>
   </header>
-  <div class="cover" aria-label="Banner"><div class="clip cv-mk" data-scene="mossWide"></div><div class="clip cv-pl" data-scene="tavern"></div><div class="clip cv-st" data-scene="neon"></div><span class="ckind glass cv-mk"><i data-icon="play"></i>Video</span></div>
+  <div class="cover" aria-label="Banner"><div class="clip cv-mk" data-scene="mossWide"></div><div class="clip cv-pl" data-scene="tavern"></div><div class="clip cv-st" data-scene="neon"></div><span class="ckind glass cv-mk"><i data-icon="play"></i>Video</span>
+    <button class="song" onclick="location.hash=document.body.classList.contains('songon')?'maker.lbig':'maker.lbig.songon'"><span class="art"></span><span class="stx"><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="from">Spotify</span></small></span><span class="eq3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp sp0" aria-label="Play the song"><i data-icon="play"></i></span><span class="sp sp1" aria-label="Stop the song"><i data-icon="pause"></i></span></button>
+  </div>
   <div class="page">
     <section class="who">
       <span class="face" role="img" aria-label="Their picture"></span>
       <h1><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> <span class="vb n-mk" title="Verified maker" onclick="location.hash='maker.lbig.vinfo'"><i data-icon="verified"></i></span><span class="vb studio n-st" title="Verified studio"><i data-icon="business"></i></span></h1>
       <span class="handle"><span class="n-mk">ruken.io/pixelfern</span><span class="n-pl">ruken.io/rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
       <p class="bio"><span class="b-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
-      <button class="song" onclick="location.hash=document.body.classList.contains('songon')?'maker.lbig':'maker.lbig.songon'"><span class="art"></span><span class="stx"><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="from">Spotify</span></small></span><span class="eq3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp sp0" aria-label="Play the song"><i data-icon="play"></i></span><span class="sp sp1" aria-label="Stop the song"><i data-icon="pause"></i></span></button>
       <div class="facts"><a class="f-mk fcount" href="#maker.lbig.fol"><b>12.4K</b>followers</a><a class="f-mk fcount" href="#maker.lbig.folg"><b>180</b>following</a><span class="f-mk"><b>3</b>games</span><a class="f-pl fcount" href="#player.fol"><b>210</b>followers</a><span class="f-pl"><b>38</b>reviews</span><span class="f-st"><b>3</b>people</span><span class="f-st"><b>5</b>games</span><a class="f-st fcount" href="#team.fol"><b>31K</b>followers</a></div>
       <div class="marks">
         <button class="owork" onclick="location.hash='maker.lbig.work'"><span class="dot"></span>Open to work</button>

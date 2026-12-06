@@ -214,3 +214,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:45 UTC: add the QR code too: Share on a profile opens a card with the page's QR code.
 - 2026-12-06 18:51 UTC: a profile has a banner (picture or a silent video) and can show a song from Spotify, like Instagram.
 - 2026-12-06 18:54 UTC: remove the pinned clip rows from the profile page (reverses the 18:45 card).
+- 2026-12-06 18:55 UTC (profile): the song chip sits on the banner, upper left.
