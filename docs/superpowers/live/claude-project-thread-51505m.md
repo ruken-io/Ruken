@@ -1,0 +1,4 @@
+- Task: bring the kit from v15 to v18 (claude-md-kit 558b682)
+- Last commit: 2249599 (Sun Dec  6 14:20:36 UTC 2026)
+- Next step: commit the update, open the draft PR for its one review
+- Open decisions: none
