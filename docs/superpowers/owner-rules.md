@@ -189,6 +189,7 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 14:31 UTC: Use the space better on upright phones and tablets (game page: Follow and the bell beside the maker's name; Play, Repost and Share on one row).
 - 2026-12-06 14:33 UTC: On every page, the gamepad's right stick moves up and down; the bumpers switch tabs. The gamepad help card shows the sticks.
 - 2026-12-06 14:34 UTC: Toasts use our palette (felt green fill, raised-felt edge), never black and white. Typing with a gamepad on a phone held sideways must keep the box and Send visible above our keyboard.
+- 2026-12-06 14:40 UTC: "v18 is good enough" (the claude-md-kit copy at v18 is enough; the four PR 3 review hook follow-ups, findings 4, 5 and 6 and nit 2, are dropped from the queue and not done).
 - 2026-12-06 14:41 UTC: After the game page is finished, run the 3 passes (E2E, consistency, visual) on Join Ruken too, for unity.
 - 2026-12-06 14:54 UTC: Game page done ("proceed"). Next: Join Ruken, 3 passes.
 - 2026-12-06 14:57 UTC: The d-pad or the left stick moves up and down (between things on the page); the gamepad help picture draws clear front bumpers and back triggers. The right stick scrolls.
