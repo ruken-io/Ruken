@@ -1520,6 +1520,12 @@
   body.signedout .top .signbtn { display: inline-flex; align-items: center; }
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .top .signbtn { min-height: 44px; padding: 0 16px; border-radius: 22px; } }
   body:is(.custom, .edit) .top .signbtn { background: #34454c !important; color: #ebd3a2; }
+  /* A tall Reviews tile shows a third review instead of empty space (owner 14:56 UTC 12-06). */
+  .t-reviews .rev.r3 { display: none; } .bento.packed .t-reviews.roomy .rev.r3 { display: block; }
+  body:is(.noreviews, .mine, .helped) .t-reviews .rev.r3 { display: none !important; }
+  /* Tile buttons (owner 14:58 UTC 12-06): words start on the left after their icon; the arrow sits at the far right. */
+  .tbot .wide { justify-content: flex-start !important; text-align: left; padding: 0 18px !important; gap: 10px; white-space: nowrap; }
+  .tbot .wide:not(.write, .main2) > .icon { margin-left: auto; } .tbot .wide:is(.write, .main2) > .icon { margin-left: 0; }
 </style>
 </head>
 <body class="ruken">
@@ -1635,6 +1641,7 @@
         <div class="empty2"><b>No reviews yet</b><span>Be the first to say what you think.</span></div>
         <article class="rev ava"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played&nbsp;40&nbsp;minutes · Changed&nbsp;after&nbsp;1.4 · 1&nbsp;week&nbsp;ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="help">Helpful? <button>Yes · 9</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
+        <article class="rev r3"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffdd00,#e2625e)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · On 1.4 · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <p class="cantnote tilenote">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p>
         <div class="tbot"><button class="wide write"><i data-icon="star"></i>Write a review</button><button class="wide">All 128 reviews<i data-icon="next"></i></button></div>
     </section>
@@ -1858,26 +1865,24 @@
   <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
     <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="pfig">
-    <svg class="pdraw" viewBox="0 0 520 330" aria-hidden="true"><g transform="translate(50 0)">
-      <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round">
-        <rect x="96" y="34" width="48" height="34" rx="12"/><rect x="276" y="34" width="48" height="34" rx="12"/>
-        <rect x="88" y="62" width="62" height="20" rx="10"/><rect x="270" y="62" width="62" height="20" rx="10"/>
-        <path d="M120 78h180c42 0 62 26 70 70l14 74c6 34-26 52-48 30l-40-42H126l-40 42c-22 22-54 4-48-30l14-74c8-44 28-70 68-70z"/>
-      </g>
-      <path d="M134 140h18v18h18v18h-18v18h-18v-18h-18v-18h18z" fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
-      <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="286" cy="144" r="10"/><circle cx="310" cy="167" r="10"/><circle cx="262" cy="167" r="10"/></g>
-      <circle cx="286" cy="190" r="10" fill="#fff"/>
-      <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="2.5"><circle cx="190" cy="198" r="12"/><circle cx="232" cy="198" r="12"/></g><circle cx="190" cy="198" r="4" fill="rgb(255 255 255 / .5)"/><circle cx="232" cy="198" r="5" fill="#fff"/><g fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2"><rect x="186" y="124" width="18" height="11" rx="5.5"/><rect x="216" y="124" width="18" height="11" rx="5.5"/></g></g>
-      <g stroke="#bfe3ff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M200 72L246 20"/><path d="M320 72L274 20"/><path d="M245 122L245 108"/><path d="M370 167L428 167"/><path d="M336 201L336 268"/><path d="M193 196L193 268"/><path d="M282 210L282 300"/></g>
-      <g fill="#bfe3ff"><circle cx="200" cy="72" r="3"/><circle cx="320" cy="72" r="3"/><circle cx="245" cy="122" r="3"/><circle cx="370" cy="167" r="3"/><circle cx="336" cy="201" r="3"/><circle cx="193" cy="196" r="3"/><circle cx="282" cy="210" r="3"/></g>
+    <svg class="pdraw" viewBox="0 0 520 330" aria-hidden="true">
+    <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M150 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/><path d="M308 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/></g>
+    <path d="M170 78h180c42 0 62 26 70 70l14 74c6 34-26 52-48 30l-40-42H176l-40 42c-22 22-54 4-48-30l14-74c8-44 28-70 68-70z" fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="132" y="64" width="92" height="22" rx="11"/><rect x="296" y="64" width="92" height="22" rx="11"/></g>
+    <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="2.5"><circle cx="166" cy="140" r="17"/><circle cx="308" cy="190" r="15"/></g>
+    <circle cx="166" cy="140" r="6" fill="rgb(255 255 255 / .55)"/><circle cx="308" cy="190" r="6" fill="rgb(255 255 255 / .55)"/>
+    <path d="M206 172h12v14h14v12h-14v14h-12v-14h-14v-12h14z" fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="354" cy="120" r="9"/><circle cx="334" cy="140" r="9"/><circle cx="374" cy="140" r="9"/></g><circle cx="354" cy="160" r="9" fill="#fff"/>
+    <g fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2"><rect x="236" y="116" width="18" height="11" rx="5.5"/><rect x="266" y="116" width="18" height="11" rx="5.5"/></g>
+    <g stroke="#bfe3ff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M242 22L224 68"/><path d="M278 22L296 68"/><path d="M245 114L245 104"/><path d="M383 140L428 140"/><path d="M354 169L354 280"/><path d="M166 157L166 280"/><path d="M212 212L212 280"/><path d="M308 205L308 306"/></g>
+    <g fill="#bfe3ff"><circle cx="224" cy="68" r="3"/><circle cx="296" cy="68" r="3"/><circle cx="245" cy="114" r="3"/><circle cx="383" cy="140" r="3"/><circle cx="354" cy="169" r="3"/><circle cx="166" cy="157" r="3"/><circle cx="212" cy="212" r="3"/><circle cx="308" cy="205" r="3"/></g>
     </svg>
-    <span class="pl" style="left:50%;top:4.5%;transform:translate(-50%,-50%)">Reviews, talks, store</span>
-    <span class="pl" style="left:47%;top:29.1%;transform:translate(-50%,-50%)">This help</span>
-    
-    <span class="pl" style="left:83%;top:50.6%;transform:translateY(-50%)">Back</span>
-    <span class="pl" style="right:62.9%;top:85.5%;transform:translate(10px,-50%)">Move</span>
-    <span class="pl" style="left:64.6%;top:85.5%;transform:translate(-10px,-50%)">Play, choose</span>
-    <span class="pl" style="right:45.8%;top:96.4%;transform:translate(10px,-50%)">Up and down</span>
+    <span class="pl" style="left:50.0%;top:4.2%;transform:translate(-50%,-50%)">Reviews, talks, store</span>
+    <span class="pl" style="left:47.1%;top:28.5%;transform:translate(-50%,-50%)">This help</span>
+    <span class="pl" style="left:83.5%;top:42.4%;transform:translateY(-50%)">Back</span>
+    <span class="pl" style="left:66.2%;top:87.9%;transform:translateY(-50%)">Play, choose</span>
+    <span class="pl" style="right:57.3%;top:87.9%;transform:translateY(-50%)">Move</span>
+    <span class="pl" style="left:59.2%;top:96.4%;transform:translate(-50%,-50%)">Scroll</span>
     </div>
   </section>
   <div class="osk" aria-hidden="true"><span>Keyboard</span></div>
@@ -1896,10 +1901,10 @@
 const AT = [['helped', '.t-reviews .rev:not(.mine) .help'], ['noreviews', '.t-reviews'], ['mine', '.t-reviews .rev.mine'], ['cantreview', '.t-reviews .tilenote'], ['notalks', '.t-talk'], ['newgame', '.t-ach'], ['noach', '.t-ach'], ['noextras', '.t-store'], ['ended', '.t-store'], ['passown', '.t-store'], ['clipfail', '.t-hero'], ['updates0', '.t-new']];
 const SUBAT = [['liked', '#leo', 'thread'], ['replying', '#leo', 'thread'], ['typing', '#leo', 'thread'], ['posted', '.rp.minep', 'thread'], ['more', '#leo ~ .kids', 'thread'], ['gonereply', '#sam', 'thread'], ['reported', '#sam', 'thread'], ['more', '#reviews .rmore', 'reviews'], ['moreoff', '#reviews .rmore', 'reviews'], ['mine', '#reviews .rmine', 'reviews'], ['withpic', '#newtalk .npic', 'newtalk'], ['busy', '#newtalk .ntgo', 'newtalk'], ['sendfail', '#newtalk .ntfail', 'newtalk'], ['newest', '#reviews .rsort', 'reviews'], ['lowest', '#reviews .rsort', 'reviews'], ['testers', '#reviews .rsort', 'reviews'], ['typing', '#write .area', 'write'], ['keys', '#write .area', 'write'], ['typing', '#newtalk .area', 'newtalk']];
 /* Wide screens: tiles stack under the tile above them, column by column, so no row leaves holes (owner 04:57 UTC 12-06). */
-const pack = () => {
+const pack = (keep) => {
   const g = document.querySelector('.bento'); if (!g) return;
   const tiles = [...g.children];
-  g.style.cssText = ''; g.classList.remove('packed'); tiles.forEach(e => { e.classList.remove('narrow', 'whole'); e.style.gridRow = ''; e.style.gridColumn = ''; e.style.alignSelf = ''; e.style.height = ''; });
+  g.style.cssText = ''; g.classList.remove('packed'); tiles.forEach(e => { e.classList.remove('narrow', 'whole'); if (!keep) e.classList.remove('roomy'); e.style.gridRow = ''; e.style.gridColumn = ''; e.style.alignSelf = ''; e.style.height = ''; });
   const hero = g.querySelector('.t-hero'), head = g.querySelector('.t-head');
   if (!hero || !head || getComputedStyle(g).display !== 'grid' || matchMedia('(max-width: 600px) and (orientation: portrait)').matches) return;
   const sideBy = Math.abs(hero.getBoundingClientRect().top - head.getBoundingClientRect().top) <= 2;
@@ -1925,19 +1930,23 @@ const pack = () => {
   let best = null;
   for (let m = 0; m < 1 << top.length; m++) {
     let L = hc.h, R = dc.h; top.forEach((t, i) => { if (m >> i & 1) R += t.hr + gap; else L += t.hl + gap; });
-    const d = Math.abs(L - R); if (!best || d < best.d) best = { m, d };
+    /* Reviews always keeps the wide column (owner 14:56 UTC 12-06). */
+    const d = Math.abs(L - R) + (top.some((t, i) => (m >> i & 1) && t.e.matches('.t-reviews')) ? 1e6 : 0); if (!best || d < best.d) best = { m, d };
   }
   top.forEach((t, i) => { const side = best.m >> i & 1 ? dc : hc; t.c0 = side.c0; t.n = side.n; t.h = best.m >> i & 1 ? t.hr : t.hl; t.e.classList.toggle('narrow', !!(best.m >> i & 1)); });
   }
   const bottom = new Array(cols).fill(0), last = new Array(cols).fill(null);
   for (const t of vis) {
     const cs2 = [...Array(t.n).keys()].map(i => t.c0 + i), start = Math.max(...cs2.map(c => bottom[c]));
-    if (t.n === cols) new Set(cs2.filter(c => last[c] && bottom[c] < start).map(c => last[c])).forEach(l => { l.h = start - gap - l.start; l.stretch = true; });
+    if (t.n === cols) new Set(cs2.filter(c => last[c] && bottom[c] < start).map(c => last[c])).forEach(l => { l.nat = l.nat || l.h; l.h = start - gap - l.start; l.stretch = true; });
     t.start = start; cs2.forEach(c => { bottom[c] = start + t.h + gap; last[c] = t; });
   }
   g.style.gridTemplateAreas = 'none'; g.style.gridTemplateRows = 'none'; g.style.gridAutoRows = '1px'; g.style.rowGap = '0px';
   for (const t of vis) { t.e.style.gridColumn = (t.c0 + 1) + ' / span ' + t.n; t.e.style.gridRow = (t.start + 1) + ' / span ' + Math.max(1, t.h + gap); t.e.style.alignSelf = t.stretch ? 'stretch' : 'start'; t.e.style.marginBottom = ''; }
   vis.forEach(t => { t.e.style.alignSelf = 'start'; t.e.style.height = t.stretch ? t.h + 'px' : ''; });
+  const rv = vis.find(t => t.e.matches('.t-reviews'));
+  if (rv && rv.stretch && !rv.e.classList.contains('roomy')) { const r3 = rv.e.querySelector('.rev.r3'); rv.e.classList.add('roomy'); const need = r3 ? r3.getBoundingClientRect().height + 28 : 1e9; rv.e.classList.remove('roomy');
+    if (rv.h - rv.nat > need) { rv.e.classList.add('roomy'); return pack(true); } }
 };
 const v = () => {
   const b = document.body; b.className = (location.hash || '#ruken').slice(1).split('.').join(' ');
