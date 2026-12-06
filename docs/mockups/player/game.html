@@ -801,11 +801,16 @@
   /* Inbox visual pass: your own buttons sit under your words, the studio's answer after them. */
   body.answered .rev.mine .sans { margin-top: 10px; } .rev .meta { text-wrap: balance; } .rev p, .sans p { text-wrap: pretty; }
   @media (max-width: 600px) and (orientation: portrait) { .sort { gap: 4px; } .sort button { padding: 0 8px; } }
+  /* Play end-to-end pass: All reviews opened from the Play card. The bar stays until you go back to the game or leave it;
+     its Keep playing is the one way back (the page's own back arrow is hidden), and Write a review opens the Play card's form. */
+  .pausebar .icon { filter: none; }
+  body.fromplay .top .round:first-child { visibility: hidden; }
+  @media (max-height: 500px) and (orientation: landscape) { body.fromplay > .screen > .top { display: none; } }
 </style>
 </head>
 <body class="ruken">
 <main class="screen solidpage" data-state="ready">
-  <div class="pausebar" role="status"><span>Moss Runner is paused</span><button><i data-icon="play"></i>Back to the game</button></div>
+  <div class="pausebar" role="status"><span>Moss Runner is paused</span><button onclick="location.href='play.html#closed'"><i data-icon="play"></i>Keep playing</button></div>
   <div class="banner" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
   <header class="top">
     <button class="round glass" aria-label="Back"><i data-icon="back"></i></button>
@@ -956,7 +961,7 @@
     <div class="hd"><small>Moss Runner</small><h1>128 reviews</h1></div>
     <div class="t"><div class="big2"><span class="n">4.6</span><div><span class="stars" style="color:var(--pg-accent);font-size:1.3rem;letter-spacing:2px">★★★★★</span><br><span class="meta">94% would tell a friend</span></div>
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div></div>
-      <button class="wide write solidw"><i data-icon="star"></i>Write a review</button><p class="cantnote">Members can review after playing 15 minutes. You've played 6 so far.</p></div>
+      <button class="wide write solidw" onclick="if (document.body.classList.contains('fromplay')) location.href='play.html#write'"><i data-icon="star"></i>Write a review</button><p class="cantnote">You can write a review after playing 15 minutes. 9 more minutes to go.</p></div>
     <div class="chips rsort"><button class="c-help">Most helpful</button><button class="c-new">Newest</button><button class="c-low">Lowest first</button><button class="c-pt">From playtesters</button></div>
     <div class="t sorted s-low"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 40 minutes · 1 day ago</span><p>Too hard for me on level 3. Maybe an easier way?</p></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★☆☆</span></div><span class="meta">Played 1 hour · 4 days ago</span><p>Cute, but over too fast. I want more levels.</p></article></div>
     <div class="t sorted s-pt"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Tested it before launch. The jump got much better since then.</p></article></div>

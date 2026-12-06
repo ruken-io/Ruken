@@ -180,3 +180,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 00:48 UTC: "Ask Ruken instead" on a studio question shows only after 2 days with no answer from the studio.
 - 2026-12-06 00:58 UTC: Writing anywhere with a gamepad opens our own gamepad keyboard (as in Search and sign in).
 - 2026-12-06 01:23 UTC: Inbox is done ("Inbox is good - proceed"). Next page in gallery order (Play).
+- 2026-12-06 01:30 UTC: A player can delete their own review: a Delete link in Change your review removes it right away, no Undo.
