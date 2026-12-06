@@ -181,3 +181,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 00:58 UTC: Writing anywhere with a gamepad opens our own gamepad keyboard (as in Search and sign in).
 - 2026-12-06 01:23 UTC: Inbox is done ("Inbox is good - proceed"). Next page in gallery order (Play).
 - 2026-12-06 01:30 UTC: A player can delete their own review: a Delete link in Change your review removes it right away, no Undo.
+- 2026-12-06 01:37 UTC: When Fable runs out, reviewer (and other Fable) sessions run on Opus 5.5, high effort.
