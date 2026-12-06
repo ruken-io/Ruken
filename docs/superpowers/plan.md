@@ -213,6 +213,8 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 
 One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thread owns them; each topic is approved before its slice starts.
 
+Mockup order from here (owner, 2026-12-06 21:25 UTC, "move that up": the Creator studio sits beside the Maker studio behind +, so it is drawn with it, not at slice 10a): 1. the profile page's sign-off; 2. Studio: the Maker studio's three passes, and the Creator studio drawn (topic 14: Post a clip, the creator's clips, linked Twitch or Kick, what you earned), then its three passes; 3. Ruken's own pages (slice 6); 4. People (7); 5. Staff (8); 6. Store (9); 7. Maker money (10); 8. the rest of Creators in the feed, game page and profile (10a); 9. Texts, help and apps (11). Building still follows section 1: creator pay needs slice 10's payouts.
+
 | # | Topic | Status |
 |---|---|---|
 | 1 | Feed | Drawn (`feed-a-reels.html`), plus V1 pieces below still to draw |
