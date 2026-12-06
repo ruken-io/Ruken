@@ -240,33 +240,24 @@
   @media (max-height: 500px) and (orientation: landscape) { .kprow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rw { min-height: 50px; } .langs { grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button + button { border-top: 0; } .rpanel .rmid { gap: 10px; } }
 
   /* Owner cards 18:44-18:45 UTC 12-06: Wada colours (#...custom), page numbers for makers and studios (.nump),
-     a Work tab only while open to work (.tworks; .notopen turns Open to work off), pinned clip rows (.rowp opens
+     a Work tab only while open to work (.tworks; .notopen turns Open to work off), (pinned clip rows removed, owner 18:54;
      one), full follower lists (.fol .folg), and Share opens the page's QR code (.qr). */
   body.custom { --felt: #6b7140; --felt-raised: #ebd3a2; --sage: #ebd3a2; }
   body.custom .screen { background: #6b7140; color: #ebd3a2; }
   body.custom .who .handle, body.custom .facts, body.custom .mynote { color: rgb(235 211 162 / .85); } body.custom .facts b { color: #ebd3a2; }
-  body.custom :is(.owork, .inteam, .chips a, .bigl a, .seg, .rv, .person, .rows, .acts .contact, .acts .layb, .top .round, .nav, .hli .hth) { background: #ebd3a2 !important; color: #34454c; }
+  body.custom :is(.owork, .inteam, .chips a, .bigl a, .seg, .rv, .person, .rows, .acts .contact, .acts .layb, .top .round, .nav) { background: #ebd3a2 !important; color: #34454c; }
   body.custom :is(.owork, .inteam, .chips a, .bigl a, .rv, .person, .rows, .acts .contact, .acts .layb, .top .round, .nav) :is(.icon, svg) { color: #34454c; filter: none !important; }
   body.custom :is(.rv p, .person small, .rw .val, .bigl a small) { color: #6b7140; } body.custom .rv .st { color: #bb7125; }
   body.custom .seg button { color: #6b7140; } body.custom .seg button:is(.s0, .s1, .s2, .s4, .s5, .s6, .s7) { background: none; }
   body.custom:not(.tposts, .treviews, .tpeople, .tsaved, .tliked, .tworks) .seg .s0 { background: #34454c !important; color: #ebd3a2 !important; }
   body.custom .solid, body.custom .feat .play { background: #bb7125 !important; color: #fff; }
-  body.custom .hli b { color: #ebd3a2; } body.custom .feat .fbar { color: #34454c; } body.custom .feat .fbar :is(.icon, svg) { filter: none; }
+  body.custom .feat .fbar { color: #34454c; } body.custom .feat .fbar :is(.icon, svg) { filter: none; }
   @media (min-width: 1100px) and (min-height: 600px) { body.custom .who { background: #ebd3a2; color: #34454c; } body.custom .who :is(.handle, .facts, .mynote) { color: #6b7140; } body.custom .who .facts b { color: #34454c; } body.custom .who :is(.owork, .inteam, .acts .contact, .acts .layb) { background: #6b7140 !important; color: #ebd3a2; } }
   .pals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .pal { display: grid; gap: 8px; padding: 8px; border-radius: 18px; background: var(--felt-raised); font: 600 .9rem/1.1 var(--font-text); text-align: left; }
   .pal i { display: grid; grid-template-columns: repeat(4, 1fr); height: 34px; border-radius: 10px; overflow: hidden; } .pal i b { display: block; }
   .pal.on { outline: 3px solid var(--pay-light); outline-offset: -3px; }
   .facts .fcount { color: inherit; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: 4px; }
-  /* Pinned clip rows: a maker's named groups of clips, under the top. */
-  .hl { display: flex; gap: 14px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
-  .hli { flex: none; display: grid; justify-items: center; gap: 8px; width: 84px; font: 600 .95rem/1.1 var(--font-text); text-align: center; }
-  .hli .hth { position: relative; width: 76px; height: 76px; border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 3px var(--felt), 0 0 0 5px var(--pay-light); }
-  .hli .hth .clip { position: absolute; inset: 0; display: block !important; }
-  body.player .hl, body.lgrid .hl { display: none; }
-  .rowclips { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: 10px; overflow-x: auto; scrollbar-width: none; }
-  .rowclips span { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; } .rowclips .clip { position: absolute; inset: 0; display: block !important; }
-  .rowclips small { position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; border-radius: 8px; background: rgb(0 0 0 / .45); font: 600 .85rem/1 var(--font-text); }
   /* Work: other work, shown only while Open to work is on. */
   .seg .s7 { display: none; } body.maker:not(.notopen) .seg .s7 { display: block; } body.tworks .seg .s7 { background: var(--chalk) !important; color: var(--felt-deep); }
   body.tworks .seg :is(.s0, .s1) { background: none !important; color: var(--sage) !important; }
@@ -293,9 +284,9 @@
   .qrbox { align-self: center; display: grid; justify-items: center; gap: 12px; padding: 22px; border-radius: 32px; background: #fff; color: var(--felt-deep); }
   .qrbox svg { width: 220px; height: 220px; display: block; } .qrbox b { font: 600 1.05rem/1 var(--font-text); }
   .qrbox .qface { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #9b6bff, #ff6b8b); margin-top: -4px; }
-  body:is(.nump, .rowp, .fol, .folg, .qr) .rdim { display: block; }
-  body.nump #nump, body.rowp #rowp, body:is(.fol, .folg) #folp, body.qr #qrp { display: flex; }
-  @media (max-width: 600px) and (orientation: portrait) { .pals { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qrbox svg { width: 190px; height: 190px; } .hli { width: 76px; } .hli .hth { width: 68px; height: 68px; } }
+  body:is(.nump, .fol, .folg, .qr) .rdim { display: block; }
+  body.nump #nump, body:is(.fol, .folg) #folp, body.qr #qrp { display: flex; }
+  @media (max-width: 600px) and (orientation: portrait) { .pals { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qrbox svg { width: 190px; height: 190px; } }
   @media (max-height: 500px) and (orientation: landscape) { .qrbox { padding: 10px 14px; gap: 6px; grid-template-columns: auto auto; align-items: center; } .qrbox svg { width: 110px; height: 110px; grid-row: span 2; } .qrbox .qface { display: none; } .nums { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nm b { font-size: 1.5rem; } .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1100px) and (min-height: 600px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -400,12 +391,6 @@
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
 
-    <nav class="hl" aria-label="Clip rows">
-      <button class="hli" onclick="location.hash='maker.lbig.rowp'"><span class="hth"><span class="clip" data-scene="moss"></span></span>Devlog</button>
-      <button class="hli"><span class="hth"><span class="clip" data-scene="neon"></span></span>Trailers</button>
-      <button class="hli"><span class="hth"><span class="clip" data-scene="tavern"></span></span>Art</button>
-      <button class="hli"><span class="hth"><span class="clip" data-scene="mossWide"></span></span>Jams</button>
-    </nav>
     <div class="seg" role="tablist"><button class="s0">Games</button><button class="s1">Reposts</button><button class="s2">Reviews</button><button class="s4">People</button><button class="s7">Work</button><button class="s5"><i data-icon="save"></i>Saved</button><button class="s6"><i data-icon="heart"></i>Liked</button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <div class="grid">
@@ -622,12 +607,6 @@
     </div>
     <p class="fine">Only you and your team see these.</p></div>
   
-</section>
-<section id="rowp" class="rpanel" role="dialog" aria-labelledby="rowph">
-  <header class="rtop"><h2 id="rowph">Devlog</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
-  <div class="rmid">
-    <div class="rowclips"><span><span class="clip" data-scene="moss"></span><small>0:24</small></span><span><span class="clip" data-scene="neon"></span><small>0:41</small></span><span><span class="clip" data-scene="tavern"></span><small>0:18</small></span></div></div>
-  <footer class="rbot"><button class="go"><i data-icon="play"></i>Play them all</button></footer>
 </section>
 <section id="folp" class="rpanel" role="dialog" aria-labelledby="folph">
   <header class="rtop"><h2 id="folph"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
