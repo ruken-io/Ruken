@@ -162,6 +162,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 
 **Slice 10a: Creators** (owner, 2026-12-06 20:50 to 21:09 UTC; drawn too early in commit `fb90f54` and taken out again, so nothing of it is drawn now)
 - [ ] Names used everywhere: game makers are **makers**, players are **members**, people who post fan clips or stream Ruken games live are **creators** (owner, 20:50 UTC)
+- [ ] The + button in the menu bar opens Studio, which holds both the Maker studio (games) and the Creator studio (fan clips, linked streams, what you earned) (owner, 2026-12-06 21:24 UTC)
 - [ ] Fan clips: any member can post a clip of any game (owner's card, 20:52 UTC). Uploads only: the creator uploads a clip they edited, and Ruken makes it small and fast to load; no in-game "save the last 30 seconds" (owner, 20:54 UTC)
 - [ ] Each fan clip is checked before anyone else sees it (owner's card, 20:52 UTC); the creator hears in their inbox when it passes or is sent back; reports on fan clips go to the reports queue (slice 8)
 - [ ] A maker can turn fan clips off for their game (owner's card, 20:52 UTC); a member posting a clip of that game is told plainly and can't post it
@@ -455,6 +456,7 @@ The owner's names (2026-12-06 20:50 UTC): makers make games, members play them, 
 
 | Feature | Slice | Mockup |
 |---|---|---|
+| The + button opens Studio, with the Maker studio and the Creator studio side by side (owner, 21:24 UTC) | 10a | Needs (today + opens the Maker studio) |
 | Post a fan clip: any member, any game; an edited upload only, no in-game recording; Ruken makes it small and fast (owner, 20:52 and 20:54 UTC) | 10a | Needs |
 | Each fan clip checked before others see it; the creator hears in their inbox (owner's card, 20:52 UTC) | 10a (staff tools from 8) | Needs |
 | A maker turns fan clips off for their game; posting one is then refused plainly (owner's card, 20:52 UTC) | 10a | Needs |
