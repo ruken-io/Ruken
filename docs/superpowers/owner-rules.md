@@ -196,3 +196,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 15:18 UTC: a 13 to 17 year old joins Ruken exactly like everyone else; the only difference for teens is a parent's permission for the custom feed.
 - 2026-12-06 15:18 UTC (card): Play for a signed-in person who isn't a member yet opens Join Ruken, then goes straight on to the game.
 - 2026-12-06 17:53 UTC: the Sign in first card has no row of icons (removed on Join and the game page).
+- 2026-12-06 18:14 UTC: Join is done ("join is gold").
+- 2026-12-06 18:14 UTC: the You page, the maker page and the studio share one page; only the sections shown differ by account type (like Instagram's personal, creator and business accounts). It is Linktree inspired, a hybrid of a portfolio, a Linktree page and an Instagram profile; Contra (the freelance service) is a good reference. Ask questions on how to modernize it for Ruken.
