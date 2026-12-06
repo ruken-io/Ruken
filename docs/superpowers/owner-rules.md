@@ -207,3 +207,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:38 UTC: the verified tick is a different colour for studios and makers (makers pale blue round tick, studios lilac square tick).
 - 2026-12-06 18:44 UTC (card): makers dress their profile page in their own colours, Wada palettes only (same picker as the game page's Make it yours: one combination, title font, banner).
 - 2026-12-06 18:44 UTC (card): makers and studios (not players) see numbers for their page: visits, link taps, Contact taps, follows, where visitors came from.
+- 2026-12-06 18:44 UTC (card): a maker's page shows a Work tab (pictures, videos and links of work beyond Ruken games) only while the Open to work badge is on.
