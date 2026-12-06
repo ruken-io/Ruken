@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play: the clip grown into the game</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Play follows Xbox Game Pass (owner, 23:38 UTC): the game takes the whole screen and Ruken keeps only a small
+     see-through R on the edge (owner, 23:42). Tap it: the game pauses and a card grows out of it. Drag the R up or
+     down the edge, or across to the other side. Card layout after Fable's critique (23:51): one main action, no X,
+     no second way out, solid felt green. #closed #closedright #open #openright. */
+  .game { position: absolute; inset: 0; }
+  .hud { position: absolute; top: 20px; right: 24px; font: 700 2rem/1 monospace; color: #fff; text-shadow: 0 3px 0 #0b3b1f, 0 0 6px #0b3b1f; }
+  body.closedright .hud, body.openright .hud { right: auto; left: 24px; }
+  .tab, .card, .shadow { display: none; }
+
+  .tab { position: absolute; top: 96px; width: 48px; height: 56px; align-items: center; justify-content: center; background: rgb(0 79 70 / .28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 4px 16px rgb(0 0 0 / .2); }
+  .tab .wordmark { font-size: 1.7rem; }
+  body.closed .tab { display: flex; left: 0; border-radius: 0 26px 26px 0; }
+  body.closedright .tab { display: flex; right: 0; border-radius: 26px 0 0 26px; }
+
+  body.open .shadow, body.openright .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  body.open .card, body.openright .card { display: flex; }
+  /* Card after Fable's second critique (owner, 00:58 UTC: "feels off"): one left edge, one row height, no rings, and
+     three groups (who, what to do, where to go) spaced 28px apart with 8px inside. */
+  .card { position: absolute; top: 12px; width: min(400px, 100% - 24px); max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 28px; padding: 24px; border-radius: 34px; background: var(--felt); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+  body.open .card { left: 12px; }
+  body.openright .card { right: 12px; }
+  .hd { display: grid; gap: 6px; }
+  .paused { font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .gname { font: 400 2.1rem/1.1 var(--font-display); }
+  .maker { display: flex; align-items: center; gap: 12px; font: 600 1.06rem/1 var(--font-text); }
+  .maker .avatar { width: 36px; height: 36px; box-shadow: none; }
+  .maker .follow { margin-left: auto; min-height: 44px; padding: 0 18px; border-radius: 16px; background: var(--felt-raised); box-shadow: none; font: 600 1rem/1 var(--font-text); }
+  .card .go { min-height: 72px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 1.375rem/1 var(--font-text); }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 0; }
+  .row button { min-height: 60px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.06rem/1 var(--font-text); background: var(--felt-raised); }
+  .row .icon { width: 24px; height: 24px; }
+  .grp { display: grid; border-radius: 20px; background: var(--felt-raised); overflow: hidden; }
+  .grp button { min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 20px; font: 600 1.06rem/1 var(--font-text); text-align: left; }
+  .grp button + button { border-top: 1px solid rgb(255 255 255 / .1); }
+  .grp .icon { width: 24px; height: 24px; flex: none; }
+  .grp .reviews > .icon:first-child { fill: var(--pay-light); color: var(--pay-light); }
+  .grp .tr { margin-left: auto; opacity: .6; }
+  .links { display: flex; justify-content: center; gap: 32px; }
+  .links button { min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .tab { top: 72px; width: 40px; height: 48px; } .tab .wordmark { font-size: 1.45rem; }
+    .card { padding: 20px; }
+    .gname { font-size: 1.9rem; }
+    .hud { font-size: 1.4rem; }
+  }
+  /* Phone held sideways (Fable, 00:58): name and maker share the top row, Keep playing runs the full width, then
+     four equal tiles, then the links. About 240px tall, so no scrolling. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .tab { top: 56px; width: 38px; height: 46px; } .tab .wordmark { font-size: 1.35rem; }
+    .card { width: 620px; padding: 14px 16px; gap: 10px; }
+    .hd { display: flex; align-items: baseline; gap: 12px; } .gname { font-size: 1.45rem; }
+    .card .mid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .maker { grid-column: 1 / -1; } .maker .avatar { width: 30px; height: 30px; } .maker .follow { min-height: 40px; }
+    .card .bot { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; row-gap: 8px; }
+    .card .go { min-height: 52px; font-size: 1.15rem; }
+    .card .padbar.inl { grid-column: 1 / -1; }
+    .row, .grp { display: contents; }
+    .row button, .grp button { min-height: 56px; border-radius: 18px; background: var(--felt-raised); flex-direction: column; justify-content: center; gap: 4px; padding: 4px; font-size: .85rem; text-align: center; }
+    .grp button + button { border-top: 0; }
+    .grp .tr { display: none; }
+    .grp .reviews span { white-space: nowrap; }
+    .links { gap: 20px; } .links button { min-height: 40px; font-size: .9rem; }
+    .hud { font-size: 1.4rem; }
+  }
+
+  /* Reviews (owner, 00:02 UTC): tapping Reviews on the card swaps the card for the reviews, same place, same size
+     rules; the back arrow returns to the card. */
+  /* Reviews in the card is a glance (Fable's critique, 00:11 UTC): the score, three top reviews to read, a way to the
+     game page's full list, and Keep playing pinned at the foot. Sorting, votes and star bars live on the game page. */
+  .rv { display: none; position: absolute; top: 12px; left: 12px; width: 400px; max-height: calc(100% - 24px); overflow: hidden; flex-direction: column; gap: 12px; padding: 18px 20px 20px; border-radius: 34px; background: var(--felt); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+  body.reviews .rv { display: flex; }
+  body.reviews .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  .rv header { display: flex; align-items: center; gap: 10px; flex: none; }
+  .rv header h2 { font: 400 1.7rem/1 var(--font-display); }
+  .rv .bk { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  .sum { display: flex; align-items: center; gap: 14px; flex: none; }
+  .sum .big { font: 400 3rem/1 var(--font-display); }
+  .sum .word { font: 600 1.1rem/1.2 var(--font-text); color: var(--pay-light); display: block; }
+  .sum .cnt { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .list { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); padding-bottom: 20px; }
+  .rev { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .12); }
+  .rev .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); }
+  .rev .who .avatar { width: 32px; height: 32px; }
+  .rev .st { margin-left: auto; color: var(--pay-light); letter-spacing: 1px; }
+  .rev .meta { font: 400 .85rem/1 var(--font-text); color: var(--sage); }
+  .rev p { font: 400 1rem/1.4 var(--font-text); }
+  .all { min-height: 52px; border-radius: 18px; font: 600 1rem/1 var(--font-text); background: var(--felt-raised); display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; }
+  .rv .write { min-height: 52px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1rem/1 var(--font-text); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .55); flex: none; }
+  .foot { display: grid; gap: 10px; flex: none; }
+  .foot .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rv .go { flex: none; min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.25rem/1 var(--font-text); }
+  /* Room to breathe (owner, 00:44 UTC): the card may scroll, so nothing is squeezed. */
+  .rv { width: 440px; gap: 18px; padding: 24px 24px 22px; }
+  .sum { gap: 16px; padding-bottom: 4px; }
+  .sum .word { margin-bottom: 4px; }
+  .list { -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent); mask-image: linear-gradient(#000 calc(100% - 36px), transparent); padding-bottom: 32px; }
+  .rev { gap: 8px; padding: 18px 0; }
+  .rev p { line-height: 1.5; }
+  .foot { gap: 12px; } .foot .two { gap: 12px; }
+  .all, .rv .write { min-height: 56px; }
+  /* A phone held upright: the card takes the whole screen, and its buttons stack so none is squeezed. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .rv { inset: 0; top: 0; left: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; padding: 20px 20px 24px; gap: 16px; }
+    .foot .two { grid-template-columns: 1fr; }
+    .sum { flex-wrap: wrap; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .rv { width: calc(100% - 24px); padding: 14px 18px; gap: 10px; display: none; }
+    body.reviews .rv { display: flex; }
+    .rv .mid { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 10px; }
+    .sum { grid-column: 1; grid-row: 1; } .rv .thanks { grid-column: 1; grid-row: 2; align-self: start; }
+    .list { grid-column: 2; grid-row: 1 / span 2; }
+    .rv .foot { display: grid; grid-template-columns: 1fr 1fr 1.2fr; align-items: center; } .foot .two { display: contents; } .rv .cant { padding: 0; }
+    .rev:first-child { border-top: 0; padding-top: 4px; } .rev { padding: 12px 0; }
+    .sum .big { font-size: 2.2rem; } .rv header h2 { font-size: 1.3rem; } .rv .bk { width: 40px; height: 40px; }
+    .foot { gap: 8px; } .all, .rv .write { min-height: 52px; font-size: .95rem; } .rv .go { min-height: 52px; }
+  }
+  /* Write a review from the Play card (owner 19:22 UTC 12-05): the form opens in the same card, the game stays paused. */
+  .wr { display: none; position: absolute; top: 12px; left: 12px; width: 440px; max-height: calc(100% - 24px); overflow: auto; flex-direction: column; gap: 18px; padding: 24px 24px 22px; border-radius: 34px; background: var(--felt); box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
+  body.write #wr, body.restart #rs, body.problem #pb, body.problemsent #ps { display: flex; }
+  body:is(.write, .restart, .problem, .problemsent) .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  .wr p.say { font: 400 1.05rem/1.45 var(--font-text); }
+  .wr .pick { display: grid; gap: 10px; } .wr .pick button { min-height: 56px; border-radius: 18px; background: var(--felt-raised); text-align: left; padding: 0 18px; font: 600 1rem/1.2 var(--font-text); } .wr .pick .on { background: #fff; color: var(--felt); }
+  .wr .big { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #1f6b4f; } .wr .big .icon { width: 34px; height: 34px; }
+  .wr.small { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 420px; max-height: none; }
+  .wr header { display: flex; align-items: center; gap: 10px; } .wr header h2 { font: 400 1.7rem/1 var(--font-display); }
+  .wr .bk { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  .wr .q { display: block; font: 600 1.05rem/1.2 var(--font-text); margin-bottom: 10px; }
+  .wr .stars5 { display: flex; gap: 6px; } .wr .stars5 button { width: 52px; height: 52px; border-radius: 16px; background: var(--felt-raised); font-size: 1.7rem; color: rgb(255 255 255 / .35); }
+  .wr .stars5 .on { color: var(--pay-light); } .wr .says { display: block; margin-top: 8px; color: var(--sage); font: 400 .95rem/1 var(--font-text); }
+  .wr .yn { display: flex; gap: 10px; } .wr .yn button { flex: 1; min-height: 52px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .wr .yn .on { background: #fff; color: var(--felt); }
+  .wr .area { min-height: 96px; border-radius: 18px; background: var(--felt-raised); padding: 14px 16px; color: var(--sage); font: 400 1rem/1.4 var(--font-text); }
+  .wr .kind { display: block; margin-top: 8px; color: var(--sage); font: 400 .9rem/1 var(--font-text); }
+  .wr .post { min-height: 64px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font: 600 1.25rem/1 var(--font-text); flex: none; }
+  .wr .later { min-height: 44px; font: 600 1rem/1 var(--font-text); color: var(--sage); flex: none; }
+  /* Under 15 minutes played: a plain note replaces the Write button. After posting: thanks, and your review on top. */
+  .rv .cant, .rv .thanks, .rv .rev.me, .rv .chg { display: none; }
+  .rv .cant { font: 400 .95rem/1.4 var(--font-text); color: var(--sage); text-align: center; align-self: center; padding: 0 6px; }
+  body.short .rv .cant { display: block; } body.short .rv .two { grid-template-columns: 1fr; } body.short .rv .write { display: none; }
+  body.posted .rv .thanks { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px; background: #1f6b4f; font: 600 1rem/1.2 var(--font-text); flex: none; }
+  body.posted .rv .rev.me { display: flex; } body.posted .rv .w0 { display: none; } body.posted .rv .chg { display: inline; }
+  @media (max-width: 600px) and (orientation: portrait) { .wr.small { inset: auto; top: 50%; left: 50%; width: calc(100% - 32px); height: auto; border-radius: 30px; transform: translate(-50%, -50%); } .wr:not(.small) { inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; padding: 20px 20px 24px; } .wr .stars5 button { width: 48px; height: 48px; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .wr:not(.small) { width: calc(100% - 24px); padding: 14px 18px; gap: 10px; }
+    #wr .mid, #pb .mid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 12px; align-content: start; }
+    #wr .bot { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: center; }
+    .wr header h2 { font-size: 1.3rem; } .wr .bk { width: 40px; height: 40px; }
+    .wr .stars5 button { width: 44px; height: 44px; font-size: 1.4rem; } .wr .yn button { min-height: 44px; } .wr .area { min-height: 64px; }
+    .wr .post { min-height: 52px; } .wr .tx { grid-column: 2; grid-row: 1 / span 2; }
+    .rv .write span { white-space: nowrap; } body.posted .rv .two { grid-template-columns: 1fr; } body.posted .rv :is(.all, .write) { min-height: 40px; }
+    #pb .pick { grid-row: 1 / span 2; gap: 8px; } #pb .pick button { min-height: 44px; } #pb .tx { grid-column: 2; grid-row: 1; }
+    #pb .bot { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } #pb .post { grid-column: 2; }
+    .wr.small { padding: 16px 20px; gap: 10px; } .wr .big { width: 44px; height: 44px; }
+  }
+
+  /* Rows (owner 21:17 UTC 12-05): every card is a top row (title, back on the left), the content, then a bottom row
+     with the main actions and links. Only the middle scrolls, so the top and bottom never cover it. */
+  .card, .rv, .wr { overflow: hidden; }
+  :where(.card, .rv, .wr) > .top { flex: none; display: flex; align-items: center; gap: 12px; min-height: 48px; }
+  .card > .top { display: grid; gap: 6px; }
+  :where(.card, .rv, .wr) > .mid { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+  :where(.card, .rv, .wr) > .mid > * { flex: none; }
+  :where(.card, .rv, .wr) > .bot { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (max-width: 600px) and (orientation: portrait) { #ps h2 { font-size: 1.45rem; } }
+  .card { gap: 20px; } .card > .mid { gap: 16px; }
+  .rv > .mid { overflow: hidden; gap: 16px; } .rv > .mid > .list { flex: 1 1 auto; }
+  .wr > .mid { gap: 18px; } .wr .big { width: 48px; height: 48px; flex: none; } .wr .big .icon { width: 26px; height: 26px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    :where(.card, .rv, .wr) > .top { min-height: 40px; } .card > .top { display: flex; min-height: 0; }
+    .card > .mid { display: grid; gap: 8px; } .rv > .mid { display: grid; } .wr > .mid { gap: 10px; }
+    .wr .big { width: 40px; height: 40px; }
+  }
+  /* Play end-to-end pass (2026-12-06). Hashes: #closed #closedright #closedlow #drag #closed.pad, #open (+ .following
+     .muted .fullscreen .offline .noreviews .pad), #openright, #reviews (+ .short .posted .mine .changed .none .loading
+     .failed .pad .rside), #write (empty) #write.filled .typing .busy .failed .change .pad .pad.keys, #restart (.pad),
+     #problem (.none .unsafe .busy .failed .pad .pad.keys), #problemsent (.pad). A gamepad's Menu button opens the card;
+     the game's own pause stays inside the game. Back to game page ends the game (saves kept) and opens the game page.
+     A player can delete their own review in Change your review, no Undo (owner 01:30 UTC 12-06). */
+  .card .icon, .rv .icon, .wr .icon { filter: none; }
+  .tab::before { content: ""; position: absolute; inset: -6px -8px; }
+  body:is(.closedlow, .drag) .tab { display: flex; left: 0; border-radius: 0 26px 26px 0; }
+  body.closedlow .tab { top: 58%; }
+  body.drag .tab { top: 40%; left: 10px; border-radius: 26px; transform: scale(1.12); background: rgb(0 79 70 / .5); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+  body.drag .tab::after { content: ""; position: absolute; left: -10px; top: 50%; width: 4px; height: 120px; transform: translateY(-50%); border-radius: 2px; background: rgb(255 255 255 / .55); }
+  /* states on the card */
+  .f1, .s1, .fs1, .r1, .offn { display: none; }
+  body.following .f0, body.muted .s0, body.fullscreen .fs0, body.noreviews .r0 { display: none; }
+  body.following .f1, body.muted .s1, body.fullscreen .fs1, body.noreviews .r1 { display: inline-flex; align-items: center; gap: 6px; }
+  .follow .f1 .icon { width: 18px; height: 18px; }
+  body.following .follow { background: transparent; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
+  body.noreviews .reviews .fill { opacity: .45; }
+  body.offline .offn { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border-radius: 18px; background: rgb(255 180 168 / .14); color: #ffb4a8; font: 600 1rem/1.3 var(--font-text); }
+  body.offline .offn .icon { width: 22px; height: 22px; flex: none; }
+  body.offline .card .need { opacity: .4; pointer-events: none; }
+  /* Reviews glance states */
+  .n1, .t1, .m1, .m2, .chs, .nor, .rskel, .rfail { display: none; }
+  body.mine .rv .rev.me, body.changed .rv .rev.me { display: flex; } body:is(.mine, .changed) .rv .w0 { display: none; } body:is(.mine, .changed) .rv .chg { display: inline; }
+  body.changed .rv .thanks { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px; background: #1f6b4f; font: 600 1rem/1.2 var(--font-text); flex: none; }
+  body.changed .t0 { display: none; } body.changed .t1 { display: inline; }
+  body.mine .m0, body.changed .m0 { display: none; } body.mine .m1, body.changed .m2 { display: inline; }
+  body.posted .n0 { display: none; } body.posted .n1 { display: inline; }
+  body.none .sum, body.none .list, body.loading .list, body.failed.reviews .list { display: none; }
+  body.none .nor { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 28px 8px; }
+  .nor .big { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } .nor b { font: 400 1.6rem/1.1 var(--font-display); } .nor p { color: #e9f2ee; font: 400 1rem/1.4 var(--font-text); }
+  body.none .rv .all { display: none; } body.none .rv .two { grid-template-columns: 1fr; }
+  body.loading .rskel { display: grid; gap: 14px; } .rskel span { display: block; height: 92px; border-radius: 18px; background: rgb(255 255 255 / .07); }
+  body.loading .sum .big, body.loading .sum .word, body.loading .sum .cnt { color: transparent; background: rgb(255 255 255 / .07); border-radius: 10px; }
+  body.failed.reviews .rfail { display: grid; gap: 10px; padding: 18px; border-radius: 22px; background: var(--felt-raised); } body.failed.reviews .sum { display: none; }
+  .rfail b { font: 400 1.5rem/1.1 var(--font-display); } .rfail p { color: #e9f2ee; font: 400 1rem/1.4 var(--font-text); }
+  .rfail .again { min-height: 56px; border-radius: 30px; background: var(--pay); color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.1rem/1 var(--font-text); }
+  body.failed.reviews .rv :is(.all, .write) { opacity: .4; pointer-events: none; }
+  .rv .cant { margin: 0; }
+  .rev .who .avatar { box-shadow: none; }
+  /* both side by side on the phone too, so more of the reviews shows */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .foot .two { grid-template-columns: 1fr 1fr; } .rv .two .icon { display: none; } .rv :is(.all, .write) { font-size: .95rem; padding: 0 8px; }
+    body:is(.posted, .mine, .changed) .rv .chg { display: none; } body:is(.posted, .mine, .changed) .rv .chs { display: inline; }
+  }
+  body:is(.posted, .mine, .changed) .rv .two { grid-template-columns: 1fr 1fr; }
+  .rv .write { padding: 0 14px; }
+  /* right-hand side: every card opens on the tab's side */
+  body.rside .hud { right: auto; left: 24px; }
+  @media not ((max-width: 600px) and (orientation: portrait)) { body.rside :is(.rv, .wr:not(.small)) { left: auto; right: 12px; } }
+  /* Write: empty is the resting form */
+  .wr .yn .f { color: inherit; }
+  .wr .stars5 button { color: rgb(255 255 255 / .35); }
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .stars5 .f { color: var(--pay-light); }
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .yn .f { background: #fff; color: var(--felt); }
+  #wr .says, #wr .tw, .h1, .p1, .p2, .p3, .wr .bad, .wr .del, .caret { display: none; }
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .says { display: block; }
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .tw { display: inline; color: #fff; } body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .ph { display: none; }
+  body.write:not(.filled, .change, .busy, .failed, .typing, .keys) #wr .post { opacity: .45; pointer-events: none; }
+  body.change .h0, body.change .p0 { display: none; } body.change .h1, body.change .p1 { display: inline; } body.change .wr .del { display: inline-flex; }
+  body.busy .wr .p0, body.busy .wr .p1 { display: none; } body.busy .wr .p2 { display: inline-flex; align-items: center; gap: 10px; } body.busy .wr .post { opacity: .8; }
+  body.failed:is(.write, .problem) .wr .p0 { display: none; } body.failed:is(.write, .problem) .wr .p3 { display: inline-flex; align-items: center; gap: 10px; } body.failed:is(.write, .problem) .wr .bad { display: block; }
+  .wr .bad { margin: 0; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); }
+  .spin { width: 20px; height: 20px; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; border-radius: 50%; display: inline-block; corner-shape: round !important; }
+  body:is(.typing, .keys) .caret { display: inline-block; width: 2px; height: 1.2em; margin-left: 2px; vertical-align: -3px; background: #fff; }
+  body:is(.typing, .keys) .wr .area { box-shadow: inset 0 0 0 2px var(--pay-light); }
+  .wr .tg { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font: 600 1rem/1.25 var(--font-text); }
+  .wr .tg i { width: 56px; height: 32px; border-radius: 16px; background: var(--pay); position: relative; flex: none; } .wr .tg i::after { content: ""; position: absolute; right: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; corner-shape: round !important; }
+  .wr .links { display: flex; justify-content: center; gap: 28px; } .wr .links .later { min-height: 44px; }
+  .wr .later.del { color: #ffb4a8; }
+  .wr .post { gap: 10px; }
+  /* typing on a phone: the phone's own keyboard takes the bottom; the card keeps the box and its button */
+  .osk { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } body.typing #wr { bottom: 38vh; height: auto; } body.typing #wr :is(.st, .yq, .tg, .kind, .links) { display: none; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 52vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } body.typing #wr { top: 6px; max-height: calc(48vh - 12px); } body.typing #wr :is(.top, .st, .yq, .tg, .kind, .links, .tx .q) { display: none; } body.typing #wr .mid { display: block; } body.typing #wr .bot { display: none; } body.typing #wr .area { min-height: 0; height: 52px; } }
+  /* gamepad keyboard */
+  body.keys .wr { top: auto; bottom: calc(var(--kb, 260px) + 8px); max-height: calc(100% - var(--kb, 260px) - 16px); height: auto; }
+  body.keys .wr :is(.st, .yq, .tg, .kind, .links, .padbar, .k1, .k2, > .mid > .q) { display: none !important; }
+  body.keys .padkeys button.ok { background: #2a6b62; }
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .wr { inset: auto 0 calc(var(--kb, 260px)) 0; border-radius: 30px 30px 0 0; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.keys .wr .top { display: none; } body.keys .wr .mid { display: block; } body.keys .wr .area { min-height: 0; height: 52px; } body.keys .wr { padding: 10px 16px; gap: 8px; } body.keys #wr .bot, body.keys #pb .bot { display: block; } body.keys .wr .post { min-height: 48px; width: 100%; }
+    body.keys .padkeys { gap: 3px; padding: 6px 8px; } body.keys .pk-abc, body.keys .pk-abc .r { gap: 3px; } body.keys .padkeys button { min-height: 36px; font-size: .95rem; } body.keys .pk-hints { padding: 3px 8px; margin-bottom: 2px; font-size: .8rem; } body.keys .pk-hints kbd { width: 22px; height: 22px; } }
+  /* gamepad focus inside these cards: the approved ring */
+  body.pad :is(.rv, .wr) .pf { transform: none !important; box-shadow: none !important; outline: 3px solid #fff !important; outline-offset: 2px; }
+  body.pad.keys .wr .pf { outline: 0 !important; }
+  body.pad.write:not(.keys) .stars5 .pf { border-radius: 16px; }
+  /* Sideways write: the link on the left, Post on the right of the bottom row */
+  @media (max-height: 500px) and (orientation: landscape) { #wr .bot .links { order: -1; justify-content: flex-start; } #wr .bot .bad, #wr .bot .padbar { grid-column: 1 / -1; } #wr .tx { grid-row: 1 / span 3; } #wr .tg { grid-column: 1; min-height: 40px; } }
+  /* Report a problem */
+  #pb .k2 { display: none; } body.unsafe #pb .k1 { display: none; } body.unsafe #pb .k2 { display: grid; }
+  #pb > .mid > .q { margin: 0; }
+  #pb .pick button { display: flex; align-items: center; justify-content: space-between; gap: 10px; } #pb .pick .icon { width: 20px; height: 20px; }
+  body.none #pb .pick .on { background: var(--felt-raised); color: inherit; } body.none #pb .post { opacity: .45; pointer-events: none; }
+  body.busy #pb .p0 { display: none; }
+  @media (max-height: 500px) and (orientation: landscape) { #pb .mid { grid-template-rows: auto auto 1fr; } #pb > .mid > .q { grid-column: 1; } #pb .pick { grid-row: 2 / span 2; } #pb .tx { grid-row: 1 / span 3; } body.unsafe #pb .pick button { min-height: 40px; } }
+  /* the small cards follow the approved card shell */
+  .wr.small { width: min(560px, 100% - 32px); border-radius: 44px; padding: 22px 24px 24px; }
+  @media (max-height: 500px) and (orientation: landscape) { .wr.small { width: min(640px, 100% - 32px); } #rs .bot, #ps .bot { grid-template-columns: 1fr 1fr; } #rs .padbar, #ps .padbar { grid-column: 1 / -1; } }
+  .wr.small .later { min-height: 56px; border-radius: 30px; background: var(--felt-raised); color: #fff; }
+  .pk-abc { display: flex; flex-direction: column; gap: 6px; } .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; width: max-content; max-width: 100%; margin: 0 auto 4px; padding: 6px 10px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 600 .82rem/1 var(--font-text); }
+  .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; }
+  @media (max-height: 500px) and (orientation: landscape) { .rv .cant { grid-column: 1; grid-row: 2; align-self: start; text-align: left; } .rv :is(.nor, .rskel, .rfail) { grid-column: 2; grid-row: 1 / span 2; } body:is(.none, .failed) .rv .mid { grid-template-columns: 1fr; } body.none .nor, body.failed .rfail { grid-column: 1; } body.none .nor { padding: 8px; } }
+  .wr h2, .gname { text-wrap: balance; }
+  @media (max-width: 600px) and (orientation: portrait) { .wr header h2 { font-size: 1.5rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.offline .offn { grid-column: 1 / -1; padding: 6px 12px; font-size: .9rem; } #wr .bot .bad { order: -2; } #wr .bot .padbar { order: 5; } .rv .foot .padbar { grid-column: 1 / -1; } body.unsafe #pb .pick { gap: 5px; } body.unsafe #pb .pick button { min-height: 36px; font-size: .9rem; } }
+  body:is(.posted, .mine, .changed) .rv .chg { display: none !important; } body:is(.posted, .mine, .changed) .rv .chs { display: inline !important; }
+  /* Play consistency pass (2026-12-06): the approved card rules from Getting in, Feed and Inbox. */
+  /* buttons: main 68 / 60 / 52, second the same filled felt, 30px corners */
+  .card .go, .rv .go, .wr .post { min-height: 68px; border-radius: 30px; font: 600 1.35rem/1 var(--font-text); gap: 10px; }
+  .rv :is(.all, .write), .row button, .wr .yn button, .wr.small .later, .rfail .again { min-height: 60px; border-radius: 30px; background: var(--felt-raised); box-shadow: none; color: #fff; }
+  .rfail .again { background: var(--felt); }
+  body.following .follow { background: var(--felt-raised); box-shadow: none; }
+  .row button span { text-align: left; }
+  /* links: pale blue, no underline */
+  .links button, .wr .later:not(.small .later) { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); text-decoration: none; }
+  .wr .later.del { color: #ffb4a8; } body.change .wr .del { align-items: center; }
+  /* can't use yet, busy, offline */
+  body.write:not(.filled, .change, .busy, .failed, .typing, .keys) #wr .post, body.none #pb .post { opacity: 1; background: #0b4a72 !important; color: rgb(255 255 255 / .82); }
+  #pb .pk { display: none; } body.none #pb .p0 { display: none; } body.none #pb .pk { display: inline; }
+  body.busy .wr .post { opacity: 1 !important; background: #045e95 !important; } body.busy .wr > .mid { opacity: .6; }
+  body.offline .card .need, body.failed.reviews .rv :is(.all, .write) { opacity: .55; }
+  body.offline .offn { display: block; margin: 0; padding: 0; background: none; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); }
+  /* picked rows: pale blue words and a tick at the end */
+  .wr .pick .on, body.none #pb .pick .on { background: var(--felt-raised); color: var(--pay-light); }
+  #pb .pick .on::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  body.none #pb .pick .on::after { display: none; } body.none #pb .pick .on { color: #fff; }
+  /* titles, back, tick, faces, text */
+  .rv header h2, .wr header h2, .gname { font-size: 2rem; line-height: 1.1; }
+  .rv .bk, .wr .bk, .wr .big { width: 44px; height: 44px; } .wr .big .icon { width: 24px; height: 24px; }
+  :where(.card, .rv, .wr) > .top { min-height: 44px; }
+  .rev .meta { font-size: .9rem; }
+  .wr p.say, #pb > .mid > .q { font: 400 1.1rem/1.45 var(--font-text); color: #e9f2ee; }
+  .rv .cant { text-align: left; align-self: stretch; padding: 0; font-size: 1rem; color: var(--sage); }
+  .rfail b { font-size: 2rem; } .nor b { font-size: 2rem; }
+  .card, .rv, .wr { border-radius: 44px; }
+  .rv .list { border-radius: 0; }
+  .wr .tg i::after { corner-shape: squircle !important; }
+  /* the main button first, then the others */
+  .rv .foot .go { order: -1; }
+  /* write: rows stay put from empty to filled; the scroll area fades where it carries on; rings are whole */
+  #wr .says { display: block; visibility: hidden; } body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .says { visibility: visible; }
+  .wr > .mid, .rv > .mid { padding: 6px; margin: -6px; }
+  .wr > .mid { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); padding-bottom: 24px; }
+  body.keys #pb > .mid > .q { display: none !important; } body.keys .wr .tx { width: 100%; } body.keys #pb .ph { display: none; }
+  /* loading rows look like what loads */
+  .rskel > div { display: grid; grid-template-columns: 32px 1fr; gap: 8px 10px; padding: 14px 0; border-top: 1px solid rgb(255 255 255 / .1); }
+  .rskel i { grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 10px; background: rgb(255 255 255 / .08); } .rskel b { height: 14px; width: 40%; border-radius: 7px; background: rgb(255 255 255 / .08); } .rskel b + b { width: 85%; }
+  body.loading .rskel { display: grid; gap: 0; }
+  /* counts and times */
+  body:is(.mine, .changed) .n0 { display: none; } body:is(.mine, .changed) .n1 { display: inline; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .card .go, .rv .go, .wr .post { min-height: 60px; font-size: 1.2rem; }
+    .rv header h2, .wr header h2, .gname { font-size: 1.6rem; } .rfail b, .nor b { font-size: 1.6rem; }
+    .wr p.say, #pb > .mid > .q { font-size: 1rem; }
+    .card { border-radius: 44px; } .rv, .wr:not(.small) { border-radius: 0; }
+    /* small cards are bottom sheets with a grab bar */
+    .wr.small { inset: auto 0 0 0 !important; top: auto !important; width: 100% !important; transform: none !important; border-radius: 48px 48px 0 0 !important; padding: 12px 18px 22px; }
+    .wr.small::before { content: ""; display: block; align-self: center; width: 40px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .3); flex: none; margin-bottom: 6px; corner-shape: round !important; }
+    body.keys .wr { border-radius: 48px 48px 0 0 !important; }
+    body.typing #wr > .mid { flex: 0 1 auto; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .card .go, .rv .go, .wr .post { min-height: 52px; font-size: 1.1rem; }
+    .rv :is(.all, .write), .row button, .wr .yn button, .wr.small .later, .rfail .again { min-height: 48px; }
+    body.posted .rv :is(.all, .write) { min-height: 48px; }
+    .rv header h2, .wr header h2, .gname { font-size: 1.4rem; } .rfail b, .nor b { font-size: 1.4rem; }
+    .wr p.say, .rev p, .nor p, .rfail p, #pb > .mid > .q { font-size: .95rem; }
+    .links button { font-size: 1.05rem; min-height: 44px; }
+    .card, .rv, .wr:not(.small) { padding: 14px 22px; } .wr.small { padding: 14px 22px; }
+    .maker .avatar { width: 32px; height: 32px; }
+    .rv .foot { grid-template-columns: 1.2fr 1fr 1fr; } body:is(.none, .short) .rv .foot { grid-template-columns: 1fr 1fr; }
+    #wr .bot .links { order: 0; justify-content: flex-end; }
+    #wr .tx { grid-column: 2; grid-row: 1 / span 2; } #wr .tg { grid-column: 2; grid-row: 3; min-height: 40px; }
+    #pb .bot .bad { grid-column: 1 / -1; } #pb .bot { grid-template-columns: 1fr 1fr; } #pb .post { grid-column: 1; } #pb .bot .links { grid-column: 2; justify-content: flex-end; } #pb .bot .padbar { grid-column: 1 / -1; }
+    #pb .pick { gap: 6px; } #pb .pick button, body.unsafe #pb .pick button { min-height: 44px; font-size: 1rem; }
+    .rv { height: calc(100% - 24px); } body:is(.none, .failed) .rv .mid { align-content: center; }
+    .rv .cant { padding: 0; }
+    body:not(.posted, .mine, .changed) .rev.me + .rev { border-top: 0; padding-top: 4px; }
+    body.typing #wr .tx .q { display: block; } body.typing #wr .bot { display: grid; } body.typing #wr .bot .links { display: none; } body.typing #wr { max-height: calc(48vh - 12px); } body.typing #wr .area { height: 44px; }
+    body.keys .wr .area { height: auto; min-height: 52px; } body.keys #wr .tx { grid-column: 1 / -1; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) { body:not(.typing, .keys) .wr:not(.small) { height: calc(100% - 24px); } body.keys #pb .mid { display: block; } body.keys #pb .tx { grid-column: 1 / -1; } }
+  @media (max-height: 500px) and (orientation: landscape) { #wr .tx { grid-row: 1; } #wr .tg { grid-row: 2; align-self: start; } #wr > .mid { -webkit-mask-image: none; mask-image: none; padding-bottom: 6px; } }
+  /* Play consistency pass, tablet and computer reports */
+  .card, .rv, .wr:not(.small) { width: 440px; }
+  .card, .rv, .wr { padding: 28px 32px; gap: 20px; }
+  .rv .bk, .wr .bk { width: 52px; height: 52px; } .wr .big, .rv .dtk { width: 52px; height: 52px; }
+  .rev p, .nor p, .rfail p, .rv .cant { font-size: 1.1rem; }
+  .wr.small { box-shadow: none; }
+  /* Follow and Following as on the game page */
+  .maker .follow { background: transparent; box-shadow: inset 0 0 0 2px currentColor; border-radius: 30px; }
+  body.following .follow { background: #fff; color: var(--felt); box-shadow: none; } .follow .f1 .icon { filter: none; }
+  /* faces keep the shared edge, as on the game page and the Feed */
+  .rev .who .avatar { box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+  /* done: a tick in the top row beside the title, the words plain */
+  .rv .dtk { display: none; border-radius: 16px; background: #1f6b4f; place-items: center; margin-left: auto; flex: none; } .rv .dtk .icon { width: 26px; height: 26px; }
+  body:is(.posted, .changed) .rv .dtk { display: grid; }
+  body:is(.posted, .changed) .rv .thanks { background: none !important; padding: 0 !important; color: #e9f2ee; font: 400 1.1rem/1.4 var(--font-text) !important; } .rv .thanks .icon { display: none; }
+  /* picked Yes or No: pale blue words and a tick, the owner's picked look */
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .yn .f { background: var(--felt-raised); color: var(--pay-light); gap: 8px; }
+  #wr .yn button { display: flex; align-items: center; justify-content: center; }
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .yn .f::after { content: ""; width: 20px; height: 20px; background: inherit; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* typing on a tablet: the tablet's own keyboard takes the bottom, as in Getting in */
+  @media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) { body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } body.typing #wr { top: auto; bottom: calc(38vh + 12px); } body.typing #wr :is(.st, .yq, .tg, .kind, .links) { display: none; } }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .wr.small { width: min(600px, 100% - 32px); } }
+  @media (max-width: 600px) and (orientation: portrait) { .card, .rv, .wr:not(.small) { padding: 20px 18px 22px; } .card { width: calc(100% - 24px); } .rv .bk, .wr .bk, .wr .big, .rv .dtk { width: 44px; height: 44px; } .rev p, .nor p, .rfail p, .rv .cant { font-size: 1rem; } .rv .dtk { border-radius: 14px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .card { width: 620px; } .rv, .wr:not(.small) { width: calc(100% - 24px); } .card, .rv, .wr:not(.small), .wr.small { padding: 14px 22px; gap: 10px; } .rv .bk, .wr .bk, .wr .big, .rv .dtk { width: 44px; height: 44px; } .rev p, .nor p, .rfail p, .rv .cant { font-size: .95rem; } .rv .dtk { border-radius: 14px; } body:is(.posted, .changed) .rv .thanks { font-size: .95rem !important; } }
+  /* Visual pass (Opus 5.5 high reports, 02:05 UTC 12-06). */
+  :root body:is(.closed, .closedlow) .tab { border-radius: 0 26px 26px 0; } :root body.closedright .tab { border-radius: 26px 0 0 26px; } :root body.drag .tab { border-radius: 26px; }
+  body.drag .tab::after { display: none; }
+  body.drag .tab { box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 10px 24px rgb(0 0 0 / .3); }
+  body.drag .screen::after { content: ""; position: absolute; left: 3px; top: calc(40% + 28px); transform: translateY(-50%); width: 4px; height: 120px; border-radius: 2px; background: rgb(0 79 70 / .6); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); z-index: 5; }
+  @media (max-width: 600px) and (orientation: portrait) { body.drag .screen::after { top: calc(40% + 24px); } }
+  @media (max-height: 500px) and (orientation: landscape) { body.drag .screen::after { top: calc(40% + 23px); } }
+  .u1 { display: none; } body.unsafe .u0 { display: none; } body.unsafe .u1 { display: inline; }
+  .sum .tf { white-space: nowrap; } body.loading .sum .cnt { display: inline-block; }
+  body .rv > .mid > .list { border-radius: 0 !important; padding-inline: 3px; margin-inline: -3px; }
+  .rfail, .nor { align-content: center; }
+  body.offline .card .need, body.failed.reviews .rv :is(.all, .write) { opacity: .65; }
+  .wr .stars5 button:not(.on) { color: rgb(255 255 255 / .5); }
+  .wr .links .later.del { color: #ffb4a8; }
+  #wr .top h2 { font-size: 1.85rem; }
+  .wr .bad { text-wrap: balance; } .wr p.say { text-wrap: pretty; }
+  .wr.small > .mid { padding-bottom: 6px; -webkit-mask-image: none; mask-image: none; }
+  body.busy .wr > .mid { opacity: 1; } body.busy #pb :is(.q, .pick button:not(.on), .tx) { opacity: .6; } body.busy #wr > .mid > * { opacity: .6; }
+  body.pad :is(.rv .foot, .rv .foot .two, .wr .bot) { gap: 14px; }
+  body.pad .padbar.inl kbd.dp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z' fill='%23fff'/%3E%3Cpath d='M16 5.5l2.6 3.6h-5.2zM16 26.5l2.6-3.6h-5.2zM5.5 16l3.6-2.6v5.2zM26.5 16l-3.6-2.6v5.2z' fill='%230b2421'/%3E%3C/svg%3E"); }
+  @media (min-width: 601px) and (min-height: 501px) {
+    .card > .bot .links { margin-bottom: -14px; }
+    .wr > .mid { padding-bottom: 6px; -webkit-mask-image: none; mask-image: none; }
+    .wr.small { padding: 28px 32px 32px; } .wr.small .later { font-size: 1.15rem; }
+  }
+  @media (orientation: landscape) and (min-height: 501px) { body.keys .wr:not(.small) { left: calc(50% - 380px); } }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .card > .bot .links { margin-bottom: -14px; }
+    .rv, .wr:not(.small) { width: 100%; }
+    #wr .top h2 { font-size: 1.6rem; }
+    #wr .area { min-height: 64px; } #wr > .mid { gap: 10px; }
+    body.write:not(.filled, .change, .busy, .failed, .typing, .keys) #wr .says { display: none; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .maker .follow { min-height: 44px; }
+    .card { width: 680px; } .row button, .grp button { font-size: .95rem; padding: 4px 10px; } .grp button span { text-wrap: balance; }
+    .rfail .again { min-height: 48px; }
+    .sum .tf { display: block; } .sum .dot { display: none; }
+    .rv .foot { align-items: stretch; }
+    #wr > .mid { grid-template-rows: auto auto auto; align-content: start; } #wr .st { grid-area: 1 / 1; } #wr .yq { grid-area: 2 / 1 / 4 / 2; } #wr .tx { grid-area: 1 / 2 / 3 / 3; } #wr .tg { grid-area: 3 / 2; min-height: 44px; }
+    #wr .area { height: 76px; } .wr .yn button { min-height: 44px; }
+    body.write:not(.filled, .change, .busy, .failed, .typing, .keys) #wr .says { display: none; }
+    body.typing #wr .post { grid-column: 1 / -1; } body.typing #wr { top: 12px; }
+    body.keys .padkeys { width: calc(100% - 24px); }
+    body.pad :is(.rv .foot, .rv .foot .two, .wr .bot) { gap: 12px; }
+    #pb { display: none; } body.problem #pb { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 28px; row-gap: 8px; }
+    #pb > .top { grid-column: 1 / -1; } #pb > .mid { display: contents; } #pb > .mid > .q { grid-column: 1; grid-row: 2; } #pb .pick { grid-column: 1; grid-row: 3 / span 2; align-content: start; } #pb .tx { grid-column: 2; grid-row: 2 / span 2; } #pb > .bot { grid-column: 2; grid-row: 4; align-self: end; }
+  }
+</style>
+</head>
+<body class="closed">
+<main class="screen" data-state="playing">
+  <div class="game clip tall" data-scene="moss" title="Moss Runner, playing"></div>
+  <div class="game clip wide" data-scene="mossWide" title="Moss Runner, playing"></div>
+  <div class="hud" aria-hidden="true">x 24 ★★★</div>
+  <div class="shadow"></div>
+
+  <button class="tab" aria-label="Pause the game. Drag to move it." onclick="go('open')">
+    <span class="wordmark" aria-hidden="true">R</span>
+  </button>
+
+  <aside class="card" aria-label="Game paused">
+    <header class="top hd">
+      <span class="paused">Game paused</span>
+      <h2 class="gname">Moss Runner</h2>
+    </header>
+    <div class="mid">
+    <div class="maker"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span class="maker-name">Pixel Fern</span><button class="follow need"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
+    <div class="row">
+      <button class="snd"><i data-icon="sound" class="s0"></i><i data-icon="muted" class="s1"></i><span>Sound</span></button>
+      <button class="fsb"><i data-icon="full" class="fs0"></i><i data-icon="unfull" class="fs1"></i><span>Full screen</span></button>
+    </div>
+    <div class="grp">
+      <button class="reviews need" onclick="go('reviews')"><i data-icon="star" class="fill"></i><span class="r0">4.6 · 128 reviews</span><span class="r1">No reviews yet</span><i data-icon="next" class="tr"></i></button>
+      <button class="back need" onclick="location.href='game.html'"><i data-icon="back"></i><span>Back to game page</span></button>
+    </div>
+    </div>
+    <footer class="bot">
+    <p class="offn">No connection. The game still plays.</p>
+    <button class="go solid pf" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
+    <div class="links"><button onclick="go('restart')">Start over</button><button class="need" onclick="go('problem')">Report a problem</button></div>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div>
+    </footer>
+  </aside>
+  <section class="rv" aria-label="Reviews of Moss Runner">
+    <header class="top"><button class="bk" aria-label="Back" onclick="go('open')"><i data-icon="back"></i></button><h2>Reviews</h2><span class="dtk"><i data-icon="check"></i></span></header>
+    <div class="mid">
+    <div class="sum"><span class="big">4.6</span><span><span class="word">★★★★★ Players love it</span><span class="cnt"><span class="n0">128</span><span class="n1">129</span> reviews<span class="dot"> · </span><span class="tf">94% would tell a friend</span></span></span></div>
+    <p class="cant">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p>
+    <div class="thanks"><i data-icon="check"></i><span class="t0">Thanks! Your review is up.</span><span class="t1">Saved.</span></div>
+    <div class="nor"><span class="big"><i data-icon="star"></i></span><b>No reviews yet</b><p>Be the first to say what you think.</p></div>
+    <div class="rskel" aria-hidden="true"><div><i></i><b></b><b></b></div><div><i></i><b></b><b></b></div><div><i></i><b></b><b></b></div></div>
+    <div class="rfail"><b>Reviews didn't load</b><p>Check your Wi-Fi or data, then try again.</p><button class="again pf2"><i data-icon="restart"></i>Try again</button></div>
+    <div class="list">
+      <article class="rev me"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9bd3ff,#2a7de1)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · <span class="m0">just now</span><span class="m1">2 days ago</span><span class="m2">changed just now</span></span><p>Fun and cute. I keep coming back for one more run.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p></article>
+    </div>
+    </div>
+    <footer class="bot foot">
+      <div class="two"><button class="all" onclick="location.href='game.html#reviews.fromplay'">All reviews<i data-icon="next"></i></button><button class="write" onclick="go('write')"><i data-icon="star"></i><span class="w0">Write a review</span><span class="chg">Change your review</span><span class="chs">Change it</span></button></div>
+      <button class="go solid pf" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
+      <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div>
+    </footer>
+  </section>
+  <section class="wr" id="wr" aria-label="Write a review of Moss Runner">
+    <header class="top"><button class="bk" aria-label="Back" onclick="go('reviews')"><i data-icon="back"></i></button><h2><span class="h0">Write a review</span><span class="h1">Change your review</span></h2></header>
+    <div class="mid">
+    <div class="st"><span class="q">How many stars?</span><div class="stars5"><button class="f pf">★</button><button class="f">★</button><button class="f">★</button><button class="f">★</button><button>★</button></div><span class="says">4 stars: really good</span></div>
+    <div class="yq"><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="f">Yes</button><button>No</button></div></div>
+    <div class="tx"><span class="q">What did you think?</span><div class="area"><span class="ph">What did you like? What could be better?</span><span class="tw">Fun and cute. I keep coming back for one more run.</span><span class="caret"></span></div><span class="kind">Be kind. Others will read this.</span></div>
+    <div class="tg"><span>Show that I played for 2 hours</span><i></i></div>
+    </div>
+    <footer class="bot"><p class="bad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="post solid"><span class="p0">Post my review</span><span class="p1">Save changes</span><span class="p2"><span class="spin"></span>Posting</span><span class="p3"><i data-icon="restart"></i>Try again</span></button>
+    <div class="links"><button class="later" onclick="go('closed')">Keep playing</button><button class="later del" onclick="go('reviews')">Delete my review</button></div>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+  </section>
+  <section class="wr small" id="rs" role="dialog" aria-labelledby="rsh">
+    <header class="top"><h2 id="rsh">Start over?</h2></header>
+    <div class="mid"><p class="say">You go back to the start of Moss Runner. Your saves are kept.</p></div>
+    <footer class="bot"><button class="post solid" onclick="location.href='loading.html#game'"><i data-icon="restart"></i>Start over</button>
+    <button class="later pf" onclick="go('closed')">Keep playing</button>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+  </section>
+  <section class="wr" id="pb" role="dialog" aria-labelledby="pbh">
+    <header class="top"><button class="bk" aria-label="Back" onclick="go(document.body.classList.contains('unsafe') ? 'problem' : 'open')"><i data-icon="back"></i></button><h2 id="pbh">Report a problem</h2></header>
+    <div class="mid">
+    <span class="q"><span class="u0">What's wrong with it?</span><span class="u1">What's not OK in it?</span></span>
+    <div class="pick k1"><button class="on pf">It froze or won't load</button><button>No sound, or the picture is wrong</button><button>The buttons don't work</button><button onclick="go('problem.unsafe')">Something not OK is in it<i data-icon="next"></i></button></div>
+    <div class="pick k2"><button class="on pf">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button>Something else</button></div>
+    <div class="tx"><span class="q">Tell us what's wrong (you can leave it empty)</span><div class="area"><span class="ph">What happened?</span><span class="caret"></span></div></div>
+    </div>
+    <footer class="bot"><p class="bad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="post solid" onclick="go('problemsent')"><span class="p0">Send report</span><span class="pk">Pick a reason</span><span class="p2"><span class="spin"></span>Sending</span><span class="p3"><i data-icon="restart"></i>Try again</span></button>
+    <div class="links"><button class="later" onclick="go('closed')">Keep playing</button></div>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+  </section>
+  <section class="wr small" id="ps" role="dialog" aria-labelledby="psh">
+    <header class="top"><span class="big"><i data-icon="check"></i></span><h2 id="psh">Thanks for telling us</h2></header>
+    <div class="mid"><p class="say">Pixel Fern and Ruken will look at it. We'll tell you in your inbox what happens.</p></div>
+    <footer class="bot"><button class="post solid pf" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
+    <button class="later" onclick="location.href='game.html'">Back to game page</button>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+  </section>
+  <div class="osk" aria-hidden="true"><span>The phone's own keyboard</span></div>
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button class="on">m</button><button class="w2" aria-label="Delete"><i data-icon="del"></i></button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
+  </div>
+
+</main>
+<script>
+  /* go(): keeps the side the R tab is on, so every card opens on that side. */
+  const go = h => { const r = document.body.classList.contains('rside'); location.hash = h === 'closed' ? (r ? 'closedright' : 'closed') : h === 'open' ? (r ? 'openright' : 'open') : (r ? h + '.rside' : h); };
+  const v = () => { const b = document.body; b.className = (location.hash || "#closed").slice(1).split(".").join(" "); const c = b.classList; if (c.contains('openright') || c.contains('closedright')) c.add('rside'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); }; v(); addEventListener('hashchange', v);
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+/* Mockup look: the old app's glass (RukenAppV1 src/lib/look.css at fc1b05c), pushed heavier.
+   Not the tokens file: task 3 makes that from the picked direction. */
+@font-face { font-family: "Young Serif"; src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2"); }
+/* Young Serif's digits dip and rise (old-style). Numbers in display text use the plain text font's digits instead
+   (owner, 00:36 and 00:44 UTC: "stop with the weird numbers"). */
+@font-face { font-family: "Ruken Digits"; font-weight: 400; src: url("fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); unicode-range: U+0030-0039, U+0024, U+0025, U+002B, U+002C, U+002E, U+002F, U+003A; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 600; src: url("fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --felt: #112f2c;
+  --felt-deep: #111314;
+  --felt-raised: #004f46;
+  --chalk: #ffffff;
+  --sage: #b4cdc2;
+  --pay: #006eb8;
+  --pay-light: #a7d4e4; /* Pale King's Blue: every colour is from Wada's A Dictionary of Color Combinations (owner, 07:16 UTC) */
+  --pip: #cb2f43;
+  --font-display: "Ruken Digits", "Young Serif", Georgia, serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --radius-card: 28px;
+  --radius-button: 18px;
+  --target: 56px;
+
+  /* Heavier glass than V1: more blur, a real tint, a specular sheen and a wider lens fringe. */
+  --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.20), rgb(255 255 255 / 0.04) 45%, rgb(17 19 20 / 0.18));
+  --glass-filter: blur(40px) saturate(2) brightness(0.9);
+  --glass-heavy-bg: linear-gradient(165deg, rgb(255 255 255 / 0.16), rgb(17 19 20 / 0.30) 60%, rgb(17 19 20 / 0.42));
+  --glass-heavy-filter: blur(72px) saturate(1.8) brightness(0.78);
+  --glass-edge:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 3px 0 0 rgb(255 64 96 / 0.45), inset -3px 0 0 rgb(64 200 255 / 0.45),
+    inset 0 3px 0 rgb(255 214 64 / 0.25), inset 0 -3px 0 rgb(120 96 255 / 0.25),
+    0 12px 40px rgb(0 0 0 / 0.35);
+  --glass-ink: 0 0 2px rgb(0 0 0 / 0.9), 0 1px 4px rgb(0 0 0 / 0.7);
+  --glass-icon: drop-shadow(0 0 1px rgb(0 0 0)) drop-shadow(0 0 4px rgb(0 0 0 / 0.8));
+  --glass-pay: linear-gradient(170deg, rgb(60 160 230 / 0.92), rgb(0 110 184 / 0.88));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--font-text); color: var(--chalk); -webkit-font-smoothing: antialiased; }
+
+.screen { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--felt-deep); }
+.clip { position: absolute; inset: 0; }
+.clip svg { width: 100%; height: 100%; display: block; }
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge);
+  text-shadow: var(--glass-ink);
+}
+.glass-heavy {
+  background: var(--glass-heavy-bg);
+  backdrop-filter: var(--glass-heavy-filter);
+  -webkit-backdrop-filter: var(--glass-heavy-filter);
+  box-shadow: var(--glass-edge);
+}
+.icon { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: var(--glass-icon); }
+.icon.fill { fill: currentColor; }
+
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 72px; padding: 0 44px; border-radius: var(--radius-button);
+  background: var(--glass-pay); box-shadow: var(--glass-edge);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  font: 600 1.75rem/1 var(--font-text); text-shadow: var(--glass-ink);
+}
+.play .icon { width: 30px; height: 30px; fill: currentColor; stroke: none; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); }
+.maker-name { font: 600 1.25rem/1.2 var(--font-text); }
+.game-name { font: 400 2.5rem/1.05 var(--font-display); }
+.caption { font: 400 1.125rem/1.45 var(--font-text); }
+.follow { font: 600 1rem/1 var(--font-text); padding: 10px 16px; border-radius: 12px; }
+.count { font: 600 1rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+.wordmark { font: 400 1.75rem/1 var(--font-display); letter-spacing: 0.01em; text-shadow: var(--glass-ink); }
+
+/* A clip is drawn twice: tall for screens held upright, wide (16:9) for screens held sideways (owner, 23:16 UTC). */
+.wide { display: none; }
+@media (orientation: landscape) { .tall { display: none !important; } .wide { display: block; } }
+/* The main menu is icons only (owner, 23:16 UTC): Feed, Add a game, You. */
+.nav button, .side button { gap: 0 !important; }
+.nav .icon, .side .icon { width: 30px; height: 30px; }
+
+/* Our own corner curve (owner, 23:27 UTC): three to pick from, set with ?curve= on any mockup.
+   leaf: two big corners and two small ones, on a slant; works in every browser.
+   cut: corners cut off at an angle, like a game cartridge; Chrome draws it today, Safari gets plain round corners.
+   squircle: a smooth super-ellipse; Chrome only too, and close to Apple's own look. */
+:root[data-curve="leaf"] :is(.play, .tabs, .tab, .nav, .nav button, .follow, .panel, .send, .two button, .trow button, .side, .side button, .sheet, .main, .plain, .field, .mygames, .seg, .seg button, .list, .out, .t, .tile, .link) { border-radius: 24px 8px; }
+:root[data-curve="leaf"] :is(.round, .x) { border-radius: 50% 16% 50% 16%; }
+:root[data-curve="leaf"] :is(.panel, .sheet) { border-radius: 36px 10px 0 0; }
+:root[data-curve="cut"] :is(.play, .tabs, .tab, .nav, .nav button, .follow, .panel, .send, .two button, .trow button, .side, .side button, .sheet, .main, .plain, .field, .mygames, .seg, .seg button, .list, .out, .t, .tile, .link, .round, .x) { corner-shape: bevel; }
+:root[data-curve="cut"] :is(.round, .x) { border-radius: 30%; }
+:root:is(:not([data-curve]), [data-curve="squircle"]) :is(.play, .tabs, .tab, .nav, .nav button, .follow, .panel, .send, .two button, .trow button, .side, .side button, .sheet, .main, .plain, .field, .mygames, .seg, .seg button, .list, .out, .t, .tile, .link, .round, .x) { corner-shape: squircle; }
+/* Squircle picked (owner, 23:31 UTC card): the default on every screen. Squircle corners need bigger radii to
+   read as ours, so they grow; round buttons become soft squares. Safari and Firefox need a fallback when built. */
+:root:is(:not([data-curve]), [data-curve="squircle"]) {
+  .play, .send, .main { border-radius: 30px; }
+  .tabs, .seg, .list { border-radius: 30px; }
+  .tab, .seg button, .nav button, .side button, .two button, .plain, .out, .mygames { border-radius: 24px; }
+  .nav, .side { border-radius: 34px; }
+  .follow, .trow button, .field { border-radius: 18px; }
+  .t, .tile { border-radius: 26px; }
+  .panel, .sheet { border-radius: 48px 48px 0 0; }
+  .round, .x { border-radius: 50%; }
+}
+@media (orientation: landscape) { :root:is(:not([data-curve]), [data-curve="squircle"]) :is(.panel, .sheet) { border-radius: 44px; } }
+
+/* Panels and sheets in the original Ruken felt green, not near-black (owner, 23:34 UTC). */
+.panel, .sheet, #offline { background: linear-gradient(165deg, rgb(255 255 255 / .16), rgb(0 79 70 / .93) 32%, rgb(17 47 44 / .97)) !important; }
+.panel .glass, .sheet .glass { background: rgb(255 255 255 / .10); }
+
+/* Nothing native (owner, 23:33 UTC): our own share panel, clip viewer and scrollbar. */
+* { scrollbar-width: thin; scrollbar-color: rgb(180 205 194 / .55) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgb(180 205 194 / .55); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* On a solid panel or page, the main button is solid blue, not glass (owner, 00:14 UTC), with the same squircle corner as every other main button (00:15 UTC).
+   Glass is kept for controls that float over a clip or a game. */
+.solid { background: var(--pay) !important; box-shadow: none !important; text-shadow: none !important; border-radius: 30px !important; corner-shape: squircle; }
+
+/* Squircle corners on everything that has a corner, not only buttons and panels (owner, 00:18 UTC). */
+:root:is(:not([data-curve]), [data-curve="squircle"]) *, :root:is(:not([data-curve]), [data-curve="squircle"]) *::before, :root:is(:not([data-curve]), [data-curve="squircle"]) *::after { corner-shape: squircle; }
+
+/* No shadow on icons or words that sit on a solid panel, card or page (owner, 01:02 and 01:07 UTC). The dark halo
+   is only for things floating straight over a clip or a game, where it keeps them readable. */
+:is(.solid, .card, .rv, .panel, .sheet, .ask, .t, .box, .plan, .sum, .list, .grp, .row) :is(.icon, svg) { filter: none !important; }
+:is(.solid, .card, .rv, .panel, .sheet, .ask, .t, .box) :is(button, span, b, p, h1, h2, h3, a) { text-shadow: none !important; }
+
+/* No glass on a solid background (owner, 07:16 UTC; card 07:19: "Only on solid backgrounds"). Pages, panels, sheets
+   and cards are solid, and so is every button on them: no blur, no see-through, no rainbow lens edge, no sheen.
+   Glass stays only for controls floating straight over a playing clip or game. Pages with a solid background carry
+   .solidpage. Colours are all from Wada's A Dictionary of Color Combinations Vol. 1 (owner, 07:16 UTC): Deep Slate
+   Green #112f2c, Dusky Green #004f46, Black #111314, Blue #006eb8, Glaucous Green #b4cdc2, Pale King's Blue
+   #a7d4e4, Scarlet #cb2f43, White. */
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) {
+  --glass-bg: var(--felt-raised); --glass-heavy-bg: var(--felt); --glass-edge: none; --glass-pay: var(--pay);
+  --glass-filter: none; --glass-heavy-filter: none;
+}
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage), :is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) *:not(.hero *) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.panel, .sheet, #offline { background: var(--felt) !important; }
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) .glass:not(.hero *) { background: var(--felt-raised) !important; box-shadow: none !important; text-shadow: none !important; }
+:is(.panel, .sheet, [id=offline], .card, .rv, .box) .glass { background: rgb(255 255 255 / .1) !important; }
+:is(.panel, .sheet, [id=offline], .card, .rv, .box, .solidpage) :is(.play, .send) { background: var(--pay); box-shadow: none; text-shadow: none; }
+/* A clip playing inside a solid page (the game page's big clip) keeps glass on the controls floating over it. */
+.solidpage .hero { --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.20), rgb(255 255 255 / 0.04) 45%, rgb(17 19 20 / 0.18)); --glass-filter: blur(40px) saturate(2) brightness(0.9);
+  --glass-edge: inset 0 1.5px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(255 255 255 / 0.12), inset 3px 0 0 rgb(255 64 96 / 0.45), inset -3px 0 0 rgb(64 200 255 / 0.45), inset 0 3px 0 rgb(255 214 64 / 0.25), inset 0 -3px 0 rgb(120 96 255 / 0.25), 0 12px 40px rgb(0 0 0 / 0.35); }
+
+/* Report panel, used everywhere something can be reported (owner, 07:42 UTC 12-05).
+   Ruken's own solid green, never glass; it sits above any page or clip. */
+.rdim { display: none; position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / .55); }
+.rpanel { display: none; position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; max-height: 94vh; overflow: auto; flex-direction: column; gap: 14px; padding: 16px 28px 28px; border-radius: 48px 48px 0 0; corner-shape: squircle; background: var(--felt) !important; color: var(--chalk); box-shadow: 0 -12px 40px rgb(0 0 0 / .4); }
+.rpanel::before { content: ""; align-self: center; flex: none; width: 56px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .35); }
+body.report .rdim, body.reported .rdim { display: block; }
+body.report #report, body.reported #reported { display: flex; }
+.rpanel h2 { font: 400 1.9rem/1.15 var(--font-display); min-height: 52px; display: flex; align-items: center; padding-right: 64px; }
+.rpanel > p, .rpanel .hint { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
+.rpanel .x { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; border-radius: 50%; corner-shape: squircle; display: grid; place-items: center; background: var(--felt-raised); }
+.rpanel .what { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 14px 16px; border-radius: 20px; corner-shape: squircle; background: var(--felt-raised); }
+.rpanel .what .avatar, .rpanel .what .thumb { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; }
+.rpanel .what .thumb { width: 64px; height: 40px; border-radius: 10px; overflow: hidden; position: relative; }
+.rpanel .what .thumb .clip { position: absolute; inset: 0; display: block !important; }
+.rpanel .what b { font: 600 1.02rem/1.2 var(--font-text); }
+.rpanel .what span { font: 400 .98rem/1.35 var(--font-text); color: var(--sage); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rpanel .why { display: grid; gap: 8px; }
+.rpanel .why button { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 18px; border-radius: 18px; corner-shape: squircle; background: var(--felt-raised); font: 600 1.1rem/1.2 var(--font-text); text-align: left; color: var(--chalk); }
+.rpanel .why button::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--sage); }
+.rpanel .why button.on { outline: 2px solid var(--pay-light); outline-offset: -2px; }
+.rpanel .why button.on::before { border-color: var(--pay-light); background: radial-gradient(circle, var(--pay-light) 0 6px, transparent 7px); }
+.rpanel .also { display: flex; align-items: center; gap: 14px; min-height: 60px; font: 600 1.05rem/1.25 var(--font-text); }
+.rpanel .also span { flex: 1; } .rpanel .also small { display: block; font-weight: 400; color: var(--sage); margin-top: 3px; }
+.rpanel .also .sw { flex: none; width: 56px; height: 32px; border-radius: 16px; background: var(--pay); position: relative; }
+.rpanel .also .sw::after { content: ""; position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+.rpanel .go { min-height: 64px; border-radius: 30px; corner-shape: squircle; background: var(--pay); color: #fff; font: 600 1.25rem/1 var(--font-text); }
+.rpanel.done { align-items: center; text-align: center; }
+/* Fable pass 10:0x UTC 12-05: the main button stays on screen however long the panel is. */
+.rpanel > .go { position: sticky; bottom: -28px; flex: none; box-shadow: 0 -14px 0 var(--felt), 0 12px 0 var(--felt); }
+.rpanel.done .big { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); }
+.rpanel.done .big .icon { width: 44px; height: 44px; }
+.rpanel.done h2 { padding: 0; justify-content: center; }
+.rpanel.done .go { align-self: stretch; }
+@media (orientation: landscape), (min-width: 700px) and (min-height: 1000px) {
+  .rpanel { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(600px, 100% - 32px); max-height: calc(100vh - 32px); border-radius: 40px; padding: 28px 32px; }
+  .rpanel::before { display: none; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .rpanel { padding: 12px 18px 22px; gap: 12px; }
+  .rpanel h2 { font-size: 1.6rem; padding-right: 56px; }
+  .rpanel .x { top: 16px; right: 14px; width: 48px; height: 48px; }
+  .rpanel .why button { min-height: 56px; font-size: 1.02rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .rpanel { width: min(760px, 100% - 24px); max-height: calc(100vh - 16px); padding: 14px 22px 18px; gap: 10px; border-radius: 30px; }
+  .rpanel h2 { font-size: 1.4rem; min-height: 44px; padding-right: 52px; }
+  .rpanel .x { top: 12px; right: 12px; width: 44px; height: 44px; }
+  .rpanel .why { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rpanel .why button { min-height: 48px; font-size: .98rem; }
+  .rpanel .go { min-height: 54px; }
+  .rpanel.done .big { width: 60px; height: 60px; }
+}
+
+/* Verified ticks (owner 16:54 UTC 12-05): earned through a check, never bought. Maker = blue seal; studio (a registered company) = lilac square (owner 17:02 UTC). Both Wada colours. */
+.vb { display: inline-grid; place-items: center; vertical-align: middle; } .vb .icon { width: .8em; height: .8em; filter: none !important; }
+.vb .vfill { fill: var(--pay-light); stroke: var(--pay-light); } .vb .vtick { stroke: var(--felt-deep, #0b2421); stroke-width: 2.6; }
+.vb.studio .vfill { fill: #b984af; stroke: #b984af; } /* Lilac, Wada */
+
+/* Gamepad (owner 19:41-19:42 UTC 12-05): the same screens on every device, made gamepad friendly. The chosen item wears
+   a thick white ring with a pale blue glow; a small strip names what the buttons do. Shown with ".pad" on a hash. */
+.padbar { display: none; }
+body.pad .padbar { display: flex; position: fixed; left: 50%; top: 86px; transform: translateX(-50%); z-index: 40; gap: 14px; align-items: center; padding: 8px 14px; border-radius: 18px; background: rgb(8 30 27 / .86); color: #fff; font: 600 .92rem/1 var(--font-text); white-space: nowrap; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.padbar span { display: inline-flex; align-items: center; gap: 6px; }
+.padbar kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: #fff; color: #0b2421; font: 700 .8rem/1 var(--font-text); corner-shape: round !important; }
+/* Gamepad buttons drawn by place (owner 19:48 UTC 12-05: pads print different letters, so we print none). Face
+   buttons: four in a diamond, the one to press filled and bigger. Shoulders: the front of a pad with that bumper
+   filled. Arrows: a cross with the arms to use filled. Menu: the small three-line button. */
+:is(.padbar, .pk-hints) :is(kbd.fb, kbd.sh, kbd.dp, kbd.mn) { width: 30px; min-width: 30px; height: 30px; padding: 0; border-radius: 0; background: transparent no-repeat center / contain; color: transparent; font-size: 0; }
+.padbar kbd.sh { width: 40px; min-width: 40px; height: 28px; }
+:is(.padbar, .pk-hints) kbd.fb.n { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226.5%22%20r%3D%225.6%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2225.5%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2216%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2216%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E"); }
+:is(.padbar, .pk-hints) kbd.fb.s { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226.5%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2225.5%22%20r%3D%225.6%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2216%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2216%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E"); }
+:is(.padbar, .pk-hints) kbd.fb.e { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226.5%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2225.5%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2216%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2216%22%20r%3D%225.6%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E"); }
+:is(.padbar, .pk-hints) kbd.fb.w { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226.5%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2225.5%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2216%22%20r%3D%225.6%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2216%22%20r%3D%224.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E"); }
+:is(.padbar, .pk-hints) kbd.sh.l { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2028%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2213%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%224%22%20width%3D%2213%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M3%2025c0-7%204-10.5%209-10.5h16c5%200%209%203.5%209%2010.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.4%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"); }
+:is(.padbar, .pk-hints) kbd.sh.r { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2028%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2213%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%224%22%20width%3D%2213%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M3%2025c0-7%204-10.5%209-10.5h16c5%200%209%203.5%209%2010.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.4%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"); }
+:is(.padbar, .pk-hints) kbd.dp { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M12%202.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.22%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M12%202.5h8V12h-8zM12%2020h8v9.5h-8z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M16%205.5l2.6%203.6h-5.2zM16%2026.5l2.6-3.6h-5.2z%22%20fill%3D%22%230b2421%22/%3E%3C/svg%3E"); }
+:is(.padbar, .pk-hints) kbd.mn { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%2224%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22/%3E%3Cpath%20d%3D%22M11%2013h10M11%2016h10M11%2019h10%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"); }
+@media (max-width: 600px) and (orientation: portrait) { .padbar kbd.fb, .padbar kbd.dp, .padbar kbd.mn { width: 26px; min-width: 26px; height: 26px; } .padbar kbd.sh { width: 34px; min-width: 34px; height: 24px; } }
+body.pad .pf { outline: 4px solid #fff !important; outline-offset: 3px; box-shadow: 0 0 0 10px rgb(167 212 228 / .45), 0 10px 30px rgb(0 0 0 / .35) !important; transform: scale(1.04); }
+@media (max-width: 600px) and (orientation: portrait) { body.pad .padbar { top: 72px; gap: 6px 10px; font-size: .8rem; padding: 7px 10px; flex-wrap: wrap; justify-content: center; white-space: normal; width: max-content; max-width: calc(100% - 24px); } .padbar kbd { min-width: 22px; height: 22px; } }
+@media (max-height: 500px) and (orientation: landscape) { body.pad .padbar { top: 64px; font-size: .82rem; padding: 6px 10px; } }
+/* Typing with a gamepad: our own keyboard, never the system one. */
+.padkeys { display: none; }
+body.keys .padkeys { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; gap: 6px; padding: 12px 12px 16px; background: #0b2421; box-shadow: 0 -10px 30px rgb(0 0 0 / .4); }
+.padkeys .r { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.padkeys button { min-height: 46px; border-radius: 12px; background: #17433d; color: #fff; font: 600 1.1rem/1 var(--font-text); }
+.padkeys button.w { grid-column: span 3; font-size: .95rem; } .padkeys button.ok { background: #2a6b62; }
+.padkeys button.on { outline: 3px solid #fff; outline-offset: 1px; background: #2a6b62; }
+@media (orientation: landscape) { body.keys .padkeys { left: 50%; right: auto; transform: translateX(-50%); width: min(760px, 100%); border-radius: 22px 22px 0 0; } }
+@media (max-height: 500px) and (orientation: landscape) { .padkeys button { min-height: 32px; font-size: .95rem; } body.keys .padkeys { gap: 4px; padding: 8px; } .padkeys .r { gap: 4px; } }
+/* In a card or sheet the hints sit inside it, as its last line; on long pages they sit at the bottom edge. */
+body.pad .padbar.inl { position: static; transform: none; align-self: center; margin: 2px auto 0; background: rgb(0 0 0 / .22); box-shadow: none; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 6px 12px; max-width: 100%; }
+body.pad .padbar.low { top: auto; bottom: 14px; }
+@media (max-width: 600px) and (orientation: portrait) { body.pad .padbar.low { top: auto; bottom: 14px; } }
+@media (max-height: 500px) and (orientation: landscape) { body.pad .padbar.low { top: auto; bottom: 8px; } body.pad .padbar.inl { margin-top: 0; } }
+
+/* Visual review of Getting in (owner 20:29 UTC): on a solid panel the gamepad ring is a plain white line that hugs
+   the chosen thing, with no glow, no shadow and no growing; hints and keys sit on raised felt, not near-black. */
+body.pad :is(.sheet, .card, #offline, .pn) .pf { transform: none !important; box-shadow: none !important; outline: 3px solid #fff !important; outline-offset: 2px; }
+body.pad .padbar.inl { background: var(--felt-raised); }
+@media (orientation: portrait) { body.keys .padkeys { box-shadow: none; } }
+@media (max-height: 500px) and (orientation: landscape) { .padkeys button { min-height: 40px; } }
+.padkeys button .icon { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }

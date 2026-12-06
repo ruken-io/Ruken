@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheets over the feed</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Everything that rises over the feed, as Instagram does it: a heavy glass sheet from the bottom on a phone or
+     tablet held upright, a card in the middle on a computer or a phone on its side. The feed stays behind,
+     dimmed. One file, one hash per sheet: #signin #signup #share #taste #consent; #offline is the feed's end. */
+  .screen { overflow: clip; }
+  .clip { position: absolute; inset: 0; }
+  .dim { position: absolute; inset: 0; background: rgb(0 0 0 / .45); }
+  .sheet { display: none; position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow: auto; padding: 14px 32px 32px; border-radius: 32px 32px 0 0; flex-direction: column; gap: 16px; }
+  .sheet::before { content: ""; align-self: center; width: 56px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .45); margin-bottom: 4px; }
+  body.signin #signin, body.signup #signup, body.share #share, body.taste #taste, body.consent #consent { display: flex; }
+  body.offline .dim, body.offline .clip { display: none; }
+  body.offline #offline { display: flex; }
+  .sheet h2 { font: 400 2rem/1.1 var(--font-display); }
+  .sheet p { font: 400 1.1rem/1.5 var(--font-text); color: #e9f2ee; }
+  .x { position: absolute; top: 18px; right: 18px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); }
+  label { display: flex; flex-direction: column; gap: 8px; font: 600 1.1rem/1 var(--font-text); }
+  .field { min-height: 60px; border-radius: 16px; padding: 0 18px; display: flex; align-items: center; gap: 12px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 400 1.2rem/1 var(--font-text); }
+  .field .cc { font-weight: 600; padding-right: 12px; border-right: 1px solid #c9d3cf; }
+  .field.empty { color: #55635f; }
+  .row2 { display: flex; flex-direction: column; gap: 12px; }
+  .three { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 10px; }
+  .main { min-height: 68px; border-radius: var(--radius-button); background: var(--glass-pay); box-shadow: var(--glass-edge); font: 600 1.35rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+  .plain { min-height: 60px; border-radius: var(--radius-button); font: 600 1.15rem/1 var(--font-text); }
+  .linkish { min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); }
+  .note { font: 400 .95rem/1.4 var(--font-text) !important; color: var(--sage) !important; }
+  .faces { display: flex; gap: 18px; overflow: hidden; padding: 4px 2px; }
+  .face { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 84px; font: 600 1rem/1.1 var(--font-text); }
+  .face span:first-child { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+  .face.on span:first-child { box-shadow: 0 0 0 4px var(--pay-light); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two .plain { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .trow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; min-height: 68px; }
+  .trow b { font: 600 1.15rem/1.2 var(--font-text); }
+  .trow small { display: block; font: 400 .95rem/1.2 var(--font-text); color: var(--sage); margin-top: 4px; }
+  .trow button { min-height: 56px; min-width: 96px; border-radius: 14px; font: 600 1.05rem/1 var(--font-text); }
+  .trow .more { background: rgb(255 255 255 / .92); color: var(--felt-deep); }
+  .trow + .trow { border-top: 1px solid rgb(255 255 255 / .1); }
+  #offline { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, 100% - 32px); padding: 36px 32px; border-radius: 30px; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  #offline h2 { font: 400 2.2rem/1.1 var(--font-display); }
+  #offline .main { width: 100%; }
+  .loaded { display: none; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, var(--felt-raised), var(--felt-deep) 70%); }
+  body.offline .loaded { display: block; }
+  .peek { position: absolute; left: 50%; transform: translateX(-50%); top: -40%; width: 70%; aspect-ratio: 9/16; border-radius: 28px; overflow: hidden; opacity: .5; }
+  .peek .clip { display: block !important; }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    .sheet { padding: 12px 18px 22px; gap: 12px; }
+    .sheet h2 { font-size: 1.6rem; }
+    .sheet p { font-size: 1rem; }
+    .x { top: 12px; right: 12px; width: 44px; height: 44px; }
+    .field { min-height: 54px; font-size: 1.05rem; }
+    .main { min-height: 60px; font-size: 1.2rem; }
+    .face { min-width: 64px; font-size: .85rem; } .face span:first-child { width: 56px; height: 56px; }
+    .trow button { min-width: 70px; min-height: 50px; font-size: .95rem; }
+    .trow b { font-size: 1rem; }
+    .three { grid-template-columns: 1.3fr 1fr 1.2fr; gap: 6px; }
+  }
+  /* Sideways phone and computer: a card in the middle, never taller than the screen. */
+  @media (orientation: landscape) {
+    .sheet { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(560px, 100% - 32px); max-height: calc(100vh - 24px); border-radius: 30px; padding: 28px 32px; }
+    .sheet::before { display: none; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .sheet { width: min(640px, 100% - 24px); padding: 16px 22px; gap: 10px; }
+    .sheet h2 { font-size: 1.4rem; }
+    .sheet p { font-size: .95rem; }
+    .field { min-height: 48px; }
+    .main { min-height: 52px; font-size: 1.1rem; }
+    .plain { min-height: 48px; }
+    .x { top: 10px; right: 10px; width: 44px; height: 44px; }
+    #signin .row2, #signup .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .trow { min-height: 52px; } .trow button { min-height: 44px; }
+    #offline { padding: 20px; gap: 10px; } #offline h2 { font-size: 1.6rem; }
+  }
+  /* Slice 3 sign-in screens (owner 19:23 UTC 12-05: draw what's missing page by page). */
+  body:is(.code, .name, .about, .parent, .parentsent, .forgot, .newpw, .nocountry, .young, .lang) #signin { display: none; }
+  body.code #code, body.name #name, body.about #about, body.parent #parent, body.parentsent #parentsent, body.forgot #forgot, body.newpw #newpw, body.nocountry #nocountry, body.young #young, body.lang #lang { display: flex; }
+  .sheet h2 { padding-right: 56px; } #name h2, #about h2, #parent h2 { padding-right: 0; } 
+  .boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .boxes span { aspect-ratio: 1; max-height: 64px; border-radius: 14px; background: rgb(255 255 255 / .94); color: var(--felt-deep); display: grid; place-items: center; font: 600 1.6rem/1 var(--font-text); }
+  .boxes span.cur { box-shadow: 0 0 0 3px var(--pay-light); }
+  .bad { display: none; color: #ffb4a8; font: 600 1rem/1.3 var(--font-text); }
+  body.wrong .bad { display: block; } body.wrong .boxes span { box-shadow: 0 0 0 3px #ff8a78; }
+  .ln { position: absolute; top: 18px; left: 18px; min-height: 44px; padding: 0 14px; border-radius: 22px; display: flex; align-items: center; gap: 8px; background: rgb(255 255 255 / .12); font: 600 .95rem/1 var(--font-text); }
+  #signin h2, #signup h2, #consent h2 { margin-top: 44px; }
+  .ro { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 18px; border-radius: 16px; background: rgb(255 255 255 / .1); font: 400 1.05rem/1.2 var(--font-text); }
+  .ro b { font-weight: 600; }
+  .big { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: #1f6b4f; align-self: center; } .big .icon { width: 38px; height: 38px; }
+  .center { text-align: center; }
+  .langs { display: flex; flex-direction: column; } .langs button { min-height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; border-top: 1px solid rgb(255 255 255 / .1); font: 600 1.1rem/1 var(--font-text); }
+  .langs button small { font: 400 .95rem/1 var(--font-text); color: var(--sage); margin-left: 10px; } .langs .on { color: var(--pay-light); }
+  @media (max-height: 500px) and (orientation: landscape) {
+    #signin h2, #signup h2, #consent h2 { margin-top: 38px; } .ln { top: 10px; left: 10px; min-height: 36px; }
+    .boxes span { max-height: 48px; font-size: 1.3rem; } .big { width: 48px; height: 48px; } .big .icon { width: 28px; height: 28px; }
+    #about .row2, #newpw .row2, #parent .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .langs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .langs button { min-height: 44px; }
+  }
+  /* The second place field follows the country (owner 19:44 UTC 12-05): State, Province, Region and so on, and none
+     where a country has none. #about (United States) #about.ca (Canada) #about.sg (Singapore) */
+  #about .ca, #about .sg { display: none; } body.ca #about .us, body.sg #about .us { display: none; }
+  body.ca #about .ca { display: inline; } body.sg #about .sg { display: inline; } body.sg #about .st2 { display: none; }
+  /* Country, state and birthday are our own drop-down lists (owner 19:45 UTC 12-05), never the system's. #about.pick */
+  .field.dd { justify-content: space-between; } .field.dd .icon { width: 20px; height: 20px; color: #4d5f5a; flex: none; }
+  .ddlist .srch { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 12px; background: #eef2f0; color: #55635f; font: 400 1rem/1 var(--font-text); margin-bottom: 4px; }
+  .ddlist button { min-height: 46px; padding: 0 12px; border-radius: 10px; text-align: left; font: 400 1.05rem/1 var(--font-text); display: flex; justify-content: space-between; align-items: center; color: var(--felt-deep); }
+  .ddlist button.on { background: #dcebf1; font-weight: 600; } .ddlist .icon { width: 18px; height: 18px; }
+  .st2 .field.dd { position: relative; } 
+  /* Getting in, every state (owner 19:57 UTC 12-05 audit). Hash parts: blank sending noconn badphone nophone wrongpw
+     locked typing btn | taken short nobday yrpick ccpick | wrong resent checking old many | badaddr picked saving
+     failed | pick pickc typed nomatch adult | own again | saidyes gone nope told | find nolang es | trying still */
+  body:is(.keep, .needcookies, .parentask, .parentdone) #signin { display: none; }
+  body.keep #keep, body.needcookies #needcookies, body.parentask #parentask, body.parentdone #parentdone { display: flex; }
+  .field { position: relative; } .sheet:focus, .sheet:focus-visible { outline: none; }
+  .field .cc { display: inline-flex; align-items: center; gap: 4px; } .field .cc .icon { width: 16px; height: 16px; color: #4d5f5a; }
+  .addr .cc .icon { display: none; }
+  /* Values a field can show. */
+  .v-blank, .v-bad, .v-short, .v-own, .v-picked, .v-typed, .v-adult, .v-gone, .v-change, .v-told, .v-no, .said, .t-busy, .t-again, .l-es { display: none; }
+  #newpw .pw .v-blank { display: inline; } #newpw .pw, #signup .pw { color: #55635f; }
+  body.blank .v-full { display: none; } body.blank .v-blank { display: inline; } body.blank .field { color: #55635f; }
+  body.badphone .ph .v-full { display: none; } body.badphone .ph .v-bad { display: inline; }
+  body.own .ph .v-full { display: none; } body.own .ph .v-own { display: inline; }
+  body.short .pw :is(.v-full, .v-blank, .v-ph) { display: none !important; } body.short .pw .v-short { display: inline; } body.short .pw { color: var(--felt-deep) !important; }
+  body.typed #newpw .pw .v-blank { display: none; } body.typed #newpw .pw .v-typed { display: inline; } body.typed #newpw .pw { color: var(--felt-deep); }
+  body.badaddr .addr .v-full, body.picked .addr .v-full { display: none; } body.badaddr .addr .v-bad { display: inline; }
+  body.picked .addr .v-picked { display: inline-flex; align-items: center; gap: 8px; } .okc { width: 18px; height: 18px; color: #1f8a5b; }
+  body.adult .v-teen { display: none; } body.adult .v-adult { display: inline; }
+  /* Error and success lines: pink for wrong, green for done, always under the thing they are about. */
+  .ferr { display: none; color: #ffb4a8; font: 600 .98rem/1.35 var(--font-text); }
+  .sheet p.sbad, .solidcard p.sbad { display: none; color: #ffb4a8 !important; font: 600 1rem/1.35 var(--font-text); }
+  .sheet p.good { display: none; color: #9fe3b0 !important; font: 600 1rem/1.35 var(--font-text); }
+  body.nophone .e-nophone, body.badphone .e-badphone, body.wrongpw .e-wrongpw, body.taken .e-taken, body.short .e-short, body.nobday .e-nobday, body.badaddr .e-badaddr, body.own .e-own { display: block; }
+  body.locked .e-locked, body.noconn .nc, body.wrong .e-wrong, body.old .e-old, body.many .e-many, body.failed .e-failed, body.still .e-still, body.resent .good, body.again #parentsent .good { display: block; }
+  body:is(.nophone, .badphone, .own) .ph, body.wrongpw #signin .pw, body.taken #signup .ph, body.taken #name .addr, body.badaddr .addr, body.short .pw, body.nobday .bd .field, body:is(.wrong, .old) .b6 span { box-shadow: 0 0 0 3px #ff8a78; }
+  body.picked .addr { box-shadow: 0 0 0 3px #7cdc8c; }
+  /* Waiting: the main button says what is happening, and nothing can be tapped twice. */
+  body:is(.sending, .checking, .saving, .trying) .t-go { display: none; } body:is(.sending, .checking, .saving, .trying) .t-busy { display: inline-flex; align-items: center; justify-content: center; }
+  body:is(.sending, .checking, .saving, .trying) .main { opacity: .75; } body:is(.sending, .checking, .saving) .sheet .field { opacity: .6; }
+  .spin { width: 20px; height: 20px; margin-right: 12px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; display: inline-block; corner-shape: round !important; }
+  body.blank .sheet .main { opacity: .5; }
+  /* Buttons that change with the state. */
+  .s-locked, .s-taken, .s-resent, .s-nophone { display: none !important; }
+  body.locked .s-locked, body.taken #signup .s-taken, body.resent .s-resent, body.nophone #forgot .s-nophone { display: flex !important; justify-content: center; align-items: center; }
+  body.locked #signin .s-normal, body.taken #signup .s-normal, body.resent .s-normal, body.nophone #forgot .s-normal { display: none !important; }
+  body.locked .fgt { display: none !important; } body.nobday .bd .v-full { display: none; } body.nobday .bd .v-blank { display: inline; } body.nobday .bd .field { color: #55635f; }
+  body:is(.taken, .short, .badphone, .nobday, .noconn) #signup .note { display: none; } body.locked #signin .field { opacity: .5; } .s-resent { opacity: .55; }
+  body.many #code .main { opacity: .5; }
+  .lower { display: flex; flex-direction: column; gap: 12px; } .lower > * { width: 100%; }
+  .swap { margin-top: -6px; }
+  /* The code: six boxes in a tight row. */
+  .boxes { grid-template-columns: repeat(6, minmax(0, 64px)); justify-content: center; gap: 10px; }
+  #code .b6, #code .b0, #newpw .b0 { display: none; }
+  body:is(.wrong, .checking, .old, .many) #code .b4 { display: none; } body:is(.wrong, .checking, .old, .many) #code .b6 { display: grid; }
+  body.resent #code .b4, body.resent #newpw .b6 { display: none; } body.resent #code .b0, body.resent #newpw .b0 { display: grid; }
+  /* Member address picks. */
+  .chips { display: none; flex-wrap: wrap; gap: 8px; } body.taken .chips { display: flex; }
+  .chips button { min-height: 48px; padding: 0 18px; border-radius: 24px; background: rgb(255 255 255 / .92); color: var(--felt-deep); font: 600 1.05rem/1 var(--font-text); }
+  .keeps { display: flex; flex-direction: column; } .keeps div { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid rgb(255 255 255 / .12); }
+  .keeps b { font: 600 1.1rem/1.2 var(--font-text); } .keeps span { font: 400 1rem/1.35 var(--font-text); color: #dbe7e2; }
+  body.again .t-first { display: none; } body.again .t-again { display: inline; }
+  /* Our own drop-down lists: up from the field on a tall screen, down on a wide one, never cut by the sheet. */
+  body:is(.pick, .pickc, .yrpick, .ccpick) .sheet { overflow: visible; }
+  .ddlist { display: none !important; flex-direction: column; position: absolute; left: 0; right: 0; top: auto; bottom: calc(100% + 6px); z-index: 5; max-height: 250px; overflow: auto; border-radius: 16px; background: #fff; color: var(--felt-deep); box-shadow: 0 16px 40px rgb(0 0 0 / .45); padding: 6px; }
+  .dl-cc { top: calc(100% + 6px); bottom: auto; right: auto; width: min(320px, 82vw); }
+  .dl-yr { left: auto; right: 0; width: 200px; }
+  body.pick:not(.ca) .dl-us, body.pick.ca .dl-ca, body.pickc .dl-country, body.yrpick .dl-yr, body.ccpick .dl-cc { display: flex !important; }
+  body.pick .st2 .field.dd, body.pickc .cf, body.yrpick .yr, body.ccpick #signup .ph { box-shadow: 0 0 0 3px var(--pay-light); }
+  .ddlist button small { margin-left: auto; margin-right: 8px; color: #55635f; font: 400 .9rem/1 var(--font-text); } .ddlist .shut { color: #55635f; }
+  .q1, .q2, .nofind { display: none; } body:is(.typed, .find) .q0, body:is(.nomatch, .nolang) .q0 { display: none; }
+  body:is(.typed, .find) .q1, body:is(.nomatch, .nolang) .q2 { display: inline; color: var(--felt-deep); }
+  body.typed .dl-us .nt, body.nomatch .dl-us button { display: none; } body.nomatch .dl-us .nofind { display: block; }
+  .nofind { padding: 14px 12px; color: #55635f; font: 400 1rem/1.35 var(--font-text); }
+  body.sg #about .place { grid-template-columns: 1fr !important; }
+  /* Parent's own screens: a card in the middle, on Ruken's felt, with the language button. */
+  .sheet.mid { top: 50%; left: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); width: min(560px, 100% - 24px); max-height: calc(100vh - 24px); border-radius: 30px; }
+  .sheet.mid::before { display: none; } .sheet.mid .ln { left: auto; right: 18px; } #parentask .from { margin-top: 44px; }
+  .from { font: 400 .95rem/1 var(--font-text); color: var(--sage); } #parentask h2, #parentdone h2 { padding-right: 0; }
+  body.parentask .clip, body.parentdone .clip { display: none; } body.parentask .dim, body.parentdone .dim { background: radial-gradient(ellipse at 50% 30%, var(--felt-raised), var(--felt-deep) 70%); }
+  .said { font: 600 1.05rem/1.3 var(--font-text) !important; color: #9fe3b0 !important; }
+  body.gone .v-ask, body.gone .v-choose, body.gone .said { display: none !important; } body.gone .v-gone { display: inline; } body.gone p.v-gone { display: block; }
+  body.saidyes .v-choose { display: none; } body.saidyes .said { display: block; } body.saidyes .v-change { display: flex; justify-content: center; align-items: center; }
+  body.nope .v-yes { display: none; } body.nope .v-no { display: inline; }
+  body.told #nocountry .v-ask { display: none; } body.told #nocountry .v-told { display: inline; } body.told #nocountry .big.v-told { display: grid; }
+  /* Language. */
+  #lg { display: flex; align-items: center; gap: 10px; } #lg .icon { width: 26px; height: 26px; }
+  .srchf { color: #55635f; } .langs { max-height: 44vh; overflow: auto; padding-right: 8px; }
+  .langs .es .icon { display: none; } body.es .langs .en { color: inherit; } body.es .langs .en .icon { display: none; } body.es .langs .es { color: var(--pay-light); } body.es .langs .es .icon { display: inline-block; }
+  .langs .en { color: var(--pay-light); }
+  body.es .l-en { display: none; } body.es .l-es { display: inline; }
+  body.find .langs button:not(.pt) { display: none; } body.nolang .langs button { display: none; } body.nolang .langs .nofind { display: block; }
+  /* No connection: a solid card, not glass (owner 07:16 UTC). */
+  #offline.solidcard { background: var(--felt); box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
+  @media (orientation: landscape) { .peek { aspect-ratio: 16 / 9; width: 56%; top: -30%; } }
+  /* Typing on a phone: the phone's own keyboard takes the bottom, the sheet shows the field and the button. */
+  .osk { display: none; }
+  @media (orientation: portrait) and (max-width: 900px) {
+    body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); }
+    body.typing .sheet { bottom: 38vh; } body.typing #signin :is(.hd, .ln, h2, .lower, .padbar, .x) { display: none; }
+  }
+  body.typing #signin .ph { box-shadow: 0 0 0 3px var(--pay-light); }
+  /* Sideways phone (owner 20:39 UTC): the keyboard takes the bottom half; the card keeps the two fields and the button. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 52vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); }
+    body.typing #signin { top: 8px; transform: translateX(-50%); max-height: calc(48vh - 16px); gap: 8px; padding: 12px 22px; }
+    body.typing #signin :is(.hd, .ln, h2, .lower, .padbar, .x) { display: none; }
+  }
+  /* Gamepad: the ring sits on what is chosen; hints are drawn by place. */
+  body.pad .sheet :is(.field, .boxes).pf { transform: none; box-shadow: none !important; outline: 4px solid #fff !important; outline-offset: 3px; }
+  .h-btn { display: none !important; } body.btn .h-fld { display: none !important; } body.btn .h-btn { display: inline-flex !important; }
+  body.pad.btn #signin .pf { outline: none !important; } body.pad.btn #signin .pfb, body.pad.pwd #signin .pw { outline: 4px solid #fff !important; outline-offset: 3px; }
+  body.pad.pwd #signin .ph { outline: none !important; }
+  .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; color: #fff; font: 600 .9rem/1 var(--font-text); padding-bottom: 4px; }
+  .pk-hints span { display: inline-flex; align-items: center; gap: 6px; }
+  .pk-hints kbd { width: 26px; height: 26px; background: transparent no-repeat center / contain; }
+  .pk-abc { display: none; } body.abc .pk-num { display: none; } body.abc .pk-abc { display: flex; flex-direction: column; gap: 6px; }
+  .pk-num { display: flex; flex-direction: column; gap: 6px; }
+  .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  body.keys .sheet :is(.lower, .padbar, .note, .swap) { display: none !important; }
+  @media (orientation: portrait) { body.keys .sheet { bottom: 168px; max-height: calc(100vh - 180px); } body.keys.abc .sheet { bottom: 262px; max-height: calc(100vh - 274px); } }
+  @media (orientation: landscape) { body.keys .sheet { top: 12px; transform: translateX(-50%); } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ln { min-height: 44px !important; } #signin h2, #signup h2, #consent h2 { margin-top: 46px !important; }
+    .lower { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
+    #name .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    body:is(.taken, .short, .badphone, .nobday, .noconn) #signup .note { display: none; }
+    .ddlist { top: calc(100% + 6px); bottom: auto; max-height: 160px; } .dl-yr { top: auto; bottom: calc(100% + 6px); }
+    .keeps div { padding: 6px 0; } #lang h2 { margin-bottom: 6px; } .langs { max-height: 50vh; }
+    .keeps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .keeps span { font-size: .95rem; }
+    .swap { position: absolute; top: 10px; right: 66px; margin: 0; min-height: 44px; }
+    .dl-yr { top: auto !important; bottom: calc(100% + 6px) !important; max-height: 190px; }
+    body.parent #parent { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; } #parent > * { grid-column: 1 / -1; } #parent > .main { grid-column: 1; } #parent > .linkish { grid-column: 2; }
+    .boxes span { max-height: 46px; }
+    body.keys .sheet { top: 8px; max-height: calc(100vh - 220px); }
+  }
+  @media (max-width: 600px) and (orientation: portrait) { .keeps div { padding: 7px 0; } .keeps span { font-size: .95rem; } }
+  /* Visual review fixes (owner 20:29 UTC, 14 Fable batches). */
+  .sheet h2, .card h1, .sheet p.center { text-wrap: balance; } .sheet p, .sheet .note, .ferr, .keeps span { text-wrap: pretty; }
+  .ferr { font-size: 1rem; } .sheet p.sbad { margin-top: -6px; } .said { font: 600 1rem/1.35 var(--font-text) !important; }
+  .sheet .ln, .sheet .x { background: var(--felt-raised); }
+  @media (min-width: 601px), (orientation: landscape) { .sheet .ln { left: 32px; top: 22px; } #signin h2, #signup h2, #consent h2 { margin-top: 60px; } }
+  .field .cc { align-self: stretch; min-width: 64px; margin-left: -18px; padding-left: 18px; }
+  .addr .cc { min-width: 0; }
+  /* A main button that can't be used yet, or is busy: a darker blue with clear words, never see-through. */
+  body.blank .sheet .main, body.many :is(#code, #forgot) .main, body.newpw:not(.typed):not(.short) #newpw .m-go { opacity: 1 !important; background: #0b4a72 !important; color: rgb(255 255 255 / .82); }
+  body:is(.sending, .checking, .saving, .trying) .main { opacity: 1 !important; background: #045e95 !important; }
+  body:is(.sending, .checking, .saving) .sheet .two .plain, body.many #code .s-normal { opacity: .55; }
+  .main .t-busy, .main .t-go { line-height: 1; } .main:has(.t-busy) { display: flex; align-items: center; justify-content: center; }
+  /* Pairs of buttons: same corners, words that fit. */
+  .two > .main, .two > .plain { border-radius: 30px !important; } .two .plain { line-height: 1.2; text-wrap: balance; }
+  @media (max-width: 400px) { .two .plain { font-size: 1rem; padding: 0 6px; } #parentask .two { grid-template-columns: 1fr; } }
+  /* The code's six boxes stay a tight row; rings have room. */
+  .s-old { display: none !important; } body.old .s-old { display: flex !important; justify-content: center; align-items: center; } body.old .m-go, body.old .two .s-normal { display: none; }
+  body.noconn #code .b4 { display: none; } body.noconn #code .b6 { display: grid; }
+  @media (max-width: 400px) { .boxes { padding: 0 3px; } }
+  /* Sign up: a filled-in form has a password; one sign-in prompt when taken. */
+  .v-pw { display: none; } body:is(.signup):not(.blank):not(.short) #signup .pw .v-ph { display: none; } body:is(.signup):not(.blank):not(.short) #signup .pw .v-pw { display: inline; } body.signup:not(.blank) #signup .pw { color: var(--felt-deep); }
+  body.taken #signup .swap { display: none; }
+  .three { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); } .three .field { min-width: 0; padding: 0 12px; }
+  body.failed #parent .ph { box-shadow: 0 0 0 3px #ff8a78; }
+  /* Lists: no shadow on the solid card, a clear gap, our own scrollbar showing, the picked row in view. */
+  .ddlist { box-shadow: none !important; border: 1px solid #c9d3cf; top: calc(100% + 10px) !important; bottom: auto !important; max-height: 232px; overflow-y: scroll !important; }
+  .ddlist::-webkit-scrollbar-thumb { background: #9fb3ab; } .ddlist .srch { color: #55635f; } .ddlist button small { color: #55635f; }
+  @media (max-width: 600px) and (orientation: portrait) { .ddlist { max-height: 200px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .ddlist { max-height: 150px; } .dl-yr { top: auto !important; bottom: calc(100% + 10px) !important; } }
+  .ro { min-height: 60px; border-radius: 18px; } @media (max-width: 600px) and (orientation: portrait) { .ro { min-height: 54px; } } @media (max-height: 500px) and (orientation: landscape) { .ro { min-height: 48px; } }
+  /* Language list: names in a column, the tick after, a half row showing that it scrolls. */
+  .langs button { padding: 0; gap: 12px; } .langs button small { margin-left: auto; } .langs { padding-right: 0; max-height: calc(56px * 5.5); }
+  @media (min-height: 1000px) { .langs { max-height: calc(56px * 8.5); } }
+  .langs .nofind { color: var(--sage); } body.find .langs { grid-template-columns: 1fr !important; }
+  body.pad .langs .pf { outline-offset: -4px !important; border-radius: 14px; padding: 0 12px; }
+  /* Searching languages on a phone: the phone's keyboard comes up. */
+  @media (orientation: portrait) and (max-width: 900px) { body:is(.find, .nolang) .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } body:is(.find, .nolang) #lang { bottom: 38vh; } }
+  /* Gamepad keyboard: the card sits right above it; only keys that do something here. */
+  body.code .pk-num .cc2 { display: none; } body.code .pk-num .w { grid-column: span 5; } body.code .pk-num .ok { grid-column: span 5 !important; }
+  @media (orientation: portrait) { body.keys .sheet { bottom: 156px; } body.keys.abc .sheet { bottom: 250px; } }
+  @media (orientation: landscape) { body.keys .sheet { top: auto !important; bottom: 196px; transform: translateX(-50%); max-height: calc(100vh - 210px); } body.keys.abc .sheet { bottom: 252px; max-height: calc(100vh - 266px); } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.keys .sheet { bottom: 188px; max-height: calc(100vh - 196px); padding: 10px 20px; gap: 8px; } body.keys.abc .sheet { bottom: 222px; max-height: calc(100vh - 230px); }
+    body.keys .sheet :is(h2, p, .ln, .x, .two, .chips, .note) { display: none !important; }
+    body.keys .sheet label:not(:has(.pf)) { display: none; } body.keys.pwd #signin label:not(:has(.pw)) { display: none; } body.keys.pwd #signin label:has(.pw) { display: flex !important; }
+    body.keys #signin .row2, body.keys #name .row2 { grid-template-columns: 1fr !important; }
+    .boxes { grid-template-columns: repeat(6, 46px); } .keeps div:nth-child(-n+2) { border-top: 0; }
+    .plain { font-size: 1rem; } body.locked .lower > .plain { grid-column: 1 / -1; }
+    .sheet { gap: 8px; } label { gap: 6px; }
+    body:is(.failed, .saidyes) #parentask .note { display: none; }
+  }
+  /* Parent's page: rounded all round, on Ruken's felt, the language button clear of the words. */
+  .sheet.mid { border-radius: 30px !important; } #parentask .from { margin-top: 52px; }
+  body.parentask .dim, body.parentdone .dim { background: radial-gradient(120% 80% at 50% 40%, var(--felt-raised) 0%, var(--felt) 55%, var(--felt-deep) 100%) !important; }
+  body.told #nocountry .big { align-self: flex-start; } .v-told.main { display: none; } body.told #nocountry .v-told.main { display: flex; justify-content: center; align-items: center; }
+  /* No connection: a solid card like the rest, a small clip above it with room between. */
+  #offline h2 { font: 400 2rem/1.1 var(--font-display); } #offline { top: 64%; }
+  .peek { top: 6%; height: 34%; width: auto; aspect-ratio: 9 / 16; opacity: .45; }
+  @media (orientation: landscape) { .peek { aspect-ratio: 16 / 9; height: 32%; top: 5%; } #offline { top: 66%; } }
+  @media (max-width: 600px) and (orientation: portrait) { #offline h2 { font-size: 1.6rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .peek { display: none; } #offline { top: 50%; } #offline h2 { font-size: 1.4rem; } }
+  /* Phone typing: the language chip and title step aside so the main button is never cut by the keyboard. */
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .sheet :is(.ln, .x) { display: none !important; } body.keys .sheet h2 { margin-top: 0 !important; } body.keys .sheet :is(h1, h2, h3, .two, p:not(.sbad)) { display: none !important; }
+    body.keys .sheet { bottom: 206px !important; max-height: calc(100vh - 214px) !important; } body.keys.abc .sheet { bottom: 310px !important; max-height: calc(100vh - 318px) !important; } }
+  /* Every card: a top row, the content, a bottom row (owner 21:15-21:17 UTC 12-05).
+     Top row: back or a tick on the left, the title, close on the right. The language button sits right,
+     or left on its own line above the title when a close button is on the right (owner 21:11 UTC). */
+  .sheet .hd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "l t r"; align-items: center; column-gap: 0; row-gap: 8px; }
+  .sheet .hd > * { position: static !important; margin: 0 !important; transform: none !important; }
+  .sheet .hd h2, .sheet .hd .from { grid-area: t; padding: 0 !important; }
+  .sheet .hd .x, .sheet .hd .ln { grid-area: r; justify-self: end; margin-left: 12px !important; }
+  .sheet .hd .x[aria-label^="Back"], .sheet .hd .big { grid-area: l; justify-self: start; margin: 0 12px 0 0 !important; }
+  .sheet .hd:has(> .x:not([aria-label^="Back"])) .ln { grid-area: l; justify-self: start; margin: 0 !important; }
+  .sheet .hd:has(> .ln):has(> .x:not([aria-label^="Back"])) { grid-template-areas: "l . r" "t t t"; }
+  .sheet .hd .big { width: 52px; height: 52px; }
+  :is(#signin, #signup, #consent, #parentask, #parentdone) .hd > * { margin-top: 0 !important; }
+  @media (min-width: 601px), (orientation: landscape) {
+    .sheet .hd:has(> .ln):has(> .x:not([aria-label^="Back"])) { grid-template-areas: "l t r"; }
+    .sheet .hd:has(> .x:not([aria-label^="Back"])) .ln { margin-right: 12px !important; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) { .sheet .hd .big { width: 44px; height: 44px; } #signup .swap { position: static !important; align-self: center; } }
+  /* Full pages (the parent's link, no connection) use the app's own felt page, like Inbox and You (owner 21:34 UTC 12-05). */
+  body:is(.parentask, .parentdone) .dim { background: var(--felt) !important; }
+  #parentask, #parentdone { background: transparent !important; box-shadow: none !important; }
+  .loaded { background: var(--felt) !important; }
+  #offline.solidcard { background: var(--felt-raised) !important; box-shadow: none !important; }
+  /* Consistency pass (owner 21:47 UTC 12-05): how a thing is done on one card is how it is done on every card. */
+  /* Top row: as tall as its buttons, buttons at the top when the title takes two lines, one tick shape. */
+  .sheet { --row: 52px; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .sheet { --row: 44px; } }
+  .sheet .hd { min-height: var(--row); align-items: start; }
+  .sheet .hd :is(h2, .from) { align-self: center; }
+  .sheet .hd .x, .sheet .hd .big { width: var(--row) !important; height: var(--row) !important; }
+  .sheet .hd .big { border-radius: 50%; } .sheet .hd .big .icon { width: 60%; height: 60%; }
+  @media (min-width: 601px) and (min-height: 501px) { .sheet .ln { min-height: 52px !important; border-radius: 26px; } }
+  /* Second buttons: the main button's corners, alone or in a pair; a lone one fills the row. */
+  .sheet .plain { border-radius: 30px !important; }
+  .sheet > *, #offline > * { flex-shrink: 0; }
+  body.old .two { grid-template-columns: 1fr; }
+  /* Busy: fields, code boxes, second buttons and links all fade the same; a button that can't be used yet is solid. */
+  body:is(.sending, .checking, .saving, .trying) .sheet :is(.field, .boxes span), body.locked #signin .field { opacity: .6; }
+  body:is(.sending, .checking, .saving, .trying) .sheet :is(.plain, .linkish) { opacity: .55; }
+  .s-resent, body.many #code .s-normal { opacity: 1 !important; background: #0a3d36 !important; color: rgb(255 255 255 / .82); }
+  /* Gamepad ring: one ring, 3px and 2px out, rounded and hugging what it is on. */
+  body.pad.btn #signin .pfb, body.pad.pwd #signin .pw { outline: 3px solid #fff !important; outline-offset: 2px; }
+  body.pad .sheet .boxes.pf { outline: 3px solid #fff !important; outline-offset: 4px; border-radius: 18px; width: fit-content; max-width: 100%; }
+  @media (min-width: 601px), (orientation: landscape) { .boxes { justify-content: start; } }
+  /* Lines under things: one gap for a field's own line, a card's line and a green line. */
+  .sheet p:is(.sbad, .good), .sheet .said, #offline p.sbad { margin-top: -4px; }
+  @media (min-width: 601px) and (min-height: 501px) { .sheet p:is(.sbad, .good), .sheet .said, #offline p.sbad { margin-top: -8px; } }
+  .sheet > .row2 { row-gap: inherit; }
+  .swap { margin-top: 0; }
+  /* Pink rings sit outside every field. */
+  body.nobday .bd .field { box-shadow: 0 0 0 3px #ff8a78 !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .three { gap: 10px; } }
+  /* Our own lists: one icon size, the year list opens up, a list keeps its height while you type. */
+  .ddlist :is(.icon, svg) { width: 18px !important; height: 18px !important; flex: none; }
+  .dl-yr { top: auto !important; bottom: calc(100% + 10px) !important; }
+  body:is(.pick, .pickc) .ddlist { height: 232px; }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.pick, .pickc) .ddlist { height: 200px; } }
+  @media (max-height: 500px) and (orientation: landscape) { body:is(.pick, .pickc) .ddlist { height: 150px; } }
+  body.picked .addr .v-picked { flex: 1; justify-content: space-between; }
+  /* Language list: nothing found on the column, the picked row's tick in its own slot, the ring outside the words. */
+  .langs .nofind { padding: 14px 0; } body:is(.find, .nolang) .langs { grid-template-columns: 1fr !important; }
+  .langs button { position: relative; padding-right: 34px; } .langs button > .icon { position: absolute; right: 4px; top: 50%; translate: 0 -50%; }
+  .langs { padding: 6px; margin: -6px; } body.pad .langs .pf { padding: 0 34px 0 0 !important; outline-offset: 2px !important; border-radius: 10px; }
+  /* Cards in the middle (No connection, the parent's pages, a phone on its side): one width, one corner, one padding. */
+  #offline { border-radius: 44px; padding: 28px 32px; gap: 16px; text-align: left; align-items: stretch; width: min(560px, 100% - 32px); }
+  #offline p { font: 400 1.1rem/1.5 var(--font-text); color: #e9f2ee; } #offline h2 { font: 400 2rem/1.1 var(--font-display); }
+  body.pad #offline .padbar.inl { background: var(--felt); }
+  @media (max-width: 600px) and (orientation: portrait) { #offline { padding: 22px 18px; gap: 12px; } #offline p { font-size: 1rem; } #offline h2 { font-size: 1.6rem; }
+    .sheet.mid { width: 100%; top: 0; transform: translateX(-50%); max-height: 100vh; } }
+  @media (max-height: 500px) and (orientation: landscape) { #offline, .sheet.mid { width: min(640px, 100% - 24px); } #offline { padding: 16px 22px; gap: 10px; } #offline p { font-size: .95rem; } #offline h2 { font-size: 1.4rem; } }
+  @media (min-width: 601px) and (orientation: portrait) { .sheet.mid { top: 24px; transform: translateX(-50%); } }
+  @media (orientation: landscape) { .sheet.mid { top: 48px; transform: translateX(-50%); max-height: calc(100vh - 60px); } }
+  @media (max-height: 500px) and (orientation: landscape) { .sheet.mid { top: 12px; max-height: calc(100vh - 24px); } }
+  /* A tablet held upright: a card in the middle, like the Feed's panels. */
+  @media (orientation: portrait) and (min-width: 700px) and (min-height: 1000px) {
+    .sheet:not(.mid) { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(600px, 100% - 64px); max-height: calc(100vh - 48px); border-radius: 44px !important; padding: 28px 32px; }
+    .sheet:not(.mid)::before { display: none; }
+    body:is(.typing, .find, .nolang) .sheet:not(.mid) { top: auto; bottom: calc(38vh + 16px); transform: translateX(-50%); max-height: calc(62vh - 32px); }
+  }
+  /* The gamepad keyboard: the card sits 8px above it at every size; its hints wear the same pill as a card's. */
+  body.keys .sheet { top: auto !important; bottom: calc(var(--kb, 200px) + 8px) !important; max-height: calc(100vh - var(--kb, 200px) - 16px) !important; }
+  @media (orientation: landscape), (orientation: portrait) and (min-width: 700px) and (min-height: 1000px) { body.keys .sheet { transform: translateX(-50%) !important; } }
+  body.keys .sheet :is(.hd, .two) { display: none !important; }
+  .pk-hints { width: max-content; max-width: 100%; margin: 0 auto 4px; padding: 6px 10px; border-radius: 18px; background: var(--felt-raised); font-size: .82rem; gap: 6px 12px; }
+  /* Sideways phone: cards that were taller than the screen put the main button beside the next thing. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    #signup, #newpw, #keep { display: grid !important; column-gap: 10px; align-content: start; }
+    body:not(.signup) #signup, body:not(.newpw) #newpw, body:not(.keep) #keep { display: none !important; }
+    #signup, #keep { grid-template-columns: 1fr 1fr; } #newpw { grid-template-columns: 2fr 1fr 1fr; }
+    :is(#signup, #newpw, #keep) > * { grid-column: 1 / -1; } :is(#signup, #newpw, #keep) > .main { grid-column: 1; }
+    #signup > .swap { grid-column: 2; position: static !important; min-height: 48px; } #keep > .linkish { grid-column: 2; }
+    #newpw .two { display: contents; }
+    body.nocountry:not(.told) #nocountry { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; } #nocountry > * { grid-column: 1 / -1; }
+    #nocountry > .main.v-ask { grid-column: 1; } #nocountry > .plain { grid-column: 2; }
+    #name .chips { justify-content: flex-end; }
+  }
+</style>
+</head>
+<body class="signin">
+<main class="screen" data-state="ready">
+  <div class="clip tall" data-scene="moss"></div>
+  <div class="clip wide" data-scene="mossWide"></div>
+  <div class="dim"></div>
+  <div class="loaded"><div class="peek"><div class="clip" data-scene="tavern"></div></div></div>
+
+  <!-- Getting in, made complete after the 6-part audit (owner 19:57 UTC 12-05). Every sheet has its states as hash
+       parts: blank, sending, noconn, and its own wrong inputs. A phone field's +1 opens the country code list. -->
+  <section id="signin" class="sheet glass-heavy" role="dialog" aria-labelledby="si">
+    <div class="hd"><h2 id="si">Sign in to play</h2><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="row2">
+      <label>Phone number<span class="field pf ph"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span><span class="v-bad">(555) 201</span></span>
+        <span class="ferr e-nophone">No account uses this number yet. Check it, or make an account below.</span><span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span></label>
+      <label>Password<span class="field pw"><span class="v-full">••••••••••</span><span class="v-blank">Your password</span></span>
+        <span class="ferr e-wrongpw">That password doesn't match. Try again, or use Forgot your password.</span></label>
+    </div>
+    <p class="sbad e-locked">Too many wrong tries. To keep your account safe, we'll text you a code and you pick a new password.</p>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid s-normal pfb"><span class="t-go">Sign in and play</span><span class="t-busy"><span class="spin"></span>Signing in</span></button>
+    <button class="main solid s-locked" onclick="location.hash='newpw'">Text me the code</button>
+    <div class="lower"><button class="plain glass" onclick="location.hash='signup'">New here? Make an account</button>
+    <button class="linkish fgt" onclick="location.hash='forgot'">Forgot your password?</button></div>
+    <div class="padbar inl" aria-hidden="true"><span class="h-fld"><kbd class="fb s" title="Bottom button"></kbd>Type</span><span class="h-btn"><kbd class="fb s" title="Bottom button"></kbd>Choose</span><span><kbd class="fb e" title="Right button"></kbd>Close</span><span><kbd class="dp" title="Stick or arrows"></kbd>Move</span></div>
+  </section>
+
+  <section id="signup" class="sheet glass-heavy" role="dialog" aria-labelledby="su">
+    <div class="hd"><h2 id="su">Make an account</h2><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="row2">
+      <label>Phone number<span class="field ph pf"><span class="cc">+1<i data-icon="down"></i>
+          <span class="ddlist dl-cc" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button class="on">United States<small>+1</small><i data-icon="check"></i></button><button>Canada<small>+1</small></button><button>Mexico<small>+52</small></button><button>United Kingdom<small>+44</small></button><button>Brazil<small>+55</small></button><button>India<small>+91</small></button><button>Philippines<small>+63</small></button></span></span>
+          <span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span><span class="v-bad">(555) 201</span></span>
+        <span class="ferr e-taken">This number already has an account.</span><span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span></label>
+      <label>Pick a password<span class="field pw"><span class="v-ph">At least 8 characters</span><span class="v-pw">••••••••••</span><span class="v-short">•••••</span></span>
+        <span class="ferr e-short">Your password needs at least 8 characters.</span></label>
+    </div>
+    <label>Your birthday<span class="three bd">
+      <span class="field dd"><span class="v-full">March</span><span class="v-blank">Month</span><i data-icon="down"></i></span>
+      <span class="field dd"><span class="v-full">14</span><span class="v-blank">Day</span><i data-icon="down"></i></span>
+      <span class="field dd yr"><span class="v-full">2010</span><span class="v-blank">Year</span><i data-icon="down"></i>
+        <span class="ddlist dl-yr" role="listbox"><span class="srch"><i data-icon="search"></i>Find your year</span><button>2011</button><button class="on">2010<i data-icon="check"></i></button><button>2009</button><button>2008</button><button>2007</button><button>2006</button></span></span>
+    </span><span class="ferr e-nobday">Pick your birthday first.</span></label>
+    <p class="note">We'll text you a code to check it's your phone. You need to be 13 or older.</p>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid s-normal"><span class="t-go">Text me the code</span><span class="t-busy"><span class="spin"></span>Texting you</span></button>
+    <button class="main solid s-taken" onclick="location.hash='signin'">Sign in instead</button>
+    <button class="linkish swap" onclick="location.hash='signin'">Have an account? Sign in</button>
+  </section>
+
+  <section id="share" class="sheet glass-heavy" role="dialog" aria-labelledby="sh">
+    <div class="hd"><h2 id="sh">Share Moss Runner</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>Send it to a friend. It shows up in their Your turn.</p>
+    <div class="faces">
+      <span class="face on"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span>
+    </div>
+    <button class="main solid">Send to Ava</button>
+    <div class="two">
+      <button class="plain glass"><i data-icon="repost"></i>Copy link</button>
+      <button class="plain glass"><i data-icon="share"></i>More ways</button>
+    </div>
+  </section>
+
+  <section id="taste" class="sheet glass-heavy" role="dialog" aria-labelledby="ta">
+    <div class="hd"><h2 id="ta">More or less like this?</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div>
+      <div class="trow"><span><b>Moss Runner</b><small>This game</small></span><button class="glass">Less</button><button class="more">More</button></div>
+      <div class="trow"><span><b>Pixel Fern</b><small>The maker</small></span><button class="glass">Less</button><button class="more">More</button></div>
+      <div class="trow"><span><b>Jumping games</b><small>The kind</small></span><button class="glass">Less</button><button class="more">More</button></div>
+      <div class="trow"><span><b>Bright and happy</b><small>The mood</small></span><button class="glass">Less</button><button class="more">More</button></div>
+    </div>
+  </section>
+
+  <section id="consent" class="sheet glass-heavy" role="dialog" aria-labelledby="co">
+    <div class="hd"><h2 id="co"><span class="l-en">Cookies?</span><span class="l-es">¿Cookies?</span></h2>
+    <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i><span class="l-en">English</span><span class="l-es">Español</span></button></div>
+    <p><span class="l-en">We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</span><span class="l-es">Guardamos unas pocas cosas en tu navegador. Así sigues con tu sesión, puedes jugar y le damos las gracias a quien te envió. No guardamos nada hasta que digas que sí.</span></p>
+    <p class="note"><span class="l-en">No ads. We never sell your data.</span><span class="l-es">Sin anuncios. Nunca vendemos tus datos.</span></p>
+    <div class="two"><button class="main solid"><span class="l-en">I agree</span><span class="l-es">Acepto</span></button><button class="plain glass"><span class="l-en">Not now</span><span class="l-es">Ahora no</span></button></div>
+    <button class="linkish" onclick="location.hash='keep'"><span class="l-en">What we keep</span><span class="l-es">Qué guardamos</span></button>
+  </section>
+  <section id="keep" class="sheet glass-heavy" role="dialog" aria-labelledby="kp">
+    <div class="hd"><button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button><h2 id="kp">What we keep</h2></div>
+    <div class="keeps">
+      <div><b>That you're signed in</b><span>So you don't sign in every time.</span></div>
+      <div><b>Your place in games</b><span>So a game starts where you left it.</span></div>
+      <div><b>Who sent you</b><span>So the maker who shared the link gets thanked.</span></div>
+      <div><b>How people use Ruken</b><span>Counts without your name, so we can fix what's broken.</span></div>
+    </div>
+    <p class="note">No ads. We never sell your data. You can change your answer any time on your You page, under Cookies.</p>
+    <button class="main solid"><span class="t-first">I agree</span><span class="t-again">I agree, let me sign in</span></button>
+    <button class="linkish">Read the whole Cookies page</button>
+  </section>
+  <section id="needcookies" class="sheet glass-heavy" role="dialog" aria-labelledby="nk">
+    <div class="hd"><h2 id="nk">Playing needs cookies</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>To play, you sign in, and that saves a few small things in your browser. You said Not now before, so we're asking again.</p>
+    <p class="note">You can still watch every clip without them.</p>
+    <button class="main solid">I agree, let me sign in</button>
+    <button class="linkish" onclick="location.hash='keep.again'">What we keep</button>
+  </section>
+
+  <section id="code" class="sheet glass-heavy" role="dialog" aria-labelledby="cd">
+    <div class="hd"><h2 id="cd">Type the code we texted you</h2></div>
+    <p>We sent 6 numbers to +1 (555) 201-0142.</p>
+    <div class="boxes b4 pf"><span>4</span><span>8</span><span>1</span><span>9</span><span class="cur"></span><span></span></div>
+    <div class="boxes b6"><span>4</span><span>8</span><span>1</span><span>9</span><span>2</span><span>7</span></div>
+    <div class="boxes b0"><span class="cur"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="sbad e-wrong">That code doesn't match. Check the text and try again.</p>
+    <p class="sbad e-old">That code is too old. Tap Send me a new code.</p>
+    <p class="sbad e-many">Too many tries. Wait a little, then tap Send it again.</p>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
+    <p class="good">We sent a new code. Use the newest text.</p>
+    <button class="main solid m-go"><span class="t-go">Check the code</span><span class="t-busy"><span class="spin"></span>Checking</span></button>
+    <button class="main solid s-old">Send me a new code</button>
+    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Wait 30 seconds</button><button class="plain glass" onclick="location.hash='signup'">Change number</button></div>
+  </section>
+
+  <section id="name" class="sheet glass-heavy" role="dialog" aria-labelledby="nm">
+    <div class="hd"><h2 id="nm">What should friends call you?</h2></div>
+    <div class="row2">
+      <label>Your name<span class="field pf"><span class="v-full">Dana</span><span class="v-blank">Your name</span></span></label>
+      <label>Your member address<span class="field addr"><span class="cc">ruken.io/@</span><span class="v-full">dana</span><span class="v-blank">pick one</span><span class="v-bad">dana!!</span><span class="v-picked">dana.plays<i data-icon="check" class="okc"></i></span></span>
+        <span class="ferr e-taken">Someone already has @dana. Tap one of these, or type another:</span><span class="ferr e-badaddr">Use letters, numbers and dots only.</span></label>
+    </div>
+    <div class="chips"><button onclick="location.hash='name.picked'">dana.plays</button><button>danaplays</button><button>itsdana</button></div>
+    <p class="note">Friends find you with your member address. You can change both later on your You page.</p>
+    <p class="sbad e-failed">We couldn't save that. Try again.</p>
+    <button class="main solid"><span class="t-go">Next</span><span class="t-busy"><span class="spin"></span>Saving</span></button>
+  </section>
+
+  <section id="about" class="sheet glass-heavy" role="dialog" aria-labelledby="ab">
+    <div class="hd"><h2 id="ab">About you</h2></div>
+    <p>We guessed where you live from your phone number. Fix it if it's wrong.</p>
+    <div class="row2 place">
+      <label>Country<span class="field dd cf pf"><span class="us">United States</span><span class="ca">Canada</span><span class="sg">Singapore</span><i data-icon="down"></i>
+        <span class="ddlist dl-country" role="listbox"><span class="srch"><i data-icon="search"></i>Find your country</span><button>Spain</button><button class="on">United States<i data-icon="check"></i></button><button>Uruguay</button><button class="shut">Venezuela<small>Not open yet</small></button><button>Vietnam</button></span></span></label>
+      <label class="st2"><span class="us">State</span><span class="ca">Province</span><span class="field dd"><span class="us">Texas</span><span class="ca">Ontario</span><i data-icon="down"></i>
+        <span class="ddlist dl-us" role="listbox"><span class="srch"><i data-icon="search"></i><span class="q0">Find your state</span><span class="q1">te</span><span class="q2">zz</span></span><button class="ny">Tennessee</button><button class="on">Texas<i data-icon="check"></i></button><button class="nt">Utah</button><button class="nt">Vermont</button><button class="nt">Virginia</button><button class="nt">Washington</button><span class="nofind">Nothing found. Check the spelling.</span></span>
+        <span class="ddlist dl-ca" role="listbox"><span class="srch"><i data-icon="search"></i>Find your province</span><button>Nova Scotia</button><button class="on">Ontario<i data-icon="check"></i></button><button>Prince Edward Island</button><button>Quebec</button><button>Saskatchewan</button><button>Yukon</button></span></span></label>
+    </div>
+    <div class="ro"><span>Your birthday</span><b><span class="v-teen">March 14, 2010</span><span class="v-adult">June 2, 1990</span></b></div>
+    <p class="note">This helps games run smoothly where you live. Your birthday stays private.</p>
+    <p class="sbad e-failed">We couldn't save that. Try again.</p>
+    <button class="main solid"><span class="t-go"><span class="v-teen">Next</span><span class="v-adult">Done, take me to the games</span></span><span class="t-busy"><span class="spin"></span>Saving</span></button>
+  </section>
+
+  <section id="parent" class="sheet glass-heavy" role="dialog" aria-labelledby="pa">
+    <div class="hd"><h2 id="pa">Ask a parent</h2></div>
+    <p>You're under 18. Before Ruken learns which games you like, a parent says yes. We text them one link.</p>
+    <label>Your parent's phone number<span class="field ph pf"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-7731</span><span class="v-blank">Your parent's phone number</span><span class="v-bad">(555) 201</span><span class="v-own">(555) 201-0142</span></span>
+      <span class="ferr e-badphone">That phone number looks too short. Check it and try again.</span><span class="ferr e-own">That's your own number. Type your parent's phone number.</span><span class="ferr e-failed">We couldn't text that number. Check it and try again.</span></label>
+    <p class="note">You can still watch and play. Until a parent says yes, you see the same games as everyone. You can ask later from your You page.</p>
+    <button class="main solid"><span class="t-go">Text my parent</span><span class="t-busy"><span class="spin"></span>Texting your parent</span></button>
+    <button class="linkish">Skip for now</button>
+  </section>
+  <section id="parentsent" class="sheet glass-heavy" role="dialog" aria-labelledby="ps">
+    <div class="hd"><span class="big"><i data-icon="check"></i></span><h2 id="ps">We texted your parent</h2></div>
+    <p>We sent the link to +1 (555) 201-7731. When they tap yes, Ruken starts learning which games you like. We'll tell you in your inbox.</p>
+    <p class="good">We sent it again.</p>
+    <button class="main solid">Take me to the games</button>
+    <div class="two"><button class="plain glass">Send it again</button><button class="plain glass" onclick="location.hash='parent'">Change number</button></div>
+  </section>
+  <section id="parentask" class="sheet glass-heavy mid" role="dialog" aria-labelledby="pq">
+    <div class="hd"><span class="from"><b>Ruken</b> · the link we sent</span><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button></div>
+    <h2 id="pq"><span class="v-ask">Can Ruken learn which games Dana likes?</span><span class="v-gone">This link doesn't work anymore</span></h2>
+    <p class="v-ask">Dana is 16 and asked you. Ruken is a place to watch short game clips and play small games in the browser.</p>
+    <p class="v-gone">Dana may have sent you a newer link, deleted their account or turned 18. You can close this page.</p>
+    <div class="keeps v-ask">
+      <div><b>If you say yes</b><span>Ruken learns which games Dana likes and shows more like them.</span></div>
+      <div><b>If you say no</b><span>Dana can still watch and play. They see the same games as everyone.</span></div>
+    </div>
+    <p class="note v-ask">You can change your answer any time with this same link.</p>
+    <p class="said">You said yes on December 5.</p>
+    <p class="sbad e-failed">That didn't go through. Check your Wi-Fi or data, then try again.</p>
+    <div class="two v-choose"><button class="main solid pf"><span class="t-go">Yes, that's fine</span><span class="t-busy"><span class="spin"></span>Saving</span></button><button class="plain glass" onclick="location.hash='parentdone.nope'">No thanks</button></div>
+    <button class="main solid v-change">Change to no</button>
+  </section>
+  <section id="parentdone" class="sheet glass-heavy mid" role="dialog" aria-labelledby="pd">
+    <div class="hd"><span class="from"><b>Ruken</b> · the link we sent</span><button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i>English</button></div>
+    <div class="hd"><span class="big"><i data-icon="check"></i></span><h2 id="pd"><span class="v-yes">Thanks, you said yes</span><span class="v-no">Thanks, you said no</span></h2></div>
+    <p><span class="v-yes">We told Dana. Ruken starts learning which games they like.</span><span class="v-no">We told Dana. They can still watch and play, and see the same games as everyone.</span> You can close this page. To change your answer, open the same link again.</p>
+  </section>
+
+  <section id="forgot" class="sheet glass-heavy" role="dialog" aria-labelledby="fg">
+    <div class="hd"><button class="x" aria-label="Back to sign in" onclick="location.hash='signin'"><i data-icon="back"></i></button><h2 id="fg">Forgot your password?</h2></div>
+    <p>We'll text a code to your phone, then you pick a new password.</p>
+    <label>Phone number<span class="field ph pf"><span class="cc">+1<i data-icon="down"></i></span><span class="v-full">(555) 201-0142</span><span class="v-blank">Your phone number</span></span>
+      <span class="ferr e-nophone">No account uses this number yet. Check it, or make an account.</span></label>
+    <p class="sbad e-many">You asked for a lot of codes. Wait a little, then try again.</p>
+    <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid s-normal" onclick="location.hash='newpw'"><span class="t-go">Text me the code</span><span class="t-busy"><span class="spin"></span>Texting you</span></button>
+    <button class="main solid s-nophone" onclick="location.hash='signup'">Make an account</button>
+    <button class="linkish" onclick="location.hash='signin'">Back to sign in</button>
+  </section>
+  <section id="newpw" class="sheet glass-heavy" role="dialog" aria-labelledby="np">
+    <div class="hd"><h2 id="np">Pick a new password</h2></div>
+    <p>We sent 6 numbers to +1 (555) 201-0142.</p>
+    <div class="boxes b6"><span>4</span><span>8</span><span>1</span><span>9</span><span>2</span><span>6</span></div>
+    <div class="boxes b0"><span class="cur"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="sbad e-wrong">That code doesn't match. Check the text and try again.</p>
+    <p class="sbad e-old">That code is too old. Tap Send me a new code.</p>
+    <p class="good">We sent a new code. Use the newest text.</p>
+    <label>New password<span class="field pw pf"><span class="v-blank">At least 8 characters</span><span class="v-short">•••••</span><span class="v-typed">••••••••••</span></span>
+      <span class="ferr e-short">Your password needs at least 8 characters.</span></label>
+    <button class="main solid m-go"><span class="t-go">Save and sign in</span><span class="t-busy"><span class="spin"></span>Saving</span></button>
+    <button class="main solid s-old">Send me a new code</button>
+    <div class="two"><button class="plain glass s-normal">Send it again</button><button class="plain glass s-resent" disabled>Wait 30 seconds</button><button class="plain glass" onclick="location.hash='forgot'">Change number</button></div>
+  </section>
+
+  <section id="nocountry" class="sheet glass-heavy" role="dialog" aria-labelledby="nc">
+    <div class="hd"><span class="big v-told"><i data-icon="check"></i></span><h2 id="nc"><span class="v-ask">Ruken isn't open in your country yet</span><span class="v-told">We'll tell you</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p><span class="v-ask">We can't make accounts there for now, so you can't play yet. You can still watch every clip.</span><span class="v-told">We'll send one text to +1 (555) 201-0142 when Ruken opens in your country. Until then, you can still watch every clip.</span></p>
+    <button class="main solid v-ask" onclick="location.hash='nocountry.told'">Tell me when</button>
+    <button class="plain glass v-ask">Back to the clips</button>
+    <button class="main solid v-told">Back to the clips</button>
+    <button class="linkish v-ask" onclick="location.hash='signup'">Change number</button>
+  </section>
+  <section id="young" class="sheet glass-heavy" role="dialog" aria-labelledby="yg">
+    <div class="hd"><h2 id="yg">You need to be 13 to make an account</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>Sorry, Ruken accounts are for people 13 or older. You can still watch every clip.</p>
+    <button class="main solid">Back to the clips</button>
+  </section>
+  <section id="lang" class="sheet glass-heavy" role="dialog" aria-labelledby="lg">
+    <div class="hd"><h2 id="lg"><i data-icon="globe"></i><span class="l-en">Language</span><span class="l-es">Idioma</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <span class="field srchf"><i data-icon="search"></i><span class="q0"><span class="l-en">Find a language</span><span class="l-es">Busca un idioma</span></span><span class="q1">port</span><span class="q2">klingon</span></span>
+    <div class="langs">
+      <button class="en">English<small class="l-es">Inglés</small><i data-icon="check"></i></button>
+      <button class="es">Español<small class="l-en">Spanish</small><i data-icon="check"></i></button>
+      <button class="pt">Português<small><span class="l-en">Portuguese</span><span class="l-es">Portugués</span></small></button>
+      <button>Français<small><span class="l-en">French</span><span class="l-es">Francés</span></small></button>
+      <button>Deutsch<small><span class="l-en">German</span><span class="l-es">Alemán</span></small></button>
+      <button>日本語<small><span class="l-en">Japanese</span><span class="l-es">Japonés</span></small></button>
+      <button>Italiano<small><span class="l-en">Italian</span><span class="l-es">Italiano</span></small></button>
+      <button>Bahasa Indonesia<small><span class="l-en">Indonesian</span><span class="l-es">Indonesio</span></small></button>
+      <button>Tiếng Việt<small><span class="l-en">Vietnamese</span><span class="l-es">Vietnamita</span></small></button>
+      <button>Türkçe<small><span class="l-en">Turkish</span><span class="l-es">Turco</span></small></button>
+      <button>Polski<small><span class="l-en">Polish</span><span class="l-es">Polaco</span></small></button>
+      <button>Filipino<small><span class="l-en">Filipino</span><span class="l-es">Filipino</span></small></button>
+      <button>한국어<small><span class="l-en">Korean</span><span class="l-es">Coreano</span></small></button>
+      <button>العربية<small><span class="l-en">Arabic</span><span class="l-es">Árabe</span></small></button>
+      <button>हिन्दी<small><span class="l-en">Hindi</span><span class="l-es">Hindi</span></small></button>
+      <button>Nederlands<small><span class="l-en">Dutch</span><span class="l-es">Neerlandés</span></small></button>
+      <button>Kiswahili<small><span class="l-en">Swahili</span><span class="l-es">Suajili</span></small></button>
+      <button>ไทย<small><span class="l-en">Thai</span><span class="l-es">Tailandés</span></small></button>
+      <span class="nofind">We don't have that language yet. You can keep using English.</span>
+    </div>
+  </section>
+
+  <section id="offline" class="solidcard" role="status">
+    <h2>No connection</h2>
+    <p>You've seen the clips we had. Check your Wi-Fi or data, then try again.</p>
+    <p class="sbad e-still">Still no connection.</p>
+    <button class="main solid pf"><span class="t-go">Try again</span><span class="t-busy"><span class="spin"></span>Trying</span></button>
+  </section>
+
+  <div class="osk" aria-hidden="true"><span>The phone's own keyboard</span></div>
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-num">
+      <div class="r"><button>1</button><button>2</button><button>3</button><button>4</button><button class="on">5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div>
+      <div class="r"><button class="w"><i data-icon="del"></i>Delete</button><button class="w cc2">Country code</button><button class="w ok" style="grid-column: span 4">Done</button></div>
+    </div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button class="on">d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button>m</button><button class="w2"><i data-icon="del"></i>Delete</button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
+  </div>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#signin').slice(1).split('.').join(' ');
+  requestAnimationFrame(() => document.body.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); }; v(); addEventListener('hashchange', v); addEventListener('resize', v);</script>
+<script>
+/* Gamepad on every sheet (owner 19:41 UTC): ring on the first thing to choose, hints by place, never letters. */
+document.querySelectorAll('.sheet, #offline').forEach(sh => {
+  if (sh.querySelector('.padbar')) return;
+  let f = sh.querySelector('.pf') || sh.querySelector('.main') || sh.querySelector('.langs button');
+  if (f && !f.classList.contains('pf')) f.classList.add('pf');
+  const fld = f && (f.classList.contains('field') || f.classList.contains('boxes'));
+  const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
+  const many = sh.querySelectorAll('button:not(.x):not(.ln), .field, .boxes').length > 1;
+  const right = sh.querySelector('.x[aria-label^="Back"]') ? 'Back' : sh.querySelector('.x') ? 'Close' : '';
+  d.innerHTML = '<span><kbd class="fb s"></kbd>' + (fld ? 'Type' : 'Choose') + '</span>' + (right ? '<span><kbd class="fb e"></kbd>' + right + '</span>' : '') + (many ? '<span><kbd class="dp"></kbd>Move</span>' : '');
+  sh.appendChild(d);
+});
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

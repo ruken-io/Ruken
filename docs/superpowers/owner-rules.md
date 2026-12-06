@@ -18,7 +18,180 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-04 22:45 UTC (card): the organization's login is `ruken-io`.
 - 2026-12-04 22:45 UTC: "use claude for chrome to do all that, I'll do the owner commands when everything is ready for me to paste" (web steps are done in the browser; the owner's commands come once, paste-ready, with no secret prompts).
 - 2026-12-04 22:55 UTC: "Rename the old RukenApp to RukenAppV1 and archive private it" (done the same minute: `ruken-io/RukenAppV1`, private and archived; it is still the read-only source to port from).
+- 2026-12-04 23:06 UTC (card): the feed follows direction A, "Reels, clear glass"; every other player screen follows its look.
+- 2026-12-04 23:09 UTC: "Roll back a bit, phone landscape and computer are ugly, let's fix that first" (the feed's phone landscape and computer layouts are redone before more screens).
+- 2026-12-04 23:17 UTC: "use icons when we can use icons - feed, you, and add submit should be icons" and "on landscape, we should use a horizontal video not portrait" (Feed, You and a new + to add a game are icon-only; sideways layouts show a wide 16:9 clip).
+- 2026-12-04 23:23 UTC: on a computer the feed clip fills the whole screen, like phone landscape.
+- 2026-12-04 23:24 UTC (card): phone portrait feed puts Sound top left and More or less like this under a … button.
+- 2026-12-04 23:26 UTC: the phone portrait … button opens a panel from the bottom with the More or less like this rows, not a small menu.
+- 2026-12-04 23:27 UTC: Share opens a panel like More or less like this, shown over the feed at every size.
+- 2026-12-04 23:27 UTC: rounded buttons and panels get our own custom corner curve, so Ruken does not look like other apps.
+- 2026-12-04 23:31 UTC (card): corners are squircles everywhere (buttons, bars, tiles, panels).
+- 2026-12-04 23:33 UTC: nothing native: our own share panel (More ways included), clip/photo viewer and scrollbars.
+- 2026-12-04 23:34 UTC: panels and sheets use the original Ruken felt green, not near-black.
+- 2026-12-04 23:38 UTC: Play follows Xbox Game Pass: a small edge tab that opens into a sidebar; the tab can be dragged along the edge or to the other side.
+- 2026-12-04 23:42 UTC: Play tab is just the R, short and more see-through; no logo in the sidebar; sidebar carries Game Pass-style options (sound, full screen, touch buttons, start over, report a problem).
+- 2026-12-04 23:52 UTC (card): apply Fable's Play critique but keep the small see-through R tab: compact green card, Keep playing as the one main action, no X or Leave game.
+- 2026-12-05 00:00 UTC: Play card drops Touch buttons, Like, Save and Share; add Reviews.
+- 2026-12-05 00:02 UTC: the clips screen is called "feed". Play card goes to the Game page; there is a game page with everything a Steam page has, plus itch.io-style maker customization.
+- 2026-12-05 00:03 UTC: tapping the clip in the feed (not Play) opens the game page.
+- 2026-12-05 00:05 UTC: at build time, anime.js micro-animations and page transitions everywhere; native-app feel with gamepad support.
+- 2026-12-05 00:07 UTC: buttons must never overlap content (More ways panel fixed).
+- 2026-12-05 00:08 UTC: password hint reads "At least 8 characters".
+- 2026-12-05 00:10 UTC: add wishlist and bring playtesting back into the first release; design and build the payment flow, with the membership priced at $0.
+- 2026-12-05 00:11 UTC: wishlist, playtests and membership follow what Ruken V1 did.
+- 2026-12-05 00:12 UTC (card): Play card Reviews is a glance with Keep playing pinned; sorting, votes and bars only on the game page.
+- 2026-12-05 00:13 UTC: no gold in the UI; use the palette's light blue (gold in a game's own art is fine).
+- 2026-12-05 00:14 UTC: on a solid panel or page the main button is solid blue, not glass; glass only over a clip or game.
+- 2026-12-05 00:15 UTC: that button keeps the same squircle curvature as every other main button.
+- 2026-12-05 00:18 UTC: squircle corners everywhere.
+- 2026-12-05 00:20 UTC: Play card: maker under the game name, a game-page-sized gap after; "Back to game page".
+- 2026-12-05 00:33 UTC: release date on the game page, not "when Ruken opens"; feed shows only Wishlist; playtesting on the game page only, as V1.
+- 2026-12-05 00:34 UTC: Ruken needs a loading screen.
+- 2026-12-05 00:36 UTC: game page is a bento grid; badges are achievements.
+- 2026-12-05 00:37 UTC: keep the screens page organized and easy to navigate (sections).
+- 2026-12-05 00:44 UTC: no weird (old-style) numbers anywhere: digits use the plain text font. More breathing room; scrolling is fine; phone portrait must not be cramped.
+- 2026-12-05 00:58 UTC: Play card felt off; reworked from a Fable critique (grouped, no rings, one left edge).
+- 2026-12-05 01:02 UTC: no drop shadow on the Play card (and its Reviews view).
+- 2026-12-05 01:07 UTC: no shadow on icons or words that sit on a solid panel, card or page.
+- 2026-12-05 01:08 UTC: the drop shadow under the Play card itself stays (overrides 01:02 for the card).
+- 2026-12-05 07:16 UTC: the feed shows when a game can be playtested.
+- 2026-12-05 07:16 UTC: a game page that the maker has not changed uses Ruken's default palette.
+- 2026-12-05 07:16 UTC: no glass look, including buttons on a solid background. Card 07:19 UTC: "Only on solid backgrounds": controls floating over a playing clip or game keep the glass.
+- 2026-12-05 07:16 UTC: palettes are made only from combinations in A Dictionary of Color Combinations Vol. 1 (Sanzo Wada).
+- 2026-12-05 07:16 UTC: draw the full views of Write a review, All reviews, All talks and All achievements; Fable reviews the changes.
 - 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same body, draft and open-limit checks as `gh pr create`.
+- 2026-12-05 07:34 UTC: the feed playtest sign is just the gamepad icon as a badge next to the game name ("they'll figure it out").
+- 2026-12-05 07:38 UTC: show the thread for a talk (one talk opened: first post, replies, reply box).
+- 2026-12-05 07:40 UTC: on the game page the unmute button is uniquely a solid colour tuned to the game's palette, and the subpages (Write a review, All reviews, All talks, All achievements, one talk) take the game's palette too.
+- 2026-12-05 07:42 UTC: how replies to talk comments look is unclear; make it clear. Reporting is missing throughout the app; add it.
+- 2026-12-05 07:47 UTC: the game page's thumbnails make clear which are screenshots and which are videos.
+- 2026-12-05 07:47 UTC: the game page needs a store (games have DLC and subscriptions).
+- 2026-12-05 07:47 UTC: bring back the V1 plan and build everything it said it would; V1's problem was not mocking up first.
+- 2026-12-05 07:47 UTC: split the screens page by topic; each topic is its own mockup page.
+- 2026-12-05 08:42 UTC (card): a game's subscription is a season pass bought once that never renews, as in V1 (not a monthly club).
+- 2026-12-05 08:55 UTC: no refunds for extras or season passes; refunds only for the app itself (Ruken membership).
+- 2026-12-05 09:05 UTC: redo Join Ruken in our palette; players pay through Coinflow (its checkout inside our page, like Stripe), not our own card form.
+- 2026-12-05 09:12 UTC: Yearly greyed out until paid plans are on; say membership is free only during the public beta; "Phone, tablet and computer"; no made-up game counts.
+- 2026-12-05 09:14 UTC: keep Coinflow's crypto options; Pay shows Pay with crypto beside Apple Pay and Google Pay.
+- 2026-12-05 09:17 UTC: add Quarterly to the membership plans, greyed out like Yearly until paid plans start.
+- 2026-12-05 09:25 UTC: the crypto button needs no "Digital money, like Bitcoin" line; it just says Pay with crypto.
+- 2026-12-05 09:29 UTC: no "Video 1 of 2" label on the game page clip.
+- 2026-12-05 09:30 UTC: game page pictures and videos are a scrolling carousel; no empty space under them.
+- 2026-12-05 09:32 UTC: Like and Save are for the feed, not the game page.
+- 2026-12-05 09:33 UTC: Repost can go on the game page; a game reposted without a feed clip needs its own plain repost card.
+- 2026-12-05 09:44 UTC: the floating reposted-game card was awful; a reposted game looks like any feed clip (its own trailer) with a small "reposted" line.
+- 2026-12-05 09:45 UTC: reposts and likes from people you follow show like Instagram Reels: a bubble in the upper right with their face and a repost or heart badge.
+- 2026-12-05 09:48 UTC: the repost/like bubble has no words (not everything needs a caption); it floats between the video and the buttons.
+- 2026-12-05 09:52-09:53 UTC: the repost/like bubble sits out in the clip, behind and away from the buttons (never over the UI), on the left side.
+- 2026-12-05 09:55 UTC: every feed action is drawn end to end (what each tap leads to, tapped, empty, signed-out, loading and failed states), not only the resting screen.
+- 2026-12-05 09:58 UTC: a Fable design pass on the whole feed once its states are drawn.
+- 2026-12-05 14:56 UTC: More ways to share has no line under the apps; the feed's Taste button is labelled Settings; Share lets you pick several friends at once (drawn: each picked face gets a tick, the button counts them, each friend gets it in their Your turn).
+- 2026-12-05 15:13 UTC: the feed mockups are approved ("feed is gold"); the game page is next, checked first against the kept database and planned features.
+- 2026-12-05 15:17 UTC: every game page action drawn end to end (taps, viewer, reviews, talks, store, playtest, Make it yours, 18+, computer only, taken off, not found, loading, offline), then a Fable pass; the database gaps are kept in mind for later.
+- 2026-12-05 15:46 UTC (card): when the daily screens-page upload limit is hit, shots go up on an R2 gallery page (bucket ruken-mockup-shots, public r2.dev link) until the limit resets; the screens page still gets them after.
+- 2026-12-05 15:55 UTC: a Fable pass of the whole game page (applied: Play near the top on phones, one Reviews tile, no second videos tile, store after reviews, one blue Buy, Ask to playtest a real button, Stop asking, banner picture, Make it yours closes, reply box pinned, clearer copy).
+- 2026-12-05 16:15 UTC (card): achievements have no icons; the left spot shows how rare each one is in big digits ("12%" over "have it"), filled in the main colour for the ones you have, with a tick and Got it.
+- 2026-12-05 16:17 UTC: the four numbers (reviews, this week, out since, ready in) move into the title panel, 2 by 2 under Repost and Share; on phones they come after the tags.
+- 2026-12-05 16:29 UTC: the game page mockups are approved visually ("it's gold").
+- 2026-12-05 16:32 UTC: one master plan document instead of separate plans (not called the V1 features plan); maker studio mockups next; achievements on a new game just say "New"; taken-down copy "Your saves are kept" is fine.
+- 2026-12-05 16:42 UTC: the maker studio combines game submission (mostly solved in V1: port it) and everything after a game is made (the live game's rooms).
+- 2026-12-05 16:45 UTC: the V1 submission questions the studio skipped are redrawn in the new style; it was the features and how they work that V1 settled, not the look.
+- 2026-12-05 16:46 UTC (card): each extra's price shows the maker's take-home ("You get about $X") using V1's split: tax and payment fees off the top, then 70% to the maker, 30% to Ruken.
+- 2026-12-05 16:47 UTC: a game's release (when people can play it) includes a time of day, in Central Time (CST), shown to makers and players.
+- 2026-12-05 16:49 UTC: never promise how long a check takes (no "a day or two", "same day"); say "We'll tell you soon" instead.
 - 2026-12-05 16:32 UTC: "I don't like V1 features plan as a name, it's just our plan; let's have one master plan document and we stick to it" (`docs/superpowers/plan.md`). Maker studio is the next mockup topic ("we need to create that page next"). Achievements on a new game just say "New".
 - 2026-12-05 16:42 UTC: "maker studio should be the combination between game submission and post-game creation, game submission was mostly solved with V1".
+- 2026-12-05 16:52 UTC: a maker is a studio that can have more than one person; the studio needs fleshing out for teams.
+- 2026-12-05 16:53 UTC (card): age ratings come from questions: the maker taps what is in the game (like "A few rude words"), Ruken works out the age and shows a short note players see.
+- 2026-12-05 16:53 UTC (card): a studio is a team with roles: invite people by their Ruken name, each is Owner, Can edit, or Can see numbers; money shares stay a separate screen.
+- 2026-12-05 16:54 UTC: add verified badges (verified business and verified maker), like old Twitter: never paid for, earned through a review process.
+- 2026-12-05 16:54 UTC (card): one person can belong to several studios and switches between them; their own solo studio is one of them.
+- 2026-12-05 16:55 UTC (card): players see a studio's team on the studio's page (faces linking to their own pages); each person can hide themselves.
+- 2026-12-05 16:55 UTC (card): changes by Can edit people wait for an Owner's OK before going to Ruken's check.
+- 2026-12-05 16:55 UTC (card): the last Owner can't leave a studio until they make someone else Owner; a studio always has one.
+- 2026-12-05 16:55 UTC: if the last Owner has nobody to hand a studio to, its games go to Ruken or are removed (the Owner picks).
+- 2026-12-05 16:57 UTC: the studio and game name questions show the page address they make (ruken.io/pixelfern, ruken.io/g/moss-runner).
+- 2026-12-05 16:58 UTC: everything in the maker studio must also work from the ruken CLI (npx ruken); find and close the gaps.
+- 2026-12-05 17:01 UTC: the studio's Numbers room is too thin; flesh it out.
+- 2026-12-05 17:02 UTC: verified makers and verified studios (businesses) get different tick colours.
+- 2026-12-05 17:08 UTC: audit the game page for every action drawn end to end, and the studio against what makers expect (first-time solo dev to AAA moving to the browser): easy, intuitive, agent first, seamless.
+- 2026-12-05 17:12 UTC: show Ruken's acceptance rate; being accepted should feel like an honour.
+- 2026-12-05 17:10 UTC (card): draw all 14 studio gaps from the audit. 17:16 UTC: ask a card for every choice made while drawing them.
+- 2026-12-05 17:20 UTC (card): only signed-in members who have played a game for 15 minutes can review it.
+- 2026-12-05 17:22 UTC (card): no skipping our age questions with an ESRB, PEGI or IARC rating; every game answers them.
+- 2026-12-05 17:22 UTC: Your turn is only for people as players; makers need something else for studio news.
+- 2026-12-05 17:23 UTC (card): appeals: a maker can ask us to look again once per decision, and a different person looks.
+- 2026-12-05 17:23 UTC (card): an Owner can undo any change from History (Undo on each line).
+- 2026-12-05 17:24 UTC (card): the launch checklist is suggestions only; a game comes out on time without it.
+- 2026-12-05 17:24 UTC (card): translations: AI drafts each language, the maker checks it before players see it.
+- 2026-12-05 17:25 UTC (card): makers get paid through Coinflow payouts, not Stripe Connect.
+- 2026-12-05 17:25 UTC (card): fair prices in other countries are on by default; the maker can change any of them.
+- 2026-12-05 17:25 UTC: the entire app must be easy to translate.
+- 2026-12-05 17:25 UTC: for now Ruken is only for countries both Coinflow and our texts (Twilio) support.
+- 2026-12-05 17:26 UTC (card): makers can run a sale any time, at most once a month per game.
+- 2026-12-05 17:26 UTC (card): games add the Ruken kit with one script line, plus packages for the big engines.
+- 2026-12-05 17:26 UTC (card): guides for the top 5 engines help makers get their game in.
+- 2026-12-05 17:27 UTC: the five engine guides (and kit packages) are Unity, Godot, Unreal, GameMaker and Bevy; no Construct or Phaser.
+- 2026-12-05 17:27 UTC (card): the machine check stops a game from being sent only for real problems (it won't start, unsafe code); smaller notes are warnings.
+- 2026-12-05 17:27 UTC (card): going back to an old version needs no check; it goes live at once.
+- 2026-12-05 17:28 UTC (card): a game's private Try it first link opens for the studio team and the game's playtesters.
+- 2026-12-05 17:28 UTC (card): a GitHub push sends a new version by itself only if the studio turns that on.
+- 2026-12-05 17:28 UTC (card): makers hear urgent things (reports, checks, OKs needed) on their phone right away, everything else in a daily email.
+- 2026-12-05 17:29 UTC: Ruken speaks every main language of the countries both Coinflow (cards or crypto) and our texts support.
+- 2026-12-05 17:30 UTC: the launch list is mostly suggestions, but the few things that are needed must be clearly marked as needed.
+- 2026-12-05 17:34 UTC: members get their own inbox for replies and game news (bell in the menu); Your turn stays games friends sent.
+- 2026-12-05 17:34 UTC: screens go where they belong: each topic has its own gallery, not one page.
+- 2026-12-05 17:34 UTC: in galleries for pages already approved, additions sit in a section marked New.
+- 2026-12-05 17:37 UTC (card): no private messages between players; people talk only in public talks and replies.
+- 2026-12-05 17:37 UTC (card): players get help from a game's studio with a Get help button on the game page; it lands in the Studio inbox and the answer comes to the player's inbox.
+- 2026-12-05 17:38 UTC (card): players can change their review any time; it shows the version it was written on ("Changed after 1.4").
+- 2026-12-05 17:38 UTC (card): makers can't hide or delete reviews; they can answer or report them, and Ruken decides.
+- 2026-12-05 17:38 UTC (card): makers can pin a talk and close it to new replies; removing anything goes through a report.
+- 2026-12-05 17:38 UTC (card): when a maker takes an extra out of the store, everyone who bought it keeps it.
+- 2026-12-05 17:39 UTC (card): gifting extras or passes to a friend comes later, not in the first release.
+- 2026-12-05 17:39 UTC (card): a removed achievement stays with players who earned it, marked Retired; nobody new can get it.
+- 2026-12-05 17:43 UTC: for everything new, check every screen has all its action states end to end, then a Fable pass.
+- 2026-12-05 17:55 UTC: screens pages go back to one page per app page (feed, game page and so on), in flow order; new screens sit in place marked New; filter by device, with an All view showing the sizes in a row.
+- 2026-12-05 19:22 UTC: every button on a screen shows what it opens (Play card: Write a review, All reviews, Start over, Report a problem).
+- 2026-12-05 19:23 UTC: keep drawing missing screens page by page, in slice order.
+- 2026-12-05 19:30 UTC: the cookie notice (the first thing a new person sees) has the language button too, not only sign-in.
+- 2026-12-05 19:37 UTC: the inbox shows the whole Ask Ruken instead flow (AI helper first, a person at Ruken takes over).
+- 2026-12-05 19:41 UTC (card) and 19:42 UTC: gamepad = the same screens made gamepad friendly (focus ring, button hints), no separate TV mode, because phones and tablets need gamepad support too.
+- 2026-12-05 19:44 UTC: not every country has states: the second place field follows the country (State, Province and so on) and is left out where a country has none.
+- 2026-12-05 19:45 UTC: country, state and birthday are drop-down lists (our own, with search), as is standard.
+- 2026-12-05 19:46 UTC: it's "member address" (ruken.io/@name), not "friend address".
+- 2026-12-05 19:48 UTC: gamepad hints never print A/B/X/Y (pads differ); show buttons by place (bottom, right, left, top, shoulders), best effort.
+- 2026-12-05 19:49 UTC: mockups go one page at a time; get "Getting in" perfect before moving to the next page.
+- 2026-12-05 20:36 UTC: screens go on the gallery page of the app page they live on (You page items on You, inbox items on Inbox), even when another flow leads to them.
+- 2026-12-05 21:11 UTC: the language button sits top right, unless a close button is on the right; then it stays top left. It never covers the title.
+- 2026-12-05 21:17 UTC: every card and panel has three parts: a top row (title, back on the left, close on the right, the language button beside them), the content, and a bottom row (main actions and links). One thread per page applies it.
+- 2026-12-05 22:04 UTC: every mockup page is reviewed in this order: 1) end-to-end pass (is every action and state drawn), 2) consistency pass (things are done and aligned the same way everywhere), 3) visual pass (how each screen looks). Each pass runs on Fable, one read-only thread per batch of shots, then one fix pass and a reshoot.
+- 2026-12-05 23:08 UTC: Getting in approved. The Feed gets the three review passes in a row (end to end, consistency, visual), each followed by one fix pass.
+- 2026-12-05 23:16-23:17 UTC (cards): on the feed, the friend's face bubble and the playtest badge are marks, not buttons. Every signed-out tap (like, wishlist, settings, report) gets the one sign-in card. A clip that won't play keeps its game's name, maker and Play. Share opens with nobody ticked; All friends opens a list with search; a sent game can be undone while the Share card is open. Report's "Something else" gets a short box that can be left empty.
+- 2026-12-06 00:06 UTC: "r2 gallery works": mockup shots go in the R2 galleries (screens/<page>.html); no artifact screens pages needed.
+- 2026-12-06 00:19 UTC: Feed first open: no "swipe up for the next game" hint (people know how vertical reels work); keep only the sound hint.
+- 2026-12-06 00:22 UTC: Gamepad hints on the feed sit on the buttons themselves (Play/Wishlist, the game name, the tabs ends), no always-on hint bar.
+- 2026-12-06 00:25 UTC: No words where a picture or motion already says it (no subtitles for everything; do not talk down to players). First open: the Sound button just pulses, no sound hint card.
+- 2026-12-06 00:28 UTC: Gamepad: no button pictures on the feed; one small gamepad ? button (with a gamepad only) opens a card with a gamepad picture and arrows to what each control does. The Menu button jumps the glow to the menu bar.
+- 2026-12-06 00:34 UTC: Gamepad: the back triggers move along the menu bar (Home, Add, Inbox, You); shoulders stay Tabs.
+- 2026-12-06 00:34 UTC: Cards keep their Choose, Close, Move hint row.
+- 2026-12-06 00:41 UTC: Feed is done ("Feed is gold"). Next page in gallery order.
+- 2026-12-06 00:48 UTC: "Ask Ruken instead" on a studio question shows only after 2 days with no answer from the studio.
+- 2026-12-06 00:58 UTC: Writing anywhere with a gamepad opens our own gamepad keyboard (as in Search and sign in).
+- 2026-12-06 01:23 UTC: Inbox is done ("Inbox is good - proceed"). Next page in gallery order (Play).
+- 2026-12-06 01:30 UTC: A player can delete their own review: a Delete link in Change your review removes it right away, no Undo.
+- 2026-12-06 01:37 UTC: When Fable runs out, reviewer (and other Fable) sessions run on Opus 5.5, high effort.
+- 2026-12-06 02:29 UTC: Play is done ("Play is gold") and Join is done too. Next: the game page, all 3 passes (E2E, consistency, visual).
+- 2026-12-06 02:48 UTC: When a maker stops one playtester, that player is not told: the studio keeps "They won't be told" and the game page just goes back to Not out yet, with no note.
+- 2026-12-06 02:48 UTC: Deleting your own talk reply works like deleting your review: it goes right away, with no question and no Undo.
+- 2026-12-06 05:00 UTC: Every game must support gamepad and mobile (phone touch). No "Needs a computer" state on the game page; a game that only works on a computer is not allowed.
+- 2026-12-06 14:31 UTC: Use the space better on upright phones and tablets (game page: Follow and the bell beside the maker's name; Play, Repost and Share on one row).
+- 2026-12-06 14:33 UTC: On every page, the gamepad's right stick moves up and down; the bumpers switch tabs. The gamepad help card shows the sticks.
+- 2026-12-06 14:34 UTC: Toasts use our palette (felt green fill, raised-felt edge), never black and white. Typing with a gamepad on a phone held sideways must keep the box and Send visible above our keyboard.
 - 2026-12-06 14:40 UTC: "v18 is good enough" (the claude-md-kit copy at v18 is enough; the four PR 3 review hook follow-ups, findings 4, 5 and 6 and nit 2, are dropped from the queue and not done).
+- 2026-12-06 14:41 UTC: After the game page is finished, run the 3 passes (E2E, consistency, visual) on Join Ruken too, for unity.
+- 2026-12-06 14:54 UTC: Game page done ("proceed"). Next: Join Ruken, 3 passes.
+- 2026-12-06 14:57 UTC: The d-pad or the left stick moves up and down (between things on the page); the gamepad help picture draws clear front bumpers and back triggers. The right stick scrolls.
+- 2026-12-06 15:18 UTC: a 13 to 17 year old joins Ruken exactly like everyone else; the only difference for teens is a parent's permission for the custom feed.
+- 2026-12-06 15:18 UTC (card): Play for a signed-in person who isn't a member yet opens Join Ruken, then goes straight on to the game.

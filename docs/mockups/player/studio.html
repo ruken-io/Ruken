@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maker studio</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* The maker studio (owner, 16:32 UTC 12-05: "we need to create that page next"). Ported from Ruken V1's maker
+     screens (2026-11-14 maker screens redesign: one question per screen, a live game's home is a list of rooms,
+     changes are held for a quick check), redrawn in V2's look: solid green panels, solid blue main button, squircles.
+     Each room edits one part of the game page (game.html), so the maker can change everything players see.
+     Hashes: #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
+     #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty #helpans(.sent) #bundle #shares(.asked) #langcheck #verify.vno #sale.toosoon #sharesyes #undoq #closeq #live.prelaunch.held; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
+  .scr { display: none; }
+  .top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--felt); }
+  .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .top .where { font: 600 1.05rem/1.2 var(--font-text); color: var(--sage); margin-right: auto; }
+  .top .later { min-height: 48px; padding: 0 16px; border-radius: 16px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); }
+  .col { width: min(760px, 100% - 32px); margin: 0 auto; padding: 12px 0 64px; display: grid; gap: 18px; align-content: start; }
+  h1 { font: 400 2.8rem/1.08 var(--font-display); text-wrap: balance; }
+  h2 { font: 400 1.6rem/1.15 var(--font-display); }
+  .lede { font: 400 1.15rem/1.45 var(--font-text); color: var(--sage); }
+  .card { display: grid; gap: 12px; padding: 20px; border-radius: 26px; background: var(--felt-raised); }
+  .main { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 28px; font: 600 1.2rem/1 var(--font-text); color: #fff; }
+  .plain { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 20px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); color: var(--chalk); }
+  .link { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font: 600 1rem/1 var(--font-text); color: var(--pay-light); }
+  .quiet { font: 400 .98rem/1.4 var(--font-text); color: var(--sage); }
+  .icon { filter: none !important; }
+  .state { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px; font: 600 .9rem/1 var(--font-text); background: var(--felt); color: var(--sage); white-space: nowrap; }
+  .state.live { background: rgb(124 220 140 / .18); color: #a8eab3; }
+  .state.wait { background: rgb(167 212 228 / .16); color: var(--pay-light); }
+  .state.back { background: rgb(226 98 94 / .2); color: #ffb4ae; }
+  .clipbox { position: relative; overflow: hidden; border-radius: 16px; }
+  .clipbox .clip { position: absolute; inset: 0; display: block !important; }
+
+  /* Your games */
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .game { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px; border-radius: 24px; background: var(--felt-raised); text-align: left; }
+  .game .clipbox { aspect-ratio: 16 / 10; }
+  .game b { display: block; font: 400 1.6rem/1.1 var(--font-display); }
+  .game small { display: block; margin-top: 6px; font: 400 1rem/1.3 var(--font-text); color: var(--sage); }
+  .game > .icon { width: 26px; height: 26px; color: var(--sage); }
+  .empty { display: grid; justify-items: center; gap: 14px; padding: 40px 20px; border-radius: 28px; background: var(--felt-raised); text-align: center; }
+  .empty .big { width: 88px; height: 88px; border-radius: 50%; corner-shape: round !important; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
+  .empty .big .icon { width: 44px; height: 44px; }
+
+  /* One question per screen (V1 maker screens 4.1): the track across the top, the counter, the question, the answer. */
+  .track { position: fixed; left: 0; right: 0; top: 0; z-index: 4; display: flex; gap: 4px; height: 6px; }
+  .track i { flex: 1; background: rgb(255 255 255 / .12); } .track i.on { background: var(--pay-light); }
+  .count { font: 600 1.05rem/1 var(--font-text); color: var(--sage); }
+  .q h1 { font-size: 3.2rem; }
+  .box { min-height: 72px; display: flex; align-items: center; padding: 0 22px; border-radius: 20px; background: var(--felt-raised); box-shadow: inset 0 0 0 2px var(--pay-light); font: 400 1.5rem/1.2 var(--font-text); }
+  .box .caret { width: 2px; height: 30px; margin-left: 2px; background: var(--pay-light); }
+  .hint { font: 400 1.02rem/1.4 var(--font-text); color: var(--sage); }
+  .qbtns { display: flex; gap: 12px; align-items: center; }
+  .qbtns .main { min-width: 180px; }
+  .qbtns .plain { min-width: 120px; }
+  .enter { font: 400 .95rem/1 var(--font-text); color: var(--sage); }
+  .throw { justify-self: start; min-height: 44px; font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice { display: grid; gap: 6px; padding: 18px 20px; border-radius: 22px; background: var(--felt-raised); text-align: left; }
+  .choice b { font: 400 1.4rem/1.1 var(--font-display); }
+  .choice span { font: 400 1rem/1.35 var(--font-text); color: var(--sage); }
+  .choice.on { box-shadow: inset 0 0 0 3px var(--pay-light); }
+  .choice.on b::after { content: " ✓"; color: var(--pay-light); font-family: var(--font-text); }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags button { min-height: 52px; padding: 0 18px; border-radius: 18px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); }
+  .tags .on { background: var(--chalk); color: var(--felt); }
+  .clips { display: grid; gap: 14px; }
+  .clips h3 { font: 600 1.1rem/1.2 var(--font-text); display: flex; justify-content: space-between; gap: 10px; }
+  .clips h3 small { font-weight: 400; color: var(--sage); }
+  .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .strip > * { flex: none; }
+  .up { width: 96px; aspect-ratio: 9 / 16; }
+  .wd { width: 200px; aspect-ratio: 16 / 9; }
+  .strip .clipbox b { position: absolute; left: 6px; bottom: 6px; padding: 4px 8px; border-radius: 8px; background: rgb(17 19 20 / .78); font: 600 .8rem/1 var(--font-text); }
+  .add { display: grid; place-items: center; align-content: center; gap: 6px; border-radius: 16px; background: var(--felt-raised); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18); font: 600 .95rem/1.2 var(--font-text); color: var(--pay-light); text-align: center; padding: 8px; }
+  .add .icon { width: 26px; height: 26px; }
+  .cal { display: grid; gap: 10px; }
+  .cal .mo { display: flex; justify-content: space-between; align-items: center; font: 600 1.1rem/1 var(--font-text); }
+  .cal .mo button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--felt); }
+  .cal .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+  .cal .days span { min-height: 44px; display: grid; place-items: center; border-radius: 12px; font: 600 1rem/1 var(--font-text); }
+  .cal .days .h { min-height: 24px; color: var(--sage); font-size: .85rem; }
+  .cal .days .on { background: var(--pay); color: #fff; }
+  .cal .days .past { color: rgb(255 255 255 / .25); }
+
+  /* Check and send, Sent back: heading and button on the left, the sheet on the right (V1 4.2). */
+  .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; align-items: start; width: min(1180px, 100% - 32px); margin: 0 auto; padding: 12px 0 64px; }
+  .two .left { position: sticky; top: 92px; display: grid; gap: 16px; }
+  .sheet { display: grid; gap: 0; padding: 8px 20px; border-radius: 28px; background: var(--felt-raised); }
+  .ans { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; }
+  .ans + .ans { border-top: 1px solid rgb(255 255 255 / .1); }
+  .ans small { font: 400 .95rem/1 var(--font-text); color: var(--sage); }
+  .ans b { grid-column: 1; font: 600 1.1rem/1.3 var(--font-text); }
+  .ans .chg { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); font: 600 .95rem/1 var(--font-text); }
+  .ans .mini { grid-column: 1; display: flex; gap: 8px; margin-top: 6px; }
+  .ans .mini .clipbox.up { width: 44px; } .ans .mini .clipbox.wd { width: 92px; }
+  .ans.fix { margin: 6px -12px; padding: 14px 12px; border-radius: 18px; background: rgb(226 98 94 / .14); border: 0; }
+  .ans.fix + .ans { border-top: 0; }
+  .ans .why { grid-column: 1 / -1; font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
+  .ans.fix .chg { background: var(--pay); color: #fff; }
+
+  /* A live game's home: the game shown big over its own blurred clip, then the list of rooms (V1 5c, 10.3). */
+  .livebg { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+  .livebg .clip { position: absolute; inset: -40px; display: block !important; filter: blur(22px) brightness(.5); }
+  .livebg::after { content: ""; position: absolute; inset: 0; background: rgb(17 19 20 / .5); }
+  #s-live { position: relative; }
+  #s-live .top, #s-live .col { position: relative; z-index: 1; background: none; }
+  .gamehead { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .gamehead .clipbox { aspect-ratio: 16 / 9; border-radius: 22px; box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
+  .gamehead .txt { display: grid; gap: 12px; }
+  .gamehead h1 { font-size: 2.6rem; }
+  .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .room { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 80px; padding: 12px 16px; border-radius: 22px; background: var(--felt-raised); text-align: left; }
+  .room .ri { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
+  .room .ri .icon { width: 24px; height: 24px; }
+  .room b { display: block; font: 600 1.15rem/1.2 var(--font-text); }
+  .room small { display: block; margin-top: 4px; font: 400 .95rem/1.25 var(--font-text); color: var(--sage); }
+  .room .dot { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; background: var(--pip); font: 600 .9rem/1 var(--font-text); }
+  .room > .icon { width: 22px; height: 22px; color: var(--sage); }
+  .offbtn { justify-self: center; min-height: 48px; font: 600 1rem/1 var(--font-text); color: #ffb4ae; }
+
+  /* Rooms */
+  .rhd { display: grid; gap: 6px; }
+  .rhd small { font: 600 1rem/1 var(--font-text); color: var(--sage); }
+  .note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: rgb(167 212 228 / .12); font: 400 1rem/1.4 var(--font-text); }
+  .note .icon { width: 22px; height: 22px; flex: none; color: var(--pay-light); }
+  .field { display: grid; gap: 8px; }
+  .field > span { font: 600 1.05rem/1 var(--font-text); }
+  .area { min-height: 140px; padding: 16px; border-radius: 18px; background: var(--felt); font: 400 1.08rem/1.5 var(--font-text); }
+  .area.one { min-height: 60px; display: flex; align-items: center; padding: 0 16px; }
+  .area .ph { color: var(--sage); }
+  .row2 { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .post { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; }
+  .post + .post { border-top: 1px solid rgb(255 255 255 / .1); }
+  .post b { font: 600 1.08rem/1.25 var(--font-text); } .post small { grid-column: 1; font: 400 .92rem/1 var(--font-text); color: var(--sage); }
+  .post .chg { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); font: 600 .95rem/1 var(--font-text); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fact { display: grid; gap: 4px; padding: 12px 14px; border-radius: 16px; background: var(--felt); text-align: left; }
+  .fact small { font: 400 .9rem/1 var(--font-text); color: var(--sage); } .fact b { font: 600 1.02rem/1.25 var(--font-text); }
+  .xtra { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; }
+  .xtra + .xtra { border-top: 1px solid rgb(255 255 255 / .1); }
+  .xtra .clipbox { aspect-ratio: 16 / 10; }
+  .xtra b { display: block; font: 600 1.12rem/1.2 var(--font-text); } .xtra small { display: block; margin-top: 4px; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .xtra .side { display: grid; gap: 6px; justify-items: end; } .xtra .price { font: 600 1.15rem/1 var(--font-text); }
+  .prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .prices button { min-height: 72px; border-radius: 20px; background: var(--felt-raised); font: 600 1.3rem/1 var(--font-text); }
+  .prices .on { box-shadow: inset 0 0 0 3px var(--pay-light); }
+  .prices small { display: block; margin-top: 6px; font: 400 .85rem/1 var(--font-text); color: var(--sage); }
+  .ach { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; }
+  .ach + .ach { border-top: 1px solid rgb(255 255 255 / .1); }
+  .ach .rare { width: 64px; height: 56px; border-radius: 16px; display: grid; place-content: center; justify-items: center; gap: 2px; background: var(--felt); }
+  .ach .rare b { font: 600 1.3rem/1 var(--font-display); } .ach .rare small { font: 400 .78rem/1 var(--font-text); color: var(--sage); }
+  .ach .nm b { display: block; font: 600 1.08rem/1.2 var(--font-text); } .ach .nm small { display: block; margin-top: 4px; font: 400 .92rem/1.3 var(--font-text); color: var(--sage); }
+  .ach code { font: 600 .85rem/1 ui-monospace, monospace; padding: 3px 6px; border-radius: 6px; background: var(--felt); color: var(--pay-light); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .stat { display: grid; gap: 6px; padding: 16px; border-radius: 22px; background: var(--felt-raised); }
+  .stat small { font: 400 .95rem/1 var(--font-text); color: var(--sage); } .stat b { font: 600 2rem/1 var(--font-text); }
+  .stat span { font: 600 .92rem/1 var(--font-text); color: #a8eab3; }
+  .chart { display: grid; gap: 10px; }
+  .bars7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 160px; }
+  .bars7 i { display: block; border-radius: 10px 10px 4px 4px; background: var(--pay-light); height: var(--h); }
+  .bars7lab { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; font: 400 .85rem/1 var(--font-text); color: var(--sage); }
+  .sw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; text-align: left; }
+  .sw b { font: 600 1.08rem/1.25 var(--font-text); } .sw small { grid-column: 1; font: 400 .95rem/1.35 var(--font-text); color: var(--sage); }
+  .sw i { grid-column: 2; grid-row: 1 / span 2; width: 60px; height: 36px; border-radius: 18px; corner-shape: round !important; background: var(--pay); position: relative; }
+  .sw i::after { content: ""; position: absolute; right: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; corner-shape: round !important; background: #fff; }
+  .rev { display: grid; gap: 8px; padding: 14px 0; }
+  .rev + .rev { border-top: 1px solid rgb(255 255 255 / .1); }
+  .rev .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); }
+  .rev .who .avatar { width: 32px; height: 32px; }
+  .rev .who .st { margin-left: auto; color: var(--pay-light); }
+  .rev p { font: 400 1.02rem/1.45 var(--font-text); }
+  .rev .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rev .acts button { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); font: 600 .95rem/1 var(--font-text); display: inline-flex; align-items: center; gap: 6px; }
+  .rev .acts .icon { width: 18px; height: 18px; }
+  .rev .reply { padding: 12px 14px; border-radius: 16px; background: var(--felt); font: 400 .98rem/1.4 var(--font-text); }
+  .rev .reply b { display: block; margin-bottom: 4px; color: var(--pay-light); font: 600 .92rem/1 var(--font-text); }
+  .rev.flag { margin: 0 -12px; padding: 14px 12px; border-radius: 18px; background: rgb(226 98 94 / .12); }
+  .rev.flag .tag { justify-self: start; padding: 5px 10px; border-radius: 10px; background: rgb(226 98 94 / .25); color: #ffb4ae; font: 600 .85rem/1 var(--font-text); }
+  .pinned { justify-self: start; padding: 5px 10px; border-radius: 10px; background: var(--felt); color: var(--pay-light); font: 600 .85rem/1 var(--font-text); }
+  .toast { position: fixed; left: 50%; top: 18px; z-index: 6; transform: translateX(-50%); display: none; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 24px); padding: 14px 20px; border-radius: 22px; background: var(--felt-raised); font: 600 1.05rem/1.2 var(--font-text); box-shadow: 0 12px 32px rgb(0 0 0 / .4); }
+  .toast .icon { width: 22px; height: 22px; color: var(--pay-light); }
+  .waitline { display: none; }
+
+  /* Which screen shows */
+  body.games #s-games, body.gamesempty #s-gamesempty, body.q-name #s-q-name, body.q-clips #s-q-clips, body.q-kind #s-q-kind,
+  body.q-age #s-q-age, body.q-when #s-q-when, body.check #s-check, body.waiting #s-check, body.sentback #s-sentback, body.live #s-live,
+  body.takeoff #s-live, body.r-page #s-r-page, body.changed #s-r-page, body.r-post #s-r-post, body.r-store #s-r-store, body.x-kind #s-x-kind,
+  body.x-price #s-x-price, body.r-ach #s-r-ach, body.a-new #s-a-new, body.r-numbers #s-r-numbers, body.r-reviews #s-r-reviews,
+  body.r-talks #s-r-talks { display: block; }
+  /* Waiting: Check and send after the press. */
+  body.waiting .sendbtn, body.waiting .chg, body.waiting .throw { display: none !important; }
+  body.waiting .waitline { display: grid; gap: 10px; }
+  body.waiting .ck0 { display: none; } .ck1 { display: none; } body.waiting .ck1 { display: inline; }
+  /* A change held for a quick check. */
+  body.changed .toast { display: flex; } body.changed .heldnote { display: flex !important; } .heldnote { display: none !important; }
+  body.takeoff .rdim { display: block; } body.takeoff #takeoffp { display: flex; }
+
+  @media (orientation: portrait) and (min-width: 601px) {
+    .two { grid-template-columns: 1fr; width: min(680px, 100% - 32px); } .two .left { position: static; }
+    .gamehead { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .col, .two { width: calc(100% - 24px); }
+    h1 { font-size: 2.1rem; } .q h1 { font-size: 2.3rem; } .gamehead h1 { font-size: 2.1rem; }
+    .two { grid-template-columns: 1fr; gap: 18px; } .two .left { position: static; }
+    .game { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 12px; } .game b { font-size: 1.3rem; }
+    .choices { grid-template-columns: 1fr; }
+    .gamehead { grid-template-columns: 1fr; }
+    .rooms { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .prices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stats { grid-template-columns: 1fr 1fr; } .stats .stat:last-child { grid-column: 1 / -1; }
+    .xtra { grid-template-columns: 84px minmax(0, 1fr); } .xtra .side { grid-column: 2; justify-items: start; grid-auto-flow: column; align-items: center; gap: 12px; }
+    /* Thumb-first: a question's buttons sit in a bar at the bottom (V1 4.3). */
+    .qbtns { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 12px 12px 16px; background: var(--felt); box-shadow: 0 -10px 24px rgb(0 0 0 / .3); }
+    .qbtns .main { flex: 1; min-width: 0; } .qbtns .plain { min-width: 96px; } .enter { display: none; }
+    .q { padding-bottom: 110px; }
+    .up { width: 78px; } .wd { width: 150px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .col { width: min(820px, 100% - 24px); gap: 12px; }
+    h1 { font-size: 2rem; } .q h1 { font-size: 2.1rem; }
+    .top { padding: 8px 14px; } .top .round { width: 44px; height: 44px; }
+    .box { min-height: 56px; font-size: 1.25rem; } .main { min-height: 52px; } .plain { min-height: 48px; }
+    .enter { display: none; }
+    .two { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px; } .two .left { top: 72px; }
+    .gamehead h1 { font-size: 2rem; }
+    .room { min-height: 64px; }
+  }
+
+  /* Fable pass (16:40 UTC 12-05) */
+  .q .track { display: flex; }
+  .gamehead .state { justify-self: start; width: max-content; }
+  .gamehead .clipbox { max-height: 34vh; }
+  @media (orientation: portrait) { .gamehead .clipbox { max-height: 28vh; width: auto; aspect-ratio: 16 / 9; justify-self: start; } }
+  .strip { flex-wrap: wrap; overflow: visible; }
+  .field .area { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .22); }
+  .notyet { background: var(--felt-raised) !important; color: var(--sage) !important; }
+  .xtra { width: 100%; text-align: left; grid-template-columns: 120px minmax(0, 1fr) auto 22px; } .xtra > .icon, .ach > .icon { width: 22px; height: 22px; color: var(--sage); }
+  button.ach { width: 100%; text-align: left; grid-template-columns: 64px minmax(0, 1fr) auto 22px; }
+  .cp { display: inline-grid; place-items: center; min-height: 32px; padding: 0 10px; margin-left: 4px; border-radius: 10px; background: var(--felt); font: 600 .85rem/1 var(--font-text); color: var(--pay-light); vertical-align: middle; }
+  .post .chg, .ans .chg { background: var(--felt); }
+  .sticky { position: sticky; bottom: 12px; z-index: 2; box-shadow: 0 -12px 0 var(--felt), 0 10px 24px rgb(0 0 0 / .3); }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .head { flex-direction: column; align-items: stretch; } .head .main { width: 100%; }
+    .card > .row2 { flex-direction: column; align-items: stretch; }
+    .xtra { grid-template-columns: 84px minmax(0, 1fr) 22px; } .xtra .side { grid-column: 2; grid-row: 2; } .xtra > .icon { grid-column: 3; grid-row: 1 / span 2; }
+    button.ach { grid-template-columns: 64px minmax(0, 1fr) 22px; } button.ach .state { grid-column: 2; justify-self: start; } button.ach > .icon { grid-column: 3; grid-row: 1 / span 2; }
+    #s-sentback .two .left { display: contents; } #s-sentback .two { grid-template-areas: none; }
+    #s-sentback .left h1 { order: 1; } #s-sentback .left .lede { order: 2; } #s-sentback .sheet { order: 3; } #s-sentback .left .main { order: 4; } #s-sentback .left .link { order: 5; }
+  }
+  @media (orientation: portrait) and (min-width: 601px) {
+    #s-sentback .two .left { display: contents; }
+    #s-sentback .left h1 { order: 1; } #s-sentback .left .lede { order: 2; } #s-sentback .sheet { order: 3; } #s-sentback .left .main { order: 4; } #s-sentback .left .link { order: 5; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .qbtns { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 8px 14px 10px; background: var(--felt); box-shadow: 0 -10px 24px rgb(0 0 0 / .3); justify-content: flex-end; }
+    .qbtns .main { min-width: 200px; } .q { padding-bottom: 80px; }
+  }
+
+  /* More screens: becoming a maker, the files, passed, new version, taken off, throw away. */
+  body.q-maker #s-q-maker, body.q-files #s-q-files, body.golive #s-golive, body.r-version #s-r-version, body.offhome #s-live, body.throwq #s-games { display: block; }
+  .off1 { display: none !important; } body.offhome .on1 { display: none !important; } body.offhome .off1 { display: inline-flex !important; } body.offhome .lede .off1 { display: inline !important; }
+  .copying, .failed { display: none; }
+  .copying { align-items: center; gap: 12px; font: 600 1.05rem/1.2 var(--font-text); }
+  .spin { width: 24px; height: 24px; border-radius: 50%; corner-shape: round !important; border: 3px solid rgb(255 255 255 / .2); border-top-color: var(--pay-light); }
+  body.copy .copying { display: flex; }
+  body.nostart .failed { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: rgb(226 98 94 / .14); } .failed b { font: 600 1.1rem/1.2 var(--font-text); color: #ffb4ae; } .failed span { font: 400 1rem/1.4 var(--font-text); }
+  body.nostart .okhint { display: none; }
+  body.copy #s-q-files .qbtns .main { background: var(--felt-raised) !important; color: var(--sage); }
+  body.throwq .rdim { display: block; } body.throwq #throwq { display: flex; }
+  @media (max-height: 500px) and (orientation: landscape) { #s-golive .clipbox { width: auto !important; height: 46vh; } }
+
+  /* The V1 questions redrawn, empty rooms, the maker's share (16:45-16:46 UTC 12-05). */
+  body.q-line #s-q-line, body.q-about #s-q-about, body.q-facts #s-q-facts, body.agree #s-agree { display: block; }
+  .fgroup { display: grid; gap: 10px; } .fgroup h3 { font: 600 1.1rem/1 var(--font-text); color: var(--sage); }
+  .tags button .icon { width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
+  #s-q-about .area { min-height: 200px; font: 400 1.2rem/1.5 var(--font-text); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  #s-q-about .caret { display: inline-block; width: 2px; height: 1.2em; vertical-align: -3px; background: var(--pay-light); }
+  #s-q-line .box { font-size: 1.3rem; line-height: 1.3; padding: 16px 22px; }
+  .deal { gap: 16px; } .deal p { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; font: 400 1.1rem/1.45 var(--font-text); }
+  .deal .icon { width: 24px; height: 24px; color: var(--pay-light); margin-top: 2px; } .deal b { font-weight: 600; }
+  .prices small { color: #a8eab3; }
+  .none1 { display: none !important; }
+  body.nothing .none1 { display: grid !important; } body.nothing p.none1 { display: block !important; } body.nothing .has1 { display: none !important; }
+
+  /* Studio team (16:53 UTC card) and the age questions (16:53 UTC card). */
+  body.team #s-team, body.joinstudio #s-joinstudio { display: block; }
+  .studio { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-radius: 24px; background: var(--felt-raised); text-align: left; }
+  .studio b { display: block; font: 400 1.4rem/1.1 var(--font-display); } .studio small { display: block; margin-top: 4px; font: 400 1rem/1.2 var(--font-text); color: var(--sage); }
+  .studio .plain { background: var(--felt); min-height: 48px; }
+  .faces { display: flex; } .faces .avatar { width: 40px; height: 40px; border: 3px solid var(--felt-raised); } .faces .avatar + .avatar { margin-left: -12px; }
+  .faces.big3 .avatar { width: 72px; height: 72px; border-color: var(--felt); } .faces.big3 .avatar + .avatar { margin-left: -20px; }
+  .mem { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-height: 64px; text-align: left; }
+  .mem + .mem { border-top: 1px solid rgb(255 255 255 / .1); padding-top: 12px; }
+  .mem .avatar { width: 48px; height: 48px; } .mem b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .mem small { display: block; margin-top: 4px; font: 400 .98rem/1.2 var(--font-text); color: var(--sage); }
+  .mem > .icon { width: 22px; height: 22px; color: var(--sage); } .waitmem .avatar { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .3); }
+  .mem.pick { padding: 10px 14px; border-radius: 20px; background: var(--felt-raised); } .mem.pick > .icon { color: var(--pay-light); }
+  .roles p { display: grid; gap: 2px; font: 400 1rem/1.4 var(--font-text); color: var(--sage); } .roles p b { font: 600 1.05rem/1.2 var(--font-text); color: var(--chalk); }
+  .tdim { display: none; position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / .55); }
+  body.invitep .tdim, body.rolep .tdim { display: block; } body.invitep #invitep, body.rolep #rolep { display: flex; }
+  body.sent .toast { display: flex; } body.sent .waitmem { box-shadow: none; }
+  .mem .avatar, .faces .avatar { border-radius: 50%; corner-shape: round !important; }
+  #invitep .box { align-self: stretch; justify-content: flex-start; }
+  .agecard { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; box-shadow: inset 0 0 0 2px var(--pay-light); }
+  .agebig { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: var(--pay-light); color: var(--felt); font: 600 1.6rem/1 var(--font-display); }
+  .agecard b { display: block; font: 600 1.15rem/1.25 var(--font-text); } .agecard small { display: block; margin-top: 6px; font: 400 1rem/1.4 var(--font-text); color: var(--sage); }
+  @media (max-width: 600px) and (orientation: portrait) { .studio { grid-template-columns: auto minmax(0, 1fr); } .studio .plain { grid-column: 1 / -1; } }
+
+  /* Studios part 2: switcher, Owner's OK, leaving, verified tick (owner 16:54-16:55 UTC). */
+  body.okchange #s-okchange, body.verify #s-verify { display: block; }
+  .switcher { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px 0 8px; margin-right: auto; border-radius: 20px; background: var(--felt-raised); font: 600 1.1rem/1 var(--font-text); }
+  .switcher .avatar { width: 36px; height: 36px; border-radius: 50%; corner-shape: round !important; } .switcher .icon { width: 20px; height: 20px; color: var(--sage); }
+  .askrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-radius: 24px; background: rgb(167 212 228 / .14); box-shadow: inset 0 0 0 2px rgb(167 212 228 / .4); text-align: left; }
+  .askrow .avatar { width: 44px; height: 44px; border-radius: 50%; corner-shape: round !important; } .askrow b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .askrow small { display: block; margin-top: 4px; color: var(--sage); font: 400 .98rem/1.3 var(--font-text); } .askrow .plain { background: var(--felt); min-height: 48px; }
+  .askrow { display: none; } body.asks .askrow { display: grid; }
+  .minisw { width: 52px; height: 32px; border-radius: 16px; corner-shape: round !important; background: var(--pay); position: relative; } .minisw::after { content: ""; position: absolute; right: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; corner-shape: round !important; background: #fff; }
+  .vcard { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; } .vcard b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .vcard small { display: block; margin-top: 4px; color: var(--sage); font: 400 .98rem/1.3 var(--font-text); }
+  .vb.big { font-size: 56px; }
+  body.leavep .tdim, body.switchp .tdim { display: block; } body.leavep #leavep, body.switchp #switchp { display: flex; }
+  #s-okchange .left .plain { justify-self: stretch; } .was { color: var(--sage); text-decoration: line-through; text-decoration-color: rgb(255 255 255 / .3); }
+  mark { background: rgb(124 220 140 / .22); color: #c9f2d0; padding: 0 4px; border-radius: 6px; }
+  .steps { gap: 14px; } .steps p { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
+  .steps p b { display: block; font: 600 1.05rem/1.25 var(--font-text); color: var(--chalk); } .steps p > .icon { width: 22px; height: 22px; color: var(--sage); } .steps p.ok > .icon { color: #a8eab3; }
+  .steps .plain { min-height: 48px; padding: 0 16px; background: var(--felt); }
+  .bz { display: none; } body.biz .bz { display: grid; } body.biz .sm { display: none; } body.biz .vmaker { box-shadow: none; } body.biz .vmaker b::after { content: none; } body.biz .vbiz { box-shadow: inset 0 0 0 3px var(--pay-light); } body.biz .vbiz b::after { content: " ✓"; color: var(--pay-light); }
+  .vsentnote { display: none !important; } body.vsent .vsentnote { display: flex !important; } body.vsent .sticky, body.vsent .choices, body.vsent .steps { display: none; }
+  .choice b .vb { font-size: 1.1em; display: inline-block; } .choice b { display: block; }
+  @media (max-width: 600px) and (orientation: portrait) { .askrow { grid-template-columns: 44px minmax(0, 1fr); } .askrow .plain { grid-column: 1 / -1; } .steps p { grid-template-columns: 26px minmax(0, 1fr); } .steps p .plain { grid-column: 2; justify-self: start; } .vcard { grid-template-columns: auto minmax(0, 1fr); } .vcard .link { grid-column: 2; } }
+  .addr { font: 400 1.05rem/1.4 var(--font-text); color: var(--sage); } .addr b { color: var(--chalk); font-weight: 600; } .addr .free { color: #a8eab3; font-weight: 600; margin-left: 6px; }
+
+  /* Numbers, fleshed out (owner 17:01 UTC 12-05): ranges, funnel, clips, coming back, devices, places, money. */
+  .col.wide { width: min(1100px, 100% - 32px); }
+  .range { display: flex; gap: 8px; flex-wrap: wrap; } .range button { min-height: 48px; padding: 0 18px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); color: var(--sage); } .range .on { background: var(--chalk); color: var(--felt); }
+  .stats.six { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stat b { font-size: 1.7rem; } .stat span.flat { color: var(--sage); }
+  .ncards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .hbars { display: grid; gap: 12px; }
+  .hb { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font: 400 1rem/1.2 var(--font-text); }
+  .hb i { height: 14px; width: max(var(--w), 1%); border-radius: 2px 4px 4px 2px; background: var(--pay-light); }
+  .hb b { font: 600 1rem/1 var(--font-text); text-align: right; } .hb small { grid-column: 2 / -1; color: var(--sage); font: 400 .9rem/1.2 var(--font-text); }
+  .cliprow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; } .cliprow .clipbox.up { width: 44px; aspect-ratio: 9 / 16; } .cliprow .clipbox.wd { width: 64px; aspect-ratio: 16 / 9; }
+  .cliprow b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .cliprow small { display: block; margin-top: 4px; color: var(--sage); font: 400 .95rem/1.3 var(--font-text); }
+  .best { padding: 3px 8px; border-radius: 8px; background: rgb(124 220 140 / .18); color: #a8eab3; font: 600 .8rem/1 var(--font-text); }
+  code { font: 500 .92em/1 ui-monospace, monospace; }
+  @media (max-width: 1100px) { .stats.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (orientation: portrait) { .ncards { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) and (orientation: portrait) { .stats.six { grid-template-columns: 1fr 1fr; } .stats.six .stat:last-child { grid-column: auto; } .hb { grid-template-columns: 7.5em minmax(0, 1fr) auto; } }
+  /* Acceptance rate (owner 17:12 UTC; V1 decision day 5.2-5.3: "A person checks every game." until 20 are decided). */
+  .hgrp { display: grid; gap: 8px; } .rate { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px; background: rgb(167 212 228 / .14); color: var(--pay-light); font: 600 .95rem/1 var(--font-text); } .rate .icon { width: 16px; height: 16px; }
+  .accepted { position: relative; z-index: 1; min-height: 100vh; align-content: center; justify-items: center; text-align: center; } .accepted h1 { font-size: 4rem; } .rate.big { justify-self: center; font-size: 1.05rem; padding: 8px 14px; }
+  #s-golive .livebg { position: fixed; } .accepted .clipbox { max-height: 30vh; width: auto !important; } .accepted { gap: 14px; }
+
+  /* The 14 studio gaps (owner card 17:10 UTC: all of them). */
+  body.studiohome #s-studio, body.agent #s-agent, body.preview #s-preview, body.autocheck #s-autocheck, body.versions #s-versions, body.kit #s-kit,
+  body.sale #s-sale, body.money #s-money, body.langs #s-langs, body.history #s-history, body.help #s-help, body.notify #s-notify { display: block; }
+  .aibox { display: grid; gap: 8px; justify-items: center; margin-top: 8px; padding: 16px; border-radius: 20px; background: var(--felt); max-width: 520px; }
+  .aibox b { font: 600 1.1rem/1.2 var(--font-text); } .aibox span { font: 400 1rem/1.4 var(--font-text); color: var(--sage); }
+  .cmd { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; justify-self: start; padding: 10px 10px 10px 16px; border-radius: 16px; background: rgb(0 0 0 / .3); font: 500 1.05rem/1.2 ui-monospace, monospace; color: var(--chalk); max-width: 100%; overflow-wrap: anywhere; }
+  .cmd.big { justify-self: stretch; font-size: .95rem; }
+  .ri.sm { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--felt); color: var(--pay-light); } .ri.sm .icon { width: 22px; height: 22px; }
+  .keynew { display: none; gap: 6px; } .keynew small { color: var(--sage); } body.agent.newkey .keynew { display: grid; } body.newkey .toast { display: flex; }
+  .sw.off i { background: var(--felt); } .sw.off i::after { right: auto; left: 4px; background: var(--sage); }
+  .qr { justify-items: center; text-align: center; } .qrbox { width: 200px; height: 200px; border-radius: 16px; background: #fff repeating-conic-gradient(#112f2c 0 25%, #fff 0 50%) 0 0 / 25px 25px; box-shadow: inset 0 0 0 14px #fff; }
+  .qr b { font: 600 1.1rem/1.2 var(--font-text); } .qr small { color: var(--sage); }
+  .steps p.warn > .icon { color: var(--pay-light); } .steps p:not(.ok):not(.warn) > .icon[data-icon], .steps p:not(.ok):not(.warn) > .icon { color: #ffb4ae; }
+  .ver, .hist { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; } .ver + .ver, .hist + .hist { border-top: 1px solid rgb(255 255 255 / .1); }
+  .hist { grid-template-columns: 48px minmax(0, 1fr) auto; } .hist .avatar { width: 44px; height: 44px; border-radius: 50%; corner-shape: round !important; }
+  .ver b, .hist b { display: block; font: 600 1.05rem/1.25 var(--font-text); } .ver small, .hist small { display: block; margin-top: 4px; color: var(--sage); font: 400 .95rem/1.3 var(--font-text); }
+  .ver .plain { background: var(--felt); min-height: 48px; }
+  body.rollq .tdim, body.appealp .tdim { display: block; } body.rollq #rollq, body.appealp #appealp { display: flex; } body.rollback .toast { display: flex; }
+  .launch { display: none; gap: 10px; } body.prelaunch .launch { display: grid; } .launch p { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; font: 400 1.02rem/1.35 var(--font-text); } .launch p .icon { width: 20px; height: 20px; color: var(--pay-light); } .launch p.ok { color: var(--sage); } .launch p.ok .icon { color: #a8eab3; }
+  .trybtn { justify-self: stretch; } .mcheck { align-items: center; } .mcheck .link { display: inline; min-height: 0; }
+  .engine .link { display: inline; min-height: 0; }
+  .ok2 { display: flex; gap: 10px; align-items: center; color: #a8eab3; font: 600 1.02rem/1.35 var(--font-text); } .ok2 .icon { width: 22px; height: 22px; }
+  @media (max-width: 600px) and (orientation: portrait) { .ver { grid-template-columns: 1fr; } .ver .plain, .ver .state { justify-self: start; } .hist { grid-template-columns: 44px minmax(0, 1fr); } .hist .link { grid-column: 2; justify-self: start; } }
+
+  /* Studio inbox (owner 17:22 UTC: Your turn is only for people as players; studios get their own place). */
+  .inboxbtn { position: relative; width: 52px; height: 52px; background: var(--felt-raised); } .inboxbtn .dot { position: absolute; top: -4px; right: -4px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--pay-light); color: var(--felt-deep); font: 700 .85rem/24px var(--font-display); text-align: center; corner-shape: round !important; }
+  body.inbox #s-inbox, body.inboxempty #s-inbox { display: block; }
+  .ib { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; text-align: left; width: 100%; }
+  .ib + .ib { border-top: 1px solid rgb(255 255 255 / .1); }
+  .ib .ri, .ib .avatar { grid-row: 1 / span 2; width: 44px; height: 44px; } .ib .avatar { border-radius: 50%; corner-shape: round !important; }
+  .ib b { font: 600 1.1rem/1.3 var(--font-text); } .ib small { grid-column: 2; color: var(--sage); font: 400 .98rem/1.3 var(--font-text); }
+  .ib .plain, .ib .when { grid-column: 3; grid-row: 1 / span 2; } .ib .when { color: var(--sage); font: 400 .95rem/1 var(--font-display); } .ib .plain { background: var(--felt); min-height: 48px; }
+  .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
+  #s-inbox .ibempty { display: none; } body.inboxempty #s-inbox .ibempty { display: grid; } body.inboxempty #s-inbox .card { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .ib { grid-template-columns: 44px minmax(0, 1fr); } .ib .plain { grid-column: 2; grid-row: auto; justify-self: start; } .ib .when { grid-column: 2; grid-row: auto; } }
+  .launch .lh2 { margin-top: 10px; }
+  .launch .lnote { color: var(--sage); font: 400 .95rem/1.35 var(--font-text); }
+  /* Undo from History (owner card 17:23 UTC). */
+  .hbtns { display: flex; gap: 8px; align-items: center; } .hundo { min-height: 44px; padding: 0 14px; background: var(--felt); }
+  .undonote { display: none; } body.undone .undonote { display: flex; } .undrow, .undpill { display: none !important; } body.undone .undrow { display: grid !important; } body.undone .undpill { display: inline-flex !important; } .undpill { margin-left: 8px; padding: 3px 10px; border-radius: 10px; background: var(--felt); color: var(--sage); font: 600 .85rem/1.2 var(--font-text); vertical-align: 2px; } body.undone #s-history .hist:nth-child(3) .hundo:last-child { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .hist .hbtns { grid-column: 2; } }
+  body.history.undone #s-history { display: block; }
+  /* Audit 17:45 UTC */
+  body.helpans #s-helpans, body.bundle #s-bundle, body.shares #s-shares, body.langcheck #s-langcheck { display: block; }
+  #s-helpans .a1 { display: none; } body.sent #s-helpans .a1 { display: flex; } body.sent #s-helpans .a0 { display: none; }
+  #s-shares .s1 { display: none; } body.asked #s-shares .s1 { display: grid; } body.asked #s-shares .s0 { display: none; }
+  .ok100 { color: #a8eab3; } .acts.tr { display: flex; gap: 10px; } .acts.tr .plain { min-height: 48px; }
+  .vnonote { display: none; } body.vno .vnonote { display: grid; } body.vno #s-verify :is(.sticky, .choices, .steps) { display: none; }
+  .toosoonnote { display: none !important; } body.toosoon .toosoonnote { display: flex !important; } body.toosoon #s-sale .sticky { opacity: .45; }
+  /* Fable pass 17:50 UTC */
+  .pl1 { display: none !important; } body.prelaunch .pl1 { display: inline !important; } body.prelaunch .state.pl1 { display: inline-flex !important; } body.prelaunch .pl0 { display: none !important; }
+  .ts1 { display: none; } body.toosoon .ts1 { display: inline; } body.toosoon .ts0 { display: none; }
+  .msgb { justify-self: end; display: grid; gap: 6px; max-width: 560px; padding: 16px 18px; border-radius: 22px; background: rgb(167 212 228 / .16); } .msgb small { color: var(--sage); } .msgb p { font: 400 1.08rem/1.45 var(--font-text); }
+  #s-helpans .msgb.a1, #s-helpans .main.a1 { display: none; } body.sent #s-helpans .msgb.a1 { display: grid; } body.sent #s-helpans .main.a1 { display: flex; }
+  .ibchips { display: flex; gap: 8px; flex-wrap: wrap; } .ibchips button { min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .ibchips .on { background: var(--chalk); color: var(--felt-deep); }
+  .ib .when { font: 400 .95rem/1.2 var(--font-text) !important; }
+  .pct { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; font: 600 1.1rem/1 var(--font-text); } .pct .box { min-width: 110px; min-height: 52px; display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 16px; border-radius: 16px; background: var(--felt); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18); font: 600 1.3rem/1 var(--font-display); } .pct .box small { color: var(--sage); font-size: 1rem; }
+  .ok100 { display: flex; align-items: center; gap: 8px; color: #a8eab3; font: 600 1rem/1.2 var(--font-text); } .ok100 .icon { width: 20px; height: 20px; }
+  .okd { display: flex; align-items: center; gap: 8px; color: #a8eab3; font: 600 1rem/1.2 var(--font-text); } .okd .link { margin-left: auto; }
+  .chip2 { min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 16px; background: var(--felt); font: 600 1rem/1 var(--font-text); } .chip2 .icon { width: 18px; height: 18px; }
+  .main.dim { opacity: .5; }
+  .ach .nm small { display: block; } .ach code { white-space: nowrap; } .rev.flag .tag { color: #fff !important; }
+  body.undoq .tdim, body.closeq .tdim { display: block; } body.undoq #undoq, body.closeq #closeq { display: flex; } body.undoq #s-history, body.closeq #s-r-talks { display: block; }
+  body.sharesyes #s-sharesyes { display: block; }
+  .heldnote { display: none !important; } body.held .heldnote { display: flex !important; } body.held .launch h2 { color: #ffb4ae; }
+  /* Test clips (V1 learned feed 6.4, plan slice 4): up to 5 clip pairs; the feed tries each; a plain note, never a
+     number, says which one isn't working. #clips */
+  body.clips #s-clips { display: block; }
+  .cp2 { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .08); }
+  .cp2:first-of-type { border-top: 0; }
+  .cp2 .t9 { width: 44px; aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; position: relative; } .cp2 .t16 { width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; position: relative; }
+  .cp2 .clip { position: absolute; inset: 0; } .cp2 b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .cp2 small { display: block; margin-top: 6px; }
+  .cp2 .acts { display: flex; gap: 8px; } .cp2 .acts button { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); font: 600 .95rem/1 var(--font-text); }
+  .tip { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgb(255 210 63 / .12); color: #ffe58a; font: 600 .98rem/1.35 var(--font-text); }
+  @media (max-width: 600px) and (orientation: portrait) { .cp2 { grid-template-columns: auto auto minmax(0, 1fr); } .cp2 .acts { grid-column: 1 / -1; } .cp2 .t16 { width: 84px; } }
+  /* Owner 21:17 UTC 12-05: every card, sheet and panel is a top row (title; back on the left, close on the right),
+     the content, then a bottom row (main actions and links), so nothing overlaps. Panels scroll only in the middle. */
+  .ctop { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .ctop h2 { margin-right: auto; } .ctop > p { flex-basis: 100%; margin-top: -6px; }
+  .cbot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .1); }
+  .cbot .okd { flex: 1; } .cbot .plain { background: var(--felt); min-height: 52px; }
+  .vcard { grid-template-columns: 1fr; } .vcard .ctop h2 { font: 600 1.15rem/1.25 var(--font-text); }
+  .vnonote .cbot { display: grid; } .vnonote .cbot .link { justify-self: center; }
+  .rpanel.done { overflow: hidden; gap: 0; text-align: left; } .rpanel.done > div { align-self: stretch; } .rpanel::before { margin-bottom: 10px; }
+  .rpanel.done .ptop h2 { justify-content: flex-start; }
+  .rpanel .ptop { flex: none; display: flex; align-items: center; gap: 12px; padding: 4px 0 14px; border-bottom: 1px solid rgb(255 255 255 / .12); }
+  .rpanel .ptop h2 { padding-right: 0; margin-right: auto; min-width: 0; }
+  .rpanel .ptop .x { position: static; flex: none; }
+  .rpanel .pmid { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 16px 0; }
+  .rpanel .pmid > p { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
+  .rpanel .pbot { flex: none; display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .12); }
+  .rpanel .pbot .go { position: static; box-shadow: none; }
+  .rpanel .alt2 { min-height: 52px; border-radius: 20px; font: 600 1.1rem/1 var(--font-text); color: var(--pay-light); }
+  @media (min-width: 601px) and (min-height: 501px) { .rpanel .pbot:has(.alt2) { grid-template-columns: 1fr 1fr; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .rpanel .ptop { padding-bottom: 8px; } .rpanel .pmid { padding: 10px 0; gap: 10px; }
+    .rpanel .pbot { padding-top: 8px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .rpanel .alt2 { min-height: 48px; }
+  }
+</style>
+</head>
+<body class="games">
+<main class="screen solidpage" data-state="ready">
+
+<!-- Your games -->
+<section class="scr" id="s-games">
+  <header class="top"><button class="round" aria-label="Back to You"><i data-icon="back"></i></button><button class="switcher"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<i data-icon="down"></i></button><button class="round inboxbtn" aria-label="Studio inbox, 3 new"><i data-icon="bell"></i><span class="dot">3</span></button></header>
+  <div class="col">
+    <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid"><i data-icon="plus"></i>Add a game</button></div>
+    <button class="studio"><span class="faces"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Your studio · 3 people</small></span><span class="plain">Studio</span></button>
+    <button class="askrow"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's page</b><small>It needs your OK before we check it.</small></span><span class="plain">Look at it</span></button>
+    <button class="game"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
+    <button class="game"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you soon.</small></span><i data-icon="next"></i></button>
+    <button class="game"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button>
+  </div>
+</section>
+<section class="scr" id="s-gamesempty">
+  <header class="top"><button class="round" aria-label="Back to You"><i data-icon="back"></i></button><span class="where">Maker studio</span></header>
+  <div class="col">
+    <span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span>
+    <div class="empty"><span class="big"><i data-icon="games"></i></span><h2>Make games? Put yours on Ruken.</h2><p class="lede">Answer a few questions, add a clip, and a person checks it. Only the best get in: 12% of games so far. Then anyone can swipe to it and play.</p><button class="main solid"><i data-icon="plus"></i>Add a game</button><div class="aibox"><b>Or let your AI helper do it</b><span>Tell Claude, Cursor or any AI helper: "Put my game on Ruken." It uses the same steps as these screens.</span><code class="cmd">npx ruken mcp<span class="cp">Copy</span></code></div></div>
+  </div>
+</section>
+
+<!-- Questions, one per screen -->
+<section class="scr q" id="s-q-name">
+  <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 1 of 9</span>
+    <h1>What's your game called?</h1>
+    <div class="box">Moss Runner<span class="caret"></span></div>
+    <p class="addr">Its page: <b>ruken.io/g/moss-runner</b> <span class="cp">Change</span> <span class="free">✓ It's free</span></p>
+    <p class="hint">You can change the name later. The page address stays the same, so links you've shared keep working.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-clips">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 4 of 9</span>
+    <h1>Add clips of Moss Runner</h1>
+    <p class="lede">These play in the feed. Show the game being played, 15 to 60 seconds each. Add at least one.</p>
+    <div class="clips card">
+      <h3>Upright, for phones <small>2 added, up to 5</small></h3>
+      <div class="strip"><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:32</b></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:45</b></span><button class="add up"><i data-icon="plus"></i>Add</button></div>
+      <h3>Wide, for computers <small>1 added, up to 5</small></h3>
+      <div class="strip"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><b>0:48</b></span><button class="add wd"><i data-icon="plus"></i>Add a wide clip</button></div>
+      <h3>Pictures <small>3 added, up to 10</small></h3>
+      <div class="strip"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div></span><button class="add wd"><i data-icon="image"></i>Add a picture</button></div>
+    </div>
+    <p class="hint">Only have one shape? That's fine. We fit it to the other.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-kind">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 6 of 9</span>
+    <h1>What kind of game is it?</h1>
+    <p class="lede">Pick up to 3. Players find games this way.</p>
+    <div class="tags"><button class="on">Jumping</button><button class="on">Cute</button><button class="on">Short levels</button><button>Puzzle</button><button>Racing</button><button>Scary</button><button>Story</button><button>Shooting</button><button>Cozy</button><button>Fighting</button><button>Cards</button><button>Sports</button><button>With friends</button><button>Funny</button><button>Hard</button></div>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-age">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 8 of 9</span>
+    <h1>What's in Moss Runner?</h1>
+    <p class="lede">Tap what fits. We work out the age from your answers.</p>
+    <div class="fgroup"><h3>Fighting</h3><div class="tags one"><button class="on">None</button><button>Cartoon</button><button>Real-looking</button><button>With blood</button></div></div>
+    <div class="fgroup"><h3>Scary bits</h3><div class="tags one"><button class="on">None</button><button>A little</button><button>Very scary</button></div></div>
+    <div class="fgroup"><h3>Rude words</h3><div class="tags one"><button>None</button><button class="on">A few mild ones</button><button>Strong or lots</button></div></div>
+    <div class="fgroup"><h3>Grown-up things</h3><div class="tags"><button class="on">None</button><button>Drinking or smoking</button><button>Drugs</button><button>Sex or nudity</button></div></div>
+    <label class="field"><span>Tell players more (you don't have to)</span><div class="area one">One rude word in a song on level 3.<span class="caret"></span></div></label>
+    <div class="card agecard"><span class="agebig">12+</span><span><b>Moss Runner is for 12 and up</b><small>Players see: "12 and up · A few mild rude words · One rude word in a song on level 3."</small></span></div>
+    <p class="hint">Change an answer and the age changes with it. We check it too.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-when">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 9 of 9</span>
+    <h1>When can people play it?</h1>
+    <div class="choices">
+      <button class="choice"><b>Right away</b><span>As soon as we've checked it.</span></button>
+      <button class="choice on"><b>On a day I pick</b><span>Until then, players can add it to their wishlist.</span></button>
+    </div>
+    <div class="card cal">
+      <div class="mo"><button aria-label="Last month"><i data-icon="back"></i></button>January 2027<button aria-label="Next month"><i data-icon="next"></i></button></div>
+      <div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="on">30</span><span>31</span></div>
+    </div>
+    <div class="fgroup"><h3>At what time? (Central Time, CST)</h3><div class="tags"><button>9 AM</button><button class="on">12 PM</button><button>5 PM</button><button>8 PM</button><button>Another time</button></div></div>
+    <p class="hint">Comes out 30 January at 12 PM CST, the same moment for everyone. You can move it later.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+
+
+<!-- The V1 questions, redrawn (owner 16:45 UTC 12-05) -->
+<section class="scr q" id="s-q-line">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 2 of 9</span>
+    <h1>What's Moss Runner about, in one line?</h1>
+    <div class="box">Jump, grab the coins, don't touch the purple things.<span class="caret"></span></div>
+    <p class="hint">It shows under the name in the feed. 51 of 60 letters.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-about">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 5 of 9</span>
+    <h1>Tell players about Moss Runner</h1>
+    <label class="field"><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span class="caret"></span></div></label>
+    <p class="hint">It goes on your game page. 212 of 1,000 letters. You can change it later.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-q-facts">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 7 of 9</span>
+    <h1>Good to know about Moss Runner</h1>
+    <p class="lede">Tap everything that's true. Players see this on the game page.</p>
+    <div class="fgroup"><h3>Plays with</h3><div class="tags"><button class="on">Touch</button><button class="on">Keyboard</button><button>Mouse</button><button class="on">Controller</button></div></div>
+    <div class="fgroup"><h3>How many can play</h3><div class="tags"><button class="on">Just you</button><button>Two on one screen</button><button>Online with others</button></div></div>
+    <div class="fgroup"><h3>Words in</h3><div class="tags"><button class="on">English</button><button class="on">Spanish</button><button><i data-icon="plus"></i>Add a language</button></div></div>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-agree">
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Almost done · first game only</span>
+    <h1>The maker deal</h1>
+    <div class="card deal">
+      <p><i data-icon="check"></i><span><b>It's still your game.</b> You keep it, and you can take it off Ruken any time.</span></p>
+      <p><i data-icon="check"></i><span><b>We check every game and every change</b> before players see it.</span></p>
+      <p><i data-icon="check"></i><span><b>You keep 70% of each sale.</b> Card fees and tax come off first.</span></p>
+      <p><i data-icon="check"></i><span><b>Players can't get refunds on extras,</b> so they must work as you say.</span></p>
+      <p><i data-icon="check"></i><span><b>We can take a game off</b> if it breaks the rules. We always tell you why.</span></p>
+    </div>
+    <a class="link"><i data-icon="info"></i>Read the whole deal</a>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">I agree</button></div>
+  </div>
+</section>
+
+<!-- Check and send (and Waiting, after the press) -->
+<section class="scr" id="s-check">
+  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="where"><span class="ck0">Last step</span><span class="ck1">Your games</span></span><button class="later ck0">Finish later</button></header>
+  <div class="two">
+    <div class="left">
+      <h1><span class="ck0">Check it, then send</span><span class="ck1">Moss Runner is waiting for a check</span></h1>
+      <p class="lede ck0">A person looks at every game before players see it. 12% of games get in.</p>
+      <div class="waitline"><p class="lede">We'll tell you in your studio inbox as soon as it's done.</p><button class="plain">Back to your games</button></div>
+      <button class="plain trybtn"><i data-icon="play"></i>Try it first</button>
+      <div class="note mcheck ck0"><i data-icon="check"></i><span>Our machine checked it: starts in 2.1 seconds, 34 MB. <a class="link">See the report</a></span></div>
+      <button class="main solid sendbtn">Send for a check</button>
+      <button class="throw">Throw this game away</button>
+      </div>
+    <div class="sheet">
+      <div class="ans"><small>Name</small><b>Moss Runner</b><button class="chg">Change</button></div>
+      <div class="ans"><small>In one line</small><b>Jump, grab the coins, don't touch the purple things.</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Game files</small><b>From GitHub: pixelfern/moss-runner</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Clips and pictures</small><b>3 clips, 3 pictures</b><span class="mini"><span class="clipbox up" style="aspect-ratio:9/16"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></span><button class="chg">Change</button></div>
+      <div class="ans"><small>About it</small><b>Run through a mossy hill country, grab every coin…</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Good to know</small><b>Touch, keyboard, controller · Just you · English, Spanish</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Who it's for</small><b>12 and up · A few mild rude words</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Comes out</small><b>30 January 2027, 12 PM CST</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Uses other websites</small><b>None</b><button class="chg">Change</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sent back with reasons -->
+<section class="scr" id="s-sentback">
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Frog Inn</span></header>
+  <div class="two">
+    <div class="left">
+      <h1>Frog Inn needs 2 small fixes</h1>
+      <p class="lede">Fix what's marked in red, then send it again. Everything else is fine.</p>
+      <button class="main solid notyet">Fix 2 things first</button>
+      <a class="link"><i data-icon="info"></i>Why we check games</a>
+      <button class="link">Don't agree? Ask us to look again</button>
+    </div>
+    <div class="sheet">
+      <div class="ans"><small>Name</small><b>Frog Inn</b><button class="chg">Change</button></div>
+      <div class="ans fix"><small>Clips</small><b>1 upright clip</b><span class="why">The clip shows a title screen for 20 seconds. Show the game being played.</span><button class="chg">Fix it</button></div>
+      <div class="ans"><small>In one line</small><b>Run a tiny inn for frogs.</b><button class="chg">Change</button></div>
+      <div class="ans fix"><small>Who it's for</small><b>Everyone</b><span class="why">There's a bar fight in level 2. Change Fighting to Cartoon.</span><button class="chg">Fix it</button></div>
+      <div class="ans"><small>Kind of game</small><b>Cozy, Funny</b><button class="chg">Change</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- A live game's home: the list of rooms -->
+<section class="scr" id="s-live">
+  <div class="livebg" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="col" style="width:min(1000px, 100% - 32px)">
+    <div class="gamehead">
+      <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
+      <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1">Coming soon · out 30 January</span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1">Players can find it and wishlist it.</span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p><button class="main solid on1"><i data-icon="play"></i><span class="pl0">See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1">Put it back on Ruken</button></div>
+    </div>
+    <div class="card launch"><div class="ctop"><h2>Needed before 30 January</h2></div>
+      <p class="ok"><i data-icon="check"></i><span>Clips and page checked by us</span></p>
+      <p class="ok"><i data-icon="check"></i><span>Release day and time picked</span></p>
+      <p><i data-icon="todo"></i><span>Moss Pass checked by us (only because you sell it)</span></p>
+      <small class="lnote">Moss Runner comes out on time once these 3 are done. If one isn't, the release waits until it is.</small>
+      <div class="note heldnote"><i data-icon="info"></i><span>30 January came, but Moss Pass isn't checked yet, so Moss Runner is waiting. It comes out as soon as the check is done.</span></div>
+      <h2 class="lh2">Good ideas</h2>
+      <p><i data-icon="todo"></i><span>Try it on a phone with your preview link</span></p>
+      <p><i data-icon="todo"></i><span>Playtest with at least 5 people</span></p>
+      <p><i data-icon="todo"></i><span>Check the Spanish words our AI wrote</span></p>
+      <small class="lnote">You don't have to do these.</small></div>
+    <div class="rooms">
+      <button class="room"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="bag"></i></span><span><b>Store</b><small>3 on sale, 1 season pass</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="star"></i></span><span><b>Achievements</b><small>12 · 2 waiting for a check</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="games"></i></span><span><b>Numbers</b><small>1,240 played this week</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small>4.6 from 128 · 3 new</small></span><span class="dot">3</span></button>
+      <button class="room"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button>
+      <button class="room"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0">Off · it's out now</span><span class="pl1">Off</span></small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small>Live: 1.4 · try, send, or go back</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="pad"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="link"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="info"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
+    </div>
+    <button class="offbtn on1">Take Moss Runner off Ruken</button>
+  </div>
+</section>
+
+<!-- Room: Game page -->
+<section class="scr" id="s-r-page">
+  <div class="toast" role="status"><i data-icon="check"></i>Sent. Players see it once we've checked it.</div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later">See the page</button></header>
+  <div class="col">
+    <div class="rhd"><h1>Game page</h1><p class="lede">Everything players read about Moss Runner. Changes show once we've checked them.</p></div>
+    <div class="note heldnote"><i data-icon="info"></i><span>Your new About text is waiting for a check. Players still see the old one until then.</span></div>
+    <div class="card"><div class="ctop"><h2>What's new</h2></div>
+      <p class="quiet none1">No updates yet. Post one when you add something new, and players see it on your game page.</p>
+      <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg">Change</button></div>
+      <div class="post has1"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg">Change</button></div>
+      <div class="cbot"><button class="plain"><i data-icon="plus"></i>Post an update</button></div></div>
+    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</div><span class="quiet">412 of 1,000 letters</span></div>
+    <div class="card"><div class="ctop"><h2>Clips and pictures</h2></div>
+      <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div>
+      <div class="cbot"><button class="plain" onclick="location.hash='clips'">Change</button></div></div>
+    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact"><small>Players</small><b>Just you</b></button><button class="fact"><small>Words in</small><b>English, Spanish</b></button><button class="fact"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><button class="fact"><small>Out since</small><b>November 2026</b></button></div></div>
+    <button class="main solid sticky">Send changes for a check</button>
+  </div>
+</section>
+<!-- Post an update -->
+<section class="scr" id="s-r-post">
+  <header class="top"><button class="round" aria-label="Back to Game page"><i data-icon="back"></i></button><span class="where">Moss Runner · What's new</span></header>
+  <div class="col">
+    <h1>Post an update</h1>
+    <label class="field"><span>Title</span><div class="area one">Level 7: the windy cliffs<span class="caret"></span></div></label>
+    <label class="field"><span>What's new</span><div class="area"><span class="ph">Tell players what changed. Keep it short.</span></div></label>
+    <button class="plain" style="justify-self:start"><i data-icon="image"></i>Add a picture</button>
+    <div class="sw card"><b>Tell my followers</b><small>It shows up in the feed of people who follow Pixel Fern.</small><i></i></div>
+    <button class="main solid">Send for a check</button><p class="hint" style="text-align:center">Players see it once we've checked it. We'll tell you soon.</p>
+  </div>
+</section>
+
+<!-- Room: Store -->
+<section class="scr" id="s-r-store">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="head"><h1>Store</h1><button class="main solid has1"><i data-icon="plus"></i>Add an extra</button></div>
+    <p class="lede has1">Things players can buy for Moss Runner. You can take one out of the store any time; everyone who bought it keeps it.</p>
+    <div class="empty none1"><span class="big"><i data-icon="bag"></i></span><h2>Nothing on sale yet</h2><p class="lede">Sell extra levels, a new mode or a season pass. Players buy once and keep it.</p><button class="main solid"><i data-icon="plus"></i>Add an extra</button></div>
+    <div class="card has1">
+      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Moss Pass</b><small>Season pass · until 31 March</small></span><span class="side"><span class="price">$4.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
+      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price">$2.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
+      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price">$1.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
+      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Hat Pack</b><small>Something to keep · new</small></span><span class="side"><span class="price">$0.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
+    </div>
+    <p class="quiet">Players can't get refunds on extras, so we check each one before it goes on sale.</p>
+  </div>
+</section>
+<section class="scr q" id="s-x-kind">
+  <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where">Add an extra</span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 1 of 5</span>
+    <h1>What are you selling?</h1>
+    <div class="choices">
+      <button class="choice on"><b>Something to keep</b><span>Levels, a mode, hats. Bought once, theirs for good.</span></button>
+      <button class="choice"><b>A season pass</b><span>Everything you add until a day you pick. Bought once, never renews.</span></button>
+    </div>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<section class="scr q" id="s-x-price">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <header class="top"><span class="where">Add an extra</span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 4 of 5</span>
+    <h1>How much is Hat Pack?</h1>
+    <div class="prices"><button>$0.99<small>You get $0.46</small></button><button class="on">$1.99<small>You get $1.14</small></button><button>$2.99<small>You get $1.82</small></button><button>$3.99<small>You get $2.50</small></button><button>$4.99<small>You get $3.18</small></button><button>$6.99<small>You get $4.54</small></button><button>$9.99<small>You get $6.58</small></button><button>$14.99<small>You get $9.98</small></button></div>
+    <p class="hint">You get about $1.14 from each $1.99 sale. Card fees and tax come off first, then you keep 70%. You can change the price later.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+
+<!-- Room: Achievements -->
+<section class="scr" id="s-clips">
+  <header class="top"><button class="round" aria-label="Back to the game page"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="head"><h1>Clips</h1><button class="main solid"><i data-icon="plus"></i>Add another clip</button></div>
+    <p class="lede">The feed takes turns with your clips and shows each one to new players. Each clip comes in two shapes: upright for phones, wide for computers. You can have up to 5.</p>
+    <div class="card">
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="mossWide"></span></span><span><b>Clip 1: the coin jump</b><span class="state live">In the feed</span></span><span class="acts"><button>Change</button><button>Remove</button></span></div>
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="tavern"></span></span><span class="t16"><span class="clip" data-scene="tavern"></span></span><span><b>Clip 2: the frog pond</b><span class="state live">In the feed</span></span><span class="acts"><button>Change</button><button>Remove</button></span>
+        <p class="tip"><i data-icon="info"></i>Lots of people watch this clip but few tap Play. Try another one.</p></div>
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="neon"></span></span><span class="t16"><span class="clip" data-scene="neon"></span></span><span><b>Clip 3: night level</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button>Change</button><button>Remove</button></span></div>
+    </div>
+    <p class="lede">Your game always keeps at least one clip.</p>
+  </div>
+</section>
+<section class="scr" id="s-r-ach">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="head"><h1>Achievements</h1><button class="main solid has1"><i data-icon="plus"></i>Add an achievement</button></div>
+    <p class="lede has1">Your game tells Ruken when a player earns one. Copy its code into your game.</p>
+    <div class="empty none1"><span class="big"><i data-icon="star"></i></span><h2>No achievements yet</h2><p class="lede">Give players something to aim for, like "Grab 100 coins". Your game tells Ruken when they get it.</p><button class="main solid"><i data-icon="plus"></i>Add an achievement</button></div>
+    <div class="card has1">
+      <button class="ach"><span class="rare"><b>64%</b><small>have it</small></span><span class="nm"><b>Coin Keeper</b><small>Grab 100 coins · <code>coin-keeper</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
+      <button class="ach"><span class="rare"><b>38%</b><small>have it</small></span><span class="nm"><b>Frog Friend</b><small>Help the frog home · <code>frog-friend</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
+      <button class="ach"><span class="rare"><b>2%</b><small>have it</small></span><span class="nm"><b>Secret: Moon Jump</b><small>Hidden until a player earns it · <code>moon-jump</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
+      <button class="ach"><span class="rare"><b>New</b></span><span class="nm"><b>Windy Cliffs</b><small>Finish level 7 · <code>windy-cliffs</code> <span class="cp">Copy</span></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button>
+      <button class="ach"><span class="rare"><b>New</b></span><span class="nm"><b>No Hat Run</b><small>Finish any level with no hat · <code>no-hat-run</code> <span class="cp">Copy</span></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button>
+      <button class="ach"><span class="rare"><b>9%</b><small>have it</small></span><span class="nm"><b>Old Bridge</b><small>Retired · players who have it keep it</small></span><span class="state">Retired</span><i data-icon="next"></i></button>
+    </div>
+    <a class="link"><i data-icon="info"></i>How your game tells Ruken</a>
+  </div>
+</section>
+<section class="scr q" id="s-a-new">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <header class="top"><span class="where">Add an achievement</span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 3 of 3</span>
+    <h1>Keep "Moon Jump" secret until a player earns it?</h1>
+    <div class="choices">
+      <button class="choice on"><b>Yes, keep it secret</b><span>Each player sees "Secret" until they earn it.</span></button>
+      <button class="choice"><b>No, show it</b><span>Players see its name and how to get it.</span></button>
+    </div>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Send for a check</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+
+<!-- Room: Numbers -->
+<section class="scr" id="s-r-numbers">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later has1">Get a spreadsheet</button></header>
+  <div class="col wide">
+    <div class="rhd"><h1>Numbers</h1></div>
+    <div class="empty none1"><span class="big"><i data-icon="games"></i></span><h2>No numbers yet</h2><p class="lede">Once people play Moss Runner, you'll see how many played and where they found it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
+    <div class="range has1" role="tablist"><button class="on">7 days</button><button>28 days</button><button>12 months</button><button>Since it came out</button></div>
+    <div class="stats six has1">
+      <div class="stat"><small>People played</small><b>1,240</b><span>+18% on last week</span></div>
+      <div class="stat"><small>New players</small><b>812</b><span>+22%</span></div>
+      <div class="stat"><small>Came back</small><b>428</b><span class="flat">35% of players</span></div>
+      <div class="stat"><small>Time per player</small><b>15 min</b><span>+2 min</span></div>
+      <div class="stat"><small>New wishlists</small><b>86</b><span>+4%</span></div>
+      <div class="stat"><small>You earned</small><b>$214.60</b><span>+31%</span></div>
+    </div>
+    <div class="card chart has1"><div class="ctop"><h2>People played each day</h2></div>
+      <div class="bars7"><i style="--h:52%" title="Mon: 142"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
+      <div class="bars7lab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <p class="quiet">Saturday was your best day: 251 people.</p></div>
+    <div class="ncards has1">
+    <div class="card"><div class="ctop"><h2>From the feed to playing</h2><p class="quiet">How many people got to each step.</p></div>
+      <div class="hbars"><div class="hb"><span>Saw a clip</span><i style="--w:100%"></i><b>18,400</b></div><div class="hb"><span>Watched 3 seconds</span><i style="--w:54%"></i><b>9,900</b></div><div class="hb"><span>Tapped Play</span><i style="--w:9%"></i><b>1,610</b><small>16% of watchers</small></div><div class="hb"><span>Played 5 minutes</span><i style="--w:6%"></i><b>1,050</b><small>65% of those who tapped</small></div></div></div>
+    <div class="card"><div class="ctop"><h2>Your clips</h2><p class="quiet">Which clip gets people to tap Play.</p></div>
+      <div class="cliprow"><span class="clipbox up"><div class="clip" data-scene="moss"></div></span><span><b>Coin jumps <span class="best">Best</span></b><small>Shown 8,200 times · 12% tapped Play</small></span></div>
+      <div class="cliprow"><span class="clipbox up"><div class="clip" data-scene="moss"></div></span><span><b>The frog pond</b><small>Shown 6,100 times · 8% tapped Play</small></span></div>
+      <div class="cliprow"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div></span><span><b>Level 1 run</b><small>Shown 4,100 times · 5% tapped Play</small></span></div></div>
+    <div class="card"><div class="ctop"><h2>Do they come back?</h2></div>
+      <div class="hbars"><div class="hb"><span>Next day</span><i style="--w:38%"></i><b>38%</b></div><div class="hb"><span>After a week</span><i style="--w:21%"></i><b>21%</b></div><div class="hb"><span>After a month</span><i style="--w:9%"></i><b>9%</b></div></div>
+      <p class="quiet">Games like Moss Runner: about 30% come back the next day.</p></div>
+    <div class="card"><div class="ctop"><h2>Where they came from</h2></div>
+      <div class="hbars"><div class="hb"><span>The feed</span><i style="--w:71%"></i><b>71%</b></div><div class="hb"><span>Your page</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>Sent by a friend</span><i style="--w:11%"></i><b>11%</b></div><div class="hb"><span>Search</span><i style="--w:4%"></i><b>4%</b></div></div></div>
+    <div class="card"><div class="ctop"><h2>What they played on</h2></div>
+      <div class="hbars"><div class="hb"><span>Phone</span><i style="--w:64%"></i><b>64%</b></div><div class="hb"><span>Computer</span><i style="--w:27%"></i><b>27%</b></div><div class="hb"><span>Tablet</span><i style="--w:9%"></i><b>9%</b></div></div></div>
+    <div class="card"><div class="ctop"><h2>Where they live</h2></div>
+      <div class="hbars"><div class="hb"><span>United States</span><i style="--w:41%"></i><b>41%</b></div><div class="hb"><span>Mexico</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>United Kingdom</span><i style="--w:9%"></i><b>9%</b></div><div class="hb"><span>Brazil</span><i style="--w:7%"></i><b>7%</b></div><div class="hb"><span>Other places</span><i style="--w:29%"></i><b>29%</b></div></div></div>
+    <div class="card"><div class="ctop"><h2>Money</h2></div>
+      <div class="hbars"><div class="hb"><span>Moss Pass</span><i style="--w:100%"></i><b>31 sold</b><small>$107.30 to you</small></div><div class="hb"><span>Frog Island</span><i style="--w:71%"></i><b>22 sold</b><small>$40.04 to you</small></div><div class="hb"><span>Night Mode</span><i style="--w:45%"></i><b>14 sold</b><small>$15.96 to you</small></div><div class="hb"><span>Play time from members</span><i style="--w:0%"></i><b></b><small>$51.30 to you</small></div></div>
+      <p class="quiet">You get 70% after card fees and tax. Paid on the 1st of each month.</p></div>
+    <div class="card"><div class="ctop"><h2>Reviews and achievements</h2></div>
+      <div class="facts"><div class="fact"><small>Score this week</small><b>4.6 · up from 4.5</b></div><div class="fact"><small>New reviews</small><b>14</b></div><div class="fact"><small>Most earned</small><b>Coin Keeper · 64%</b></div><div class="fact"><small>Rarest</small><b>Moon Jump · 2%</b></div></div></div>
+    </div>
+    <div class="card sw has1"><b>Show how many people played it</b><small>Players see "1,240 people played this week" on your game page.</small><i></i></div>
+    <p class="quiet has1">We never show who a player is. Any group under 10 people is left out. The same numbers come from <code>npx ruken numbers</code>.</p>
+  </div>
+</section>
+
+<!-- Room: Reviews -->
+<section class="scr" id="s-r-reviews">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Reviews</h1><p class="lede has1">4.6 from 128 reviews · 94% would tell a friend. You can answer a review, but not change or remove it.</p></div>
+    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No reviews yet</h2><p class="lede">Players can review Moss Runner once they've played it. Each new review shows up here, and you can answer it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
+    <div class="card has1">
+      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><p>Too hard for me on level 3. Maybe an easier way?</p><div class="acts"><button><i data-icon="reply"></i>Answer</button><button><i data-icon="flag"></i>Report</button></div></div>
+      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<span class="st">★★★★★</span></div><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="acts"><button><i data-icon="reply"></i>Answer</button><button><i data-icon="flag"></i>Report</button></div></div>
+      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><p>Fun, but I wish it saved my spot when I leave.</p><div class="reply"><b>You answered</b>Thank you! It saves your spot now, since the update two weeks ago.</div><div class="acts"><button><i data-icon="edit"></i>Change my answer</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Room: Talks -->
+<section class="scr" id="s-r-talks">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Talks</h1><p class="lede has1">You can pin a talk to the top, or close it so nobody adds more. To take something down, report it. Ruken's team checks every report.</p></div>
+    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><button class="main solid"><i data-icon="plus"></i>Start a talk</button></div>
+    <div class="card has1">
+      <div class="rev flag"><span class="tag">Reported by 3 players · Ruken is looking</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button><i data-icon="flag"></i>Report it too</button></div></div>
+      <div class="rev"><span class="pinned">Pinned</span><b style="font:600 1.1rem/1.25 var(--font-text)">Ideas for level 7</b><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button><i data-icon="lock"></i>Close it</button><button><i data-icon="reply"></i>Answer</button></div></div>
+      <div class="rev"><b style="font:600 1.1rem/1.25 var(--font-text)">How do I get past the purple things?</b><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button>Pin it</button><button><i data-icon="lock"></i>Close it</button><button><i data-icon="reply"></i>Answer</button></div></div>
+      <div class="rev"><span class="pinned">Closed</span><b style="font:600 1.1rem/1.25 var(--font-text)">Version 1.3 bugs</b><small class="quiet">You · 58 replies · closed 2 days ago. Players can still read it.</small><div class="acts"><button>Open it again</button></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- First game only: becoming a maker -->
+<section class="scr q" id="s-q-maker">
+  <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Your studio · 1 of 4</span>
+    <h1>What's your studio called?</h1>
+    <div class="box">Pixel Fern<span class="caret"></span></div>
+    <p class="addr">Your page: <b>ruken.io/pixelfern</b> <span class="cp">Change</span> <span class="free">✓ It's free</span></p>
+    <p class="hint">Just you? Use your own name. Players see this name on every clip. You can bring in your team after.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<!-- The game's files -->
+<section class="scr q" id="s-q-files">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 3 of 9</span>
+    <h1>Where are Moss Runner's files?</h1>
+    <div class="choices filechoice">
+      <button class="choice on"><b>On GitHub</b><span>We copy your newest version each time you send it.</span></button>
+      <button class="choice"><b>On my computer</b><span>Drop in a .zip with an index.html inside.</span></button>
+    </div>
+    <div class="card filecard">
+      <div class="ctop"><span><b style="font:600 1.1rem/1.2 var(--font-text)">pixelfern/moss-runner</b><br><small class="quiet">Connected as pixelfern</small></span></div>
+      <div class="copying"><span class="spin"></span>Copying your game… <small class="quiet">12 of 34 MB</small></div>
+      <div class="failed"><b>Moss Runner didn't start</b><span>We opened it and saw a blank screen. Check that index.html is in the top folder, then try again.</span><button class="plain">Try again</button></div>
+      <div class="cbot"><button class="plain">Change</button></div>
+    </div>
+    <div class="fgroup"><h3>Made with</h3><div class="tags one"><button class="on">Unity</button><button>Godot</button><button>Unreal</button><button>GameMaker</button><button>Bevy</button><button>Something else</button></div></div>
+    <div class="note engine"><i data-icon="info"></i><span>Unity: in Build Settings pick <b>Web</b>, set compression to <b>Brotli</b>, then send us the build folder. <a class="link">2-minute guide</a></span></div>
+    <p class="hint okhint">Up to 500 MB. It must start in a web browser.</p>
+    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<!-- Passed the check -->
+<section class="scr" id="s-golive">
+  <div class="livebg" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
+  <div class="col accepted">
+    <span class="rate big"><i data-icon="star"></i>Only 12% of games get in</span>
+    <h1>You're in.</h1>
+    <p class="lede">Moss Runner is live on Ruken. It's one of 8 games that got in this week.</p>
+    <span class="clipbox" style="width:min(520px,100%);aspect-ratio:16/9;border-radius:24px"><div class="clip" data-scene="mossWide"></div></span>
+    <button class="main solid" style="width:min(420px,100%)">See your game</button>
+    <button class="plain" style="width:min(420px,100%)"><i data-icon="share"></i>Share the news</button>
+  </div>
+</section>
+<!-- New version room -->
+<section class="scr" id="s-r-version">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="rhd"><h1>New version</h1><p class="lede">Send your newest files. Players keep the version they have until we've checked the new one.</p></div>
+    <div class="card"><div class="ans"><small>Players have</small><b>Sent 2 weeks ago · "Saves your spot"</b></div><div class="ans"><small>Newest on GitHub</small><b>3 hours ago · "Level 7: windy cliffs"</b></div></div>
+    <div class="sw card"><b>Post it in What's new</b><small>We add an update to your game page when it goes out.</small><i></i></div>
+    <button class="main solid">Send the newest version for a check</button>
+  </div>
+</section>
+
+<!-- The studio's team (owner card 16:53 UTC 12-05: roles) -->
+<section class="scr" id="s-team">
+  <div class="toast" role="status"><i data-icon="check"></i>Invite sent to Jo</div>
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="col">
+    <div class="head"><h1>Pixel Fern's team</h1><button class="main solid"><i data-icon="plus"></i>Invite someone</button></div>
+    <div class="card">
+      <div class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia (you)</b><small>Owner · shown on Pixel Fern's page</small></span><span class="minisw" aria-label="Show me on the page"></span></div>
+      <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>Can edit</small></span><i data-icon="next"></i></button>
+      <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Can see numbers</small></span><i data-icon="next"></i></button>
+      <div class="mem waitmem"><span class="avatar" style="background:var(--felt)"></span><span><b>Jo</b><small>Can edit · waiting for a yes</small></span><button class="link">Take back</button></div>
+    </div>
+    <div class="card roles"><div class="ctop"><h2>Who can do what</h2></div>
+      <p><b>Owner</b>Everything, including the team, prices and taking a game off Ruken.</p>
+      <p><b>Can edit</b>Game pages, clips, updates, achievements and talks. An Owner OKs each change before we check it. Not the team, prices or taking a game off.</p>
+      <p><b>Can see numbers</b>Sees Numbers and reviews. Can't change anything.</p>
+    </div>
+    <div class="card vcard"><div class="ctop"><span class="vb big"><i data-icon="verified"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The blue tick shows players it's really you.</p><div class="cbot"><button class="link">How it works</button></div></div>
+    <p class="quiet">Who gets a share of the money is set on its own screen, so changing someone's role never changes their pay.</p>
+    <button class="offbtn">Leave Pixel Fern</button>
+  </div>
+</section>
+<!-- Seen by the person invited -->
+<section class="scr" id="s-joinstudio">
+  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="where">Invite</span></header>
+  <div class="col" style="text-align:center;justify-items:center">
+    <span class="faces big3"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span>
+    <h1>Mia asked you to join Pixel Fern</h1>
+    <p class="lede">You'd be able to edit their game pages, clips, updates, achievements and talks.</p>
+    <button class="main solid" style="width:min(420px,100%)">Join Pixel Fern</button>
+    <button class="plain" style="width:min(420px,100%)">No thanks</button>
+  </div>
+</section>
+
+<!-- Switch studio (owner card 16:54 UTC) -->
+<section id="switchp" class="rpanel done" role="dialog" aria-labelledby="swh">
+  <div class="ptop"><h2 id="swh">Your studios</h2><button class="x" aria-label="Close" onclick="location.hash='games'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <button class="mem pick"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Owner · 3 games</small></span><i data-icon="check"></i></button>
+  <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small>Just you · 1 game</small></span></button>
+  <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Frog Friends</b><small>Can edit · 2 games</small></span></button>
+  </div>
+  <div class="pbot"><button class="go"><i data-icon="plus"></i>Start a new studio</button></div>
+</section>
+<!-- Leaving as the last Owner (owner card 16:55 UTC; 16:55 UTC: nobody to hand it to, the games go to Ruken or come off) -->
+<section id="leavep" class="rpanel done" role="dialog" aria-labelledby="lvh">
+  <div class="ptop"><h2 id="lvh">Who takes over Pixel Fern?</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <p>You're its only Owner, so someone has to look after its games when you leave.</p>
+  <div class="choices">
+    <button class="choice on"><b>Leo</b><span>Becomes Owner. Everything stays as it is.</span></button>
+    <button class="choice"><b>Sam</b><span>Becomes Owner. Everything stays as it is.</span></button>
+    <button class="choice"><b>Give the games to Ruken</b><span>We keep them up, so players keep their saves and what they bought.</span></button>
+    <button class="choice"><b>Take the games off Ruken</b><span>Players can't find or play them any more.</span></button>
+  </div>
+  </div>
+  <div class="pbot"><button class="go">Make Leo Owner and leave</button></div>
+</section>
+
+<!-- An Owner's OK on a Can edit change (owner card 16:55 UTC) -->
+<section class="scr" id="s-okchange">
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="two">
+    <div class="left">
+      <h1>Leo changed Moss Runner's page</h1>
+      <p class="lede">Look it over. Once you OK it, we check it before players see it.</p>
+      <button class="main solid">OK it</button>
+      <button class="plain">Send it back to Leo</button>
+    </div>
+    <div class="sheet">
+      <div class="ans"><small>About this game · before</small><b class="was">Run through a mossy hill country, grab every coin and keep away from the purple things.</b></div>
+      <div class="ans"><small>About this game · Leo's change</small><b>Run through a mossy hill country, grab every coin and keep away from the purple things. <mark>Now with level 7: the windy cliffs.</mark></b></div>
+      <div class="ans"><small>Pictures · Leo's change</small><b>1 new picture</b><span class="mini"><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Verified tick: a check, never bought (owner 16:54 UTC) -->
+<section class="scr" id="s-verify">
+  <header class="top"><button class="round" aria-label="Back to the team"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, and nobody can buy one.</p></div>
+    <div class="choices">
+      <button class="choice on vmaker"><b><span class="vb"><i data-icon="verified"></i></span> Verified maker</b><span>For a person or a small team making games.</span></button>
+      <button class="choice vbiz"><b><span class="vb studio"><i data-icon="business"></i></span> Verified studio</b><span>For a registered company that makes games.</span></button>
+    </div>
+    <div class="card steps sm">
+      <div class="ctop"><h2>What we need</h2></div>
+      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 30 days</b>Moss Runner, since 4 November.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>A picture and a line on your page</b>Done.</span></p>
+      <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
+      <p><i data-icon="link"></i><span><b>Show it's you</b>Put ruken.io/pixelfern on your own website, itch.io or YouTube page.</span><button class="plain">Check my link</button></p>
+    </div>
+    <div class="card steps bz">
+      <div class="ctop"><h2>What we need</h2></div>
+      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 30 days</b>Moss Runner, since 4 November.</span></p>
+      <p><i data-icon="edit"></i><span><b>Your company's legal name and number</b>As it's registered where you are.</span><button class="plain">Add it</button></p>
+      <p><i data-icon="link"></i><span><b>An email at your company's website</b>Like mia@pixelfern.com. We send it a code.</span><button class="plain">Add it</button></p>
+      <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
+    </div>
+    <button class="main solid notyet sticky">Finish 2 things first</button>
+    <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in your studio inbox.</span></div>
+    <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div><p class="quiet" style="color:var(--chalk)">We looked on pixelfern.com and couldn't find ruken.io/pixelfern. Put that link on your website, then check again.</p><div class="cbot"><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div></div>
+    <p class="quiet">We can take a tick away if a studio pretends to be someone else or breaks the rules.</p>
+  </div>
+</section>
+
+<!-- Studio home (audit, 17:08 UTC): the studio's own rooms beside Your games -->
+<section class="scr" id="s-studio">
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Pixel Fern <span class="vb"><i data-icon="verified"></i></span></h1><p class="lede">Your studio · 3 people · 3 games</p></div>
+    <div class="rooms">
+      <button class="room"><span class="ri"><i data-icon="you"></i></span><span><b>Team</b><small>Mia, Leo, Sam · 1 invite waiting</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small>Verified maker since 2 December</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="bag"></i></span><span><b>Money</b><small>$214.60 on 1 January</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="link"></i></span><span><b>AI helpers and keys</b><small>2 keys · GitHub sends on push</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="bell"></i></span><span><b>What we tell you about</b><small>Reviews, reports, sales</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="info"></i></span><span><b>History</b><small>Every change, by who</small></span><i data-icon="next"></i></button>
+      <button class="room"><span class="ri"><i data-icon="reply"></i></span><span><b>Help from Ruken</b><small>Ask us, or ask us to look again</small></span><i data-icon="next"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- Studio inbox (owner 17:22 UTC) -->
+<section class="scr" id="s-inbox">
+  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Studio inbox</h1><p class="lede">News for Pixel Fern. Your whole team sees it.</p></div>
+    <div class="chips ibchips"><button class="on">Everything</button><button>Needs you</button><button>News</button></div>
+    <div class="card"><div class="ctop"><h2>Needs you</h2></div>
+      <div class="ib new"><span class="ri"><i data-icon="check"></i></span><b>Frog Inn passed our check</b><small>Pick the day players can play it · 3 hours ago</small><button class="plain">Pick a day</button></div>
+      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>Needs an Owner's OK before we check it · 10 minutes ago</small><button class="plain">Look at it</button></div>
+      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava needs help with Moss Runner</b><small>"My Hat Pack isn't showing in the game." · 1 hour ago</small><button class="plain">Answer</button></div>
+      <div class="ib new"><span class="ri"><i data-icon="flag"></i></span><b>A player reported a talk</b><small>Moss Runner · "Is the last boss fair?" · 2 hours ago</small><button class="plain">Look at it</button></div>
+    </div>
+    <div class="card"><div class="ctop"><h2>News</h2></div>
+      
+      <div class="ib"><span class="ri"><i data-icon="reply"></i></span><b>Ruken answered your question</b><small>"My game shows a black screen"</small><span class="when">2 hours ago</span></div>
+      <div class="ib"><span class="ri"><i data-icon="star"></i></span><b>6 new reviews</b><small>Moss Runner · 5 stars on average</small><span class="when">Today</span></div>
+      <div class="ib"><span class="ri"><i data-icon="bag"></i></span><b>Your sale ended</b><small>Moss Pass sold 48 · you get $54.72</small><span class="when">Monday</span></div>
+      <div class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo joined Pixel Fern</b><small>Can edit</small><span class="when">Sunday</span></div>
+    </div>
+    <div class="ibempty empty-room"><h2>Nothing new</h2><p class="lede">Checks, reports, reviews and team news show up here.</p></div>
+  </div>
+</section>
+
+
+<!-- Audit 17:45 UTC: the missing ends of new actions -->
+<section class="scr" id="s-helpans">
+  <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Ava needs help</h1><p class="lede">Only Ava and your team see this. Your answer goes to Ava's inbox.</p></div>
+    <div class="card"><div class="ans"><small>Moss Runner · Something I bought<br>1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
+    <label class="field a0"><div class="area">Sorry! It's fixed now. Start the game again and it'll be there.<span class="caret"></span></div></label>
+    <button class="main solid a0">Send to Ava</button>
+    <div class="msgb a1"><small>Pixel Fern · just now</small><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
+    <div class="note a1"><i data-icon="check"></i><span>Sent. It's in Ava's inbox now.</span></div>
+    <button class="main solid a1">Back to Studio inbox</button>
+    <p class="quiet a0">Something you can't fix? <button class="link">Pass it to Ruken</button></p>
+  </div>
+</section>
+<section class="scr" id="s-sharesyes">
+  <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Mia wants to change shares</h1><p class="lede">Pixel Fern's money, from next month. Nothing changes until everyone says yes.</p></div>
+    <div class="card"><div class="ans"><small>Mia</small><b>60% → 50%</b></div><div class="ans"><small>You (Leo)</small><b>40% → 40%</b></div><div class="ans"><small>Sam</small><b>new · 10%</b></div></div>
+    <button class="main solid">Yes, that's fine</button>
+    <button class="plain">No, keep it as it is</button>
+  </div>
+</section>
+<section class="scr" id="s-bundle">
+  <header class="top"><button class="round" aria-label="Back to the sale"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Make a bundle</h1><p class="lede">Put extras together for one lower price. People who own some of them pay less.</p></div>
+    <div class="fgroup"><h3>What's in it</h3><div class="tags"><button class="on">Frog Island</button><button class="on">Hat Pack</button><button class="on">Night Mode</button><button>Moss Pass</button></div></div>
+    <div class="card"><div class="ans"><small>On their own</small><b>$5.97</b></div><div class="ans"><small>Bundle price</small><b>$3.99 · you get about $2.50</b></div><div class="ans"><small>Someone who owns Hat Pack pays</small><b>$3.00</b></div></div>
+    <label class="field"><span>Name</span><div class="area one">Moss Runner Extras<span class="caret"></span></div></label>
+    <button class="main solid sticky">Add the bundle</button>
+  </div>
+</section>
+<section class="scr" id="s-shares">
+  <header class="top"><button class="round" aria-label="Back to Money"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Change shares</h1><p class="lede">Who gets what from Pixel Fern's money. Starts next month, after everyone says yes.</p></div>
+    <div class="card"><div class="pct"><span>Mia</span><span class="box">50<small>%</small></span></div><div class="pct"><span>Leo</span><span class="box">40<small>%</small></span></div><div class="pct"><span>Sam</span><span class="box">10<small>%</small></span></div><p class="ok100"><i data-icon="check"></i><span>Adds up to 100%</span></p></div>
+    <button class="main solid s0">Ask everyone</button>
+    <div class="card s1"><div class="ctop"><h2>Waiting for yeses</h2></div><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b>Waiting</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div><p class="quiet">Until everyone says yes, the old shares stay.</p><div class="cbot"><button class="link" style="justify-self:start">Take it back</button></div></div>
+  </div>
+</section>
+<section class="scr" id="s-langcheck">
+  <header class="top"><button class="round" aria-label="Back to Languages"><i data-icon="back"></i></button><span class="where">Moss Runner · Languages</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. 3 of 12 looked at.</p></div>
+    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
+    <div class="card"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Pack de chapeaux</b></div><div class="cbot acts tr"><button class="chip2"><i data-icon="check"></i>Looks right</button><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
+    <button class="main solid sticky dim">Put it on the page · 9 not looked at</button>
+  </div>
+</section>
+
+<!-- S1 Agent first: AI helpers and keys -->
+<section class="scr" id="s-agent">
+  <div class="toast" role="status"><i data-icon="check"></i>Key made. Copy it now: we only show it once.</div>
+  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="col">
+    <div class="rhd"><h1>AI helpers and keys</h1><p class="lede">Anything you can do here, your AI helper can do too: add a game, answer the questions, send it, read your numbers.</p></div>
+    <div class="card"><div class="ctop"><h2>Set up your AI helper</h2></div>
+      <p class="quiet">1. Add Ruken to Claude, Cursor or any helper that takes tools:</p><code class="cmd">npx ruken mcp<span class="cp">Copy</span></code>
+      <p class="quiet">2. Say what you want, like "Send Moss Runner's newest version and post what's new."</p>
+      <p class="quiet">3. You say Yes on Ruken once. After that it acts for you, with the role you pick.</p></div>
+    <div class="card"><div class="ctop"><h2>Keys</h2></div>
+      <div class="mem"><span class="ri sm"><i data-icon="link"></i></span><span><b>Claude on Mia's laptop</b><small>Can edit · used 2 minutes ago</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
+      <div class="mem"><span class="ri sm"><i data-icon="link"></i></span><span><b>GitHub: pixelfern/moss-runner</b><small>Sends each push to main as a new version · used yesterday</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
+      <div class="keynew"><small>Your new key</small><code class="cmd">rk_live_7Hq2…f9Ka<span class="cp">Copy</span></code></div>
+      <div class="cbot"><button class="plain"><i data-icon="plus"></i>Make a key</button></div></div>
+    <div class="card sw"><b>Send a new version on every push</b><small>When you push to main on GitHub, we copy it and send it for a check. Playtesters get the playtest branch.</small><i></i></div>
+    <p class="quiet">Big team? Every command works in your build scripts too: <code>npx ruken update --key $RUKEN_KEY</code>.</p>
+  </div>
+</section>
+
+<!-- S2 Try it before you send it -->
+<section class="scr" id="s-preview">
+  <header class="top"><button class="round" aria-label="Back to Check and send"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="two">
+    <div class="left">
+      <h1>Try it first</h1>
+      <p class="lede">Play Moss Runner exactly as players will, on any phone or computer. Only your team and your playtesters can open this link. It works for 7 days.</p>
+      <code class="cmd">ruken.io/try/m7Kq2<span class="cp">Copy</span></code>
+      <button class="main solid"><i data-icon="play"></i>Play it here</button>
+    </div>
+    <div class="card qr"><span class="qrbox" aria-label="QR code"></span><b>Point your phone's camera here</b><small>It opens the game on your phone.</small></div>
+  </div>
+</section>
+
+<!-- S3 The automatic check's report -->
+<section class="scr" id="s-autocheck">
+  <header class="top"><button class="round" aria-label="Back to Check and send"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Our machine checked it</h1><p class="lede">This ran in a minute, before a person looks. Fix anything red and send again.</p></div>
+    <div class="card steps">
+      <p class="ok"><i data-icon="check"></i><span><b>Starts in 2.1 seconds on a phone</b>Under 5 seconds is great.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>34 MB</b>Up to 500 MB. Smaller starts faster.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Runs smoothly on a cheap phone</b>60 frames a second most of the time.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Works with touch, keyboard and controller</b>As you said in Good to know.</span></p>
+      <p class="warn"><i data-icon="info"></i><span><b>No sound until the first tap</b>That's normal in browsers. Nothing to do.</span></p>
+      <p class=""><i data-icon="close"></i><span><b>It talks to a website you didn't list</b>api.mossrunner.dev. Add it, or remove it from the game.</span><button class="plain">Add it</button></p>
+    </div>
+    <button class="main solid notyet sticky">Fix 1 thing first</button>
+  </div>
+</section>
+
+<!-- S4 Versions -->
+<section class="scr" id="s-versions">
+  <div class="toast" role="status"><i data-icon="check"></i>Players have 1.3 again. It was checked before, so it's live now.</div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="head"><div class="rhd"><h1>Versions</h1><p class="lede">Every version you sent. Go back to an old one in one tap.</p></div><button class="main solid">Send the newest</button></div>
+    <div class="card">
+      <div class="ver live"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Players have this · since 3 days ago · 34 MB</small></span><span class="state live">Live</span></div>
+      <div class="ver"><span><b>1.5 · "Faster loading"</b><small>Playtesters have this · playtest branch</small></span><span class="state wait">Playtest</span></div>
+      <div class="ver"><span><b>1.3 · "Saves your spot"</b><small>2 weeks ago · 33 MB</small></span><button class="plain">Go back to this</button></div>
+      <div class="ver"><span><b>1.2 · "Level 6: the frog pond"</b><small>1 month ago · 31 MB</small></span><button class="plain">Go back to this</button></div>
+      <div class="ver"><span><b>1.0 · First version</b><small>November · 28 MB</small></span><button class="plain">Go back to this</button></div>
+    </div>
+    <p class="quiet">Saves keep working when you go back. Each version stays for a year.</p>
+  </div>
+</section>
+<section id="undoq" class="rpanel done" role="dialog" aria-labelledby="udh">
+  <div class="ptop"><h2 id="udh">Undo Mia's price change?</h2><button class="x" aria-label="Close" onclick="location.hash='history'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <p>Hat Pack goes back to $0.99 for players right away. Mia sees it in History.</p>
+  </div>
+  <div class="pbot"><button class="go">Undo it</button><button class="alt2">Keep $1.99</button></div>
+</section>
+<section id="closeq" class="rpanel done" role="dialog" aria-labelledby="clh">
+  <div class="ptop"><h2 id="clh">Close this talk?</h2><button class="x" aria-label="Close" onclick="location.hash='r-talks'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <p>Nobody can add replies. Players can still read it, and you can open it again any time.</p>
+  </div>
+  <div class="pbot"><button class="go">Close it</button><button class="alt2">Keep it open</button></div>
+</section>
+<section id="rollq" class="rpanel done" role="dialog" aria-labelledby="rbh">
+  <div class="ptop"><h2 id="rbh">Go back to 1.3?</h2><button class="x" aria-label="Close" onclick="location.hash='versions'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <p>Players get 1.3 right away. It was checked before, so it doesn't wait for us. You can go forward to 1.4 again any time.</p>
+  </div>
+  <div class="pbot"><button class="go">Go back to 1.3</button><button class="alt2">Keep 1.4</button></div>
+</section>
+
+<!-- S6 The Ruken kit -->
+<section class="scr" id="s-kit">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Ruken kit</h1><p class="lede">Small pieces your game can use. Add one line, then use what you need.</p></div>
+    <code class="cmd big">&lt;script src="https://ruken.io/kit.js"&gt;&lt;/script&gt;<span class="cp">Copy</span></code>
+    <div class="card steps">
+      <p class="ok"><i data-icon="check"></i><span><b>Saves on every device</b>Moss Runner uses it. Players carry on where they stopped.</span><button class="plain">Guide</button></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Achievements</b>12 set up. Your game sends one line when a player gets one.</span><button class="plain">Guide</button></p>
+      <p class=""><i data-icon="bag"></i><span><b>The buy card</b>Opens your store inside the game. Not used yet.</span><button class="plain">Guide</button></p>
+      <p class=""><i data-icon="games"></i><span><b>Events for Numbers</b>Tell us when a level starts and ends, to see where players stop.</span><button class="plain">Guide</button></p>
+    </div>
+    <p class="quiet">Works with any engine. Unity, Godot, Unreal, GameMaker and Bevy each have a ready-made package. Your AI helper can add it for you.</p>
+  </div>
+</section>
+
+<!-- S7 Sales, bundles and prices by country -->
+<section class="scr" id="s-sale">
+  <header class="top"><button class="round" aria-label="Back to Store"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Put things on sale</h1><p class="lede">Pick what, how much off and for how long. Players who wishlisted it hear about it. One sale a month for each game.</p></div>
+    <div class="note toosoonnote"><i data-icon="info"></i><span>Moss Runner had a sale this month. Your next one can start on 12 January.</span></div>
+    <div class="fgroup"><h3>What</h3><div class="tags"><button class="on">Frog Island</button><button class="on">Hat Pack</button><button>Moss Pass</button><button>Night Mode</button></div></div>
+    <div class="fgroup"><h3>How much off</h3><div class="tags one"><button>10%</button><button>25%</button><button class="on">40%</button><button>50%</button><button>75%</button></div></div>
+    <div class="fgroup"><h3>When (CST)</h3><div class="tags one"><button class="on">Fri 12 Dec, 12 PM<br>to Mon 15 Dec, 12 PM</button><button>Pick days</button></div></div>
+    <div class="card"><div class="ans"><small>Frog Island</small><b>$2.99 → $1.79 · you get about $0.97</b></div><div class="ans"><small>Hat Pack</small><b>$0.99 → $0.59 · you get about $0.19</b></div></div>
+    <div class="card sw"><b>Fair prices in other countries</b><small>We set each country's price from yours, so players in Mexico or Brazil pay what feels fair there. You can change any of them.</small><i></i></div>
+    <button class="main solid sticky"><span class="ts0">Start the sale</span><span class="ts1">You can start a sale on 12 January</span></button>
+  </div>
+</section>
+
+<!-- S8 Getting paid -->
+<section class="scr" id="s-money">
+  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Money</h1><p class="lede">What Pixel Fern has earned and when it arrives.</p></div>
+    <div class="stats"><div class="stat"><small>Coming on 1 January</small><b>$214.60</b><span class="flat">December so far</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>Paid out at</small><b>$25</b><span class="flat">Less than that waits a month</span></div></div>
+    <div class="card"><div class="ctop"><h2>Who gets a share</h2></div><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><p class="quiet">Both said yes to these shares. A change needs everyone's yes again.</p><div class="cbot"><button class="plain" style="justify-self:start">Change shares</button></div></div>
+    <div class="card steps">
+      <p class="ok"><i data-icon="check"></i><span><b>Bank: ending 4410</b>Mia's share goes here. Paid safely by Coinflow.</span><button class="plain">Change</button></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>W-9, 3 November.</span><button class="plain">See it</button></p>
+      <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain">Remind Leo</button></p>
+    </div>
+    <div class="card"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
+  </div>
+</section>
+
+<!-- S9 Languages -->
+<section class="scr" id="s-langs">
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="head"><div class="rhd"><h1>Languages</h1><p class="lede">Players see your page in their language when you've added it.</p></div><button class="main solid"><i data-icon="plus"></i>Add a language</button></div>
+    <div class="card">
+      <div class="ver"><span><b>English</b><small>Your words · the page and the store</small></span><span class="state live">Original</span></div>
+      <div class="ver"><span><b>Español</b><small>All done · checked by you</small></span><span class="state live">On the page</span></div>
+      <div class="ver"><span><b>Français</b><small>Translated by AI · 12 lines for you to look at</small></span><button class="plain">Look it over</button></div>
+    </div>
+    <p class="quiet">AI translations show only after you look them over. Each change is checked like any other.</p>
+  </div>
+</section>
+
+<!-- S11 History -->
+<section class="scr" id="s-history">
+  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="col">
+    <div class="rhd"><h1>History</h1><p class="lede">Every change anyone made, newest first. An Owner can undo any of them.</p></div>
+    <div class="note undonote"><i data-icon="check"></i><span>Hat Pack is back to $0.99.</span></div>
+    <div class="card">
+      <div class="hist undrow"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>You undid Mia's price change</b><small>Hat Pack $1.99 → $0.99 · just now</small></span><span class="hbtns"><button class="plain hundo">See it</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>OK'd by Mia · checked by Ruken · 2 hours ago</small></span><span class="hbtns"><button class="plain hundo">See it</button><button class="plain hundo">Undo</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia changed Hat Pack's price<span class="undpill">Undone</span></b><small>$0.99 → $1.99 · yesterday</small></span><span class="hbtns"><button class="plain hundo">See it</button><button class="plain hundo">Undo</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia went back to version 1.3</b><small>Moss Runner · 3 days ago</small></span><button class="link">See it</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="link"></i></span><span><b>Mia's AI helper sent version 1.4</b><small>Using Mia's key · 3 days ago</small></span><button class="link">See it</button></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam joined the team</b><small>Can see numbers · last week</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- S12 Help from Ruken, and asking us to look again -->
+<section class="scr" id="s-help">
+  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in your studio inbox.</p></div>
+    <label class="field"><div class="area"><span class="ph">What do you need help with?</span></div></label>
+    <button class="main solid">Send</button>
+    <div class="card"><div class="ctop"><h2>Quick answers</h2></div>
+      <div class="ans"><small>Files</small><b>My game shows a black screen</b><button class="chg">Read</button></div>
+      <div class="ans"><small>Money</small><b>When do I get paid?</b><button class="chg">Read</button></div>
+      <div class="ans"><small>Checks</small><b>Why was my game sent back?</b><button class="chg">Read</button></div></div>
+  </div>
+</section>
+<section id="appealp" class="rpanel done" role="dialog" aria-labelledby="aph">
+  <div class="ptop"><h2 id="aph">Ask us to look again</h2><button class="x" aria-label="Close" onclick="location.hash='sentback'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <p>Tell us why you think we got it wrong. A different person looks. You can ask once for each decision.</p>
+  <div class="area" style="min-height:120px;padding:14px;border-radius:18px;background:var(--felt-raised)">The bar fight is a cartoon pie fight. Nobody gets hurt.</div>
+  </div>
+  <div class="pbot"><button class="go">Send</button></div>
+</section>
+
+<!-- S13 What pings you -->
+<section class="scr" id="s-notify">
+  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="col">
+    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or to your phone.</p></div>
+    <div class="card sw"><b>New reviews</b><small>Email, once a day</small><i></i></div>
+    <div class="card sw"><b>Reports on your games</b><small>Phone, right away</small><i></i></div>
+    <div class="card sw"><b>Sales</b><small>Email, once a day</small><i></i></div>
+    <div class="card sw"><b>Checks: in, sent back, OK needed</b><small>Phone, right away</small><i></i></div>
+    <div class="card sw off"><b>Every new talk</b><small>Only in the studio inbox</small><i></i></div>
+  </div>
+</section>
+<div class="tdim"></div>
+<section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
+  <div class="ptop"><h2 id="ivh">Invite to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <div class="box" style="min-height:60px;font-size:1.2rem">jo<span class="caret"></span></div>
+  <button class="mem pick"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>ruken.io/jomakes</small></span><i data-icon="check"></i></button>
+  <div class="choices">
+    <button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
+    <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
+    <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
+  </div>
+  </div>
+  <div class="pbot"><button class="go">Send invite</button></div>
+</section>
+<section id="rolep" class="rpanel done" role="dialog" aria-labelledby="rlh">
+  <div class="ptop"><h2 id="rlh">Leo</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <div class="choices">
+    <button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
+    <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
+    <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
+  </div>
+  </div>
+  <div class="pbot"><button class="go">Save</button><button class="alt2" style="color:#ffb4ae">Remove Leo from the team</button></div>
+</section>
+<div class="dim2"></div>
+<section id="throwq" class="rpanel done" role="dialog" aria-labelledby="thh">
+  <div class="ptop"><h2 id="thh">Throw Night Lap away?</h2><button class="x" aria-label="Close" onclick="location.hash='games'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <p>Your answers and clips are deleted. This can't be undone.</p>
+  </div>
+  <div class="pbot"><button class="go">Keep it</button><button class="alt2" style="color:#ffb4ae">Throw it away</button></div>
+</section>
+<div class="rdim"></div>
+<section id="takeoffp" class="rpanel done" role="dialog" aria-labelledby="toh">
+  <div class="ptop"><h2 id="toh">Take Moss Runner off Ruken?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
+  <div class="pmid">
+  <p>Players can't find it or play it until you put it back. Their saves and what they bought are kept. You can put it back any time.</p>
+  </div>
+  <div class="pbot"><button class="go">Keep it on Ruken</button><button class="alt2" style="color:#ffb4ae">Take it off</button></div>
+</section>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#games').slice(1).split('.').join(' '); scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 30); }; v(); addEventListener('hashchange', v); addEventListener('load', () => scrollTo(0, 0));</script>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* The member inbox (owner, 17:31 UTC 12-05: "We need a member inbox too for things like replies"). Your turn stays
+     games friends sent; this is everything else that happens to you as a player. Makers have their own Studio inbox.
+     Hashes: #inbox (default) #inbox.loading #inbox.failed #inbox.seen #inbox.morerows (the bottom, more loading) #inbox.replies (Answers chip) #inbox.replies.nomatch #inbox.games #inbox.pnope #inbox.pad #nothing #pings (Alerts) #pings.alertsoff #pings.failed #pings.pad #signedout #signedout.pad #helpthread (your question to a studio and its answer) #helpthread.loading #helpthread.failed #helpthread.writing (.empty .busy .failed .pad) #helpthread.sent #helpthread.fixed #helpthread.waiting (2 days, no answer) #helpthread.waiting.writing #helpthread.report #helpthread.report.other #helpthread.reported #helpthread.pad.
+     Where rows go: parent yes/no -> you.html#one.teen.pyes / .pnope; talk reply -> game.html#thread; studio answer to a review -> game.html#mine.answered; likes -> game.html#mine; playtest yes -> game.html#tester; wishlist game out -> game.html#ruken.outnow; game news -> game.html; Jo at Ruken -> #ruken.personans; new follower -> that member's page (not drawn yet: the You/Maker pass); the report row is plain text. Menu bar on the list and signed out, Inbox lit; the back triggers move along it. */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
+  .scr { display: none; }
+  body.inbox #s-inbox, body.nothing #s-inbox, body.pings #s-pings { display: block; }
+  .top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--felt); }
+  .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .top .where { font: 600 1.05rem/1.2 var(--font-text); color: var(--sage); margin-right: auto; }
+  .col { width: min(760px, 100% - 32px); margin: 0 auto; padding: 12px 0 64px; display: grid; gap: 18px; align-content: start; }
+  h1 { font: 400 2.8rem/1.08 var(--font-display); }
+  h2 { font: 400 1.6rem/1.15 var(--font-display); }
+  .lede { font: 400 1.15rem/1.45 var(--font-text); color: var(--sage); }
+  .card { display: grid; gap: 0; padding: 8px 20px; border-radius: 26px; background: var(--felt-raised); }
+  .card h2 { padding: 12px 0 4px; }
+  .icon { filter: none !important; }
+  .rhd { display: grid; gap: 8px; } .rhd .row { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; } .chips button { min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .chips .on { background: var(--chalk); color: var(--felt-deep); }
+  .ib { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; text-align: left; width: 100%; }
+  .ib + .ib { border-top: 1px solid rgb(255 255 255 / .1); }
+  .ib .ri, .ib .avatar, .ib .thumb { grid-row: 1 / span 2; width: 48px; height: 48px; }
+  .ib .avatar { border-radius: 14px; }
+  .ib .ri { display: grid; place-items: center; border-radius: 16px; background: var(--felt); color: var(--pay-light); } .ib .ri .icon { width: 22px; height: 22px; }
+  .ib .thumb { position: relative; overflow: hidden; border-radius: 14px; } .ib .thumb .clip { position: absolute; inset: 0; display: block !important; }
+  .ib b { font: 600 1.1rem/1.3 var(--font-text); } .ib small { grid-column: 2; color: var(--sage); font: 400 .98rem/1.35 var(--font-text); }
+  .ib .when { grid-column: 3; grid-row: 1 / span 2; color: var(--sage); font: 400 .95rem/1.2 var(--font-text); text-align: right; }
+  .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
+  .ib .q { grid-column: 2; margin-top: 4px; padding: 10px 14px; border-radius: 16px; background: var(--felt); font: 400 1rem/1.4 var(--font-text); }
+  .gear { min-height: 52px; padding: 0 16px; border-radius: 18px; display: flex; align-items: center; gap: 8px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); } .gear .icon { width: 20px; height: 20px; }
+  .none { display: none; justify-items: center; text-align: center; gap: 10px; padding: 40px 20px; }
+  .none .big { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } .none .big .icon { width: 32px; height: 32px; }
+  body.nothing .none { display: grid; } body.nothing #s-inbox .card, body.nothing .chips { display: none; }
+  .sw { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 20px; }
+  .sw b { font: 600 1.1rem/1.25 var(--font-text); } .sw small { grid-column: 1; color: var(--sage); font: 400 .98rem/1.35 var(--font-text); }
+  .sw i { grid-column: 2; grid-row: 1 / span 2; width: 58px; height: 34px; border-radius: 17px; background: var(--pay-light); position: relative; corner-shape: round !important; }
+  .sw i::after { content: ""; position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+  .sw.off i { background: rgb(255 255 255 / .2); } .sw.off i::after { right: auto; left: 4px; }
+  @media (max-width: 600px) and (orientation: portrait) { h1 { font-size: 2.3rem; } .ib .when { grid-column: 2; grid-row: auto; } .ib { grid-template-columns: 48px minmax(0, 1fr); } }
+  body.signedout #s-out, body.helpthread #s-help { display: block; }
+  body.replies .chips button:first-child { background: var(--felt-raised); color: inherit; } body.replies .chips button:nth-child(2) { background: var(--chalk); color: var(--felt-deep); }
+  body.replies #s-inbox .ib:not(.rep) { display: none; } body.replies #s-inbox .card:has(.ib.rep) .cnt { display: none; } body.replies #s-inbox .card:not(:has(.ib.rep)) { display: none; }
+  .out { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 60px 20px; } .out .big { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); } .out .big .icon { width: 36px; height: 36px; }
+  .main { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 28px; font: 600 1.2rem/1 var(--font-text); color: #fff; width: min(420px, 100%); }
+  .plain { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border-radius: 20px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); width: min(420px, 100%); }
+  .msg { display: grid; gap: 6px; padding: 16px 18px; border-radius: 22px; background: var(--felt-raised); max-width: 560px; } .msg.me { justify-self: end; background: rgb(167 212 228 / .16); } .msg small { color: var(--sage); font: 400 .95rem/1.2 var(--font-text); } .msg p { font: 400 1.08rem/1.45 var(--font-text); }
+  .msg .who { display: flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--font-text); } .msg .who .avatar { width: 32px; height: 32px; border-radius: 10px; }
+  .about { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--felt-raised); } .about .thumb { position: relative; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex: none; } .about .thumb .clip { position: absolute; inset: 0; display: block !important; } .about b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .about small { color: var(--sage); }
+  .wait { display: none; align-items: center; gap: 10px; color: var(--sage); font: 400 1rem/1.4 var(--font-text); } body.waiting .wait { display: flex; } body.waiting .ans2 { display: none; }
+  .acts3 { display: flex; flex-wrap: wrap; gap: 10px; } .acts3.wait { display: none; } body.waiting .acts3.wait { display: flex; } .acts3 button { min-height: 48px; padding: 0 16px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); display: flex; align-items: center; gap: 8px; } .acts3 .icon { width: 18px; height: 18px; }
+  body.games .chips button:first-child { background: var(--felt-raised); color: inherit; } body.games .chips button:nth-child(3) { background: var(--chalk); color: var(--felt-deep); }
+  body.games #s-inbox .ib:not(.gm) { display: none; } body.games #s-inbox .card:not(:has(.ib.gm)) { display: none; }
+  .rptl { justify-self: center; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: var(--sage); font: 600 .98rem/1 var(--font-text); } .rptl .icon { width: 18px; height: 18px; }
+  #s-help .main, #s-help .plain { justify-self: center; } button.wait { display: none; } body.waiting button.wait { display: inline-flex; } body.waiting button.wait.plain { display: flex; }
+  .fixd1 { display: none; align-items: center; gap: 10px; justify-self: center; color: #a8eab3; font: 600 1.1rem/1.3 var(--font-text); } body.fixed .fixd1 { display: flex; } body.fixed .fixd0, body.fixed .rptl { display: none; }
+  .wbox { display: none; gap: 12px; } body.writing .wbox { display: grid; } body.writing .ans2.fixd0, body.writing .rptl { display: none; }
+  .area2 { min-height: 110px; padding: 14px; border-radius: 18px; background: var(--felt-raised); font: 400 1.05rem/1.4 var(--font-text); } .wbox .main { width: 100%; }
+  /* Ask Ruken instead (owner 19:37 UTC 12-05): Ruken's AI helper answers first, a person at Ruken takes over when
+     it can't fix it (plan: the help chat). #helpthread.waiting.asking #ruken #ruken.person #ruken.personans #ruken.done */
+  .dimq { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 5; }
+  .askq { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; flex-direction: column; gap: 14px; padding: 26px 24px 28px; border-radius: 30px 30px 0 0; background: var(--felt); box-shadow: 0 -10px 40px rgb(0 0 0 / .4); }
+  body:is(.asking, .report, .reported) .dimq { display: block; } body.asking #askq, body.report #rptq, body.reported #rptd { display: flex; }
+  .askq h2 { font: 400 1.8rem/1.1 var(--font-display); } .askq p { font: 400 1.05rem/1.45 var(--font-text); color: #e3ede8; }
+  .askq .main, .askq .plain { width: 100%; }
+  .steps3 { display: grid; gap: 10px; } .steps3 span { display: flex; align-items: center; gap: 12px; font: 400 1rem/1.35 var(--font-text); }
+  .steps3 b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); font: 600 .95rem/1 var(--font-text); flex: none; corner-shape: round !important; }
+  @media (orientation: landscape) { .askq { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(540px, 100% - 32px); max-height: calc(100vh - 24px); overflow: auto; border-radius: 30px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .askq { padding: 16px 20px; gap: 8px; } .askq h2 { font-size: 1.4rem; } .askq .main { min-height: 50px; } .askq .plain { min-height: 44px; } .askq p, .steps3 span { font-size: .92rem; } }
+  body.ruken #s-ruken { display: block; }
+  .ai { padding: 3px 7px; border-radius: 7px; background: rgb(124 196 255 / .2); color: var(--pay-light); font: 600 .78rem/1 var(--font-text); }
+  .rk .avatar { display: grid; place-items: center; background: #0f5a4e; color: #fff; font: 400 1rem/1 var(--font-display); }
+  .p1, .p2, .p3, .k1 { display: none !important; }
+  body.person .p1, body.personans .p1, body.personans .p2, body.done .p1, body.done .p2 { display: grid !important; }
+  body.person .p3 { display: flex !important; }
+  body.done .k1 { display: flex !important; }
+  body:is(.person, .personans, .done) .k0 { display: none !important; }
+  body.personans button.p2 { display: flex !important; }
+  body.done .p4 { display: none !important; }
+  /* A parent's answer reaches the kid here (owner 19:57 UTC audit). #inbox shows the yes, #inbox.pnope the no. */
+  .pn2 { display: none; } body.pnope .py { display: none; } body.pnope .pn2 { display: inline; }
+  .ib.pk .ri { background: #1f6b4f; color: #fff; } body.pnope .ib.pk .ri { background: var(--felt); color: var(--pay-light); } body.pnope .ib.pk .ri .pn2 { display: block; }
+  /* Owner 21:17 UTC 12-05: every card, sheet and panel is a top row (title; back on the left, close on the right),
+     the content, then a bottom row (main actions and links), so nothing overlaps. */
+  .ctop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgb(180 205 194 / .18); }
+  .ctop h2, .card .ctop h2 { padding: 0; min-width: 0; }
+  .ctop .cnt { color: var(--sage); font: 600 .98rem/1.2 var(--font-text); }
+  .cbot { display: grid; gap: 10px; justify-items: center; padding-top: 16px; border-top: 1px solid rgb(180 205 194 / .18); }
+  .cbot:empty { display: none; }
+  .ctop .x { width: 48px; height: 48px; display: grid; place-items: center; background: var(--felt-raised); flex: none; } .ctop .x .icon { width: 20px; height: 20px; }
+  /* What we tell you about: one card, its title on top, a switch per row. */
+  .card.swc { padding: 8px 20px 4px; } .swc .sw { display: grid; padding: 16px 0; } .swc .sw + .sw { border-top: 1px solid rgb(255 255 255 / .1); }
+  /* Signed out: one card, the bell and title on top, why in the middle, Sign in at the bottom. */
+  .out { padding: 0 24px 24px; gap: 0; border-radius: 28px; background: var(--felt-raised); width: min(560px, 100%); margin: 24px auto 0; }
+  .out .otop { display: grid; justify-items: center; gap: 12px; padding: 28px 0 18px; width: 100%; border-bottom: 1px solid rgb(180 205 194 / .18); }
+  .out .big { background: var(--felt); } .out .lede { padding: 18px 0; } .out .cbot { width: 100%; } .out .plain { background: var(--felt); }
+  /* A message: who and when on top, then what they said. */
+  .msg .mtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .msg .mtop small { margin-left: auto; }
+  .msg.me .mtop { justify-content: flex-end; }
+  /* The thread's actions sit together in a bottom row under the messages. */
+  .hbot { display: grid; gap: 10px; justify-items: center; padding-top: 18px; border-top: 1px solid rgb(180 205 194 / .18); }
+  body.writing #s-help .hbot, body.person #s-ruken .hbot > :not(.addr) { display: none !important; }
+  .wbox { padding: 4px 20px 20px; border-radius: 26px; background: var(--felt-raised); } .wbox .area2 { background: var(--felt); } .wbox .cbot { padding-top: 14px; }
+  /* Ask Ruken instead: title and Close on top, the three steps, then the two choices at the bottom. */
+  .askq { gap: 0; } .askq .ctop { padding: 0 0 14px; } .askq .amid { display: grid; gap: 14px; padding: 16px 0; overflow: auto; min-height: 0; }
+  .askq .cbot { padding-top: 16px; } .askq .ctop .x { background: var(--felt-raised); }
+  @media (max-height: 500px) and (orientation: landscape) { .askq .ctop { padding-bottom: 8px; } .askq .amid { padding: 10px 0; gap: 8px; } .askq .cbot { padding-top: 10px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+
+  /* Inbox end-to-end pass (2026-12-06): menu bar, list states, Alerts states, thread states, gamepad. */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #s-inbox .top { padding: 16px 16px 6px; } #s-inbox .top h1 { margin-right: auto; }
+  #s-inbox .col, #s-out .col { padding-bottom: 130px; }
+  .ibell { position: relative; } .ibell .dot { position: absolute; top: 12px; right: calc(50% - 12px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--felt-raised); }
+  body.seen .ibell .dot { display: none; }
+  .nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; border-radius: 26px; z-index: 4; }
+  .nav button { display: flex; align-items: center; justify-content: center; min-width: 88px; min-height: 64px; border-radius: 20px; }
+  .nav .on { background: rgb(255 255 255 / 0.18); }
+  .side { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .nav { bottom: 12px; } .nav button { min-width: 72px; min-height: 52px; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .nav { left: 12px; top: 10px; bottom: auto; transform: none; padding: 4px; border-radius: 18px; }
+    .nav button { min-width: 52px; min-height: 44px; padding: 0 6px; border-radius: 14px; } .nav .icon { width: 24px; height: 24px; }
+    #s-inbox .top, #s-out .top { padding: 10px 16px 6px 270px; min-height: 64px; }
+    #s-inbox .col, #s-out .col { padding-bottom: 32px; }
+    h1 { font-size: 1.8rem; } .col { gap: 12px; } .rhd { gap: 4px; } .lede { font-size: 1rem; }
+    .out { margin-top: 0; } .out .otop { grid-auto-flow: column; justify-content: center; align-items: center; padding: 12px 0; } .out .big { width: 56px; height: 56px; } .out .lede { padding: 10px 0; } .out .cbot { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-top: 12px; } .out .main { min-height: 54px; }
+  }
+  @media (min-width: 1100px) and (min-height: 600px) {
+    .nav { display: none; }
+    .side { display: flex; position: fixed; top: 24px; left: 24px; width: 80px; flex-direction: column; align-items: center; gap: 10px; z-index: 4; }
+    .side .wordmark { padding: 8px 0 26px; font-size: 2.4rem; }
+    .side button { display: grid; place-items: center; width: 64px; min-height: 64px; padding: 0; border-radius: 18px; }
+    .side .on { background: rgb(255 255 255 / .14); }
+    #s-inbox .col, #s-out .col { padding-bottom: 64px; }
+  }
+  /* The list's states */
+  .rkav { display: grid; place-items: center; background: #0f5a4e; color: #fff; font: 400 1.2rem/1 var(--font-display); }
+  .more, .tload, .dots3 { display: none; justify-content: center; gap: 8px; padding: 18px 0 10px; }
+  .more span, .tload span, .dots3 span { width: 10px; height: 10px; border-radius: 50%; background: var(--sage); animation: dot 1s ease-in-out infinite alternate; }
+  .more span:nth-child(2), .tload span:nth-child(2), .dots3 span:nth-child(2) { animation-delay: .2s; } .more span:nth-child(3), .tload span:nth-child(3), .dots3 span:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot { from { opacity: .3; } to { opacity: 1; } }
+  body.morerows .more { display: flex; }
+  .none1 { display: none; padding: 20px 4px; color: var(--sage); font: 400 1.1rem/1.4 var(--font-text); }
+  body.nomatch .none1 { display: block; } body.nomatch #s-inbox .card { display: none !important; }
+  .skel, .failc { display: none; } .skel .ib { pointer-events: none; }
+  .skel .ri, .skel b, .skel small { background: rgb(255 255 255 / .08); border-radius: 10px; } .skel b { height: 18px; width: 70%; } .skel small { height: 14px; width: 45%; }
+  body.inbox.loading .skel, body.inbox.failed .failc { display: grid; } body.inbox:is(.loading, .failed) :is(.cnew, .cold) { display: none; } body.inbox.failed .chips { display: none; }
+  .failc .fl { padding: 14px 0 0; } .failc .cbot { margin-top: 14px; padding-bottom: 16px; } .failc .main { width: min(420px, 100%); }
+  body.seen .cnew { display: none; }
+  .ib.flat { cursor: default; }
+  /* Alerts */
+  .offc { display: none; } body.alertsoff .offc { display: grid; } body.alertsoff .swc { opacity: .45; }
+  .offc .fl { padding: 12px 0 0; } .offc .cbot { margin-top: 12px; padding-bottom: 16px; }
+  .swbad { display: none; grid-column: 1 / -1; color: #ffc7b8; font: 600 .98rem/1.3 var(--font-text); }
+  body.pings.failed .swbad { display: block; } body.pings.failed .sw.s1 i { background: rgb(255 255 255 / .2); } body.pings.failed .sw.s1 i::after { right: auto; left: 4px; }
+  /* The studio thread */
+  .about { width: 100%; text-align: left; } .about > .icon { margin-left: auto; width: 20px; height: 20px; color: var(--sage); }
+  .d2, .w1, .wq, .snt, .addm, .askr, .again, .again2, .addr, .ph, .b1, .b2, .sbad2, .think, .pfm, .rsnt, .rwb { display: none !important; }
+  body.waiting .d1 { display: none; } body.waiting .d2 { display: inline !important; }
+  .wt { display: none; } body.waiting .wt, body.sent .wt { display: flex; } body.sent .w0 { display: none; } body.sent .w1 { display: inline !important; }
+  body.waiting:not(.writing) .addm, body.sent .addm { display: flex !important; } body.waiting:not(.writing) .askr { display: inline-flex !important; }
+  body.sent .snt { display: grid !important; } body.sent #s-help .ans2.fixd0, body.sent .rpa { display: none !important; }
+  body.waiting .wa { display: none; } body.waiting .wq { display: inline !important; }
+  body.fixed .again, body.done .again2 { display: inline-flex !important; }
+  body.writing #s-help .hbot { display: none; }
+  body.empty .tx { display: none; } body.empty .ph { display: inline !important; color: var(--sage); } body.empty .sendb, body.busy .sendb { opacity: .45; }
+  body.busy .b0, body.failed .wbox .b0, body.asking.failed .b0 { display: none; } body.busy .b1 { display: inline !important; } body.writing.failed .b2, body.asking.failed .b2 { display: inline !important; }
+  body.writing.failed .wbox .sbad2, body.asking.failed .qf { display: block !important; }
+  .sbad2 { color: #ffc7b8; font: 600 .98rem/1.3 var(--font-text); padding-top: 10px; } .qf { padding: 0; }
+  .wbox .ctop .x { background: var(--felt); }
+  body.helpthread.loading .tbody, body.helpthread.failed:not(.writing, .asking) .tbody { display: none; }
+  .tbody { display: grid; gap: 18px; } .tf { display: none; }
+  body.helpthread.loading .tload { display: flex; } body.helpthread.failed:not(.writing, .asking) .tf { display: grid; }
+  /* Report this answer */
+  .why2 { display: grid; gap: 8px; } .why2 button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 18px; border-radius: 18px; background: var(--felt-raised); font: 600 1.05rem/1.2 var(--font-text); text-align: left; }
+  .why2 .on { color: var(--pay-light); } .why2 .on::after { content: ""; flex: none; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .area2.opt { min-height: 72px; background: var(--felt-raised); } .opt .ph { display: inline !important; color: var(--sage); }
+  #rptd .tick { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: #1f6b4f; color: #fff; } #rptd .amid p { font: 400 1.1rem/1.45 var(--font-text); }
+  @media (min-width: 601px) { .askq { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(600px, 100% - 48px); max-height: calc(100vh - 48px); overflow: auto; border-radius: 44px; } }
+  @media (min-width: 1100px) { .askq { width: 560px; } }
+  /* The Ruken thread */
+  body.thinking .think { display: grid !important; } body.thinking .aians, body.thinking #s-ruken .hbot { display: none !important; } .dots3 { display: flex; justify-content: flex-start; padding: 6px 0 2px; }
+  body.now .aians .d1 { display: none; } body.now .aians .d2 { display: inline !important; }
+  body.person .addr, body.personans.sent .addr { display: flex !important; }
+  body.studio .pfm { display: grid !important; }
+  body.ruken.writing .rwb { display: grid !important; } body.ruken.writing #s-ruken .hbot { display: none; }
+  body.ruken.sent .rsnt { display: grid !important; } body.ruken.sent .p4 { display: none !important; }
+  body.done.helper .p1, body.done.helper .p2 { display: none !important; }
+  /* Gamepad: the same screens, one thing glows; cards keep their Choose, Close, Move row. */
+  body.pad.inbox:not(.loading, .failed) .cnew .ib:first-of-type, body.pad.pings .sw.s1, body.pad.signedout .out .main, body.pad.helpthread:not(.writing, .asking, .report) .hbot .main, body.pad.helpthread.writing .wbox .area2, body.pad.ruken.writing .rwb .area2, body.pad.asking #askq .main, body.pad.ruken .hbot .k0.main, body.pad.inbox.failed .failc .main { outline: 3px solid #fff; outline-offset: 2px; border-radius: 18px; }
+  body.pad .padbar.inl { margin-top: 4px; }
+  @media (min-width: 1100px) and (min-height: 600px) { #s-inbox .top, #s-out .top { padding-left: 150px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .why2 { grid-template-columns: 1fr 1fr; gap: 6px; } .why2 button { min-height: 46px; font-size: .95rem; } .area2.opt { min-height: 46px; } #rptq .amid { gap: 8px; } }
+  /* Writing with a gamepad: our own keyboard (owner 00:58 UTC 12-06), the same one Search and sign in use. */
+  .pk-abc { display: flex; flex-direction: column; gap: 6px; } .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  .padkeys button.ok { background: var(--pay); } body.keys .padkeys { box-shadow: none; }
+  .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; width: max-content; max-width: 100%; margin: 0 auto 4px; padding: 6px 10px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 600 .82rem/1 var(--font-text); }
+  .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; }
+  body.keys .screen { padding-bottom: calc(var(--kb, 260px) + 12px); } body.keys .wbox .padbar.inl { display: none !important; }
+  @media (max-height: 500px) and (orientation: landscape) { body.keys .padkeys { gap: 3px; padding: 6px 8px; } body.keys .pk-abc, body.keys .pk-abc .r { gap: 3px; } body.keys .padkeys button { min-height: 28px; font-size: .85rem; } body.keys .pk-hints { padding: 3px 8px; margin-bottom: 2px; font-size: .75rem; } body.keys .pk-hints kbd { width: 20px; height: 20px; } body.keys .wbox .cbot { display: none; } body.keys .wbox .area2 { min-height: 60px; } body.keys .wbox { padding-bottom: 12px; } }
+
+  /* Inbox consistency pass (2026-12-06): match the approved Getting in and Feed looks. */
+  /* Titles in the top row beside Back */
+  .top h1 { font: 400 2rem/1.1 var(--font-display); min-width: 0; }
+  .top .round { width: 52px; height: 52px; flex: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .top h1 { font-size: 1.7rem; } .top .round { width: 44px; height: 44px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .top h1 { font-size: 1.5rem; } .top .round { width: 44px; height: 44px; } }
+  @media (min-width: 1100px) and (min-height: 600px) { #s-inbox .top { padding-left: max(150px, (100% - 760px) / 2); padding-right: max(16px, (100% - 760px) / 2); } }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { #s-inbox .top { padding-left: max(16px, (100% - 760px) / 2); padding-right: max(16px, (100% - 760px) / 2); } }
+  /* The menu bar: same place and lit look as the Feed and You */
+  .nav { bottom: 28px; } @media (max-width: 600px) and (orientation: portrait) { .nav { bottom: 12px; } } @media (max-height: 500px) and (orientation: landscape) { .nav { bottom: auto; } }
+  .side .on { background: var(--felt-raised); }
+  body:is(.seen, .nothing, .signedout) .ibell .dot { display: none; }
+  /* Chips are one bar, like the You page's */
+  .chips { display: inline-flex; flex-wrap: nowrap; justify-self: start; gap: 4px; padding: 5px; border-radius: 30px; background: var(--felt-raised); }
+  .chips button { min-height: 50px; padding: 0 20px; border-radius: 24px; background: none; font: 600 1.05rem/1 var(--font-text); }
+  .chips button.on, body.replies .chips button:nth-child(2), body.games .chips button:nth-child(3) { background: rgb(255 255 255 / .92); color: var(--felt-deep); }
+  body:is(.replies, .games) .chips button:first-child { background: none; color: inherit; }
+  @media (max-width: 600px) and (orientation: portrait) { .chips button { min-height: 44px; padding: 0 14px; font-size: .98rem; } }
+  /* One line between rows, never two */
+  .card:is(.cnew, .cold) .ctop { border-bottom: 0; } .card:is(.cnew, .cold) .ib { border-top: 1px solid rgb(255 255 255 / .1); }
+  /* Rows: one tile corner, no clip ring on faces, one small-text size, round dots */
+  .ib .ri, .ib .avatar, .ib .thumb, .skel .ri { border-radius: 14px; } .ib .avatar, .msg .who .avatar { box-shadow: none; }
+  .ib small, .msg small, .about small, .ib .when { font-size: .95rem; }
+  .ibell .dot, .ib.new b::before, .more span, .dots3 span, .spin { corner-shape: round !important; border-radius: 50%; }
+  body.pad .cnew .ib:first-of-type, body.pad .sw.s1 { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+  /* Nothing to show: one look */
+  .n1 { display: none; } body.nomatch .none { display: grid; } body.nomatch .n0 { display: none; } body.nomatch .n1 { display: inline; }
+  .none .big { width: 96px; height: 96px; } .none .big .icon { width: 48px; height: 48px; } .none .lede { font-size: 1rem; color: #e9f2ee; }
+  /* Loading: placeholder shapes, the same as the list */
+  .tskel { display: none; gap: 14px; } .tskel span { display: block; border-radius: 22px; background: rgb(255 255 255 / .07); } .tskel .s1 { height: 72px; } .tskel .s2 { height: 64px; width: 70%; justify-self: end; } .tskel .s3 { height: 96px; width: 80%; }
+  body.helpthread.loading .tskel { display: grid; }
+  .tbody { gap: inherit; }
+  /* Cards on the page: the card rule (44px corners, title in the top row, card text, buttons full width) */
+  .failc, .offc, .wbox, .out { border-radius: 44px; padding: 16px 22px 22px; }
+  .failc .ctop, .offc .ctop, .out .ctop, .wbox .ctop { border-bottom: 0; padding: 4px 0 0; }
+  .failc .cbot, .offc .cbot, .out .cbot, .wbox .cbot { border-top: 0; padding: 14px 0 0; margin: 0; justify-items: stretch; }
+  :is(.failc, .offc, .wbox, .out, .askq) h2 { font: 400 2rem/1.15 var(--font-display); }
+  :is(.failc, .offc, .out, .askq) :is(.lede, .amid p) { font: 400 1.1rem/1.45 var(--font-text); color: #e9f2ee; padding: 10px 0 0; }
+  .out { text-align: left; justify-items: stretch; display: grid; } .out .lede { padding: 10px 0 0; }
+  .failc .main, .offc .main, .out .main, .out .plain, .askq .main, .askq .plain, .wbox .main { width: 100%; }
+  .cbot .padbar.inl { grid-column: 1 / -1; justify-self: center; }
+  @media (max-width: 600px) and (orientation: portrait) { :is(.failc, .offc, .wbox, .out, .askq) h2 { font-size: 1.6rem; } :is(.failc, .offc, .out, .askq) :is(.lede, .amid p) { font-size: 1rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { :is(.failc, .offc, .wbox, .out, .askq) h2 { font-size: 1.4rem; } :is(.failc, .offc, .out, .askq) :is(.lede, .amid p) { font-size: .95rem; } }
+  /* Buttons: the approved sizes */
+  .main { min-height: 68px; border-radius: 30px; font-size: 1.3rem; } .plain { min-height: 60px; border-radius: 30px; }
+  @media (max-width: 600px) and (orientation: portrait) { .main { min-height: 60px; font-size: 1.2rem; } .plain { min-height: 60px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .main { min-height: 52px; font-size: 1.1rem; } .plain { min-height: 48px; } }
+  .ctop .x { width: 52px; height: 52px; } .ctop .x .icon { width: 24px; height: 24px; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .ctop .x { width: 44px; height: 44px; } }
+  .wbox .ctop .x { background: var(--felt); } .wbox .padbar.inl { background: var(--felt); }
+  /* Busy and can't-use-yet: Getting in's looks */
+  body.empty .sendb { opacity: 1; background: #0b4a72 !important; color: rgb(255 255 255 / .82); } body.busy .sendb { opacity: 1; background: #045e95 !important; }
+  .spin { width: 20px; height: 20px; margin-right: 12px; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; display: inline-block; vertical-align: -4px; }
+  .b1, .b2 { align-items: center; gap: 10px; } body.busy .b1 { display: inline-flex !important; } body.writing.failed .b2, body.asking.failed .b2 { display: inline-flex !important; }
+  /* Error words: one pink, left, under what failed */
+  .sbad2, .swbad, .askq .sbad2 { color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); text-align: left; justify-self: stretch; }
+  /* Links: the approved pale blue */
+  .rptl { min-height: 48px; color: var(--pay-light); font: 600 1.05rem/1 var(--font-text); }
+  /* Notes in a thread: left, above the bottom row, one icon size */
+  .wait .icon, .fixd1 .icon { flex: none; width: 22px; height: 22px; }
+  .fixd1 { justify-self: start; color: #9fe3b0; }
+  .rhas { display: none !important; } body.ruken.sent .rhas { display: flex !important; }
+  body:is(.person, .sent, .done, .thinking) .rpa2 { display: none !important; } .rpa2 { display: inline-flex; } body.done .rpa2 { display: none !important; }
+  .msg.me { justify-self: stretch; max-width: none; }
+  .about { border-radius: 22px; }
+  /* Switches: the Feed's */
+  .sw i { width: 56px; height: 32px; border-radius: 16px; background: var(--pay); } .sw i::after { top: 4px; width: 24px; height: 24px; corner-shape: round !important; }
+  /* The bottom cards: the Feed's card shell (grab bar on a phone, no lines, no shadow) */
+  .dimq { background: rgb(0 0 0 / .45); }
+  .askq { box-shadow: none; border-radius: 48px 48px 0 0; padding: 12px 18px 22px; gap: 12px; }
+  .askq .ctop { border-bottom: 0; padding: 0; } .askq .cbot { border-top: 0; padding-top: 4px; justify-items: stretch; } .askq .amid { padding: 0; }
+  .askq::before { content: ""; align-self: center; width: 44px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .3); flex: none; }
+  @media (min-width: 601px) { .askq::before { display: none; } .askq { padding: 28px 32px; border-radius: 44px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .askq { width: min(640px, 100% - 32px); padding: 14px 22px 18px; } }
+  .askq .q2 { color: #e9f2ee; padding: 0 !important; }
+  .why2 button { font-size: 1.02rem; } .why2 .on::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .otherbox { display: none; flex-direction: column; gap: 8px; font: 600 1rem/1.2 var(--font-text); }
+  .otherbox .field { min-height: 54px; display: flex; align-items: center; padding: 0 16px; border-radius: 18px; background: rgb(255 255 255 / .94); color: var(--felt-deep); }
+  body.other .otherbox { display: flex; } body.other .why2 .k { color: inherit; } body.other .why2 .k::after { display: none; } body.other .why2 .so { color: var(--pay-light); } body.other .why2 .so::after { content: ""; flex: none; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #rptd .ctop { justify-content: flex-start; } #rptd .ctop h2 { flex: 1; } #rptd .tick { width: 52px; height: 52px; border-radius: 50%; corner-shape: round !important; flex: none; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #rptd .tick { width: 44px; height: 44px; } }
+  /* Ask Ruken didn't send: the thread stays behind the card */
+  body.asking.failed .tbody { display: grid !important; } body.asking.failed .tf { display: none !important; }
+  /* Inbox visual pass (2026-12-06): the top row sticks, rings and edges line up, even lines, one blue per screen. */
+  html { overflow: auto; height: auto; } body { overflow: visible; height: auto; }
+  #s-pings .top, #s-help .top, #s-ruken .top { padding-left: max(16px, (100% - 760px) / 2); padding-right: max(16px, (100% - 760px) / 2); }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.inbox, .nothing, .signedout)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 88px; background: var(--felt); z-index: 3; } .skel .ib:nth-child(n+5) { display: none; } }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { body:is(.inbox, .nothing, .signedout)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 116px; background: var(--felt); z-index: 3; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .nav { left: max(12px, (100% - 760px) / 2); }
+    #s-inbox .top, #s-out .top { padding-left: calc(max(12px, (100% - 760px) / 2) + 258px); padding-right: max(16px, (100% - 760px) / 2); }
+    body.nomatch #s-inbox .col { padding-bottom: 12px; }
+    .out .cbot, .askq .cbot { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; }
+    .askq .cbot .qf { grid-column: 1 / -1; }
+    .askq .cbot .main, .askq .cbot .plain { min-height: 52px; }
+    .cbot .padbar.inl { padding: 4px 10px; font-size: .75rem; } .cbot .padbar.inl kbd { width: 20px; height: 20px; }
+    body.other #rptq .q2 { display: none; } .askq { max-height: calc(100vh - 12px); }
+    .why2 button { padding: 0 12px; font-size: .88rem; }
+    body.keys .top, body.keys .wbox .ctop { display: none; }
+    body.keys .wbox .cbot { display: grid !important; padding-top: 10px; } body.keys .wbox .main { min-height: 48px; }
+    body.keys .padkeys button { min-height: 38px; font-size: .95rem; } body.keys .pk-hints { font-size: .8rem; }
+    body.keys .wbox .area2 { min-height: 56px; }
+  }
+  /* rows */
+  .ib.new b { position: relative; padding-left: 18px; } .ib.new b::before { position: absolute; left: 0; top: .42em; margin: 0; vertical-align: 0; }
+  @media (min-width: 601px), (orientation: landscape) { .ib .q { grid-column: 2 / -1; } }
+  .ib .ri, .ib .avatar, .ib .thumb { align-self: start; margin-top: 2px; }
+  .card.failc { width: min(560px, 100%); justify-self: center; }
+  @media (max-height: 500px) and (orientation: landscape) { .card.failc { width: min(640px, 100%); } }
+  body.pad .cnew .ib:first-of-type { width: calc(100% + 24px); } body.pad .cnew .ib:first-of-type + .ib, body.pad .sw.s1 + .sw { border-top-color: transparent; }
+  body.pad .sw.s1 { margin: 0 -8px; padding-left: 8px; padding-right: 8px; } body.pad.pings .card.swc { padding-top: 14px; }
+  /* Alerts */
+  .sw { position: relative; } .sw i::before { content: ""; position: absolute; inset: -6px -2px; }
+  .sw b:has(+ i) { grid-row: 1 / span 2; }
+  #s-pings .card.swc { border-radius: 44px; padding-left: 22px; padding-right: 22px; }
+  body.alertsoff .swc { opacity: .6; }
+  #s-out .out { border-radius: 44px; }
+  body.pad :is(.out, .askq) .cbot, body.pad .hbot { row-gap: 16px; }
+  /* threads */
+  .tskel .s1 { height: 80px; } .tskel .s2 { width: auto; justify-self: stretch; }
+  .b1 .spin { margin-right: 0; }
+  @media (min-width: 601px) and (min-height: 501px) { :is(.failc, .wbox) h2 { font-size: 1.6rem; } }
+  @media (max-width: 600px) and (orientation: portrait) { .wbox h2 { font-size: 1.4rem; } }
+  .msg { max-width: none; }
+  #s-help .plain, #s-ruken .plain, .askq .plain { border-radius: 30px; } .plain .icon { width: 22px; height: 22px; }
+  .ai { color: #fff; }
+  .padkeys button.ok { background: #2a6b62; } body.keys .wbox .area2 { outline: 0 !important; }
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .top { display: none; } }
+  body.keys #s-ruken .col, body.keys #s-help .col { padding-bottom: 0; }
+  /* even lines */
+  .ib b, .ib small, .ib .q, .sw b, .sw small, .lede, .none p, .failc h2, .sbad2, .askq h2, .askq .amid p, .otherbox, .why2 button, .fixd1, .wait, .hbot p { text-wrap: balance; }
+  .msg p { text-wrap: pretty; }
+</style>
+</head>
+<body class="inbox">
+<main class="screen solidpage" data-state="ready">
+
+<section class="scr" id="s-inbox">
+  <header class="top"><h1>Inbox</h1><button class="gear" aria-label="Alerts" onclick="location.hash='pings'"><i data-icon="bell"></i><span>Alerts</span></button></header>
+  <div class="col">
+    <div class="chips"><button class="on">Everything</button><button>Answers</button><button>Games</button></div>
+    <div class="card cnew"><div class="ctop"><h2>New</h2></div>
+      <button class="ib new pk" onclick="location.href='you.html#one.teen.pyes'"><span class="ri"><i class="py" data-icon="check"></i><i class="pn2" data-icon="you"></i></span><b><span class="py">Your parent said yes</span><span class="pn2">Your parent said no</span></b><small><span class="py">Your feed now learns which games you like.</span><span class="pn2">You still see the same games as everyone. You can ask again from your You page.</span></small><span class="when">Just now</span></button>
+      <button class="ib new rep" onclick="location.href='game.html#thread'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo answered you in a talk</b><small>Moss Runner · "Is the last boss fair?"</small><span class="q">Try the left wall jump, it skips the second phase.</span><span class="when">5 minutes ago</span></button>
+      <button class="ib new rep" onclick="location.hash='helpthread'"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="q">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="when">30 minutes ago</span></button>
+      <button class="ib new rep" onclick="location.href='game.html#mine.answered'"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern answered your review</b><small>Moss Runner · your 4-star review</small><span class="q">Thanks! The fix for the frog bug is in version 1.4.</span><span class="when">1 hour ago</span></button>
+      <button class="ib new gm" onclick="location.href='game.html#tester'"><span class="ri"><i data-icon="pad"></i></span><b>You can playtest Frog Inn</b><small>Pixel Fern said yes.</small><span class="when">2 hours ago</span></button>
+    </div>
+    <div class="card cold"><div class="ctop"><h2>Earlier</h2></div>
+      <button class="ib gm" onclick="location.href='game.html#ruken.outnow'"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
+      <button class="ib rep" onclick="location.hash='ruken.personans'"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span><b>Jo at Ruken answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="when">Yesterday</span></button>
+      <button class="ib" onclick="location.href='game.html#mine'"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
+      <button class="ib gm" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Monday</span></button>
+      <div class="ib flat"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sunday</span></div>
+      <button class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Mia started following you</b><small>ruken.io/@mia</small><span class="when">Saturday</span></button>
+      <div class="more" aria-label="Loading more"><span></span><span></span><span></span></div>
+    </div>
+        <div class="none"><span class="big"><i data-icon="bell"></i></span><h2><span class="n0">Nothing here yet</span><span class="n1">No answers yet</span></h2><p class="lede n0">When someone answers you, or a game you follow has news, it shows up here.</p></div>
+    <div class="card skel" aria-label="Loading"><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div><div class="ib sk"><span class="ri"></span><b></b><small></small></div></div>
+    <div class="card failc"><div class="ctop"><h2>Your inbox didn't load</h2></div><p class="lede fl">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+  </div>
+  <nav class="side" aria-label="Main">
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button>
+    <button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+  <nav class="nav glass" aria-label="Main">
+    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+</section>
+
+<section class="scr" id="s-pings">
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Alerts</h1></header>
+  <div class="col">
+    <div class="rhd"><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
+    <div class="card offc"><div class="ctop"><h2>Your phone has alerts off for Ruken</h2></div><p class="lede fl">Until they're on, everything stays in your inbox.</p><div class="cbot"><button class="main solid">Turn on alerts</button></div></div>
+    <div class="card swc">
+    <div class="sw s1"><b>Answers to you</b><small>To your reviews, talks and questions</small><i></i><p class="swbad">That didn't save. Try again.</p></div>
+    <div class="sw"><b>Playtest invites</b><small>When a maker lets you in</small><i></i></div>
+    <div class="sw"><b>Wishlist games coming out</b><i></i></div>
+    <div class="sw off"><b>Updates to games you follow</b><small>New versions and news</small><i></i></div>
+    <div class="sw off"><b>Likes and new followers</b><i></i></div></div>
+  </div>
+</section>
+
+<section class="scr" id="s-out">
+  <header class="top"><h1 class="vh">Inbox</h1></header>
+  <div class="col"><div class="out"><div class="ctop"><h2>Your inbox</h2></div><p class="lede">Sign in to see answers to you and news about games you follow.</p><div class="cbot"><button class="main solid" onclick="location.href='sheets.html#signin'">Sign in</button><button class="plain" onclick="location.href='sheets.html#signup'">Make an account</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="dp"></kbd>Move</span></div></div></div></div>
+  <nav class="side" aria-label="Main">
+    <span class="wordmark" aria-label="Ruken">R</span>
+    <button aria-label="Feed"><i data-icon="home"></i></button>
+    <button aria-label="Search"><i data-icon="search"></i></button>
+    <button aria-label="Add a game"><i data-icon="plus"></i></button>
+    <button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button>
+    <button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+  <nav class="nav glass" aria-label="Main">
+    <button aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Add a game"><i data-icon="plus"></i></button><button class="ibell on" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
+  </nav>
+</section>
+
+<section class="scr" id="s-help">
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Your question</h1></header>
+  <div class="col">
+    <div class="rhd"><p class="lede">Only you and Pixel Fern's team see this.</p></div>
+    <div class="tskel" aria-label="Loading"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+    <div class="card failc tf"><div class="ctop"><h2>Your question didn't load</h2></div><p class="lede fl">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div>
+    <div class="tbody">
+    <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
+    <div class="msg me"><span class="mtop"><small><span class="d1">You · 1 hour ago</span><span class="d2">You · 2 days ago</span></small></span><p>My Hat Pack isn't showing in the game.</p></div>
+    <div class="msg ans2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>30 minutes ago</small></span><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
+    <div class="msg me snt"><span class="mtop"><small>You · just now</small></span><p>It worked on my phone but not on my computer.</p></div>
+    <p class="wait wt"><i data-icon="info"></i><span class="w0">Pixel Fern hasn't answered in 2 days.</span><span class="w1">Pixel Fern has it. We'll tell you in your inbox when they answer.</span></p>
+    <div class="wbox"><div class="ctop"><h2><span class="wa">Write back to Pixel Fern</span><span class="wq">Add to your question</span></h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px"><span class="tx">It worked on my phone but not on my computer.</span><span class="ph">Write here…</span><span class="caret"></span></div><p class="sbad2">That didn't send. Your words are still here.</p><div class="cbot"><button class="main solid sendb"><span class="b0">Send to Pixel Fern</span><span class="b1"><span class="spin"></span>Sending</span><span class="b2"><i data-icon="restart"></i>Try again</span></button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+    <p class="fixd1"><i data-icon="check"></i>Glad it's fixed. We told Pixel Fern.</p>
+    <div class="hbot"><button class="main solid ans2 fixd0">That fixed it</button><button class="plain ans2 fixd0" onclick="location.hash='helpthread.writing'"><i data-icon="reply"></i>Write back</button><button class="rptl again" onclick="location.hash='helpthread.writing'">I still need help</button>
+    <button class="plain addm" onclick="location.hash='helpthread.waiting.writing'"><i data-icon="reply"></i>Add more</button><button class="rptl askr" onclick="location.hash='helpthread.waiting.asking'">Ask Ruken instead</button><button class="rptl ans2 rpa" onclick="location.hash='helpthread.report'">Report this answer</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="dimq"></div>
+<section class="askq" id="askq" role="dialog" aria-labelledby="aqh">
+  <div class="ctop"><h2 id="aqh">Ask Ruken instead?</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread.waiting'"><i data-icon="close"></i></button></div>
+  <div class="amid"><p>Pixel Fern hasn't answered in 2 days. Ruken can look at it now.</p>
+  <div class="steps3"><span><b>1</b>Ruken's helper, an AI, answers first.</span><span><b>2</b>If that doesn't fix it, a person at Ruken takes over.</span><span><b>3</b>Pixel Fern still sees your question and can answer too.</span></div></div>
+  <div class="cbot"><p class="sbad2 qf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="main solid" onclick="location.hash='ruken'"><span class="b0">Ask Ruken</span><span class="b2"><i data-icon="restart"></i>Try again</span></button><button class="plain" onclick="location.hash='helpthread.waiting'">Keep waiting</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
+</section>
+
+<section class="askq" id="rptq" role="dialog" aria-labelledby="rqh">
+  <div class="ctop"><h2 id="rqh">Report this answer</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div>
+  <div class="amid"><p class="q2">What's wrong with it?</p><div class="why2"><button>It's mean or rude</button><button class="on k">It asks for my password or money</button><button>It's spam</button><button class="so">Something else</button></div>
+  <label class="otherbox">Tell us what's wrong (you can leave it empty)<span class="field"></span></label></div>
+  <div class="cbot"><button class="main solid">Send report</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
+</section>
+<section class="askq" id="rptd" role="dialog" aria-labelledby="rdh2">
+  <div class="ctop"><span class="tick"><i data-icon="check"></i></span><h2 id="rdh2">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div>
+  <div class="amid"><p>Someone at Ruken will look at it. Your question stays open.</p></div>
+  <div class="cbot"><button class="main solid" onclick="location.hash='helpthread'">Done</button></div>
+</section>
+
+<section class="scr" id="s-ruken">
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Your question</h1></header>
+  <div class="col">
+    <div class="rhd"><p class="lede">Now with Ruken. Pixel Fern's team still sees it.</p></div>
+    <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
+    <div class="msg me"><span class="mtop"><small>You · 2 days ago</small></span><p>My Hat Pack isn't showing in the game.</p></div>
+    <div class="msg think"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span></span><span class="dots3"><span></span><span></span><span></span></span></div>
+    <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">Yesterday</span><span class="d2">Just now</span></small></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</p></div>
+    <div class="msg me p1"><span class="mtop"><small>You · yesterday</small></span><p>I still need help</p></div>
+    <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
+    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>Yesterday</small></span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p></div>
+    <div class="msg pfm"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>Today</small></span><p>Sorry we were slow! Jo's fix is right. We've stopped it happening to anyone else.</p></div>
+    <div class="msg me rsnt"><span class="mtop"><small>You · just now</small></span><p>It's there now on my phone. Will it show on my computer too?</p></div>
+    <div class="wbox rwb"><div class="ctop"><h2>Write back to Ruken</h2><button class="x" aria-label="Close" onclick="location.hash='ruken.personans'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px">It's there now on my phone. Will it show on my computer too?<span class="caret"></span></div><div class="cbot"><button class="main solid">Send to Ruken</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+    <p class="wait rhas"><i data-icon="info"></i>Jo has it. We'll tell you in your inbox when they answer.</p>
+    <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p>
+    <div class="hbot"><button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>
+    <button class="main solid p2 p4">That fixed it</button><button class="plain p2 p4" onclick="location.hash='ruken.personans.writing'"><i data-icon="reply"></i>Write back</button>
+    <button class="plain addr"><i data-icon="reply"></i>Add more</button><button class="rptl again2">I still need help</button><button class="rptl rpa2">Report this answer</button></div>
+  </div>
+</section>
+
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button class="on">m</button><button class="w2" aria-label="Delete"><i data-icon="del"></i></button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
+  </div>
+</main>
+<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; if (c.contains('pad') && c.contains('writing')) c.add('keys'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => { let y = down ? document.documentElement.scrollHeight : 0; if (down && !c.contains('keys') && !c.contains('morerows')) { const m = [...document.querySelectorAll('.msg')].filter(e => e.offsetParent).at(-1); const t = [...document.querySelectorAll('.top')].find(e => e.offsetParent); if (m) y = Math.min(y, m.getBoundingClientRect().top + scrollY - (t ? t.offsetHeight : 0) - 12); } scrollTo(0, y); }); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>
