@@ -185,3 +185,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 02:29 UTC: Play is done ("Play is gold") and Join is done too. Next: the game page, all 3 passes (E2E, consistency, visual).
 - 2026-12-06 02:48 UTC: When a maker stops one playtester, that player is not told: the studio keeps "They won't be told" and the game page just goes back to Not out yet, with no note.
 - 2026-12-06 02:48 UTC: Deleting your own talk reply works like deleting your review: it goes right away, with no question and no Undo.
+- 2026-12-06 05:00 UTC: Every game must support gamepad and mobile (phone touch). No "Needs a computer" state on the game page; a game that only works on a computer is not allowed.

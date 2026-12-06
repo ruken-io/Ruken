@@ -176,7 +176,7 @@
   .stat b .stars { font: 400 1rem/1 var(--font-text); color: var(--pg-accent); letter-spacing: 1px; }
   .stat span { font: 400 1rem/1.2 var(--font-text); color: var(--pg-soft); }
   .stat.score span:last-child { color: var(--pg-accent); font-weight: 600; }
-  .t-facts .facts { grid-template-columns: 1fr; }
+  .t-facts .facts { grid-template-columns: 1fr; } .bento.packed .t-ach.whole { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-content: start; } .bento.packed .t-ach.whole > :not(.ach) { grid-column: 1 / -1; } .bento.packed .t-ach.whole > .ach:nth-of-type(2) { border-top: 0; } .bento.packed .t.narrow .tbot { grid-template-columns: 1fr; } .bento.packed .t-facts .facts { grid-template-columns: 1fr 1fr; column-gap: 14px; }
   .t-score .big { display: grid; gap: 6px; }
   .t-score .n { font: 400 3.4rem/1 var(--pg-font); }
   .t-score .stars { font: 400 1.2rem/1 var(--font-text); color: var(--pg-accent); letter-spacing: 2px; }
@@ -585,14 +585,9 @@
   .saved-toast .icon { width: 22px; height: 22px; color: var(--pay-light); filter: none; }
   body.saved .saved-toast { display: flex; } body.saved .edit-panel .done .d0 { display: none; } body.saved .edit-panel .done .d1 { display: inline-flex !important; align-items: center; gap: 8px; }
 
-  /* From the database (owner 15:13 UTC): an 18+ game asks first (#adult); a computer-only game on a phone (#computer);
+  /* From the database (owner 15:13 UTC): an 18+ game asks first (#adult);
      a game taken off by its maker (#gone) or taken down by us (#gone.down); a game that isn't there (#missing). */
   body.adult .bento { filter: blur(14px); }
-  .pcnote { display: none; padding: 14px 16px; border-radius: 18px; background: var(--pg-card); font: 400 1.02rem/1.4 var(--font-text); }
-  .pcnote b { display: block; font-weight: 600; margin-bottom: 2px; }
-  body.computer .pcnote { display: block; } body.computer .acts .play { display: none; } body.computer .acts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .pcbtn { display: none; min-height: 60px; border-radius: 26px; corner-shape: squircle; font: 600 1.15rem/1 var(--font-text); align-items: center; justify-content: center; gap: 10px; }
-  body.computer .pcbtn { display: flex; }
   .msgpage { display: none; min-height: calc(100vh - 80px); place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
   .msgpage .bigi { width: 96px; height: 96px; border-radius: 50%; corner-shape: round; display: grid; place-items: center; background: var(--pg-card); color: var(--pg-accent); }
   .msgpage .bigi .icon { width: 46px; height: 46px; filter: none; }
@@ -641,7 +636,7 @@
     /* Phone: Play comes right after the name and maker; the line and tags follow it. Thumbnails are smaller. */
     .t-head .head { display: contents; }
     .t-head .ptb { order: 0; } .t-head h1 { order: 1; } .t-head .maker { order: 2; } .t-head .opens { order: 3; } .t-head .acts { order: 4; }
-    .t-head .ask, .t-head .asked-note, .t-head .free, .t-head .stopped-note, .t-head .pcnote, .t-head .pcbtn { order: 5; }
+    .t-head .ask, .t-head .asked-note, .t-head .free, .t-head .stopped-note { order: 5; }
     .t-head .line { order: 6; } .t-head .tags { order: 7; } .t-head .newsnote { order: 2; } .t-head .declined-note, .t-head .outnow-note { order: 5; } .t-head .ownbar { order: -1; }
     .t-hero .thumbs span { flex-basis: calc((100% - 32px) / 5.2); }
     .t-head { gap: 12px; }
@@ -974,7 +969,7 @@
   @media (max-height: 500px) and (orientation: landscape) {
     .t-head .head { display: contents; }
     .t-head .ownbar { order: -1; } .t-head h1 { order: 0; } .t-head .maker { order: 1; } .t-head .opens { order: 2; } .t-head .hbot { order: 3; margin-top: 0; }
-    .t-head :is(.outnow-note, .asked-note, .declined-note, .invite-note, .free, .pcnote) { order: 4; }
+    .t-head :is(.outnow-note, .asked-note, .declined-note, .invite-note, .free) { order: 4; }
     .t-head .line { order: 5; } .t-head .tags { order: 6; } .t-head .stats { order: 7; }
     .t-hero .hero { max-height: calc(100vh - 140px); }
   }
@@ -1130,9 +1125,6 @@
   @media (max-width: 600px) and (orientation: portrait) { body.edit .edit-panel { left: 0; right: 0; bottom: 0; max-height: 55vh; border-radius: 44px 44px 0 0; } }
   @media (max-height: 500px) and (orientation: landscape) { .sets i { height: 44px; } .srow, .frow { min-height: 44px; } }
   /* Message pages: Copy the link first on a phone; taken down shows no picture; trying again; still no connection. */
-  body.computer .stat.ready { display: none !important; } body.computer .hbot .pcbtn { order: -1; }
-  .pcbtn .cl1 { display: none; } body.copied .pcbtn .cl0 { display: none; } body.copied .pcbtn .cl1 { display: inline-flex; align-items: center; gap: 10px; }
-  .pcbtn span { display: inline-flex; align-items: center; gap: 10px; }
   #gone .gdown, #gone .gt1 { display: none; } body.down #gone .gthumb, body.down #gone .gt0 { display: none; } body.down #gone .gdown { display: grid; } body.down #gone .gt1 { display: inline; }
   #offline2 :is(.of1, .of2), #offline2 .spin { display: none; }
   body.trying #offline2 .solid .of0, body.still #offline2 .of0 { display: none; } body.trying #offline2 .solid :is(.spin, .of1) { display: inline-block; } body.trying #offline2 .solid { background: #045e95 !important; }
@@ -1260,8 +1252,8 @@
   .edit-panel .done { display: flex; align-items: center; justify-content: center; gap: 0; } .edit-panel .done > span { align-items: center; gap: 8px; }
   body.edit.failed .ebot .d2 { display: inline-flex; }
   body.edit.busy .edit-panel > :not(.ephd, .ebot), body.edit.busy .notnow { opacity: .6; }
-  body.saved .edit-panel .done, body.copied .pcbtn { background: #1f6b4f !important; color: #fff !important; }
-  .edit-panel .ebad { order: 0; } body.edit.failed .ebot::before { content: "That didn't save. Check your Wi&#8209;Fi or data, then try again."; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); grid-column: 1 / -1; }
+  body.saved .edit-panel .done { background: #1f6b4f !important; color: #fff !important; }
+  .edit-panel .ebad { order: 0; } body.edit.failed .ebot::before { content: "That didn't save. Check your Wi\2011 Fi or data, then try again."; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); grid-column: 1 / -1; }
   body.edit.failed .edit-panel > .ebad { display: none !important; }
   .h5 { display: none; } body.leaveq .edit-panel h2 .h0 { display: none; } body.leaveq .edit-panel h2 .h5 { display: inline; } body.leaveq .edit-panel .eclose { display: none; }
   body.leaveq .edit-panel > :is(.opt, .morecol, .allsets) { display: none !important; }
@@ -1281,8 +1273,6 @@
   #offline2 .solid { min-width: 200px; justify-content: center; } #offline2 .solid .of0 { display: inline-flex; align-items: center; gap: 10px; }
   body.still #offline2 .solid .of2 { display: inline-flex; align-items: center; gap: 10px; } #offline2 .solid :is(.of0, .of2) .icon { margin: 0; }
   .spin { margin-right: 10px; }
-  .pcnote { background: var(--pg-inner); }
-  body.computer .pcbtn { min-height: 72px; font-size: 1.35rem; }
 
   /* ===== Game page visual pass (23 Opus 5.5 high reports, 04:32 UTC 12-06) ===== */
   /* Maker's colours: small words and the accent words pass 4.5:1. */
@@ -1479,7 +1469,7 @@
   @media (orientation: portrait) and (min-width: 601px) { body.passown .club .passhave { grid-column: 2; align-self: start; } }
   body.loading .club, body.loading .dlclist { min-height: 0; }
   /* Make it yours (visual 20, 21). */
-  @media (max-width: 600px) and (orientation: portrait) { .ebot { grid-template-columns: 1fr auto; } body.edit .edit-panel { max-height: calc(100vh - 160px); } .edit-panel .col small { display: none; } body.edit .hero .playclip { visibility: hidden; } body.edit .saved-toast { top: 12px; } }
+  @media (max-width: 600px) and (orientation: portrait) { .ebot { grid-template-columns: 1fr auto; gap: 12px; align-items: stretch; } .ebot .notnow { padding: 0 22px; border-radius: 26px; corner-shape: squircle; background: var(--felt-raised); color: var(--chalk); } body.edit .edit-panel { max-height: calc(100vh - 160px); } .edit-panel .col small { display: none; } body.edit .hero .playclip { visibility: hidden; } body.edit .saved-toast { top: 12px; } }
   .allsets i { display: flex; height: 44px; } .allsets i b { flex: 1; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); } .sets i { height: 44px; }
   body.edit.tried { --pg-bg: #00b49b; --pg-card: #004f46; --pg-text: #fff; --pg-soft: rgb(255 255 255 / .82); --pg-accent: #ffdd00; --pg-line: rgb(255 255 255 / .16); --pg-inner: rgb(0 0 0 / .18); --pg-main: #ffdd00; --pg-main-ink: #004f46; --pg-ink: #004f46; --pg-ink-soft: #004f46; }
   body.edit.tried .acts .play { background: #ffdd00 !important; color: #004f46; } body.edit.tried .top .round { background: #004f46 !important; color: #fff; }
@@ -1497,12 +1487,6 @@
   body.teen #adult .rbot { grid-template-columns: 1fr; }
   #adult .handle, #adult .grab { display: none; }
   body.noextras .t-store .sh small { display: none; }
-  /* Needs a computer (visual 22). */
-  @media (max-width: 600px) and (orientation: portrait) { body.computer .t-head .pcbtn { order: 4; } }
-  @media (max-height: 500px) and (orientation: landscape) { body.computer .t-head .pcnote { order: 2; padding: 8px 12px; } .pcnote .pc2 { display: none; } }
-  @media (orientation: portrait) and (min-width: 601px) { body.computer .t-head .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1100px), (max-height: 500px) and (orientation: landscape) { body.computer .t-head .stats .out-now { grid-column: span 2; } }
-  body.copied .pcbtn { box-shadow: inset 0 0 0 2px #5fc99a !important; }
   /* Message pages (visual 22, 23). */
   .msgpage h1, .msgpage p { text-wrap: balance; }
   .msgpage .bigi { background: none; } .msgpage .bigi .icon { width: 64px; height: 64px; }
@@ -1553,7 +1537,6 @@
       <div class="invite-note"><b>You're in the playtest</b>Pixel Fern picked you. Play it before everyone else.<button class="solid pf"><i data-icon="play"></i>Start playtesting</button></div>
       <p class="free">Free until it comes out.</p>
       <div class="declined-note"><b>Not this time</b>Pixel Fern picked other playtesters. You can play when it comes out, and it's still on your wishlist.</div>
-      <div class="pcnote"><b>This game needs a computer</b><span class="pc2">It needs a keyboard and a big screen. Open ruken.io on a computer to play.</span></div>
       <div class="stats">
         <section class="t stat score"><small><span class="pr0">Reviews</span><span class="pr1">From playtesters</span></small><b>4.6 <span class="stars">★★★★★</span></b><span class="verdict">Players love it</span><span class="new alt">New</span></section>
         <section class="t stat played"><small>This week</small><b>1,240</b><span>people played</span></section>
@@ -1564,7 +1547,6 @@
       <div class="tbot hbot">
       <div class="acts"><button class="play solid pf"><i data-icon="play"></i>Play<span class="tag2">Playtest</span></button><button class="wish solid"><span class="w0" style="display:inline-flex;align-items:center;gap:10px"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button><button class="ib" aria-label="Repost"><i data-icon="repost"></i><span class="r0">Repost</span><span class="r1 alt">Reposted</span></button><button class="ib" aria-label="Share"><i data-icon="share"></i>Share</button></div>
       <button class="ask"><i data-icon="pad"></i>Ask to playtest</button>
-      <button class="pcbtn solid pf"><span class="cl0"><i data-icon="link"></i>Copy the link</span><span class="cl1"><i data-icon="check"></i>Copied</span></button>
       </div>
     </section>
     <div class="pglance" aria-hidden="true">
@@ -1884,8 +1866,53 @@
 /* A state that lives lower on the page scrolls there, so its shot shows it (E2E pass 12-06). */
 const AT = [['helped', '.t-reviews .rev:not(.mine) .help'], ['noreviews', '.t-reviews'], ['mine', '.t-reviews .rev.mine'], ['cantreview', '.t-reviews .tilenote'], ['notalks', '.t-talk'], ['newgame', '.t-ach'], ['noach', '.t-ach'], ['noextras', '.t-store'], ['ended', '.t-store'], ['passown', '.t-store'], ['clipfail', '.t-hero'], ['updates0', '.t-new']];
 const SUBAT = [['liked', '#leo', 'thread'], ['replying', '#leo', 'thread'], ['typing', '#leo', 'thread'], ['posted', '.rp.minep', 'thread'], ['more', '#leo ~ .kids', 'thread'], ['gonereply', '#sam', 'thread'], ['reported', '#sam', 'thread'], ['more', '#reviews .rmore', 'reviews'], ['moreoff', '#reviews .rmore', 'reviews'], ['mine', '#reviews .rmine', 'reviews'], ['withpic', '#newtalk .npic', 'newtalk'], ['busy', '#newtalk .ntgo', 'newtalk'], ['sendfail', '#newtalk .ntfail', 'newtalk'], ['newest', '#reviews .rsort', 'reviews'], ['lowest', '#reviews .rsort', 'reviews'], ['testers', '#reviews .rsort', 'reviews'], ['typing', '#write .area', 'write'], ['keys', '#write .area', 'write'], ['typing', '#newtalk .area', 'newtalk']];
+/* Wide screens: tiles stack under the tile above them, column by column, so no row leaves holes (owner 04:57 UTC 12-06). */
+const pack = () => {
+  const g = document.querySelector('.bento'); if (!g) return;
+  const tiles = [...g.children];
+  g.style.cssText = ''; g.classList.remove('packed'); tiles.forEach(e => { e.classList.remove('narrow', 'whole'); e.style.gridRow = ''; e.style.gridColumn = ''; e.style.alignSelf = ''; e.style.height = ''; });
+  const hero = g.querySelector('.t-hero'), head = g.querySelector('.t-head');
+  if (!hero || !head || getComputedStyle(g).display !== 'grid' || matchMedia('(max-width: 600px) and (orientation: portrait)').matches) return;
+  const sideBy = Math.abs(hero.getBoundingClientRect().top - head.getBoundingClientRect().top) <= 2;
+  g.classList.add('packed'); tiles.forEach(e => e.style.alignSelf = 'start');
+  const gr = g.getBoundingClientRect(), cs = getComputedStyle(g), gap = parseFloat(cs.columnGap) || 14;
+  const cols = cs.gridTemplateColumns.split(' ').length, cw = (gr.width - gap * (cols - 1)) / cols;
+  const vis = tiles.filter(e => e.offsetParent && e.getBoundingClientRect().height > 0).map(e => {
+    const r = e.getBoundingClientRect(), c0 = Math.round((r.left - gr.left) / (cw + gap)), n = Math.round((r.width + gap) / (cw + gap));
+    return e.matches('.t') ? { e, top: r.top, left: r.left, c0, n, h: Math.ceil(r.height) } : { e, top: r.top, left: r.left, c0: 0, n: cols, h: Math.ceil(r.height) };
+  }).sort((a, b) => a.top - b.top || a.left - b.left);
+  const at = (t, c0, n) => { t.e.style.gridArea = 'auto'; t.e.style.gridColumn = (c0 + 1) + ' / span ' + n; const h = Math.ceil(t.e.getBoundingClientRect().height); t.e.style.gridArea = ''; t.e.style.gridColumn = ''; return h; };
+  if (!sideBy) {
+    /* Tablet held upright: two tiles side by side that differ a lot in height each take the whole row. */
+    for (let i = 0; i + 1 < vis.length; i++) { const a = vis[i], b = vis[i + 1];
+      if (Math.abs(a.top - b.top) < 2 && a.n + b.n === cols && Math.abs(a.h - b.h) > 80 && [a, b].some(t => t.e.matches('.t-ach'))) { [a, b].forEach(t => { t.e.classList.add('whole'); t.h = at(t, 0, cols); t.c0 = 0; t.n = cols; }); i++; } }
+  } else {
+  /* Above the first full-width tile there are two columns: the clip's and the title's. */
+  const full = vis.find(t => t.n === cols), hc = vis.find(t => t.e === hero), dc = vis.find(t => t.e === head);
+  const top = vis.filter(t => t.n < cols && t !== hc && t !== dc && (!full || t.top < full.top));
+  /* Measure each tile at both column widths, then pick the sides that leave the two columns closest in height. */
+  const hAt = (t, side) => { t.e.classList.toggle('narrow', side === dc); t.e.style.gridArea = 'auto'; t.e.style.gridColumn = (side.c0 + 1) + ' / span ' + side.n; const h = Math.ceil(t.e.getBoundingClientRect().height); t.e.style.gridArea = ''; t.e.style.gridColumn = ''; return h; };
+  top.forEach(t => { t.hl = hAt(t, hc); t.hr = hAt(t, dc); });
+  let best = null;
+  for (let m = 0; m < 1 << top.length; m++) {
+    let L = hc.h, R = dc.h; top.forEach((t, i) => { if (m >> i & 1) R += t.hr + gap; else L += t.hl + gap; });
+    const d = Math.abs(L - R); if (!best || d < best.d) best = { m, d };
+  }
+  top.forEach((t, i) => { const side = best.m >> i & 1 ? dc : hc; t.c0 = side.c0; t.n = side.n; t.h = best.m >> i & 1 ? t.hr : t.hl; t.e.classList.toggle('narrow', !!(best.m >> i & 1)); });
+  }
+  const bottom = new Array(cols).fill(0), last = new Array(cols).fill(null);
+  for (const t of vis) {
+    const cs2 = [...Array(t.n).keys()].map(i => t.c0 + i), start = Math.max(...cs2.map(c => bottom[c]));
+    if (t.n === cols) new Set(cs2.filter(c => last[c] && bottom[c] < start).map(c => last[c])).forEach(l => { l.h = start - gap - l.start; l.stretch = true; });
+    t.start = start; cs2.forEach(c => { bottom[c] = start + t.h + gap; last[c] = t; });
+  }
+  g.style.gridTemplateAreas = 'none'; g.style.gridTemplateRows = 'none'; g.style.gridAutoRows = '1px'; g.style.rowGap = '0px';
+  for (const t of vis) { t.e.style.gridColumn = (t.c0 + 1) + ' / span ' + t.n; t.e.style.gridRow = (t.start + 1) + ' / span ' + Math.max(1, t.h + gap); t.e.style.alignSelf = t.stretch ? 'stretch' : 'start'; t.e.style.marginBottom = ''; }
+  vis.forEach(t => { t.e.style.alignSelf = 'start'; t.e.style.height = t.stretch ? t.h + 'px' : ''; });
+};
 const v = () => {
   const b = document.body; b.className = (location.hash || '#ruken').slice(1).split('.').join(' ');
+  pack(); setTimeout(pack, 30);
   requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
   const go = () => {
     scrollTo(0, 0);
@@ -1903,7 +1930,7 @@ const v = () => {
   };
   go(); setTimeout(go, 40);
 };
-v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeout(v, 0));
+v(); addEventListener('hashchange', v); addEventListener('resize', pack); document.fonts && document.fonts.ready.then(pack); addEventListener('load', () => setTimeout(v, 0));
 /* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
 document.querySelectorAll('.rpanel .rbot, .edit-panel .ebot').forEach(host => {
   const c = host.closest('.rpanel, .edit-panel'); const right = c.querySelector('.x, .eclose') ? 'Close' : (c.querySelector('.alt2')?.textContent.trim() || '');
