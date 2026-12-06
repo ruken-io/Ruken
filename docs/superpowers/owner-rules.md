@@ -210,3 +210,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:44 UTC (card): a maker's page shows a Work tab (pictures, videos and links of work beyond Ruken games) only while the Open to work badge is on.
 - 2026-12-06 18:45 UTC (card): Open to work stays as drawn: skill chips and Email or Website; no services list, no prices.
 - 2026-12-06 18:45 UTC (card): makers group their clips into named pinned rows (Devlog, Trailers) under the top of their page, like Instagram highlights; no feed posts for now.
+- 2026-12-06 18:45 UTC (card): full follower lists: tapping followers or following on a profile opens who follows them and who they follow, for anyone.
