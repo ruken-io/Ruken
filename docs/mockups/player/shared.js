@@ -9,6 +9,7 @@ const ICONS = {
   muted: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   play: '<path d="M7 4.5v15l13-7.5z"/>',
+  pause: '<path d="M8 5v14"/><path d="M16 5v14"/>',
   home: '<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
   you: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
