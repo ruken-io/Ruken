@@ -182,7 +182,7 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 | Slice 4: Makers (submission port, review, /api/v1 games, Make it yours, playtests, game page data) | 3 | slice 3 merged | waiting |
 | Slice 5: Actions, Followed, sends, Your turn, wishlist, reviews, talks | 3 | slice 4 merged | waiting |
 | Slice 6: ruken.io switch (legal pages, ruken.io switch, RukenApp archived) | 3 | slice 5 merged and 20 green runs on main | waiting |
-| Mockups of every V1 feature, one page per topic (13 topics, section 3; Maker studio next); each topic is done before its slice starts | 1 | nothing; runs beside the build | building (PR 8: Getting in and Feed approved, Inbox in review) |
+| Mockups of every V1 feature, one page per topic (13 topics, section 3; Maker studio next); each topic is done before its slice starts | 1 | nothing; runs beside the build | building (PR 8: Getting in, Feed and Inbox approved, Play next) |
 | Slice 7: People (player pages, friends' activity, block, mute, restrict, settings) | 3 | slice 6 merged; Social, and You, library and settings mockups approved | waiting |
 | Slice 8: Staff (admin portal, authenticator sign-in, AI review and appeals, reports queue, image and link checks) | 3 | slice 7 merged; Staff mockups approved | waiting |
 | Slice 9: Store (DLC and subscriptions on the game page, buy card, Extras while playing, Ruken hooks and achievements, cancel, membership refunds only) | 3 | slice 8 merged; Store mockups approved | waiting |

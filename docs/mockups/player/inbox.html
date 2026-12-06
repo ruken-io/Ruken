@@ -290,6 +290,55 @@
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #rptd .tick { width: 44px; height: 44px; } }
   /* Ask Ruken didn't send: the thread stays behind the card */
   body.asking.failed .tbody { display: grid !important; } body.asking.failed .tf { display: none !important; }
+  /* Inbox visual pass (2026-12-06): the top row sticks, rings and edges line up, even lines, one blue per screen. */
+  html { overflow: auto; height: auto; } body { overflow: visible; height: auto; }
+  #s-pings .top, #s-help .top, #s-ruken .top { padding-left: max(16px, (100% - 760px) / 2); padding-right: max(16px, (100% - 760px) / 2); }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.inbox, .nothing, .signedout)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 88px; background: var(--felt); z-index: 3; } .skel .ib:nth-child(n+5) { display: none; } }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { body:is(.inbox, .nothing, .signedout)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 116px; background: var(--felt); z-index: 3; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .nav { left: max(12px, (100% - 760px) / 2); }
+    #s-inbox .top, #s-out .top { padding-left: calc(max(12px, (100% - 760px) / 2) + 258px); padding-right: max(16px, (100% - 760px) / 2); }
+    body.nomatch #s-inbox .col { padding-bottom: 12px; }
+    .out .cbot, .askq .cbot { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; }
+    .askq .cbot .qf { grid-column: 1 / -1; }
+    .askq .cbot .main, .askq .cbot .plain { min-height: 52px; }
+    .cbot .padbar.inl { padding: 4px 10px; font-size: .75rem; } .cbot .padbar.inl kbd { width: 20px; height: 20px; }
+    body.other #rptq .q2 { display: none; } .askq { max-height: calc(100vh - 12px); }
+    .why2 button { padding: 0 12px; font-size: .88rem; }
+    body.keys .top, body.keys .wbox .ctop { display: none; }
+    body.keys .wbox .cbot { display: grid !important; padding-top: 10px; } body.keys .wbox .main { min-height: 48px; }
+    body.keys .padkeys button { min-height: 38px; font-size: .95rem; } body.keys .pk-hints { font-size: .8rem; }
+    body.keys .wbox .area2 { min-height: 56px; }
+  }
+  /* rows */
+  .ib.new b { position: relative; padding-left: 18px; } .ib.new b::before { position: absolute; left: 0; top: .42em; margin: 0; vertical-align: 0; }
+  @media (min-width: 601px), (orientation: landscape) { .ib .q { grid-column: 2 / -1; } }
+  .ib .ri, .ib .avatar, .ib .thumb { align-self: start; margin-top: 2px; }
+  .card.failc { width: min(560px, 100%); justify-self: center; }
+  @media (max-height: 500px) and (orientation: landscape) { .card.failc { width: min(640px, 100%); } }
+  body.pad .cnew .ib:first-of-type { width: calc(100% + 24px); } body.pad .cnew .ib:first-of-type + .ib, body.pad .sw.s1 + .sw { border-top-color: transparent; }
+  body.pad .sw.s1 { margin: 0 -8px; padding-left: 8px; padding-right: 8px; } body.pad.pings .card.swc { padding-top: 14px; }
+  /* Alerts */
+  .sw { position: relative; } .sw i::before { content: ""; position: absolute; inset: -6px -2px; }
+  .sw b:has(+ i) { grid-row: 1 / span 2; }
+  #s-pings .card.swc { border-radius: 44px; padding-left: 22px; padding-right: 22px; }
+  body.alertsoff .swc { opacity: .6; }
+  #s-out .out { border-radius: 44px; }
+  body.pad :is(.out, .askq) .cbot, body.pad .hbot { row-gap: 16px; }
+  /* threads */
+  .tskel .s1 { height: 80px; } .tskel .s2 { width: auto; justify-self: stretch; }
+  .b1 .spin { margin-right: 0; }
+  @media (min-width: 601px) and (min-height: 501px) { :is(.failc, .wbox) h2 { font-size: 1.6rem; } }
+  @media (max-width: 600px) and (orientation: portrait) { .wbox h2 { font-size: 1.4rem; } }
+  .msg { max-width: none; }
+  #s-help .plain, #s-ruken .plain, .askq .plain { border-radius: 30px; } .plain .icon { width: 22px; height: 22px; }
+  .ai { color: #fff; }
+  .padkeys button.ok { background: #2a6b62; } body.keys .wbox .area2 { outline: 0 !important; }
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .top { display: none; } }
+  body.keys #s-ruken .col, body.keys #s-help .col { padding-bottom: 0; }
+  /* even lines */
+  .ib b, .ib small, .ib .q, .sw b, .sw small, .lede, .none p, .failc h2, .sbad2, .askq h2, .askq .amid p, .otherbox, .why2 button, .fixd1, .wait, .hbot p { text-wrap: balance; }
+  .msg p { text-wrap: pretty; }
 </style>
 </head>
 <body class="inbox">
@@ -434,7 +483,7 @@
     </div>
   </div>
 </main>
-<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; if (c.contains('pad') && c.contains('writing')) c.add('keys'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => scrollTo(0, down ? document.documentElement.scrollHeight : 0)); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; if (c.contains('pad') && c.contains('writing')) c.add('keys'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => { let y = down ? document.documentElement.scrollHeight : 0; if (down && !c.contains('keys') && !c.contains('morerows')) { const m = [...document.querySelectorAll('.msg')].filter(e => e.offsetParent).at(-1); const t = [...document.querySelectorAll('.top')].find(e => e.offsetParent); if (m) y = Math.min(y, m.getBoundingClientRect().top + scrollY - (t ? t.offsetHeight : 0) - 12); } scrollTo(0, y); }); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
 </body>
 </html>

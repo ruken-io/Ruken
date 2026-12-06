@@ -180,6 +180,7 @@
   }
   /* The parent's answer on the row (Inbox pass 2026-12-06): #one.teen.pyes, #one.teen.pnope */
   .pa1, .pa2 { display: none; } body.pyes .pa0, body.pnope .pa0 { display: none; } body.pyes .pa1, body.pnope .pa2 { display: inline; }
+  .pa1 .icon { width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; color: var(--pay-light); } body.pnope .pa2 { color: #fff; }
 </style>
 </head>
 <body class="one">
@@ -224,7 +225,7 @@
         <button class="row" onclick="location.hash='computers'"><b>Signed in on</b><span class="val">3 places</span><i data-icon="next" class="chev"></i></button>
         <button class="row" onclick="location.hash='language'"><b>Language</b><span class="val">English</span><i data-icon="next" class="chev"></i></button>
         <button class="row" onclick="location.hash='cookies'"><b>Cookies</b><span class="val">On</span><i data-icon="next" class="chev"></i></button>
-        <button class="row teenrow" onclick="location.href='sheets.html#parent'"><b>Ask a parent</b><span class="val"><span class="pa0">Not asked yet</span><span class="pa1">Said yes</span><span class="pa2">Said no</span></span><i data-icon="next" class="chev"></i></button>
+        <button class="row teenrow" onclick="location.href='sheets.html#parent'"><b>Ask a parent</b><span class="val"><span class="pa0">Not asked yet</span><span class="pa1"><i data-icon="check"></i>Said yes</span><span class="pa2">Said no. Ask again</span></span><i data-icon="next" class="chev"></i></button>
       </div>
       <div class="abot"><button class="out glass">Sign out</button>
       <button class="del" onclick="location.hash='delete'">Delete my account</button></div>
