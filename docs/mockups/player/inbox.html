@@ -195,10 +195,17 @@
   body.ruken.sent .rsnt { display: grid !important; } body.ruken.sent .p4 { display: none !important; }
   body.done.helper .p1, body.done.helper .p2 { display: none !important; }
   /* Gamepad: the same screens, one thing glows; cards keep their Choose, Close, Move row. */
-  body.pad.inbox:not(.loading, .failed) .cnew .ib:first-of-type, body.pad.pings .sw.s1, body.pad.signedout .out .main, body.pad.helpthread:not(.writing, .asking, .report) .hbot .main, body.pad.helpthread.writing .wbox .area2, body.pad.asking #askq .main, body.pad.ruken .hbot .k0.main, body.pad.inbox.failed .failc .main { outline: 3px solid #fff; outline-offset: 2px; border-radius: 18px; }
+  body.pad.inbox:not(.loading, .failed) .cnew .ib:first-of-type, body.pad.pings .sw.s1, body.pad.signedout .out .main, body.pad.helpthread:not(.writing, .asking, .report) .hbot .main, body.pad.helpthread.writing .wbox .area2, body.pad.ruken.writing .rwb .area2, body.pad.asking #askq .main, body.pad.ruken .hbot .k0.main, body.pad.inbox.failed .failc .main { outline: 3px solid #fff; outline-offset: 2px; border-radius: 18px; }
   body.pad .padbar.inl { margin-top: 4px; }
   @media (min-width: 1100px) and (min-height: 600px) { #s-inbox .top, #s-out .top { padding-left: 150px; } }
   @media (max-height: 500px) and (orientation: landscape) { .why2 { grid-template-columns: 1fr 1fr; gap: 6px; } .why2 button { min-height: 46px; font-size: .95rem; } .area2.opt { min-height: 46px; } #rptq .amid { gap: 8px; } }
+  /* Writing with a gamepad: our own keyboard (owner 00:58 UTC 12-06), the same one Search and sign in use. */
+  .pk-abc { display: flex; flex-direction: column; gap: 6px; } .pk-abc .r { display: flex; gap: 6px; } .pk-abc button { flex: 1; min-width: 0; } .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  .padkeys button.ok { background: var(--pay); } body.keys .padkeys { box-shadow: none; }
+  .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; width: max-content; max-width: 100%; margin: 0 auto 4px; padding: 6px 10px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 600 .82rem/1 var(--font-text); }
+  .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; }
+  body.keys .screen { padding-bottom: calc(var(--kb, 260px) + 12px); } body.keys .wbox .padbar.inl { display: none !important; }
+  @media (max-height: 500px) and (orientation: landscape) { body.keys .padkeys { gap: 3px; padding: 6px 8px; } body.keys .pk-abc, body.keys .pk-abc .r { gap: 3px; } body.keys .padkeys button { min-height: 28px; font-size: .85rem; } body.keys .pk-hints { padding: 3px 8px; margin-bottom: 2px; font-size: .75rem; } body.keys .pk-hints kbd { width: 20px; height: 20px; } body.keys .wbox .cbot { display: none; } body.keys .wbox .area2 { min-height: 60px; } body.keys .wbox { padding-bottom: 12px; } }
 </style>
 </head>
 <body class="inbox">
@@ -333,8 +340,17 @@
   </div>
 </section>
 
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button class="on">m</button><button class="w2" aria-label="Delete"><i data-icon="del"></i></button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
+  </div>
 </main>
-<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => scrollTo(0, down ? document.documentElement.scrollHeight : 0)); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; if (c.contains('pad') && c.contains('writing')) c.add('keys'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => scrollTo(0, down ? document.documentElement.scrollHeight : 0)); }; v(); addEventListener('hashchange', v);</script>
 <script src="shared.js"></script>
 </body>
 </html>

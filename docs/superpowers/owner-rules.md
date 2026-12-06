@@ -178,3 +178,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 00:34 UTC: Cards keep their Choose, Close, Move hint row.
 - 2026-12-06 00:41 UTC: Feed is done ("Feed is gold"). Next page in gallery order.
 - 2026-12-06 00:48 UTC: "Ask Ruken instead" on a studio question shows only after 2 days with no answer from the studio.
+- 2026-12-06 00:58 UTC: Writing anywhere with a gamepad opens our own gamepad keyboard (as in Search and sign in).
