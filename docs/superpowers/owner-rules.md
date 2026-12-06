@@ -21,3 +21,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-05 (card, before 07:02 UTC): cloud sessions open pull requests through the REST API (`gh api -X POST …/pulls`), with the hooks applying the same body, draft and open-limit checks as `gh pr create`.
 - 2026-12-05 16:32 UTC: "I don't like V1 features plan as a name, it's just our plan; let's have one master plan document and we stick to it" (`docs/superpowers/plan.md`). Maker studio is the next mockup topic ("we need to create that page next"). Achievements on a new game just say "New".
 - 2026-12-05 16:42 UTC: "maker studio should be the combination between game submission and post-game creation, game submission was mostly solved with V1".
+- 2026-12-06 14:40 UTC: "v18 is good enough" (the claude-md-kit copy at v18 is enough; the four PR 3 review hook follow-ups, findings 4, 5 and 6 and nit 2, are dropped from the queue and not done).
