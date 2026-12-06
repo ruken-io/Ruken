@@ -206,3 +206,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:32 UTC: bring everything from the old You and maker pages that belongs on the profile page (Keep playing, your lists, Saved and Liked, Settings and account cards, Edit page, the tick card).
 - 2026-12-06 18:38 UTC: the verified tick is a different colour for studios and makers (makers pale blue round tick, studios lilac square tick).
 - 2026-12-06 18:44 UTC (card): makers dress their profile page in their own colours, Wada palettes only (same picker as the game page's Make it yours: one combination, title font, banner).
+- 2026-12-06 18:44 UTC (card): makers and studios (not players) see numbers for their page: visits, link taps, Contact taps, follows, where visitors came from.
