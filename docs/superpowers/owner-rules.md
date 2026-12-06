@@ -186,3 +186,7 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 02:48 UTC: When a maker stops one playtester, that player is not told: the studio keeps "They won't be told" and the game page just goes back to Not out yet, with no note.
 - 2026-12-06 02:48 UTC: Deleting your own talk reply works like deleting your review: it goes right away, with no question and no Undo.
 - 2026-12-06 05:00 UTC: Every game must support gamepad and mobile (phone touch). No "Needs a computer" state on the game page; a game that only works on a computer is not allowed.
+- 2026-12-06 14:31 UTC: Use the space better on upright phones and tablets (game page: Follow and the bell beside the maker's name; Play, Repost and Share on one row).
+- 2026-12-06 14:33 UTC: On every page, the gamepad's right stick moves up and down; the bumpers switch tabs. The gamepad help card shows the sticks.
+- 2026-12-06 14:34 UTC: Toasts use our palette (felt green fill, raised-felt edge), never black and white. Typing with a gamepad on a phone held sideways must keep the box and Send visible above our keyboard.
+- 2026-12-06 14:41 UTC: After the game page is finished, run the 3 passes (E2E, consistency, visual) on Join Ruken too, for unity.
