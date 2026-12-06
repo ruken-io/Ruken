@@ -224,3 +224,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 20:52 UTC (card): creators (fan clips and live streams) is the next mockup topic, drawn now, then its 3 passes.
 - 2026-12-06 20:54 UTC: the feed can show a small pulse icon with the number of people playing now beside the game title; the maker decides if it shows.
 - 2026-12-06 20:54 UTC: fan clips are uploads only (creators upload edited clips; no in-game "save the last 30 seconds"). When a maker allows clips, creators are paid out of the maker's cut: the maker sets how much goes to creators and how it splits between streamers and clip makers (an engagement pool).
+- 2026-12-06 20:20 UTC: all money is held as USDC in the middle; Ruken and makers choose to cash out as cash, Bitcoin or Solana. No research now; a note, looked at in slice 10 (Maker money).
+- 2026-12-06 20:55 UTC: no NFTs (drops the Transfer ownership package and the on-chain maker records). Crypto payments stay, with money converted into whatever Ruken and each maker choose.
+- 2026-12-06 21:09 UTC: the creators work (`fb90f54`) drew things not built yet. Put every screen and feature not yet built into `plan.md` instead of drawing new pages, and keep the existing pages to what exists.

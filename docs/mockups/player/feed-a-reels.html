@@ -743,49 +743,6 @@
   @media (max-height: 500px) and (orientation: landscape) { #padhelp .pfig { max-width: 400px; } #padhelp .pl { font-size: .8rem; } }
   body.padmenu .who .pf { outline: none !important; }
   body.padmenu :is(.nav, .side) button.on { outline: 3px solid #fff; outline-offset: 2px; }
-
-  /* Creators (owner 20:48-20:52 UTC 12-06): members who post fan clips of any game or stream a Ruken game live.
-     #fanclip: the creator's face and name lead (with a small camera mark), the game's maker sits under the name; Play still opens the game.
-     #live: a live stream from Twitch or Kick plays muted; Watch opens it here (#live.watch), Play opens the game. */
-  .who .avatar.cr, .who .nfc, .who .nlv, .byline, .lvacts, .livetag, .stream { display: none; }
-  .who .avatar.cr { position: relative; overflow: visible; background: none !important; }
-  .who .avatar.cr > span:not(.cmark) { position: absolute; inset: 0; border-radius: inherit; display: none; }
-  .who .avatar.cr .cmark { position: absolute; right: -6px; bottom: -6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--felt); color: #fff; box-shadow: 0 0 0 2px #fff; }
-  .who .avatar.cr .cmark .icon { width: 14px; height: 14px; display: none; filter: none !important; }
-  body:is(.fanclip, .live) .who .avatar.mk, body:is(.fanclip, .live) .who .nmk { display: none; }
-  body:is(.fanclip, .live) .who .avatar.cr { display: block; }
-  body.fanclip .who .avatar.cr .cfc, body.live .who .avatar.cr .clv { display: block; } body.fanclip .who .cmark .cfc, body.live .who .cmark .clv { display: block; }
-  body.live .who .cmark { background: #e0475b; }
-  body.fanclip .who .nfc, body.live .who .nlv { display: inline; }
-  body:is(.fanclip, .live) .byline { display: block; margin: -8px 0 0; font: 600 1.05rem/1.2 var(--font-text); } .byline a { color: inherit; opacity: .9; text-decoration: none; }
-  body.live .who > .play.pf { display: none; } body.live .lvacts { display: flex; gap: 12px; margin-top: 10px; } body.live .lvacts .play { margin-top: 0; }
-  body.live .lvacts .play.glass { background: rgb(255 255 255 / .16); }
-  body.live .livetag { display: inline-flex; position: absolute; z-index: 3; top: 112px; left: 32px; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 18px; background: rgb(0 0 0 / .35); color: #fff; font: 600 1rem/1 var(--font-text); }
-  .livetag b { padding: 6px 10px; border-radius: 12px; background: #e0475b; letter-spacing: .04em; font-size: .9rem; }
-  @media (max-width: 600px) and (orientation: portrait) { body.live .livetag { top: 86px; left: 14px; } body.live .lvacts .play { min-height: 52px; padding: 0 20px; } }
-  @media (max-height: 500px) and (orientation: landscape) { body.live .livetag { top: 72px; left: 16px; } body.live .lvacts { margin-top: 4px; } }
-  body.watch .stream { display: grid; position: fixed; inset: 0; z-index: 70; background: #050807; color: #fff; grid-template-rows: auto 1fr auto; }
-  .stream .stop { display: flex; align-items: center; gap: 14px; padding: 16px; } .stream .sname { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .stream .sname .avatar { width: 48px; height: 48px; border-radius: 16px; flex: none; } .stream .sname b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .stream .sname small { display: flex; align-items: center; gap: 8px; font: 400 .95rem/1.3 var(--font-text); opacity: .85; }
-  .livedot { width: 10px; height: 10px; border-radius: 50%; background: #e0475b; flex: none; }
-  .stream .splayer { position: relative; align-self: center; justify-self: center; width: min(100% - 32px, calc((100vh - 240px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
-  .stream .splayer .clip { position: absolute; inset: 0; display: block !important; }
-  .stream .splat { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 10px; background: #9146ff; font: 700 .85rem/1 var(--font-text); }
-  .stream .sbot { display: flex; align-items: center; gap: 16px; padding: 16px; flex-wrap: wrap; } .stream .sbot > span { flex: 1; min-width: 0; } .stream .sbot b { display: block; font: 600 1.15rem/1.2 var(--font-text); } .stream .sbot small { opacity: .85; }
-  .stream .linkout { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; color: var(--pay-light); font: 600 1.05rem/1 var(--font-text); text-decoration: none; }
-  .stream .follow { min-height: 48px; padding: 0 18px; border-radius: 24px; }
-  @media (max-width: 600px) and (orientation: portrait) { .stream .sbot .linkout { width: 100%; justify-content: center; order: 3; } .stream .sbot .play { min-height: 56px; } }
-  body.pad.watch .stream .sbot .play { outline: 3px solid #fff; outline-offset: 2px; }
-
-  /* Playing now (owner 20:54 UTC 12-06): a small pulse and how many are playing, beside the name; the maker turns it on. #pulse. */
-  .pulse { display: none; align-items: center; gap: 8px; margin-left: 14px; vertical-align: middle; font: 600 1.05rem/1 var(--font-text); }
-  body:is(.pulse, .fanclip, .live) .who .pulse { display: inline-flex; }
-  .pulse i { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #a8eab3; box-shadow: 0 0 0 2px rgb(0 0 0 / .2); }
-  .pulse i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #a8eab3; opacity: .7; animation: pring 1.6s ease-out infinite; }
-  @keyframes pring { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .pulse i::after { animation: none; } }
-  @media (max-width: 600px) and (orientation: portrait) { .pulse { margin-left: 10px; font-size: .95rem; } .pulse i { width: 10px; height: 10px; } }
-  @media (max-height: 500px) and (orientation: landscape) { .stream .splayer { width: min(100% - 32px, calc((100vh - 150px) * 16 / 9)); } .stream .stop, .stream .sbot { padding: 8px 16px; } }
 </style>
 </head>
 <body>
@@ -798,31 +755,22 @@
   <div class="shade"></div>
   <div class="social" aria-hidden="true"><span class="face"><span class="avatar" style="background:linear-gradient(135deg,#7cc4a4,#2f6f8f)"></span><span class="badge rp"><i data-icon="repost"></i></span><span class="badge lk"><i data-icon="heart"></i></span><span class="badge sd"><i data-icon="share"></i></span></span></div>
 
-  <div class="livetag" role="img" aria-label="Live now"><b>LIVE</b><span>1.2K watching</span></div>
   <div class="wait" role="status" aria-label="Loading the clip"></div>
   <div class="fail glass-heavy" role="alert"><div class="ptop"><h2>This clip won't play</h2></div><div class="pbody"><p>Check your Wi-Fi or data, then try again, or go to the next game.</p></div><div class="pbot"><button class="play pf"><i data-icon="restart"></i>Try again</button><button class="nx glass">Next game</button></div></div>
 
   <section class="who">
     <div class="row">
-      <a class="avatar mk" href="profile.html#maker.lbig" aria-label="Pixel Fern's page" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></a>
-      <a class="avatar cr" href="profile.html#player.creator.tclips" aria-label="Rosa's page"><span class="cfc" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span class="clv" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span class="cmark"><i data-icon="camera" class="cfc"></i><i data-icon="live" class="clv"></i></span></a>
-      <a class="maker-name" href="profile.html#maker.lbig" style="color:inherit;text-decoration:none"><span class="nmk">Pixel Fern</span><span class="nfc">Rosa</span><span class="nlv">Rosa</span></a>
+      <a class="avatar" href="profile.html#maker.lbig" aria-label="Pixel Fern's page" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></a>
+      <a class="maker-name" href="profile.html#maker.lbig" style="color:inherit;text-decoration:none">Pixel Fern</a>
       <button class="follow glass"><span class="f0">Follow</span><span class="f1 alt"><i data-icon="check"></i>Following</span></button>
     </div>
-    <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span><span class="pulse" role="img" aria-label="312 people playing now"><i></i>312</span></h1>
-    <p class="byline"><a href="profile.html#maker.lbig">by Pixel Fern</a></p>
-    <p class="caption"><span class="nmk">Jump, grab the coins, don't touch the purple things.</span><span class="nfc">Level 4 without one hit. Took me all night.</span><span class="nlv">First try at the purple tower. Come say hi!</span></p>
+    <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span></h1>
+    <p class="caption">Jump, grab the coins, don't touch the purple things.</p>
     <button class="play pf"><i data-icon="play"></i>Play</button>
-    <div class="lvacts"><button class="play pf" onclick="location.hash='live.watch'"><i data-icon="live"></i>Watch</button><button class="play glass"><i data-icon="play"></i>Play</button></div>
     <button class="play wish"><span class="w0"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button>
   </section>
   </div>
 
-  <section class="stream" role="dialog" aria-label="Rosa, live">
-    <header class="stop"><button class="round glass" aria-label="Back" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="sname"><span class="avatar" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Rosa</b><small><span class="livedot"></span>Live on Twitch · 1.2K watching</small></span></span><button class="follow glass">Follow</button></header>
-    <div class="splayer"><div class="clip" data-scene="mossWide"></div><span class="splat">twitch</span></div>
-    <div class="sbot"><span><b>Moss Runner</b><small>by Pixel Fern</small></span><button class="play pf"><i data-icon="play"></i>Play</button><a class="linkout" href="https://www.twitch.tv" target="_blank" rel="noopener">Open on Twitch<i data-icon="next"></i></a></div>
-  </section>
   <div class="toast" role="status"><span class="t1">That didn't save</span><span class="t2">Removed from Your turn</span><span class="t3">Stopped following Pixel Fern</span><button class="tu">Undo</button><button class="tr">Try again</button></div>
   <div class="hint glass-heavy" role="status"><span class="s"><i data-icon="muted"></i><span class="hph">Tap the glowing button for sound</span><span class="hpc">Click the glowing button for sound</span><span class="hpd">Sound is off. Go to the speaker button to turn it on.</span></span></div>
 

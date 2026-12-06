@@ -77,9 +77,6 @@
   .talk small { grid-column: 1; font: 400 .9rem/1 var(--font-text); color: var(--pg-soft); }
   .talk .c { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--pg-soft); font-weight: 400; }
   .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
-  /* From players: live streams first, then fan clips (owner 20:52-20:54 UTC 12-06). */
-  .t-fans .tile small { display: block; margin-top: 3px; font: 400 .85rem/1 var(--font-text); opacity: .9; }
-  .t-fans .tile .lvb { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 5px 8px; border-radius: 9px; background: #9146ff; color: #fff; font: 700 .78rem/1 var(--font-text); letter-spacing: .04em; }
   .tile { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; }
   .tile .clip { position: absolute; inset: 0; display: block !important; }
   .tile span { position: absolute; left: 10px; bottom: 8px; font: 600 .95rem/1 var(--font-text); color: #fff; text-shadow: var(--glass-ink); }
@@ -165,12 +162,12 @@
     "rev rev rev rev rev ach ach ach ach score score score"
     "rev rev rev rev rev pics pics pics pics pics pics pics"
     "new new new new new new talk talk talk talk talk talk"
-    "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like"
+    "more more more more more more like like like like like like"
     "report report report report report report report report report report report report"; }
   .t-hero { grid-area: hero; } .t-head { grid-area: head; } .stat.score { grid-area: s1; } .stat.played { grid-area: s2; }
   .stat.out-now, .stat.out-soon { grid-area: s3; } .stat.ready { grid-area: s4; } .t-about { grid-area: about; } .t-ach { grid-area: ach; }
   .t-facts { grid-area: facts; } .t-score { grid-area: score; } .t-reviews { grid-area: rev; } .t-pics { grid-area: pics; }
-  .t-new { grid-area: new; } .t-talk { grid-area: talk; } .t-fans { grid-area: fans; } .t-more { grid-area: more; } .t-like { grid-area: like; } .t-report { grid-area: report; }
+  .t-new { grid-area: new; } .t-talk { grid-area: talk; } .t-more { grid-area: more; } .t-like { grid-area: like; } .t-report { grid-area: report; }
   .t { border-radius: 26px; background: var(--pg-card); padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
   .t-hero { padding: 10px; } .t-head { gap: 14px; } .stat { gap: 6px; }
   .t-hero .hero { border-radius: 20px; box-shadow: none; }
@@ -198,10 +195,10 @@
   @media (orientation: portrait) {
     .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas: "hero hero hero hero hero hero" "head head head head head head"
       "s1 s1 s1 s2 s2 s2" "s3 s3 s3 s4 s4 s4" "about about about about about about" "ach ach ach facts facts facts" "ach ach ach score score score"
-      "rev rev rev rev rev rev" "pics pics pics pics pics pics" "new new new talk talk talk" "fans fans fans fans fans fans" "more more more more more more" "like like like like like like" "report report report report report report"; }
+      "rev rev rev rev rev rev" "pics pics pics pics pics pics" "new new new talk talk talk" "more more more more more more" "like like like like like like" "report report report report report report"; }
   }
   @media (max-width: 600px) and (orientation: portrait) {
-    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "about about" "score score" "rev rev" "ach ach" "facts facts" "pics pics" "new new" "talk talk" "fans fans" "more more" "like like" "report report"; }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "about about" "score score" "rev rev" "ach ach" "facts facts" "pics pics" "new new" "talk talk" "more more" "like like" "report report"; }
     .stat { grid-column: span 1; padding: 14px; } .stat b { font-size: 1.7rem; } .stat b .stars { display: none; }
     .t { padding: 16px; } .t-hero { padding: 8px; }
     .t-pics .shots { grid-template-columns: 1fr 1fr; } .t-pics .shots span:nth-child(3) { display: none; }
@@ -210,7 +207,7 @@
     .bento { width: calc(100% - 24px); gap: 10px; }
     .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head" "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
       "about about about about about ach ach ach ach facts facts facts" "rev rev rev rev rev ach ach ach ach score score score" "rev rev rev rev rev pics pics pics pics pics pics pics"
-      "new new new new new new talk talk talk talk talk talk" "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
+      "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
     .t-head { gap: 10px; }
     .t { padding: 14px; } .t-hero { padding: 8px; } .stat b { font-size: 1.7rem; }
   }
@@ -297,22 +294,22 @@
     "ach ach ach ach rev rev rev rev rev rev rev rev"
     "ach ach ach ach pics pics pics pics pics pics pics pics"
     "new new new new new new talk talk talk talk talk talk"
-    "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like"
+    "more more more more more more like like like like like like"
     "report report report report report report report report report report report report"; }
   @media (orientation: portrait) {
     .bento { grid-template-areas: "hero hero hero hero hero hero" "head head head head head head" "s1 s1 s1 s2 s2 s2" "s3 s3 s3 s4 s4 s4"
       "about about about about about about" "facts facts facts score score score" "rev rev rev rev rev rev" "ach ach ach pics pics pics"
-      "new new new talk talk talk" "fans fans fans fans fans fans" "more more more more more more" "like like like like like like" "report report report report report report"; }
+      "new new new talk talk talk" "more more more more more more" "like like like like like like" "report report report report report report"; }
   }
   @media (max-width: 600px) and (orientation: portrait) {
-    .bento { grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "about about" "score score" "rev rev" "ach ach" "facts facts" "pics pics" "new new" "talk talk" "fans fans" "more more" "like like" "report report"; }
+    .bento { grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "about about" "score score" "rev rev" "ach ach" "facts facts" "pics pics" "new new" "talk talk" "more more" "like like" "report report"; }
     .acts .play, .acts .wish { min-height: 64px; } .stat b { font-size: 1.6rem; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
     .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head" "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
       "about about about about about about about facts facts facts facts facts" "score score score score rev rev rev rev rev rev rev rev"
       "ach ach ach ach rev rev rev rev rev rev rev rev" "ach ach ach ach pics pics pics pics pics pics pics pics"
-      "new new new new new new talk talk talk talk talk talk" "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
+      "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
     .acts .play, .acts .wish { min-height: 56px; } .acts .ib { min-height: 48px; } .stat b { font-size: 1.6rem; }
   }
 
@@ -430,22 +427,22 @@
     "ach ach ach ach rev rev rev rev rev rev rev rev"
     "ach ach ach ach pics pics pics pics pics pics pics pics"
     "new new new new new new talk talk talk talk talk talk"
-    "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like"
+    "more more more more more more like like like like like like"
     "report report report report report report report report report report report report"; }
   @media (orientation: portrait) {
     .bento { grid-template-areas: "hero hero hero hero hero hero" "head head head head head head" "s1 s1 s1 s2 s2 s2" "s3 s3 s3 s4 s4 s4" "store store store store store store"
       "about about about about about about" "facts facts facts score score score" "rev rev rev rev rev rev" "ach ach ach pics pics pics"
-      "new new new talk talk talk" "fans fans fans fans fans fans" "more more more more more more" "like like like like like like" "report report report report report report"; }
+      "new new new talk talk talk" "more more more more more more" "like like like like like like" "report report report report report report"; }
   }
   @media (max-width: 600px) and (orientation: portrait) {
-    .bento { grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "store store" "about about" "score score" "rev rev" "ach ach" "facts facts" "pics pics" "new new" "talk talk" "fans fans" "more more" "like like" "report report"; }
+    .bento { grid-template-areas: "hero hero" "head head" "s1 s2" "s3 s4" "store store" "about about" "score score" "rev rev" "ach ach" "facts facts" "pics pics" "new new" "talk talk" "more more" "like like" "report report"; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
     .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head" "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
       "store store store store store store store store store store store store"
       "about about about about about about about facts facts facts facts facts" "score score score score rev rev rev rev rev rev rev rev"
       "ach ach ach ach rev rev rev rev rev rev rev rev" "ach ach ach ach pics pics pics pics pics pics pics pics"
-      "new new new new new new talk talk talk talk talk talk" "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
+      "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report"; }
     .club { grid-template-columns: 120px minmax(0, 1fr) auto; }
   }
   /* Fable store review (08:45 UTC) */
@@ -625,15 +622,15 @@
     "rev rev rev rev rev rev rev rev ach ach ach ach"
     "store store store store store store store store store store store store"
     "new new new new new new talk talk talk talk talk talk"
-    "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like"
+    "more more more more more more like like like like like like"
     "report report report report report report report report report report report report" !important; }
   @media (orientation: portrait) {
     .bento { grid-template-areas: "hero hero hero hero hero hero" "head head head head head head"
       "about about about about about about" "rev rev rev rev rev rev" "ach ach ach facts facts facts" "store store store store store store"
-      "new new new talk talk talk" "fans fans fans fans fans fans" "more more more more more more" "like like like like like like" "report report report report report report" !important; }
+      "new new new talk talk talk" "more more more more more more" "like like like like like like" "report report report report report report" !important; }
   }
   @media (max-width: 600px) and (orientation: portrait) {
-    .bento { grid-template-areas: "hero hero" "head head" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "fans fans" "more more" "like like" "report report" !important; }
+    .bento { grid-template-areas: "hero hero" "head head" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "more more" "like like" "report report" !important; }
     /* Phone: the pass and See the whole store only. */
     .t-store .dlcs { display: none; }
     /* Phone: Play comes right after the name and maker; the line and tags follow it. Thumbnails are smaller. */
@@ -648,7 +645,7 @@
     .bento { grid-template-areas: "hero hero hero hero hero hero hero head head head head head"
       "about about about about about about about facts facts facts facts facts" "rev rev rev rev rev rev rev rev ach ach ach ach"
       "store store store store store store store store store store store store"
-      "new new new new new new talk talk talk talk talk talk" "fans fans fans fans fans fans fans fans fans fans fans fans" "more more more more more more like like like like like like" "report report report report report report report report report report report report" !important; }
+      "new new new new new new talk talk talk talk talk talk" "more more more more more more like like like like like like" "report report report report report report report report report report report report" !important; }
   }
   /* One selected style for every row of choices: filled, like the chips on the sub-pages. */
   .sort .on { background: var(--pg-text) !important; color: var(--pg-card); box-shadow: none; }
@@ -787,7 +784,7 @@
     .pglance .stat b { font-size: 1.5rem; } .pglance .stat small { font-size: .85rem; } .pglance .stat span { font-size: .9rem; }
     .pglance .stat b .stars { display: none; } .pglance .stats .stat { grid-area: auto !important; }
     .pglance .line { color: var(--pg-ink-soft); } .pglance .tags .tag { background: var(--pg-card); }
-    .bento { grid-template-areas: "hero hero" "head head" "glance glance" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "fans fans" "more more" "like like" "report report" !important; }
+    .bento { grid-template-areas: "hero hero" "head head" "glance glance" "about about" "rev rev" "store store" "ach ach" "facts facts" "new new" "talk talk" "more more" "like like" "report report" !important; }
   }
   .ma { display: none; } body.answered .mj { display: none; } body.answered .ma { display: inline; }
   /* A studio's answer under your review (Inbox pass 2026-12-06): #mine.answered */
@@ -1662,10 +1659,6 @@
         <div class="empty2"><b>No talks yet</b><span>Ask a question or share a tip.</span></div>
         <div class="tbot"><button class="wide">All 34 talks<i data-icon="next"></i></button><button class="wide main2"><i data-icon="plus"></i>Start a talk</button></div>
     </section>
-    <section class="t t-fans box">
-      <h2>From players</h2>
-        <div class="row"><a class="tile lv" href="feed-a-reels.html#live.watch"><div class="clip" data-scene="moss"></div><b class="lvb">LIVE</b><span>Rosa<small>1.2K watching</small></span></a><a class="tile" href="feed-a-reels.html#fanclip"><div class="clip" data-scene="mossWide"></div><span>Rosa<small>Fan clip</small></span></a><a class="tile" href="feed-a-reels.html#fanclip"><div class="clip" data-scene="moss"></div><span>Leo<small>Fan clip</small></span></a></div>
-    </section>
     <section class="t t-more box">
       <h2>More from Pixel Fern</h2>
         <div class="row"><a class="tile"><div class="clip" data-scene="tavern"></div><span>Frog Inn</span></a><a class="tile"><div class="clip" data-scene="mossWide"></div><span>Coin Hill</span></a><a class="tile"><div class="clip" data-scene="neon"></div><span>Night Lap</span></a></div>
@@ -1736,7 +1729,7 @@
           <article class="rp kid mk"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<span class="mkb">Maker</span><small>14 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>Leo is right! And a tip: if you hold jump, you go higher. I'll make the first purple thing slower in the next update.</p><div class="acts2"><button><i data-icon="heart"></i>31</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
           <article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<small>6 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Pixel Fern</span><p>Holding jump changed everything. Thank you both!</p><div class="acts2"><button><i data-icon="heart"></i>5</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article>
           <article class="rp kid minep"><span class="yours">Your reply</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<small>just now<span class="edt"> · edited</span></small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>That worked! Waiting for them to turn is the trick.<span class="edw"> Thanks Leo!</span></p><div class="acts2"><button class="mb" onclick="location.hash='thread.posted.editing'"><i data-icon="edit"></i>Change</button><button class="mb mdel" onclick="location.hash='thread'"><!-- Deletes at once: no question, no Undo (owner 02:48 UTC 12-06). -->Delete</button></div></article>
-          <div class="fans" "morek"><article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#bb7125,#ffdd00)"></span>Kai<small>5 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>Same here, two seconds is right.</p><div class="acts2"><button><i data-icon="heart"></i>2</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<small>3 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>This should be in the game's tips.</p><div class="acts2"><button><i data-icon="heart"></i>1</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
+          <div class="morek"><article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#bb7125,#ffdd00)"></span>Kai<small>5 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>Same here, two seconds is right.</p><div class="acts2"><button><i data-icon="heart"></i>2</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rp kid"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<small>3 hours ago</small></div><span class="to"><i data-icon="reply"></i>Answering Leo</span><p>This should be in the game's tips.</p><div class="acts2"><button><i data-icon="heart"></i>1</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
           <button class="more-kids">Show 2 more answers to Leo</button>
         </div></div>
       <div class="conv"><article class="rp" id="sam"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<small>20 minutes ago</small></div><p>Still stuck on level 3. Is there another way around?</p><div class="acts2"><button><i data-icon="heart"></i>Like</button><button><i data-icon="reply"></i>Reply</button><button class="rpt" aria-label="Report"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
@@ -1763,7 +1756,7 @@
   <aside class="edit-panel" aria-label="Make it yours">
     <div class="ephd"><button class="eback" aria-label="Back"><i data-icon="back"></i></button><h2><span class="h0">Make it yours</span><span class="h1">More colors</span><span class="h2s">Swap colors</span><span class="h3">Title font</span><span class="h4">Banner picture</span><span class="h5">Leave without saving?</span></h2><button class="eclose" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="opt col">Colors<small>Every set comes from a classic color book, so they always go together.</small><span class="sets"><i class="set on" title="Set 243"><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><i class="set" title="Set 166"><b style="background:#112f2c"></b><b style="background:#fbe6a0"></b><b style="background:#f48067"></b></i><i class="set" title="Set 284"><b style="background:#004f46"></b><b style="background:#00b49b"></b><b style="background:#ffdd00"></b><b style="background:#e2625e"></b></i><i class="set" title="Set 263"><b style="background:#34454c"></b><b style="background:#b5decc"></b><b style="background:#eeb480"></b><b style="background:#ae5224"></b></i><i class="set" title="Set 126"><b style="background:#1c4286"></b><b style="background:#ebd3a2"></b><b style="background:#e2b540"></b></i><i class="set" title="Set 173"><b style="background:#762c19"></b><b style="background:#b5decc"></b><b style="background:#f8ed43"></b></i></span></div>
-    <a class="fans" "morecol" onclick="location.hash='edit.colors'">More colors<i data-icon="next"></i></a>
+    <a class="morecol" onclick="location.hash='edit.colors'">More colors<i data-icon="next"></i></a>
     <div class="opt" onclick="location.hash='edit.swap'">Swap colors<span class="val"><i data-icon="next"></i></span></div>
     <div class="opt" onclick="location.hash='edit.font'">Title font<span class="val">Young Serif<i data-icon="next"></i></span></div>
     <div class="opt" onclick="location.hash='edit.banner'">Banner picture<span class="val">Change<i data-icon="next"></i></span></div>
@@ -1820,9 +1813,9 @@
   <section id="sharep" class="rpanel" role="dialog" aria-labelledby="shh">
     <div class="rtop"><h2 id="shh"><span class="st0">Share Moss Runner</span><span class="st1">Share this talk</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p class="o0">Pick one friend or more. They'll see it in Your turn.</p><p class="nf">No friends yet. Friends are people you follow who follow you back.</p><p class="o1">Copy the link, or send it with another app.</p>
-    <div class="faces"><span class="face on pf"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span><span class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span><span class="face m"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span><span class="face f4"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span><span class="face f5"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span><a class="face all" href="feed-a-reels.html#friends"><span><i data-icon="fans" "more"></i></span>All friends</a></div>
+    <div class="faces"><span class="face on pf"><span style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava</span><span class="face m"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span><span class="face m"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span><span class="face f4"><span style="background:linear-gradient(135deg,#c98b5b,#5b3a29)"></span>Noah</span><span class="face f5"><span style="background:linear-gradient(135deg,#9b6bff,#5a1a7a)"></span>Zoe</span><a class="face all" href="feed-a-reels.html#friends"><span><i data-icon="more"></i></span>All friends</a></div>
     <div class="rbot"><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go send"><span class="s9">Pick a friend</span><span class="s0">Send to Ava</span><span class="s2">Send to 3 friends</span><span class="s5"><span class="spin"></span>Sending</span><span class="s3"><i data-icon="restart"></i>Try again</span><span class="sh1"><i data-icon="check"></i><span class="s1a">Sent to Ava</span><span class="s1b">Sent to 3 friends</span></span></button>
-    <div class="two"><button class="cp"><span class="cp0"><i data-icon="link"></i>Copy link</span><span class="cp1"><i data-icon="check"></i>Copied</span></button><button onclick="location.href='feed-a-reels.html#ways'"><i data-icon="fans" "more"></i>More ways</button></div>
+    <div class="two"><button class="cp"><span class="cp0"><i data-icon="link"></i>Copy link</span><span class="cp1"><i data-icon="check"></i>Copied</span></button><button onclick="location.href='feed-a-reels.html#ways'"><i data-icon="more"></i>More ways</button></div>
     <button class="linkish undo">Undo</button><button class="linkish signrow" onclick="location.hash='needsign'">Sign in to send it to friends</button></div>
   </section>
   <section id="ask" class="rpanel done" role="dialog" aria-labelledby="akh2">

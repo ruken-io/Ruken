@@ -6,7 +6,7 @@ The one plan for Ruken. We stick to it.
 - 2026-12-04 22:03 UTC, owner: "I'm looking for a detailed roadmap by slice with already completed tasks marked off, we stick to plan relentlessly".
 - 2026-12-05 07:47 UTC, owner: "Let's bring back our v1 plan to build everything we said we would, our issue was we didn't mockup beforehand." So every feature V1 approved is in this plan, and **no feature is built before its screens are mocked up and the owner has looked at them**, one mockup page per topic. Where V1 and a newer owner decision differ, the newer decision stands and the line says so.
 
-Sections: 1. Roadmap by slice. 2. Queue. 3. Mockup topics. 4. Every feature, by topic. 5. Game page data V1's database lacks. 6. After public launch, and not yet placed. 7. Asked later, not now.
+Sections: 1. Roadmap by slice. 2. Queue. 3. Mockup topics. 3a. Screens the drawn pages open that aren't drawn yet. 4. Every feature, by topic. 5. Game page data V1's database lacks. 6. After public launch, and not yet placed. 7. Asked later, not now.
 
 ## 1. Roadmap by slice
 
@@ -134,6 +134,8 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] What friends are playing, played and earned, each switchable
 - [ ] Block, mute and restrict, and the People list; Report on every person and page (reports on people are section 5 data)
 - [ ] Settings: People, Video quality (V1 video quality spec)
+- [ ] Search finds members too, not only games and makers (player pages exist since the profile page, owner 2026-12-06 18:21 UTC)
+- [ ] Block, mute, restrict and Report from a member's page (the page's menu today has Report only)
 
 **Slice 8: Staff** (V1 main design 5.5, roadmap slice 4, AI review)
 - [ ] Admin portal: staff sign-in with an authenticator app, staff roles, at least two superadmins, every staff action recorded
@@ -148,12 +150,27 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Game page data V1's database lacks (section 5): store extras (DLC and season passes), purchases and who owns what; the way a game reports an achievement
 - [ ] Ruken hooks: achievements (the way a game reports one), stats, anonymous player analytics for makers, and the buy card request, from one script; an achievement shows "New" instead of a percent until about 50 players have played (owner, 2026-12-05)
 - [ ] Cancel and join again; no refunds for extras or season passes, only for Ruken membership (owner, 2026-12-05 08:55 UTC)
+- [ ] Membership in the profile's Settings: what you have, cancel, join again, the membership refund
 
 **Slice 10: Maker money** (V1 roadmap slice 5, money model)
 - [ ] Splits: who shares a game's money and in what shares
 - [ ] The ledger, the members' pool by play time, monthly statements
 - [ ] Connect your bank, what you're owed, payouts through Coinflow ($25 minimum; to a bank where Coinflow pays out, else USDC to a wallet; owner card 2026-12-05 17:25 UTC), the staff money screens with a second person
 - [ ] The public split page and questions about a line
+- [ ] Money held as USDC in the middle; Ruken and each maker pick how they cash out: cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC). Crypto payments stay. How it works is looked into when this slice starts, not before (owner: "no research now")
+- [ ] The money screens still to draw: add a bank or a crypto wallet through Coinflow, the tax form, one month's statement, the public split page, a question about a line, the cash-out choice
+
+**Slice 10a: Creators** (owner, 2026-12-06 20:50 to 21:09 UTC; drawn too early in commit `fb90f54` and taken out again, so nothing of it is drawn now)
+- [ ] Names used everywhere: game makers are **makers**, players are **members**, people who post fan clips or stream Ruken games live are **creators** (owner, 20:50 UTC)
+- [ ] Fan clips: any member can post a clip of any game (owner's card, 20:52 UTC). Uploads only: the creator uploads a clip they edited, and Ruken makes it small and fast to load; no in-game "save the last 30 seconds" (owner, 20:54 UTC)
+- [ ] Each fan clip is checked before anyone else sees it (owner's card, 20:52 UTC); the creator hears in their inbox when it passes or is sent back; reports on fan clips go to the reports queue (slice 8)
+- [ ] A maker can turn fan clips off for their game (owner's card, 20:52 UTC); a member posting a clip of that game is told plainly and can't post it
+- [ ] Fan clips in the feed: the creator leads, the game's maker shows under it, and Play still opens the game
+- [ ] Live streams from Twitch and Kick in the feed for people streaming a Ruken game: plays muted, Watch here, Open on Twitch or Kick, and Play (owner, 20:48 UTC); a creator links their Twitch or Kick on their profile
+- [ ] The creator's profile: their fan clips, their linked streams, and a "live now" mark while they stream
+- [ ] The game page shows fan clips and live streams of the game
+- [ ] Creators are paid from the maker's cut, only when the maker allows it: the maker sets how much of their money goes to creators (an engagement pool) and how it splits between clip makers and streamers (owner, 20:54 UTC); the maker's studio room for it, with its numbers; the creator's "what you earned"; payouts on slice 10's rails
+- [ ] The "playing now" pulse: a small pulse icon and how many people are playing now, beside the game's name in the feed; the maker decides if it shows (owner, 20:54 UTC)
 
 **Slice 11: Texts, help and apps** (V1 texts not email, help chat, apps spec)
 - [ ] Every notice by text with one link at most, STOP honoured; notices a person turns on (new DLC, playtest invite, membership renews)
@@ -182,11 +199,12 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 | Slice 4: Makers (submission port, review, /api/v1 games, Make it yours, playtests, game page data) | 3 | slice 3 merged | waiting |
 | Slice 5: Actions, Followed, sends, Your turn, wishlist, reviews, talks | 3 | slice 4 merged | waiting |
 | Slice 6: ruken.io switch (legal pages, ruken.io switch, RukenApp archived) | 3 | slice 5 merged and 20 green runs on main | waiting |
-| Mockups of every V1 feature, one page per topic (13 topics, section 3; Maker studio next); each topic is done before its slice starts | 1 | nothing; runs beside the build | building (PR 8: Getting in, Feed and Inbox approved, Play next) |
+| Mockups of every V1 feature, one page per topic (14 topics, section 3); each topic is done before its slice starts; the screens still to draw are in section 3a | 1 | nothing; runs beside the build | building (PR 8: Getting in, Feed, Inbox, Play, Join and the game page approved; the profile page approved apart from taking out the creators work, 2026-12-06 21:09 UTC) |
 | Slice 7: People (player pages, friends' activity, block, mute, restrict, settings) | 3 | slice 6 merged; Social, and You, library and settings mockups approved | waiting |
 | Slice 8: Staff (admin portal, authenticator sign-in, AI review and appeals, reports queue, image and link checks) | 3 | slice 7 merged; Staff mockups approved | waiting |
 | Slice 9: Store (DLC and subscriptions on the game page, buy card, Extras while playing, Ruken hooks and achievements, cancel, membership refunds only) | 3 | slice 8 merged; Store mockups approved | waiting |
 | Slice 10: Maker money (splits, ledger, pool, statements, bank, payouts) | 3 | slice 9 merged; Maker money mockups approved | waiting |
+| Slice 10a: Creators (fan clips, live streams, creator pay, the playing-now pulse) | 3 | slice 10 merged; Creators mockups approved | waiting |
 | Slice 11: Texts, help and apps (notices by text, help chat, phone and computer apps, store purchases, push) | 3 | slice 10 merged; Texts and Apps mockups approved | waiting |
 | Slice 12: Public launch (carriers and app stores say yes; wishlisters told) | 3 | slice 11 merged | waiting |
 
@@ -199,20 +217,54 @@ One mockup page each (the owner's split, 2026-12-05 07:47 UTC). The mockups thre
 | 1 | Feed | Drawn (`feed-a-reels.html`), plus V1 pieces below still to draw |
 | 2 | Play | Drawn (`play.html`, `loading.html`) |
 | 3 | Game page | Drawn and approved (owner, 2026-12-05 16:29 UTC): `game.html`, thumbnail marks and store included |
-| 4 | Sign-in and accounts | Drawn (`sheets.html`: cookies, sign-in, sign-up, code, name, about you, parent, under 13, country, password reset, language) |
-| 5 | You, library and settings | Part (`you.html`: account, Language, delete, library, Your feed); notifications, People and video quality settings still to draw (slice 7) |
-| 6 | Maker page and its editor | Drawn (`maker.html`: page, your own page, the editor, a new maker's three steps) |
+| 4 | Sign-in and accounts | Drawn (`sheets.html`: cookies, sign-in, sign-up, code, name, about you, parent, under 13, country, password reset, language; `profile.html` Settings: name, phone, password, where you're signed in, delete my account) |
+| 5 | You, library and settings | Part (`profile.html`, which replaced `you.html` on 2026-12-06 18:30 UTC: Keep playing, your lists, Saved and Liked, Settings, Your feed); text notices, People, Video quality and Membership in Settings still to draw (section 3a) |
+| 6 | Maker page and its editor | Drawn (`profile.html`, the one page for members, makers and studios, which replaced `maker.html` on 2026-12-06 18:30 UTC: three top layouts, Edit page, colours, banner, song, Open to work, numbers, followers, Share with QR; a new maker's steps are in `studio.html#q-maker`) |
 | 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`) |
-| 8 | Social (follow, friends, sends, block, report) | Part (share and report panels) |
+| 8 | Social (follow, friends, sends, block, report) | Part (share, friends list, follower lists, report panels); block, mute, restrict and what friends are playing still to draw |
 | 9 | Store: membership, DLC and season passes | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
 | 11 | Staff (review, reports, admin) | Needs |
 | 12 | Texts, help and Ruken's own pages | Needs |
 | 13 | Apps (phone and computer) | Needs |
+| 14 | Creators: fan clips, live streams, creator pay, the playing-now pulse (owner, 2026-12-06 20:50 to 21:09 UTC) | Needs. Drawn too early in `fb90f54` and taken out; drawn again only when this topic comes up |
+
+## 3a. Screens the drawn pages open that aren't drawn yet
+
+Checked 2026-12-06 21:13 UTC by following every button and link on every page in `docs/mockups/player/` (feed, Play, loading, game page, Join, inbox, sign-in sheets, profile, studio, playtesters). Each row is a button that is drawn but opens a screen that isn't. The rest of section 4's **Needs** rows have no button on a drawn page yet.
+
+| Page | Button or link | Opens (not drawn) | Topic | Slice |
+|---|---|---|---|---|
+| Profile, Settings | (no row yet) | Text notices you turn on: new extras, playtest invites, wishlist games out; STOP | 12 | 11 |
+| Profile, Settings | (no row yet) | People: who you blocked, muted and restricted | 8 | 7 |
+| Profile, Settings | (no row yet) | Video quality | 5 | 7 |
+| Profile, Settings | (no row yet) | Membership: what you have, cancel, join again, the membership refund | 9 | 9 |
+| Profile, a member's page | page menu (Report only today) | Block, mute, restrict | 8 | 7 |
+| Profile, a member's page | (no tile yet) | What friends are playing, played and earned, each switchable | 8 | 7 |
+| Feed | Search | Members in the results (today: games and makers only) | 1 | 7 |
+| Profile, Settings, Cookies; sign-in sheets, cookie notice | Read the whole Cookies page | The Cookies page | 12 | 6 |
+| Sign-up, Join | (no link yet) | Terms and Privacy pages | 12 | 6 |
+| Every page | (no link yet) | Help, About Ruken for players and makers, How the feed works | 12 | 6 |
+| Inbox, Alerts | Turn on alerts | The phone's or browser's ask to send push notices, and what we say before it | 13 | 11 |
+| Play | (no button yet) | Extras while playing, and the buy card a game opens; back in the game with it unlocked | 9 | 9 |
+| Play | (no button yet) | The achievement pop-up when a game reports one | 2 | 9 |
+| Studio, Help from Ruken | Read (each quick answer) | Help articles | 12 | 11 |
+| Studio, Files and Ruken kit | Unity, Godot, Unreal, GameMaker, Bevy; Guide; 2-minute guide; How your game tells Ruken | The engine guides and the kit guide | 7 | 4 |
+| Studio, Check and send | Why we check games; How it works | Why and how Ruken checks a game | 7 | 4 |
+| Studio, Agreement | Read the whole deal | The maker agreement in full | 7 | 4 |
+| Studio, Money | Change (bank); Leo can add a bank or a crypto wallet | Add a bank or a crypto wallet through Coinflow | 10 | 10 |
+| Studio, Money | See it (tax form) | The tax form and filling it in | 10 | 10 |
+| Studio, Money | Open (a month) | One month's statement, and asking about a line | 10 | 10 |
+| Studio, Money | (no link yet) | The public split page; cash out as cash, Bitcoin or Solana | 10 | 10 |
+| Studio, the check | (staff side) | Staff review, AI verdicts, appeals, reports queue, take-downs, held pictures and links, the record of staff actions | 11 | 8 |
+| Apps | (no screen yet) | Download page, App Store and Google Play pages, buying through a store, restore purchases, links that open the app | 13 | 11 |
+| Feed, profile, game page, studio, inbox | (taken out, see topic 14) | Fan clips, live streams, Post a clip, a creator's page, creator pay, the playing-now pulse | 14 | 10a |
 
 ## 4. Every feature, by topic
 
 Where each piece V1 promised, and each V2 addition, is built. **Slice** is its roadmap slice (section 1). **Mockup**: **Drawn** names the mockup (in `docs/mockups/player/` on the mockups branch) that covers it; **Part** means a mockup shows some of it; **Needs** means nothing is drawn yet.
+
+`you.html` and `maker.html` were cut on 2026-12-06 18:30 UTC (owner); everything they held now lives in `profile.html`, so a row below naming `you` or `maker` means the matching part of the profile page.
 
 V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`docs/superpowers/archive/2026-12-04/roadmap.md`, approved 2026-11-15), its archived `this-repo` skill and its product specs in `docs/superpowers/specs/` (2026-11-13 to 2026-12-04); and from `ruken-io/RukenPrivate`: `strategy/money-model.md`, `strategy/2026-11-15-ai-game-review-design.md`, `strategy/launch.md`. V1's process specs are not product and are not listed; V2's kit replaces them. The longer V1 notes this list was shortened from (the dated list of V1 specs read, V1's review format, the name "Jev" for the person who checks the AI) stay in git: `docs/superpowers/specs/2026-12-05-v1-features-back.md` at `ed8e839`.
 
@@ -281,8 +333,8 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | About you: birthday kept, country and state filled in (online servers and player place) | 3 | Drawn: sheets `#about` |
 | Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent #keep #needcookies`, you `#one.cookies`; the full Cookies page is slice 6 |
 | A parent's yes by texted link for under-18s (learned feed I) | 3 | Drawn: sheets `#parent #parentsent #parentask #parentdone` with every state, inbox `#inbox #inbox.pnope`, you `#one.teen` |
-| Delete my account, 14-day wait (V2 22:17) | 3 | Part: the You page link; the confirm screen needs drawing |
-| Change name, phone and password (everything editable D) | 3 | Part: you |
+| Delete my account, 14-day wait (V2 22:17) | 3 | Drawn: profile Settings, Delete my account (with Keep my account) |
+| Change name, phone and password (everything editable D) | 3 | Drawn: profile Settings (Name, Phone number with its code, Password) |
 
 ### Topic 5: You, library and settings
 
@@ -290,13 +342,13 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 |---|---|---|
 | You page: saved, liked, reposted and sent games; account; My games (V2 22:04) | 3, 5 | Drawn: you `#one` `#split` |
 | Your games (library): Continue, recently played, hours in each game, DLC and passes you own, your wishlist (apps spec) | 5 | Drawn: you `#one #played #wishlist #bought` |
-| A player's own page, like a maker's: photo, banner, links, sections they arrange; under-18 pages friends only (apps spec) | 7 | Needs |
-| Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Needs |
+| A player's own page, like a maker's: photo, banner, links, sections they arrange (apps spec); others see only a member's reposts and reviews (owner's card, 2026-12-06 18:22 UTC) | 7 | Drawn: profile `#player`. V1's "under-18 pages friends only" is overruled: teens show in follower lists like everyone (owner's card, 2026-12-06 19:00 UTC) |
+| Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Needs (in-app alerts are drawn: inbox `#pings`) |
 | Language: Ruken picks from your phone or browser, and you can change it in Settings (owner, 2026-12-05 17:24 UTC); the button is also on the cookie notice and sign-in (owner, 19:30 UTC) | 3 | Drawn: you `#language`, sheets `#lang` |
 | Inbox: replies to your reviews and talks, makers' answers, playtest yes, wishlist games out, game news, reports looked at, new followers; a bell in the menu; What pings you (owner, 2026-12-05 17:31 UTC; Your turn stays games friends sent) | 5 | Drawn: inbox |
 | Studio inbox: checks, reports, team changes waiting for an OK, help answers, reviews, sales (owner, 2026-12-05 17:22 UTC) | 4 | Drawn: studio `#inbox` |
 | Your computers (the CLI's keys) (Ruken from your computer 4.2) | 3 | Part: you |
-| Membership on the You page: what you have, cancel, join again (main design 5.6) | 9 | Needs |
+| Membership in the profile's Settings: what you have, cancel, join again (main design 5.6) | 9 | Needs |
 
 ### Topic 6: Maker page and its editor
 
@@ -335,6 +387,8 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Send a game to friends from Share; Your turn (games sent to you) | 5 | Part: share panel; the friend picker needs drawing |
 | What friends are playing, played and earned, each switchable (apps spec, Friends) | 7 | Needs |
 | Block, mute, restrict, and the People list (apps spec, Friends) | 7 | Needs |
+| Followers and following lists, open to anyone; teens show in them like everyone (owner's cards, 2026-12-06 18:45 and 19:00 UTC) | 7 | Drawn: profile `#fol` `#folg` |
+| Search finds members | 7 | Needs |
 | Report on every page, review, reply, talk and person (apps spec; V2 07:42) | 4, 5, 7 | Part: drawn on game (`#thread.report` `.reported`), feed and maker page; people still to draw |
 
 ### Topic 9: Store: membership, DLC and season passes
@@ -357,7 +411,8 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Making an extra on one short form; staff check it, playing to see it unlocks (makers' sales 5.5) | 9 | Needs |
 | Splits: who shares a game's money and in what shares (makers' sales 5.6) | 10 | Needs |
 | The ledger, the members' pool by play time, monthly statements (V1 slice 5, done in V1's code) | 10 | Needs (the statement) |
-| Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Needs |
+| Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Part: studio `#money` `#shares`; adding a bank or wallet, the tax form and a statement still to draw |
+| Money held as USDC in the middle; Ruken and makers cash out as cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC) | 10 | Needs; looked into when slice 10 starts |
 | The public split page and questions about a line (V1 slice 5) | 10 | Needs |
 
 ### Topic 11: Staff
@@ -393,6 +448,23 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Push notifications, links that open in the app, the offline screen (apps spec) | 11 | Needs |
 | A test copy beside the live one (V2's preview per pull request), and feature switches (apps spec) | 1, 11 | No screen |
 | A/B tests (apps spec) | after public launch | No screen |
+
+### Topic 14: Creators
+
+The owner's names (2026-12-06 20:50 UTC): makers make games, members play them, creators post fan clips or stream Ruken games live. All of it was drawn too early in `fb90f54` and taken out (owner, 21:09 UTC), so every row is **Needs**.
+
+| Feature | Slice | Mockup |
+|---|---|---|
+| Post a fan clip: any member, any game; an edited upload only, no in-game recording; Ruken makes it small and fast (owner, 20:52 and 20:54 UTC) | 10a | Needs |
+| Each fan clip checked before others see it; the creator hears in their inbox (owner's card, 20:52 UTC) | 10a (staff tools from 8) | Needs |
+| A maker turns fan clips off for their game; posting one is then refused plainly (owner's card, 20:52 UTC) | 10a | Needs |
+| Fan clips in the feed: the creator leads, the maker under it, Play opens the game | 10a | Needs |
+| Live streams from Twitch and Kick in the feed: muted, Watch here, Open on Twitch or Kick, Play (owner, 20:48 UTC) | 10a | Needs |
+| A creator's profile: fan clips, linked Twitch or Kick, a live-now mark | 10a | Needs |
+| Fan clips and live streams of a game on its game page | 10a | Needs |
+| Report a fan clip or a stream | 10a | Needs |
+| Creator pay from the maker's cut: the maker sets the share and the clips-to-streams split (an engagement pool); the studio room and its numbers; the creator's earnings; payouts on slice 10's rails (owner, 20:54 UTC) | 10a | Needs |
+| The playing-now pulse beside the game's name in the feed, with how many are playing now; the maker turns it on (owner, 20:54 UTC) | 10a | Needs |
 
 ## 5. Game page data V1's database lacks
 
@@ -463,6 +535,7 @@ Every command keeps V1's rules: it answers in the same words as the screen, and 
 - After public launch (V1 roadmap): sign in with Google (and Apple with it), the Mac App Store, Microsoft Store and Linux stores, leaderboards, A/B tests. V2 also keeps here: gifting extras and passes to a friend (owner card 2026-12-05 17:38 UTC), offline play, a real membership price, free-play codes and bringing a member (membership stays $0, owner's 00:10 UTC card).
 - Languages (owner, 2026-12-05 17:29 UTC): every main language of every country where both Coinflow (cards or crypto) and Twilio Verify texts work; one country list in one place (slice 3) decides both sign-up and languages. Checked 17:30 UTC: Coinflow crypto pay-ins are worldwide and Twilio Verify covers its full messaging list plus China, so the overlap is nearly every country except those US law blocks (to confirm with Coinflow before slice 3).
 - Not yet placed, waiting on the owner (V1 roadmap): a person checking the AI wherever Ruken uses AI.
+- Not doing: NFTs of any kind, including the "Transfer ownership" package and on-chain maker records (owner, 2026-12-06 20:55 UTC). Crypto payments stay, with money converted into whatever Ruken and each maker pick (slice 10).
 
 ## 7. Asked later, not now
 
@@ -470,4 +543,6 @@ Each is asked on a card when its slice comes up, not before:
 - Slice 9: whether extras take real money before public launch (membership stays $0).
 - Slices 10 and 11: new spend V1 listed (Coinflow live payouts, Apple $99 a year, Google $25, an image-check service, an unsafe-sites key, Claude API for the help chat and AI review). Spend stays $0 until each is asked.
 - Slice 12: the phone carriers' approval for texts and each store's review set the public launch date, as in V1.
+- Slice 10: how money sits as USDC and is cashed out as cash, Bitcoin or Solana, and what that costs (owner, 2026-12-06 20:20 UTC: "no research now").
+- Slice 10a: how Ruken knows a Twitch or Kick stream is of a Ruken game; whether a creator under 18 can be paid; the smallest creator payout; whether the slice moves after public launch.
 - Reviews: V1's were thumbs up or down from members who played at least 15 minutes; V2 keeps the owner's stars (00:12 UTC card). V1's 15-minute rule may answer V2's open "who may write one".
