@@ -363,7 +363,7 @@
   @media (max-width: 600px) and (orientation: portrait) { .face.on::after, body.multi .face.m::after { right: 0; width: 20px; height: 20px; background-size: 13px; } }
   /* Member inbox bell (owner 17:31 UTC): replies and game news; Your turn stays games friends sent. */
   .ibell { position: relative; } .ibell .dot { position: absolute; top: 12px; right: calc(50% - 12px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0b3d36; corner-shape: round !important; }
-  /* First-open hints (plan slice 2, V1 main design 5.7): shown once, gone after the first swipe or tap. */
+  /* First-open sound hint (plan slice 2, V1 main design 5.7): shown once, gone after the first swipe or tap. */
   .hint { display: none; position: absolute; z-index: 6; left: 50%; top: 38%; transform: translate(-50%, -50%); flex-direction: column; width: max-content; background: rgb(17 47 44 / .88); align-items: center; gap: 10px; padding: 22px 28px; border-radius: 30px; text-align: center; color: #fff; text-shadow: var(--glass-ink); max-width: min(86vw, 420px); }
   .hint .up { width: 54px; height: 54px; animation: nudge 1.1s ease-in-out infinite alternate; }
   .hint .up .icon { width: 54px; height: 54px; }
@@ -716,6 +716,13 @@
   #search .s4 .solid { min-width: 260px; }
   body.pad #search .g.pf { outline: none !important; } body.pad #search .g.pf .th { outline: 3px solid #fff; outline-offset: 2px; }
   .padkeys button.ok { background: var(--pay); }
+  /* Owner 00:19 UTC 12-06: no swipe hint, only the sound hint */
+  .hint { padding: 14px 20px; border-radius: 24px; }
+  .hint .s { font-size: 1.1rem; gap: 10px; opacity: 1; text-wrap: balance; text-align: left; }
+  .hint .s .icon { flex: none; width: 24px; height: 24px; }
+  body.pad.hints .hint .s { display: flex; }
+  body.pad.hints .hint .s .icon { display: inline-block !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .hint { padding: 12px 16px; } .hint .s { font-size: 1rem; } }
 </style>
 </head>
 <body>
@@ -745,7 +752,7 @@
   </div>
 
   <div class="toast" role="status"><span class="t1">That didn't save</span><span class="t2">Removed from Your turn</span><span class="t3">Stopped following Pixel Fern</span><button class="tu">Undo</button><button class="tr">Try again</button></div>
-  <div class="hint glass-heavy" role="status"><span class="up"><i data-icon="up" class="hph"></i><i data-icon="down" class="hpc"></i><kbd class="dp hpd"></kbd></span><b><span class="hph">Swipe up for the next game</span><span class="hpc">Scroll down for the next game</span><span class="hpd">Press down for the next game</span></b><span class="s"><i data-icon="muted"></i><span class="hph">Tap the glowing button for sound</span><span class="hpc">Click the glowing button for sound</span></span></div>
+  <div class="hint glass-heavy" role="status"><span class="s"><i data-icon="muted"></i><span class="hph">Tap the glowing button for sound</span><span class="hpc">Click the glowing button for sound</span><span class="hpd">Sound is off. Go to the speaker button to turn it on.</span></span></div>
 
   <div class="padbar fpad" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd><span class="hp0">Play</span><span class="hp1">Wishlist</span><span class="hp2">Choose</span></span><span><kbd class="fb n" title="Top button"></kbd>Game page</span><span><kbd class="dp" title="Stick or arrows">↕</kbd>Up, down: next game</span><span><kbd class="dp h" title="Stick or arrows"></kbd>Sideways: buttons</span><span><kbd class="sh l" title="Left shoulder button"></kbd><kbd class="sh r" title="Right shoulder button"></kbd>Tabs</span></div>
   <header class="top">
