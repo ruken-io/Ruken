@@ -217,3 +217,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:55 UTC (profile): the song chip sits on the banner, upper left.
 - 2026-12-06 19:00 UTC (card): teens show in other people's follower lists like everyone (lists stay fully open).
 - 2026-12-06 19:29 UTC (card): when a maker deletes their account, their games stay up, handed to their studio (or Ruken if none takes them); buyers keep what they bought; money owed is paid out first.
+- 2026-12-06 20:48 UTC (profile): a song needs a "pick which part plays" step (the range of the song visitors hear).
+- 2026-12-06 20:48 UTC: when Fable usage is back, rerun the 3 passes (E2E, consistency, visual) on Fable for every page whose passes ran on Opus because Fable ran out.
+- 2026-12-06 20:50 UTC: names for people: game makers are 'makers', players are 'members', people who post fan clips or stream Ruken games live are 'creators'.

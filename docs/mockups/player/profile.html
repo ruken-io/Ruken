@@ -976,6 +976,22 @@
     .skel .k5 { grid-column: 2; grid-row: 2 / span 3; height: 100%; min-height: 200px; margin-top: 0; }
   }
   @media (min-width: 1100px) { body.pload .skel { grid-template-columns: 360px 1fr; } .skel .k1 { height: 200px; } .skel .k5 { min-height: 420px; } }
+  /* Pick the part of the song (owner 20:48 UTC 12-06). */
+  body.songpart .rdim { display: block; } body.songpart #partp { display: flex; }
+  #partp .psong { background: none; padding: 0; }
+  .wave { position: relative; height: 88px; border-radius: 20px; background: var(--felt-raised); padding: 0 12px; display: flex; align-items: center; overflow: hidden; }
+  .wave .bars { flex: 1; height: 64px; display: grid; grid-template-columns: repeat(56, minmax(0, 1fr)); grid-template-rows: 100%; align-items: center; }
+  .wave .bars i { width: auto !important; min-width: 2px; justify-self: stretch; margin: 0 1.5px; border-radius: 2px; background: rgb(255 255 255 / .28); }
+  .wave .bars i:nth-child(n+14):nth-child(-n+23) { background: #fff; }
+  .wave .win { position: absolute; top: 6px; bottom: 6px; left: calc(12px + (100% - 24px) * 13 / 56 - 4px); width: calc((100% - 24px) * 10 / 56 + 8px); border-radius: 14px; box-shadow: inset 0 0 0 3px var(--pay-light); background: rgb(167 212 228 / .12); }
+  .wave .head { display: none; position: absolute; top: 8px; bottom: 8px; left: 38%; width: 3px; border-radius: 2px; background: var(--pay-light); }
+  body.parthear .wave .head { display: block; }
+  .ptime { display: flex; align-items: center; justify-content: center; gap: 14px; } .ptime b { font: 600 1.3rem/1 var(--font-text); }
+  .ptime .pv { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .ptime .h1, body.parthear .ptime .h0 { display: none; } body.parthear .ptime .h1 { display: grid; }
+  body.pad #partp .win.pf { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
+  #partp .rmid { display: grid; gap: 16px; } #partp .fine { text-align: center; }
+  @media (max-height: 500px) and (orientation: landscape) { .wave { height: 64px; } .wave .bars { height: 44px; } #partp .fine { display: none; } #partp .rmid { gap: 10px; } .ptime .pv { width: 44px; height: 44px; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1259,7 +1275,7 @@
     <div class="two2"><button onclick="go('editp.picp.bpic')"><i data-icon="image"></i>Picture</button><button class="on" onclick="go('editp.picp.bvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button></div>
     <button class="linkish nob">No banner</button>
     <h3>Song</h3>
-    <div class="esong"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · Spotify</small></span><button onclick="go('songpick')">Change</button></div>
+    <div class="esong"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · 0:42 to 1:12</small></span><button onclick="go('songpick')">Change</button></div>
     <h3>Title font</h3>
     <div class="fonts"><button class="fr on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></button><button class="fr" style="font-family:Georgia,serif">Old Book<i data-icon="check"></i></button><button class="fr" style="font-family:var(--font-text);font-weight:700">Plain Bold<i data-icon="check"></i></button></div>
     <h3>Colors</h3>
@@ -1384,7 +1400,16 @@
     <p class="lede snone">No songs called mosz.</p>
     <p class="sbad sfail">Songs didn't load. Check your Wi&#8209;Fi or data, then try again.</p>
     <p class="fine">Songs come from Spotify. Visitors hear a short part.</p></div>
-  <footer class="rbot"><button class="go" onclick="go('editp')"><span class="g0">Done</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2" onclick="go('editp')">No song</button></footer>
+  <footer class="rbot"><button class="go" onclick="go(document.body.classList.contains('songfail') ? 'songpick' : 'songpart')"><span class="g0">Done</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2" onclick="go('editp')">No song</button></footer>
+</section>
+<section id="partp" class="rpanel" role="dialog" aria-labelledby="partph">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('songpick')"><i data-icon="back"></i></button><h2 id="partph">Pick the part</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="esong psong"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · 3:05</small></span></div>
+    <div class="wave" aria-label="The song, with the part that plays picked"><span class="bars"><i style="height:63%"></i><i style="height:41%"></i><i style="height:72%"></i><i style="height:28%"></i><i style="height:31%"></i><i style="height:90%"></i><i style="height:34%"></i><i style="height:68%"></i><i style="height:96%"></i><i style="height:29%"></i><i style="height:86%"></i><i style="height:49%"></i><i style="height:26%"></i><i style="height:33%"></i><i style="height:77%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:33%"></i><i style="height:92%"></i><i style="height:76%"></i><i style="height:29%"></i><i style="height:94%"></i><i style="height:37%"></i><i style="height:50%"></i><i style="height:96%"></i><i style="height:29%"></i><i style="height:95%"></i><i style="height:96%"></i><i style="height:72%"></i><i style="height:28%"></i><i style="height:50%"></i><i style="height:27%"></i><i style="height:93%"></i><i style="height:39%"></i><i style="height:59%"></i><i style="height:75%"></i><i style="height:40%"></i><i style="height:91%"></i><i style="height:37%"></i><i style="height:95%"></i><i style="height:61%"></i><i style="height:93%"></i><i style="height:45%"></i><i style="height:35%"></i><i style="height:96%"></i><i style="height:95%"></i><i style="height:46%"></i><i style="height:69%"></i><i style="height:34%"></i><i style="height:92%"></i><i style="height:30%"></i><i style="height:94%"></i><i style="height:29%"></i><i style="height:48%"></i><i style="height:85%"></i></span><span class="win pf"><span class="head"></span></span></div>
+    <div class="ptime"><button class="pv" aria-label="Hear this part" onclick="go(document.body.classList.contains('parthear') ? 'songpart' : 'songpart.parthear')"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><b>0:42 to 1:12</b></div>
+    <p class="fine">Visitors hear this part.</p></div>
+  <footer class="rbot"><button class="go" onclick="go('editp')">Done</button></footer>
 </section>
 <section id="report" class="rpanel" role="dialog" aria-labelledby="reporth">
   <header class="rtop"><h2 id="reporth">Report this page</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
