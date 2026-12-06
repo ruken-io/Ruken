@@ -202,3 +202,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:22 UTC: the top of a maker's page is a layout the maker picks, like Linktree's layouts: one big playing game (the default), link buttons first, or a grid first.
 - 2026-12-06 18:22 UTC (card): makers can show an Open to work badge with a way to contact them; no paid jobs or payments on the page.
 - 2026-12-06 18:22 UTC (card): other people see only a player's reposts and reviews on the player's page.
+- 2026-12-06 18:30 UTC: cut the old You page and maker page mockups; the shared profile page replaces them.
