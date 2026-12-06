@@ -176,3 +176,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 00:28 UTC: Gamepad: no button pictures on the feed; one small gamepad ? button (with a gamepad only) opens a card with a gamepad picture and arrows to what each control does. The Menu button jumps the glow to the menu bar.
 - 2026-12-06 00:34 UTC: Gamepad: the back triggers move along the menu bar (Home, Add, Inbox, You); shoulders stay Tabs.
 - 2026-12-06 00:34 UTC: Cards keep their Choose, Close, Move hint row.
+- 2026-12-06 00:41 UTC: Feed is done ("Feed is gold"). Next page in gallery order.
