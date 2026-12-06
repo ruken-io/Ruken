@@ -365,6 +365,30 @@
   }
   @media (max-height: 500px) and (orientation: landscape) { body:not(.typing, .keys) .wr:not(.small) { height: calc(100% - 24px); } body.keys #pb .mid { display: block; } body.keys #pb .tx { grid-column: 1 / -1; } }
   @media (max-height: 500px) and (orientation: landscape) { #wr .tx { grid-row: 1; } #wr .tg { grid-row: 2; align-self: start; } #wr > .mid { -webkit-mask-image: none; mask-image: none; padding-bottom: 6px; } }
+  /* Play consistency pass, tablet and computer reports */
+  .card, .rv, .wr:not(.small) { width: 440px; }
+  .card, .rv, .wr { padding: 28px 32px; gap: 20px; }
+  .rv .bk, .wr .bk { width: 52px; height: 52px; } .wr .big, .rv .dtk { width: 52px; height: 52px; }
+  .rev p, .nor p, .rfail p, .rv .cant { font-size: 1.1rem; }
+  .wr.small { box-shadow: none; }
+  /* Follow and Following as on the game page */
+  .maker .follow { background: transparent; box-shadow: inset 0 0 0 2px currentColor; border-radius: 30px; }
+  body.following .follow { background: #fff; color: var(--felt); box-shadow: none; } .follow .f1 .icon { filter: none; }
+  /* faces keep the shared edge, as on the game page and the Feed */
+  .rev .who .avatar { box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+  /* done: a tick in the top row beside the title, the words plain */
+  .rv .dtk { display: none; border-radius: 16px; background: #1f6b4f; place-items: center; margin-left: auto; flex: none; } .rv .dtk .icon { width: 26px; height: 26px; }
+  body:is(.posted, .changed) .rv .dtk { display: grid; }
+  body:is(.posted, .changed) .rv .thanks { background: none !important; padding: 0 !important; color: #e9f2ee; font: 400 1.1rem/1.4 var(--font-text) !important; } .rv .thanks .icon { display: none; }
+  /* picked Yes or No: pale blue words and a tick, the owner's picked look */
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .yn .f { background: var(--felt-raised); color: var(--pay-light); gap: 8px; }
+  #wr .yn button { display: flex; align-items: center; justify-content: center; }
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .yn .f::after { content: ""; width: 20px; height: 20px; background: inherit; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* typing on a tablet: the tablet's own keyboard takes the bottom, as in Getting in */
+  @media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) { body.typing .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 30; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); } body.typing #wr { top: auto; bottom: calc(38vh + 12px); } body.typing #wr :is(.st, .yq, .tg, .kind, .links) { display: none; } }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .wr.small { width: min(600px, 100% - 32px); } }
+  @media (max-width: 600px) and (orientation: portrait) { .card, .rv, .wr:not(.small) { padding: 20px 18px 22px; } .card { width: calc(100% - 24px); } .rv .bk, .wr .bk, .wr .big, .rv .dtk { width: 44px; height: 44px; } .rev p, .nor p, .rfail p, .rv .cant { font-size: 1rem; } .rv .dtk { border-radius: 14px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .card { width: 620px; } .rv, .wr:not(.small) { width: calc(100% - 24px); } .card, .rv, .wr:not(.small), .wr.small { padding: 14px 22px; gap: 10px; } .rv .bk, .wr .bk, .wr .big, .rv .dtk { width: 44px; height: 44px; } .rev p, .nor p, .rfail p, .rv .cant { font-size: .95rem; } .rv .dtk { border-radius: 14px; } body:is(.posted, .changed) .rv .thanks { font-size: .95rem !important; } }
 </style>
 </head>
 <body class="closed">
@@ -402,7 +426,7 @@
     </footer>
   </aside>
   <section class="rv" aria-label="Reviews of Moss Runner">
-    <header class="top"><button class="bk" aria-label="Back" onclick="go('open')"><i data-icon="back"></i></button><h2>Reviews</h2></header>
+    <header class="top"><button class="bk" aria-label="Back" onclick="go('open')"><i data-icon="back"></i></button><h2>Reviews</h2><span class="dtk"><i data-icon="check"></i></span></header>
     <div class="mid">
     <div class="sum"><span class="big">4.6</span><span><span class="word">★★★★★ Players love it</span><span class="cnt"><span class="n0">128</span><span class="n1">129</span> reviews · 94% would tell a friend</span></span></div>
     <p class="cant">You can write a review after playing 15 minutes. 9 more minutes to go.</p>
@@ -420,7 +444,7 @@
     <footer class="bot foot">
       <div class="two"><button class="all" onclick="location.href='game.html#reviews.fromplay'">All reviews<i data-icon="next"></i></button><button class="write" onclick="go('write')"><i data-icon="star"></i><span class="w0">Write a review</span><span class="chg">Change your review</span><span class="chs">Change it</span></button></div>
       <button class="go solid pf" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
-      <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div>
+      <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div>
     </footer>
   </section>
   <section class="wr" id="wr" aria-label="Write a review of Moss Runner">
@@ -433,7 +457,7 @@
     </div>
     <footer class="bot"><p class="bad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="post solid"><span class="p0">Post my review</span><span class="p1">Save changes</span><span class="p2"><span class="spin"></span>Posting</span><span class="p3"><i data-icon="restart"></i>Try again</span></button>
     <div class="links"><button class="later" onclick="go('closed')">Keep playing</button><button class="later del" onclick="go('reviews')">Delete my review</button></div>
-    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
   </section>
   <section class="wr small" id="rs" role="dialog" aria-labelledby="rsh">
     <header class="top"><h2 id="rsh">Start over?</h2></header>
@@ -452,7 +476,7 @@
     </div>
     <footer class="bot"><p class="bad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="post solid" onclick="go('problemsent')"><span class="p0">Send report</span><span class="pk">Pick a reason</span><span class="p2"><span class="spin"></span>Sending</span><span class="p3"><i data-icon="restart"></i>Try again</span></button>
     <div class="links"><button class="later" onclick="go('closed')">Keep playing</button></div>
-    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
   </section>
   <section class="wr small" id="ps" role="dialog" aria-labelledby="psh">
     <header class="top"><span class="big"><i data-icon="check"></i></span><h2 id="psh">Thanks for telling us</h2></header>
