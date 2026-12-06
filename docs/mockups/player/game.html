@@ -720,7 +720,7 @@
   .outnow-note, .declined-note { display: none; padding: 14px; border-radius: 18px; background: var(--pg-inner); font: 400 1rem/1.4 var(--font-text); } .outnow-note b, .declined-note b { display: block; font: 600 1.1rem/1.2 var(--font-text); color: var(--pg-text); margin-bottom: 4px; }
   body.outnow .outnow-note { display: block; box-shadow: inset 0 0 0 2px var(--pg-accent); }
   body.declined .declined-note { display: block; } body.declined .asked-note { display: none !important; } body.declined .ask { display: none !important; }
-  .cantnote { display: none; font: 400 1rem/1.4 var(--font-text); color: var(--pg-soft); } body.cantreview .cantnote { display: block; } body.cantreview .write { opacity: .45; pointer-events: none; }
+  .cantnote { display: none; font: 400 1rem/1.4 var(--font-text); color: var(--pg-soft); } body.cantreview .cantnote { display: block; } body.cantreview .write { opacity: 1; background: #0b4a72 !important; color: rgb(255 255 255 / .82); pointer-events: none; }
   .sub > .rsort button.c-help { background: var(--pg-text); color: var(--pg-card); } body:is(.lowest, .testers) .sub > .rsort button.c-help { background: var(--pg-card); color: var(--pg-text); }
   body.lowest .sub > .rsort button.c-low, body.testers .sub > .rsort button.c-pt { background: var(--pg-text); color: var(--pg-card); }
   .sorted { display: none; } body.lowest .s-low, body.testers .s-pt { display: grid; } body:is(.lowest, .testers) .rsort + .t:not(.sorted) { display: none; } body.lowest .s-pt, body.testers .s-low { display: none; }
@@ -805,7 +805,9 @@
      its Keep playing is the one way back (the page's own back arrow is hidden), and Write a review opens the Play card's form. */
   .pausebar .icon { filter: none; }
   body.fromplay .top .round:first-child { visibility: hidden; }
-  @media (max-height: 500px) and (orientation: landscape) { body.fromplay > .screen > .top { display: none; } }
+  body.fromplay > .screen > .top { display: none; } body.fromplay .sub { padding-top: 20px; }
+  .pausebar span { text-wrap: balance; }
+  @media (max-width: 600px) and (orientation: portrait) { .sub > .chips { margin-right: -12px; padding-right: 12px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); } }
   /* Play consistency pass: the paused bar's Keep playing is the main blue, as in Play; the bar is dark, not done green. */
   .pausebar button { background: var(--pay); color: #fff; border-radius: 30px; min-height: 48px; } .pausebar { background: #0b2421; }
 </style>
@@ -963,7 +965,7 @@
     <div class="hd"><small>Moss Runner</small><h1>128 reviews</h1></div>
     <div class="t"><div class="big2"><span class="n">4.6</span><div><span class="stars" style="color:var(--pg-accent);font-size:1.3rem;letter-spacing:2px">★★★★★</span><br><span class="meta">94% would tell a friend</span></div>
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div></div>
-      <button class="wide write solidw" onclick="if (document.body.classList.contains('fromplay')) location.href='play.html#write'"><i data-icon="star"></i>Write a review</button><p class="cantnote">You can write a review after playing 15 minutes. 9 more minutes to go.</p></div>
+      <button class="wide write solidw" onclick="if (document.body.classList.contains('fromplay')) location.href='play.html#write'"><i data-icon="star"></i>Write a review</button><p class="cantnote">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p></div>
     <div class="chips rsort"><button class="c-help">Most helpful</button><button class="c-new">Newest</button><button class="c-low">Lowest first</button><button class="c-pt">From playtesters</button></div>
     <div class="t sorted s-low"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 40 minutes · 1 day ago</span><p>Too hard for me on level 3. Maybe an easier way?</p></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★☆☆</span></div><span class="meta">Played 1 hour · 4 days ago</span><p>Cute, but over too fast. I want more levels.</p></article></div>
     <div class="t sorted s-pt"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Tested it before launch. The jump got much better since then.</p></article></div>
