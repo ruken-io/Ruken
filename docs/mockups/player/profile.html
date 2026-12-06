@@ -992,6 +992,58 @@
   body.pad #partp .win.pf { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
   #partp .rmid { display: grid; gap: 16px; } #partp .fine { text-align: center; }
   @media (max-height: 500px) and (orientation: landscape) { .wave { height: 64px; } .wave .bars { height: 44px; } #partp .fine { display: none; } #partp .rmid { gap: 10px; } .ptime .pv { width: 44px; height: 44px; } }
+
+  /* Creators (owner 20:50-20:54 UTC 12-06): a member who posts fan clips or streams. Clips tab first, stream chips, a live bar. */
+  .streams, .livebar, .rw.rpost, .rw.rearn, .seg .s8, .grid .cl, .tile .badge.ck, .cr1 { display: none !important; }
+  body.player.creator .streams { display: flex !important; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .streams a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 7px; border-radius: 24px; background: var(--felt-raised); color: inherit; text-decoration: none; font: 600 1rem/1 var(--font-text); }
+  .streams .mark, .mark.sm { width: 34px; height: 34px; }
+  body.player.creator.onair .livebar { display: flex !important; }
+  .livebar { align-items: center; gap: 12px; width: 100%; max-width: 560px; min-height: 64px; padding: 8px 8px 8px 16px; border-radius: 22px; background: #9146ff; color: #fff; text-decoration: none; text-align: left; }
+  .livebar .ldot { width: 12px; height: 12px; border-radius: 50%; background: #fff; flex: none; animation: ldot 1.4s ease-in-out infinite; }
+  @keyframes ldot { 50% { opacity: .35; } }
+  .livebar > span:nth-child(2) { flex: 1; display: grid; gap: 4px; } .livebar b { font: 700 1.1rem/1 var(--font-text); } .livebar small { font: 400 .95rem/1.2 var(--font-text); opacity: .9; }
+  .livebar .wbtn { min-height: 48px; padding: 0 22px; border-radius: 18px; background: #fff; color: #3b1a80; display: grid; place-items: center; font: 700 1.05rem/1 var(--font-text); }
+  body.pad.onair:not(.cardon) .livebar { outline: 3px solid #fff; outline-offset: 2px; }
+  body.mine:not(.team) .rw.rpost, body.mine.creator .rw.rearn { display: flex !important; }
+  body.player.creator .seg .s8 { display: block !important; }
+  body.player.creator:not(.tposts, .treviews, .tsaved, .tliked) .seg .s8 { background: var(--chalk); color: var(--felt-deep); }
+  body.player.creator:not(.tposts) .seg .s1 { background: none; color: var(--sage); }
+  body.player.creator:not(.tposts, .treviews, .tsaved, .tliked) .grid .rp { display: none; }
+  body.player.creator:not(.tposts, .treviews, .tsaved, .tliked) .grid .cl { display: block !important; }
+  body.mine .tile .badge.ck { display: inline-flex !important; }
+  body.creator.rpnone:not(.tposts) .grid .cl { display: none !important; }
+  /* Edit page: link Twitch or Kick; a creator sees theirs. */
+  body.team #editp .stro { display: none !important; } body.creator #editp .cr1 { display: flex !important; } body.creator #editp .cr0 { display: none !important; }
+  .estr { align-items: center; gap: 12px; min-height: 64px; padding: 8px 8px 8px 10px; border-radius: 20px; background: var(--felt-raised); }
+  .estr > span:not(.mark) { flex: 1; display: grid; gap: 4px; } .estr b { font: 600 1.05rem/1.2 var(--font-text); } .estr small { font: 400 .92rem/1.2 var(--font-text); color: var(--sage); }
+  .estr button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: rgb(255 255 255 / .08); font: 600 .98rem/1 var(--font-text); }
+  #editp .two2 .mark.sm { width: 28px; height: 28px; border-radius: 9px; font-size: .9rem; }
+  /* Post a clip: the video, the game, a line, then Post it. Clips off for that game: a pink line and no Post. */
+  body.postc .rdim, body.posted .rdim, body.earn .rdim { display: block; }
+  body.postc #postp, body.posted #postedp, body.earn #earnp { display: flex; }
+  #postp .rmid, #earnp .rmid { display: grid; gap: 12px; align-content: start; }
+  .pvid { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; }
+  .pvid .clip { position: absolute; inset: 0; display: block !important; }
+  .pvid .dur { position: absolute; top: 10px; right: 10px; padding: 6px 10px; border-radius: 12px; font: 600 .9rem/1 var(--font-text); }
+  .pvid button { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 16px; font: 600 .98rem/1 var(--font-text); }
+  .pvid button .icon { width: 18px; height: 18px; }
+  .pgame { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px; border-radius: 20px; background: var(--felt-raised); }
+  .pgame .th { width: 72px; height: 48px; border-radius: 14px; overflow: hidden; position: relative; flex: none; } .pgame .th .clip { position: absolute; inset: 0; display: block !important; }
+  .pgame > span:not(.th) { flex: 1; display: grid; gap: 4px; } .pgame b { font: 600 1.05rem/1.2 var(--font-text); } .pgame small { font: 400 .92rem/1.2 var(--font-text); color: var(--sage); }
+  .pgame button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: rgb(255 255 255 / .08); font: 600 .98rem/1 var(--font-text); }
+  .coff { display: none; margin: 0; color: #ffb4a8; font: 600 1rem/1.35 var(--font-text); }
+  body.clipsoff #postp .coff { display: block; } body.clipsoff #postp .pgame { box-shadow: inset 0 0 0 3px #ffb4a8; }
+  body.clipsoff #postp .go > .g0 { display: none; } body.clipsoff #postp .go > .g2 { display: inline-flex; } body.clipsoff #postp .go { background: var(--felt-raised) !important; color: var(--sage); }
+  body.clipsoff #postp :is(.fl, .fine) { opacity: .6; }
+  body.busy #postp :is(.pvid button, .pgame button) { opacity: .6; pointer-events: none; }
+  #earnp .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #earnp .bars h3 { color: var(--chalk); font: 700 1.15rem/1.2 var(--font-text); margin: 6px 0 2px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    #postp .rmid { grid-template-columns: 1fr 1fr; column-gap: 20px; } #postp .pvid { grid-row: span 4; align-self: start; } #postp .rmid > h3 { margin: 0; }
+    #earnp .rmid { grid-template-columns: 1fr 1fr; column-gap: 20px; } #earnp .rmid > :is(.lockline, .nums, .fine) { grid-column: 1 / -1; }
+    .livebar { min-height: 52px; } .livebar .wbtn { min-height: 40px; } }
+  body.creator #editp .two2.cr1 { display: grid !important; }
 </style>
 </head>
 <body class="maker lbig">
@@ -1025,6 +1077,8 @@
       </div>
       <p class="bio"><span class="b-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
       <div class="facts"><a class="f-mk fcount" href="javascript:go('fol')"><b>12.4K</b>followers</a><a class="f-mk fcount" href="javascript:go('folg')"><b>180</b>following</a><span class="f-mk"><b>4</b>games</span><a class="f-pl fcount" href="javascript:go('fol')"><b>210</b>followers</a><a class="f-pl fcount" href="javascript:go('folg')"><b>96</b>following</a><span class="f-pl"><b><span class="c1">38</span><span class="c0">0</span></b>reviews</span><a class="f-st fcount" href="javascript:go('fol')"><b>31K</b>followers</a><a class="f-st fcount" href="javascript:go('folg')"><b>40</b>following</a><a class="f-st fcount" href="javascript:go('tpeople')"><b>3</b>people</a><span class="f-st"><b>5</b>games</span></div>
+      <a class="livebar" href="feed-a-reels.html#live.watch"><span class="ldot"></span><span><b>Live now</b><small>Moss Runner · 1.2K</small></span><span class="wbtn">Watch</span></a>
+      <nav class="streams" aria-label="Where they stream"><a href="#"><span class="mark" style="background:#9146ff">T</span>Twitch</a><a href="#"><span class="mark" style="background:#53fc18;color:#0b2421">K</span>Kick</a></nav>
       <div class="marks">
         <button class="owork" onclick="go(document.body.classList.contains('mine') ? 'editp.eow' : 'work')"><span class="dot"></span>Open to work</button>
         <button class="inteam" onclick="location.hash='team'"><span class="face"></span>Part of Fern &amp; Frog</button>
@@ -1060,12 +1114,14 @@
         <button class="rw rp1" onclick="go('wish')"><b>Your wishlist</b><span class="val"><span class="w3">3 games</span><span class="w2">2 games</span></span><i data-icon="next"></i></button>
         <button class="rw rp1" onclick="go('owned')"><b>What you own</b><span class="val">2 extras</span><i data-icon="next"></i></button>
         <button class="rw rp1" onclick="go('feedme')"><b>Your feed</b><i data-icon="next"></i></button>
+        <button class="rw rpost" onclick="go('postc')"><b>Post a clip</b><i data-icon="next"></i></button>
+        <button class="rw rearn" onclick="go('earn')"><b>What you earned</b><span class="val">$12.40 this month</span><i data-icon="next"></i></button>
         <button class="rw rtm" onclick="location.href='studio.html#team'"><b>Your people</b><span class="val">3 people</span><i data-icon="next"></i></button>
         <button class="rw rnum" onclick="go('nump')"><b>Page numbers</b><span class="val">1,240 this week</span><i data-icon="next"></i></button>
       </div>
     </section>
 
-    <div class="seg" role="tablist"><button class="s0" onclick="go('')">Games</button><button class="s1" onclick="go('tposts')">Reposts</button><button class="s2" onclick="go('treviews')">Reviews</button><button class="s4" onclick="go('tpeople')">People</button><button class="s7" onclick="go('tworks')">Work</button><button class="s5" onclick="go('tsaved')">Saved</button><button class="s6" onclick="go('tliked')">Liked</button></div>
+    <div class="seg" role="tablist"><button class="s0" onclick="go('')">Games</button><button class="s8" onclick="go('')">Clips</button><button class="s1" onclick="go('tposts')">Reposts</button><button class="s2" onclick="go('treviews')">Reviews</button><button class="s4" onclick="go('tpeople')">People</button><button class="s7" onclick="go('tworks')">Work</button><button class="s5" onclick="go('tsaved')">Saved</button><button class="s6" onclick="go('tliked')">Liked</button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <p class="tabnone"><span class="e-gm">No games yet.</span><span class="e-rp">No reposts yet.</span><span class="e-rv">No reviews yet.</span><span class="e-sv">Nothing saved yet.</span><span class="e-lv">Nothing liked yet.</span><span class="e-wk">No work yet.</span>
       <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow')"><i data-icon="plus"></i>Add your work</button></p>
@@ -1077,6 +1133,10 @@
       <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></a>
       <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><b>Night Lap</b></a>
       <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="moss"></div><b>Leaf Jump</b></a>
+      <a class="tile cl" href="feed-a-reels.html#fanclip"><div class="clip" data-scene="moss"></div><span class="badge glass ck">Being checked</span><b>Moss Runner</b></a>
+      <a class="tile cl" href="feed-a-reels.html#fanclip"><div class="clip" data-scene="mossWide"></div><b>Moss Runner</b></a>
+      <a class="tile cl" href="feed-a-reels.html#fanclip"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></a>
+      <a class="tile cl" href="feed-a-reels.html#fanclip"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></a>
       <a class="tile sv" href="game.html"><div class="clip" data-scene="tavern"></div><b>Frog Inn</b></a>
       <a class="tile sv" href="game.html"><div class="clip" data-scene="neon"></div><b>Night Lap</b></a>
       <a class="tile sv" href="game.html"><div class="clip" data-scene="moss"></div><b>Coin Hill</b></a>
@@ -1276,6 +1336,10 @@
     <button class="linkish nob">No banner</button>
     <h3>Song</h3>
     <div class="esong"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · 0:42 to 1:12</small></span><button onclick="go('songpick')">Change</button></div>
+    <h3 class="stro">Live streams</h3>
+    <div class="stro estr cr1"><span class="mark" style="background:#9146ff">T</span><span><b>Twitch</b><small>rosa_plays</small></span><button>Unlink</button></div>
+    <div class="stro two2 cr1"><button><span class="mark sm" style="background:#53fc18;color:#0b2421">K</span>Link Kick</button></div>
+    <div class="stro two2 cr0"><button><span class="mark sm" style="background:#9146ff">T</span>Link Twitch</button><button><span class="mark sm" style="background:#53fc18;color:#0b2421">K</span>Link Kick</button></div>
     <h3>Title font</h3>
     <div class="fonts"><button class="fr on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></button><button class="fr" style="font-family:Georgia,serif">Old Book<i data-icon="check"></i></button><button class="fr" style="font-family:var(--font-text);font-weight:700">Plain Bold<i data-icon="check"></i></button></div>
     <h3>Colors</h3>
@@ -1411,6 +1475,37 @@
     <p class="fine">Visitors hear this part.</p></div>
   <footer class="rbot"><button class="go" onclick="go('editp')">Done</button></footer>
 </section>
+<section id="postp" class="rpanel" role="dialog" aria-labelledby="postph">
+  <header class="rtop"><h2 id="postph">Post a clip</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="pvid"><span class="clip" data-scene="mossWide"></span><span class="dur glass">0:24</span><button class="glass" onclick="go('postc')"><i data-icon="image"></i>Pick another video</button></div>
+    <h3>Which game?</h3>
+    <div class="pgame"><span class="th"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><small>by Pixel Fern</small></span><button onclick="go('postc')">Change</button></div>
+    <p class="coff">Pixel Fern turned fan clips off for Moss Runner.</p>
+    <label class="fl">A line about it<span class="fld">Level 4 without one hit. Took me all night.<span class="caret"></span></span></label>
+    <p class="fine">We check every clip before others see it.</p></div>
+  <footer class="rbot"><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('posted')"><span class="g0">Post it</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick another game</span></button></footer>
+</section>
+<section id="postedp" class="rpanel" role="dialog" aria-labelledby="postedph">
+  <header class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="postedph">Sent for a check</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">Others see it once it passes. We'll tell you in your inbox.</p></div>
+  <footer class="rbot"><button class="go pf" onclick="go('')">Done</button></footer>
+</section>
+<section id="earnp" class="rpanel" role="dialog" aria-labelledby="earnph">
+  <header class="rtop"><h2 id="earnph">What you earned</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lockline"><i data-icon="lock"></i>Only you see this.</p>
+    <div class="nums"><div class="nm"><small>This month</small><b>$12.40</b></div><div class="nm"><small>All time</small><b>$86.10</b></div></div>
+    <div class="bars"><h3>Where it came from</h3>
+      <div class="bar2">Clips<span>$8.10</span><i><b style="width:65%"></b></i></div>
+      <div class="bar2">Live streams<span>$4.30</span><i><b style="width:35%"></b></i></div>
+    </div>
+    <div class="bars"><h3>By game</h3>
+      <div class="bar2">Moss Runner<span>$9.20</span><i><b style="width:74%"></b></i></div>
+      <div class="bar2">Tiny Tavern<span>$3.20</span><i><b style="width:26%"></b></i></div>
+    </div>
+    <p class="fine">Each maker picks how much of their money goes to clips and streams of their game.</p></div>
+  <footer class="rbot"><button class="go pf" onclick="go('')">Done</button></footer>
+</section>
 <section id="report" class="rpanel" role="dialog" aria-labelledby="reporth">
   <header class="rtop"><h2 id="reporth">Report this page</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
@@ -1469,7 +1564,7 @@
 /* Every tap keeps the page you are on (E2E pass 12-06): go('x') = this page's type, layout and mine/signed out/gamepad, then x. */
 const base = () => { const c = document.body.classList; const t = c.contains('player') ? 'player' : c.contains('team') ? 'team' : 'maker'; let h = t;
   if (t === 'maker') h += '.' + (['llinks', 'lgrid'].find(x => c.contains(x)) || 'lbig');
-  for (const k of ['mine', 'signedout', 'pad', 'custom', 'notopen', 'les']) if (c.contains(k)) h += '.' + k; return h; };
+  for (const k of ['mine', 'signedout', 'pad', 'custom', 'notopen', 'les', 'creator', 'onair']) if (c.contains(k)) h += '.' + k; return h; };
 const go = s => { location.hash = base() + (s ? '.' + s : ''); };
 const lay = l => { location.hash = base().replace(/\.(lbig|llinks|lgrid)/, '.' + l) + '.look'; };
 const signed = () => !document.body.classList.contains('signedout');

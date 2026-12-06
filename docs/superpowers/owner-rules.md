@@ -220,3 +220,7 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 20:48 UTC (profile): a song needs a "pick which part plays" step (the range of the song visitors hear).
 - 2026-12-06 20:48 UTC: when Fable usage is back, rerun the 3 passes (E2E, consistency, visual) on Fable for every page whose passes ran on Opus because Fable ran out.
 - 2026-12-06 20:50 UTC: names for people: game makers are 'makers', players are 'members', people who post fan clips or stream Ruken games live are 'creators'.
+- 2026-12-06 20:52 UTC (card): any member can post fan clips of any game; we check each clip first; a maker can turn fan clips off for their game.
+- 2026-12-06 20:52 UTC (card): creators (fan clips and live streams) is the next mockup topic, drawn now, then its 3 passes.
+- 2026-12-06 20:54 UTC: the feed can show a small pulse icon with the number of people playing now beside the game title; the maker decides if it shows.
+- 2026-12-06 20:54 UTC: fan clips are uploads only (creators upload edited clips; no in-game "save the last 30 seconds"). When a maker allows clips, creators are paid out of the maker's cut: the maker sets how much goes to creators and how it splits between streamers and clip makers (an engagement pool).
