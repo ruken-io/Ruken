@@ -190,3 +190,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 14:33 UTC: On every page, the gamepad's right stick moves up and down; the bumpers switch tabs. The gamepad help card shows the sticks.
 - 2026-12-06 14:34 UTC: Toasts use our palette (felt green fill, raised-felt edge), never black and white. Typing with a gamepad on a phone held sideways must keep the box and Send visible above our keyboard.
 - 2026-12-06 14:41 UTC: After the game page is finished, run the 3 passes (E2E, consistency, visual) on Join Ruken too, for unity.
+- 2026-12-06 14:54 UTC: Game page done ("proceed"). Next: Join Ruken, 3 passes.
