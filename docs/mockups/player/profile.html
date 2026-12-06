@@ -11,7 +11,7 @@
      team page that lists its people. The maker picks how the top looks, like Linktree's layouts:
      lbig = one big playing game (the default), llinks = link buttons first, lgrid = the grid first.
      States: #maker.lbig #maker.llinks #maker.lgrid #maker.lbig.tposts #maker.lbig.treviews #maker.lbig.work
-     #player #player.treviews #studio #studio.tpeople #maker.lbig.mine #maker.lbig.mine.look #maker.lbig.signedout
+     #player #player.treviews #team #team.tpeople #maker.lbig.mine #maker.lbig.mine.look #maker.lbig.signedout
      #maker.lbig.pad #maker.lbig.report */
   html { overflow: auto; height: auto; } body { overflow: visible; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); }
@@ -99,13 +99,12 @@
   body.player:not(.treviews) .grid .gm { display: none; } body.player:not(.treviews) .grid .rp { display: block; }
   body.player:not(.treviews) .seg .s1 { background: var(--chalk); color: var(--felt-deep); }
   /* A studio is its own team page: the same page with a square face, a lilac square tick and its people. */
-  body.studio .face { border-radius: 30px; background: linear-gradient(135deg, #00b49b, #1c4286); }
-  body.studio .who h1 .vb { color: #c9b6ff; }
-  body.studio :is(.inteam, .seg .s1, .seg .s2, .marks .owork, .contact) { display: none !important; } body.studio .seg .s4 { display: block; }
-  .n-mk, .n-pl, .n-st { display: none; } body.maker .n-mk, body.player .n-pl, body.studio .n-st { display: inline; }
-  .h-mk, .h-pl, .h-st { display: none; } body.maker .h-mk, body.player .h-pl, body.studio .h-st { display: flex; }
-  .b-mk, .b-pl, .b-st { display: none; } body.maker .b-mk, body.player .b-pl, body.studio .b-st { display: block; }
-  .f-mk, .f-pl, .f-st { display: none; } body.maker .f-mk, body.player .f-pl, body.studio .f-st { display: flex; }
+  body.team .face { border-radius: 30px; background: linear-gradient(135deg, #00b49b, #1c4286); }
+  body.team :is(.inteam, .seg .s1, .seg .s2, .marks .owork, .contact) { display: none !important; } body.team .seg .s4 { display: block; }
+  .n-mk, .n-pl, .n-st { display: none; } body.maker .n-mk, body.player .n-pl, body.team .n-st { display: inline; }
+  .h-mk, .h-pl, .h-st { display: none; } body.maker .h-mk, body.player .h-pl, body.team .h-st { display: flex; }
+  .b-mk, .b-pl, .b-st { display: none; } body.maker .b-mk, body.player .b-pl, body.team .b-st { display: block; }
+  .f-mk, .f-pl, .f-st { display: none; } body.maker .f-mk, body.player .f-pl, body.team .f-st { display: flex; }
 
   /* Your own page: Change your page and the settings gear, no Follow or Report. */
   body.mine .minebar { display: flex; } body.mine .rptlink { display: none; }
@@ -255,13 +254,13 @@
   <div class="page">
     <section class="who">
       <span class="face" role="img" aria-label="Their picture"></span>
-      <h1><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> <span class="vb n-mk" title="Verified maker" onclick="location.hash='maker.lbig.vinfo'"><i data-icon="verified"></i></span><span class="vb n-st" title="Verified studio"><i data-icon="business"></i></span></h1>
+      <h1><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> <span class="vb n-mk" title="Verified maker" onclick="location.hash='maker.lbig.vinfo'"><i data-icon="verified"></i></span><span class="vb studio n-st" title="Verified studio"><i data-icon="business"></i></span></h1>
       <span class="handle"><span class="n-mk">ruken.io/pixelfern</span><span class="n-pl">ruken.io/rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
       <p class="bio"><span class="b-mk">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
       <div class="facts"><span class="f-mk"><b>12.4K</b>followers</span><span class="f-mk"><b>3</b>games</span><span class="f-mk"><b>48K</b>plays</span><span class="f-pl"><b>210</b>followers</span><span class="f-pl"><b>38</b>reviews</span><span class="f-st"><b>3</b>people</span><span class="f-st"><b>5</b>games</span><span class="f-st"><b>31K</b>followers</span></div>
       <div class="marks">
         <button class="owork" onclick="location.hash='maker.lbig.work'"><span class="dot"></span>Open to work</button>
-        <button class="inteam" onclick="location.hash='studio'"><span class="face"></span>Fern &amp; Frog</button>
+        <button class="inteam" onclick="location.hash='team'"><span class="face"></span>Fern &amp; Frog</button>
       </div>
       <p class="mynote">This is your page. Everyone sees it like this.</p>
       <div class="acts">
@@ -474,7 +473,7 @@
 <section id="vinfop" class="rpanel" role="dialog" aria-labelledby="vih">
   <header class="rtop"><h2 id="vih">Verified maker</h2><button class="x" aria-label="Close" onclick="location.hash='maker.lbig'"><i data-icon="close"></i></button></header>
   <div class="rmid"><p class="lede">Ruken checked that Pixel Fern is who they say. Ticks are free. Nobody can buy one.</p>
-  <p class="lede"><span class="vb" style="color:#c9b6ff"><i data-icon="business"></i></span> A lilac square tick means a verified studio.</p></div>
+  <p class="lede"><span class="vb studio"><i data-icon="business"></i></span> A lilac square tick means a verified studio.</p></div>
   <footer class="rbot"><button class="go" onclick="location.hash='maker.lbig'">Got it</button></footer>
 </section>
 <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">

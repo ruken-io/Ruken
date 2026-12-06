@@ -204,3 +204,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 18:22 UTC (card): other people see only a player's reposts and reviews on the player's page.
 - 2026-12-06 18:30 UTC: cut the old You page and maker page mockups; the shared profile page replaces them.
 - 2026-12-06 18:32 UTC: bring everything from the old You and maker pages that belongs on the profile page (Keep playing, your lists, Saved and Liked, Settings and account cards, Edit page, the tick card).
+- 2026-12-06 18:38 UTC: the verified tick is a different colour for studios and makers (makers pale blue round tick, studios lilac square tick).
