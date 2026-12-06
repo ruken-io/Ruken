@@ -175,6 +175,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] The "playing now" pulse: a small pulse icon and how many people are playing now, beside the game's name in the feed; the maker decides if it shows (owner, 20:54 UTC)
 
 **Slice 11: Texts, help and apps** (V1 texts not email, help chat, apps spec)
+- [ ] First step of the slice: register our texting number with the US carriers (A2P 10DLC, through Twilio), so the approval wait is off the launch path. Sign-in codes go through Twilio Verify and need no carrier approval; only the notices we send ourselves do. The fee is asked on a card then (section 7) (owner, 2026-12-06 21:35 UTC)
 - [ ] Every notice by text with one link at most, STOP honoured; notices a person turns on (new DLC, playtest invite, membership renews)
 - [ ] The help chat by text and on Help: Claude Haiku answers, a person takes over
 - [ ] Phone apps (Capacitor) and computer apps (Tauri) from the same screens; App Store, Google Play and Ruken's own download; buying through each store, 10% higher where a store takes a cut; restore purchases; push; links that open in the app; feature switches
@@ -548,7 +549,7 @@ Every command keeps V1's rules: it answers in the same words as the screen, and 
 Each is asked on a card when its slice comes up, not before:
 - Slice 9: whether extras take real money before public launch (membership stays $0).
 - Slices 10 and 11: new spend V1 listed (Coinflow live payouts, Apple $99 a year, Google $25, an image-check service, an unsafe-sites key, Claude API for the help chat and AI review). Spend stays $0 until each is asked.
-- Slice 12: the phone carriers' approval for texts and each store's review set the public launch date, as in V1.
+- Slice 12: each store's review sets the public launch date; the carriers' approval for our notice texts (A2P 10DLC) is started at the beginning of slice 11 so it is not on the launch path (owner, 2026-12-06 21:35 UTC).
 - Slice 10: how money sits as USDC and is cashed out as cash, Bitcoin or Solana, and what that costs (owner, 2026-12-06 20:20 UTC: "no research now").
 - Slice 10a: how Ruken knows a Twitch or Kick stream is of a Ruken game; whether a creator under 18 can be paid; the smallest creator payout; whether the slice moves after public launch.
 - Reviews: V1's were thumbs up or down from members who played at least 15 minutes; V2 keeps the owner's stars (00:12 UTC card). V1's 15-minute rule may answer V2's open "who may write one".
