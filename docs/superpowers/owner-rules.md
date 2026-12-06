@@ -193,3 +193,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 14:54 UTC: Game page done ("proceed"). Next: Join Ruken, 3 passes.
 - 2026-12-06 14:57 UTC: The d-pad or the left stick moves up and down (between things on the page); the gamepad help picture draws clear front bumpers and back triggers. The right stick scrolls.
 - 2026-12-06 15:18 UTC: a 13 to 17 year old joins Ruken exactly like everyone else; the only difference for teens is a parent's permission for the custom feed.
+- 2026-12-06 15:18 UTC (card): Play for a signed-in person who isn't a member yet opens Join Ruken, then goes straight on to the game.
