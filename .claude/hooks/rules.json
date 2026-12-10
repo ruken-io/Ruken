@@ -20,10 +20,10 @@
       "docs/superpowers/flaky/*.md"
     ]
   },
-  "checked": { "mode": "observe" },
-  "liveState": { "mode": "observe" },
-  "flakyCap": { "mode": "observe", "featurePaths": ["src/**"] },
-  "pictures": { "mode": "observe", "paths": ["tests/golden/**"] },
-  "testsPass": { "mode": "observe" },
+  "checked": { "mode": "enforce" },
+  "liveState": { "mode": "enforce" },
+  "flakyCap": { "mode": "enforce", "featurePaths": ["src/**"] },
+  "pictures": { "mode": "enforce", "paths": ["tests/golden/**"] },
+  "testsPass": { "mode": "enforce" },
   "hookError": { "mode": "enforce" }
 }
