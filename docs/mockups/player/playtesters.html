@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtesters</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* The maker's Playtesters page, ported from Ruken V1 (playtesting design, 2026-11-28; owner 00:11 UTC: "do what
+     we did for ruken v1"). Reached by the Playtesters link on the maker's own game. Only while the game is not out yet.
+     #list (asks and players), #empty (nobody yet), #invite (the invite panel), #stop (the Stop question). */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: radial-gradient(ellipse at 50% 0%, var(--felt-raised), var(--felt-deep) 70%); }
+  .top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+  .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+  .wrap { width: min(720px, 100% - 32px); margin: 0 auto; padding-bottom: 40px; display: grid; gap: 18px; }
+  h1 { font: 400 2.6rem/1.05 var(--font-display); }
+  .lede { font: 400 1.15rem/1.45 var(--font-text); color: var(--sage); }
+  .switch { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; min-height: 72px; padding: 0 20px; border-radius: 22px; background: rgb(255 255 255 / .07); font: 600 1.15rem/1.2 var(--font-text); text-align: left; }
+  .chip { min-width: 64px; padding: 10px 14px; border-radius: 14px; text-align: center; font: 600 1rem/1 var(--font-text); background: rgb(124 220 140 / .25); box-shadow: inset 0 0 0 1.5px rgb(150 235 160 / .8); color: #d9ffde; }
+  .note { font: 400 1rem/1.4 var(--font-text); color: var(--sage); margin-top: -8px; }
+  .main { min-height: 68px; border-radius: var(--radius-button); display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--glass-pay); box-shadow: var(--glass-edge); font: 600 1.3rem/1 var(--font-text); text-shadow: var(--glass-ink); }
+  h2 { font: 400 1.6rem/1.1 var(--font-display); margin-top: 6px; }
+  .person { display: grid; grid-template-columns: 48px 1fr auto auto; align-items: center; gap: 12px; min-height: 72px; padding: 10px 14px; border-radius: 20px; background: rgb(255 255 255 / .06); }
+  .person .avatar { width: 48px; height: 48px; }
+  .person b { font: 600 1.1rem/1.2 var(--font-text); display: block; }
+  .person small { font: 400 .95rem/1.2 var(--font-text); color: var(--sage); }
+  .yes { min-height: 52px; padding: 0 16px; border-radius: 16px; background: rgb(124 220 140 / .9); color: var(--felt-deep); font: 600 1.05rem/1 var(--font-text); white-space: nowrap; }
+  .no { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); }
+  .back { justify-self: center; min-height: 48px; font: 600 1.05rem/1 var(--font-text); color: var(--pay-light); }
+  .emptyline { font: 400 1.1rem/1.45 var(--font-text); color: var(--sage); padding: 18px; border-radius: 20px; background: rgb(255 255 255 / .05); text-align: center; }
+  .list-only, .emptyline { display: none; }
+  body:not(.empty) .list-only { display: grid; gap: 10px; }
+  body.empty .emptyline { display: block; }
+  .dim, .panel, .ask { display: none; }
+  body.invite .dim, body.stop .dim { display: block; position: fixed; inset: 0; z-index: 5; background: rgb(0 0 0 / .5); }
+  body.invite .panel { display: flex; } body.stop .ask { display: flex; }
+  .ask { background: linear-gradient(165deg, rgb(255 255 255/.16), rgb(0 79 70/.93) 32%, rgb(17 47 44/.97)); }
+  .panel, .ask { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; flex-direction: column; gap: 14px; padding: 18px 28px 28px; border-radius: 40px 40px 0 0; }
+  .panel h3, .ask h3 { font: 400 1.8rem/1.1 var(--font-display); min-height: 52px; display: flex; align-items: center; padding-right: 60px; }
+  .panel .x { position: absolute; top: 18px; right: 18px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); }
+  .link { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 18px; background: rgb(255 255 255 / .94); color: var(--felt-deep); font: 600 1rem/1.2 var(--font-text); }
+  .link button { min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); color: #fff; font: 600 1rem/1 var(--font-text); }
+  .faces { display: flex; gap: 16px; }
+  .face { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 72px; font: 600 1rem/1.1 var(--font-text); }
+  .face span:first-child { position: relative; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+  .face.on span:first-child { box-shadow: 0 0 0 4px rgb(124 220 140); }
+  .face.on span:first-child::after { content: "✓"; position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgb(124 220 140); color: var(--felt-deep); font: 700 .9rem/1 var(--font-text); }
+  .said { font: 600 1.05rem/1 var(--font-text); color: #c9f7cf; }
+  .newlink { align-self: flex-start; min-height: 44px; font: 600 1rem/1 var(--font-text); color: var(--pay-light); }
+  .ask p { font: 400 1.1rem/1.45 var(--font-text); }
+  .ask .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ask .two button { min-height: 60px; border-radius: var(--radius-button); font: 600 1.2rem/1 var(--font-text); }
+  .stopbtn { background: var(--pip); }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .wrap { width: calc(100% - 24px); gap: 14px; } h1 { font-size: 2rem; }
+    .person { grid-template-columns: 44px 1fr auto; gap: 6px 10px; padding: 10px; } .person .yes { grid-column: 2; grid-row: 2; justify-self: start; } .person .no { grid-column: 3; grid-row: 1; } .person > span:empty:not(.avatar) { display: none; } .person .avatar { width: 44px; height: 44px; }
+    .yes { padding: 0 12px; font-size: .95rem; } .no { width: 46px; height: 46px; }
+    .panel, .ask { padding: 14px 18px 22px; } .panel .x { top: 12px; right: 12px; width: 46px; height: 46px; }
+    .face { min-width: 60px; font-size: .85rem; } .face span:first-child { width: 54px; height: 54px; }
+  }
+  @media (orientation: landscape) {
+    .panel, .ask { left: 50%; top: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); width: min(560px, 100% - 32px); border-radius: 34px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .wrap { width: min(760px, 100% - 24px); gap: 10px; } h1 { font-size: 1.8rem; }
+    .switch, .main { min-height: 56px; } .person { min-height: 60px; }
+    .panel, .ask { padding: 12px 20px; gap: 8px; } .panel h3, .ask h3 { font-size: 1.4rem; min-height: 46px; } .panel .x { top: 10px; right: 10px; width: 44px; height: 44px; }
+    .face span:first-child { width: 48px; height: 48px; }
+  }
+</style>
+</head>
+<body class="list">
+<main class="screen solidpage" data-state="ready">
+  <header class="top"><button class="round glass" aria-label="Back to Moss Runner"><i data-icon="back"></i></button></header>
+  <div class="wrap">
+    <h1>Playtesters</h1>
+    <p class="lede">Moss Runner. Playtesters play free until it comes out on 30 January.</p>
+    <button class="switch">Let players ask to playtest<span class="chip">On</span></button>
+    <p class="note">Players see a Playtest badge on Moss Runner and can ask.</p>
+    <button class="main solid"><i data-icon="plus"></i>Invite playtesters</button>
+    <p class="emptyline">Nobody is playtesting yet. Invite a friend, or turn on asking so players can ask.</p>
+    <section class="list-only">
+      <h2>Asking</h2>
+      <div class="person"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span><span><b>Sam wants to playtest</b><small>10 minutes ago</small></span><button class="yes">Let Sam play</button><button class="no" aria-label="Say no to Sam"><i data-icon="close"></i></button></div>
+      <div class="person"><span class="avatar" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Jo wants to playtest</b><small>Yesterday</small></span><button class="yes">Let Jo play</button><button class="no" aria-label="Say no to Jo"><i data-icon="close"></i></button></div>
+    </section>
+    <section class="list-only">
+      <h2>Playing</h2>
+      <div class="person"><span class="avatar" style="background:linear-gradient(135deg,#ff9fb3,#ff6b8b)"></span><span><b>Ava</b><small>Since Nov 26</small></span><span></span><button class="no" aria-label="Stop Ava playtesting"><i data-icon="close"></i></button></div>
+      <div class="person"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Mia</b><small>Invited Nov 27</small></span><span></span><button class="no" aria-label="Stop Mia playtesting"><i data-icon="close"></i></button></div>
+    </section>
+    <button class="back">Back to Moss Runner</button>
+  </div>
+  <div class="dim"></div>
+  <section class="panel" role="dialog" aria-label="Invite playtesters">
+    <button class="x" aria-label="Close"><i data-icon="close"></i></button>
+    <h3>Invite playtesters</h3>
+    <div class="link"><span>ruken.app/p/k3Fz…</span><button>Copy invite link</button></div>
+    <button class="newlink">Make a new link</button>
+    <div class="faces">
+      <span class="face on"><span style="background:linear-gradient(135deg,#ff9fb3,#ff6b8b)"></span>Ava</span>
+      <span class="face on"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</span>
+      <span class="face"><span style="background:linear-gradient(135deg,#c08a5b,#6b4423)"></span>Noah</span>
+    </div>
+    <span class="said">Invited Mia.</span>
+  </section>
+  <section class="ask" role="dialog" aria-label="Stop Ava playtesting?">
+    <h3>Stop Ava playtesting?</h3>
+    <p>They won't be told.</p>
+    <div class="two"><button class="stopbtn">Stop</button><button class="glass">Keep</button></div>
+  </section>
+</main>
+<script>const v = () => { document.body.className = (location.hash || '#list').slice(1); }; v(); addEventListener('hashchange', v);</script>
+<script src="shared.js"></script>
+</body>
+</html>
