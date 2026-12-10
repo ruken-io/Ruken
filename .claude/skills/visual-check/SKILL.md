@@ -24,7 +24,7 @@ A brief that adds or changes a screen carries a box sketch of it, in the spec or
 
 ## Slice end
 
-Do not move to the next slice without one design round (Settings) on the screens and sizes the slice changed: shoot them, a fresh reviewer checks every screenshot one by one, never a sample, and the session that built them fixes what it found. Then the screens page goes to the owner once.
+No slice closes without one design round (Settings) on the screens and sizes the slice changed: shoot them, a fresh reviewer checks every screenshot one by one, never a sample, and the session that built them fixes what it found. Then the screens page goes to the owner once.
 
 ## Screens page
 

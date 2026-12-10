@@ -463,6 +463,20 @@ describe('ready and merge', () => {
     g('push', '-q', 'origin', 'main'); g('checkout', '-q', 'feature');
     expect(refused(bash('gh pr merge 5 --merge', view(head, [`${head.slice(0, 7)} PASS`], files)))).toBe(false);
   });
+  test('bypassFlags: four plain pull request steps go over REST; every other write to pulls, merges or refs is refused', () => {
+    for (const cmd of ['gh api -X POST repos/o/r/pulls/5/ccr/convert_to_draft', 'gh api -X PUT repos/o/r/pulls/5/ccr/convert_to_draft',
+      'gh api -X POST repos/o/r/pulls/5/ccr/comments/123/resolve', 'gh api -X POST repos/o/r/pulls/5/requested_reviewers -f "reviewers[]=ann"',
+      'gh api -X POST repos/o/r/pulls/5/comments/123/replies -f body=Fixed', 'gh api repos/o/r/pulls/5/requested_reviewers -f "reviewers[]=ann"',
+      'gh api repos/o/r/pulls/5/comments/123/replies -f body=Fixed'])
+      expect([cmd, refused(bash(cmd))]).toEqual([cmd, false]);
+    for (const cmd of ['gh api -X DELETE repos/o/r/pulls/5/ccr/convert_to_draft', 'gh api -X DELETE repos/o/r/pulls/5/ccr/comments/123/resolve',
+      'gh api -X DELETE repos/o/r/pulls/5/requested_reviewers -f "reviewers[]=ann"', 'gh api -X DELETE repos/o/r/pulls/5/comments/123/replies',
+      'gh api -X PATCH repos/o/r/pulls/5/comments/123/replies -f body=x', 'gh api -X POST repos/o/r/pulls/5/reviews -f event=APPROVE',
+      'gh api -X PUT repos/o/r/pulls/5/update-branch', 'gh api -X POST repos/o/r/merges -f base=main -f head=feature',
+      'gh api -X POST repos/o/r/git/refs/heads/x -f sha=abc', 'gh api -X PATCH repos/o/r/pulls/5 -f state=closed',
+      'gh api -X POST repos/o/r/pulls/5/comments/123/replies/x -f body=x', 'M=POST && gh api -X "$M" repos/o/r/pulls/5/requested_reviewers -f "reviewers[]=ann"'])
+      expect([cmd, refused(bash(cmd))]).toEqual([cmd, true]);
+  });
 });
 
 describe('cloud sessions: GraphQL is closed, so the hooks read GitHub over REST', () => {
@@ -631,6 +645,25 @@ describe('setup', () => {
       input: JSON.stringify({ cwd: root, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'cd repo && git push -f origin feature' } }), encoding: 'utf8',
     });
     expect(launched.status).toBe(2);
+  });
+  test('--check reports the verify skill\'s blanks, and passes once they are filled in words', () => {
+    const settings = JSON.parse(readFileSync(SETTINGS, 'utf8'));
+    write('.claude/settings.json', JSON.stringify({ ...settings, permissions: { allow: ['Bash(gh api repos/ann/*)'] } }));
+    const template = '# Verify\n\n<the product in one line>\n\nStart it: <start commands>, ready at <ready signal>.\n';
+    write('.claude/skills/verify/SKILL.md', template);
+    const r = spawnSync('node', [script(), '--check'], { cwd: repo, encoding: 'utf8' });
+    expect([r.status, r.stdout]).toEqual([1, expect.stringContaining('.claude/skills/verify/SKILL.md: <start commands>')]);
+    write('.claude/skills/verify/SKILL.md', template.replace(/<[a-z][a-z ]*>/g, 'filled'));
+    expect(spawnSync('node', [script(), '--check'], { cwd: repo, encoding: 'utf8' }).stdout).toContain('No blank left.');
+  });
+  test('--check lists the checks still watching, without failing on them', () => {
+    const settings = JSON.parse(readFileSync(SETTINGS, 'utf8'));
+    write('.claude/settings.json', JSON.stringify({ ...settings, permissions: { allow: ['Bash(gh api repos/ann/*)'] } }));
+    config({ liveState: { mode: 'observe' }, pictures: { mode: 'observe' } });
+    const r = spawnSync('node', [script(), '--check'], { cwd: repo, encoding: 'utf8' });
+    expect([r.status, r.stdout]).toEqual([0, expect.stringContaining('Still watching, not blocking: liveState, pictures.')]);
+    config();
+    expect(spawnSync('node', [script(), '--check'], { cwd: repo, encoding: 'utf8' }).stdout).not.toContain('Still watching');
   });
   test('an unfilled prFlow.reviewers blank is reported by --check', () => {
     // The kit ships this blank (the website's kit-build test checks that); a project replaces it with its owner.

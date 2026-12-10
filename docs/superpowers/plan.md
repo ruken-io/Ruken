@@ -166,7 +166,7 @@ After public launch, and what is not yet placed: section 6.
 
 ## 2. Queue
 
-The work list, in roadmap order. The coordinator reads it on every wake and starts the next item whose wait is met whenever a writer place is free. One line per item: what it is, its lane, what it waits on, and where it stands (waiting, building, in review, merged). When a pull request merges, its line is marked merged here and the roadmap steps it finished are ticked in section 1. No slice starts before the mockups of its topics are approved (section 3).
+The work list, in roadmap order. The coordinator reads it on every wake and starts the next item whose wait is met whenever a writer place is free. One line per item: what it is, its lane, what it waits on, and where it stands (waiting, building, in review, merged). A slice's rows end with its slice-end row (Slice end in `staged-path`), written with the slice's first row, so the slice end starts from the queue like any item. When a pull request merges, its line is marked merged here and the roadmap steps it finished are ticked in section 1. No slice starts before the mockups of its topics are approved (section 3).
 
 | Item | Lane | Waits on | Status |
 |---|---|---|---|
