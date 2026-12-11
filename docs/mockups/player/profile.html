@@ -783,7 +783,6 @@
   #feedp .rtop .big.fd1 { display: none; } body.fresh #feedp .rtop .big.fd1 { display: grid !important; } body.fresh #feedp .rbot { display: none !important; }
   body.lnone #feedp :is(.rbot, .lede.fd0) { display: none !important; }
   body.teen:not(.pyes) #feedp .tgt .sw { opacity: .5; }
-  #feedp .askpa { min-height: 56px; border-radius: 28px; }
   .chips2 button { width: 44px !important; height: 44px !important; margin: -5px -6px -5px 0; } .chips2 span { min-height: 52px; padding: 0 4px 0 16px !important; }
   @media (max-height: 500px) and (orientation: landscape) { #feedp .rmid { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 20px; align-content: start; } #feedp .rmid > :is(.lede, .lempty, .tgl, .askpa) { grid-column: 1 / -1; } #feedp .rmid > h3:nth-of-type(1) { grid-column: 1; grid-row: 2; } #feedp .rmid > .chips2:nth-of-type(1) { grid-column: 1; grid-row: 3; } #feedp .rmid > h3:nth-of-type(2) { grid-column: 2; grid-row: 2; } #feedp .rmid > .chips2:nth-of-type(2) { grid-column: 2; grid-row: 3; } .chips2 span { min-height: 44px; } }
   /* Edit your page. */
@@ -815,7 +814,7 @@
   body.songhear .sr.hear .pv { background: var(--felt-raised) !important; }
   
   .sr .pkw { width: 28px !important; } .sr.on .pkw .icon { margin-right: 0 !important; }
-  @media (min-width: 1000px) { body.keys .padkeys { width: min(640px, 100% - 24px); left: 50%; transform: translateX(-50%); } }
+  @media (min-width: 1000px) { body.keys .padkeys { width: min(760px, 100% - 24px); left: 50%; transform: translateX(-50%); } }
   /* Your lists. */
   .lnb { display: none !important; } body.lnone .rpanel .lnb { display: inline-flex !important; align-items: center; justify-content: center; }
   .gl small + small { display: block; } .gl > a > span:not(.th) { display: grid; gap: 2px; min-width: 0; }
@@ -905,7 +904,6 @@
   #codep .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   /* Computer: card buttons the size the game page uses. */
   @media (min-width: 1200px) and (min-height: 700px) { .rpanel .rbot .go { min-height: 68px; font-size: 1.35rem; } .rpanel .two button, .rpanel .alt2 { min-height: 60px; font-size: 1.15rem; border-radius: 30px; } }
-  @media (min-width: 601px) and (orientation: portrait) { .rpanel .rbot { padding-bottom: 24px; } }
   /* Picked: pale blue words and a tick at the end, no ring (Make it yours on the game page). */
   .two2 .on, .fr.on, .three .on { box-shadow: none !important; outline: none !important; color: var(--pay-light); }
   .three button .icon:last-child { display: none; } .three .on .icon:last-child { display: inline; width: 18px; height: 18px; }
@@ -1217,7 +1215,7 @@
   /* Report. */
   #report .also .sw { background: var(--pay); } body.nohide #report .also .sw { background: #56645f; } body.nohide #report .also .sw::after { left: 4px; right: auto; }
   #reported .hid { display: inline; } body.nohide #reported .hid { display: none; }
-  body.rnone #report .why .on { background: var(--felt-raised) !important; color: inherit !important; box-shadow: none !important; } body.rnone #report .go .g0 { display: none !important; } body.rnone #report .go .g2 { display: inline !important; } body.rnone #report .go { opacity: .6; pointer-events: none; }
+  body:is(.rnone, .rother) #report .why .k { background: var(--felt-raised) !important; color: inherit !important; box-shadow: none !important; } body.rnone #report .go .g0 { display: none !important; } body.rnone #report .go .g2 { display: inline !important; } body.rnone #report .go { opacity: .6; pointer-events: none; }
   body.team #report .rlink, body.player #report .rlink { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { #report :is(.what) { display: none; } }
   /* Sideways phone: cards fill the screen, so the page's top row and menu bar stay hidden behind. */
@@ -1255,10 +1253,7 @@
   /* Cards: the same space under the bottom row as above the top row on an upright tablet; an empty bottom row takes no room. */
   .rpanel .rbot.zero { display: none !important; }
   /* A card title that would wrap shows the language button as the globe alone; a phone title that still wraps goes a step smaller. */
-  .rpanel .rtop.gl .lnc { padding: 0 !important; width: 44px; } .rpanel .rtop.gl .lnc span { display: none !important; }
-  .rpanel .rtop.sm h2 { font-size: 1.3rem !important; line-height: 1.15; }
   /* Busy: the whole top row waits together, the language button too. */
-  body.busy .rpanel .rtop :is(.x, .lnc) { opacity: .5; pointer-events: none; }
   /* Toasts: one note look (felt with a raised edge), words left and the button at the right end. */
   .gtoast > span { width: 100%; justify-content: space-between; } .gtoast > span > button { margin-left: auto; }
   .gtoast.incard { background: var(--felt) !important; box-shadow: inset 0 0 0 2px var(--felt-raised) !important; }
@@ -1274,7 +1269,6 @@
   .feat { box-shadow: none !important; }
   /* Gamepad rings on the page are drawn inside the button, clear of what is next to it. */
   body.pad:not(.cardon) .page .pf { outline-offset: -5px !important; }
-  body.pad .rpanel .pf { outline-offset: -3px !important; }
   /* Sideways phone: Follow and Contact side by side; the tabs and what they hold use the whole width under the person. */
   @media (max-height: 500px) and (orientation: landscape) {
     .acts { grid-template-columns: 1fr 1fr !important; }
@@ -1330,7 +1324,7 @@
   /* Report: the Hide row reads from the left; a pick keeps its line breaks; one picked look on every card. */
   #report .also { text-align: left; width: 100%; } #report .also > span { flex: 1; }
   .rpanel .why button { text-wrap: wrap !important; } .rpanel .why button:not(.on)::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; }
-  body .rpanel :is(.why button.on, .two2 .on, .fr.on, .three .on) , body.rother #report .why .oth { box-shadow: inset 0 0 0 2px var(--pay-light) !important; color: var(--chalk) !important; }
+  body .rpanel :is(.why button.on, .two2 .on, .fr.on, .three .on) , body.rother #report .why .oth { box-shadow: none !important; outline: none !important; color: var(--pay-light) !important; }
   body.busy .rpanel .rmid .why { opacity: 1 !important; } body.busy .rpanel .rmid .why button:not(.on) { opacity: .6; }
   @media (max-width: 600px) and (orientation: portrait) { #report .lede.q { display: none; } #report .why { gap: 6px; } #report .why button { min-height: 48px; gap: 6px; padding-inline: 16px 14px; } }
   /* A scrolling card's fade ends fully hidden, so no ghost letters. */
@@ -1346,7 +1340,7 @@
   /* Tick card: Done clear of the last row on phones. */
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #vinfop .rbot { margin-top: 12px; } }
   /* Followers: a short list makes a short card; Clear is our own 44px round button; Done shows once. */
-  body:is(.fq, .fnomatch, .lfail) #folp { height: auto !important; min-height: 0 !important; }
+  body.lfail #folp { height: auto !important; min-height: 0 !important; }
   .rpanel .clr { width: 44px !important; height: 44px !important; border-radius: 50% !important; corner-shape: round !important; background: var(--felt-raised) !important; color: #fff !important; place-items: center; }
   .rpanel .clr .icon { color: #fff !important; } #folp .fqx { padding-right: 6px !important; }
   body.fnomatch #folp .fqx .clr { display: grid; } body.lfail #folp .fqx { display: none !important; }
@@ -1368,7 +1362,6 @@
   body.keys .rpanel .rmid { mask-image: none !important; }
   /* Typing with a gamepad on a phone on its side: a compact keyboard, so the box and a result show above it. */
   @media (max-height: 500px) and (orientation: landscape) {
-    body.keys .padkeys .pk-hints { display: none; } body.keys .padkeys button { min-height: 26px !important; }
     body.keys:is(.fol, .folg, .songpick, .slang) .rpanel .rtop { display: none !important; }
     body.keys:is(.fol, .folg) #folp .folhead { grid-template-columns: 1fr; }
   }
@@ -1419,7 +1412,7 @@ body.busy.editp #editp .rmid :is(.fl, .fld, .chips2) { opacity: 1 !important; }
 @media (min-width: 700px) and (max-width: 1099px) and (min-height: 900px) { body :is(#editp, #addworkp, #picp, #addlinkp) { top: calc(50% + 32px) !important; max-height: calc(100vh - 100px) !important; } }
 #morecolp .pal.pr { box-shadow: inset 0 0 0 2px var(--pay-light); } #morecolp .pal.pr .ptk { display: inline-flex; color: var(--pay-light); }
 body.colive #morecolp .pal.pr { box-shadow: none; } body.colive #morecolp .pal.pr .ptk { display: none; }
-#leaveq .two button { font-size: 1.1rem !important; }
+
 #picp .pick2 { display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; } #picp .pick2 .icon { margin: 0 !important; vertical-align: 0 !important; }
 #picp .rbot > * { min-height: 64px !important; }
 /* Layout card */
@@ -1457,7 +1450,7 @@ body.lfail #nump .lockline { display: flex !important; }
 body.songhear .sr.hear .pv { box-shadow: inset 0 0 0 3px var(--pay-light); }
 #songp .rmid > .sfld { position: sticky; top: 0; z-index: 2; } #songp .shf { scroll-margin-bottom: 28px; padding-bottom: 16px; }
 @media (min-width: 700px) and (min-height: 700px) { #songp .rmid { min-height: 400px; } }
-@media (max-width: 400px) { #partph { font-size: 1.45rem; white-space: nowrap; } }
+
 #songp .sload i { background: none !important; border-radius: 0 !important; border-top: 1px solid rgb(255 255 255 / .1); opacity: 1 !important; height: 64px !important; }
 #songp .sload i::before { content: ""; width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--felt-raised); }
 #songp .sload i b { display: block; height: 14px; width: 45%; border-radius: 7px; background: var(--felt-raised); box-shadow: 0 22px 0 -2px var(--felt-raised); margin-top: -18px; }
@@ -1541,7 +1534,7 @@ body.sname:not(.nmtype) #namep .nmf .caret { display: none !important; }
   #devp .dev button { min-height: 40px !important; }
   .langs { max-height: none !important; overflow: visible !important; }
 }
-@media (max-width: 600px) and (orientation: portrait) { body.taken #namep .fine.nd0 { display: none; } #devp .rtop h2 { font-size: 1.3rem !important; } .langs { max-height: none !important; overflow: visible !important; } }
+@media (max-width: 600px) and (orientation: portrait) { body.taken #namep .fine.nd0 { display: none; } .langs { max-height: none !important; overflow: visible !important; } }
 @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.kept #setp .rbot .gtoast { min-height: 44px !important; padding: 6px 14px !important; } }
 .gone { background: var(--felt-raised) !important; }
 body.toomany #phonep .rbot .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; }
@@ -1549,18 +1542,18 @@ body.toomany #phonep .rbot .go { background: #0b4a72 !important; color: rgb(255 
 body.wrongpw #passp .pw1, body.shortpw #passp .pw2 { box-shadow: inset 0 0 0 3px #ffb4a8 !important; } body.shortpw #passp .pw1 { box-shadow: none !important; }
 body.keys.spass #passp .pw1f { display: none !important; }
 body.scode:not(.cfull, .cwrong, .cold, .busy, .cmany, .resent) #codep .b5 { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
-@media (min-width: 1000px) { body.keys .rpanel { width: 640px !important; max-width: calc(100vw - 24px) !important; } }
+
 @media (min-width: 601px) and (max-width: 1099px) and (max-height: 500px) { .d-tb { display: none !important; } .dev .d-ph:not(.d-tb), .t-dev .d-ph:not(.d-tb) { display: inline !important; } .dev span.d-tb, .dev b > span.d-tb, .dev small > span.d-tb { display: none !important; } }
 @media (min-width: 400px) { .langs { -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent); mask-image: linear-gradient(#000 calc(100% - 32px), transparent); } }
 .langs button + button { border-top: 0 !important; background-image: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)); background-size: 100% 1px; background-position: top; background-repeat: no-repeat; }
 body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !important; }
 @media (min-width: 1100px), (max-height: 500px) and (orientation: landscape) { #langp .langs button:nth-child(2) { background-image: none !important; } }
 .gtoast > span:not(:has(button)) { justify-content: flex-start !important; gap: 10px; }
-@media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop.sm { gap: 6px !important; } .rpanel .rtop.sm h2 { font-size: 1.2rem !important; } }
+
 /* Settings cards, part 2 */
 .d3 .i1, .t-dev2 .i1 { display: none; }
 @media (min-width: 601px) and (max-width: 1099px) and (min-height: 501px) { .d3 .i1, .t-dev2 .i1 { display: inline; } .d3 .i0, .t-dev2 .i0 { display: none; } }
-body.busy.sdev #devp .dev button, body.busy .rpanel .rtop .lnc { opacity: .45; pointer-events: none; }
+body.busy.sdev #devp .dev button { opacity: .6; pointer-events: none; }
 @media (max-height: 500px) and (orientation: landscape) { #devp .dev { padding-block: 6px !important; } }
 #devp .dload i { height: 64px !important; } #devp .dload i:last-child { border-bottom: 0 !important; }
 #devp .dload i b { width: 28px !important; height: 28px !important; border-radius: 8px !important; flex: none; }
@@ -1576,7 +1569,7 @@ body.blank #phonep .rbot .go { opacity: .5; pointer-events: none; }
 #ccp .ccl .icon { margin-left: 10px !important; visibility: hidden; display: block !important; width: 24px; } #ccp .ccl .on .icon { visibility: visible; } #ccp .ccl small { margin-left: auto !important; }
 #langp .lg-en .spin { margin-left: auto !important; }
 @media (min-width: 601px) and (max-width: 1099px) and (min-height: 900px) { #langp .langs { max-height: calc(56px * 9.5) !important; } }
-#delp .rbot > :is(.go, .alt2) { min-height: 60px !important; font-size: 1.1rem !important; }
+
 @media (max-height: 500px) and (orientation: landscape) {
   body.locked #passp .pwl { grid-column: 1 / -1; } body.pwnew #passp .rmid > .pw2f { grid-column: 1 / -1; }
   body.nosave #langp .langs { max-height: calc(56px * 2.5) !important; overflow-y: auto !important; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
@@ -1593,6 +1586,27 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
 @media (min-width: 601px) { .rpanel .rbot > :is(.go, .alt2) { min-height: 64px; } }
 .play .la-es { display: none !important; } body.les .play .la-es { display: inline !important; } body.les .play .la-en { display: none !important; }
   /* ==== end Fable visual rerun fixes ==== */
+
+  /* ==== Fable consistency rerun fixes (12-11): the approved game page is the pattern ==== */
+  /* Every card: the page behind dims as much as on the game page. */
+  .rdim { background: rgb(0 0 0 / .65) !important; }
+  /* Top row: the language button is the globe alone, the twin of Close (44px on phones, 52px from tablets up). */
+  .rpanel .rtop .lnc { width: 44px; height: 44px; min-height: 0 !important; padding: 0 !important; justify-content: center; border-radius: 50% !important; corner-shape: squircle; color: var(--chalk) !important; }
+  .rpanel .rtop .lnc span { display: none !important; } .rpanel .rtop .lnc .icon { width: 24px !important; height: 24px !important; color: inherit; }
+  @media (min-width: 601px) and (min-height: 501px) { .rpanel .rtop .lnc { width: 52px; height: 52px; } }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop :is(.x, .big) { width: 44px !important; height: 44px !important; } }
+  @media (min-width: 1100px) and (min-height: 600px) { .rpanel .rtop h2 { font-size: 2rem !important; } }
+  /* The line under a card's title: near-white, the game page's size. Small print stays sage. */
+  .rpanel .lede:not(.q) { color: #e9f2ee; font-size: 1rem; }
+  @media (min-width: 601px) and (min-height: 501px) { .rpanel .lede:not(.q) { font-size: 1.1rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .lede:not(.q) { font-size: .95rem; } }
+  /* Bottom buttons: main and second one height and one word size (64px; 54px on a phone on its side; 68px on a computer). */
+  .rpanel .rbot :is(.go, .alt2), .rpanel .rbot :is(.two, .pab) > button { min-height: 64px !important; border-radius: 30px !important; font-size: 1.25rem !important; }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot :is(.go, .alt2), .rpanel .rbot :is(.two, .pab) > button { min-height: 54px !important; } }
+  @media (min-width: 1100px) and (min-height: 600px) { .rpanel .rbot :is(.go, .alt2), .rpanel .rbot :is(.two, .pab) > button { min-height: 68px !important; } .rpanel .rbot .go { font-size: 1.3rem !important; } .rpanel .rbot :is(.alt2, .two > button, .pab > button) { font-size: 1.35rem !important; } }
+  /* Gamepad ring: outside the button with a gap, on cards as on the page and the game page. */
+  body.pad .rpanel .pf { outline-offset: 2px !important; }
+  body.pad .rpanel .rmid { padding: 5px; margin: -5px; }
 </style>
 </head>
 <body class="maker lbig">
@@ -2212,10 +2226,10 @@ const v = () => {
     requestAnimationFrame(() => document.querySelectorAll('.rpanel .rmid').forEach(r => r.classList.toggle('scrolls', r.scrollHeight > r.clientHeight + 2 && r.scrollTop + r.clientHeight < r.scrollHeight - 2)));
   });
 };
-/* A title that wraps: the language button shows the globe alone; on a phone a title that still wraps goes a step smaller. */
-function fitTitles() { document.querySelectorAll('.rpanel .rtop').forEach(t => { t.classList.remove('gl', 'sm'); const h = t.querySelector('h2'); if (!h || !h.offsetParent) return;
+/* A title that wraps marks its row (wrap2); the title keeps its size and wraps, as on the game page. */
+function fitTitles() { document.querySelectorAll('.rpanel .rtop').forEach(t => { t.classList.remove('wrap2'); const h = t.querySelector('h2'); if (!h || !h.offsetParent) return;
   const lines = () => h.offsetHeight / ((parseFloat(getComputedStyle(h).lineHeight) || parseFloat(getComputedStyle(h).fontSize) * 1.2));
-  if (lines() > 1.4 && t.querySelector('.lnc')) t.classList.add('gl'); if (lines() > 1.4 && innerWidth <= 600) t.classList.add('sm'); }); }
+  if (lines() > 1.4) t.classList.add('wrap2'); }); }
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 4), { passive: true });
 v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeout(v, 0));
 /* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
@@ -2226,7 +2240,7 @@ document.querySelectorAll('.rpanel .rbot').forEach(host => {
 });
 document.querySelectorAll('.rpanel .rmid').forEach(r => r.addEventListener('scroll', () => { r.classList.toggle('scrolls', r.scrollHeight > r.clientHeight + 2 && r.scrollTop + r.clientHeight < r.scrollHeight - 2); r.classList.toggle('scrolled', r.scrollTop > 2); }));
 /* Language button on every card's top row, like the game page (not on the Language card itself). */
-document.querySelectorAll('.rpanel:not(#langp):not(#padhelp) .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x || x.getAttribute('aria-label') !== 'Close') return;
+document.querySelectorAll('.rpanel:not(#langp) .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x || x.getAttribute('aria-label') !== 'Close') return;
   const l = document.createElement('button'); l.className = 'lnc'; l.setAttribute('aria-label', 'Language'); l.innerHTML = '<i data-icon="globe"></i><span class="la-en">English</span><span class="la-es">Español</span>'; l.onclick = () => go('slang'); t.insertBefore(l, x); });
 /* People rows: each Follow / Following flips only its own row, and the toast names that person. */
 document.querySelectorAll('#folp .pp > button, .tpeople-list .pp > button').forEach(btn => { const row = btn.closest('.pp'), id = [...row.classList].find(k => /^pp-/.test(k)).slice(3);
