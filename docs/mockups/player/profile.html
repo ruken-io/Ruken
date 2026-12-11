@@ -2361,6 +2361,8 @@ body.wview .screen { height: 100vh; overflow: hidden; }
   /* Joined in the phone apps (owner 2026-12-11 21:36 UTC): the store charges, so cancelling and money back happen in its settings. */
   .m-app { display: none !important; }
   body.mpaid.inapp:not(.cancelled):not(.refunded) .m-app { display: grid !important; } body.mpaid.inapp:not(.cancelled):not(.refunded) .m-paid.mweb { display: none !important; }
+  /* Cookies in Settings follow the owner's rule (card 2026-12-11 22:55 UTC): sign-in always stays, two switches. #...scook.ckoff = one turned off. #cookq goes. */
+  .ck1 { display: none; } body.ckoff .ck0 { display: none; } body.ckoff .ck1 { display: block; }
 </style>
 </head>
 <body class="maker lbig">
@@ -2556,7 +2558,7 @@ body.wview .screen { height: 100vh; overflow: hidden; }
       <button class="rw" onclick="go('spass')"><b>Password</b><i data-icon="next"></i></button>
       <button class="rw" onclick="go('sdev')"><b>Where you're signed in</b><span class="val">3 places</span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('slang')"><b>Language</b><span class="val"><span class="la-en">English</span><span class="la-es">Español</span></span><i data-icon="next"></i></button>
-      <button class="rw" onclick="go('scook')"><b>Cookies</b><span class="val">On</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('scook')"><b>Cookies</b><span class="val">1 of 2 on</span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('smem')"><b>Membership</b><span class="val">Free in the beta</span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('snote')"><b>Texts we send</b><span class="val">3 on</span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('sfriends')"><b>What friends see</b><i data-icon="next"></i></button>
@@ -2648,15 +2650,11 @@ body.wview .screen { height: 100vh; overflow: hidden; }
 <section id="cookp" class="rpanel" role="dialog" aria-labelledby="cookph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="cookph">Cookies</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <p class="lede">We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you.</p>
-    <button class="tgl pf" onclick="go('scook.cookq')"><span>Cookies are on<small>Off signs you out. You can still watch clips, but you can't play.</small></span><i class="sw"></i></button>
+    <p class="lede">A few always stay, so you can sign in and play. These two are up to you.</p>
+    <button class="tgl pf" onclick="go('scook.ckoff')"><span>Finds what breaks<small>Tells us when a screen fails.</small></span><i class="sw ck0"></i><i class="sw off ck1"></i></button>
+    <button class="tgl"><span>Shows what people like<small>Which screens people use, never who you are.</small></span><i class="sw off"></i></button>
     <p class="fine">No ads. We never sell your data.</p></div>
   <footer class="rbot"><button class="linkish" onclick="location.href='site.html#cookiep'">Read the whole Cookies page</button></footer>
-</section>
-<section id="cookq" class="rpanel" role="dialog" aria-labelledby="cookqh">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go('scook')"><i data-icon="back"></i></button><h2 id="cookqh">Turn cookies off?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><p class="lede">This signs you out. You can still watch clips, but you can't play. Sign in again any time to turn them back on.</p></div>
-  <footer class="rbot"><button class="go" onclick="location.href='feed-a-reels.html'">Turn them off</button><button class="alt2 pf" onclick="go('scook')">Keep them on</button></footer>
 </section>
 <section id="delp" class="rpanel" role="dialog" aria-labelledby="delph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="delph">Delete your account?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
