@@ -1373,6 +1373,32 @@
     body.keys:is(.fol, .folg) #folp .folhead { grid-template-columns: 1fr; }
   }
   body.keys.slang #langp .rbot .go { display: none !important; }
+  /* Work viewer: one picture at a time in a centred column, its bar and caption right under it, the arrows beside the caption. */
+  body.wview .wviewer { --ww: min(100vw - 24px, (100vh - 290px) * 16 / 9); display: grid !important; grid-template-columns: 52px minmax(0, calc(var(--ww) - 128px)) 52px; justify-content: center; align-content: center; align-items: center; gap: 12px; padding: 84px 12px 20px; background: #0b2421 !important; }
+  body.wview .wviewer > .clip { position: relative !important; inset: auto !important; left: auto !important; top: auto !important; transform: none !important; grid-column: 1 / -1; width: 100% !important; display: none !important; }
+  body.wview:not(.w2, .w4, .wvid, .wfail) .wviewer > .clip.wp1, body.w2:not(.wvid, .wfail) .wviewer > .clip.wp2, body.w4:not(.wvid, .wfail) .wviewer > .clip.wp4, body.wvid:not(.wfail) .wviewer > .clip.wv1 { display: block !important; }
+  body.wload .wviewer > .clip { opacity: 1 !important; background: var(--felt-raised); } body.wload .wviewer > .clip > * { visibility: hidden; }
+  body.wfail .wviewer::before { content: ""; grid-column: 1 / -1; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--felt-raised); }
+  .wvload .spin { width: 40px; height: 40px; }
+  .wviewer .wvbar { grid-column: 1 / -1; grid-row: 2; } .wviewer .wvcap { grid-column: 2; grid-row: 3; } body.wview .wviewer > .clip, body.wfail .wviewer::before { grid-row: 1; } body.wview:not(.wvid) .wviewer { row-gap: 12px; grid-template-rows: auto 0 auto; }
+  .wviewer :is(.wvbar, .wvcap, .wvp, .wvq) { position: relative !important; inset: auto !important; transform: none !important; width: auto !important; }
+  .wviewer .wvp { grid-column: 1; grid-row: 3; } .wviewer .wvq { grid-column: 3; grid-row: 3; } body.wvid .wviewer .wvcap { grid-column: 1 / -1; }
+  .wvbar .wvb { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .14); flex: none; color: #fff; }
+  .wvn { top: 26px !important; } body.wvid .wviewer .wvn { display: none !important; }
+  body.wview:not(.w2, .w4) .wvp, body.w4 .wvq { visibility: hidden; display: grid !important; }
+  body.wfail:not(.w4) .wviewer .wvq, body.wload:not(.w4) .wviewer .wvq { display: grid !important; visibility: visible; }
+  body.wfail .wviewer .wvfail { inset: 0 0 auto 0 !important; top: 50% !important; transform: translateY(-70%); }
+  @media (min-width: 1100px) { body.wview .wviewer .wvcap { width: auto !important; } }
+  /* A phone on its side: the caption joins the top row, so the picture can use the height. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.wview .wviewer { --ww: min(100vw - 152px, (100vh - 92px) * 16 / 9); grid-template-columns: 52px minmax(0, var(--ww)) 52px; padding: 76px 12px 12px; }
+    body.wvid .wviewer { --ww: min(100vw - 152px, (100vh - 148px) * 16 / 9); }
+    body.wview .wviewer > .clip, body.wfail .wviewer::before, .wviewer .wvbar { grid-column: 2; grid-row: 1; } .wviewer .wvbar { grid-row: 2; }
+    .wviewer .wvp, .wviewer .wvq { grid-row: 1; }
+    .wviewer .wvcap { position: absolute !important; top: 14px !important; left: 120px !important; right: 140px !important; padding: 8px 14px; } .wviewer .wvcap small { display: none; }
+  }
+  /* Work tab: names of two lines keep the small line on one baseline across a row. */
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .wk b { min-height: 2.4em; } }
   /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
