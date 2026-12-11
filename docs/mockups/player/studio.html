@@ -699,8 +699,8 @@
   .glist2 { display: grid; gap: 18px; }
   .gwrap { display: grid; gap: 4px; } .tdraft { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; } .tdraft .icon { width: 18px; height: 18px; }
   .switcher { min-width: 0; white-space: nowrap; } .switcher .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  body:is(.thrown, .saved, .joined, .left, .okd, .sentbk) #s-games .toast { display: flex; }
-  body:is(.okd, .sentbk) #s-games .askrow { display: none !important; }
+  body:is(.thrown, .saved, .joined, .gone, .oksent, .sentbk) #s-games .toast { display: flex; }
+  body:is(.oksent, .sentbk) #s-games .askrow { display: none !important; }
   body:is(.editor, .viewer, .solo) .askrow, body:is(.editor, .viewer, .solo) .studio .vb { display: none !important; }
   body.pad.editor .head .main, body.pad.viewer .head .main { outline: none !important; }
   @media (max-width: 600px) and (orientation: portrait) { .switcher .avatar { flex: none; } #s-games .top { gap: 8px; } }
@@ -812,6 +812,27 @@
   .edcard { display: grid; gap: 10px; } .edr { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .edr b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .edr .plain { min-height: 44px; background: var(--felt); }
   .edcard > .plain { justify-self: start; background: var(--felt); } .ed18 { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .1); }
   @media (orientation: portrait) { #s-golive .accepted { padding-top: 72px; padding-bottom: 32px; } }
+  body.langs.addp .rdim, body.lrmq .rdim { display: block; } body.langs.addp #laddp, body.lrmq #lrmq { display: flex; } body.lrmq #s-langcheck { display: block; }
+  body:is(.lsent, .rmdone) #s-langs .toast { display: flex; }
+  .ver.vrow { width: 100%; text-align: left; grid-template-columns: minmax(0, 1fr) auto 22px; } .ver.vrow > .icon { width: 22px; height: 22px; color: var(--sage); }
+  @media (max-width: 600px) and (orientation: portrait) { .ver.vrow { grid-template-columns: minmax(0, 1fr) 22px; } .ver.vrow .state { grid-column: 1; } .ver.vrow > .icon { grid-column: 2; grid-row: 1 / span 2; } }
+  .rmlink { justify-self: start; min-height: 44px; color: #ffb4ae !important; } .savec { background: var(--pay) !important; color: #fff; }
+  .rpanel .rbot { flex-wrap: wrap; } .rpanel .rbot .padbar.inl { flex-basis: 100%; }
+  .offtoast, .bontoast { display: none !important; } body.offhome .offtoast, body.backon .bontoast { display: flex !important; }
+  body.postdel #s-r-page .toast, body.posted #s-r-page .toast { display: flex; } body:is(.postdel, .posted) #s-r-page { display: block; }
+  .fact.plainf { cursor: default; background: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+  .heldnote .link { display: inline; min-height: 0; margin-left: 6px; color: var(--pay-light); font-weight: 600; }
+  body.onechange #s-q-facts .track, body.onechange #s-q-facts .tdq, body.onechange #s-q-facts .later { display: none; }
+  .cnt { margin-top: -6px; } .picrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; } .picrow b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .redt { color: #ffb4ae; } .picrow .plain { min-height: 44px; background: var(--felt-raised); }
+  #s-r-post .bad1 { color: #ffb4ae; font-weight: 600; }
+  body:is(.addp, .removed, .onecl, .full) #s-clips .toast { } body.removed #s-clips .toast { display: flex; }
+  .drops { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .addcard { display: grid; gap: 12px; } .addcard .ctop { display: flex; justify-content: space-between; align-items: center; }
+  .cp2 .acts .off { opacity: .45; } .tip { grid-column: 1 / -1; }
+  .achw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; } .achw + .achw { border-top: 1px solid rgb(255 255 255 / .1); } .achw .cp { margin: 0; }
+  @media (max-width: 600px) and (orientation: portrait) { .achw { grid-template-columns: 1fr; } .achw .cp { justify-self: start; margin: -6px 0 10px 78px; } }
+  body.a-one #s-a-one { display: block; } body.retireq .rdim { display: block; } body.retireq #retireq { display: flex; }
+  .lgs { display: none; } @media (max-width: 600px) { .lgl { display: none; } .lgs { display: inline; } } .top .later { white-space: nowrap; }
+  @media (max-width: 600px) { .picrow { grid-template-columns: 120px minmax(0, 1fr); } .picrow .clipbox { width: 120px !important; } .picrow .plain { grid-column: 1 / -1; justify-self: start; } }
 </style>
 </head>
 <body class="games">
@@ -1118,14 +1139,15 @@
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
   <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 7 of 9</span>
+    <span class="count" data-off="onechange">Question 7 of 9</span>
     <h1>Good to know about Moss Runner</h1>
     <p class="lede">Tap everything that's true. Players see this on the game page.</p>
     <div class="fgroup"><h3>Plays with</h3><div class="tags"><button class="lockd" aria-disabled="true">Touch<i data-icon="lock"></i></button><button class="lockd" aria-disabled="true">Controller<i data-icon="lock"></i></button><button class="on" data-cl="pad:ring">Keyboard</button><button>Mouse</button></div><p class="must">Every game on Ruken plays with touch and a controller.</p></div>
     <div class="fgroup"><h3>How many can play</h3><div class="tags"><button class="on">Just you</button><button>Two on one screen</button><button>Online with others</button></div></div>
     <div class="fgroup"><h3>Languages in the game</h3><div class="tags"><button class="on">English</button><button class="on">Spanish</button><button class="on" data-on="langpicked">French</button><button onclick="location.hash='q-facts.langp'"><i data-icon="plus"></i>Add a language</button></div></div>
     <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
-    <div class="qbtns"><a class="plain" href="#q-kind">Back</a><a class="main solid" href="#q-age">Next</a><span class="enter">or press Enter ↵</span></div>
+    <div class="qbtns" data-off="onechange"><a class="plain" href="#q-kind">Back</a><a class="main solid" href="#q-age">Next</a><span class="enter">or press Enter ↵</span></div>
+    <div class="qbtns" data-on="onechange"><a class="plain" href="#r-page">Cancel</a><a class="main solid" href="#r-page.changed">Save</a></div>
   </div>
 </section>
 <section class="scr q" id="s-agree">
@@ -1206,6 +1228,20 @@
 </section>
 
 <!-- A live game's home: the list of rooms -->
+<section class="scr" id="s-a-one">
+  <header class="top"><button class="round" aria-label="Back to Achievements" onclick="location.hash='r-ach'"><i data-icon="back"></i></button><span class="where">Moss Runner · Achievements</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Coin Keeper</h1><p class="lede">64% of players have it.</p></div>
+    <div class="sheet">
+      <div class="ans"><small>Name</small><b>Coin Keeper</b><button class="chg" onclick="location.hash='a-new.aname'">Change</button></div>
+      <div class="ans"><small>How to earn it</small><b>Grab 100 coins</b><button class="chg" onclick="location.hash='a-new.ahow'">Change</button></div>
+      <div class="ans"><small>Secret</small><b>No, players see it</b><button class="chg" onclick="location.hash='a-new'">Change</button></div>
+      <div class="ans"><small>Code</small><b><code>coin-keeper</code></b><button class="cp cpx">Copy</button></div>
+    </div>
+    <p class="quiet">Changes are checked before players see them.</p>
+    <button class="link rmlink" onclick="location.hash='a-one.retireq'">Retire this achievement</button>
+  </div>
+</section>
 <section class="scr" id="s-notin">
   <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span></header>
   <div class="col">
@@ -1225,7 +1261,7 @@
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
       <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1"><span data-off="held">Coming soon · out 30 January</span><span data-on="held">Waiting for a check</span></span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1"><span data-off="held">Players can find it and wishlist it.</span><span data-on="held">Players see "Coming soon" and can still wishlist it.</span></span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p>
       <div class="eds" data-on="editions"><span><b>For everyone</b><span class="state live">Live</span></span><span><b>For grown-ups (18+)</b><span class="state wait">Our team is looking</span></span></div>
-      <button class="main solid on1"><span class="pl0"><i data-icon="play"></i>See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1">Put it back on Ruken</button></div>
+      <button class="main solid on1"><span class="pl0"><i data-icon="play"></i>See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1" onclick="location.hash='live.backon'">Put it back on Ruken</button></div>
     </div>
     <div class="note" data-on="passlater"><i data-icon="check"></i><span>Moss Runner is out. Moss Pass joins the store once we've checked it.</span></div>
     <div class="card launch"><div class="ctop"><h2 class="lh1"><span data-off="held">Needed before 30 January</span><span data-on="held">Still needed</span></h2></div>
@@ -1243,10 +1279,10 @@
       <button class="lgo" onclick="location.hash='langcheck'"><i data-icon="todo"></i><span>Check the Spanish words our AI wrote</span><i data-icon="next"></i></button>
       <small class="lnote">You don't have to do these.</small></div>
     <div class="rooms">
-      <button class="room" data-cl="pad:ring" onclick="location.hash='r-page'"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-store'"><span class="ri"><i data-icon="bag"></i></span><span><b>Store</b><small>3 on sale, 1 season pass</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-ach'"><span class="ri"><i data-icon="star"></i></span><span><b>Achievements</b><small>12 · 2 waiting for a check</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-numbers'"><span class="ri"><i data-icon="bars"></i></span><span><b>Numbers</b><small><span class="pl0">1,240 played this week</span><span class="pl1">312 wishlisted</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-reviews'"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small><span class="pl0">4.6 from 128 · 3 new</span><span class="pl1">None yet</span></small></span><span class="dot pl0">3</span><i data-icon="next" class="pl1i"></i></button><button class="room" onclick="location.hash='r-talks'"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button><button class="room" onclick="location.href='playtesters.html'"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0">On · testing 1.5</span><span class="pl1">On · 6 people</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='versions'"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small><span class="pl0">Live: 1.4 · try, send, or go back</span><span class="pl1">Ready: 1.0</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='kit'"><span class="ri"><i data-icon="code"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='langs'"><span class="ri"><i data-icon="globe"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
+      <button class="room" data-cl="pad:ring" onclick="location.hash='r-page'"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-store'"><span class="ri"><i data-icon="bag"></i></span><span><b>Store</b><small>3 on sale, 1 season pass</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-ach'"><span class="ri"><i data-icon="star"></i></span><span><b>Achievements</b><small>12 · 2 waiting for a check</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-numbers'"><span class="ri"><i data-icon="bars"></i></span><span><b>Numbers</b><small><span class="pl0">1,240 played this week</span><span class="pl1">312 wishlisted</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-reviews'"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small><span class="pl0">4.6 from 128 · 3 new</span><span class="pl1">None yet</span></small></span><span class="dot pl0">3</span><i data-icon="next" class="pl1i"></i></button><button class="room" onclick="location.hash='r-talks'"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button><button class="room" onclick="location.href='playtesters.html'"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0 on1">On · testing 1.5</span><span class="off1">Off</span><span class="pl1">On · 6 people</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='versions'"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small><span class="pl0">Live: 1.4 · try, send, or go back</span><span class="pl1">Ready: 1.0</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='kit'"><span class="ri"><i data-icon="code"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='langs'"><span class="ri"><i data-icon="globe"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
     </div>
     <div class="card feedsw"><div class="ctop"><h2>In the feed</h2></div>
-      <button class="sw s-fan" onclick="location.hash = document.body.classList.contains('fanoff') ? 'live' : 'live.fanq'"><b>Fan clips and streams</b><small><span class="f0"><span class="pl0">Members can post clips of Moss Runner and stream it. We check each clip. <a class="link" href="game.html#ruken.fans">12 clips are up</a></span><span class="pl1">Members can post clips of Moss Runner and stream it. We check each clip. None yet.</span></span><span class="f1">Off. The 12 clips are hidden and streams don't show. Turn it on and they show again.</span></small><i></i></button>
+      <button class="sw s-fan" onclick="location.hash = document.body.classList.contains('fanoff') ? 'live' : 'live.fanq'"><b>Fan clips and streams</b><small><span class="off1">Hidden while Moss Runner is off Ruken.</span><span class="f0 on1"><span class="pl0">Members can post clips of Moss Runner and stream it. We check each clip. <a class="link" href="game.html#ruken.fans">12 clips are up</a></span><span class="pl1">Members can post clips of Moss Runner and stream it. We check each clip. None yet.</span></span><span class="f1">Off. The 12 clips are hidden and streams don't show. Turn it on and they show again.</span></small><i></i></button>
       <button class="sw s-pulse" onclick="location.hash = document.body.classList.contains('pulseon') ? 'live' : 'live.pulseon'"><b>Playing now</b><small><span class="p0">Off. Turn it on to show how many are playing beside the name.</span><span class="p1">On. 312 playing now. When nobody is playing, the mark hides.</span></small><i></i></button>
     </div>
     <button class="offbtn on1" onclick="location.hash='live.takeoff'">Take Moss Runner off Ruken</button>
@@ -1255,36 +1291,43 @@
 
 <!-- Room: Game page -->
 <div class="toast ftoast" role="status"><i data-icon="check"></i><span class="f1">Fan clips and streams are off</span><span class="p1">Playing now is on</span></div>
+<div class="toast offtoast" role="status"><i data-icon="check"></i><span>Moss Runner is off Ruken. <button class="link" onclick="location.hash='live'">Undo</button></span></div>
+<div class="toast bontoast" role="status"><i data-icon="check"></i><span>Moss Runner is back on Ruken</span></div>
 <div class="toast swtoast" role="status"><i data-icon="close"></i><span>Didn't save. Try again.</span></div>
 <section class="scr" id="s-r-page">
-  <div class="toast" role="status"><i data-icon="check"></i>Sent. Players see it once we've checked it.</div>
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later">See the page</button></header>
+  <div class="toast" role="status"><i data-icon="check"></i><span data-off="postdel">Sent. Players see it once we've checked it.</span><span data-on="postdel">Update deleted</span></div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later">See the page</button></header>
   <div class="col">
     <div class="rhd"><h1>Game page</h1><p class="lede">Everything players read about Moss Runner. Changes show once we've checked them.</p></div>
-    <div class="note heldnote"><i data-icon="info"></i><span>Your new About text is waiting for a check. Players still see the old one until then.</span></div>
+    <div class="note heldnote"><i data-icon="info"></i><span>Your new About text is waiting for a check. Players still see the old one until then. <button class="link" onclick="location.hash='r-page'">Take it back</button></span></div>
     <div class="card"><div class="ctop"><h2>What's new</h2></div>
       <p class="quiet none1">No updates yet. Post one when you add something new, and players see it on your game page.</p>
-      <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg">Change</button></div>
-      <div class="post has1"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg">Change</button></div>
-      <div class="cbot"><button class="plain"><i data-icon="plus"></i>Post an update</button></div></div>
-    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</div><span class="quiet">412 of 1,000 letters</span></div>
+      <div class="post has1" data-on="posted"><b>Level 7: the windy cliffs</b><small>Just now · waiting for a check</small><button class="chg" onclick="location.hash='r-post.edit'">Change</button></div>
+      <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg" onclick="location.hash='r-post.edit'">Change</button></div>
+      <div class="post has1" data-off="postdel"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg" onclick="location.hash='r-post.edit'">Change</button></div>
+      <div class="cbot"><button class="plain" onclick="location.hash='r-post'"><i data-icon="plus"></i>Post an update</button></div></div>
+    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area tbox" data-cl="!typing.!keys.!changed:rest">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span data-on="typing keys changed"> New: a secret level!</span><span class="caret"></span></div><span class="quiet"><span data-off="typing keys changed">212 of 1,000 letters</span><span data-on="typing keys changed">233 of 1,000 letters</span></span></div>
     <div class="card"><div class="ctop"><h2>Clips and pictures</h2></div>
       <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div>
       <div class="cbot"><button class="plain" onclick="location.hash='clips'">Change</button></div></div>
-    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact"><small>Players</small><b>Just you</b></button><button class="fact"><small>Words in</small><b>English, Spanish</b></button><button class="fact"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><button class="fact"><small>Out since</small><b>November 2026</b></button></div></div>
-    <button class="main solid sticky">Send changes for a check</button>
+    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Players</small><b>Just you</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Languages in the game</small><b>English, Spanish</b></button><button class="fact" onclick="location.hash='q-age'"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact" onclick="location.hash='q-kind'"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><div class="fact plainf"><small>Out since</small><b>November 2026</b></div></div></div>
+    <p class="quiet" data-off="typing keys changed">Change something to send it for a check.</p>
+    <button class="main solid sticky" data-cl="!typing.!keys:dim" onclick="location.hash='r-page.changed'"><span data-off="changed">Send changes for a check</span><span data-on="changed">Sent for a check</span></button>
   </div>
 </section>
 <!-- Post an update -->
 <section class="scr" id="s-r-post">
-  <header class="top"><button class="round" aria-label="Back to Game page"><i data-icon="back"></i></button><span class="where">Moss Runner · What's new</span></header>
+  <header class="top"><button class="round" aria-label="Back to Game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where">Moss Runner · What's new</span></header>
   <div class="col">
-    <h1>Post an update</h1>
-    <label class="field"><span>Title</span><div class="area one">Level 7: the windy cliffs<span class="caret"></span></div></label>
-    <label class="field"><span>What's new</span><div class="area"><span class="ph">Tell players what changed. Keep it short.</span></div></label>
-    <button class="plain" style="justify-self:start"><i data-icon="image"></i>Add a picture</button>
+    <h1><span data-off="edit">Post an update</span><span data-on="edit">Change this update</span></h1>
+    <label class="field"><span>Title</span><div class="area one tbox" data-cl="!typing.!keys:rest"><span data-off="edit">Level 7: the windy cliffs</span><span data-on="edit">Level 6: the frog pond</span><span class="caret"></span></div></label><small class="quiet cnt"><span data-off="edit">25 of 60 letters</span><span data-on="edit">22 of 60 letters</span></small>
+    <label class="field"><span>What's new</span><div class="area tbox" data-cl="!typing.!keys:rest" data-scrollto="typing keys"><span class="ph" data-off="edit typing keys">Tell players what changed. Keep it short.</span><span data-on="edit typing keys">A new level high on the cliffs, with wind that pushes you around. Hold on to your hat!</span><span class="caret"></span></div></label><small class="quiet cnt"><span data-off="edit typing keys">Up to 500 letters</span><span data-on="edit typing keys">86 of 500 letters</span></small>
+    <button class="plain" style="justify-self:start" data-off="pic picfail" onclick="location.hash='r-post.pic'"><i data-icon="image"></i>Add a picture</button>
+    <div class="picrow" data-on="pic picfail"><span class="clipbox wd" style="width:150px;aspect-ratio:16/9" data-cl="picfail:cbad"><div class="clip" data-scene="mossWide"></div></span><span><b data-on="pic">Picture added</b><b data-on="picfail" class="redt">The picture didn't go up</b><small class="quiet" data-on="picfail">Check your Wi-Fi or data, then try again.</small></span><button class="plain" data-on="pic" onclick="location.hash='r-post'">Remove</button><button class="plain" data-on="picfail" onclick="location.hash='r-post.pic'">Try again</button></div>
     <div class="sw card"><b>Tell my followers</b><small>It shows up in the feed of people who follow Pixel Fern.</small><i></i></div>
-    <button class="main solid">Send for a check</button><p class="hint" style="text-align:center">Players see it once we've checked it. We'll tell you soon.</p>
+    <p class="bad1" data-on="fail">It didn't send. Check your Wi-Fi or data, then try again. What you wrote is kept.</p>
+    <button class="main solid" data-cl="!edit.!typing.!keys.!fail.!pic:dim" onclick="location.hash='r-page.posted'"><span data-off="fail edit">Send for a check</span><span data-on="edit">Send the change for a check</span><span data-on="fail"><i data-icon="restart"></i>Try again</span></button><p class="hint" style="text-align:center">Players see it once we've checked it.</p>
+    <button class="link rmlink" data-on="edit" onclick="location.hash='r-page.postdel'">Delete this update</button>
   </div>
 </section>
 
@@ -1331,53 +1374,82 @@
 
 <!-- Room: Achievements -->
 <section class="scr" id="s-clips">
-  <header class="top"><button class="round" aria-label="Back to the game page"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="toast" role="status" data-on="removed"><i data-icon="check"></i><span>Clip removed. <button class="link" onclick="location.hash='clips'">Undo</button></span></div>
+  <header class="top"><button class="round" aria-label="Back to the game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where">Moss Runner · Game page</span></header>
   <div class="col">
-    <div class="head"><h1>Clips</h1><button class="main solid"><i data-icon="plus"></i>Add another clip</button></div>
+    <div class="head"><h1>Clips and pictures</h1><button class="main solid" data-cl="full:dim; pad:ring" onclick="location.hash='clips.addp'"><i data-icon="plus"></i>Add a clip</button></div>
     <p class="lede">The feed takes turns with your clips and shows each one to new players. Each clip comes in two shapes: upright for phones, wide for computers. You can have up to 5.</p>
+    <p class="hint" data-on="full">You have 5. Remove one to add another.</p>
+    <div class="card addcard" data-on="addp"><div class="ctop"><h3>Add a clip</h3><button class="round" aria-label="Close" onclick="location.hash='clips'"><i data-icon="close"></i></button></div>
+      <div class="drops"><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Upright video</b><small class="quiet">For phones</small></button><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Wide video</b><small class="quiet">For computers</small></button></div>
+      <p class="quiet">15 to 60 seconds. Only have one shape? We make the other for you. No nudity, sex or gore. Blood is fine.</p></div>
     <div class="card">
-      <div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="mossWide"></span></span><span><b>Clip 1: the coin jump</b><span class="state live">In the feed</span></span><span class="acts"><button>Change</button><button>Remove</button></span></div>
-      <div class="cp2"><span class="t9"><span class="clip" data-scene="tavern"></span></span><span class="t16"><span class="clip" data-scene="tavern"></span></span><span><b>Clip 2: the frog pond</b><span class="state live">In the feed</span></span><span class="acts"><button>Change</button><button>Remove</button></span>
-        <p class="tip"><i data-icon="info"></i>Lots of people watch this clip but few tap Play. Try another one.</p></div>
-      <div class="cp2"><span class="t9"><span class="clip" data-scene="neon"></span></span><span class="t16"><span class="clip" data-scene="neon"></span></span><span><b>Clip 3: night level</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button>Change</button><button>Remove</button></span></div>
+      <div data-off="onecl" style="display:contents">
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="moss"></span></span><span><b>Clip 1: Coin jumps</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="tavern"></span></span><span class="t16"><span class="clip" data-scene="tavern"></span></span><span><b>Clip 2: The frog pond</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
+      <span data-off="removed" style="display:contents"><div class="cp2"><span class="t9"><span class="clip" data-scene="neon"></span></span><span class="t16"><span class="clip" data-scene="neon"></span></span><span><b>Clip 3: Level 1 run</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span><p class="tip"><i data-icon="info"></i>Lots of people watch this clip but few tap Play. Try another one.</p></div></span>
+      <div class="cp2"><span class="t9"><span class="clip" data-scene="mossWide"></span></span><span class="t16"><span class="clip" data-scene="mossWide"></span></span><span><b>Clip 4: Night level</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
+      <span data-on="full" style="display:contents"><div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="moss"></span></span><span><b>Clip 5: Windy cliffs</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div></span>
+      </div>
+      <div data-on="onecl" class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="mossWide"></span></span><span><b>Clip 1: Coin jumps</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button class="off" aria-disabled="true">Remove</button></span><p class="tip">Your game always keeps at least one clip.</p></div>
     </div>
-    <p class="lede">Your game always keeps at least one clip.</p>
+    <p class="lede" data-off="onecl">Your game always keeps at least one clip.</p>
+    <div class="card"><div class="ctop"><h2>Pictures</h2><small class="quiet">3 of 10</small></div>
+      <div class="strip"><span class="clipbox wd" style="width:150px;aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd" style="width:150px;aspect-ratio:16/9"><div class="clip" data-scene="moss"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd" style="width:150px;aspect-ratio:16/9"><div class="clip" data-scene="tavern"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><button class="add wd" style="width:150px"><i data-icon="image"></i>Add a picture</button></div></div>
   </div>
 </section>
 <section class="scr" id="s-r-ach">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head"><h1>Achievements</h1><button class="main solid has1"><i data-icon="plus"></i>Add an achievement</button></div>
+    <div class="head"><h1>Achievements</h1><button class="main solid has1" data-cl="pad:ring" onclick="location.hash='a-new.aname'"><i data-icon="plus"></i>Add an achievement</button></div>
     <p class="lede has1">Your game tells Ruken when a player earns one. Copy its code into your game.</p>
     <div class="empty none1"><span class="big"><i data-icon="star"></i></span><h2>No achievements yet</h2><p class="lede">Give players something to aim for, like "Grab 100 coins". Your game tells Ruken when they get it.</p><button class="main solid"><i data-icon="plus"></i>Add an achievement</button></div>
     <div class="card has1">
-      <button class="ach"><span class="rare"><b>64%</b><small>have it</small></span><span class="nm"><b>Coin Keeper</b><small>Grab 100 coins · <code>coin-keeper</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
-      <button class="ach"><span class="rare"><b>38%</b><small>have it</small></span><span class="nm"><b>Frog Friend</b><small>Help the frog home · <code>frog-friend</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
-      <button class="ach"><span class="rare"><b>2%</b><small>have it</small></span><span class="nm"><b>Secret: Moon Jump</b><small>Hidden until a player earns it · <code>moon-jump</code> <span class="cp">Copy</span></small></span><span class="state live">Live</span><i data-icon="next"></i></button>
-      <button class="ach"><span class="rare"><b>New</b></span><span class="nm"><b>Windy Cliffs</b><small>Finish level 7 · <code>windy-cliffs</code> <span class="cp">Copy</span></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button>
-      <button class="ach"><span class="rare"><b>New</b></span><span class="nm"><b>No Hat Run</b><small>Finish any level with no hat · <code>no-hat-run</code> <span class="cp">Copy</span></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button>
-      <button class="ach"><span class="rare"><b>9%</b><small>have it</small></span><span class="nm"><b>Old Bridge</b><small>Retired · players who have it keep it</small></span><span class="state">Retired</span><i data-icon="next"></i></button>
+      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>64%</b><small>have it</small></span><span class="nm"><b>Coin Keeper</b><small>Grab 100 coins · <code>coin-keeper</code></small></span><span class="state live">Live</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
+      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>38%</b><small>have it</small></span><span class="nm"><b>Frog Friend</b><small>Help the frog home · <code>frog-friend</code></small></span><span class="state live">Live</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
+      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>2%</b><small>have it</small></span><span class="nm"><b>Secret: Moon Jump</b><small>Hidden until a player earns it · <code>moon-jump</code></small></span><span class="state live">Live</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
+      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>New</b></span><span class="nm"><b>Windy Cliffs</b><small>Finish level 7 · <code>windy-cliffs</code></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
+      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>New</b></span><span class="nm"><b>No Hat Run</b><small>Finish any level with no hat · <code>no-hat-run</code></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
+      <div class="achw"><button class="ach" onclick="location.hash='a-new.aname'"><span class="rare"><b>…</b></span><span class="nm"><b>Golden Leaf</b><small>Not finished · go on from question 2</small></span><span class="state">Not finished</span><i data-icon="next"></i></button></div>
+      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>9%</b><small>have it</small></span><span class="nm"><b>Old Bridge</b><small>Players who have it keep it</small></span><span class="state">Retired</span><i data-icon="next"></i></button></div>
+      <p class="quiet">6 more below. Scroll to see all 12.</p>
     </div>
     <a class="link"><i data-icon="info"></i>How your game tells Ruken</a>
   </div>
 </section>
 <section class="scr q" id="s-a-new">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <header class="top"><span class="where">Add an achievement</span><button class="later">Finish later</button></header>
+  <div class="track" aria-hidden="true"><i class="on"></i><i data-cl="!aname:on"></i><i data-cl="!aname.!ahow:on"></i></div>
+  <header class="top"><span class="where">Add an achievement</span><button class="later" onclick="location.hash='r-ach'">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 3 of 3</span>
-    <h1>Keep "Moon Jump" secret until a player earns it?</h1>
-    <div class="choices">
-      <button class="choice on"><b>Yes, keep it secret</b><span>Each player sees "Secret" until they earn it.</span></button>
-      <button class="choice"><b>No, show it</b><span>Players see its name and how to get it.</span></button>
+    <div data-on="aname" style="display:contents">
+      <span class="count">Question 1 of 3</span>
+      <h1>What's it called?</h1>
+      <div class="box tbox" data-scrollto="typing keys">Golden Leaf<span class="caret"></span></div>
+      <p class="addr">Its code: <code>golden-leaf</code> · your game sends this when a player earns it.</p>
+      <div class="qbtns"><a class="plain" href="#r-ach">Back</a><a class="main solid" href="#a-new.ahow">Next</a><span class="enter">or press Enter ↵</span></div>
     </div>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Send for a check</button><span class="enter">or press Enter ↵</span></div>
+    <div data-on="ahow" style="display:contents">
+      <span class="count">Question 2 of 3</span>
+      <h1>How does a player earn "Golden Leaf"?</h1>
+      <div class="box tbox tb2" data-scrollto="typing keys">Find every golden leaf in world 2<span class="caret"></span></div>
+      <p class="hint">Players see this under the name. 33 of 80 letters.</p>
+      <div class="qbtns"><a class="plain" href="#a-new.aname">Back</a><a class="main solid" href="#a-new">Next</a><span class="enter">or press Enter ↵</span></div>
+    </div>
+    <div data-off="aname ahow" style="display:contents">
+      <span class="count">Question 3 of 3</span>
+      <h1>Keep "Golden Leaf" secret until a player earns it?</h1>
+      <div class="choices">
+        <button class="choice on" data-cl="pad:ring"><b>Yes, keep it secret</b><span>Each player sees "Secret" until they earn it.</span></button>
+        <button class="choice"><b>No, show it</b><span>Players see its name and how to get it.</span></button>
+      </div>
+      <div class="qbtns"><a class="plain" href="#a-new.ahow">Back</a><a class="main solid" href="#r-ach">Send for a check</a><span class="enter">or press Enter ↵</span></div>
+    </div>
   </div>
 </section>
 
 <!-- Room: Numbers -->
 <section class="scr" id="s-r-numbers">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later has1">Get a spreadsheet</button></header>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later has1"><span class="lgl">Get a spreadsheet</span><span class="lgs">Spreadsheet</span></button></header>
   <div class="col wide">
     <div class="rhd"><h1>Numbers</h1></div>
     <div class="empty none1"><span class="big"><i data-icon="games"></i></span><h2>No numbers yet</h2><p class="lede">Once people play Moss Runner, you'll see how many played and where they found it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
@@ -1753,12 +1825,24 @@
   </div>
 </section>
 <section class="scr" id="s-langcheck">
-  <header class="top"><button class="round" aria-label="Back to Languages"><i data-icon="back"></i></button><span class="where">Moss Runner · Languages</span></header>
+  <header class="top"><button class="round" aria-label="Back to Languages" onclick="location.hash='langs'"><i data-icon="back"></i></button><span class="where">Moss Runner · Languages</span></header>
   <div class="col">
-    <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. 3 of 12 looked at.</p></div>
+    <div data-off="esdone" style="display:contents">
+    <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. <span data-off="alldone">1 of 12 looked at.</span><span data-on="alldone">12 of 12 looked at.</span></p></div>
     <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
-    <div class="card"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Pack de chapeaux</b></div><div class="cbot acts tr"><button class="chip2"><i data-icon="check"></i>Looks right</button><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
-    <button class="main solid sticky dim">Put it on the page · 9 not looked at</button>
+    <div class="card" data-off="alldone"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small>
+      <b data-off="edit">Pack de chapeaux</b><div class="area tbox" data-on="edit" data-scrollto="edit">Pack de chapeaux<span class="caret"></span></div></div>
+      <div class="cbot acts tr" data-off="edit"><button class="chip2" data-cl="pad:ring"><i data-icon="check"></i>Looks right</button><button class="chip2" onclick="location.hash='langcheck.edit'"><i data-icon="edit"></i>Change it</button></div>
+      <div class="cbot acts tr" data-on="edit"><button class="chip2" onclick="location.hash='langcheck'">Cancel</button><button class="chip2 savec" onclick="location.hash='langcheck'"><i data-icon="check"></i>Save</button></div></div>
+    <div class="card lk" data-on="alldone"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Chapeaux en plus</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Changed by you<button class="link">Change it</button></p></div></div>
+    <button class="main solid sticky" data-cl="!alldone:dim" onclick="location.hash='langs.lsent'"><span data-off="alldone">Put it on the page · 11 not looked at</span><span data-on="alldone">Put it on the page</span></button>
+    </div>
+    <div data-on="esdone" style="display:contents">
+    <div class="rhd"><h1>Español</h1><p class="lede">On your page. All 12 lines looked at by you.</p></div>
+    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Español</small><b>Salta, agarra las monedas, no toques las cosas moradas.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
+    <div class="card lk"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Español</small><b>Pack de sombreros</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
+    <button class="link rmlink" onclick="location.hash='langcheck.esdone.lrmq'">Take Español off your page</button>
+    </div>
   </div>
 </section>
 
@@ -1913,13 +1997,16 @@
 
 <!-- S9 Languages -->
 <section class="scr" id="s-langs">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="toast" role="status" data-on="lsent rmdone"><i data-icon="check"></i><span data-on="lsent">Sent. Players see Français once we've checked it.</span><span data-on="rmdone">Español is off your page</span></div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head"><div class="rhd"><h1>Languages</h1><p class="lede">Players see your page in their language when you've added it.</p></div><button class="main solid"><i data-icon="plus"></i>Add a language</button></div>
+    <div class="head"><div class="rhd"><h1>Languages</h1><p class="lede">Players see your page in their language when you've added it.</p></div><button class="main solid" data-cl="pad:ring" onclick="location.hash='langs.addp'"><i data-icon="plus"></i>Add a language</button></div>
     <div class="card">
       <div class="ver"><span><b>English</b><small>Your words · the page and the store</small></span><span class="state live">Original</span></div>
-      <div class="ver"><span><b>Español</b><small>All done · checked by you</small></span><span class="state live">On the page</span></div>
-      <div class="ver"><span><b>Français</b><small>Translated by AI · 12 lines for you to look at</small></span><button class="plain">Look it over</button></div>
+      <button class="ver vrow" data-off="rmdone" onclick="location.hash='langcheck.esdone'"><span><b>Español</b><small>All done · checked by you</small></span><span class="state live">On the page</span><i data-icon="next"></i></button>
+      <div class="ver" data-off="lsent"><span><b>Français</b><small>Translated by AI · 12 lines for you to look at</small></span><button class="plain" onclick="location.hash='langcheck'">Look it over</button></div>
+      <div class="ver" data-on="lsent"><span><b>Français</b><small>All looked at by you</small></span><span class="state wait">Waiting for a check</span></div>
+      <div class="ver" data-on="adding"><span><b>Deutsch</b><small>Our AI is translating your page…</small></span><span class="spin"></span></div>
     </div>
     <p class="quiet">AI translations show only after you look them over. Each change is checked like any other.</p>
   </div>
@@ -2012,6 +2099,21 @@
     <p class="bad1" data-on="shfail">That didn't work. Try again.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='golive'">Done</button></div>
 </section>
+<section id="laddp" class="rpanel done" role="dialog" aria-labelledby="lah">
+  <div class="rtop"><h2 id="lah">Add a language</h2><button class="x" aria-label="Close" onclick="location.hash='langs'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="srch"><i data-icon="search"></i><span>Search languages</span></div><div class="lrows"><button class="lrow" data-cl="addp:on">Deutsch<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Português<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">日本語<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">한국어<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">中文<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">हिन्दी<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">العربية<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Bahasa Indonesia<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Türkçe<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Italiano<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Polski<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Tiếng Việt<span class="tk">✓</span></button></div><p class="quiet">Our AI translates your page. You look it over before players see it.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='langs.adding'">Add Deutsch</button></div>
+</section>
+<section id="lrmq" class="rpanel done" role="dialog" aria-labelledby="lrh">
+  <div class="rtop"><h2 id="lrh">Take Español off your page?</h2><button class="x" aria-label="Close" onclick="location.hash='langcheck.esdone'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Players who use Spanish see your page in English. You can add it again any time.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='langcheck.esdone'">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='langs.rmdone'">Take it off</button></div>
+</section>
+<section id="retireq" class="rpanel done" role="dialog" aria-labelledby="reh">
+  <div class="rtop"><h2 id="reh">Retire Coin Keeper?</h2><button class="x" aria-label="Close" onclick="location.hash='a-one'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Players who have it keep it. Nobody new can earn it. You can't bring it back.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='a-one'">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='r-ach'">Retire it</button></div>
+</section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
   <div class="rtop"><h2 id="ivh">Invite to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
@@ -2050,9 +2152,9 @@
 <section id="takeoffp" class="rpanel done" role="dialog" aria-labelledby="toh">
   <div class="rtop"><h2 id="toh">Take Moss Runner off Ruken?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-  <p>Players can't find it or play it until you put it back. Their saves and what they bought are kept. You can put it back any time.</p>
+  <p>Players can't find it or play it until you put it back. Their saves and what they bought are kept. Anyone playing right now can finish. You can put it back any time.</p>
   </div>
-  <div class="rbot"><button class="go">Keep it on Ruken</button><button class="alt2" style="color:#ffb4ae">Take it off</button></div>
+  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='live'">Keep it on Ruken</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='offhome'">Take it off</button></div>
 </section>
 <!-- Creator studio and fan clip cards. -->
 <section id="coffp" class="rpanel done" role="dialog" aria-labelledby="cofh">
