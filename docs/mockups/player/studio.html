@@ -872,6 +872,18 @@
   @media (max-width: 600px) and (orientation: portrait) { .swl span:first-child { display: none; } }
   @media (max-height: 500px) and (orientation: landscape) { .roles3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .roles3 .choice span { display: none; } #invitep .rmid, #rolep .rmid { gap: 8px; } }
   .vb.vst { color: #b984af; } .vb.vst .icon { color: #b984af; } a.main { text-decoration: none; }
+  body.backp .tdim { display: block; } body.backp #backp { display: flex; } body.okbacksent #s-okchange .toast { display: flex; }
+  .okbtns { display: grid; gap: 10px; } .picbtn { display: block; width: 160px; }
+  @media (max-width: 600px) and (orientation: portrait) { #s-okchange .two .left { display: contents; } #s-okchange .two > * { order: 1; } #s-okchange .sheet { order: 2; } #s-okchange .okbtns { order: 3; position: sticky; bottom: 0; z-index: 3; padding: 10px 0 14px; background: var(--felt); } }
+  body:is(.makep, .askp, .removeq2) .tdim { display: block; } body.makep #makep, body.askp #askp, body.removeq2 #removeq2 { display: flex; } body:is(.newkey, .removed2) #s-agent .toast { display: flex; }
+  .keynew { display: grid; gap: 8px; padding: 12px; border-radius: 16px; box-shadow: inset 0 0 0 2px var(--pay-light); } .wrapk { flex-wrap: wrap; overflow-wrap: anywhere; }
+  #s-agent .col, #s-history .col { padding-bottom: 130px; } #s-agent .quiet .link { display: inline; min-height: 0; color: var(--pay-light); font-weight: 600; }
+  body.seep .tdim { display: block; } body.seep #seep { display: flex; } body.undone #s-history .toast { display: flex; } body.undone .undonote { display: none !important; }
+  .hist .undpill { margin-left: 8px; } #undoq .bad1 { color: #ffb4ae; font-weight: 600; }
+  #s-history .card > .hist:not(.xh):first-child, #s-history .card > .xh + .hist { border-top: 0; }
+  #s-notify .lede .link { display: inline; min-height: 0; color: var(--pay-light); font-weight: 600; }
+  body.idp .tdim { display: block; } body.idp #idp { display: flex; } body:is(.vyes, .vturned) #s-verify :is(.sticky, .choices, .steps) { display: none; }
+  body.has #s-verify :is(.choices, .notyet) { display: none; } .vsentnote .link { display: inline; min-height: 0; margin-left: 6px; color: var(--pay-light); font-weight: 600; }
 </style>
 </head>
 <body class="games">
@@ -1687,20 +1699,24 @@
       <p><b>Can edit</b>Game pages, clips, updates, achievements and talks. An Owner says yes to each change before we check it. Not the team, prices or taking a game off.</p>
       <p><b>Can see numbers</b>Numbers and reviews only. Can't change anything.</p>
     </div>
-    <div class="card vcard"><div class="ctop"><span class="vb vst big"><i data-icon="verified"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The studio tick shows players it's really you.</p><div class="cbot"><button class="link" onclick="location.hash='verify.biz'">How it works</button></div></div>
+    <div class="card vcard"><div class="ctop"><span class="vb vst big"><i data-icon="verified"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The studio tick shows players it's really you.</p><div class="cbot"><button class="link" onclick="location.hash='verify.has'">How it works</button></div></div>
     <p class="quiet">Who gets a share of the money is set on its own screen, so changing someone's role never changes their pay. <button class="link" onclick="location.hash='shares'">Money shares</button></p>
     <button class="offbtn" onclick="location.hash='team.leavep'">Leave Pixel Fern</button>
   </div>
 </section>
 <!-- Seen by the person invited -->
 <section class="scr" id="s-joinstudio">
-  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="where">Invite</span></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.href='inbox.html'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
   <div class="col" style="text-align:center;justify-items:center">
     <span class="faces big3"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span>
-    <h1>Mia asked you to join Pixel Fern</h1>
-    <p class="lede">You'd be able to edit their game pages, clips, updates, achievements and talks.</p>
-    <button class="main solid" style="width:min(420px,100%)">Join Pixel Fern</button>
-    <button class="plain" style="width:min(420px,100%)">No thanks</button>
+    <h1 data-off="jgone">Mia asked you to join Pixel Fern</h1><h1 data-on="jgone">This invite was taken back</h1>
+    <p class="lede" data-off="jgone jnos jown">You'd be Can edit: you change game pages, clips, updates, achievements and talks, and an Owner says yes to each change before Ruken checks it.</p>
+    <p class="lede" data-on="jnos">You'd be Can see numbers: you see Pixel Fern's numbers and reviews, and can't change anything.</p>
+    <p class="lede" data-on="jown">You'd be an Owner: you can change everything, including the team, prices and taking a game off Ruken.</p>
+    <p class="lede" data-on="jgone">Mia took this invite back. Ask Mia if you think that's a mistake.</p>
+    <button class="main solid" style="width:min(420px,100%)" data-off="jgone" onclick="location.hash='games.joined'">Join Pixel Fern</button>
+    <button class="plain" style="width:min(420px,100%)" data-off="jgone" onclick="location.href='inbox.html'">No thanks</button>
+    <button class="main solid" style="width:min(420px,100%)" data-on="jgone" onclick="location.href='inbox.html'">Back to your inbox</button>
   </div>
 </section>
 
@@ -1731,55 +1747,60 @@
 
 <!-- An Owner's OK on a Can edit change (owner card 16:55 UTC) -->
 <section class="scr" id="s-okchange">
-  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="toast" role="status" data-on="okbacksent"><i data-icon="check"></i><span>Sent back to Leo. Leo sees why in the studio inbox.</span></div>
+  <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span></header>
   <div class="two">
     <div class="left">
       <h1>Leo changed Moss Runner's page</h1>
-      <p class="lede">Look it over. Once you OK it, we check it before players see it.</p>
-      <button class="main solid">OK it</button>
-      <button class="plain">Send it back to Leo</button>
+      <p class="lede">Look it over. Once you say yes, we check it before players see it.</p>
+      <div class="okbtns"><button class="main solid" data-cl="pad:ring" onclick="location.hash='games.oksent'">Yes, send it for a check</button>
+      <button class="plain" onclick="location.hash='okchange.backp'">Send it back to Leo</button></div>
     </div>
     <div class="sheet">
       <div class="ans"><small>About this game · before</small><b class="was">Run through a mossy hill country, grab every coin and keep away from the purple things.</b></div>
       <div class="ans"><small>About this game · Leo's change</small><b>Run through a mossy hill country, grab every coin and keep away from the purple things. <mark>Now with level 7: the windy cliffs.</mark></b></div>
-      <div class="ans"><small>Pictures · Leo's change</small><b>1 new picture</b><span class="mini"><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></span></div>
+      <div class="ans"><small>Pictures · Leo's change</small><b>1 new picture</b><a class="mini picbtn" href="game.html#ruken.viewer" aria-label="See the picture big"><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></a></div>
     </div>
   </div>
 </section>
 
 <!-- Verified tick: a check, never bought (owner 16:54 UTC) -->
 <section class="scr" id="s-verify">
-  <header class="top"><button class="round" aria-label="Back to the team"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where"><span data-off="has">Cloud Hop Games</span><span data-on="has">Pixel Fern</span></span></header>
   <div class="col">
-    <div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, nobody can buy one, and only a few get one. A person at Ruken looks at every ask.</p></div>
+    <div class="has1v" data-on="has"><div class="rhd"><h1>Pixel Fern is verified <span class="vb vst"><i data-icon="verified"></i></span></h1><p class="lede">You have the studio tick since 2 December. Players see it beside Pixel Fern everywhere.</p></div><div class="card steps"><div class="ctop"><h2>What keeps it</h2></div><p class="ok"><i data-icon="check"></i><span><b>No broken rules</b>We can take a tick away if a studio pretends to be someone else or breaks the rules.</span></p><p class="ok"><i data-icon="check"></i><span><b>Two-step sign-in for every Owner</b>Mia and Leo have it on.</span></p><p class="ok"><i data-icon="check"></i><span><b>Your company details stay true</b>Tell us if your address or name changes.</span></p></div></div>
+    <div data-off="has" style="display:contents"><div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, nobody can buy one, and only a few get one. A person at Ruken looks at every ask.</p></div>
     <div class="choices">
       <button class="choice on vmaker"><b><span class="vb"><i data-icon="verified"></i></span> Verified maker</b><span>For a person or a small team making games.</span></button>
-      <button class="choice vbiz"><b><span class="vb studio"><i data-icon="business"></i></span> Verified studio</b><span>For a registered company that makes games.</span></button>
+      <button class="choice vbiz"><b><span class="vb vst"><i data-icon="business"></i></span> Verified studio</b><span>For a registered company that makes games.</span></button>
     </div>
     <div class="card steps sm">
       <div class="ctop"><h2>What we need</h2></div>
-      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 3 months</b>Moss Runner, since 2 September.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 3 months</b>Cloud Hop, since 2 September.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>5,000 people have played your games</b>8,412 so far.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>Your page shows your face or logo, and a line about you</b>Done.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
-      <p><i data-icon="you"></i><span><b>A photo ID for every Owner</b>A person checks it, then we delete it.</span><button class="plain">Show it</button></p>
+      <p><i data-icon="you"></i><span><b>A photo ID for every Owner</b>A person checks it, then we delete it.</span><button class="plain" onclick="location.hash='verify.idp'">Show it</button></p>
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
-      <p><i data-icon="link"></i><span><b>Show it's you</b>Put ruken.io/pixelfern on your own website, itch.io or YouTube page.</span><button class="plain">Check my link</button></p>
+      <p><i data-icon="link"></i><span><b>Show it's you</b>Put ruken.io/cloudhop on your own website, itch.io or YouTube page.</span><button class="plain">Check my link</button></p>
     </div>
     <div class="card steps bz">
       <div class="ctop"><h2>What we need</h2></div>
-      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 3 months</b>Moss Runner, since 2 September.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 3 months</b>Cloud Hop, since 2 September.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>5,000 people have played your games</b>8,412 so far.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
       <p><i data-icon="edit"></i><span><b>Your company's legal name and number</b>As it's registered where you are.</span><button class="plain">Add it</button></p>
       <p><i data-icon="home"></i><span><b>Your company's address</b>Where it really is. A PO box doesn't count.</span><button class="plain">Add it</button></p>
-      <p><i data-icon="link"></i><span><b>An email at your company's website</b>Like mia@pixelfern.com. We send it a code.</span><button class="plain">Add it</button></p>
+      <p><i data-icon="link"></i><span><b>An email at your company's website</b>Like mia@cloudhop.games. We send it a code.</span><button class="plain">Add it</button></p>
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
     </div>
-    <button class="main solid notyet sticky"><span class="sm">Finish 3 things first</span><span class="bz">Finish 4 things first</span></button>
-    <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in your studio inbox.</span></div>
-    <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div><p class="quiet" style="color:var(--chalk)">We looked on pixelfern.com and couldn't find ruken.io/pixelfern. Put that link on your website, then check again.</p><div class="cbot"><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div></div>
-    <p class="quiet">We can take a tick away if a maker or studio pretends to be someone else or breaks the rules.</p>
+    <button class="main solid notyet sticky" data-off="ready"><span class="sm">Finish 3 things first</span><span class="bz">Finish 4 things first</span></button><button class="main solid sticky" data-on="ready" onclick="location.hash='verify.vsent'">Ask for the maker tick</button>
+    <div class="note vsentnote"><i data-icon="check"></i><span>You asked for the maker tick. A person at Ruken is looking. We'll tell you in your studio inbox. <button class="link" onclick="location.hash='verify'">Take it back</button></span></div>
+    <div class="card" data-on="vyes"><div class="ctop"><span class="vb big"><i data-icon="verified"></i></span><h2>You got the maker tick</h2></div><p class="quiet">Players see it beside Cloud Hop Games everywhere.</p></div>
+    <div class="card vnonote2" data-on="vturned"><div class="ctop"><h2>Not this time</h2></div><p class="quiet" style="color:var(--chalk)">Cloud Hop Games isn't well known enough yet: most players found it through one link. You can ask again in 3 months.</p><div class="cbot"><button class="link" onclick="location.hash='help'">Ask a person at Ruken</button></div></div>
+    <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div><p class="quiet" style="color:var(--chalk)">We looked on cloudhop.games and couldn't find ruken.io/cloudhop. Put that link on your website, then check again.</p><div class="cbot"><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div></div>
+    </div>
+    <p class="quiet" data-off="has">We can take a tick away if a maker or studio pretends to be someone else or breaks the rules.</p>
   </div>
 </section>
 
@@ -1906,21 +1927,22 @@
 
 <!-- S1 Agent first: AI helpers and keys -->
 <section class="scr" id="s-agent">
-  <div class="toast" role="status"><i data-icon="check"></i>Key made. Copy it now: we only show it once.</div>
-  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="toast" role="status" data-on="newkey removed2"><i data-icon="check"></i><span data-on="newkey">Key made. Copy it now: we only show it once.</span><span data-on="removed2">Key removed. GitHub can't send versions any more.</span></div>
+  <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
     <div class="rhd"><h1>AI helpers and keys</h1><p class="lede">Anything you can do here, your AI helper can do too: add a game, answer the questions, send it, read your numbers.</p></div>
     <div class="card"><div class="ctop"><h2>Set up your AI helper</h2></div>
-      <p class="quiet">1. Add Ruken to Claude, Cursor or any helper that takes tools:</p><code class="cmd">npx ruken mcp<span class="cp">Copy</span></code>
+      <p class="quiet">1. Paste this where your AI helper adds tools:</p><code class="cmd">npx ruken mcp<span class="cp cpx">Copy</span></code>
       <p class="quiet">2. Say what you want, like "Send Moss Runner's newest version and post what's new."</p>
-      <p class="quiet">3. You say Yes on Ruken once. After that it acts for you, with the role you pick.</p></div>
+      <p class="quiet">3. Ruken asks you once if the helper may act for you, and with which role. <button class="link" onclick="location.hash='agent.askp'">See what it looks like</button></p></div>
     <div class="card"><div class="ctop"><h2>Keys</h2></div>
-      <div class="mem"><span class="ri sm"><i data-icon="link"></i></span><span><b>Claude on Mia's laptop</b><small>Can edit · used 2 minutes ago</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
-      <div class="mem"><span class="ri sm"><i data-icon="link"></i></span><span><b>GitHub: pixelfern/moss-runner</b><small>Sends each push to main as a new version · used yesterday</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
-      <div class="keynew"><small>Your new key</small><code class="cmd">rk_live_7Hq2…f9Ka<span class="cp">Copy</span></code></div>
-      <div class="cbot"><button class="plain"><i data-icon="plus"></i>Make a key</button></div></div>
-    <div class="card sw"><b>Send a new version on every push</b><small>When you push to main on GitHub, we copy it and send it for a check. Playtesters get the playtest branch.</small><i></i></div>
-    <p class="quiet">Big team? Every command works in your build scripts too: <code>npx ruken update --key $RUKEN_KEY</code>.</p>
+      <p class="quiet">A key lets a helper or GitHub act for you.</p>
+      <div class="keynew" data-on="newkey"><div class="mem"><span class="ri sm"><i data-icon="code"></i></span><span><b>Build computer</b><small>Can edit · new</small></span></div><code class="cmd wrapk">ruken-key-7Hq2-mXc9-Lp4T-zR8v<span class="cp cpx">Copy</span></code></div>
+      <div class="mem"><span class="ri sm"><i data-icon="code"></i></span><span><b>Claude on Mia's laptop</b><small>Can edit · used 2 minutes ago</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
+      <div class="mem" data-off="removed2"><span class="ri sm"><i data-icon="code"></i></span><span><b>GitHub: pixelfern/moss-runner</b><small><span data-off="pushoff">New files on GitHub are sent for a check</span><span data-on="pushoff">Only sends when you say so</span> · used yesterday</small></span><button class="link" style="color:#ffb4ae" onclick="location.hash='agent.removeq2'">Remove</button></div>
+      <div class="cbot"><button class="plain" onclick="location.hash='agent.makep'"><i data-icon="plus"></i>Make a key</button></div></div>
+    <div class="card sw" data-cl="pushoff:swoff"><b>Send new versions from GitHub</b><small><span data-off="pushoff">When you put new files on GitHub, we send them for a check. Playtesters get the files marked for playtesting.</span><span data-on="pushoff">Off. New files on GitHub wait until you send them from Versions.</span></small><i></i></div>
+    <p class="quiet">Big team? The same commands work in your own scripts, with a key. <a class="link" href="#kit">How</a></p>
   </div>
 </section>
 
@@ -1984,11 +2006,13 @@
   </div>
 </section>
 <section id="undoq" class="rpanel done" role="dialog" aria-labelledby="udh">
-  <div class="rtop"><h2 id="udh">Undo Mia's price change?</h2><button class="x" aria-label="Close" onclick="location.hash='history'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="udh"><span data-off="about">Undo Leo's price change?</span><span data-on="about">Undo Leo's About change?</span></h2><button class="x" aria-label="Close" onclick="location.hash='history'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-  <p>Hat Pack goes back to $0.99 for players right away. Mia sees it in History.</p>
+  <p data-off="about">Hat Pack goes back to $0.99 for players right away. Leo sees it in History.</p>
+  <p data-on="about">The old About shows on the game page right away. Going back needs no check. Leo sees it in History.</p>
+  <p class="bad1" data-on="ufail">That didn't undo. Check your Wi-Fi or data, then try again.</p>
   </div>
-  <div class="rbot"><button class="go">Undo it</button><button class="alt2">Keep $1.99</button></div>
+  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='history.undone'"><span data-off="ufail">Undo it</span><span data-on="ufail">Try again</span></button><button class="alt2" onclick="location.hash='history'"><span data-off="about">Keep $1.99</span><span data-on="about">Keep it</span></button></div>
 </section>
 <section id="closeq" class="rpanel done" role="dialog" aria-labelledby="clh">
   <div class="rtop"><h2 id="clh">Close "Ideas for level 7"?</h2><button class="x" aria-label="Close" onclick="location.hash='r-talks'"><i data-icon="close"></i></button></div>
@@ -2125,17 +2149,18 @@
 
 <!-- S11 History -->
 <section class="scr" id="s-history">
-  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="toast" role="status" data-on="undone"><i data-icon="check"></i><span>Hat Pack is back to $0.99</span></div>
+  <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>History</h1><p class="lede">Every change anyone made, newest first. An Owner can undo any of them.</p></div>
-    <div class="note undonote"><i data-icon="check"></i><span>Hat Pack is back to $0.99.</span></div>
-    <div class="card">
-      <div class="hist undrow"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>You undid Mia's price change</b><small>Hat Pack $1.99 → $0.99 · just now</small></span><span class="hbtns"><button class="plain hundo">See it</button></span></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>OK'd by Mia · checked by Ruken · 2 hours ago</small></span><span class="hbtns"><button class="plain hundo">See it</button><button class="plain hundo">Undo</button></span></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia changed Hat Pack's price<span class="undpill">Undone</span></b><small>$0.99 → $1.99 · yesterday</small></span><span class="hbtns"><button class="plain hundo">See it</button><button class="plain hundo">Undo</button></span></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia went back to version 1.3</b><small>Moss Runner · 3 days ago</small></span><button class="link">See it</button></div>
-      <div class="hist"><span class="ri sm"><i data-icon="link"></i></span><span><b>Mia's AI helper sent version 1.4</b><small>Using Mia's key · 3 days ago</small></span><button class="link">See it</button></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam joined the team</b><small>Can see numbers · last week</small></span></div>
+    <div class="rhd"><h1>History</h1><p class="lede">Every change anyone made, newest first. An Owner can undo most of them.</p></div>
+    <div class="empty" data-on="nothing"><span class="big"><i data-icon="clock"></i></span><h2>Nothing yet</h2><p class="lede">Every change you or your team make shows up here.</p></div>
+    <div class="card" data-off="nothing">
+      <div class="hist" data-on="undone"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>You undid Leo's price change</b><small>Hat Pack $1.99 → $0.99 · just now</small></span><span class="hbtns"><button class="plain hundo" onclick="location.hash='history.seep'">See it</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>You said yes · checked by Ruken · 2 hours ago</small></span><span class="hbtns"><button class="plain hundo" onclick="location.hash='history.seep'">See it</button><button class="plain hundo" onclick="location.hash='history.undoq.about'">Undo</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Hat Pack's price</b><small>$0.99 → $1.99 · yesterday<span class="undpill" data-on="undone">Undone</span></small></span><span class="hbtns"><button class="plain hundo" onclick="location.hash='history.seep'">See it</button><button class="plain hundo" data-off="undone" data-cl="pad:ring" onclick="location.hash='history.undoq'">Undo</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>You went back to version 1.3</b><small>Moss Runner · 3 days ago</small></span><span class="hbtns"><button class="plain hundo" onclick="location.hash='history.seep'">See it</button><button class="plain hundo" onclick="location.hash='versions'">Undo</button></span></div>
+      <div class="hist"><span class="ri sm"><i data-icon="code"></i></span><span><b>Your AI helper sent version 1.4</b><small>Using your key · 3 days ago</small></span><span class="hbtns"><button class="plain hundo" onclick="location.hash='history.seep'">See it</button><button class="plain hundo" onclick="location.hash='versions'">Undo</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam joined the team</b><small>Can see numbers · last week · change this in Team</small></span></div>
     </div>
   </div>
 </section>
@@ -2166,13 +2191,17 @@
 
 <!-- S13 What pings you -->
 <section class="scr" id="s-notify">
-  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or to your phone.</p></div>
+    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or as a text. Just for you: texts go to the number ending 42, emails to m…@pixelfern.com. <button class="link" onclick="location.hash='studiohome'">Change</button></p></div>
+    <div class="card sw" data-cl="pad:ring"><b>A player needs help</b><small>Text, right away</small><i></i></div>
+    <div class="card sw"><b>Reports on your games</b><small>Text, right away</small><i></i></div>
+    <div class="card sw"><b>Ruken checked a game or a change</b><small>Text, right away</small><i></i></div>
+    <div class="card sw"><b>A change needs your yes</b><small>Text, right away</small><i></i></div>
     <div class="card sw"><b>New reviews</b><small>Email, once a day</small><i></i></div>
-    <div class="card sw"><b>Reports on your games</b><small>Phone, right away</small><i></i></div>
-    <div class="card sw"><b>Sales</b><small>Email, once a day</small><i></i></div>
-    <div class="card sw"><b>Checks: in, sent back, OK needed</b><small>Phone, right away</small><i></i></div>
+    <div class="card sw"><b>Sales and money</b><small>Email, once a day</small><i></i></div>
+    <div class="card sw"><b>Team news: someone joined or left</b><small>Email, once a day</small><i></i></div>
+    <div class="card sw"><b>Your verified tick</b><small>Email, right away</small><i></i></div>
     <div class="card sw off"><b>Every new talk</b><small>Only in the studio inbox</small><i></i></div>
   </div>
 </section>
@@ -2271,6 +2300,40 @@
   <div class="rtop"><h2 id="rmh">Remove Leo from the team?</h2><button class="x" aria-label="Close" onclick="location.hash='team.rolep'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Leo can't change Pixel Fern's games any more. What Leo made stays. Leo's share of the money stops at the end of this month.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='team.rolep'">Keep Leo</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='team.removed'">Remove Leo</button></div>
+</section>
+<section id="backp" class="rpanel done" role="dialog" aria-labelledby="bph">
+  <div class="rtop"><h2 id="bph">Send it back to Leo?</h2><button class="x" aria-label="Close" onclick="location.hash='okchange'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Tell Leo what to change. Leo sees it in the studio inbox.</p>
+    <div class="area tbox" data-scrollto="typing keys" style="min-height:96px;padding:14px;border-radius:18px;background:var(--felt-raised)">Love it! Can you say "windy cliffs" with a capital W?<span class="caret"></span></div><small class="quiet">52 of 300 letters</small></div>
+  <div class="rbot"><button class="go" onclick="location.hash='okchange.okbacksent'">Send it back</button></div>
+</section>
+<section id="makep" class="rpanel done" role="dialog" aria-labelledby="mkh">
+  <div class="rtop"><h2 id="mkh">Make a key</h2><button class="x" aria-label="Close" onclick="location.hash='agent'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><small class="quiet">What's it for?</small><div class="box tbox" style="min-height:56px;font-size:1.15rem" data-scrollto="typing keys">Build computer<span class="caret"></span></div>
+    <div class="choices roles3"><button class="choice on"><b>Can edit</b><span>Changes wait for an Owner's yes.</span></button><button class="choice"><b>Can see numbers</b><span>Reads only.</span></button><button class="choice"><b>Owner</b><span>Everything.</span></button></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash='agent.newkey'">Make the key</button></div>
+</section>
+<section id="askp" class="rpanel done" role="dialog" aria-labelledby="akh">
+  <div class="rtop"><h2 id="akh">Let Claude on Mia's laptop act for you?</h2><button class="x" aria-label="Close" onclick="location.hash='agent'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>It can do what the role allows, for Pixel Fern. You can remove it any time in Keys.</p>
+    <div class="choices roles3"><button class="choice on"><b>Can edit</b><span>Changes wait for an Owner's yes.</span></button><button class="choice"><b>Can see numbers</b><span>Reads only.</span></button><button class="choice"><b>Owner</b><span>Everything.</span></button></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash='agent'">Yes</button><button class="alt2" onclick="location.hash='agent'">No</button></div>
+</section>
+<section id="removeq2" class="rpanel done" role="dialog" aria-labelledby="r2h">
+  <div class="rtop"><h2 id="r2h">Remove the GitHub key?</h2><button class="x" aria-label="Close" onclick="location.hash='agent'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>GitHub can't send new versions any more. You can make a new key any time.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='agent'">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='agent.removed2'">Remove</button></div>
+</section>
+<section id="seep" class="rpanel done" role="dialog" aria-labelledby="seh">
+  <div class="rtop"><h2 id="seh">Leo's price change</h2><button class="x" aria-label="Close" onclick="location.hash='history'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="sheet"><div class="ans"><small>Hat Pack · before</small><b class="was">$0.99</b></div><div class="ans"><small>Hat Pack · after</small><b>$1.99</b></div></div><p class="quiet">Leo · yesterday at 4:12 PM</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='history'">Done</button></div>
+</section>
+<section id="idp" class="rpanel done" role="dialog" aria-labelledby="idh">
+  <div class="rtop"><h2 id="idh">Show your photo ID</h2><button class="x" aria-label="Close" onclick="location.hash='verify'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>A passport, driving licence or ID card. One person at Ruken looks at it, then we delete it.</p>
+    <div class="drops"><button class="drop"><span class="big"><i data-icon="camera"></i></span><b>Take a photo</b></button><button class="drop"><span class="big"><i data-icon="image"></i></span><b>Pick a photo</b></button></div></div>
+  <div class="rbot"><button class="go dim">Send</button></div>
 </section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
