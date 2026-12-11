@@ -260,3 +260,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 14:13 UTC: extras get 4 more prices, up to $39.99.
 - 2026-12-11 14:13 UTC: the verified tick says plainly what it asks for, and is stricter: a little less strict than old Twitter; not many people should have it.
 - 2026-12-11 14:13 UTC: a verified studio gives its business address; a PO box doesn't count.
+- 2026-12-11 14:29 UTC: "filter only new": every screens gallery opens with "Only new" on (it remembers the choice; tapping it shows everything).
+- 2026-12-11 14:32 UTC: "new isn't by the day, it's by if I told you to change something on the page": a New mark goes only on screens changed because the owner asked for a change on that page. This replaces the 02:20 UTC day rule.
