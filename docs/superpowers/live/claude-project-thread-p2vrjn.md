@@ -1,0 +1,4 @@
+- Current task: redraw the Gamepad help picture once for every page (brief: project files reviews/gamepad-drawing/brief.md)
+- Last commit: c7427ba (2026-12-11 05:19 UTC)
+- Next step: reshoot the 6 help states, upload to R2, open the draft PR, merge on green
+- Open decisions: none
