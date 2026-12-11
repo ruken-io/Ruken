@@ -1,0 +1,4 @@
+- Task: profile type switch (owner 2026-12-11 13:59 UTC), lane 1, profile.html only
+- Last commit: 858b1db (2026-12-11 14:18 UTC)
+- Next: reshoot all 270 profile states to R2, draft PR, ready, auto-merge
+- Open decisions: none
