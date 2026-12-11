@@ -519,6 +519,60 @@
   }
   /* upright phone: the reviews loading rows fade like the list */
   @media (max-width: 600px) and (orientation: portrait) { .rskel { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); } }
+  /* Consistency pass, Fable rerun (12-11): the 31 findings in reviews/play-consistency-fable. */
+  /* only the Play card itself keeps its shadow (owner 01:02 and 01:08 UTC 12-05) */
+  .rv, .wr { box-shadow: none; }
+  /* done tick before the title, as on every approved done card */
+  .rv .dtk { margin-left: 0; }
+  /* one second button: 30px corners, 18.4px words; 60 tall on a computer, 68 on an upright tablet */
+  .rv .foot .two button, .wr .yn button, .rfail .again, .wr.small .later { border-radius: 30px; }
+  @media (min-width: 601px) and (min-height: 501px) {
+    .rv .foot .two button, .wr .yn button, .rfail .again, .wr.small .later { min-height: 60px; font-size: 1.15rem; }
+    .rv .foot .two button { gap: 8px; padding: 0 10px; white-space: nowrap; } .rv .two .icon { width: 24px; height: 24px; }
+    /* report rows as on the approved report cards */
+    #pb .pick { gap: 8px; } #pb .pick button { min-height: 60px; font-size: 1.1rem; }
+    /* Write a review: the same title, star and line sizes as the other cards and the game page's form */
+    #wr .top h2 { font-size: 2rem; }
+    .wr .stars5 button { width: 60px; height: 60px; border-radius: 18px; }
+    body.pad.write:not(.keys) .stars5 .pf { border-radius: 18px; }
+  }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) {
+    .rv .foot .two button, .wr .yn button, .rfail .again, .wr.small .later, #pb .pick button { min-height: 68px; }
+    #pb .pick button { font-size: 1.15rem; }
+  }
+  /* the report questions are plain, as on the approved report cards */
+  #pb > .mid > .q, #pb .tx .q { font: 400 1.1rem/1.45 var(--font-text); color: #e9f2ee; }
+  @media (max-width: 600px) and (orientation: portrait) { #pb > .mid > .q, #pb .tx .q { font-size: 1rem; line-height: 1.25; } }
+  @media (max-height: 500px) and (orientation: landscape) { #pb > .mid > .q, #pb .tx .q { font-size: .95rem; } }
+  /* the line under the stars: "Pick a star" until one is picked, as on the game page */
+  #wr .says { visibility: visible !important; display: block !important; color: var(--sage); }
+  @media (min-width: 601px) and (min-height: 501px) { #wr .says { font: 600 1rem/1.35 var(--font-text); } }
+  #wr .says .sy1 { display: none; } #wr .says .sy0 { font-weight: 400; }
+  body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .says .sy1 { display: inline; color: #fff; } body:is(.filled, .change, .busy, .failed, .typing, .keys) #wr .says .sy0 { display: none; }
+  body.keys #wr .says { display: none !important; }
+  /* Save changes can't be used until something changes, as on the game page */
+  body.write.change #wr .post { background: #0b4a72 !important; color: rgb(255 255 255 / .82); pointer-events: none; }
+  /* your own review: Change, with the pencil, as on the game page */
+  .rv .write .wi1 { display: none; } body:is(.posted, .mine, .changed) .rv .write .wi0 { display: none; } body:is(.posted, .mine, .changed) .rv .write .wi1 { display: inline-block; }
+  /* before 15 minutes: Write a review stays in its place in the can't-use look, the note above it */
+  body.short .rv .write { display: flex; background: #0b4a72 !important; color: rgb(255 255 255 / .82); pointer-events: none; }
+  body.short .rv .foot .two { grid-template-columns: 1fr 1fr; }
+  @media (max-height: 500px) and (orientation: landscape) { body.short .rv .foot .two { grid-template-columns: 1fr 1fr; } .rv .foot .two button { padding: 0 8px; gap: 6px; white-space: nowrap; } }
+  /* didn't load: left-aligned in a raised panel, as the Inbox and the game page's store */
+  body.failed.reviews .rfail { background: var(--felt-raised); padding: 20px; justify-items: stretch; text-align: left; border-radius: 30px; gap: 8px; }
+  .rfail b { font: 600 1.15rem/1.2 var(--font-text) !important; } .rfail p { color: var(--sage); text-wrap: balance; margin: 0; }
+  .rfail .again { width: 100%; background: var(--felt); margin-top: 6px; }
+  /* No reviews yet: a bold line and a plain one, no picture, as on the game page and the profile */
+  .nor .big { display: none !important; }
+  body.none .nor { justify-items: start; text-align: left; gap: 6px; }
+  .nor b { font: 600 1.15rem/1.2 var(--font-text) !important; } .nor p { color: var(--sage); margin: 0; }
+  /* Thanks for telling us: close on the right of the top row, as on the Feed and the game page */
+  .wr .top .x { margin-left: auto; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  @media not ((min-width: 601px) and (min-height: 501px)) { .wr .top .x { width: 44px; height: 44px; } }
+  /* a report about something not OK gets the same promise as Report this game */
+  /* no owner answer yet on the Feed and game page looks: a failed report keeps "Send report", as the Feed's and game page's report cards do */
+  body.failed.problem #pb .p3 { display: none; } body.failed.problem #pb .p0 { display: inline; }
+  #ps .u1 { display: none; } body.unsafe #ps .u0 { display: none; } body.unsafe #ps .u1 { display: inline; }
 </style>
 </head>
 <body class="closed">
@@ -556,23 +610,23 @@
     </footer>
   </aside>
   <section class="rv" aria-label="Reviews of Moss Runner">
-    <header class="top"><button class="bk" aria-label="Back" onclick="go('open')"><i data-icon="back"></i></button><h2>Reviews</h2><span class="dtk"><i data-icon="check"></i></span></header>
+    <header class="top"><button class="bk" aria-label="Back" onclick="go('open')"><i data-icon="back"></i></button><span class="dtk"><i data-icon="check"></i></span><h2>Reviews</h2></header>
     <div class="mid">
     <div class="sum"><span class="big">4.6</span><span><span class="word">★★★★★ Players love it</span><span class="cnt"><span class="n0">128</span><span class="n1">129</span> reviews<span class="dot"> · </span><span class="tf">94% would tell a friend</span></span></span></div>
-    <p class="cant">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p>
-    <div class="thanks"><i data-icon="check"></i><span class="t0">Thanks! Your review is up.</span><span class="t1">Saved.</span></div>
+    <div class="thanks"><i data-icon="check"></i><span class="t0">Your review is up</span><span class="t1">Saved</span></div>
     <div class="nor"><span class="big"><i data-icon="star"></i></span><b>No reviews yet</b><p>Be the first to say what you think.</p></div>
     <div class="rskel" aria-hidden="true"><div><i></i><b class="n"></b><b class="s"></b><b class="p"></b><b class="w"></b><b class="w2"></b></div><div><i></i><b class="n"></b><b class="s"></b><b class="p"></b><b class="w"></b><b class="w2"></b></div><div><i></i><b class="n"></b><b class="s"></b><b class="p"></b><b class="w"></b><b class="w2"></b></div></div>
     <div class="rfail"><b>Reviews didn't load</b><p>Check your Wi-Fi or data, then try again.</p><button class="again pf2"><i data-icon="restart"></i>Try again</button></div>
     <div class="list">
-      <article class="rev me"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9bd3ff,#2a7de1)"></span>You<span class="st">★★★★<span class="se">★</span></span></div><span class="meta">Played 2 hours · <span class="m0">just now</span><span class="m1">2 days ago</span><span class="m2">changed just now</span></span><p>Fun and cute. I keep coming back for one more run.</p></article>
-      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p></article>
-      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★<span class="se">★</span></span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
-      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p></article>
+      <article class="rev me"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9bd3ff,#2a7de1)"></span>You<span class="st">★★★★<span class="se">★</span></span></div><span class="meta">Played 2 hours ·&nbsp;<span class="m0">On 1.4 ·&nbsp;just now</span><span class="m1">On 1.4 ·&nbsp;2 days ago</span><span class="m2"><span style="white-space:nowrap">Changed after 1.4</span> ·&nbsp;just now</span></span><p>Fun and cute. I keep coming back for one more run.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours ·&nbsp;On 1.4 ·&nbsp;3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★<span class="se">★</span></span></div><span class="meta">Played 40 minutes ·&nbsp;On 1.4 ·&nbsp;1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours ·&nbsp;On 1.4 ·&nbsp;2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p></article>
     </div>
     </div>
     <footer class="bot foot">
-      <div class="two"><button class="all" onclick="location.href='game.html#reviews.fromplay'">All reviews<i data-icon="next"></i></button><button class="write" onclick="go('write')"><i data-icon="star"></i><span class="w0">Write a review</span><span class="chg">Change your review</span><span class="chs">Change it</span></button></div>
+      <p class="cant">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p>
+      <div class="two"><button class="all" onclick="location.href='game.html#reviews.fromplay'">All reviews<i data-icon="next"></i></button><button class="write" onclick="go('write')"><i data-icon="star" class="wi0"></i><i data-icon="edit" class="wi1"></i><span class="w0">Write a review</span><span class="chg">Change your review</span><span class="chs">Change</span></button></div>
       <button class="go solid pf" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
       <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div>
     </footer>
@@ -580,7 +634,7 @@
   <section class="wr" id="wr" aria-label="Write a review of Moss Runner">
     <header class="top"><button class="bk" aria-label="Back" onclick="go('reviews')"><i data-icon="back"></i></button><h2><span class="h0">Write a review</span><span class="h1">Change your review</span></h2></header>
     <div class="mid">
-    <div class="st"><span class="q">How many stars?</span><div class="stars5"><button class="f pf">★</button><button class="f">★</button><button class="f">★</button><button class="f">★</button><button>★</button></div><span class="says">4 stars: really good</span></div>
+    <div class="st"><span class="q">How many stars?</span><div class="stars5"><button class="f pf">★</button><button class="f">★</button><button class="f">★</button><button class="f">★</button><button>★</button></div><span class="says"><span class="sy0">Pick a star</span><span class="sy1">4 stars: really good</span></span></div>
     <div class="yq"><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="f">Yes</button><button>No</button></div></div>
     <div class="tx"><span class="q">What did you think?</span><div class="area"><span class="ph">What did you like? What could be better?</span><span class="tw">Fun and cute. I keep coming back for one more run.</span><span class="caret"></span></div><span class="kind">Be kind. Others will read this.</span></div>
     <div class="tg"><span>Show that I played for 2 hours</span><i></i></div>
@@ -604,13 +658,13 @@
     <div class="pick k2"><button class="on pf">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button>Something else</button></div>
     <div class="tx"><span class="q">Tell us what's wrong (you can leave it empty)</span><div class="area"><span class="ph">What happened?</span><span class="caret"></span></div></div>
     </div>
-    <footer class="bot"><p class="bad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="post solid" onclick="go('problemsent')"><span class="p0">Send report</span><span class="pk">Pick a reason</span><span class="p2"><span class="spin"></span>Sending</span><span class="p3"><i data-icon="restart"></i>Try again</span></button>
+    <footer class="bot"><p class="bad">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="post solid" onclick="go(document.body.classList.contains('unsafe') ? 'problemsent.unsafe' : 'problemsent')"><span class="p0">Send report</span><span class="pk">Pick a reason</span><span class="p2"><span class="spin"></span>Sending</span><span class="p3"><i data-icon="restart"></i>Try again</span></button>
     <div class="links"><button class="later" onclick="go('closed')">Keep playing</button></div>
     <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
   </section>
   <section class="wr small" id="ps" role="dialog" aria-labelledby="psh">
-    <header class="top"><span class="big"><i data-icon="check"></i></span><h2 id="psh">Thanks for telling us</h2></header>
-    <div class="mid"><p class="say">Pixel Fern and Ruken will look at it. We'll tell you in your inbox what happens.</p></div>
+    <header class="top"><span class="big"><i data-icon="check"></i></span><h2 id="psh">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="go('closed')"><i data-icon="close"></i></button></header>
+    <div class="mid"><p class="say"><span class="u0">Pixel Fern and Ruken will look at it. We'll tell you in your inbox what happens.</span><span class="u1">We'll look at it soon.</span></p></div>
     <footer class="bot"><button class="post solid pf" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
     <button class="later" onclick="location.href='game.html'">Back to game page</button>
     <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>

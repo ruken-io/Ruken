@@ -47,8 +47,8 @@ const out = []; const ok = (name, cond, info) => out.push(`${cond ? 'PASS' : 'FA
   for (const h of ['reviews','reviews.changed','reviews.short']) { const v = await ev('s', h, `return [...document.querySelectorAll('.rv .two button')].filter(x=>x.offsetParent).map(x=>({over:x.scrollWidth>x.clientWidth+1, w:x.clientWidth, sw:x.scrollWidth}))`); ok(`sideways ${h} buttons no overflow`, v.every(x=>!x.over), v); }
   // 3.7 face edge lines up
   for (const sz of 'tpsc') { const v = await ev(sz, 'reviews', `const v=[...document.querySelectorAll('.rev')].find(x=>x.getClientRects().length); const a=v.querySelector('.who .avatar').getBoundingClientRect(), m=v.querySelector('.meta').getBoundingClientRect(); return {edge:a.x-2, meta:m.x}`); ok(`3.7 ${sz} face edge = text edge`, Math.abs(v.edge - v.meta) <= 0.6, v); }
-  // 3.8 rfail centred
-  for (const sz of 'tpsc') { const v = await ev(sz, 'reviews.failed', `const b=R('.rfail b'), c=R('.rv'); return {b:b.x+b.w/2, c:c.x+c.w/2, bg:getComputedStyle(document.querySelector('.rfail')).backgroundColor}`); ok(`3.8 ${sz} rfail centred, no box`, Math.abs(v.b - v.c) <= 3 && v.bg === 'rgba(0, 0, 0, 0)', v); }
+  // 3.8 rfail: replaced by the consistency Fable rerun (b1 #13, b2 #14): left-aligned in a raised panel, as the Inbox and the game page's store
+  for (const sz of 'tpsc') { const v = await ev(sz, 'reviews.failed', `const f=document.querySelector('.rfail'); const r=document.createRange(); r.selectNodeContents(f.querySelector('b')); const b=r.getBoundingClientRect(), pn=f.getBoundingClientRect(); return {left:Math.round(b.x-pn.x), align:getComputedStyle(f).textAlign, bg:getComputedStyle(f).backgroundColor}`); ok(`3.8 ${sz} rfail left in a raised panel`, v.align === 'left' && v.left <= 24 && v.bg !== 'rgba(0, 0, 0, 0)', v); }
   // 4.1 sideways pad.keys gap
   { const v = await ev('s', 'write.pad.keys', `return {gap: R('#wr .post').y - R('#wr .area').b, scroll: document.querySelector('#wr > .mid').scrollHeight - document.querySelector('#wr > .mid').clientHeight}`); ok('4.1 sideways keys box-button gap >= 8, no scroll', v.gap >= 8 && v.scroll <= 0, v); }
   // 4.2 phone typing gap
