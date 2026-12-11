@@ -300,3 +300,17 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 20:31 UTC (card): the creator split (creators paid out of the studio's pool, beside the team shares) stays for the money mockup step, not drawn in the Studio now.
 - 2026-12-11 20:31 UTC: the Studio is done ("Studio is good, let's proceed"), signed off after the three passes (PRs 40, 46, 49) and the owner's notes (PRs 50, 51). Next in the mockup order: own pages.
 - 2026-12-11 20:31 UTC: "Studio is good, let's proceed": Studio (mockup step 2) is signed off; next is step 3, ruken.io plus the People and Store leftovers, drawn first and shown before the 3 passes.
+- 2026-12-11 20:43 UTC (card): Ruken's acceptance rate shows on ruken.io only once there are real numbers; until then the landing says every game is played by us before it goes out (drawn: `site.html#home`, `#home.rateon`).
+- 2026-12-11 20:43 UTC (card): sign-up and Join get one small line under the main button, "By joining you agree to the Terms and Privacy", linking to the new pages.
+- 2026-12-11 20:44 UTC: "It's free for now, but 9.99 on launch": the membership is free during the public beta and $9.99 a month from launch; ruken.io and Settings say both (replaces the 20:43 "Ruken is $9.99" reading; Join keeps its approved $0 screens).
+- 2026-12-11 20:43 UTC (card): in the phone apps the buy card says plainly that the store takes a cut, so it costs a little more there, and names the ruken.io price.
+- 2026-12-11 20:43 UTC (card): Block, Mute and Restrict sit behind a ⋯ button in the top row of another member's page, with Report; the Report link at the page foot stays.
+- 2026-12-11 20:54 UTC (card): the ruken.io landing is the longer page with sections (members, how the feed works, makers with the acceptance rate, get the apps, footer).
+- 2026-12-11 20:55 UTC (card): a signed-in member who opens ruken.io lands on the feed; the landing is for new visitors and the About link.
+- 2026-12-11 20:55 UTC (card): the top of the ruken.io landing is a wall of games, Xbox Game Pass style (tiles with each game's name), beside the words.
+- 2026-12-11 20:55 UTC (card): the Ask Ruken help chat lives in the member's inbox, as a thread like the drawn questions to studios (the helper answers first, a person takes over); Ask Ruken on Help opens it.
+- 2026-12-11 20:57 UTC: the ruken.io landing is GTM optimized and differentiation focused. Players: fun, short games playable anywhere, for people who play games but would not call themselves gamers. Makers: they use AI and don't want to sit in a sea of slop.
+- 2026-12-11 21:01 UTC: do GTM research for the landing; it should be highly optimized for converting.
+- 2026-12-11 21:03 UTC (card): visitors sign in before they play, as now; no play-before-sign-in on the landing.
+- 2026-12-11 21:04 UTC: the landing follows V1's landing (RukenAppV1 /about: Lyft's order, wall of clips behind the words, audience cards, price, steps, real app pictures, makers' pay, closing photo cards, built in the open), which was much better.
+- 2026-12-11 21:11 UTC: both V1 landing lines still hold for V2: no ads before or during a game; most of Ruken's code is on GitHub, the feed's picking and anti-cheat stay private.

@@ -254,17 +254,6 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 
 | Page | Button or link | Opens (not drawn) | Topic | Slice |
 |---|---|---|---|---|
-| Profile, Settings | (no row yet) | Text notices you turn on: new extras, playtest invites, wishlist games out; STOP | 12 | 11 |
-| Profile, Settings | (no row yet) | People: who you blocked, muted and restricted | 8 | 7 |
-| Profile, Settings | (no row yet) | Video quality | 5 | 7 |
-| Profile, Settings | (no row yet) | Membership: what you have, cancel, join again, the membership refund | 9 | 9 |
-| Profile, a member's page | page menu (Report only today) | Block, mute, restrict | 8 | 7 |
-| Profile, a member's page | (no tile yet) | What friends are playing, played and earned, each switchable | 8 | 7 |
-| Feed | Search | Members in the results (today: games and makers only) | 1 | 7 |
-| Profile, Settings, Cookies; sign-in sheets, cookie notice | Read the whole Cookies page | The Cookies page | 12 | 6 |
-| Sign-up, Join | (no link yet) | Terms and Privacy pages | 12 | 6 |
-| Every page | (no link yet) | Help, About Ruken for players and makers, How the feed works | 12 | 6 |
-| Inbox, Alerts | Turn on alerts | The phone's or browser's ask to send push notices, and what we say before it | 13 | 11 |
 | Play | (no button yet) | Extras while playing, and the buy card a game opens; back in the game with it unlocked | 9 | 9 |
 | Play | (no button yet) | The achievement pop-up when a game reports one | 2 | 9 |
 | Studio, Help from Ruken | Read (each quick answer) | Help articles | 12 | 11 |
@@ -276,7 +265,6 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Studio, Money | Open (a month) | One month's statement, and asking about a line | 10 | 10 |
 | Studio, Money | (no link yet) | The public split page; cash out as cash, Bitcoin or Solana | 10 | 10 |
 | Studio, the check | (staff side) | Staff review, AI verdicts, appeals, reports queue, take-downs, held pictures and links, the record of staff actions | 11 | 8 |
-| Apps | (no screen yet) | Download page, App Store and Google Play pages, buying through a store, restore purchases, links that open the app | 13 | 11 |
 | Creator studio, Sent for a check; one fan clip | (inbox) | The creator's inbox notices: a fan clip passed, was sent back, or was hidden because the maker turned fan clips off | 14 | 10a |
 | Studio, Preview | Try it | A try mode for team and playtesters: the game runs without saving, with a "This is a try" bar | 7 | 4 |
 | Studio, Team and AI helpers | Turn it on (two-step sign-in) | Turning on two-step sign-in for an Owner | 4 | 4 |
@@ -372,12 +360,12 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | You page: saved, liked, reposted and sent games; account; My games (V2 22:04) | 3, 5 | Drawn: you `#one` `#split` |
 | Your games (library): Continue, recently played, hours in each game, DLC and passes you own, your wishlist (apps spec) | 5 | Drawn: you `#one #played #wishlist #bought` |
 | A player's own page, like a maker's: photo, banner, links, sections they arrange (apps spec); others see only a member's reposts and reviews (owner's card, 2026-12-06 18:22 UTC) | 7 | Drawn: profile `#player`. V1's "under-18 pages friends only" is overruled: teens show in follower lists like everyone (owner's card, 2026-12-06 19:00 UTC) |
-| Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Needs (in-app alerts are drawn: inbox `#pings`) |
+| Settings: notifications (each off until turned on), People (blocked, muted, restricted), Video quality (apps spec; video quality) | 7 | Drawn: profile `#player.mine.snote` `.speople` `.svid` (in-app alerts: inbox `#pings`) |
 | Language: Ruken picks from your phone or browser, and you can change it in Settings (owner, 2026-12-05 17:24 UTC); the button is also on the cookie notice and sign-in (owner, 19:30 UTC) | 3 | Drawn: you `#language`, sheets `#lang` |
 | Inbox: replies to your reviews and talks, makers' answers, playtest yes, wishlist games out, game news, reports looked at, new followers; a bell in the menu; What pings you (owner, 2026-12-05 17:31 UTC; Your turn stays games friends sent) | 5 | Drawn: inbox |
 | Studio inbox: checks, reports, team changes waiting for an OK, help answers, reviews, sales (owner, 2026-12-05 17:22 UTC) | 4 | Drawn: studio `#inbox` |
 | Your computers (the CLI's keys) (Ruken from your computer 4.2) | 3 | Part: you |
-| Membership in the profile's Settings: what you have, cancel, join again (main design 5.6) | 9 | Needs |
+| Membership in the profile's Settings: what you have, cancel, join again (main design 5.6) | 9 | Drawn: profile `#player.mine.smem` (`.mpaid` `.cancelq` `.cancelled` `.notmem` `.restored`) |
 
 ### Topic 6: Maker page and its editor
 
@@ -418,10 +406,10 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Follow a maker (maker credit and follow) and follow a game (apps spec) | 5 | Part: maker Follow; following a game needs drawing |
 | Friends are two people who follow each other (games sent to you D2) | 5 | No screen of its own |
 | Send a game to friends from Share; Your turn (games sent to you) | 5 | Part: share panel; the friend picker needs drawing |
-| What friends are playing, played and earned, each switchable (apps spec, Friends) | 7 | Needs |
-| Block, mute, restrict, and the People list (apps spec, Friends) | 7 | Needs |
+| What friends are playing, played and earned, each switchable (apps spec, Friends) | 7 | Drawn: profile `#player.friend`, switches `#player.mine.sfriends` |
+| Block, mute, restrict, and the People list (apps spec, Friends) | 7 | Drawn: profile ⋯ `#player.pmenu` (`.muteon` `.restrq` `.blockq` `.blocked`), People `#player.mine.speople` |
 | Followers and following lists, open to anyone; teens show in them like everyone (owner's cards, 2026-12-06 18:45 and 19:00 UTC) | 7 | Drawn: profile `#fol` `#folg` |
-| Search finds members | 7 | Needs |
+| Search finds members | 7 | Drawn: feed `#search.srmem` |
 | Report on every page, review, reply, talk and person (apps spec; V2 07:42) | 4, 5, 7 | Part: drawn on game (`#thread.report` `.reported`), feed and maker page; people still to draw |
 
 ### Topic 9: Store: membership, DLC and season passes
@@ -429,12 +417,12 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Feature | Slice | Mockup |
 |---|---|---|
 | Membership: Join, Pay through Coinflow's checkout inside our page (owner 09:05 UTC), You're a member; priced $0 (V2 00:10; V1 /join) | 3 | Drawn: join `#join` `#pay` `#done` |
-| Cancel and join again (V1 slice 1) | 9 | Needs |
+| Cancel and join again (V1 slice 1) | 9 | Drawn: profile `#player.mine.smem.mpaid.cancelq` `.cancelled`, Join again |
 | DLC: a one-off extra a member buys (makers' sales) | 9 | Drawn: game `#store` |
 | Subscriptions: in V1 the owner's word meant a season pass, "like battle passes", bought once for a season and never renewing (makers' sales, "31. B"). The owner picked the season pass on the 2026-12-05 08:42 UTC card; drawn as Moss Pass, $4.99 | 9 | Drawn: game `#store` |
 | The buy card: from the game page, the Extras button while playing, or opened by the game; back in the game with it unlocked (makers' sales 5.2) | 9 | Needs |
-| Refunds: dropped for extras and season passes; only Ruken membership is refunded (owner, 2026-12-05 08:55 UTC; V1 makers' sales 5.8 refunded extras bought in the 14 days before a game came off) | 9 | Part (store and buy card say extras can't be refunded; the membership refund still to draw) |
-| Restore purchases, and what you own showing on every device (apps spec) | 11 | Needs |
+| Refunds: dropped for extras and season passes; only Ruken membership is refunded (owner, 2026-12-05 08:55 UTC; V1 makers' sales 5.8 refunded extras bought in the 14 days before a game came off) | 9 | Drawn: store and buy card say extras can't be refunded; membership refund `#player.mine.smem.mpaid.refundq` `.refunded` |
+| Restore purchases, and what you own showing on every device (apps spec) | 11 | Drawn: profile `#player.mine.smem.restored` |
 | A real membership price ($9.99 a month, owner 2026-12-11), free-play day codes, bringing a member (main design 6) | after public launch (V2 00:10: membership stays $0 until then) | Needs, when it comes |
 
 ### Topic 10: Maker money
@@ -465,21 +453,21 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 
 | Feature | Slice | Mockup |
 |---|---|---|
-| Every notice by text, one link at most, STOP honoured (texts not email) | 11 | Needs (the texts themselves) |
-| Notices a person turns on: new DLC, playtest invite, membership renews (apps spec) | 11 | Needs |
-| Wishlisters told when the game comes out (wishlist) | 12 | Needs |
-| The help chat by text and on Help: Claude Haiku answers, a person takes over (help chat) | 11 | Needs |
-| About page for players and makers (landing page) | 6 | Needs |
-| Terms, Privacy, Cookies, Help ported (V2 22:04) | 6 | Needs (restyle) |
+| Every notice by text, one link at most, STOP honoured (texts not email) | 11 | Drawn: site `#texts` `.lock` `.notes` `.stop` |
+| Notices a person turns on: new DLC, playtest invite, membership renews (apps spec) | 11 | Drawn: profile `#player.mine.snote`, site `#texts.notes` |
+| Wishlisters told when the game comes out (wishlist) | 12 | Drawn: site `#texts.notes` (the text) |
+| The help chat by text and on Help: Claude Haiku answers, a person takes over (help chat) | 11 | Drawn: Help `site.html#help` `#ans`; the chat is an inbox thread (owner card 2026-12-11), inbox `#ruken.gen` |
+| About page for players and makers (landing page) | 6 | Drawn: site `#home` (V1's layout, owner 2026-12-11 21:04 UTC), `#home.rateon` |
+| Terms, Privacy, Cookies, Help ported (V2 22:04) | 6 | Drawn: site `#terms` `#privacy` `#cookiep` `#help` (V1's full text comes in at slice 6) |
 
 ### Topic 13: Apps
 
 | Feature | Slice | Mockup |
 |---|---|---|
-| Phone apps (Capacitor) and computer apps (Tauri) from the same screens (apps spec) | 11 | Needs |
-| App Store, Google Play and Ruken's own download first; Mac App Store, Microsoft Store and Linux stores after public launch (V1 roadmap) | 11, after | Needs (store pages) |
-| Buying in the apps through each store, 10% higher where a store takes a cut (apps spec) | 11 | Needs |
-| Push notifications, links that open in the app, the offline screen (apps spec) | 11 | Needs |
+| Phone apps (Capacitor) and computer apps (Tauri) from the same screens (apps spec) | 11 | Drawn: site `#apps` (download) |
+| App Store, Google Play and Ruken's own download first; Mac App Store, Microsoft Store and Linux stores after public launch (V1 roadmap) | 11, after | Drawn: site `#apps` `.android` `.iphone`, `#listing` |
+| Buying in the apps through each store, 10% higher where a store takes a cut (apps spec) | 11 | Drawn: site `#storebuy` `.storesheet` `.bought` |
+| Push notifications, links that open in the app, the offline screen (apps spec) | 11 | Drawn: site `#push` `.os` `.pushno`, `#openapp`, `#offapp` |
 | A test copy beside the live one (V2's preview per pull request), and feature switches (apps spec) | 1, 11 | No screen |
 | A/B tests (apps spec) | after public launch | No screen |
 

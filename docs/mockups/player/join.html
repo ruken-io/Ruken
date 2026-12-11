@@ -516,6 +516,8 @@
     body:is(.typing, .keys) .kbar { left: 50%; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); border-radius: 26px; }
     body.keys .padkeys button { min-height: 36px; font-size: .95rem; } body.keys .pk-hints { font-size: .8rem; } body.keys .pk-hints kbd { width: 22px; height: 22px; }
   }
+  /* Terms and Privacy line under Continue (owner card 2026-12-11 20:43 UTC). */
+  #s-join .cbot .tos { grid-column: 1 / -1; order: 9; text-align: center; margin: 0; } .tos a { color: var(--pay-light); font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body class="join">
@@ -538,7 +540,7 @@
             <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small>When paid plans start</small></button>
           </div>
           <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b><span class="b2"> We'll text you before it ever costs money. You can stop any time.</span></span></p>
-          <div class="cbot"><button class="main solid pf go1" onclick="location.hash=document.body.classList.contains('signedout') ? 'join.signedout.signin' : 'pay'">Continue</button><button class="quiet" onclick="location.href=from">Not now</button></div>
+          <div class="cbot"><button class="main solid pf go1" onclick="location.hash=document.body.classList.contains('signedout') ? 'join.signedout.signin' : 'pay'">Continue</button><button class="quiet" onclick="location.href=from">Not now</button><p class="fine tos">By joining you agree to the <a href="site.html#terms">Terms</a> and <a href="site.html#privacy">Privacy</a>.</p></div>
         </div>
         <div class="card memcard">
           <div class="ctop"><span class="big"><i data-icon="check"></i></span><h2>Play any game</h2></div>

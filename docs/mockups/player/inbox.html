@@ -65,7 +65,7 @@
   .wbox { display: none; gap: 12px; } body.writing .wbox { display: grid; } body.writing .ans2.fixd0, body.writing .rptl { display: none; }
   .area2 { min-height: 110px; padding: 14px; border-radius: 18px; background: var(--felt-raised); font: 400 1.05rem/1.4 var(--font-text); } .wbox .main { width: 100%; }
   /* Ask Ruken instead (owner 19:37 UTC 12-05): Ruken's AI helper answers first, a person at Ruken takes over when
-     it can't fix it (plan: the help chat). #helpthread.waiting.asking #ruken #ruken.person #ruken.personans #ruken.done */
+     it can't fix it (plan: the help chat). #helpthread.waiting.asking #ruken #ruken.person #ruken.personans #ruken.done; Ask Ruken from Help: #ruken.gen (see the block at the end) */
   .dimq { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 5; }
   .askq { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; flex-direction: column; gap: 14px; padding: 26px 24px 28px; border-radius: 30px 30px 0 0; background: var(--felt); box-shadow: 0 -10px 40px rgb(0 0 0 / .4); }
   body:is(.asking, .report, .reported) .dimq { display: block; } body.asking #askq, body.report #rptq, body.reported #rptd { display: flex; }
@@ -339,6 +339,13 @@
   /* even lines */
   .ib b, .ib small, .ib .q, .sw b, .sw small, .lede, .none p, .failc h2, .sbad2, .askq h2, .askq .amid p, .otherbox, .why2 button, .fixd1, .wait, .hbot p { text-wrap: balance; }
   .msg p { text-wrap: pretty; }
+  /* Ask Ruken from Help (owner card 2026-12-11 20:55 UTC): the help chat is this same thread in the inbox, about
+     anything. #ruken.gen.first.writing (asking), #ruken.gen.thinking.now, #ruken.gen, #ruken.gen.person, #ruken.gen.personans,
+     #ruken.gen.done, #ruken.gen.personans.writing; with a gamepad, .pad.keys. */
+  .g1, .g3 { display: none; } body.gen .g0 { display: none; } body.gen .g1 { display: inline; } body.gen .g2 { display: inline; }
+  body.gen.first .g2 { display: none; } body.gen.first .g3 { display: inline; }
+  body.gen #s-ruken .about, body.gen #s-ruken .pfm { display: none !important; }
+  body.gen.first #s-ruken .msg, body.gen.first #s-ruken .wait, body.gen.first #s-ruken .hbot, body.gen.first #s-ruken .fixd1 { display: none !important; }
 </style>
 </head>
 <body class="inbox">
@@ -452,19 +459,19 @@
 </section>
 
 <section class="scr" id="s-ruken">
-  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Your question</h1></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1><span class="g0">Your question</span><span class="g1">Ask Ruken</span></h1></header>
   <div class="col">
-    <div class="rhd"><p class="lede">Now with Ruken. Pixel Fern's team still sees it.</p></div>
+    <div class="rhd"><p class="lede"><span class="g0">Now with Ruken. Pixel Fern's team still sees it.</span><span class="g1">Ruken's helper, an AI, answers first. A person at Ruken takes over if you need one.</span></p></div>
     <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
-    <div class="msg me"><span class="mtop"><small>You · 2 days ago</small></span><p>My Hat Pack isn't showing in the game.</p></div>
+    <div class="msg me"><span class="mtop"><small>You · 2 days ago</small></span><p><span class="g0">My Hat Pack isn't showing in the game.</span><span class="g1">I paid for this month but I don't want it any more. Can I get my money back?</span></p></div>
     <div class="msg think"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span></span><span class="dots3"><span></span><span></span><span></span></span></div>
-    <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">Yesterday</span><span class="d2">Just now</span></small></span><p>Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</p></div>
+    <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">Yesterday</span><span class="d2">Just now</span></small></span><p><span class="g0">Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</span><span class="g1">Yes, membership can be refunded. Open your page, tap the gear, then Membership, then Ask for your money back. Extras you bought stay yours, and can't be refunded.</span></p></div>
     <div class="msg me p1"><span class="mtop"><small>You · yesterday</small></span><p>I still need help</p></div>
     <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
-    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>Yesterday</small></span><p>Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</p></div>
+    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>Yesterday</small></span><p><span class="g0">Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</span><span class="g1">I've sent this month's $9.99 back to your card. It shows in a few days. Moss Pass stays yours.</span></p></div>
     <div class="msg pfm"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>Today</small></span><p>Sorry we were slow! Jo's fix is right. We've stopped it happening to anyone else.</p></div>
     <div class="msg me rsnt"><span class="mtop"><small>You · just now</small></span><p>It's there now on my phone. Will it show on my computer too?</p></div>
-    <div class="wbox rwb"><div class="ctop"><h2>Write back to Ruken</h2><button class="x" aria-label="Close" onclick="location.hash='ruken.personans'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px">It's there now on my phone. Will it show on my computer too?<span class="caret"></span></div><div class="cbot"><button class="main solid">Send to Ruken</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+    <div class="wbox rwb"><div class="ctop"><h2><span class="g0 g2">Write back to Ruken</span><span class="g3">What do you need help with?</span></h2><button class="x" aria-label="Close" onclick="location.hash='ruken.personans'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px"><span class="g0 g2">It's there now on my phone. Will it show on my computer too?</span><span class="g3">I paid for this month but I don't want it any more. Can I get my money back?</span><span class="caret"></span></div><div class="cbot"><button class="main solid" onclick="if (document.body.classList.contains('first')) location.hash='ruken.gen.thinking.now'">Send to Ruken</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
     <p class="wait rhas"><i data-icon="info"></i>Jo has it. We'll tell you in your inbox when they answer.</p>
     <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p>
     <div class="hbot"><button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>

@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ruken.io</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* ruken.io and the last pieces (mockup step 3, plan section 3; owner 2026-12-11 17:18-17:19 and 20:31 UTC).
+     One landing page takes in About for members and makers, How the feed works and the acceptance rate (owner 12-05 17:12:
+     being accepted is an honour); then Terms, Privacy and Cookies; Help with the help chat (Ruken's helper, an AI, answers,
+     a person takes over, never a promised time); Get the apps; the app-only screens; and the texts Ruken sends.
+     Solid felt pages, glass only over a clip, squircles, Wada colours, no gold, no shadows on solid panels.
+     Hashes: #home (.pad .rateon; a signed-in member opening ruken.io lands on the feed, owner card 20:55 UTC) #terms #privacy #cookiep (.saved) #help (.found .nofound) #ans (.helpyes .helpno)
+     (Ask Ruken lives in the inbox: inbox.html#ruken.gen...) #apps (.dl .android .iphone) #listing
+     #texts (.lock .stop .notes) #push (.os .pushno) #openapp #offapp (.retry) #storebuy (.storesheet .bought) */
+  html, body { overflow: auto; height: auto; }
+  .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
+  .scr { display: none; }
+  body.home #s-home, body.terms #s-terms, body.privacy #s-privacy, body.cookiep #s-cookiep, body.help #s-help, body.ans #s-ans,
+  body.chat #s-chat, body.apps #s-apps, body.listing #s-listing, body.texts #s-texts, body.push #s-push, body.openapp #s-openapp,
+  body.offapp #s-offapp, body.storebuy #s-storebuy { display: block; }
+  .xh { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+
+  /* The top row of every ruken.io page: Ruken (back to the landing), the page name, Sign in and the language button. */
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--felt); }
+  .top .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  .top .wm { font: 400 1.9rem/1 var(--font-display); color: var(--chalk); margin-right: auto; padding: 0 4px; }
+  .top .where { font: 600 1.05rem/1.2 var(--font-text); color: var(--sage); margin-right: auto; }
+  .top .sin { min-height: 48px; padding: 0 18px; border-radius: 16px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); }
+  .lnc { flex: none; height: 48px; min-width: 48px; padding: 0 14px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--felt-raised); color: var(--chalk); font: 600 .98rem/1 var(--font-text); }
+  .lnc .icon { width: 22px; height: 22px; }
+  @media (max-width: 600px) { .lnc { padding: 0; width: 48px; } .lnc span { display: none; } }
+  .padq { display: none !important; position: relative; } body.pad .padq { display: grid !important; }
+  .padq b { position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #fff; color: #0b2421; font: 800 .8rem/20px var(--font-text); text-align: center; corner-shape: round !important; }
+  body.pad .pf { outline: 3px solid #fff !important; outline-offset: 3px; }
+
+  .col { width: min(760px, 100% - 32px); margin: 0 auto; padding: 12px 0 64px; display: grid; gap: 18px; align-content: start; }
+  .wide { display: block; width: min(1180px, 100% - 32px); margin: 0 auto; }
+  h1 { font: 400 2.8rem/1.08 var(--font-display); text-wrap: balance; }
+  h2 { font: 400 1.7rem/1.15 var(--font-display); text-wrap: balance; }
+  h3 { font: 600 1.2rem/1.25 var(--font-text); }
+  .lede { font: 400 1.15rem/1.5 var(--font-text); color: var(--sage); }
+  .quiet { font: 400 1rem/1.45 var(--font-text); color: var(--sage); }
+  .card { display: grid; gap: 12px; padding: 22px; border-radius: 28px; background: var(--felt-raised); align-content: start; }
+  .main { min-height: 64px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 30px; font: 600 1.2rem/1 var(--font-text); color: #fff; }
+  .plain { min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 20px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); color: var(--chalk); }
+  .link { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font: 600 1.02rem/1 var(--font-text); color: var(--pay-light); }
+  .icon { filter: none !important; }
+  .toast { position: fixed; left: 50%; top: 18px; z-index: 30; transform: translateX(-50%); display: none; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 24px); padding: 14px 20px; border-radius: 22px; background: var(--felt-raised); box-shadow: inset 0 0 0 2px rgb(167 212 228 / .35); font: 600 1.05rem/1.2 var(--font-text); }
+  .toast .icon { width: 22px; height: 22px; color: var(--pay-light); }
+
+  /* Landing: the top is a clip playing (glass is fine over a clip), then solid felt sections. */
+  #s-home .top { position: absolute; left: 0; right: 0; }
+  /* The top: the words, and the real feed playing in a phone-sized frame you can swipe (owner's card 20:53, recommended). */
+  .hero { position: relative; }
+  .hero .in { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 96px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+  .hero .words { display: grid; gap: 18px; justify-items: start; }
+  .hero h1 { font-size: 4.2rem; max-width: 11ch; }
+  .hero .lede { max-width: 30ch; }
+  .hero .btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .hero .main { border-radius: 30px; }
+  .hero .ghost { min-height: 64px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border-radius: 30px; background: var(--felt-raised); font: 600 1.15rem/1 var(--font-text); }
+  .hero .free { font: 600 1rem/1.3 var(--font-text); color: var(--sage); }
+  /* The wall of games, Xbox Game Pass style (owner card 20:55 UTC): tiles with each game's name and maker. */
+  .wall { display: grid; grid-template-columns: repeat(3, 170px); gap: 12px; }
+  .gt { position: relative; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; background: var(--felt-deep); }
+  .gt .clip { position: absolute; inset: 0; }
+  .gt .gn { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 12px; background: linear-gradient(to top, rgb(17 19 20 / .85), transparent); display: grid; gap: 3px; }
+  .gt b { font: 400 1.2rem/1.1 var(--font-display); color: #fff; } .gt small { font: 600 .85rem/1.2 var(--font-text); color: #dfe9e4; }
+  .gt:nth-child(3n+2) { transform: translateY(26px); }
+  .sec { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 56px 0 8px; display: grid; gap: 22px; scroll-margin-top: 0; }
+  .sec > header { display: grid; gap: 10px; max-width: 46rem; }
+  .kick { font: 600 1rem/1 var(--font-text); color: var(--pay-light); letter-spacing: .02em; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .step .n { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
+  .step .n .icon { width: 28px; height: 28px; }
+  .step b { font: 400 1.6rem/1.1 var(--font-display); }
+  .tabsdemo { display: grid; gap: 10px; }
+  .tabrow { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 14px; align-items: center; padding: 16px 18px; border-radius: 22px; background: var(--felt-raised); }
+  .tabrow b { font: 600 1.15rem/1.2 var(--font-text); }
+  .tabrow span { font: 400 1.05rem/1.4 var(--font-text); color: var(--sage); }
+  .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .facts { display: grid; gap: 10px; }
+  .fact { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: 22px; background: var(--felt-raised); }
+  .fact .n { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
+  .fact .n .icon { width: 26px; height: 26px; }
+  .fact b { display: block; font: 600 1.12rem/1.25 var(--font-text); }
+  .fact small { display: block; margin-top: 3px; font: 400 1rem/1.35 var(--font-text); color: var(--sage); }
+  .rate { display: grid; gap: 10px; align-content: center; justify-items: start; padding: 30px; border-radius: 32px; background: var(--felt-deep); }
+  .rate .big { font: 400 6rem/.9 var(--font-display); color: var(--pay-light); }
+  .rate b { font: 400 1.7rem/1.15 var(--font-display); }
+  .rate small { font: 400 1rem/1.4 var(--font-text); color: var(--sage); }
+  .getapps { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 26px; border-radius: 32px; background: var(--felt-raised); }
+  .getapps .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .storeb { min-height: 60px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px; border-radius: 20px; background: var(--felt); font: 600 1.05rem/1 var(--font-text); }
+  .storeb .icon { width: 24px; height: 24px; }
+  .foot { width: min(1180px, 100% - 32px); margin: 56px auto 0; padding: 28px 0 40px; border-top: 1px solid rgb(255 255 255 / .12); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: start; }
+  .foot .wm { font: 400 1.9rem/1 var(--font-display); }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .foot nav a { min-height: 44px; display: inline-flex; align-items: center; font: 600 1rem/1 var(--font-text); color: var(--sage); }
+  .foot small { grid-column: 1 / -1; font: 400 .95rem/1.4 var(--font-text); color: var(--sage); }
+  /* The rate shows only once there are real numbers (owner card 2026-12-11 20:43 UTC); #home.rateon draws it then. */
+  .rate .r1 { display: none; } body.rateon .rate .r1 { display: block; } body.rateon .rate .r0 { display: none; }
+  body.signedin #s-home .sin { display: none; }
+  #s-home .feedb { display: none; } body.signedin #s-home .feedb { display: inline-flex; } body.signedin #s-home .startb { display: none; }
+
+  /* Legal pages (Terms, Privacy, Cookies): ported from V1 at slice 6 and restyled; the words here are the shape, the text
+     comes from V1. Each opens with a short version in plain words, then the parts, each with its own heading. */
+  .legal { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 12px 0 64px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .toc { position: sticky; top: 88px; display: grid; gap: 4px; padding: 14px; border-radius: 24px; background: var(--felt-raised); }
+  .toc b { padding: 6px 10px; font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .toc a { min-height: 44px; display: flex; align-items: center; padding: 0 10px; border-radius: 14px; font: 600 1rem/1.2 var(--font-text); }
+  .toc a.on { background: var(--felt); color: var(--pay-light); }
+  .doc { display: grid; gap: 18px; max-width: 46rem; }
+  .doc .upd { font: 600 .98rem/1 var(--font-text); color: var(--sage); }
+  .short { display: grid; gap: 10px; padding: 22px; border-radius: 28px; background: var(--felt-raised); }
+  .short ul { display: grid; gap: 10px; list-style: none; }
+  .short li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; font: 400 1.08rem/1.45 var(--font-text); }
+  .short li .icon { width: 22px; height: 22px; margin-top: 3px; color: var(--pay-light); }
+  .doc h2 { margin-top: 10px; }
+  .doc p { font: 400 1.08rem/1.6 var(--font-text); color: #e3ece7; }
+  .doc .fine { font: 400 .98rem/1.5 var(--font-text); color: var(--sage); }
+  .ck { display: grid; gap: 0; padding: 4px 20px; border-radius: 28px; background: var(--felt-raised); }
+  .ckrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 18px 0; }
+  .ckrow + .ckrow { border-top: 1px solid rgb(255 255 255 / .1); }
+  .ckrow b { font: 600 1.12rem/1.25 var(--font-text); }
+  .ckrow small { grid-column: 1; font: 400 1rem/1.4 var(--font-text); color: var(--sage); }
+  .ckrow .sw, .sw2 { grid-column: 2; grid-row: 1 / span 2; width: 60px; height: 34px; border-radius: 17px; background: var(--pay); position: relative; corner-shape: round !important; }
+  .ckrow .sw::after, .sw2::after { content: ""; position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; corner-shape: round !important; }
+  .ckrow .sw.off, .sw2.off { background: rgb(255 255 255 / .2); } .ckrow .sw.off::after, .sw2.off::after { right: auto; left: 4px; }
+  .ckrow .always { grid-column: 2; grid-row: 1 / span 2; font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  body.saved .toast.sv { display: flex; }
+
+  /* Help: search, the common questions, then Ask Ruken. */
+  .hsearch { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 22px; background: var(--felt-raised); font: 400 1.15rem/1 var(--font-text); color: var(--sage); }
+  .hsearch.typed { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk); }
+  .hsearch .icon { width: 24px; height: 24px; color: var(--sage); }
+  .hsearch .caret { width: 2px; height: 26px; margin-left: -10px; background: var(--pay-light); }
+  .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .topic { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 80px; padding: 12px 16px; border-radius: 22px; background: var(--felt-raised); text-align: left; }
+  .topic .ri { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
+  .topic .ri .icon { width: 24px; height: 24px; }
+  .topic b { font: 600 1.12rem/1.2 var(--font-text); }
+  .rows { display: grid; padding: 4px 0; border-radius: 26px; background: var(--felt-raised); }
+  .rw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 10px 20px; text-align: left; font: 600 1.08rem/1.3 var(--font-text); }
+  .rw + .rw { border-top: 1px solid rgb(255 255 255 / .1); }
+  .rw small { display: block; margin-top: 3px; font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
+  .rw .icon { width: 22px; height: 22px; color: var(--sage); }
+  .rw mark { background: none; color: var(--pay-light); }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+  .ask .main { border-radius: 30px; }
+  .nof { display: none; } body.nofound .nof { display: grid; } body.nofound .fnd { display: none; }
+  .fnd { display: none; } body.found .fnd { display: grid; } body.found .hsearch.fnd, body.nofound .hsearch.nof { display: flex; } body.found .start { display: none; } body.nofound .start { display: none; }
+  .steps { display: grid; gap: 10px; counter-reset: s; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; font: 400 1.1rem/1.5 var(--font-text); counter-increment: s; }
+  .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); font: 600 1.05rem/1 var(--font-text); }
+  .did { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .did b { font: 600 1.1rem/1 var(--font-text); margin-right: 6px; }
+  .did .plain { min-width: 100px; }
+  .did .plain.picked { background: var(--felt-deep); color: var(--pay-light); }
+  .did .plain.picked::after { content: ""; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .hy, .hn { display: none; } body.helpyes .hy, body.helpno .hn { display: grid; } body.helpyes .did, body.helpno .did { display: none; }
+
+  /* The help chat (owner 12-05 19:37: the helper, an AI, answers first; a person at Ruken takes over; never a time). */
+  #s-chat { min-height: 100vh; }
+  .thread { width: min(760px, 100% - 32px); margin: 0 auto; padding: 8px 0 200px; display: grid; gap: 14px; align-content: start; }
+  .msg { display: grid; gap: 6px; max-width: min(560px, 88%); }
+  .msg .who { display: flex; align-items: center; gap: 8px; font: 600 .95rem/1 var(--font-text); color: var(--sage); }
+  .msg .who .av { width: 28px; height: 28px; border-radius: 10px; display: grid; place-items: center; background: var(--pay); color: #fff; font: 400 1rem/1 var(--font-display); }
+  .msg .who .av.p { background: #b984af; font: 600 .85rem/1 var(--font-text); }
+  .msg .who .ai { padding: 3px 7px; border-radius: 8px; background: var(--felt-raised); font: 600 .78rem/1 var(--font-text); color: var(--pay-light); }
+  .msg p { padding: 14px 16px; border-radius: 22px; background: var(--felt-raised); font: 400 1.08rem/1.5 var(--font-text); }
+  .msg.me { justify-self: end; }
+  .msg.me p { background: var(--pay); color: #fff; }
+  .msg.me .who { justify-content: flex-end; }
+  .msg .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .msg .acts .plain { min-height: 48px; font-size: 1rem; }
+  .joinline { display: flex; align-items: center; gap: 12px; font: 600 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .joinline::before, .joinline::after { content: ""; flex: 1; height: 1px; background: rgb(255 255 255 / .14); }
+  .waitn { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: rgb(167 212 228 / .12); font: 400 1.02rem/1.45 var(--font-text); }
+  .waitn .icon { width: 22px; height: 22px; flex: none; color: var(--pay-light); }
+  .dots3 { display: inline-flex; gap: 6px; padding: 18px 20px; border-radius: 22px; background: var(--felt-raised); justify-self: start; }
+  .dots3 span { width: 9px; height: 9px; border-radius: 50%; background: var(--sage); corner-shape: round !important; }
+  .dots3 span:nth-child(2) { opacity: .7; } .dots3 span:nth-child(3) { opacity: .4; }
+  .writer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 12px 16px 18px; background: var(--felt); border-top: 1px solid rgb(255 255 255 / .08); }
+  .writer .in { width: min(760px, 100%); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+  .writer .box { min-height: 60px; display: flex; align-items: center; padding: 0 18px; border-radius: 20px; background: var(--felt-raised); font: 400 1.08rem/1.3 var(--font-text); color: var(--sage); }
+  .writer .box.typed { color: var(--chalk); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  .writer .box .caret { width: 2px; height: 24px; margin-left: 2px; background: var(--pay-light); }
+  .writer .send { width: 60px; height: 60px; border-radius: 20px; display: grid; place-items: center; background: var(--pay); color: #fff; }
+  .writer .toperson { margin-top: 8px; }
+  .writer .bad { display: none; margin-bottom: 8px; font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
+  body.chatfail .writer .bad { display: block; }
+  .failmsg { display: none !important; } body.chatfail .failmsg { display: grid !important; } body.chatfail .failmsg p { opacity: .7; }
+  .failmsg .tag { justify-self: end; display: inline-flex; gap: 6px; align-items: center; font: 600 .95rem/1 var(--font-text); color: #ffb4ae; }
+  .failmsg .tag .icon { width: 18px; height: 18px; }
+  .c-think, .c-person, .c-joined, .c-two { display: none !important; }
+  body.think .c-think { display: inline-flex !important; } body.think .c-two { display: none !important; }
+  body.chat:not(.think):not(.chatfail) .c-two { display: grid !important; }
+  body.person .c-person, body.joined .c-person, body.joined .c-joined { display: grid !important; }
+  body.joined .c-joined.joinline { display: flex !important; }
+  body.person .writer .toperson, body.joined .writer .toperson { display: none; }
+  .signc { display: none; } body.chatsign .signc { display: grid; } body.chatsign .thread, body.chatsign .writer { display: none; }
+  body.keys .writer { bottom: var(--kb, 0px); }
+  body.keys .padkeys { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; padding: 10px 12px 14px; background: #0b2421; }
+
+  /* Get the apps: Ruken's own download first, then the stores. */
+  .dlbig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 26px; border-radius: 32px; background: var(--felt-raised); }
+  .dlbig .dev { width: 72px; height: 72px; border-radius: 24px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
+  .dlbig .dev .icon { width: 38px; height: 38px; }
+  .dlbig .t { display: grid; gap: 8px; grid-template-columns: 72px minmax(0, 1fr); align-items: center; column-gap: 18px; }
+  .dlbig .t > span { display: grid; gap: 6px; }
+  .dlbig .main { border-radius: 30px; }
+  .others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .oth { display: grid; gap: 6px; padding: 18px; border-radius: 24px; background: var(--felt-raised); align-content: start; }
+  .oth b { font: 600 1.1rem/1.2 var(--font-text); } .oth small { font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
+  .oth .link { margin-top: 4px; }
+  .dv { display: none; } body.apps:not(.android):not(.iphone) .dv.pc, body.android .dv.an, body.iphone .dv.ip { display: grid; }
+  body.dl .toast.dlt { display: flex; }
+
+  /* What goes on the App Store and Google Play pages: our listing, not the store's own page. */
+  .lst { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .appicon { width: 112px; height: 112px; border-radius: 30px; display: grid; place-items: center; background: var(--felt-raised); font: 400 4rem/1 var(--font-display); color: var(--chalk); box-shadow: inset 0 0 0 3px var(--pay-light); }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .shots figure { flex: none; width: 170px; display: grid; gap: 8px; }
+  .shots .ph { position: relative; aspect-ratio: 9 / 19; border-radius: 22px; overflow: hidden; background: var(--felt-deep); }
+  .shots .ph .clip { position: absolute; inset: 0; }
+  .shots .ph b { position: absolute; left: 10px; right: 10px; top: 14px; font: 400 1.25rem/1.1 var(--font-display); text-shadow: var(--glass-ink); }
+  .shots figcaption { font: 400 .92rem/1.3 var(--font-text); color: var(--sage); }
+
+  /* Our texts, as they land on a phone. The phone's own messages app is drawn plain (grey), because it isn't ours. */
+  .txwrap { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 12px 0 64px; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .phone { position: relative; border-radius: 44px; background: #0d0f10; padding: 14px 12px 18px; box-shadow: inset 0 0 0 2px #2b3033; display: grid; gap: 10px; align-content: start; min-height: 640px; }
+  .phone .ph-top { display: grid; justify-items: center; gap: 6px; padding: 10px 0 12px; border-bottom: 1px solid #23272a; }
+  .phone .ph-top .pic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #2b3033; font: 400 1.6rem/1 var(--font-display); color: #fff; corner-shape: round !important; }
+  .phone .ph-top b { font: 600 1rem/1 system-ui, sans-serif; color: #e8eaeb; }
+  .phone .ph-top small { font: 400 .82rem/1 system-ui, sans-serif; color: #8d9599; }
+  .sms { max-width: 84%; padding: 10px 14px; border-radius: 20px; background: #2b3033; color: #eef0f1; font: 400 1rem/1.4 system-ui, sans-serif; corner-shape: round !important; }
+  .sms a { color: #8cc7ff; text-decoration: underline; }
+  .sms.me { justify-self: end; background: #3a7bd5; color: #fff; }
+  .smst { justify-self: center; font: 600 .78rem/1 system-ui, sans-serif; color: #8d9599; padding: 6px 0 0; }
+  .lockscr { display: none; } body.lock .lockscr { display: grid; } body.lock .thr { display: none; }
+  .lockscr { align-content: start; gap: 12px; padding-top: 40px; }
+  .lockscr .clk { justify-self: center; font: 300 4.6rem/1 system-ui, sans-serif; color: #fff; }
+  .lockscr .dt { justify-self: center; font: 500 1.05rem/1 system-ui, sans-serif; color: #c9ced1; margin-bottom: 28px; }
+  .noti { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding: 14px; border-radius: 22px; background: rgb(255 255 255 / .12); corner-shape: round !important; }
+  .noti .pic { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #2b3033; color: #fff; font: 400 1.2rem/1 var(--font-display); corner-shape: round !important; }
+  .noti b { font: 600 .95rem/1.2 system-ui, sans-serif; color: #fff; display: flex; justify-content: space-between; } .noti b small { font-weight: 400; color: #c9ced1; }
+  .noti span { font: 400 .95rem/1.35 system-ui, sans-serif; color: #eef0f1; }
+  .st-stop, .st-notes { display: none !important; } body.stop .st-stop, body.notes .st-notes { display: block !important; }
+  body.stop .st-code, body.notes .st-code { display: none !important; }
+  .rules { display: grid; gap: 10px; }
+  .rule { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: 22px; background: var(--felt-raised); }
+  .rule .n { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
+  .rule .n .icon { width: 24px; height: 24px; }
+  .rule b { display: block; font: 600 1.08rem/1.25 var(--font-text); } .rule small { display: block; margin-top: 3px; font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
+
+  /* App-only screens over a drawn page (the page shows behind, as it is). */
+  .behind { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0; }
+  #s-openapp .behind { top: 88px; height: calc(100% - 88px); } #s-openapp { min-height: 100vh; background: var(--felt); }
+  #s-openapp .appbar { max-width: none; left: 0; right: 0; top: 0; border-radius: 0 0 26px 26px; }
+  .dim { position: fixed; inset: 0; z-index: 1; background: rgb(0 0 0 / .55); }
+  .ac { position: fixed; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 100% - 32px); max-height: calc(100vh - 32px); overflow: auto; display: grid; gap: 14px; padding: 24px; border-radius: 44px; background: var(--felt); }
+  .ac .atop { display: flex; align-items: center; gap: 12px; } .ac .atop h2 { margin-right: auto; }
+  .ac .x { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
+  .ac .big { width: 72px; height: 72px; border-radius: 24px; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); }
+  .ac .big .icon { width: 38px; height: 38px; }
+  .ac .bot { display: grid; gap: 10px; margin-top: 6px; }
+  .ac .bot .main { border-radius: 30px; width: 100%; }
+  .ac .bot .alt2 { min-height: 56px; border-radius: 22px; font: 600 1.08rem/1 var(--font-text); color: var(--chalk); background: var(--felt-raised); }
+  .ac .lnc { margin-left: auto; }
+  /* The phone's own ask: not ours, so drawn plain grey and small, as phones show it. */
+  .osask { display: none; position: fixed; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(300px, 100% - 48px); border-radius: 22px; background: #e9eaeb; color: #111; text-align: center; overflow: hidden; font-family: system-ui, sans-serif; corner-shape: round !important; }
+  .osask p { padding: 18px 16px 14px; font: 600 1.02rem/1.35 system-ui, sans-serif; } .osask small { display: block; margin-top: 6px; font-weight: 400; font-size: .88rem; color: #444; }
+  .osask .ob { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #c9cbcd; }
+  .osask .ob button { min-height: 48px; font: 500 1.02rem/1 system-ui, sans-serif; color: #1767d2; corner-shape: round !important; } .osask .ob button + button { border-left: 1px solid #c9cbcd; font-weight: 700; }
+  body.os .osask { display: block; } body.os .ac.pre { display: none; }
+  .ac.no { display: none; } body.pushno .ac.no { display: grid; } body.pushno .ac.pre { display: none; }
+  .appbar { position: fixed; z-index: 3; left: 12px; right: 12px; top: 12px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 10px 10px 12px; border-radius: 26px; background: var(--felt); max-width: 640px; margin: 0 auto; }
+  .appbar .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--felt-raised); font: 400 1.7rem/1 var(--font-display); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  .appbar b { font: 600 1.05rem/1.2 var(--font-text); } .appbar small { display: block; font: 400 .92rem/1.2 var(--font-text); color: var(--sage); }
+  .appbar .main { min-height: 52px; padding: 0 20px; border-radius: 22px; font-size: 1.05rem; }
+  .appbar .x { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); }
+  .appbar .x .icon { width: 22px; height: 22px; }
+  .off { min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; }
+  .off .in { display: grid; gap: 16px; justify-items: center; max-width: 30rem; }
+  .off .bigi { width: 96px; height: 96px; border-radius: 32px; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); }
+  .off .bigi .icon { width: 48px; height: 48px; }
+  .off .main { border-radius: 30px; min-width: 240px; }
+  .off .spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; corner-shape: round !important; }
+  .off .r1 { display: none; } body.retry .off .r1 { display: inline-flex; } body.retry .off .r0 { display: none; }
+  .buyc .what { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 14px 16px; border-radius: 20px; background: var(--felt-raised); }
+  .buyc .what .thumb { grid-row: span 2; width: 64px; height: 40px; border-radius: 10px; overflow: hidden; position: relative; }
+  .buyc .what .thumb .clip { position: absolute; inset: 0; }
+  .buyc .what b { font: 600 1.05rem/1.2 var(--font-text); } .buyc .what span { font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
+  .buyc .tot { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px 0; border-top: 1px solid rgb(255 255 255 / .1); font: 600 1.15rem/1 var(--font-text); }
+  .storesh { display: none; position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(480px, 100%); padding: 18px 20px 26px; border-radius: 26px 26px 0 0; background: #e9eaeb; color: #111; font-family: system-ui, sans-serif; corner-shape: round !important; }
+  .storesh .sh1 { display: flex; justify-content: space-between; font: 700 1.05rem/1.2 system-ui, sans-serif; padding-bottom: 12px; border-bottom: 1px solid #c9cbcd; }
+  .storesh dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 0; font: 400 .98rem/1.3 system-ui, sans-serif; } .storesh dt { color: #555; } .storesh dd { font-weight: 600; }
+  .storesh button { width: 100%; min-height: 50px; border-radius: 14px; background: #1767d2; color: #fff; font: 600 1.05rem/1 system-ui, sans-serif; corner-shape: round !important; }
+  body.storesheet .storesh { display: block; } body.storesheet .ac.buyc { display: none; } body.storesheet .dim { background: rgb(0 0 0 / .35); }
+  .ac.gotit { display: none; } body.bought .ac.gotit { display: grid; } body.bought .ac.buyc { display: none; }
+
+  /* Upright phone */
+  @media (max-width: 600px) {
+    h1 { font-size: 2.3rem; } h2 { font-size: 1.5rem; }
+    .hero .in { grid-template-columns: 1fr; gap: 24px; padding-top: 84px; } .hero h1 { font-size: 2.9rem; } .hero .btns { width: 100%; } .hero .main, .hero .ghost { width: 100%; justify-content: center; } .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .gt { border-radius: 16px; } .gt b { font-size: .98rem; } .gt small { display: none; } .gt .gn { padding: 20px 8px 8px; } .gt:nth-child(n+7) { display: none; }
+    .three, .split, .topics, .others { grid-template-columns: 1fr; }
+    .tabrow { grid-template-columns: 1fr; gap: 4px; }
+    .rate .big { font-size: 4.6rem; }
+    .getapps, .dlbig, .ask { grid-template-columns: 1fr; } .getapps .btns .storeb { flex: 1 1 100%; justify-content: center; }
+    .dlbig .main, .ask .main { width: 100%; }
+    .foot { grid-template-columns: 1fr; }
+    .legal { grid-template-columns: 1fr; gap: 18px; } .toc { position: static; }
+    .txwrap { grid-template-columns: 1fr; } .phone { min-height: 0; }
+    .top .where { display: none; }
+    .ac { width: calc(100% - 24px); padding: 20px; border-radius: 36px; } .ac .x { width: 48px; height: 48px; }
+    .appbar { grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 10px; } .appbar .ic { width: 44px; height: 44px; font-size: 1.4rem; } .appbar small { display: none; }
+    .lst { grid-template-columns: 84px minmax(0, 1fr); } .appicon { width: 84px; height: 84px; font-size: 3rem; border-radius: 24px; }
+  }
+  /* Phone on its side */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .top { padding: 8px 16px; } .top .round, .top .sin, .lnc { height: 44px; min-height: 44px; } .top .round { width: 44px; }
+    h1 { font-size: 2.1rem; }
+    .hero .in { padding: 64px 0 16px; gap: 24px; } .hero .words { gap: 10px; } .hero h1 { font-size: 2.4rem; } .hero .main, .hero .ghost { min-height: 54px; } .wall { grid-template-columns: repeat(3, 96px); gap: 8px; } .gt { border-radius: 14px; } .gt b { font-size: .9rem; } .gt small { display: none; } .gt .gn { padding: 16px 6px 6px; } .gt:nth-child(n+4) { display: none; } .gt:nth-child(3n+2) { transform: none; }
+    .sec { padding-top: 36px; }
+    .legal { grid-template-columns: 220px minmax(0, 1fr); gap: 22px; } .toc { top: 70px; }
+    .thread { padding-bottom: 150px; }
+    .writer { padding: 8px 16px 10px; } .writer .box, .writer .send { min-height: 50px; height: 50px; } .writer .send { width: 50px; }
+    .ac { top: 8px; bottom: 8px; transform: translateX(-50%); max-height: none; width: min(640px, 100% - 24px); padding: 16px 22px; gap: 10px; border-radius: 30px; }
+    .ac .big { width: 52px; height: 52px; } .ac .x { width: 44px; height: 44px; }
+    .ac .bot { grid-template-columns: 1fr 1fr; } .ac .bot .main { min-height: 54px; }
+    .txwrap { grid-template-columns: 340px minmax(0, 1fr); } .phone { min-height: 0; }
+    .off .in { gap: 10px; } .off .bigi { width: 64px; height: 64px; }
+  }
+  /* Computer */
+  @media (min-width: 1200px) { .hero h1 { font-size: 5rem; } .wall { grid-template-columns: repeat(3, 190px); } }
+  @media (min-width: 601px) and (max-width: 1000px) and (min-height: 501px) { .hero .in { grid-template-columns: 1fr; gap: 28px; } .hero h1 { font-size: 3.3rem; } .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gt:nth-child(n+7) { display: none; } }
+  .padnote { margin: 14px 0 0; }
+  .secbtns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .secbtns .ghost { min-height: 64px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border-radius: 30px; background: var(--felt-raised); font: 600 1.15rem/1 var(--font-text); }
+  .endcta { text-align: center; } .endcta .secbtns { justify-content: center; }
+  @media (max-width: 600px) { .secbtns .main, .secbtns .ghost { width: 100%; justify-content: center; } .endcta { text-align: left; } }
+  /* Landing, V1's layout (owner 2026-12-11 21:04 UTC: "look at what we did for ruken v1"). */
+  #s-home .top { background: transparent; }
+  #s-home .top .ways { display: flex; gap: 4px; margin-right: 6px; }
+  #s-home .top .ways a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 16px; font: 600 1.05rem/1 var(--font-text); color: var(--chalk); }
+  .lhero { position: relative; min-height: max(640px, 100svh); display: grid; align-items: center; overflow: hidden; }
+  .lwall { position: absolute; inset: -40px -40px 0; display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 12px; transform: rotate(-4deg) scale(1.08); }
+  .lwall .lc { display: grid; gap: 12px; align-content: start; }
+  .lwall .lc:nth-child(even) { margin-top: -90px; }
+  .lwall span { display: block; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; position: relative; }
+  .lwall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(17 47 44 / .82), rgb(17 47 44 / .25) 70%); }
+  .lwords { position: relative; z-index: 1; width: min(1180px, 100% - 32px); margin: 0 auto; padding: 110px 0 60px; display: grid; gap: 18px; justify-items: start; }
+  .lwords h1 { display: grid; gap: 8px; justify-items: start; font-size: 4.4rem; line-height: 1; }
+  .lwords h1 > span > span, .lwords .say p { background: var(--felt); padding: 8px 18px 12px; border-radius: 22px; display: inline-block; }
+  .lwords .say { display: grid; gap: 6px; justify-items: start; max-width: 34rem; }
+  .lwords .say p { font: 400 1.2rem/1.45 var(--font-text); color: var(--chalk); padding: 10px 16px; border-radius: 18px; }
+  .lwords .main { border-radius: 30px; }
+  .lwords .news a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--felt-raised); font: 600 1rem/1.2 var(--font-text); }
+  .lwords .news .icon { width: 20px; height: 20px; }
+  .lpair { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 56px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .lcard { display: grid; gap: 14px; align-content: start; padding: 30px; border-radius: 34px; background: var(--felt-raised); scroll-margin-top: 80px; }
+  .lcard p, .lband p { font: 400 1.12rem/1.5 var(--font-text); color: var(--sage); }
+  .lcard ul, .lband ul { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .lcard li, .lband li { position: relative; padding-left: 30px; font: 400 1.08rem/1.45 var(--font-text); }
+  .lcard li::before, .lband li::before { content: ""; position: absolute; left: 4px; top: .5em; width: 12px; height: 12px; border-radius: 4px; background: var(--pay-light); }
+  .lcard .links, .lband .links { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: auto; }
+  .outline { min-height: 60px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border-radius: 30px; box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk); font: 600 1.12rem/1 var(--font-text); }
+  .more { min-height: 48px; display: inline-flex; align-items: center; gap: 8px; font: 600 1.08rem/1 var(--font-text); color: var(--pay-light) !important; }
+  .more .icon { width: 22px; height: 22px; }
+  .lcard .rate { padding: 16px 18px; border-radius: 22px; background: var(--felt-deep); }
+  .lcard .rate b { font: 400 1.35rem/1.25 var(--font-display); color: var(--chalk); }
+  .lcard .rate .big { font-size: 2.2rem; color: var(--pay-light); }
+  .lband { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 72px 0 0; display: grid; gap: 18px; scroll-margin-top: 80px; }
+  .lprice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 30px; border-radius: 34px; background: var(--felt-raised); align-items: center; }
+  .lprice .amount { font: 400 1.2rem/1.3 var(--font-text); color: var(--chalk); }
+  .lprice .amount span { display: block; font: 400 4.2rem/1 var(--font-display); color: var(--pay-light); }
+  .lprice .after { margin: 6px 0 16px; }
+  .lsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; counter-reset: s; }
+  .lsteps li { counter-increment: s; display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: 28px; background: var(--felt-raised); }
+  .lsteps li { padding-left: 24px; } .lsteps li::before { position: static; content: counter(s); width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); font: 400 1.6rem/1 var(--font-display); }
+  .lsteps strong { font: 400 1.5rem/1.15 var(--font-display); }
+  .lsteps span { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
+  .lshow { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+  .lshow > div:first-child { display: grid; gap: 14px; }
+  .lshow.flip { grid-template-columns: auto minmax(0, 1fr); } .lshow.flip > div:first-child { order: 2; }
+  .ldev { width: 300px; height: 620px; border-radius: 44px; padding: 10px; background: #0b1615; overflow: hidden; }
+  .ldev img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; }
+  #pay { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px; align-items: center; }
+  #pay > div:first-child { display: grid; gap: 14px; }
+  .lsplit { display: grid; gap: 16px; padding: 26px; border-radius: 30px; background: var(--felt-raised); }
+  .lsplit .bar { display: grid; gap: 8px; } .lsplit .bar b { font: 600 1.05rem/1.2 var(--font-text); }
+  .lsplit .row { display: flex; gap: 6px; }
+  .lsplit .row > span { min-height: 56px; display: flex; align-items: center; padding: 0 14px; border-radius: 16px; font: 600 1rem/1.2 var(--font-text); }
+  .lsplit .mk { background: var(--pay); color: #fff; } .lsplit .rk { background: var(--felt); color: var(--sage); }
+  .lsplit small { font: 400 .98rem/1.4 var(--font-text); color: var(--sage); }
+  .lclose { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 72px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .lcl { position: relative; aspect-ratio: 16 / 9; border-radius: 34px; overflow: hidden; display: grid; align-content: end; justify-items: start; gap: 14px; padding: 26px; background: var(--ph) center / cover; image-rendering: pixelated; }
+  .lcl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 47 44 / .9), rgb(17 47 44 / 0) 65%); }
+  .lcl > * { position: relative; } .lcl h2 { font-size: 2.2rem; } .lcl .main { border-radius: 30px; min-height: 60px; }
+  .lopen { justify-items: start; } .lopen p { max-width: 44rem; }
+  .lfoot { width: min(1180px, 100% - 32px); margin: 56px auto 0; padding: 32px 0 40px; border-top: 1px solid rgb(255 255 255 / .12); display: grid; grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr)) auto; gap: 20px; align-items: start; }
+  .lfoot .wm { font: 400 1.9rem/1 var(--font-display); }
+  .lfoot nav { display: grid; gap: 2px; } .lfoot nav b { font: 600 1rem/1.4 var(--font-text); margin-bottom: 4px; }
+  .lfoot nav a { min-height: 44px; display: flex; align-items: center; font: 400 1rem/1 var(--font-text); color: var(--sage); }
+  .lfoot small { grid-column: 1 / -1; font: 400 .95rem/1.4 var(--font-text); color: var(--sage); }
+  @media (max-width: 900px) { .lpair, .lclose { grid-template-columns: 1fr; } .lshow, #pay, .lprice { grid-template-columns: 1fr; } .lshow.flip { grid-template-columns: 1fr; } .lshow.flip > div:first-child { order: 0; } .ldev { justify-self: center; } .lfoot { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lfoot .wm, .lfoot .lnc { grid-column: span 3; } .lfoot .lnc { justify-self: start; } }
+  @media (max-width: 600px) { #s-home .top .ways { display: none; } .lwall { grid-template-columns: repeat(3, 1fr); } .lwall .lc:nth-child(n+4) { display: none; } .lwords { padding: 90px 0 40px; } .lwords h1 { font-size: 2.6rem; } .lwords .say p { font-size: 1.05rem; } .lwords .lbtn, .lwords .main { width: 100%; } .lcard { padding: 22px; } .lsteps { grid-template-columns: 1fr; } .lcl { aspect-ratio: 4 / 3; } .lcl .main { width: 100%; } .lfoot { grid-template-columns: 1fr 1fr; } .lfoot .wm, .lfoot .lnc { grid-column: span 2; } .lfoot nav:last-of-type { grid-column: span 2; } }
+  @media (max-height: 500px) { .lhero { min-height: 390px; } .lwords { padding: 72px 0 24px; gap: 10px; } .lwords h1 { font-size: 2.4rem; } .lwords .say p { font-size: 1rem; padding: 6px 12px; } .lwords .news { display: none; } }
+</style>
+
+</head>
+<body class="home">
+<main class="screen">
+
+<!-- The landing page (ruken.io): About for members and makers, How the feed works, the acceptance rate, Get the apps. -->
+<section class="scr" id="s-home">
+  <!-- The landing follows V1's (RukenAppV1 src/routes/about, Lyft's order): the ways in, one line of news, the headline
+       over a wall of games playing with the one blue button, a card for each audience, the price, the steps, three short
+       blocks with the real app beside them, a closing card for each audience, the code, the apps and the links. Its words
+       carry the owner's pitch (2026-12-11 20:57 UTC): players want quick, fun games anywhere and don't call themselves
+       gamers; makers use AI and don't want to sit in a sea of slop. -->
+  <header class="top">
+    <span class="wm" aria-label="Ruken">Ruken</span>
+    <nav class="ways" aria-label="On this page"><a href="#members">For players</a><a href="#makers">For makers</a></nav>
+    <button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button>
+    <button class="sin" onclick="location.href='sheets.html#signin'">Sign in</button>
+    <button class="lnc" aria-label="Language" onclick="location.href='sheets.html#lang'"><i data-icon="globe"></i><span>English</span></button>
+  </header>
+
+  <section class="lhero" aria-labelledby="lh1">
+    <div class="lwall" aria-hidden="true">
+      <div class="lc"><span data-scene="moss"></span><span data-scene="neon" style="filter:hue-rotate(150deg)"></span><span data-scene="tavern"></span><span data-scene="moss" style="filter:hue-rotate(160deg) saturate(.7)"></span></div>
+      <div class="lc"><span data-scene="neon"></span><span data-scene="tavern" style="filter:hue-rotate(200deg)"></span><span data-scene="moss" style="filter:hue-rotate(40deg)"></span><span data-scene="neon" style="filter:hue-rotate(260deg)"></span></div>
+      <div class="lc"><span data-scene="tavern"></span><span data-scene="moss" style="filter:hue-rotate(-30deg) saturate(1.2)"></span><span data-scene="neon" style="filter:hue-rotate(90deg)"></span><span data-scene="moss"></span></div>
+      <div class="lc"><span data-scene="moss" style="filter:hue-rotate(40deg)"></span><span data-scene="neon"></span><span data-scene="tavern" style="filter:hue-rotate(120deg)"></span><span data-scene="moss" style="filter:hue-rotate(160deg) saturate(.7)"></span></div>
+      <div class="lc"><span data-scene="neon" style="filter:hue-rotate(150deg)"></span><span data-scene="moss"></span><span data-scene="tavern"></span><span data-scene="neon" style="filter:hue-rotate(260deg)"></span></div>
+      <div class="lc"><span data-scene="tavern" style="filter:hue-rotate(200deg)"></span><span data-scene="neon"></span><span data-scene="moss" style="filter:hue-rotate(-30deg) saturate(1.2)"></span><span data-scene="tavern"></span></div>
+    </div>
+    <div class="lwords">
+      <h1 id="lh1"><span><span>Quick, fun games.</span></span><span><span>Play anywhere.</span></span></h1>
+      <div class="say"><p>Ruken is a feed of short game clips. Tap Play and you're in, right here in your browser.</p><p>Nothing to download. Free while Ruken is in public beta.</p></div>
+      <p class="lbtn"><button class="main solid pf startb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><button class="main solid pf feedb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Back to the feed</button></p>
+      <p class="news"><a href="studio.html#home">New: send your game in from Studio, step by step <i data-icon="next"></i></a></p>
+    </div>
+  </section>
+
+  <div class="lpair">
+    <section class="lcard" id="members" aria-labelledby="lmem">
+      <span class="kick">For players</span>
+      <h2 id="lmem">You don't have to be a gamer.</h2>
+      <p>Short, good games for the bus, the couch or your break. Watch a few seconds first. Play the ones you like.</p>
+      <ul>
+        <li>Play anywhere: your phone, tablet or computer. Nothing to install.</li>
+        <li>Five minutes or an hour. Stop any time.</li>
+        <li>No slop. A person plays every game before it goes out.</li>
+        <li>No ads. Not before a game, not during one.</li>
+        <li>Got a controller? Every game works with one.</li>
+      </ul>
+      <p class="links"><button class="outline" onclick="location.href='feed-a-reels.html'">Start playing</button><a class="more" href="#price">See the price</a></p>
+    </section>
+    <section class="lcard" id="makers" aria-labelledby="lmak">
+      <span class="kick">For makers</span>
+      <h2 id="lmak">Made with AI? Welcome. Slop? Not here.</h2>
+      <p>The big stores get thousands of new games a month, and most get almost no players. Ruken is picky: a person plays every game, so yours sits next to good ones.</p>
+      <ul>
+        <li>Use any tools you like. We judge the game, not how it was made.</li>
+        <li>The feed brings you players: new games go to the people likely to love them.</li>
+        <li>Keep 70% of every extra you sell.</li>
+        <li>Half of every membership goes to makers, shared by how long people play.</li>
+        <li>Ship what you already make: Three.js, PixiJS, Godot, Unity, Unreal, GameMaker or Bevy.</li>
+      </ul>
+      <p class="rate" id="rate"><b class="r0">Not every game gets in. Getting in means something.</b><b class="r1"><span class="big">12%</span> of the games sent to Ruken this year got in.</b></p>
+      <p class="links"><button class="outline" onclick="location.href='studio.html#home'">Add your game</button><a class="more" href="#help">Help for makers</a></p>
+    </section>
+  </div>
+
+  <section class="lband" id="price" aria-labelledby="lprice">
+    <h2 id="lprice">One price. Every game.</h2>
+    <div class="lprice">
+      <div>
+        <p class="amount"><span>Free</span> while Ruken is in public beta</p>
+        <p class="after">Then $9.99 a month, once Ruken launches.</p>
+        <p><button class="outline" onclick="location.href='join.html#join'">Join Ruken</button></p>
+      </div>
+      <ul class="perks"><li>Play every game on Ruken</li><li>Your money helps pay the makers whose games you play</li><li>Cancel any time in Settings</li></ul>
+    </div>
+  </section>
+
+  <section class="lband" id="feedhow" aria-labelledby="lsteps">
+    <h2 id="lsteps">How Ruken works</h2>
+    <ol class="lsteps">
+      <li><strong>Makers send their games</strong><span>From Studio, with a short clip of the game.</span></li>
+      <li><strong>A person plays each one</strong><span>Only the good ones go out.</span></li>
+      <li><strong>You swipe, tap Play and play</strong><span>Your feed learns what you like, and you can steer it.</span></li>
+    </ol>
+  </section>
+
+  <section class="lband lshow" aria-labelledby="lsafe">
+    <div>
+      <span class="kick">For players</span>
+      <h2 id="lsafe">Chosen by people. Safe to play.</h2>
+      <p>A person plays every game before it goes out. No clones, no ads, nothing sneaky.</p>
+      <ul>
+        <li>Games run apart from Ruken. A game never sees your sign-in.</li>
+        <li>Ruken is for people 13 and up. Games marked 18+ are for adults only.</li>
+        <li>See something wrong? Report the game, and we'll take a look.</li>
+        <li>Send a game to a friend. It shows up in their Your turn.</li>
+      </ul>
+      <p><a class="more" href="feed-a-reels.html">Start playing</a></p>
+    </div>
+    <div class="ldev" aria-hidden="true"><img src="img/landing/feed.jpg" alt=""></div>
+  </section>
+
+  <section class="lband lshow flip" aria-labelledby="lpage">
+    <div>
+      <span class="kick">For makers</span>
+      <h2 id="lpage">Your clip got seen. Now send them here.</h2>
+      <p>People see your clip and ask where to play. Your Ruken page is the answer: your games, your links and Open to work, one tap from playing.</p>
+      <p><a class="more" href="profile.html#maker.mine">Make your page</a></p>
+    </div>
+    <div class="ldev" aria-hidden="true"><img src="img/landing/maker-page.jpg" alt=""></div>
+  </section>
+
+  <section class="lband" id="pay" aria-labelledby="lpay">
+    <div>
+      <span class="kick">For makers</span>
+      <h2 id="lpay">Makers' pay, in the open</h2>
+      <p>How makers are paid is written down for anyone to read. No secret formula.</p>
+    </div>
+    <div class="lsplit">
+      <div class="bar"><b>An extra someone buys</b><span class="row"><span class="mk" style="flex:70">You get 70%</span><span class="rk" style="flex:30">Ruken 30%</span></span></div>
+      <div class="bar"><b>A member's money</b><span class="row"><span class="mk" style="flex:50">Half to makers, by play time</span><span class="rk" style="flex:50">Half runs Ruken</span></span></div>
+      <small>Tax and payment fees come off first.</small>
+    </div>
+  </section>
+
+  <div class="lclose">
+    <a class="lcl" href="feed-a-reels.html" style="--ph:url('img/landing/friends-playing.png')"><h2>Want to play?</h2><span class="main solid">Start playing</span></a>
+    <a class="lcl" href="studio.html#home" style="--ph:url('img/landing/friends-making.png')"><h2>Made a game?</h2><span class="main solid">Add your game</span></a>
+  </div>
+
+  <section class="lband lopen" aria-labelledby="lopen">
+    <h2 id="lopen">Built in the open.</h2>
+    <p>Most of Ruken's code is on GitHub for anyone to read. The parts that pick what's in your feed and stop cheats stay private.</p>
+    <p><a class="more" href="https://github.com/ruken-io/Ruken"><i data-icon="code"></i>See the code on GitHub</a></p>
+  </section>
+
+  <section class="sec" id="getapps">
+    <div class="getapps">
+      <div><h2>Get the apps</h2><p class="quiet">Ruken works in your browser too. The apps add alerts and open links right away.</p></div>
+      <div class="btns"><a class="storeb" href="#apps"><i data-icon="laptop"></i>Download for your computer</a><a class="storeb" href="#apps.iphone"><i data-icon="apple"></i>App Store</a><a class="storeb" href="#apps.android"><i data-icon="phone"></i>Google Play</a></div>
+    </div>
+  </section>
+
+  <footer class="lfoot">
+    <span class="wm">Ruken</span>
+    <nav aria-label="Players"><b>Players</b><a href="feed-a-reels.html">Start playing</a><a href="join.html#join">Join Ruken</a><a href="#help">Help</a></nav>
+    <nav aria-label="Makers"><b>Makers</b><a href="studio.html#home">Add your game</a><a href="#help">Help for makers</a><a href="#pay">How makers are paid</a></nav>
+    <nav aria-label="The small print"><b>The small print</b><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#cookiep">Cookies</a></nav>
+    <button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button>
+    <small>Ruken, 2026. Texts come from Ruken only. We never ask for your code.</small>
+  </footer>
+</section>
+
+<section class="scr" id="s-terms">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='home'"><i data-icon="back"></i></button><span class="where">Terms</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="legal">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#terms">The short version</a><a href="#terms">Your account</a><a href="#terms">Playing games</a><a href="#terms">Buying</a><a href="#terms">Membership and money back</a><a href="#terms">What you post</a><a href="#terms">Makers</a><a href="#terms">If something goes wrong</a></nav>
+    <article class="doc">
+      <h1>Terms</h1><span class="upd">Changed on 11 December 2026</span>
+      <div class="short"><h3>The short version</h3><ul>
+        <li><i data-icon="check"></i><span>You need to be 13 or older. Under 18s need a parent's OK for the custom feed.</span></li>
+        <li><i data-icon="check"></i><span>Be kind. No hate, no bullying, nothing not OK for kids outside 18+ games.</span></li>
+        <li><i data-icon="check"></i><span>Extras and season passes can't be refunded. Your membership can be.</span></li>
+        <li><i data-icon="check"></i><span>Makers own their games. You own what you post, and let us show it on Ruken.</span></li>
+      </ul></div>
+      <h2>Your account</h2>
+      <p>One account per person. Sign in with your phone number and a password. Keep your code to yourself: Ruken never asks for it.</p>
+      <h2>Playing games</h2>
+      <p>Games run in your browser or in our apps. Your saves stay with your account. A game can be taken down; if it is, your saves are kept.</p>
+      <h2>Buying</h2>
+      <p>Extras and season passes are yours to keep, even if the maker takes them out of the store. They can't be refunded.</p>
+      <h2>Membership and money back</h2>
+      <p>You can cancel any time in Settings. You keep everything until the end of the month you paid for. Ask for your money back in Settings, under Membership.</p>
+      <p class="fine">Full text from Ruken V1, restyled, goes here at slice 6.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="scr" id="s-privacy">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='home'"><i data-icon="back"></i></button><span class="where">Privacy</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="legal">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#privacy">The short version</a><a href="#privacy">What we keep</a><a href="#privacy">Age checks</a><a href="#privacy">Who we share with</a><a href="#privacy">Texts</a><a href="#privacy">Your choices</a><a href="#privacy">Deleting your account</a></nav>
+    <article class="doc">
+      <h1>Privacy</h1><span class="upd">Changed on 11 December 2026</span>
+      <div class="short"><h3>The short version</h3><ul>
+        <li><i data-icon="check"></i><span>We keep what Ruken needs to work: your phone number, your name, what you play.</span></li>
+        <li><i data-icon="check"></i><span>We never sell what we know about you.</span></li>
+        <li><i data-icon="check"></i><span>Age and ID checks are done by Didit. Ruken never sees your ID.</span></li>
+        <li><i data-icon="check"></i><span>Delete your account any time in Settings.</span></li>
+      </ul></div>
+      <h2>What we keep</h2>
+      <p>Your phone number, your name and member address, your birthday, what you play and for how long, what you buy, and what you post.</p>
+      <h2>Age checks</h2>
+      <p>Before your first 18+ game, Didit checks your age. It looks at your face, and asks for an ID only if it can't tell. Didit tells us yes or no, nothing else.</p>
+      <h2>Who we share with</h2>
+      <p>Coinflow takes payments. Twilio sends our texts. Didit checks ages. Each gets only what it needs.</p>
+      <p class="fine">Full text from Ruken V1, restyled, goes here at slice 6.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Cookies: the page "Read the whole Cookies page" opens (cookie notice, sign-in, Settings, Cookies). -->
+<section class="scr" id="s-cookiep">
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Cookies</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="legal">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#cookiep">The short version</a><a href="#cookiep">Your choices</a><a href="#cookiep">The cookies we use</a><a href="#cookiep">How long they last</a></nav>
+    <article class="doc">
+      <h1>Cookies</h1><span class="upd">Changed on 11 December 2026</span>
+      <div class="short"><h3>The short version</h3><ul>
+        <li><i data-icon="check"></i><span>Some cookies keep you signed in. Those always stay on.</span></li>
+        <li><i data-icon="check"></i><span>Others help us see what breaks and what people like. You pick.</span></li>
+        <li><i data-icon="check"></i><span>No ads, so no ad cookies.</span></li>
+      </ul></div>
+      <h2>Your choices</h2>
+      <div class="ck">
+        <div class="ckrow"><b>Keeps Ruken working</b><small>Signing in, your language, your games' saves.</small><span class="always">Always on</span></div>
+        <div class="ckrow" onclick="location.hash='cookiep.saved'"><b>Finds what breaks</b><small>Tells us when a screen fails, so we can fix it.</small><i class="sw"></i></div>
+        <div class="ckrow pf" onclick="location.hash='cookiep.saved'"><b>Shows what people like</b><small>Which screens people use, never who you are.</small><i class="sw off"></i></div>
+      </div>
+      <h2>The cookies we use</h2>
+      <p>Ruken's own, to keep you signed in. Sentry's, to find what breaks. PostHog's, to see what people use. Both keep their data in Europe.</p>
+      <h2>How long they last</h2>
+      <p>Signing in lasts until you sign out. The others last a year, or until you turn them off here.</p>
+    </article>
+  </div>
+  <div class="toast sv" role="status"><i data-icon="check"></i>Saved</div>
+</section>
+
+<!-- Help: search and common questions; Ask Ruken opens the chat. -->
+<section class="scr" id="s-help">
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="col">
+    <h1>How can we help?</h1>
+    <div class="hsearch start pf"><i data-icon="search"></i>Search help</div>
+    <div class="hsearch typed fnd"><i data-icon="search"></i>money back<span class="caret"></span></div>
+    <div class="hsearch typed nof"><i data-icon="search"></i>frog hat colour<span class="caret"></span></div>
+    <div class="topics start">
+      <button class="topic"><span class="ri"><i data-icon="phone"></i></span><b>Signing in</b></button>
+      <button class="topic"><span class="ri"><i data-icon="play"></i></span><b>Playing games</b></button>
+      <button class="topic"><span class="ri"><i data-icon="bag"></i></span><b>Buying and membership</b></button>
+      <button class="topic"><span class="ri"><i data-icon="code"></i></span><b>Making games</b></button>
+    </div>
+    <h2 class="start">People often ask</h2>
+    <div class="rows start">
+      <button class="rw" onclick="location.hash='ans'">How do I cancel my membership?<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans'">I didn't get my code<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans'">A game won't start<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans'">Where are the extras I bought?<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans'">How do I use a gamepad?<i data-icon="next"></i></button>
+    </div>
+    <div class="rows fnd">
+      <button class="rw pf" onclick="location.hash='ans'"><span>Getting your <mark>money back</mark> for a membership<small>Only membership can be refunded.</small></span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans'"><span>Can I get my <mark>money back</mark> for an extra?<small>Extras can't be refunded.</small></span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans'"><span>How do I cancel my membership?<small>In Settings, under Membership.</small></span><i data-icon="next"></i></button>
+    </div>
+    <div class="card nof"><h2>Nothing found for that</h2><p class="quiet">Try other words, or ask Ruken.</p></div>
+    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
+  </div>
+</section>
+
+<!-- One help answer -->
+<section class="scr" id="s-ans">
+  <header class="top"><button class="round" aria-label="Back to Help" onclick="location.hash='help'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="col">
+    <h1>How do I cancel my membership?</h1>
+    <ol class="steps">
+      <li>Open your page and tap the gear for Settings.</li>
+      <li>Tap Membership, then Cancel membership.</li>
+      <li>You stay a member until the end of the month you paid for.</li>
+    </ol>
+    <p class="quiet">Changed your mind? Join again from the same place. Everything you bought is still yours.</p>
+    <a class="link" href="profile.html#player.mine.settings.smem">Open Membership<i data-icon="next"></i></a>
+    <div class="card"><div class="did"><b>Did this help?</b><button class="plain pf" onclick="location.hash='ans.helpyes'">Yes</button><button class="plain" onclick="location.hash='ans.helpno'">No</button></div>
+      <div class="hy"><div class="did" style="display:flex"><b>Did this help?</b><button class="plain picked">Yes</button><button class="plain">No</button></div><p class="quiet">Thanks for telling us.</p></div>
+      <div class="hn"><div class="did" style="display:flex"><b>Did this help?</b><button class="plain">Yes</button><button class="plain picked">No</button></div><p class="quiet">Sorry. Ask Ruken and we'll sort it out.</p><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ask Ruken: the help chat. -->
+<section class="scr" id="s-chat">
+  <header class="top"><button class="round" aria-label="Back to Help" onclick="location.hash='help'"><i data-icon="back"></i></button><span class="where">Ask Ruken</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="col signc"><h1>Sign in to ask Ruken</h1><p class="lede">So we know which account it's about, and can text you the answer.</p><button class="main solid pf" onclick="location.href='sheets.html#signin'">Sign in</button><a class="link" href="#help">Back to Help</a></div>
+  <div class="thread">
+    <div class="msg me"><span class="who">You</span><p>I paid for membership this month but I don't want it any more. Can I get my money back?</p></div>
+    <div class="msg c-two"><span class="who"><span class="av">R</span>Ruken helper <span class="ai">AI</span></span><p>Yes. Membership can be refunded. Go to Settings, then Membership, then Ask for your money back. The $9.99 goes back to the card you paid with.</p>
+      <span class="acts"><button class="plain" onclick="location.href='profile.html#player.mine.settings.smem.paid'">Open Membership</button></span></div>
+    <div class="msg me c-two"><span class="who">You</span><p>It says I can't, because I bought Moss Pass.</p></div>
+    <div class="msg c-two"><span class="who"><span class="av">R</span>Ruken helper <span class="ai">AI</span></span><p>Moss Pass is an extra, so it stays yours and can't be refunded. Your membership still can. Do you want a person to look?</p></div>
+    <div class="msg me failmsg"><span class="who">You</span><p>Yes please, a person.</p><span class="tag"><i data-icon="info"></i>Didn't send</span></div>
+    <span class="dots3 c-think" aria-label="Ruken's helper is writing"><span></span><span></span><span></span></span>
+    <div class="msg me c-person"><span class="who">You</span><p>Yes please, a person.</p></div>
+    <div class="waitn c-person"><i data-icon="info"></i><span>A person at Ruken has your question now. They'll answer here, and we'll text you when they do.</span></div>
+    <div class="joinline c-joined">Sam from Ruken joined</div>
+    <div class="msg c-joined"><span class="who"><span class="av p">S</span>Sam, Ruken</span><p>Hi! I've sent your $9.99 back. It shows on your card in a few days. Moss Pass stays yours.</p></div>
+  </div>
+  <div class="writer">
+    <p class="bad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p>
+    <div class="in"><span class="box"><span class="b0">Write to Ruken</span></span><button class="send pf" aria-label="Send"><i data-icon="up"></i></button></div>
+    <button class="link toperson" onclick="location.hash='chat.person'">Talk to a person</button>
+  </div>
+  <div class="padkeys" aria-label="Keyboard for a gamepad">
+    <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
+    <div class="pk-abc">
+      <div class="r"><button>q</button><button>w</button><button>e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button class="on">g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button>m</button><button class="w2" aria-label="Delete"><i data-icon="del"></i></button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Get the apps: Ruken's own download first, then the App Store and Google Play. -->
+<section class="scr" id="s-apps">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='home'"><i data-icon="back"></i></button><span class="where">Get the apps</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="col">
+    <h1>Get the apps</h1>
+    <p class="lede">The apps add alerts, and links open right in Ruken. Everything else is the same as in your browser.</p>
+    <div class="dlbig dv pc"><div class="t"><span class="dev"><i data-icon="laptop"></i></span><span><h2>Ruken for this computer</h2><span class="quiet">Mac, Windows and Linux</span></span></div><button class="main solid pf" onclick="location.hash='apps.dl'"><i data-icon="down"></i>Download</button></div>
+    <div class="dlbig dv an"><div class="t"><span class="dev"><i data-icon="phone"></i></span><span><h2>Ruken for this phone</h2><span class="quiet">Straight from Ruken</span></span></div><button class="main solid pf" onclick="location.hash='apps.android.dl'"><i data-icon="down"></i>Download</button></div>
+    <div class="dlbig dv ip"><div class="t"><span class="dev"><i data-icon="apple"></i></span><span><h2>Ruken for iPhone and iPad</h2><span class="quiet">From the App Store</span></span></div><button class="main solid pf" onclick="location.hash='listing'"><i data-icon="apple"></i>App Store</button></div>
+    <h2>Other ways to get Ruken</h2>
+    <div class="others">
+      <div class="oth"><b>App Store</b><small>iPhone and iPad</small><a class="link" href="#listing">Open<i data-icon="next"></i></a></div>
+      <div class="oth"><b>Google Play</b><small>Android phones and tablets</small><a class="link" href="#listing">Open<i data-icon="next"></i></a></div>
+      <div class="oth"><b>Ruken download</b><small>Mac, Windows, Linux and Android</small><a class="link" href="#apps">Pick one<i data-icon="next"></i></a></div>
+    </div>
+    <p class="quiet">Mac App Store, Microsoft Store and Linux stores come later.</p>
+  </div>
+  <div class="toast dlt" role="status"><i data-icon="check"></i>Downloading. Open it when it's done.</div>
+</section>
+
+<!-- What goes on our App Store and Google Play pages (the stores draw the page; this is what we give them). -->
+<section class="scr" id="s-listing">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='apps'"><i data-icon="back"></i></button><span class="where">Our page on the App Store and Google Play</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="col">
+    <div class="lst"><span class="appicon">R</span><span style="display:grid;gap:6px"><h1>Ruken</h1><span class="quiet">Swipe games. Tap Play.</span><span class="quiet">Free in the public beta · Extras for sale in some games</span></span></div>
+    <div class="shots">
+      <figure><div class="ph"><div class="clip" data-scene="moss"></div><b>Swipe games</b></div><figcaption>The feed</figcaption></figure>
+      <figure><div class="ph"><div class="clip" data-scene="neon"></div><b>Tap Play</b></div><figcaption>Playing</figcaption></figure>
+      <figure><div class="ph"><div class="clip" data-scene="tavern"></div><b>Every game has its page</b></div><figcaption>A game page</figcaption></figure>
+      <figure><div class="ph"><div class="clip" data-scene="mossWide"></div><b>Bring a gamepad</b></div><figcaption>Gamepad</figcaption></figure>
+      <figure><div class="ph"><div class="clip" data-scene="neon"></div><b>Follow makers</b></div><figcaption>A maker's page</figcaption></figure>
+    </div>
+    <div class="card"><h3>What it says</h3><p class="quiet">Short, good games you can play right away. Swipe the clips, tap Play, and you're in. Works with a gamepad. Follow the makers you like, and send games to friends.</p></div>
+    <p class="quiet">Prices in the apps are a little higher where the store takes a cut.</p>
+  </div>
+</section>
+
+<!-- Our texts, as they land on a phone (topic 12): texts, never email; one link at most; STOP works. -->
+<section class="scr" id="s-texts">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='home'"><i data-icon="back"></i></button><span class="where">The texts Ruken sends</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="txwrap">
+    <div class="phone">
+      <div class="lockscr"><span class="clk">9:41</span><span class="dt">Friday 11 December</span>
+        <div class="noti"><span class="pic">R</span><b>Ruken<small>now</small></b><span>Your Ruken code is 482 913. Don't share it with anyone, not even us.</span></div></div>
+      <div class="thr" style="display:grid;gap:10px">
+        <div class="ph-top"><span class="pic">R</span><b>Ruken</b><small>Text message</small></div>
+        <span class="smst">Today 9:41</span>
+        <div class="sms st-code">Your Ruken code is 482 913. Don't share it with anyone, not even us.</div>
+        <div class="sms st-notes">Pixel Fern added Frog Island to Moss Runner. <a>ruken.io/g/moss-runner</a> Text STOP to stop.</div>
+        <div class="sms st-notes">You're in the Leaf Jump playtest. <a>ruken.io/g/leaf-jump</a> Text STOP to stop.</div>
+        <div class="sms st-notes">Neon Drift from your wishlist is out. <a>ruken.io/g/neon-drift</a> Text STOP to stop.</div>
+        <div class="sms st-notes">A person at Ruken answered you. <a>ruken.io/help</a> Text STOP to stop.</div>
+        <div class="sms st-stop">Neon Drift from your wishlist is out. <a>ruken.io/g/neon-drift</a> Text STOP to stop.</div>
+        <div class="sms me st-stop">STOP</div>
+        <div class="sms st-stop">Done. Ruken won't text you again, except sign-in codes. Text START to turn texts back on.</div>
+      </div>
+    </div>
+    <div class="rules">
+      <h1>Our texts</h1>
+      <div class="rule"><span class="n"><i data-icon="phone"></i></span><span><b>Texts, never email</b><small>Everything comes to your phone.</small></span></div>
+      <div class="rule"><span class="n"><i data-icon="link"></i></span><span><b>One link at most</b><small>Always ruken.io. Never a code in a link.</small></span></div>
+      <div class="rule"><span class="n"><i data-icon="close"></i></span><span><b>STOP works</b><small>Reply STOP to any text. Sign-in codes still come, because you asked for them.</small></span></div>
+      <div class="rule"><span class="n"><i data-icon="bell"></i></span><span><b>You pick what comes</b><small>Settings, then Texts we send.</small></span></div>
+      <a class="link" href="profile.html#player.mine.settings.snote">Open Texts we send<i data-icon="next"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- In the apps: what we say before the phone's or browser's own ask to send alerts (Inbox, Alerts, Turn on alerts). -->
+<section class="scr" id="s-push">
+  <iframe class="behind" src="inbox.html#pings.alertsoff" title="Your inbox, Alerts" tabindex="-1"></iframe>
+  <div class="dim"></div>
+  <div class="ac pre" role="dialog" aria-labelledby="pushh">
+    <div class="atop"><h2 id="pushh">Turn on alerts?</h2><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="x" aria-label="Close" onclick="location.href='inbox.html#pings.alertsoff'"><i data-icon="close"></i></button></div>
+    <p class="lede">We'll ping you when someone answers you, or a game you want comes out. You pick which in Alerts.</p>
+    <p class="quiet">Your phone asks next. Tap Allow.</p>
+    <div class="bot"><button class="main solid pf" onclick="location.hash='push.os'">Turn on</button><button class="alt2" onclick="location.href='inbox.html#pings.alertsoff'">Not now</button></div>
+  </div>
+  <div class="osask" role="dialog"><p>"Ruken" would like to send you notifications<small>Notifications may include alerts, sounds and icon badges.</small></p><div class="ob"><button onclick="location.hash='push.pushno'">Don't Allow</button><button onclick="location.href='inbox.html#pings'">Allow</button></div></div>
+  <div class="ac no" role="dialog" aria-labelledby="pushnoh">
+    <div class="atop"><h2 id="pushnoh">Alerts are off</h2><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="x" aria-label="Close" onclick="location.href='inbox.html#pings.alertsoff'"><i data-icon="close"></i></button></div>
+    <p class="lede">That's fine. Everything still shows in your inbox. To change it later, turn alerts on for Ruken in your phone's settings.</p>
+    <div class="bot"><button class="main solid pf">Open phone settings</button><button class="alt2" onclick="location.href='inbox.html#pings.alertsoff'">OK</button></div>
+  </div>
+</section>
+
+<!-- A ruken.io link on a phone with the app: the game page, with Open in the app on top. -->
+<section class="scr" id="s-openapp">
+  <iframe class="behind" src="game.html#ruken" title="Moss Runner's game page" tabindex="-1"></iframe>
+  <div class="appbar" role="region" aria-label="Open in the Ruken app"><span class="ic">R</span><span><b>Open in the Ruken app</b><small>You have it on this phone</small></span><button class="main solid pf">Open</button><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+</section>
+
+<!-- In the apps: no connection. The app can open the phone's Wi-Fi settings. -->
+<section class="scr" id="s-offapp">
+  <div class="off"><div class="in">
+    <span class="bigi"><i data-icon="nowifi"></i></span>
+    <h1>No connection</h1>
+    <p class="lede">Ruken needs the internet to play. Check your Wi&#8209;Fi or data.</p>
+    <button class="main solid pf" onclick="location.hash='offapp.retry'"><span class="r0" style="display:inline-flex;gap:10px;align-items:center"><i data-icon="restart"></i>Try again</span><span class="r1" style="gap:10px;align-items:center"><span class="spin"></span>Trying</span></button>
+    <button class="plain">Open Wi&#8209;Fi settings</button>
+  </div></div>
+</section>
+
+<!-- In the iPhone or Android app, extras are bought through the store, a little higher where it takes a cut. -->
+<section class="scr" id="s-storebuy">
+  <iframe class="behind" src="game.html#store" title="Moss Runner's store" tabindex="-1"></iframe>
+  <div class="dim"></div>
+  <div class="ac buyc" role="dialog" aria-labelledby="sbh">
+    <div class="atop"><h2 id="sbh">Buy Moss Pass</h2><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="x" aria-label="Close" onclick="location.hash='storebuy'"><i data-icon="close"></i></button></div>
+    <div class="what"><span class="thumb"><span class="clip" data-scene="moss"></span></span><b>Moss Pass</b><span>4 new levels, the gold frog hat and your name in the thank-yous. It never renews.</span></div>
+    <div class="tot"><span>Total</span><span>$5.49</span></div>
+    <p class="quiet">The App Store takes a cut, so it costs a little more here. It's $4.99 on ruken.io. This can't be refunded.</p>
+    <div class="bot"><button class="main solid pf" onclick="location.hash='storebuy.storesheet'"><i data-icon="apple"></i>Pay with the App Store</button></div>
+  </div>
+  <div class="storesh" role="dialog" aria-label="The App Store's own payment sheet"><div class="sh1"><span>App Store</span><span>Cancel</span></div>
+    <dl><dt>Item</dt><dd>Moss Pass, in Ruken</dd><dt>Account</dt><dd>rosa@example.com</dd><dt>Price</dt><dd>$5.49</dd></dl>
+    <button onclick="location.hash='storebuy.bought'">Pay</button></div>
+  <div class="ac gotit" role="dialog" aria-labelledby="sbdh">
+    <div class="atop"><span class="big"><i data-icon="check"></i></span><h2 id="sbdh">Moss Pass is yours</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p class="lede">It's on your account, on every phone, tablet and computer you sign in on.</p>
+    <div class="bot"><button class="main solid pf">Play it now</button><button class="alt2" onclick="location.hash='storebuy'">Back to the store</button></div>
+  </div>
+</section>
+
+<section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh" style="display:none">
+  <div class="rtop"><h2 id="phh">Gamepad</h2></div>
+  <div class="pfig"><span class="pl" data-job="back">Back</span><span class="pl" data-job="choose">Choose</span><span class="pl" data-job="move">Move</span><span class="pl" data-job="scroll">Scroll</span></div>
+</section>
+</main>
+<script>
+// Each hash part becomes a body class. The landing scrolls to its part when the hash names one (#members #feedhow #makers #getapps).
+const PARTS = ['members', 'feedhow', 'makers', 'getapps', 'rate', 'price', 'pay'];
+const v = () => {
+  let h = (location.hash || '#home').slice(1);
+  const part = PARTS.find((p) => h === p || h.startsWith(p + '.'));
+  if (part) h = 'home.' + h;
+  const b = document.body; b.className = h.split('.').join(' '); const c = b.classList;
+  if (c.contains('pad') && c.contains('chat') && !c.contains('chatsign')) c.add('keys');
+  requestAnimationFrame(() => b.style.setProperty('--kb', (c.contains('keys') ? document.querySelector('#s-chat .padkeys').offsetHeight : 0) + 'px'));
+  const box = document.querySelector('.writer .box');
+  box.classList.toggle('typed', c.contains('keys') || c.contains('chatfail'));
+  box.innerHTML = c.contains('chatfail') ? 'Yes please, a person.<span class="caret"></span>' : c.contains('keys') ? 'Thank you<span class="caret"></span>' : 'Write to Ruken';
+  scrollTo(0, 0);
+  if (part) setTimeout(() => { const t = document.getElementById(part); scrollTo(0, t.getBoundingClientRect().top + scrollY - (innerHeight < 500 ? 8 : 16)); }, 30);
+  if (c.contains('chat')) setTimeout(() => scrollTo(0, document.body.scrollHeight), 30);
+};
+v(); addEventListener('hashchange', v);
+</script>
+<script src="shared.js"></script>
+<script src="gamepad.js"></script>
+<script>document.querySelectorAll('.gt .clip svg, .shots .clip svg, .thumb .clip svg').forEach((s) => s.setAttribute('preserveAspectRatio', 'xMidYMid slice'));</script>
+</body>
+</html>
