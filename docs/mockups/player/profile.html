@@ -1499,6 +1499,34 @@ body.awfail #addworkp .awup .awre .icon { width: 22px; height: 22px; } body.awfa
 @media (max-height: 500px) and (orientation: landscape) { body.lother #addlinkp .rmid { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 20px; align-content: start; } body.lother #addlinkp .rmid > .lk.l4 { grid-column: 1 / -1; } }
 body.lblank #addlinkp .fld { box-shadow: inset 0 0 0 2px var(--pay-light); }
 body.picfail #picp .rmid { padding-bottom: 24px !important; }
+/* Library and owned */
+.gl small .nb { white-space: nowrap; }
+@media (max-height: 500px) and (orientation: landscape) {
+  :is(#glibp, #ownedp) .gll { grid-template-columns: 1fr !important; }
+  :is(#glibp, #ownedp) .emsg .ebig { display: none !important; }
+  :is(#glibp, #ownedp) .emsg { gap: 4px !important; padding-top: 4px !important; }
+}
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .gl .wsh { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .22) !important; } }
+#ownedp .rbot .gfo { text-align: left; justify-self: stretch; } #ownedp .gl { padding-block: 12px !important; }
+.gl .pbtn .icon path, .gl .pbtn .icon polygon { fill: currentColor; }
+body.lnone #ownedp .lnb, body.lnone.owned #ownedp .rbot .lnb { display: inline-flex !important; }
+/* Feed card */
+#feedp .two, #feedp .pab { gap: 10px !important; }
+body.busy.feedme #feedp .rmid .tgl { opacity: .6; pointer-events: none; }
+#feedp .ffr .g1 .icon { width: 22px !important; height: 22px !important; }
+#feedp .gload { display: none; } body.lload.feedme #feedp .gload { display: grid !important; gap: 14px; }
+body.lload.feedme #feedp .gload i { display: block !important; height: 64px !important; border-radius: 20px !important; background: var(--felt-raised) !important; border: 0 !important; padding: 0 !important; }
+body.lload.feedme #feedp .gload i:last-child { height: 44px !important; width: 46%; border-radius: 22px !important; box-shadow: calc(100% + 14px) 0 0 0 var(--felt-raised); }
+body.lload.feedme #feedp .gload i > *, body.lload.feedme #feedp .gload i::before, body.lload.feedme #feedp .gload i::after { display: none !important; }
+@media (max-height: 500px) and (orientation: landscape) { #feedp .fcols { -webkit-mask-image: none !important; mask-image: none !important; } }
+/* Picture note on the page */
+.picno button { display: inline-flex !important; align-items: center; gap: 10px; background: var(--felt) !important; } .picno button .icon { width: 22px; height: 22px; }
+@media (min-width: 1100px) and (min-height: 600px) { .picno { background: var(--felt) !important; } .picno button { background: var(--felt-raised) !important; } }
+@media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lede.ld0 { display: none !important; } }
+body.teen.pasked #feedp .tgt .pa0 { display: none !important; }
+@media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lockline { display: none !important; } #feedp .pab { grid-template-columns: 1fr 1fr; } body.chipx #feedp .tgl small { display: none !important; } }
+#vinfop .vt1 { display: none; } body.mine.newmk #vinfop .vt1 { display: inline; } body.mine.newmk #vinfop .vt0 { display: none; }
+body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; } body.s2 #songp .sr.hear .pkw .icon { display: block !important; } body.s2 #songp .sr.on b { color: inherit !important; }
   /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
@@ -1780,13 +1808,13 @@ body.picfail #picp .rmid { padding-bottom: 24px !important; }
   <div class="rmid"><p class="lockline"><i data-icon="lock"></i>Only you see this.</p>
     <div class="seg2 seg3"><button class="g0" onclick="go('glib')">Played</button><button class="g1" onclick="go('glib.gwish')">Wishlist</button><button class="g2" onclick="go('glib.gtest')">Playtests</button></div>
     <div class="gll glp">
-      <div class="gl pf"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>2 hours · Today</small></span></a><button class="solid pbtn" aria-label="Play Moss Runner" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
-      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Tiny Tavern</b><small>40 minutes · Yesterday</small></span></a><button class="solid pbtn" aria-label="Play Tiny Tavern" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
-      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Neon Drift</b><small>3 hours · Last week</small></span></a><button class="solid pbtn" aria-label="Play Neon Drift" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
-      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="moss"></span></span><span><b>Coin Hill</b><small>15 minutes · 2 weeks ago</small></span></a><button class="solid pbtn" aria-label="Play Coin Hill" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
-      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Leaf Jump</b><small>1 hour · Last month</small></span></a><button class="solid pbtn" aria-label="Play Leaf Jump" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
-      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><small>20 minutes · In October</small></span></a><button class="solid pbtn" aria-label="Play Frog Inn" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
-      <div class="gl gonegame"><a class="glk" href="game.html#gone"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small>Not on Ruken any more · Your saves are kept</small></span></a></div>
+      <div class="gl pf"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small><span class="nb">2 hours</span> · <span class="nb">Today</span></small></span></a><button class="solid pbtn" aria-label="Play Moss Runner" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
+      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Tiny Tavern</b><small><span class="nb">40 minutes</span> · <span class="nb">Yesterday</span></small></span></a><button class="solid pbtn" aria-label="Play Tiny Tavern" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
+      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Neon Drift</b><small><span class="nb">3 hours</span> · <span class="nb">Last week</span></small></span></a><button class="solid pbtn" aria-label="Play Neon Drift" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
+      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="moss"></span></span><span><b>Coin Hill</b><small><span class="nb">15 minutes</span> · <span class="nb">2 weeks ago</span></small></span></a><button class="solid pbtn" aria-label="Play Coin Hill" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
+      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Leaf Jump</b><small><span class="nb">1 hour</span> · <span class="nb">Last month</span></small></span></a><button class="solid pbtn" aria-label="Play Leaf Jump" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
+      <div class="gl"><a class="glk" href="game.html"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><small><span class="nb">20 minutes</span> · <span class="nb">In October</span></small></span></a><button class="solid pbtn" aria-label="Play Frog Inn" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div>
+      <div class="gl gonegame"><a class="glk" href="game.html#gone"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small><span class="nb">Not on Ruken any more</span> · <span class="nb">Your saves are kept</span></small></span></a></div>
     </div>
     <div class="gll glw">
       <div class="gl wn pf"><a class="glk" href="game.html#soon.wished"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap 2</b><small>Out 30 January, 9 AM CST</small></span></a><button class="wsh" aria-label="On your wishlist. Take it off" onclick="go('glib.gwish.wrm')"><i data-icon="check"></i><span>Wishlist</span></button></div>
@@ -1804,20 +1832,20 @@ body.picfail #picp .rmid { padding-bottom: 24px !important; }
 </section>
 <section id="ownedp" class="rpanel" role="dialog" aria-labelledby="ownedph">
   <header class="rtop"><h2 id="ownedph">What you own</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><p class="lockline"><i data-icon="lock"></i>Only you see this.</p><div class="gll glo"><div class="gl pf"><a class="glk" href="game.html#store"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Pass</b><small>Season pass · Moss Runner</small><small>Bought 2 November</small></span></a><button class="solid pbtn" aria-label="Play Moss Runner" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div><div class="gl"><a class="glk" href="game.html#store"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>The Cellar</b><small>Extra · Tiny Tavern</small><small>Bought 14 October</small></span></a><button class="solid pbtn" aria-label="Play Tiny Tavern" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div><div class="gl gonegame"><a class="glk" href="game.html#gone"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap Soundtrack</b><small>Extra · Night Lap, not on Ruken any more</small><small>Bought 3 September</small></span></a></div></div>
+  <div class="rmid"><p class="lockline"><i data-icon="lock"></i>Only you see this.</p><div class="gll glo"><div class="gl pf"><a class="glk" href="game.html#store"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Pass</b><small><span class="nb">Season pass</span> · <span class="nb">Moss Runner</span></small><small>Bought 2 November</small></span></a><button class="solid pbtn" aria-label="Play Moss Runner" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div><div class="gl"><a class="glk" href="game.html#store"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><b>The Cellar</b><small><span class="nb">Extra</span> · <span class="nb">Tiny Tavern</span></small><small>Bought 14 October</small></span></a><button class="solid pbtn" aria-label="Play Tiny Tavern" onclick="play()"><i data-icon="play"></i><span>Play</span></button></div><div class="gl gonegame"><a class="glk" href="game.html#gone"><span class="th"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap Soundtrack</b><small><span class="nb">Extra</span> · <span class="nb">Night Lap, not on Ruken any more</span></small><small>Bought 3 September</small></span></a></div></div>
     <div class="pl fload gload"><i><b></b></i><i><b></b></i></div>
     <div class="lempty emsg"><span class="ebig"><i data-icon="bag"></i></span><h3>Nothing bought yet</h3><p class="lede">Extras you buy in a game show up here.</p></div>
     <p class="sbad glf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><p class="fine gfo">Yours on every phone and computer you sign in on.</p><button class="go glf" onclick="go('owned.lload')"><i data-icon="restart"></i>Try again</button></footer>
+  <footer class="rbot"><p class="fine gfo">Yours on every phone and computer you sign in on.</p><button class="go glf" onclick="go('owned.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button></footer>
 </section>
 <section id="feedp" class="rpanel" role="dialog" aria-labelledby="feedph">
-  <header class="rtop"><span class="big fd1"><i data-icon="check"></i></span><h2 id="feedph"><span class="fd0">Your feed</span><span class="fd1">Feed started fresh</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><span class="big fd1"><i data-icon="check"></i></span><h2 id="feedph"><span class="fd0">Your feed</span><span class="fd1">Started fresh</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="lockline"><i data-icon="lock"></i>Only you see this.</p>
     <p class="lede fd0 ld0">Your feed learns from what you watch, play and tap.</p>
     <p class="lede fd0 ld1">You see the same games as everyone. When a parent says yes, your feed learns what you like.</p>
     <p class="lede fd1">Your feed starts again, like the first day.</p>
-    <button class="tgl tg0" onclick="go(document.body.classList.contains('learnoff') ? 'feedme' : 'feedme.learnoff')"><span>Learn from what I watch<small class="lo0">Off: you see the same games as everyone.</small><small class="lo1">It's off. You see the same games as everyone.</small></span><i class="sw"></i></button>
+    <button class="tgl tg0" onclick="go(document.body.classList.contains('learnoff') ? 'feedme' : 'feedme.learnoff')"><span>Learn from what I watch<small class="lo0">Turn it off to see the same games as everyone.</small><small class="lo1">It's off. You see the same games as everyone.</small></span><i class="sw"></i></button>
     <button class="tgl tgt" onclick="go('feedme.teen.pyes' + (document.body.classList.contains('learnoff') ? '' : '.learnoff'))"><span>Learn from what I watch<small class="pa0">A parent says yes first.</small><small class="pa1">Your parent said yes. Turn it on or off any time.</small><small class="pa2">Your parent said no.</small><small class="pa3">We texted your parent. We'll tell you in your inbox.</small></span><i class="sw off"></i></button>
     <div class="fcols fd0 fl0">
       <div class="fcol"><h3>More of</h3><div class="chips2"><span class="pf">Jumping games<button aria-label="Take it off" onclick="go('feedme.chipx')"><i data-icon="close"></i></button></span><span>Cute<button aria-label="Take it off" onclick="go('feedme.chipx')"><i data-icon="close"></i></button></span><span>Lumi<button aria-label="Take it off" onclick="go('feedme.chipx')"><i data-icon="close"></i></button></span><span>Short games<button aria-label="Take it off" onclick="go('feedme.chipx')"><i data-icon="close"></i></button></span></div></div>
@@ -1922,7 +1950,7 @@ body.picfail #picp .rmid { padding-bottom: 24px !important; }
   <footer class="rbot"><div class="two"><button class="go" onclick="go('')">Leave</button><button class="alt2 pf" onclick="go('editp')">Keep editing</button></div></footer>
 </section>
 <section id="vinfop" class="rpanel" role="dialog" aria-labelledby="vinfoph">
-  <header class="rtop"><h2 id="vinfoph"><span class="n-mk">Verified maker</span><span class="n-pl"></span><span class="n-st">Verified studio</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><h2 id="vinfoph"><span class="n-mk"><span class="vt0">Verified maker</span><span class="vt1">No tick yet</span></span><span class="n-pl"></span><span class="n-st">Verified studio</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="lede"><span class="n-mk"><span class="vy0">Ruken checked that Pixel Fern is who they say they are.</span><span class="vy1">Ruken checked that you are who you say you are.</span><span class="vy2">You don't have a tick yet.</span></span><span class="n-pl"></span><span class="n-st"><span class="vy0">Ruken checked that Fern &amp; Frog is a real studio.</span><span class="vy1">Ruken checked that your studio is real.</span></span> Ticks are free. Nobody can buy one.</p>
     <p class="lede tk2"><span class="vb"><i data-icon="verified"></i></span>Verified maker</p>
@@ -1991,7 +2019,7 @@ body.picfail #picp .rmid { padding-bottom: 24px !important; }
     <div class="songs"><div class="sr on"><span class="art" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Moss Waltz</b><small>Lumi</small></span><button class="pv pf" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr hear" onclick="go('songpick.s2')"><span class="art" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Moss and Stone</b><small>The Ponds</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#f48067,#9b6bff)"></span><span><b>Mossy Morning</b><small>June Fields</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Moss Lullaby</b><small>Leo Hart</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div></div>
     <div class="sload"><i><b></b></i><i><b></b></i><i><b></b></i></div>
     <p class="lede snone">No songs called mosz.</p>
-    <p class="sbad sfail">Songs didn't load. Try again.</p><p class="sbad shf">That song won't play. Try another.</p>
+    <p class="sbad sfail">Songs didn't load.</p><p class="sbad shf">That song won't play. Try another.</p>
     <p class="fine">Songs come from Spotify. Visitors hear a short part.</p></div>
   <footer class="rbot"><button class="go sgo" onclick="go(document.body.classList.contains('slfail') ? 'songpick.songwait' : 'songpart')"><span class="g0">Next</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 snos" onclick="go('editp.nosong')">Take the song off</button></footer>
 </section>
@@ -2111,7 +2139,7 @@ const v = () => {
     if (b.classList.contains('newlink')) into('#editp .lnew', 120);
     if (b.classList.contains('nobanner')) into('#editp .ebanner', innerHeight < 500 ? 56 : 40);
     if (b.classList.contains('nosong')) into('#editp .es0', 60);
-    if (b.classList.contains('pad') && !b.classList.contains('keys') && !b.classList.contains('deleting')) { const f = [...document.querySelectorAll('.rpanel .pf')].find(e => e.offsetParent && e.closest('.rmid')); if (f) into('#' + f.closest('.rpanel').id + ' .rmid .pf', 60); }
+    if (b.classList.contains('pad') && !b.classList.contains('keys') && !b.classList.contains('deleting')) { const f = [...document.querySelectorAll('.rpanel .pf')].find(e => e.offsetParent && e.closest('.rmid')); if (f && f.getBoundingClientRect().bottom > f.closest('.rmid').getBoundingClientRect().bottom - 30) into('#' + f.closest('.rpanel').id + ' .rmid .pf', 60); }
     document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('one', [...r.children].filter(e => !e.classList.contains('padbar') && getComputedStyle(e).display !== 'none').length === 1));
     document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('zero', ![...r.children].some(e => getComputedStyle(e).display !== 'none')));
     fitTitles(); b.classList.toggle('scrolled', scrollY > 4);
