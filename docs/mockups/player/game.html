@@ -2479,6 +2479,16 @@
   /* Play visual rerun (12-11): the pause bar lines up with the page under it at every size */
   .pausebar { padding-inline: max(16px, calc((100vw - 760px) / 2)); }
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .pausebar { padding-inline: 12px; } }
+
+  /* Fan clips and live streams of this game (owner 2026-12-06 20:48-20:52 UTC; drawn with the Studio, 2026-12-11): a new tile, shown
+     only in the new state #ruken.fans (and only when the maker leaves fan clips on), placed before More from Pixel Fern. Approved
+     states don't have it and look as before. Live streams come first; Post a fan clip opens the Creator studio with this game. */
+  .t-fans { display: none; grid-area: fans; } body.fans .t-fans { display: flex; }
+  .t-fans .tile small { display: block; margin-top: 4px; font: 400 .85rem/1 var(--font-text); opacity: .92; }
+  .t-fans .tile .lvb { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 5px 8px; border-radius: 9px; background: #e2625e; color: #fff; font: 700 .78rem/1 var(--font-text); letter-spacing: .04em; text-shadow: none; }
+  .t-fans .tbot .wide { display: flex; justify-content: flex-start !important; } .t-fans .tbot .fcx { margin-right: auto; }
+  .t-fans .row .tile:nth-child(3) { display: block; }
+  @media (max-width: 600px) and (orientation: portrait) { .t-fans .row { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .t-fans .row .tile { flex: 0 0 40%; display: block !important; } .t-fans .tile small { display: none; } }
 </style>
 </head>
 <body class="ruken">
@@ -2613,6 +2623,11 @@
         <div class="talk">Ideas for level 7<small>Pixel Fern <span class="mkb">Maker</span> · 31 replies</small><span class="c"><i data-icon="next"></i></span></div>
         <div class="empty2"><b>No talks yet</b><span>Ask a question or share a tip.</span></div>
         <div class="tbot"><button class="wide main2" onclick="location.hash='newtalk'"><i data-icon="plus"></i>Start a talk</button><button class="wide" onclick="location.hash='talks'">All 34 talks<i data-icon="next"></i></button></div>
+    </section>
+    <section class="t t-fans box">
+      <h2>Fan clips and streams</h2>
+        <div class="row"><a class="tile" href="feed-a-reels.html#fresh.live.watch"><div class="clip" data-scene="mossWide"></div><b class="lvb">LIVE</b><span>Rosa<small>1.2K watching</small></span></a><a class="tile" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="moss"></div><span>Rosa<small>Fan clip</small></span></a><a class="tile" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="mossWide"></div><span>Kai<small>Fan clip</small></span></a></div>
+        <div class="tbot"><button class="wide" onclick="location.href='studio.html#c-up'"><i data-icon="camera"></i><span class="fcx">Post a fan clip</span><i data-icon="next"></i></button></div>
     </section>
     <section class="t t-more box">
       <h2>More from Pixel Fern</h2>
@@ -2912,10 +2927,13 @@ const AT = [['helped', '.t-reviews .rev:not(.mine)'], ['noreviews', '.t-reviews'
 const SUBAT = [['liked', '#leo', 'thread'], ['replying', '#leo', 'thread'], ['typing', '#leo', 'thread'], ['posted', '.rp.minep', 'thread'], ['more', '.morek .rp', 'thread'], ['gonereply', '#sam', 'thread'], ['reported', '#sam', 'thread'], ['more', '#reviews .rmore', 'reviews'], ['moreoff', '#reviews .rmore', 'reviews'], ['mine', '#reviews .rmine', 'reviews'], ['withpic', '#newtalk .npic', 'newtalk'], ['busy', '#newtalk .ntgo', 'newtalk'], ['sendfail', '#newtalk .ntfail', 'newtalk'], ['newest', '#reviews .rsort', 'reviews'], ['lowest', '#reviews .rsort', 'reviews'], ['testers', '#reviews .rsort', 'reviews'], ['typing', '#write .t:has(.area)', 'write'], ['keys', '#write .t:has(.area)', 'write'], ['typing', '#newtalk .area', 'newtalk'], ['allreplies', '#thread .moreall', 'thread'], ['end', '#thread .cb2', 'thread'], ['nostars', '#write .t', 'write'],
   ['notitle', '#newtalk > .t', 'newtalk'], ['picbusy', '#newtalk .picbusy', 'newtalk'], ['picfail', '#newtalk .picbad', 'newtalk'], ['keys', '#newtalk > .t', 'newtalk'], ['more', '#talks .tmore', 'talks'], ['more', '#updates .umore', 'updates'], ['end', '#reviews .rmore', 'reviews']];
 /* Wide screens: tiles stack under the tile above them, column by column, so no row leaves holes (owner 04:57 UTC 12-06). */
+const fansRow = (g) => { if (!document.body.classList.contains('fans')) return;
+  const rows = (getComputedStyle(g).gridTemplateAreas.match(/"[^"]*"/g) || []); const i = rows.findIndex(r => /\bmore\b/.test(r)); if (i < 0) return;
+  const n = rows[0].slice(1, -1).trim().split(/\s+/).length; rows.splice(i, 0, '"' + Array(n).fill('fans').join(' ') + '"'); g.style.setProperty('grid-template-areas', rows.join(' '), 'important'); };
 const pack = (keep) => {
   const g = document.querySelector('.bento'); if (!g) return;
   const tiles = [...g.children];
-  g.style.cssText = ''; g.classList.remove('packed'); tiles.forEach(e => { e.classList.remove('narrow', 'whole'); if (!keep) e.classList.remove('roomy'); e.style.gridRow = ''; e.style.gridColumn = ''; e.style.alignSelf = ''; e.style.height = ''; });
+  g.style.cssText = ''; fansRow(g); g.classList.remove('packed'); tiles.forEach(e => { e.classList.remove('narrow', 'whole'); if (!keep) e.classList.remove('roomy'); e.style.gridRow = ''; e.style.gridColumn = ''; e.style.alignSelf = ''; e.style.height = ''; });
   const hero = g.querySelector('.t-hero'), head = g.querySelector('.t-head');
   if (!hero || !head || getComputedStyle(g).display !== 'grid' || matchMedia('(max-width: 600px) and (orientation: portrait)').matches) return;
   const sideBy = Math.abs(hero.getBoundingClientRect().top - head.getBoundingClientRect().top) <= 2;
