@@ -251,3 +251,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 07:46 UTC (card): the profile page is not done yet.
 - 2026-12-11 07:53 UTC: "phone has elements outside the button" (Add work, a picture didn't go up): nothing sits outside its button.
 - 2026-12-11 07:53 UTC: "I don't like how you have to scroll to see tabs for the member view of your own page": on your own page the tabs come first; private rows live in a private Library tab.
+- 2026-12-11 07:59 UTC (card): on an upright tablet the Play card, Reviews, Write a review and Report a problem "grow in place at the tab": 560 wide with bigger rows, still opening at the R tab.

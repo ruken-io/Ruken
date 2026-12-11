@@ -2476,6 +2476,9 @@
   #cryp2 .dtb, #cryp2 .dpc { display: none; }
   @media (orientation: portrait) and (min-width: 601px) { #cryp2 .dph { display: none; } #cryp2 .dtb { display: inline; } }
   @media (orientation: landscape) and (min-height: 501px) { #cryp2 .dph, #cryp2 .dtb { display: none; } #cryp2 .dpc { display: inline; } }
+  /* Play visual rerun (12-11): the pause bar lines up with the page under it at every size */
+  .pausebar { padding-inline: max(16px, calc((100vw - 760px) / 2)); }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .pausebar { padding-inline: 12px; } }
 </style>
 </head>
 <body class="ruken">
