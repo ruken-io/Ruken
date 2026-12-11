@@ -849,6 +849,17 @@
   body.longcap.capopen::before { content: ""; position: fixed; inset: 0; background: linear-gradient(to top, rgb(16 28 22 / .85) 0, rgb(16 28 22 / .55) 55%, transparent 85%); pointer-events: none; z-index: 1; }
   body.longcap.capopen .who { z-index: 3; }
   @media (max-height: 500px) and (orientation: landscape) { body.longcap .capmore { min-height: 32px; } body.longcap.capopen .caption { max-height: 96px; } body.longcap.capopen .who { top: auto; } }
+  /* ruken.io E2E fixes (2026-12-11): members sit together under Members sideways; member Follow done state (#search.srmem.tapped flips Rosa Moss);
+     #search.srmem.down scrolls to Members; #search.srmem.pad puts the ring on a member row. */
+  body.srmem.tapped #search .mk1 .fw .f0 { display: inline; } body.srmem.tapped #search .mk1 .fw .f1 { display: none; } body.srmem.tapped #search .mk1 .fw { background: var(--pay); }
+  body.srmem.tapped #search .mm2 .fw .f0 { display: none; } body.srmem.tapped #search .mm2 .fw { background: var(--felt); } body.srmem.tapped #search .mm2 .fw .f1 { display: inline-flex; align-items: center; gap: 6px; }
+  body.pad.srmem #search .g.pf .th { outline: none !important; } body.pad.srmem #search .mm1 { outline: 3px solid #fff; outline-offset: 2px; }
+  #search .mk small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #search .mkl > span:last-child { min-width: 0; } #search .mkl { min-width: 0; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.srmem #search .s1 > h3.srm { grid-column: 2; grid-row: 4; } body.srmem #search .s1 > .mk.mm1 { grid-column: 2; grid-row: 5; } body.srmem #search .s1 > .mk.mm2 { grid-column: 2; grid-row: 6; }
+    body.srmem #search .s1 > .mk.mk1 { grid-column: 2; grid-row: 2; } body.srmem #search .s1 > .mk:not(.mk1):not(.srm) { grid-column: 2; grid-row: 3; }
+    body.srmem #search .s1 > .games { grid-row: 2 / 7; align-self: start; }
+  }
   /* Members in Search (step 3, 2026-12-11; plan topic 8, slice 7): #search.srmem adds a Members group after Makers. */
   #search .srm { display: none !important; } body.srmem #search h3.srm { display: block !important; } body.srmem #search .mk.srm { display: grid !important; }
 </style>
@@ -1009,8 +1020,8 @@
     <div class="e e6"><span class="big"><i data-icon="you"></i></span><h2><span class="t-fo">Sign in to see makers you follow</span><span class="t-yo">Sign in to see games friends send</span></h2><p>It's free. You only need a phone number.</p><button class="solid pf">Sign in</button><button class="alt2">Make an account</button></div>
   </section>
   <section id="search" aria-label="Search">
-    <div class="bar"><button class="bk" aria-label="Back to the feed"><i data-icon="back"></i></button><label class="box"><i data-icon="search"></i><span class="ph">A game or a maker</span><span class="typed typed1">moss</span><span class="typed typed2">zzqx</span><span class="caret"></span><button class="clr typed" aria-label="Clear"><i data-icon="close"></i></button></label></div>
-    <div class="s s0 msg"><span class="big"><i data-icon="search"></i></span><h2>Find a game</h2><p>Type the name of a game or a maker.</p></div>
+    <div class="bar"><button class="bk" aria-label="Back to the feed"><i data-icon="back"></i></button><label class="box"><i data-icon="search"></i><span class="ph">A game, a maker or a member</span><span class="typed typed1">moss</span><span class="typed typed2">zzqx</span><span class="caret"></span><button class="clr typed" aria-label="Clear"><i data-icon="close"></i></button></label></div>
+    <div class="s s0 msg"><span class="big"><i data-icon="search"></i></span><h2>Find a game</h2><p>Type the name of a game, a maker or a member.</p></div>
     <div class="s s1">
       <h3>Games</h3>
       <div class="games">
@@ -1022,8 +1033,8 @@
       <div class="mk mk1"><a class="mkl" href="profile.html#maker.lbig"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Moss Works</b><small>4 games</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
       <div class="mk"><a class="mkl" href="profile.html#maker.lbig"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#c98b5b)"></span><span><b>Mossy Mia</b><small>1 game</small></span></a><button class="fw">Follow</button></div>
       <h3 class="srm">Members</h3>
-      <div class="mk srm"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#f6a07a,#e8455f)"></span><span><b>Mossfan</b><small>ruken.io/@mossfan</small></span></a><button class="fw">Follow</button></div>
-      <div class="mk srm"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#006eb8)"></span><span><b>Rosa Moss</b><small>ruken.io/@rosamoss · Follows you</small></span></a><button class="fw">Follow</button></div>
+      <div class="mk srm mm1"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#f6a07a,#e8455f)"></span><span><b>Mossfan</b><small>@mossfan</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
+      <div class="mk srm mm2"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#006eb8)"></span><span><b>Rosa Moss</b><small>@rosamoss · Follows you</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
     </div>
     <div class="s s2 msg"><span class="big"><i data-icon="search"></i></span><h2>Nothing found</h2><p>Check the spelling, or try a shorter word.</p></div>
     <div class="s s3 msg"><span class="swait" role="status" aria-label="Looking"></span><p>Looking</p></div>
@@ -1079,7 +1090,7 @@
       <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Search</button></div>
     </div>
   </div>
-<script>const v = () => { document.body.className = location.hash.slice(1).split(".").join(" "); const rb = document.querySelector('#report .pbody'); if (rb) requestAnimationFrame(() => { rb.scrollTop = document.body.classList.contains('other') ? rb.scrollHeight : 0; }); }; v(); addEventListener("hashchange", v);</script>
+<script>const v = () => { document.body.className = location.hash.slice(1).split(".").join(" "); const sr = document.getElementById('search'); if (sr) requestAnimationFrame(() => { const b = document.body.classList; sr.scrollTop = (b.contains('srmem') && (b.contains('down') || b.contains('pad') || b.contains('tapped'))) ? sr.scrollHeight : 0; }); const rb = document.querySelector('#report .pbody'); if (rb) requestAnimationFrame(() => { rb.scrollTop = document.body.classList.contains('other') ? rb.scrollHeight : 0; }); }; v(); addEventListener("hashchange", v);</script>
 <script>
 /* Gamepad on every card (owner 19:41 UTC): the card's main thing wears the ring; its hints are the card's last line. */
 document.querySelectorAll('.panel:not(#padhelp), .rpanel, .fail, .empty .e, #search .s1, #search .s4').forEach(c => {

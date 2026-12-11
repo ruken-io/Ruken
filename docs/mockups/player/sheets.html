@@ -401,6 +401,18 @@
   /* Terms and Privacy line under the sign-up button (owner card 2026-12-11 20:43 UTC). */
   .tos { text-align: center; } .tos a { color: var(--pay-light); font-weight: 600; text-decoration: none; }
   a.linkish { text-decoration: none; }
+  /* ruken.io E2E fixes (12-11): the Terms line stays one small line, Sign in stays in view, links tall enough to tap, quiet while sending. */
+  #signup .tos { font-size: .85rem; line-height: 1.3; margin: -4px 0; } #signup .tos a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
+  body.sending #signup .tos a { opacity: .55; pointer-events: none; }
+  @media (max-width: 600px) and (orientation: portrait) { #signup .tos { font-size: .78rem; white-space: nowrap; } #signup { gap: 10px; } #signup > .note:not(.tos) { font-size: .88rem; } #signup .swap { min-height: 40px; } body.pad #signup { gap: 6px; } body.pad #signup label { gap: 4px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #signup > .tos { order: 1; } #signup > .padbar, #signup > .pk-hints { order: 2; } }
+  /* cookie choices (owner card 2026-12-11 22:55 UTC) */
+  .cks { display: grid; gap: 10px; } .ckr { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px; border-radius: 20px; background: rgb(255 255 255 / .1); text-align: left; color: #fff; }
+  .ckr > span { flex: 1; display: grid; gap: 3px; } .ckr b { font: 600 1.05rem/1.2 var(--font-text); } .ckr small { font: 400 .95rem/1.3 var(--font-text); color: #dbe7e2; }
+  .ckr .sw { flex: none; width: 56px; height: 32px; border-radius: 16px; background: var(--pay); position: relative; } .ckr .sw::after { content: ""; position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+  .ckr .sw.off { background: rgb(255 255 255 / .22); } .ckr .sw.off::after { right: auto; left: 4px; }
+  .ckr .c1 { display: none; } body.ckon .ckr .c0 { display: none; } body.ckon .ckr .c1 { display: block; }
+  @media (max-height: 500px) and (orientation: landscape) { .cks { grid-template-columns: 1fr 1fr; } .ckr { min-height: 52px; padding: 8px 12px; } .ckr small { font-size: .85rem; } #consent { display: none; } body.consent #consent { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 10px; align-content: start; } #consent > * { grid-column: 1 / -1; } #consent > .main { grid-column: 1; } #consent > .linkish { grid-column: 2; } }
 </style>
 </head>
 <body class="signin">
@@ -480,32 +492,31 @@
     </div>
   </section>
 
+  <!-- Cookies (owner card 2026-12-11 22:55 UTC): sign-in cookies are always on and need no yes; the notice, Settings and the
+       Cookies page offer the same two switches. #consent (both off), #consent.ckon (one turned on), #keep (what always stays). -->
   <section id="consent" class="sheet glass-heavy" role="dialog" aria-labelledby="co">
-    <div class="hd"><h2 id="co"><span class="l-en">Cookies?</span><span class="l-es">¿Cookies?</span></h2>
+    <div class="hd"><h2 id="co"><span class="l-en">Cookies</span><span class="l-es">Cookies</span></h2>
     <button class="ln" onclick="location.hash='lang'"><i data-icon="globe"></i><span class="l-en">English</span><span class="l-es">Español</span></button></div>
-    <p><span class="l-en">We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you. Nothing is saved until you say yes.</span><span class="l-es">Guardamos unas pocas cosas en tu navegador. Así sigues con tu sesión, puedes jugar y le damos las gracias a quien te envió. No guardamos nada hasta que digas que sí.</span></p>
+    <p><span class="l-en">A few always stay, so you can sign in and play. These two are up to you.</span><span class="l-es">Algunas siempre se quedan, para que inicies sesión y juegues. Estas dos las eliges tú.</span></p>
+    <div class="cks">
+      <button class="ckr pf" onclick="location.hash='consent.ckon'"><span><b><span class="l-en">Finds what breaks</span><span class="l-es">Encuentra lo que falla</span></b><small><span class="l-en">Tells us when a screen fails.</span><span class="l-es">Nos avisa cuando una pantalla falla.</span></small></span><i class="sw off c0"></i><i class="sw c1"></i></button>
+      <button class="ckr"><span><b><span class="l-en">Shows what people like</span><span class="l-es">Muestra lo que gusta</span></b><small><span class="l-en">Which screens people use, never who you are.</span><span class="l-es">Qué pantallas se usan, nunca quién eres.</span></small></span><i class="sw off"></i></button>
+    </div>
     <p class="note"><span class="l-en">No ads. We never sell your data.</span><span class="l-es">Sin anuncios. Nunca vendemos tus datos.</span></p>
-    <div class="two"><button class="main solid"><span class="l-en">I agree</span><span class="l-es">Acepto</span></button><button class="plain glass"><span class="l-en">Not now</span><span class="l-es">Ahora no</span></button></div>
-    <button class="linkish" onclick="location.hash='keep'"><span class="l-en">What we keep</span><span class="l-es">Qué guardamos</span></button>
+    <button class="main solid"><span class="l-en">Save</span><span class="l-es">Guardar</span></button>
+    <button class="linkish" onclick="location.hash='keep'"><span class="l-en">What always stays</span><span class="l-es">Qué se queda siempre</span></button>
   </section>
   <section id="keep" class="sheet glass-heavy" role="dialog" aria-labelledby="kp">
-    <div class="hd"><button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button><h2 id="kp">What we keep</h2></div>
+    <div class="hd"><button class="x" aria-label="Back" onclick="location.hash='consent'"><i data-icon="back"></i></button><h2 id="kp">What always stays</h2></div>
     <div class="keeps">
       <div><b>That you're signed in</b><span>So you don't sign in every time.</span></div>
       <div><b>Your place in games</b><span>So a game starts where you left it.</span></div>
+      <div><b>Your language</b><span>So Ruken speaks it next time.</span></div>
       <div><b>Who sent you</b><span>So the maker who shared the link gets thanked.</span></div>
-      <div><b>How people use Ruken</b><span>Counts without your name, so we can fix what's broken.</span></div>
     </div>
-    <p class="note">No ads. We never sell your data. You can change your answer any time on your page, under Settings.</p>
-    <button class="main solid"><span class="t-first">I agree</span><span class="t-again">I agree, let me sign in</span></button>
+    <p class="note">No ads. We never sell your data. Change the two choices any time on your page, under Settings.</p>
+    <button class="main solid" onclick="location.hash='consent'">Back to the choices</button>
     <button class="linkish" onclick="location.href='site.html#cookiep'">Read the whole Cookies page</button>
-  </section>
-  <section id="needcookies" class="sheet glass-heavy" role="dialog" aria-labelledby="nk">
-    <div class="hd"><h2 id="nk">Playing needs cookies</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
-    <p>To play, you sign in, and that saves a few small things in your browser. You said Not now before, so we're asking again.</p>
-    <p class="note">You can still watch every clip without them.</p>
-    <button class="main solid">I agree, let me sign in</button>
-    <button class="linkish" onclick="location.hash='keep.again'">What we keep</button>
   </section>
 
   <section id="code" class="sheet glass-heavy" role="dialog" aria-labelledby="cd">

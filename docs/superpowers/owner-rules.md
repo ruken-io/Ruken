@@ -317,3 +317,9 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 21:33 UTC: "proceed to 3 loop": run the three review passes (E2E, visual, consistency) on step 3's pages.
 - 2026-12-11 21:36 UTC: "Do these": draw the three items left from step 3: help article pages (each quick answer its own page), joining through the App Store or Google Play inside the apps, and the achievement pop-up plus extras while playing.
 - 2026-12-11 21:37 UTC: halt the step 3 review and reset it until those pages are drawn; then the three passes start fresh on everything.
+- 2026-12-11 22:49 UTC (card): someone who can't sign in reaches Ask Ruken by text, with no sign-in.
+- 2026-12-11 22:55 UTC (card): cookies: sign-in cookies are always on with no yes needed; the cookie notice, Settings and the Cookies page all offer the same two switches (finds what breaks, shows what people like).
+- 2026-12-11 23:00 UTC (card): the landing page keeps "players" for people who play, since visitors aren't members yet; inside the app the names stay members, makers and creators.
+- 2026-12-11 23:07 UTC (card): Mute on a maker hides their clips from your feed; Block also hides their games in Search and stops following them; games and extras you own still play from your library. Creators and studio members follow the same rule.
+- 2026-12-11 23:14 UTC (card): nothing is charged without a yes: when paid plans start, every member taps to keep their membership; no tap means they drop to not a member and nothing is charged.
+- 2026-12-11 23:15 UTC (card): Report's "Hide everything from them" switch becomes "Mute them too" and does exactly what Mute does; they show in Settings, People, Muted.

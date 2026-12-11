@@ -2532,6 +2532,8 @@
     #thread .rp p, #thread .rp .to { overflow-wrap: anywhere; min-width: 0; }
   }
   @media (max-width: 359px) and (orientation: portrait) { #thread .kids .acts2 { gap: 4px; } #thread .kids .acts2 button { padding: 0 10px; } #thread .rp.kid.mk { padding: 12px 10px; } }
+  /* In the phone apps the store shows the store's price, 10% higher (ruken.io E2E 12-11): #store.inapp (.passown). */
+  .ap { display: none; } body.inapp .ap { display: inline; } body.inapp .wp { display: none; }
 </style>
 </head>
 <body class="ruken">
@@ -2786,13 +2788,13 @@
     <div class="t clubbig"><span class="art"><div class="clip" data-scene="moss"></div></span>
       <span class="kicker">Season pass</span><h2>Moss Pass</h2>
       <div class="seasonover"><b>This season is over</b>Moss Pass ended on 31 March. Everyone who bought it keeps every level. Pixel Fern may start a new season.</div><ul><li><i data-icon="check"></i><span class="sp0">4 new levels, one at a time until March. The first is out now.</span><span class="sp1">4 new levels, all out now</span></li><li><i data-icon="check"></i>The gold frog hat</li><li><i data-icon="check"></i>Your name in the thank-yous</li></ul>
-      <button class="main solid passbuy">Buy Moss Pass · $4.99</button><span class="have passhave big3"><i data-icon="check"></i>You have this</span><small class="fine passbuy">Pay once. It never renews, and it's yours to keep.</small></div>
+      <button class="main solid passbuy" onclick="if (document.body.classList.contains('inapp')) top.location.href='site.html#storebuy'">Buy Moss Pass · <span class="wp">$4.99</span><span class="ap">$5.49</span></button><span class="have passhave big3"><i data-icon="check"></i>You have this</span><small class="fine passbuy">Pay once. It never renews, and it's yours to keep.</small></div>
     <span class="count addons">More extras</span>
     <div class="t dlclist">
-      <article class="dlc fi"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy">Buy · $2.99</button><span class="have gotnow"><i data-icon="check"></i>You have this</span></article>
-      <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Night Mode</b><small>Play every level after dark, with fireflies.</small></div><button class="buy nbuy">Buy · $1.99</button><span class="have"><i data-icon="check"></i>You have this</span></article>
-      <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Hat Pack</b><small>6 hats for your runner. Just for fun.</small></div><button class="buy">Buy · $0.99</button></article>
-      <article class="dlc"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Frog Island + Hat Pack</b><small>Both together. Save 49¢.</small></div><button class="buy">Buy · $3.49</button></article>
+      <article class="dlc fi"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Frog Island</b><small>8 new levels on a sunny island, with a boss frog at the end.</small></div><button class="buy">Buy · <span class="wp">$2.99</span><span class="ap">$3.29</span></button><span class="have gotnow"><i data-icon="check"></i>You have this</span></article>
+      <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Night Mode</b><small>Play every level after dark, with fireflies.</small></div><button class="buy nbuy">Buy · <span class="wp">$1.99</span><span class="ap">$2.19</span></button><span class="have"><i data-icon="check"></i>You have this</span></article>
+      <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><div class="txt"><b>Hat Pack</b><small>6 hats for your runner. Just for fun.</small></div><button class="buy">Buy · <span class="wp">$0.99</span><span class="ap">$1.09</span></button></article>
+      <article class="dlc"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><b>Frog Island + Hat Pack</b><small>Both together. Save 49¢.</small></div><button class="buy">Buy · <span class="wp">$3.49</span><span class="ap">$3.79</span></button></article>
     </div>
     <div class="t loadbad"><b>The store didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="main solid"><i data-icon="restart"></i>Try again</button></div>
     <p class="fine">Extras can't be refunded, so check before you buy.<br>Most of what you pay goes to Pixel Fern.</p>

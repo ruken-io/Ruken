@@ -346,6 +346,33 @@
   body.gen.first .g2 { display: none; } body.gen.first .g3 { display: inline; }
   body.gen #s-ruken .about, body.gen #s-ruken .pfm { display: none !important; }
   body.gen.first #s-ruken .msg, body.gen.first #s-ruken .wait, body.gen.first #s-ruken .hbot, body.gen.first #s-ruken .fixd1 { display: none !important; }
+  /* ruken.io E2E fixes (2026-12-11, source 2089262): Ask Ruken thread has its own words, Close, Send, sent, failed, empty start,
+     report back to the thread, times, and the phone keyboard. #ruken.gen.first (nothing typed), .first.writing.failed, .thinking.now.failed,
+     .personans.sent, .personans.writing.failed, .person.writing, .person.sent, .report/.reported over this thread. */
+  .g4, .g5, .g6, .q1, .q2, .thfail, .osk { display: none; }
+  body.gen:not(.first) .g4 { display: inline; } body.gen.person .g4, body.gen.person h2 .g2 { display: none; } body.gen.person .g5 { display: inline; }
+  body.gen .q0 { display: none; } body.gen .q1 { display: inline; } body.gen.now .q1 { display: none; } body.gen.now .q2 { display: inline; }
+  body.gen.first .rwb { display: grid !important; } body.gen.first:not(.writing) .area2 .g3 { display: none; } body.gen.first:not(.writing) .g6 { display: inline; color: var(--muted, #9fb8b0); }
+  body.gen.first:not(.writing) .rsend { opacity: .45; pointer-events: none; } body.gen.first:not(.writing) .rwb .caret { order: -1; }
+  body.thinking.failed .think { display: none !important; } body.thinking.failed .thfail { display: grid; gap: 12px; justify-items: start; }
+  body.gen.person .rhas { display: none !important; } body.gen.sent .rwb { display: none !important; }
+  body.ruken.writing.failed .rwb .sbad2 { display: block !important; }
+  body.pad.ruken.personans:not(.writing, .report, .reported, .done) .hbot .p2.main, body.pad.ruken.person:not(.writing, .report, .reported) .hbot .addr, body.pad.ruken.thinking.failed .thfail .main { outline: 3px solid #fff; outline-offset: 2px; border-radius: 18px; }
+  body.pad.ruken:is(.personans, .person) .hbot .k0.main { outline: none !important; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    body.ruken:is(.writing, .first):not(.keys, .sent, .thinking) .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 41; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); }
+    body.ruken:is(.writing, .first):not(.keys, .sent, .thinking) .screen { padding-bottom: calc(38vh + 12px); }
+    body.ruken:is(.writing, .first):not(.keys, .sent, .thinking) .top { display: none; }
+    body.ruken:is(.writing, .first) .rwb .area2 { min-height: 64px; margin-top: 8px !important; } body.ruken:is(.writing, .first) .rwb { padding-top: 14px; padding-bottom: 14px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.ruken:is(.writing, .first):not(.keys, .sent, .thinking) .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 44vh; z-index: 41; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); }
+    body.ruken:is(.writing, .first):not(.keys, .sent, .thinking) .screen { padding-bottom: calc(44vh + 8px); }
+    body.ruken.writing.failed .rwb .sbad2 { padding-top: 2px; font-size: .9rem; } body.ruken:is(.writing, .first) .rwb .cbot { padding-top: 4px; }
+    body.ruken:is(.writing, .first):not(.keys, .sent, .thinking) .top { display: none; }
+    body.ruken:is(.writing, .first) .rwb { padding: 10px 14px; gap: 6px; } body.ruken:is(.writing, .first) .rwb .area2 { min-height: 44px; margin-top: 6px !important; padding: 8px 12px; }
+    body.ruken:is(.writing, .first) .rwb .main { min-height: 44px; } body.ruken:is(.writing, .first) .rwb .ctop .x { width: 44px; height: 44px; }
+  }
 </style>
 </head>
 <body class="inbox">
@@ -365,6 +392,7 @@
     <div class="card cold"><div class="ctop"><h2>Earlier</h2></div>
       <button class="ib gm" onclick="location.href='game.html#ruken.outnow'"><span class="thumb"><span class="clip" data-scene="neon"></span></span><b>Night Lap is out now</b><small>It was on your wishlist.</small><span class="when">Today</span></button>
       <button class="ib rep" onclick="location.hash='ruken.personans'"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span><b>Jo at Ruken answered your question</b><small>Moss Runner · "My Hat Pack isn't showing"</small><span class="when">Yesterday</span></button>
+      <button class="ib rep" onclick="location.hash='ruken.gen.personans'"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span><b>Jo at Ruken answered your question</b><small>Ask Ruken · "Getting your money back"</small><span class="when">Yesterday</span></button>
       <button class="ib" onclick="location.href='game.html#mine'"><span class="ri"><i data-icon="heart"></i></span><b>12 people liked your review</b><small>Moss Runner</small><span class="when">Yesterday</span></button>
       <button class="ib gm" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner has an update</b><small>Version 1.4: frog bug fixed, new hat</small><span class="when">Monday</span></button>
       <div class="ib flat"><span class="ri"><i data-icon="flag"></i></span><b>We looked at your report</b><small>The talk you reported was taken down. Thank you.</small><span class="when">Sunday</span></div>
@@ -392,7 +420,7 @@
   <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1>Alerts</h1></header>
   <div class="col">
     <div class="rhd"><p class="lede">Everything shows in your inbox. Pick what also comes to your phone.</p></div>
-    <div class="card offc"><div class="ctop"><h2>Your phone has alerts off for Ruken</h2></div><p class="lede fl">Until they're on, everything stays in your inbox.</p><div class="cbot"><button class="main solid">Turn on alerts</button></div></div>
+    <div class="card offc"><div class="ctop"><h2>Your phone has alerts off for Ruken</h2></div><p class="lede fl">Until they're on, everything stays in your inbox.</p><div class="cbot"><button class="main solid" onclick="location.href='site.html#push.os'">Turn on alerts</button></div></div>
     <div class="card swc">
     <div class="sw s1"><b>Answers to you</b><small>To your reviews, talks and questions</small><i></i><p class="swbad">That didn't save. Try again.</p></div>
     <div class="sw"><b>Playtest invites</b><small>When a maker lets you in</small><i></i></div>
@@ -447,15 +475,15 @@
 </section>
 
 <section class="askq" id="rptq" role="dialog" aria-labelledby="rqh">
-  <div class="ctop"><h2 id="rqh">Report this answer</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div>
+  <div class="ctop"><h2 id="rqh">Report this answer</h2><button class="x" aria-label="Close" onclick="rptX()"><i data-icon="close"></i></button></div>
   <div class="amid"><p class="q2">What's wrong with it?</p><div class="why2"><button>It's mean or rude</button><button class="on k">It asks for my password or money</button><button>It's spam</button><button class="so">Something else</button></div>
   <label class="otherbox">Tell us what's wrong (you can leave it empty)<span class="field"></span></label></div>
-  <div class="cbot"><button class="main solid">Send report</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
+  <div class="cbot"><button class="main solid" onclick="rptSend()">Send report</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
 </section>
 <section class="askq" id="rptd" role="dialog" aria-labelledby="rdh2">
-  <div class="ctop"><span class="tick"><i data-icon="check"></i></span><h2 id="rdh2">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="location.hash='helpthread'"><i data-icon="close"></i></button></div>
+  <div class="ctop"><span class="tick"><i data-icon="check"></i></span><h2 id="rdh2">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="rptX()"><i data-icon="close"></i></button></div>
   <div class="amid"><p>Someone at Ruken will look at it. Your question stays open.</p></div>
-  <div class="cbot"><button class="main solid" onclick="location.hash='helpthread'">Done</button></div>
+  <div class="cbot"><button class="main solid" onclick="rptX()">Done</button></div>
 </section>
 
 <section class="scr" id="s-ruken">
@@ -463,23 +491,25 @@
   <div class="col">
     <div class="rhd"><p class="lede"><span class="g0">Now with Ruken. Pixel Fern's team still sees it.</span><span class="g1">Ruken's helper, an AI, answers first. A person at Ruken takes over if you need one.</span></p></div>
     <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
-    <div class="msg me"><span class="mtop"><small>You · 2 days ago</small></span><p><span class="g0">My Hat Pack isn't showing in the game.</span><span class="g1">I paid for this month but I don't want it any more. Can I get my money back?</span></p></div>
+    <div class="msg me"><span class="mtop"><small>You · <span class="q0">2 days ago</span><span class="q1">yesterday</span><span class="q2">just now</span></small></span><p><span class="g0">My Hat Pack isn't showing in the game.</span><span class="g1">I paid for this month but I don't want it any more. Can I get my money back?</span></p></div>
     <div class="msg think"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span></span><span class="dots3"><span></span><span></span><span></span></span></div>
+    <div class="thfail"><p class="sbad2">The helper couldn't answer. Check your Wi-Fi or data, then try again.</p><button class="main solid" onclick="location.hash='ruken.gen.thinking.now'"><i data-icon="restart"></i>Try again</button></div>
     <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">Yesterday</span><span class="d2">Just now</span></small></span><p><span class="g0">Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</span><span class="g1">Yes, membership can be refunded. Open your page, tap the gear, then Membership, then Ask for your money back. Extras you bought stay yours, and can't be refunded.</span></p></div>
     <div class="msg me p1"><span class="mtop"><small>You · yesterday</small></span><p>I still need help</p></div>
     <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
-    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>Yesterday</small></span><p><span class="g0">Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</span><span class="g1">I've sent this month's $9.99 back to your card. It shows in a few days. Moss Pass stays yours.</span></p></div>
+    <div class="msg p2"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#2f6f8f)"></span>Jo at Ruken</span><small>Yesterday</small></span><p><span class="g0">Sorry about that! I added your Hat Pack again by hand. Start the game again and it's there. I've told Pixel Fern too.</span><span class="g1">I've sent this month's $9.99 back to your card. Moss Pass stays yours.</span></p></div>
     <div class="msg pfm"><span class="mtop"><span class="who"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern</span><small>Today</small></span><p>Sorry we were slow! Jo's fix is right. We've stopped it happening to anyone else.</p></div>
-    <div class="msg me rsnt"><span class="mtop"><small>You · just now</small></span><p>It's there now on my phone. Will it show on my computer too?</p></div>
-    <div class="wbox rwb"><div class="ctop"><h2><span class="g0 g2">Write back to Ruken</span><span class="g3">What do you need help with?</span></h2><button class="x" aria-label="Close" onclick="location.hash='ruken.personans'"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px"><span class="g0 g2">It's there now on my phone. Will it show on my computer too?</span><span class="g3">I paid for this month but I don't want it any more. Can I get my money back?</span><span class="caret"></span></div><div class="cbot"><button class="main solid" onclick="if (document.body.classList.contains('first')) location.hash='ruken.gen.thinking.now'">Send to Ruken</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
+    <div class="msg me rsnt"><span class="mtop"><small>You · just now</small></span><p><span class="g0">It's there now on my phone. Will it show on my computer too?</span><span class="g4">Thanks. Will it charge me again next month?</span><span class="g5">It was the $9.99 from 1 December.</span></p></div>
+    <div class="wbox rwb"><div class="ctop"><h2><span class="g0 g2">Write back to Ruken</span><span class="g3">What do you need help with?</span><span class="g5">Add more</span></h2><button class="x" aria-label="Close" onclick="rwX()"><i data-icon="close"></i></button></div><div class="area2" style="margin-top:14px"><span class="g0">It's there now on my phone. Will it show on my computer too?</span><span class="g4">Thanks. Will it charge me again next month?</span><span class="g5">It was the $9.99 from 1 December.</span><span class="g3">I paid for this month but I don't want it any more. Can I get my money back?</span><span class="g6">Write here…</span><span class="caret"></span></div><p class="sbad2">That didn't send. Your words are still here.</p><div class="cbot"><button class="main solid rsend" onclick="rwSend()"><span class="b0">Send to Ruken</span><span class="b2"><i data-icon="restart"></i>Try again</span></button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div></div>
     <p class="wait rhas"><i data-icon="info"></i>Jo has it. We'll tell you in your inbox when they answer.</p>
     <p class="fixd1 k1"><i data-icon="check"></i>Glad it's fixed. Thanks for telling us.</p>
-    <div class="hbot"><button class="main solid k0">That fixed it</button><button class="plain k0">I still need help</button>
-    <button class="main solid p2 p4">That fixed it</button><button class="plain p2 p4" onclick="location.hash='ruken.personans.writing'"><i data-icon="reply"></i>Write back</button>
-    <button class="plain addr"><i data-icon="reply"></i>Add more</button><button class="rptl again2">I still need help</button><button class="rptl rpa2">Report this answer</button></div>
+    <div class="hbot"><button class="main solid k0" onclick="rH('done')">That fixed it</button><button class="plain k0" onclick="rH('person')">I still need help</button>
+    <button class="main solid p2 p4" onclick="rH('done')">That fixed it</button><button class="plain p2 p4" onclick="rH('personans.writing')"><i data-icon="reply"></i>Write back</button>
+    <button class="plain addr" onclick="rH(document.body.classList.contains('person') ? 'person.writing' : 'personans.writing')"><i data-icon="reply"></i>Add more</button><button class="rptl again2" onclick="rH('person')">I still need help</button><button class="rptl rpa2" onclick="rH((document.body.classList.contains('personans') ? 'personans.' : '') + 'report')">Report this answer</button></div>
   </div>
 </section>
 
+  <div class="osk" aria-hidden="true"><span>Keyboard</span></div>
   <div class="padkeys" aria-label="Keyboard for a gamepad">
     <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
     <div class="pk-abc">
@@ -490,7 +520,16 @@
     </div>
   </div>
 </main>
-<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; if (c.contains('pad') && c.contains('writing')) c.add('keys'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => { let y = down ? document.documentElement.scrollHeight : 0; if (down && !c.contains('keys') && !c.contains('morerows')) { const m = [...document.querySelectorAll('.msg')].filter(e => e.offsetParent).at(-1); const t = [...document.querySelectorAll('.top')].find(e => e.offsetParent); if (m) y = Math.min(y, m.getBoundingClientRect().top + scrollY - (t ? t.offsetHeight : 0) - 12); } scrollTo(0, y); }); }; v(); addEventListener('hashchange', v);</script>
+<script>const v = () => { const b = document.body; b.className = (location.hash || '#inbox').slice(1).split('.').join(' '); const c = b.classList; if (c.contains('pad') && c.contains('writing')) c.add('keys'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); const down = (c.contains('helpthread') || c.contains('ruken') || c.contains('morerows')) && !c.contains('loading') && !(c.contains('failed') && !c.contains('writing') && !c.contains('asking')); requestAnimationFrame(() => { let y = down ? document.documentElement.scrollHeight : 0; if (down && !c.contains('keys') && !c.contains('morerows') && !(c.contains('ruken') && (c.contains('writing') || c.contains('first')))) { const m = [...document.querySelectorAll('.msg')].filter(e => e.offsetParent).at(-1); const t = [...document.querySelectorAll('.top')].find(e => e.offsetParent); if (m) y = Math.min(y, m.getBoundingClientRect().top + scrollY - (t ? t.offsetHeight : 0) - 12); } if (c.contains('ruken') && (c.contains('writing') || c.contains('first')) && !c.contains('keys') && !c.contains('sent') && !c.contains('thinking') && innerWidth < 1000 && (innerWidth <= 600 || innerHeight <= 500)) { const w = document.querySelector('.rwb'); if (w && w.offsetParent) y = w.getBoundingClientRect().top + scrollY - 8; } scrollTo(0, y); }); }; v(); addEventListener('hashchange', v);</script>
+<script>
+  /* Ask Ruken thread helpers (ruken.io E2E fixes, 2026-12-11): keep ruken, gen and pad when moving between the thread's states. */
+  const keep = () => [...document.body.classList].filter(k => ['ruken', 'gen', 'pad', 'helpthread'].includes(k));
+  const rH = x => { location.hash = [...keep().filter(k => k !== 'helpthread'), ...x.split('.')].join('.'); };
+  const rwX = () => { const c = document.body.classList; if (c.contains('first')) { location.href = 'site.html#help'; return; } rH(c.contains('person') ? 'person' : 'personans'); };
+  const rwSend = () => { const c = document.body.classList; if (c.contains('first')) location.hash = 'ruken.gen.thinking.now' + (c.contains('pad') ? '.pad' : ''); else rH((c.contains('person') ? 'person' : 'personans') + '.sent'); };
+  const rptX = () => { const c = [...document.body.classList]; if (!c.includes('ruken')) { location.hash = 'helpthread'; return; } location.hash = c.filter(k => !['report', 'reported', 'other', 'keys'].includes(k)).join('.'); };
+  const rptSend = () => { const c = [...document.body.classList]; if (!c.includes('ruken')) { location.hash = 'helpthread.reported'; return; } location.hash = c.filter(k => !['report', 'other', 'keys'].includes(k)).concat('reported').join('.'); };
+</script>
 <script src="shared.js"></script>
 </body>
 </html>
