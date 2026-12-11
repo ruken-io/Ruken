@@ -1,0 +1,4 @@
+- Task: fix the 47 Play visual findings (Fable rerun, /mnt/project-files/reviews/play-visual-fable/), reshoot, gallery, fixed.md.
+- Last commit: a401ff8 (main, 2026-12-11 08:10 UTC)
+- Next step: commit fixes, write fixed.md, open the PR.
+- Open decisions: none (owner picked grow in place, 07:59 UTC).

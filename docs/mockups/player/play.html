@@ -436,6 +436,89 @@
     #pb { display: none; } body.problem #pb { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 28px; row-gap: 8px; }
     #pb > .top { grid-column: 1 / -1; } #pb > .mid { display: contents; } #pb > .mid > .q { grid-column: 1; grid-row: 2; } #pb .pick { grid-column: 1; grid-row: 3 / span 2; align-content: start; } #pb .tx { grid-column: 2; grid-row: 2 / span 2; } #pb > .bot { grid-column: 2; grid-row: 4; align-self: end; }
   }
+  /* Visual pass, Fable rerun (12-11): the 47 findings in reviews/play-visual-fable. */
+  /* one corner curve for the card's raised blocks; sideways tiles share one curve and line their pictures up */
+  .grp { border-radius: 30px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .row button, .grp button { border-radius: 24px; justify-content: flex-start; padding: 10px 6px 8px; }
+    .grp button span { text-wrap: wrap; }
+  }
+  /* dragging: the rail is its own track on the screen edge, with game between it and the lifted tab */
+  body.drag .screen::after { left: 0; width: 6px; border-radius: 0 3px 3px 0; background: rgb(0 79 70 / .75); box-shadow: none; }
+  :root body.drag .tab { left: 16px; }
+  /* sound off: the whole tile goes quiet, so the state reads at a glance */
+  body.muted .row .snd { color: var(--sage); }
+  /* empty stars are the same star, dimmed, as on the game page */
+  .st .se { opacity: .32; }
+  /* faces line up with the words under them (the white edge is drawn outside the face) */
+  .rev .who .avatar { margin-left: 2px; }
+  /* loading rows have a review's shape: name and stars, the Played line, two lines of words */
+  .rskel > div { grid-template-columns: 32px 1fr 84px; grid-template-rows: 32px auto auto auto; row-gap: 0; column-gap: 10px; padding: 18px 0; align-items: center; }
+  .rskel > div i { grid-row: 1; grid-column: 1; }
+  .rskel > div b { width: auto; height: 14px; border-radius: 7px; background: rgb(255 255 255 / .08); }
+  .rskel > div .n { grid-column: 2; width: 38%; } .rskel > div .s { grid-column: 3; }
+  .rskel > div .p { grid-column: 1 / -1; width: 34%; height: 12px; margin-top: 6px; }
+  .rskel > div .w { grid-column: 1 / -1; width: 92%; margin-top: 12px; } .rskel > div .w2 { grid-column: 1 / -1; width: 64%; margin-top: 12px; }
+  @media (min-width: 601px) and (min-height: 501px) { .rskel > div:last-child { padding-bottom: 0; } }
+  /* a list or form that fits shows no fade and no fade room (set by the script below) */
+  :is(.list, .wr > .mid).fit { -webkit-mask-image: none !important; mask-image: none !important; padding-bottom: 6px !important; }
+  .rv .list.fit { padding-bottom: 0 !important; } .rv .list.fit .rev:last-child { padding-bottom: 0; }
+  /* didn't load: a centred group like No reviews yet, with a felt Try again */
+  body.failed.reviews .rfail { background: none; padding: 8px; justify-items: center; text-align: center; }
+  .rfail p { text-wrap: balance; } .rfail .again { background: var(--felt-raised); width: 240px; max-width: 100%; }
+  /* Report a problem: questions share one style; the label wraps evenly; sending dims each part once */
+  #pb > .mid > .q { font: 600 1.05rem/1.2 var(--font-text); color: #fff; }
+  #pb .tx .q { text-wrap: balance; }
+  body.busy #pb :is(.q, .pick button:not(.on), .tx) { opacity: 1; } body.busy #pb :is(.mid > .q, .pick button:not(.on), .tx) { opacity: .6; }
+  /* the done tick fills its tile as on the Feed's Thanks card */
+  @media (min-width: 601px) and (min-height: 501px) { .wr.small .big .icon { width: 32px; height: 32px; } }
+  /* an upright tablet: the cards grow where they open, at the tab, with bigger rows */
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) {
+    .card, .rv, .wr:not(.small) { width: 560px; }
+    .row button, .grp button { min-height: 68px; font-size: 1.15rem; } .row .icon, .grp .icon { width: 26px; height: 26px; }
+    .maker { font-size: 1.15rem; } .maker .avatar { width: 40px; height: 40px; }
+  }
+  /* upright phone */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .sum { flex-wrap: nowrap; } .sum .tf { display: block; } .sum .dot { display: none; }
+    .rv .two .icon { display: inline-block; width: 20px; height: 20px; flex: none; } .rv .foot :is(.all, .write) { gap: 6px; padding: 0 8px; white-space: nowrap; }
+    body:is(.none, .failed).reviews .rv > .mid { justify-content: center; }
+    body.write:not(.filled, .change, .busy, .failed, .typing, .keys) #wr .says { display: block; }
+    #wr .stars5 button { width: 44px; height: 44px; } #wr .yn button { min-height: 44px; } #wr > .mid { gap: 6px; } #wr .tg { min-height: 48px; }
+    #wr .q { margin-bottom: 8px; } #wr .says, #wr .kind { margin-top: 6px; }
+    body.failed.write #wr .bot { gap: 6px; } body.failed.write #wr > .mid { gap: 4px; }
+    body.pad #wr .bot { gap: 10px; } body.pad #wr .links .later { min-height: 44px; } body.pad #wr .q { margin-bottom: 6px; } body.pad #wr > .mid { gap: 4px; }
+    body.typing #wr > .mid { flex: 1 1 auto; } body.typing #wr .tx { flex: 1; display: flex; flex-direction: column; } body.typing #wr .area { flex: 1; }
+    #pb .pick { gap: 8px; } #pb .pick button { min-height: 48px; }
+  }
+  /* phone on its side */
+  @media (max-height: 500px) and (orientation: landscape) {
+    /* Reviews: the score, the words and the buttons on the left; the list runs the full height on the right */
+    body.reviews .rv { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto auto; column-gap: 28px; row-gap: 10px; }
+    body.reviews.pad .rv { grid-template-rows: auto auto auto 1fr auto auto auto; }
+    .rv > .mid, .rv > .foot { display: contents; }
+    .rv > .top { grid-column: 1 / -1; grid-row: 1; }
+    .rv .sum { grid-column: 1; grid-row: 2; } .rv :is(.thanks, .cant) { grid-column: 1; grid-row: 3; align-self: start; }
+    .rv :is(.list, .rskel, .nor, .rfail) { grid-column: 2; grid-row: 2 / -1; min-height: 0; }
+    .rv .foot .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: 1; grid-row: 5; } body:is(.short, .none) .rv .foot .two { grid-template-columns: 1fr; }
+    .rv .foot .go { grid-column: 1; grid-row: 6; } .rv .foot .padbar { grid-column: 1; grid-row: 7; }
+    body.reviews:is(.none, .failed) .rv { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto auto; }
+    body:is(.none, .failed) .rv :is(.nor, .rfail) { grid-column: 1 / -1; grid-row: 2; align-self: center; }
+    body:is(.none, .failed) .rv .foot .two { grid-row: 3; } body:is(.none, .failed) .rv .foot .go { grid-column: 2; grid-row: 3; } body:is(.none, .failed) .rv .foot .padbar { grid-column: 1 / -1; grid-row: 4; }
+    .rskel { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+    .rskel > div:first-child { border-top: 0; padding-top: 4px; }
+    /* Write: rows stay put from empty to filled; Keep playing sits in the middle of its half */
+    body.write:not(.filled, .change, .busy, .failed, .typing, .keys) #wr .says { display: block; }
+    #wr .area { height: 64px; } #wr .bot .links { justify-content: center; } body.pad:not(.keys) #wr .area { height: 54px; } body.pad:not(.keys) #wr > .mid { row-gap: 6px; } body.pad:not(.keys) #wr .q { margin-bottom: 6px; } body.pad:not(.keys) #wr .says { margin-top: 4px; }
+    body.keys #wr .area { height: 52px; } body.keys #wr > .mid { overflow: visible; } body.keys #wr .bot { margin-top: 10px; }
+    /* Report: the box grows to the buttons; Send report takes its column */
+    #pb .tx { display: flex; flex-direction: column; margin-bottom: 12px; } #pb .tx .area { flex: 1; }
+    #pb > .bot { grid-template-columns: 1fr auto; } #pb .bot .links { justify-content: center; }
+    body.keys #pb { grid-template-columns: 1fr auto; grid-template-rows: auto; align-items: end; } body.keys #pb > .mid { grid-column: 1; grid-row: 1; } body.keys #pb > .bot { grid-column: 2; grid-row: 1; margin: 0; } body.keys #pb .post { width: auto; padding: 0 28px; }
+    body.keys #pb .tx { margin-bottom: 0; }
+  }
+  /* upright phone: the reviews loading rows fade like the list */
+  @media (max-width: 600px) and (orientation: portrait) { .rskel { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); } }
 </style>
 </head>
 <body class="closed">
@@ -479,12 +562,12 @@
     <p class="cant">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p>
     <div class="thanks"><i data-icon="check"></i><span class="t0">Thanks! Your review is up.</span><span class="t1">Saved.</span></div>
     <div class="nor"><span class="big"><i data-icon="star"></i></span><b>No reviews yet</b><p>Be the first to say what you think.</p></div>
-    <div class="rskel" aria-hidden="true"><div><i></i><b></b><b></b></div><div><i></i><b></b><b></b></div><div><i></i><b></b><b></b></div></div>
+    <div class="rskel" aria-hidden="true"><div><i></i><b class="n"></b><b class="s"></b><b class="p"></b><b class="w"></b><b class="w2"></b></div><div><i></i><b class="n"></b><b class="s"></b><b class="p"></b><b class="w"></b><b class="w2"></b></div><div><i></i><b class="n"></b><b class="s"></b><b class="p"></b><b class="w"></b><b class="w2"></b></div></div>
     <div class="rfail"><b>Reviews didn't load</b><p>Check your Wi-Fi or data, then try again.</p><button class="again pf2"><i data-icon="restart"></i>Try again</button></div>
     <div class="list">
-      <article class="rev me"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9bd3ff,#2a7de1)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · <span class="m0">just now</span><span class="m1">2 days ago</span><span class="m2">changed just now</span></span><p>Fun and cute. I keep coming back for one more run.</p></article>
+      <article class="rev me"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#9bd3ff,#2a7de1)"></span>You<span class="st">★★★★<span class="se">★</span></span></div><span class="meta">Played 2 hours · <span class="m0">just now</span><span class="m1">2 days ago</span><span class="m2">changed just now</span></span><p>Fun and cute. I keep coming back for one more run.</p></article>
       <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p></article>
-      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
+      <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★<span class="se">★</span></span></div><span class="meta">Played 40 minutes · 1 week ago</span><p>Fun, but I wish it saved my spot when I leave.</p></article>
       <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · 2 weeks ago</span><p>Played it with my grandkids. They loved the frog.</p></article>
     </div>
     </div>
@@ -547,7 +630,10 @@
 <script>
   /* go(): keeps the side the R tab is on, so every card opens on that side. */
   const go = h => { const r = document.body.classList.contains('rside'); location.hash = h === 'closed' ? (r ? 'closedright' : 'closed') : h === 'open' ? (r ? 'openright' : 'open') : (r ? h + '.rside' : h); };
-  const v = () => { const b = document.body; b.className = (location.hash || "#closed").slice(1).split(".").join(" "); const c = b.classList; if (c.contains('openright') || c.contains('closedright')) c.add('rside'); requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px')); }; v(); addEventListener('hashchange', v);
+  const v = () => { const b = document.body; b.className = (location.hash || "#closed").slice(1).split(".").join(" "); const c = b.classList; if (c.contains('openright') || c.contains('closedright')) c.add('rside'); requestAnimationFrame(() => { b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'); requestAnimationFrame(fit); }); }; v(); addEventListener('hashchange', v);
+  /* fit(): a scroll area whose whole content shows drops its fade and the fade's room, so nothing looks cut or faded. */
+  const fit = () => document.querySelectorAll('.rv .list, .wr > .mid').forEach(el => { el.classList.remove('fit'); const pb = parseFloat(getComputedStyle(el).paddingBottom) || 0; if (el.clientHeight && el.scrollHeight - pb + 6 <= el.clientHeight + 1) el.classList.add('fit'); });
+  document.fonts.ready.then(() => requestAnimationFrame(fit));
 </script>
 <script src="shared.js"></script>
 </body>

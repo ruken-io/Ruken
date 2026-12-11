@@ -248,3 +248,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 04:58 UTC: "put a bit more effort into the controller graphic; maybe this will help: https://github.com/wheresryan22/anatomy": the Gamepad help picture is redrawn as a crafted, solid, shaded pad (anatomy's finish), drawn once and shared by every page.
 - 2026-12-11 05:39 UTC: "you can stop at step 4, but don't do the 3 loop until I wake up": overnight, finish Profile (visual, consistency, fixes), then Play visual and consistency with fixes, then draw the Studio mockups (Maker and Creator studio); no review passes on Studio until the owner is back.
 - 2026-12-11 07:37 UTC (card): "Sign in first" says "the people you follow", on the game page and the profile page alike.
+- 2026-12-11 07:59 UTC (card): on an upright tablet the Play card, Reviews, Write a review and Report a problem "grow in place at the tab": 560 wide with bigger rows, still opening at the R tab.
