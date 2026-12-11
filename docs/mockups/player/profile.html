@@ -1157,7 +1157,7 @@
   .mn1 { display: block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; }
   body.bvid #picp .zoom { display: none; } .crop { position: relative; } .crop .cspin { display: none; } body.busy.picp .crop .cspin { display: grid; place-items: center; position: absolute; inset: 0; background: rgb(0 0 0 / .45); border-radius: inherit; }
   body.busy.picp #picp .rbot .go { opacity: .5; pointer-events: none; } body.busy.picp #picp .pick2 { opacity: .5; }
-  #picp :is(.e-pfail, .e-vlong) { display: none; } body.pfail.picp #picp .e-pfail, body.vlong #picp .e-vlong { display: block; } body:is(.vlong) #picp .rbot .go, body.pfail.picp #picp .rbot .go { display: none; }
+  #picp :is(.e-pfail, .e-vlong) { display: none; } body.picfail.picp #picp .e-pfail, body.vlong #picp .e-vlong { display: block; } body:is(.vlong) #picp .rbot .go, body.picfail.picp #picp .rbot .go { display: none; }
   #addlinkp :is(.l1, .l2, .l3, .l4, .e-dup) { display: none; } #addlinkp .lk.l0 { display: flex; }
   body:is(.badlink, .lblank, .duplink, .lother) #addlinkp :is(.l0) { display: none !important; } body.badlink #addlinkp .l1, body.lblank #addlinkp .l2, body.duplink #addlinkp .l3 { display: inline; } body.lother #addlinkp span.l4 { display: inline; } body.lother #addlinkp :is(.fl.l4) { display: grid; } body.lother #addlinkp .lk.l4 { display: flex; }
   body.duplink #addlinkp .e-dup { display: block; } body:is(.badlink, .duplink) #addlinkp .fld { box-shadow: inset 0 0 0 3px #ffb4a8; } body:is(.lblank, .badlink, .duplink) #addlinkp .rbot .go { opacity: .5; pointer-events: none; }
@@ -1465,6 +1465,40 @@ body.songhear .sr.hear .pv { box-shadow: inset 0 0 0 3px var(--pay-light); }
 body.hearfail #songp .rmid { -webkit-mask-image: none !important; mask-image: none !important; }
 @media (max-height: 500px) and (orientation: landscape) { #partp .rmid { gap: 6px !important; } #partp .wave { height: 56px !important; } #partp .wave .bars { height: 40px !important; } body.pad #partp .rmid > :first-child, body.partfail #partp .rmid > :first-child { display: none !important; } }
 #songp .rmid > .sfld { box-shadow: 0 -8px 0 4px #112f2c; }
+/* Edit page states */
+body.cswap .pal .sw1 { display: grid !important; }
+.lk .ydn { display: none !important; } body.newlink .lk .ydn { display: grid !important; } body.newlink .lk .yg { display: none !important; }
+@media (max-width: 520px) { #editp .lk.lnew .lkgap { display: none !important; } }
+/* Picture card */
+#picp .go .u1, #picp .go .u2 { display: none; } #picp .go > span { display: inline-flex; align-items: center; gap: 10px; }
+body.picfail.picp #picp .rbot .go { display: flex !important; opacity: 1 !important; pointer-events: auto !important; } body.picfail #picp .go .u0 { display: none; } body.picfail #picp .go .u1 { display: inline-flex; }
+body.busy.picp #picp .go .u0 { display: none; } body.busy.picp #picp .go .u2 { display: inline-flex; } #picp .go .spin { width: 22px; height: 22px; }
+body.busy.picp #picp .zoom { opacity: .5; pointer-events: none; } body.busy.picp #picp .cspin .spin { width: 32px; height: 32px; }
+#picp .pick2 > span { display: inline-flex; align-items: center; gap: 10px; } #picp .pick2 .icon { width: 24px !important; height: 24px !important; }
+@media (max-width: 520px) { #picp .crop { height: 232px !important; } }
+@media (max-height: 500px) and (orientation: landscape) { #picp .zoom { align-self: center; } body:is(.bpic, .bvid) #picp .crop .frame { top: 50% !important; bottom: auto !important; height: 64px !important; transform: translateY(-50%); } }
+/* Add work */
+#addworkp .three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+#addworkp .three button { min-width: 0; padding-inline: 8px !important; justify-content: center; }
+body:not(.awvid, .awlink) #addworkp .aw0, body.awvid #addworkp .aw1, body.awlink #addworkp .aw2 { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk) !important; }
+#addworkp .th > button { width: 32px !important; height: 32px !important; border-radius: 50% !important; corner-shape: round !important; background: var(--felt) !important; color: #fff; display: grid; place-items: center; }
+#addworkp .th > button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+#addworkp .awup .awre, #addworkp .awup .awx { display: none !important; } body.awfail #addworkp .awup .awx { display: grid !important; }
+body.awfail #addworkp .awup .awre { display: grid !important; position: absolute; left: 50%; top: 50%; width: 44px !important; height: 44px !important; margin: -22px 0 0 -22px; background: var(--pay) !important; border-radius: 50%; place-items: center; color: #fff; }
+body.awfail #addworkp .awup .awre .icon { width: 22px; height: 22px; } body.awfail #addworkp .awup > .clip { opacity: .45; }
+#addworkp .fld .empty, #addworkp .fld.empty { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#addworkp .fl { align-content: start !important; }
+@media (max-height: 500px) and (orientation: landscape) {
+  #addworkp .rmid { align-items: start; row-gap: 10px; }
+  #addworkp .rmid > :is(.awp, .awv, .awl) { grid-column: 1; grid-row: 2 / span 4; }
+  #addworkp .rmid > :is(.awn, .awn ~ *) { grid-column: 2; }
+  #addworkp .awth { gap: 6px !important; } #addworkp .awp .th { width: 86px !important; height: 86px !important; }
+}
+/* Add a link */
+#addlinkp .lk.l4 { background: none !important; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .12); }
+@media (max-height: 500px) and (orientation: landscape) { body.lother #addlinkp .rmid { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 20px; align-content: start; } body.lother #addlinkp .rmid > .lk.l4 { grid-column: 1 / -1; } }
+body.lblank #addlinkp .fld { box-shadow: inset 0 0 0 2px var(--pay-light); }
+body.picfail #picp .rmid { padding-bottom: 24px !important; }
   /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
@@ -1823,7 +1857,7 @@ body.hearfail #songp .rmid { -webkit-mask-image: none !important; mask-image: no
     </div>
     <div class="two2 cbtns"><button class="cswb" onclick="go(document.body.classList.contains('cswap') ? 'editp' : 'editp.cswap')"><i data-icon="restart"></i>Swap colors</button><button onclick="go('editp.morecol')"><i data-icon="more"></i>More colors</button></div>
     <h3 class="mko">Links</h3>
-    <div class="mko lkl"><div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small><span class="n-mk">discord.gg/pixelfern</span><span class="n-pl"></span><span class="n-st">discord.gg/fernandfrog</span></small></span><span class="lkgap"></span><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#ff0033">▶</span><span>YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap"></span><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk lnew"><span class="mark" style="background:#9146ff">T</span><span>Twitch<small>Being checked</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap"></span><button aria-label="Take it off"><i data-icon="close"></i></button></div></div>
+    <div class="mko lkl"><div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small><span class="n-mk">discord.gg/pixelfern</span><span class="n-pl"></span><span class="n-st">discord.gg/fernandfrog</span></small></span><span class="lkgap"></span><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#ff0033">▶</span><span>YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap yg"></span><button class="ydn" aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk lnew"><span class="mark" style="background:#9146ff">T</span><span>Twitch<small>Being checked</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap"></span><button aria-label="Take it off"><i data-icon="close"></i></button></div></div>
     <button class="addl mko" onclick="go('editp.addlink.lblank')"><i data-icon="plus"></i>Add a link</button>
     <div class="owsec mko">
       <button class="tgl owt" onclick="go(document.body.classList.contains('owoff') ? 'editp.eow' : 'editp.eow.owoff')"><span>Open to work<small>Shows a badge, a Contact button and your work.</small></span><i class="sw"></i></button>
@@ -1849,7 +1883,7 @@ body.hearfail #songp .rmid { -webkit-mask-image: none !important; mask-image: no
     <div class="zoom pc0 pc1z"><button aria-label="Smaller"><b class="mn1"></b></button><span class="zt"><i></i></span><button aria-label="Bigger"><i data-icon="plus"></i></button></div>
     <p class="fine pc2">It plays without sound, over and over.</p>
     <p class="ferr e-pfail">That didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
-  <footer class="rbot"><button class="go" onclick="go('editp')">Use this</button><button class="alt2 pick2" onclick="go('editp.picp' + (document.body.classList.contains('bvid') ? '.bvid' : document.body.classList.contains('bpic') ? '.bpic' : '') + '.busy')"><span class="pc0"><i data-icon="image"></i>Pick another picture</span><span class="pc1"><i data-icon="image"></i>Pick another picture</span><span class="pc2"><i data-icon="play"></i>Pick another video</span></button></footer>
+  <footer class="rbot"><button class="go" onclick="go(document.body.classList.contains('picfail') ? 'editp.picp.busy' : 'editp')"><span class="u0">Use this</span><span class="u1"><i data-icon="restart"></i>Try again</span><span class="u2"><span class="spin"></span>Going up</span></button><button class="alt2 pick2" onclick="go('editp.picp' + (document.body.classList.contains('bvid') ? '.bvid' : document.body.classList.contains('bpic') ? '.bpic' : '') + '.busy')"><span class="pc0"><i data-icon="image"></i>Pick another picture</span><span class="pc1"><i data-icon="image"></i>Pick another picture</span><span class="pc2"><i data-icon="film"></i>Pick another video</span></button></footer>
 </section>
 <section id="addlinkp" class="rpanel" role="dialog" aria-labelledby="addlinkph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="addlinkph">Add a link</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -1857,15 +1891,15 @@ body.hearfail #songp .rmid { -webkit-mask-image: none !important; mask-image: no
     <label class="fl">Paste the link<span class="fld"><span class="l0">twitch.tv/pixelfern<span class="caret"></span></span><span class="l1">twitch pixelfern<span class="caret"></span></span><span class="l2 empty">For example: youtube.com/@you<span class="caret"></span></span><span class="l3">discord.gg/pixelfern<span class="caret"></span></span><span class="l4">pixelfern.art/shop<span class="caret"></span></span></span><span class="ferr e-link">That link doesn't look right. Check it and try again.</span><span class="ferr e-dup">You already have this link.</span></label>
     <div class="lk l0"><span class="mark" style="background:#9146ff">T</span><span>Twitch<small>twitch.tv/pixelfern</small></span></div>
     <label class="fl l4">What to call it<span class="fld">My shop</span></label>
-    <div class="lk l4"><span class="mark" style="background:#56645f"><i data-icon="link"></i></span><span>My shop<small>pixelfern.art/shop</small></span></div></div>
+    <div class="lk l4"><span class="mark" style="background:var(--pay)"><i data-icon="link"></i></span><span>My shop<small>pixelfern.art/shop</small></span></div></div>
   <footer class="rbot"><button class="go pf" onclick="go('editp.newlink')">Add it</button></footer>
 </section>
 <section id="addworkp" class="rpanel" role="dialog" aria-labelledby="addworkph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="addworkph">Add work</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <div class="three"><button class="aw0 pf" onclick="go('editp.eow.addwork')"><i data-icon="image"></i>Pictures<i data-icon="check"></i></button><button class="aw1" onclick="go('editp.eow.addwork.awvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button><button class="aw2" onclick="go('editp.eow.addwork.awlink')"><i data-icon="link"></i>Link<i data-icon="check"></i></button></div>
-    <div class="awp"><div class="awth"><span class="th"><span class="clip" data-scene="mossWide"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th"><span class="clip" data-scene="moss"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th awup"><span class="clip" data-scene="tavern"></span><span class="spin"></span></span></div><button class="addl"><i data-icon="image"></i>Add pictures</button></div>
-    <div class="awv"><div class="awth"><span class="th wide"><span class="clip" data-scene="neon"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl"><i data-icon="play"></i>Pick another video</button></div>
+    <div class="awp"><div class="awth"><span class="th"><span class="clip" data-scene="mossWide"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th"><span class="clip" data-scene="moss"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th awup"><span class="clip" data-scene="tavern"></span><span class="spin"></span><button class="awre" aria-label="Try again"><i data-icon="restart"></i></button><button class="awx" aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl"><i data-icon="image"></i>Add pictures</button></div>
+    <div class="awv"><div class="awth"><span class="th wide"><span class="clip" data-scene="neon"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl"><i data-icon="film"></i>Pick another video</button></div>
     <label class="fl awl">Paste the link<span class="fld">fernandfrog.itch.io/frog-pond</span></label>
     <label class="fl awn">What is it?<span class="fld"><span class="w0 empty">For example: Art for Leaf Jump</span><span class="w1">Art for Leaf Jump<span class="caret"></span></span></span><span class="ferr e-noname">Type what it is.</span></label>
     <label class="fl">One more line, if you like<span class="fld empty">For example: Characters and tiles</span></label>
@@ -2063,13 +2097,20 @@ const v = () => {
     if (b.classList.contains('rother')) into('#report .otherbox');
     if (b.classList.contains('bademail')) into('#editp .mail', 80);
     if (b.classList.contains('keys') && b.classList.contains('editp')) into('#editp .bio2', 40);
+    if (b.classList.contains('editp') && !b.classList.contains('keys')) { const sh = innerHeight < 500 || innerWidth < 600;
+      if (b.classList.contains('cswap')) into('#editp .pals', 60);
+      if (b.classList.contains('wnone')) into('#editp .wkn', 60);
+      if (sh && b.classList.contains('longline')) into('#editp .fbio', 16); }
+    if (b.classList.contains('awnoname')) into('#addworkp .awn', 30);
+    if (b.classList.contains('picfail')) into('#picp .e-pfail', 200);
     if (b.classList.contains('keys') && b.classList.contains('addwork')) into('#addworkp .awn', 40);
-    if (b.classList.contains('awfail')) into('#addworkp .e-awfail', 120);
+    if (b.classList.contains('awfail') && innerHeight >= 500) into('#addworkp .e-awfail', 120);
     if (b.classList.contains('hearfail')) into('#songp .shf', 200); if (b.classList.contains('slfail')) into('#songp .sfail', 40); if (b.classList.contains('lmore')) into('#folp .fmore2', innerHeight < 500 ? 70 : 200); if (b.classList.contains('lmorefail')) into('#folp .fmf', innerHeight < 500 ? 90 : 200);
     if (b.classList.contains('badsite')) into('#editp .site', 80);
     if (b.classList.contains('noreach')) into('#editp .e-reach', 40);
     if (b.classList.contains('newlink')) into('#editp .lnew', 120);
-    if (b.classList.contains('nosong') || b.classList.contains('nobanner')) into('#editp .ebanner', 40);
+    if (b.classList.contains('nobanner')) into('#editp .ebanner', innerHeight < 500 ? 56 : 40);
+    if (b.classList.contains('nosong')) into('#editp .es0', 60);
     if (b.classList.contains('pad') && !b.classList.contains('keys') && !b.classList.contains('deleting')) { const f = [...document.querySelectorAll('.rpanel .pf')].find(e => e.offsetParent && e.closest('.rmid')); if (f) into('#' + f.closest('.rpanel').id + ' .rmid .pf', 60); }
     document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('one', [...r.children].filter(e => !e.classList.contains('padbar') && getComputedStyle(e).display !== 'none').length === 1));
     document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('zero', ![...r.children].some(e => getComputedStyle(e).display !== 'none')));
