@@ -1140,7 +1140,7 @@
   .esong.es0 { display: none; } body.nosong #editp .es1 { display: none; } body.nosong #editp .es0 { display: flex; } .esong .noart { display: grid; place-items: center; background: var(--felt) !important; color: var(--sage); } .esong .noart .icon { width: 22px; height: 22px; }
   .pal .sw1 { display: none; } body.cswap .pal .sw0 { display: none; } body.cswap .pal .sw1 { display: flex; } .pal .pn { display: inline-flex; align-items: center; gap: 6px; } .pal .ptk { display: none; } .pal.on .ptk, .pal .ptk { width: 18px; height: 18px; } .pal.on .ptk { display: inline-flex; color: var(--pay-light); }
   body.cswap #editp .cswb { color: var(--pay-light); }
-  #editp .lnew { display: none; } body.newlink #editp .lnew { display: flex; } #editp .lnew small { color: #e2b540; }
+  #editp .lnew { display: none; } body.newlink #editp .lnew { display: flex; } #editp .lnew small { color: var(--pay-light); }
   #editp .e-reach, #editp .e-site, #editp .site :is(.m1, .m2), #editp .wkn { display: none; } body.noreach #editp .e-reach { display: block; } body.noreach #editp .mail .m0, body.noreach #editp .site .m0 { display: none; } body.noreach #editp :is(.mail, .site) .m2 { display: inline; }
   body.badsite #editp .site .m0 { display: none; } body.badsite #editp .site .m1 { display: inline; } body.badsite #editp .e-site { display: block; } body.badsite #editp .site { box-shadow: inset 0 0 0 3px #ffb4a8; }
   body.wnone #editp .wkrow { display: none; } body.wnone #editp .wkn { display: block; }
@@ -1152,11 +1152,11 @@
   .zoom { display: flex; align-items: center; gap: 12px; } .zoom button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; } .zoom .zt { flex: 1; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .2); position: relative; } .zoom .zt i { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; border-radius: 3px; background: var(--pay-light); } .zoom .zt i::after { content: ""; position: absolute; right: -12px; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
   .mn1 { display: block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; }
   body.bvid #picp .zoom { display: none; } .crop { position: relative; } .crop .cspin { display: none; } body.busy.picp .crop .cspin { display: grid; place-items: center; position: absolute; inset: 0; background: rgb(0 0 0 / .45); border-radius: inherit; }
-  body.busy.picp #picp .rbot .go { opacity: .5; pointer-events: none; } body.busy.picp #picp .pick2 { opacity: .5; }
+  body.busy.picp #picp .rbot .go { pointer-events: none; } body.busy.picp #picp .pick2 { opacity: .6; }
   #picp :is(.e-pfail, .e-vlong) { display: none; } body.picfail.picp #picp .e-pfail, body.vlong #picp .e-vlong { display: block; } body:is(.vlong) #picp .rbot .go, body.picfail.picp #picp .rbot .go { display: none; }
   #addlinkp :is(.l1, .l2, .l3, .l4, .e-dup) { display: none; } #addlinkp .lk.l0 { display: flex; }
   body:is(.badlink, .lblank, .duplink, .lother) #addlinkp :is(.l0) { display: none !important; } body.badlink #addlinkp .l1, body.lblank #addlinkp .l2, body.duplink #addlinkp .l3 { display: inline; } body.lother #addlinkp span.l4 { display: inline; } body.lother #addlinkp :is(.fl.l4) { display: grid; } body.lother #addlinkp .lk.l4 { display: flex; }
-  body.duplink #addlinkp .e-dup { display: block; } body:is(.badlink, .duplink) #addlinkp .fld { box-shadow: inset 0 0 0 3px #ffb4a8; } body:is(.lblank, .badlink, .duplink) #addlinkp .rbot .go { opacity: .5; pointer-events: none; }
+  body.duplink #addlinkp .e-dup { display: block; } body:is(.badlink, .duplink) #addlinkp .fld { box-shadow: inset 0 0 0 3px #ffb4a8; }
   #addworkp :is(.awv, .awl, .e-noname, .w1, .e-awfail) { display: none; } body:is(.awvid, .awlink) #addworkp .awp { display: none; } body.awvid #addworkp .awv, body.awlink #addworkp .awl { display: grid; gap: 10px; }
   #addworkp .three .aw0 { color: var(--pay-light); } body:is(.awvid, .awlink) #addworkp .three .aw0 { color: inherit; } body.awvid #addworkp .three .aw1, body.awlink #addworkp .three .aw2 { color: var(--pay-light); }
   #addworkp .three button .icon:last-child { display: none; } body:not(.awvid, .awlink) #addworkp .aw0 .icon:last-child, body.awvid #addworkp .aw1 .icon:last-child, body.awlink #addworkp .aw2 .icon:last-child { display: inline; width: 18px; height: 18px; }
@@ -1197,7 +1197,7 @@
   #songp .sfh { display: none; } body.sfresh #songp .sfh { display: block; } body.sfresh #songp .sr:not(.on) { display: none; } body.sfresh.nosong #songp .songs, body.sfresh.nosong #songp .sfh { display: none; }
   body.slfail #songp .songs { display: none; } body.slfail #songp .sfail { display: block; } body.slfail #songp .go .g0 { display: none; } body.slfail #songp .go .g1 { display: inline-flex; align-items: center; gap: 10px; } body.slfail #songp .fine { display: none; }
   #songp .sload { display: none; } body.songwait #songp .sload { display: grid; gap: 10px; } #songp .sload i { display: flex; align-items: center; gap: 12px; height: 64px; padding: 8px; border-radius: 18px; background: var(--felt-raised); } #songp .sload b { display: block; width: 48px; height: 48px; border-radius: 12px; background: rgb(255 255 255 / .08); }
-  body:is(.songwait, .songnone) #songp .sgo { opacity: .5; pointer-events: none; }
+  
   #songp .shf { display: none; } body.hearfail #songp .shf { display: block; } body.hearfail #songp .sr.hear .pv { box-shadow: inset 0 0 0 3px #ffb4a8; }
   body.s2 #songp .sr.on { background: none; } body.s2 #songp .sr.on .pkw { visibility: hidden; } #songp .sr.hear .pkw { visibility: hidden; } body.s2 #songp .sr.hear .pkw { visibility: visible; }
   #songp .snos { display: none; } body.mine.songpick:not(.nosong) #songp .snos { display: flex; } body.keys.songpick #songp .snos { display: none !important; }
@@ -1556,7 +1556,7 @@ body:is(.resent, .cmany) #codep .resend { opacity: .5; pointer-events: none; }
 body.cold #codep .resend { background: var(--pay) !important; color: #fff !important; }
 body:is(.keys, .typing).scode #codep .b5 { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
 body.keys.sphone #phonep .phf { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
-body.blank #phonep .rbot .go { opacity: .5; pointer-events: none; }
+
 #phonep .phf .cc .p4c { display: none; } body.p4 #phonep .phf .cc .p1c { display: none; } body.p4 #phonep .phf .cc .p4c { display: inline; }
 #ccp .ccl { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; } #ccp .rbot { display: none !important; }
 #ccp .ccl .icon { margin-left: 10px !important; visibility: hidden; display: block !important; width: 24px; } #ccp .ccl .on .icon { visibility: visible; } #ccp .ccl small { margin-left: auto !important; }
@@ -1662,6 +1662,31 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
 #songp .rbot .sbad { grid-column: 1 / -1; margin: 0 0 4px; padding: 0 !important; flex-basis: 100%; }
 #partp .pfl, #partp .fine { text-align: left !important; }
 body.pad.songpart #partp .win.pf { box-shadow: none !important; }
+/* edit page (12-11 rerun): match the game page's Make it yours and the sign-in sheet */
+#editp .ebanner { flex: none; height: 96px; }
+body.nobanner #editp .two2:not(.cbtns) .bvo { color: inherit !important; } body.nobanner #editp .two2:not(.cbtns) .bvo .icon:last-child { display: none !important; }
+.rpanel h3, .rpanel .fl { color: #fff; font: 600 1.05rem/1.2 var(--font-text); } .rpanel .fl { gap: 10px; }
+.rpanel .fld { min-height: 60px; border-radius: 18px; background: rgb(255 255 255 / .94); }
+.pal { min-width: 0; overflow: hidden; } .pal i { min-width: 0; } .pal .pn { line-height: 18px; min-height: 18px; }
+.pal .ptk, #morecolp .pal .ptk, body.colive #morecolp .pal.po .ptk, #morecolp .pal.pr .ptk { display: none !important; }
+.pal.on, #morecolp .pal.pr, body.colive #morecolp .pal.po { outline: none !important; box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
+body.colive #morecolp .pal.pr { box-shadow: none !important; }
+#morecolp .mcl { margin: 0 0 4px; }
+#editp .cswb .ctk { display: none; } body.cswap #editp .cswb { color: var(--pay-light); } body.cswap #editp .cswb .ctk { display: inline-block; color: var(--pay-light); }
+/* a main button you can't use yet: the game page's dark blue, never a fade */
+body.lblank #addlinkp .rbot .go, body.blank #phonep .rbot .go, body:is(.songwait, .songnone) #songp .sgo, body.partwait #partp .pdn,
+body.addskill:not(.keys) #skillp .rbot .go, body.addwork:not(.awlink, .awvid, .awfail, .awnoname, .keys, .busy) #addworkp .rbot .go,
+body.spass:not(.wrongpw, .shortpw, .locked, .passdone, .busy, .forgot, .keys, .nosave) #passp .rbot .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; opacity: 1 !important; pointer-events: none; }
+/* Leave without saving: the game page's card (Close in the top row, Leave above Keep editing; side by side only sideways) */
+#leaveq .two { grid-template-columns: 1fr !important; }
+@media (max-height: 500px) and (orientation: landscape) { #leaveq .two { grid-template-columns: 1fr 1fr !important; } }
+#leaveq .lede { color: #e9f2ee; }
+/* error ring on the box the line is about; reach line under the website box */
+body.noreach #editp :is(.mail, .site) { box-shadow: inset 0 0 0 3px #ffb4a8 !important; }
+/* Layout card: Change like the song's Change; Save my page */
+.pinrow button { background: rgb(255 255 255 / .08) !important; min-height: 44px !important; height: 44px; border-radius: 22px !important; }
+.pinrow .th .clip.pn2 { display: none !important; } body.p2 .pinrow .th .clip.pn2 { display: block !important; } body.p2 .pinrow .th .clip.pn1 { display: none !important; }
+body.cswap #editp .cswb > .icon:first-child { display: none; }
 </style>
 </head>
 <body class="maker lbig">
@@ -1822,7 +1847,7 @@ body.pad.songpart #partp .win.pf { box-shadow: none !important; }
       <button class="lay l3" onclick="lay('lgrid')"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><span class="g"><i></i><i></i><i></i><i></i><i></i><i></i></span><i></i></span><span class="lbl">Your games<i data-icon="check"></i></span></button>
     </div>
     <div class="gl pinrow"><span class="th"><span class="clip pn1" data-scene="mossWide"></span><span class="clip pn2" data-scene="neon"></span></span><span><b><span class="pn1">Moss Runner</span><span class="pn2">Neon Drift</span></b><small>Playing on top</small></span><button onclick="go('look.pinp' + (document.body.classList.contains('p2') ? '.p2' : ''))">Change</button></div></div>
-  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0">Save my page</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
 <section id="pinp" class="rpanel" role="dialog" aria-labelledby="pinph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('look')"><i data-icon="back"></i></button><h2 id="pinph">Which game plays?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2018,7 +2043,7 @@ body.pad.songpart #partp .win.pf { box-shadow: none !important; }
       <button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button>
       <button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button>
     </div>
-    <div class="two2 cbtns"><button class="cswb" onclick="go(document.body.classList.contains('cswap') ? 'editp' : 'editp.cswap')"><i data-icon="restart"></i>Swap colors</button><button onclick="go('editp.morecol')"><i data-icon="more"></i>More colors</button></div>
+    <div class="two2 cbtns"><button class="cswb" onclick="go(document.body.classList.contains('cswap') ? 'editp' : 'editp.cswap')"><i data-icon="restart"></i>Swap colors<i data-icon="check" class="ctk"></i></button><button onclick="go('editp.morecol')"><i data-icon="more"></i>More colors</button></div>
     <h3 class="mko">Links</h3>
     <div class="mko lkl"><div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small><span class="n-mk">discord.gg/pixelfern</span><span class="n-pl"></span><span class="n-st">discord.gg/fernandfrog</span></small></span><span class="lkgap"></span><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#ff0033">▶</span><span>YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap yg"></span><button class="ydn" aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk lnew"><span class="mark" style="background:#9146ff">T</span><span>Twitch<small>Being checked</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap"></span><button aria-label="Take it off"><i data-icon="close"></i></button></div></div>
     <button class="addl mko" onclick="go('editp.addlink.lblank')"><i data-icon="plus"></i>Add a link</button>
@@ -2026,9 +2051,9 @@ body.pad.songpart #partp .win.pf { box-shadow: none !important; }
       <button class="tgl owt" onclick="go(document.body.classList.contains('owoff') ? 'editp.eow' : 'editp.eow.owoff')"><span>Open to work<small>Shows a badge, a Contact button and your work.</small></span><i class="sw"></i></button>
       <p class="fine ow1">Your work stays saved. Visitors don't see it.</p>
       <div class="ow0"><h3>What you can help with</h3><div class="chips2"><span>Pixel art<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Levels<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Godot<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Small games for brands<button aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl" onclick="go('editp.eow.addskill')"><i data-icon="plus"></i>Add a skill</button></div>
-      <p class="sbad ow0 e-reach">Add an email or a website, so people can reach you.</p>
       <label class="fl ow0">Your email<span class="fld mail"><span class="m0">hello@pixelfern.com<span class="caret"></span></span><span class="m1">hello@pixelfern<span class="caret"></span></span><span class="m2 empty">For example: you@mail.com</span></span><span class="ferr e-mail">That email doesn't look right. Check it and try again.</span></label>
       <label class="fl ow0">Your website<span class="fld site"><span class="m0">pixelfern.com</span><span class="m1">pixelfern</span><span class="m2 empty">For example: yourname.com</span></span><span class="ferr e-site">That website doesn't look right. Check it and try again.</span></label>
+      <p class="sbad ow0 e-reach">Add an email or a website, so people can reach you.</p>
       <div class="ow0"><h3>Your work</h3>
         <div class="wkrow"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span>Pixel art for Leaf Jump<small>Pictures</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
         <div class="wkrow"><span class="th"><span class="clip" data-scene="neon"></span></span><span>Trailer for Night Lap<small>Video</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
@@ -2076,11 +2101,11 @@ body.pad.songpart #partp .win.pf { box-shadow: none !important; }
 </section>
 <section id="morecolp" class="rpanel" role="dialog" aria-labelledby="morecolph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="morecolph">More colors</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><div class="pals"><button class="pal pr pf" onclick="go('editp.morecol')"><i><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i><span class="pn">Ruken<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal po" onclick="go('editp.morecol.colive')"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><span class="pn">Olive<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button><button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button><button class="pal"><i><b style="background:#23734a"></b><b style="background:#e9e2c8"></b><b style="background:#1d2a22"></b><b style="background:#e2b540"></b></i>Moss</button><button class="pal"><i><b style="background:#f48067"></b><b style="background:#fde9d9"></b><b style="background:#3b1f2b"></b><b style="background:#00b49b"></b></i>Coral</button><button class="pal"><i><b style="background:#1d1f3d"></b><b style="background:#c7c9f0"></b><b style="background:#f4f0e6"></b><b style="background:#ff6b8b"></b></i>Night</button><button class="pal"><i><b style="background:#c9a66b"></b><b style="background:#f6efe1"></b><b style="background:#4a3a28"></b><b style="background:#2a7de1"></b></i>Sand</button></div><p class="fine">Every set goes together.</p></div>
+  <div class="rmid"><p class="lede mcl">Every set comes from a classic color book, so they always go together. Pick one to try it.</p><div class="pals"><button class="pal pr pf" onclick="go('editp.morecol')"><i><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i><span class="pn">Ruken<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal po" onclick="go('editp.morecol.colive')"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><span class="pn">Olive<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button><button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button><button class="pal"><i><b style="background:#23734a"></b><b style="background:#e9e2c8"></b><b style="background:#1d2a22"></b><b style="background:#e2b540"></b></i>Moss</button><button class="pal"><i><b style="background:#f48067"></b><b style="background:#fde9d9"></b><b style="background:#3b1f2b"></b><b style="background:#00b49b"></b></i>Coral</button><button class="pal"><i><b style="background:#1d1f3d"></b><b style="background:#c7c9f0"></b><b style="background:#f4f0e6"></b><b style="background:#ff6b8b"></b></i>Night</button><button class="pal"><i><b style="background:#c9a66b"></b><b style="background:#f6efe1"></b><b style="background:#4a3a28"></b><b style="background:#2a7de1"></b></i>Sand</button></div></div>
   <footer class="rbot"><button class="go" onclick="go('editp')">Done</button></footer>
 </section>
 <section id="leaveq" class="rpanel" role="dialog" aria-labelledby="leaveqh">
-  <header class="rtop"><h2 id="leaveqh">Leave without saving?</h2></header>
+  <header class="rtop"><h2 id="leaveqh">Leave without saving?</h2><button class="x" aria-label="Close" onclick="go('editp')"><i data-icon="close"></i></button></header>
   <div class="rmid"><p class="lede">Your changes will be lost.</p></div>
   <footer class="rbot"><div class="two"><button class="go" onclick="go('')">Leave</button><button class="alt2 pf" onclick="go('editp')">Keep editing</button></div></footer>
 </section>
