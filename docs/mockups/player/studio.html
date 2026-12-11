@@ -408,7 +408,7 @@
   #s-shares .s1 { display: none; } body.asked #s-shares .s1 { display: grid; } body.asked #s-shares .s0 { display: none; }
   .ok100 { color: #a8eab3; } .acts.tr { display: flex; gap: 10px; } .acts.tr .plain { min-height: 48px; }
   .vnonote { display: none; } body.vno .vnonote { display: grid; } body.vno #s-verify :is(.sticky, .choices, .steps) { display: none; }
-  .toosoonnote { display: none !important; } body.toosoon .toosoonnote { display: flex !important; } body.toosoon #s-sale .sticky { opacity: .45; }
+  .toosoonnote { display: none !important; } body.toosoon .toosoonnote { display: flex !important; }
   /* Fable pass 17:50 UTC */
   .pl1 { display: none !important; } body.prelaunch .pl1 { display: inline !important; } body.prelaunch .state.pl1 { display: inline-flex !important; } body.prelaunch .pl0 { display: none !important; }
   .ts1 { display: none; } body.toosoon .ts1 { display: inline; } body.toosoon .ts0 { display: none; }
@@ -833,6 +833,32 @@
   body.a-one #s-a-one { display: block; } body.retireq .rdim { display: block; } body.retireq #retireq { display: flex; }
   .lgs { display: none; } @media (max-width: 600px) { .lgl { display: none; } .lgs { display: inline; } } .top .later { white-space: nowrap; }
   @media (max-width: 600px) { .picrow { grid-template-columns: 120px minmax(0, 1fr); } .picrow .clipbox { width: 120px !important; } .picrow .plain { grid-column: 1 / -1; justify-self: start; } }
+  body:is(.sheetok, .sheetfail) #s-r-numbers .toast { display: flex; }
+  body:is(.ended) #s-r-store .toast { display: flex; } body.ctryp .rdim { display: block; } body.ctryp #ctryp { display: flex; }
+  .row2b { display: flex; gap: 12px; flex-wrap: wrap; } .row2b .plain { background: var(--felt-raised); }
+  .ctry .lrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; } .ctry .link { min-height: 44px; display: inline-flex; align-items: center; color: var(--pay-light); }
+  .xtra .price s { color: var(--sage); font-weight: 400; margin-right: 4px; }
+  .sw .link { display: inline; min-height: 0; color: var(--pay-light); font-weight: 600; }
+  body.x-more #s-x-more, body.x-one #s-x-one { display: block; } body.xoutq .rdim { display: block; } body.xoutq #xoutq { display: flex; } body.xout #s-x-one .toast { display: flex; }
+  body.daysp .rdim { display: block; } body.daysp #daysp { display: flex; } body.daysp #s-sale { display: block; }
+  #daysp .days .rng { background: rgb(64 140 220 / .35); } #daysp .days .rng:first-of-type { }
+  .tags .off { opacity: .45; }
+  .prices.sm3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.report .rdim { display: block; } body.report #reportp { display: flex; }
+  .newm { margin-left: 8px; padding: 3px 8px; border-radius: 8px; background: var(--pay); color: #fff; font: 600 .78rem/1 var(--font-text); }
+  .rev .ttl { display: block; font: 600 1.1rem/1.25 var(--font-text); color: var(--chalk); text-decoration: none; min-height: 32px; } .rev .abtn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); color: var(--chalk); text-decoration: none; font: 600 .95rem/1 var(--font-text); } .rev .abtn .icon { width: 18px; height: 18px; }
+  .more { justify-self: stretch; width: 100%; min-height: 52px; margin-top: 8px; border-radius: 16px; background: var(--felt); font: 600 1rem/1 var(--font-text); color: var(--pay-light); }
+  .rev .bad1 { color: #ffb4ae; font-weight: 600; } .rev .sendr { background: var(--pay) !important; color: #fff; } .tag.rpd { display: inline-block; color: var(--pay-light); font: 600 .95rem/1.3 var(--font-text); }
+  .pinned.cl { margin-left: 6px; }
+  body.testers #s-testers { display: block; } body.testers:is(.tinvite, .stopq) .rdim { display: block; } body.testers.tinvite #invitepl, body.stopq #stopq { display: flex; }
+  body:is(.let, .saidno, .stopped) #s-testers .toast { display: flex; }
+  .person { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; } .person + .person { border-top: 1px solid rgb(255 255 255 / .1); } .person .avatar { width: 48px; height: 48px; } .person b { display: block; font: 600 1.08rem/1.2 var(--font-text); } .person small { color: var(--sage); font: 400 .95rem/1.3 var(--font-text); }
+  .pbtns { display: flex; gap: 8px; } .pbtns .plain { min-height: 44px; background: var(--felt); }
+  @media (max-width: 600px) and (orientation: portrait) { .person { grid-template-columns: 44px minmax(0, 1fr); } .person .pbtns { grid-column: 2; } }
+  .sw.swoff i { background: var(--felt) !important; } .sw.swoff i::after { right: auto !important; left: 4px; background: var(--sage) !important; }
+  .faces { display: flex; gap: 14px; flex-wrap: wrap; } .face { display: grid; justify-items: center; gap: 6px; min-width: 64px; font: 600 .95rem/1.1 var(--font-text); } .face > span:first-child { position: relative; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--felt-raised); }
+  .face.on > span:first-child { box-shadow: 0 0 0 3px var(--pay-light); } .face.on { color: var(--pay-light); } .face.off { opacity: .5; } .face small { color: var(--sage); font: 400 .8rem/1 var(--font-text); } .face .icon { width: 24px; height: 24px; }
+  .fh { font: 600 1.05rem/1.2 var(--font-text); } .nlk { justify-self: start; min-height: 44px; } .said { color: #a8eab3; font: 600 1rem/1.2 var(--font-text); margin-right: auto; align-self: center; }
 </style>
 </head>
 <body class="games">
@@ -1275,11 +1301,11 @@
       <small class="lnote" data-on="prelaunch">Moss Pass joins the store once we've checked it.</small>
       <h2 class="lh2">Good ideas</h2>
       <button class="lgo" onclick="location.hash='preview'"><i data-icon="todo"></i><span>Try it on a phone with your preview link</span><i data-icon="next"></i></button>
-      <button class="lgo" onclick="location.href='playtesters.html'"><i data-icon="todo"></i><span>Playtest with at least 5 people</span><i data-icon="next"></i></button>
+      <button class="lgo" onclick="location.hash='testers'"><i data-icon="todo"></i><span>Playtest with at least 5 people</span><i data-icon="next"></i></button>
       <button class="lgo" onclick="location.hash='langcheck'"><i data-icon="todo"></i><span>Check the Spanish words our AI wrote</span><i data-icon="next"></i></button>
       <small class="lnote">You don't have to do these.</small></div>
     <div class="rooms">
-      <button class="room" data-cl="pad:ring" onclick="location.hash='r-page'"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-store'"><span class="ri"><i data-icon="bag"></i></span><span><b>Store</b><small>3 on sale, 1 season pass</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-ach'"><span class="ri"><i data-icon="star"></i></span><span><b>Achievements</b><small>12 · 2 waiting for a check</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-numbers'"><span class="ri"><i data-icon="bars"></i></span><span><b>Numbers</b><small><span class="pl0">1,240 played this week</span><span class="pl1">312 wishlisted</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-reviews'"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small><span class="pl0">4.6 from 128 · 3 new</span><span class="pl1">None yet</span></small></span><span class="dot pl0">3</span><i data-icon="next" class="pl1i"></i></button><button class="room" onclick="location.hash='r-talks'"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button><button class="room" onclick="location.href='playtesters.html'"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0 on1">On · testing 1.5</span><span class="off1">Off</span><span class="pl1">On · 6 people</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='versions'"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small><span class="pl0">Live: 1.4 · try, send, or go back</span><span class="pl1">Ready: 1.0</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='kit'"><span class="ri"><i data-icon="code"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='langs'"><span class="ri"><i data-icon="globe"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
+      <button class="room" data-cl="pad:ring" onclick="location.hash='r-page'"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-store'"><span class="ri"><i data-icon="bag"></i></span><span><b>Store</b><small>3 in the store · 1 waiting for a check</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-ach'"><span class="ri"><i data-icon="star"></i></span><span><b>Achievements</b><small>12 · 2 waiting for a check</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-numbers'"><span class="ri"><i data-icon="bars"></i></span><span><b>Numbers</b><small><span class="pl0">1,240 played this week</span><span class="pl1">312 wishlisted</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-reviews'"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small><span class="pl0">4.6 from 128 · 3 new</span><span class="pl1">None yet</span></small></span><span class="dot pl0">3</span><i data-icon="next" class="pl1i"></i></button><button class="room" onclick="location.hash='r-talks'"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button><button class="room" onclick="location.hash='testers'"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0 on1">On · testing 1.5</span><span class="off1">Off</span><span class="pl1">2 asking · 2 playing</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='versions'"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small><span class="pl0">Live: 1.4 · try, send, or go back</span><span class="pl1">Ready: 1.0</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='kit'"><span class="ri"><i data-icon="code"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='langs'"><span class="ri"><i data-icon="globe"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
     </div>
     <div class="card feedsw"><div class="ctop"><h2>In the feed</h2></div>
       <button class="sw s-fan" onclick="location.hash = document.body.classList.contains('fanoff') ? 'live' : 'live.fanq'"><b>Fan clips and streams</b><small><span class="off1">Hidden while Moss Runner is off Ruken.</span><span class="f0 on1"><span class="pl0">Members can post clips of Moss Runner and stream it. We check each clip. <a class="link" href="game.html#ruken.fans">12 clips are up</a></span><span class="pl1">Members can post clips of Moss Runner and stream it. We check each clip. None yet.</span></span><span class="f1">Off. The 12 clips are hidden and streams don't show. Turn it on and they show again.</span></small><i></i></button>
@@ -1333,42 +1359,49 @@
 
 <!-- Room: Store -->
 <section class="scr" id="s-r-store">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="toast" role="status" data-on="ended"><i data-icon="check"></i><span>The sale ended. Prices are back to normal.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head"><h1>Store</h1><button class="main solid has1"><i data-icon="plus"></i>Add an extra</button></div>
+    <div class="head"><h1>Store</h1><button class="main solid has1" data-cl="pad:ring" onclick="location.hash='x-kind'"><i data-icon="plus"></i>Add an extra</button></div>
     <p class="lede has1">Things players can buy for Moss Runner. You can take one out of the store any time; everyone who bought it keeps it.</p>
-    <div class="empty none1"><span class="big"><i data-icon="bag"></i></span><h2>Nothing on sale yet</h2><p class="lede">Sell extra levels, a new mode or a season pass. Players buy once and keep it.</p><button class="main solid"><i data-icon="plus"></i>Add an extra</button></div>
+    <div class="empty none1"><span class="big"><i data-icon="bag"></i></span><h2>Nothing in the store yet</h2><p class="lede">Sell extra levels, a new mode or a season pass. Players buy once and keep it.</p><button class="main solid" onclick="location.hash='x-kind'"><i data-icon="plus"></i>Add an extra</button></div>
+    <div class="note" data-on="onsale"><i data-icon="clock"></i><span>Sale: 40% off Frog Island and Night Mode until Mon 15 December, noon Central Time. <button class="link" onclick="location.hash='r-store.ended'">End the sale</button></span></div>
     <div class="card has1">
-      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Moss Pass</b><small>Season pass · until 31 March</small></span><span class="side"><span class="price">$4.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
-      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price">$2.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
-      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price">$1.99</span><span class="state live">On sale</span></span><i data-icon="next"></i></button>
-      <button class="xtra"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Hat Pack</b><small>Something to keep · new</small></span><span class="side"><span class="price">$0.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
+      <button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Moss Pass</b><small>Season pass · until 31 March · 31 sold</small></span><span class="side"><span class="price">$4.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button>
+      <span data-off="onsale" style="display:contents"><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price">$2.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price">$1.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button></span>
+      <span data-on="onsale" style="display:contents"><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price"><s>$2.99</s> $1.79</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price"><s>$1.99</s> $1.19</span><span class="state live">In the store</span></span><i data-icon="next"></i></button></span>
+      <button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Hat Pack</b><small>Something to keep · new</small></span><span class="side"><span class="price">$0.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
+      <span data-on="bundled" style="display:contents"><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner Extras</b><small>Bundle of 3</small></span><span class="side"><span class="price">$3.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button></span>
+      <span data-on="draft" style="display:contents"><button class="xtra" onclick="location.hash='x-more.xwhat'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cave Levels</b><small>Not finished · go on from question 3</small></span><span class="side"><span class="price"></span><span class="state">Not finished</span></span><i data-icon="next"></i></button></span>
     </div>
-    <p class="quiet">Players can't get refunds on extras, so we check each one before it goes on sale.</p>
+    <div class="row2b has1"><button class="plain" onclick="location.hash='sale'"><i data-icon="coin"></i>Put things on sale</button><button class="plain" onclick="location.hash='bundle'"><i data-icon="bag"></i>Make a bundle</button></div>
+    <div class="card sw has1"><b>Fair prices in other countries</b><small>We set each country's price from yours, so players in Mexico or Brazil pay what feels fair there. <button class="link" onclick="location.hash='r-store.ctryp'">See each country's price</button></small><i></i></div>
+    <p class="quiet">Players can't get refunds on extras, so we check each one before it goes in the store.</p>
   </div>
 </section>
 <section class="scr q" id="s-x-kind">
   <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where">Add an extra</span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where">Add an extra</span><button class="later" onclick="location.hash='r-store.draft'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 1 of 5</span>
     <h1>What are you selling?</h1>
     <div class="choices">
-      <button class="choice on"><b>Something to keep</b><span>Levels, a mode, hats. Bought once, theirs for good.</span></button>
-      <button class="choice"><b>A season pass</b><span>Everything you add until a day you pick. Bought once, never renews.</span></button>
+      <button class="choice" data-cl="!pass:on; pad:ring" onclick="location.hash='x-kind'"><b>Something to keep</b><span>Levels, a mode, hats. Bought once, theirs for good.</span></button>
+      <button class="choice" data-cl="pass:on" onclick="location.hash='x-kind.pass'"><b>A season pass</b><span>Everything you add until a day you pick. Bought once, never renews.</span></button>
     </div>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="fgroup" data-on="pass"><h3>Until which day?</h3><div class="tags one"><button>31 January</button><button class="on">31 March</button><button>30 June</button><button>Another day</button></div><p class="hint">Everything you add until 31 March is in the pass. After that day, people who bought it keep it all.</p></div>
+    <div class="qbtns"><a class="plain" href="#r-store">Back</a><a class="main solid" href="#x-more.xname">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-x-price">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  <header class="top"><span class="where">Add an extra</span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where">Add an extra</span><button class="later" onclick="location.hash='r-store.draft'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 4 of 5</span>
-    <h1>How much is Hat Pack?</h1>
-    <div class="prices"><button>$0.99<small>You get $0.46</small></button><button class="on">$1.99<small>You get $1.14</small></button><button>$2.99<small>You get $1.82</small></button><button>$3.99<small>You get $2.50</small></button><button>$4.99<small>You get $3.18</small></button><button>$6.99<small>You get $4.54</small></button><button>$9.99<small>You get $6.58</small></button><button>$14.99<small>You get $9.98</small></button><button>$19.99<small>You get $13.38</small></button><button>$24.99<small>You get $16.78</small></button><button>$29.99<small>You get $20.18</small></button><button>$39.99<small>You get $26.98</small></button></div>
+    <h1>How much is Cave Levels?</h1>
+    <div class="prices"><button>$0.99<small>You get $0.46</small></button><button class="on" data-cl="pad:ring">$1.99<small>You get $1.14</small></button><button>$2.99<small>You get $1.82</small></button><button>$3.99<small>You get $2.50</small></button><button>$4.99<small>You get $3.18</small></button><button>$6.99<small>You get $4.54</small></button><button>$9.99<small>You get $6.58</small></button><button>$14.99<small>You get $9.98</small></button><button>$19.99<small>You get $13.38</small></button><button>$24.99<small>You get $16.78</small></button><button>$29.99<small>You get $20.18</small></button><button>$39.99<small>You get $26.98</small></button></div>
     <p class="hint">You get about $1.14 from each $1.99 sale. Card fees and tax come off first, then you keep 70%. You can change the price later.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="qbtns"><a class="plain" href="#x-more.xwhat">Back</a><a class="main solid" href="#x-more">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 
@@ -1449,7 +1482,8 @@
 
 <!-- Room: Numbers -->
 <section class="scr" id="s-r-numbers">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later has1"><span class="lgl">Get a spreadsheet</span><span class="lgs">Spreadsheet</span></button></header>
+  <div class="toast" role="status" data-on="sheetok sheetfail"><i data-icon="check" data-on="sheetok"></i><i data-icon="close" data-on="sheetfail"></i><span data-on="sheetok">Your spreadsheet is ready. <button class="link">Open</button></span><span data-on="sheetfail">The spreadsheet didn't work. <button class="link" onclick="location.hash='r-numbers.sheetok'">Try again</button></span></div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later has1" onclick="location.hash='r-numbers.sheetok'"><span class="lgl">Get a spreadsheet</span><span class="lgs">Spreadsheet</span></button></header>
   <div class="col wide">
     <div class="rhd"><h1>Numbers</h1></div>
     <div class="empty none1"><span class="big"><i data-icon="games"></i></span><h2>No numbers yet</h2><p class="lede">Once people play Moss Runner, you'll see how many played and where they found it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
@@ -1460,10 +1494,10 @@
       <div class="stat"><small>Came back</small><b>428</b><span class="flat">35% of players</span></div>
       <div class="stat"><small>Time per player</small><b>15 min</b><span>+2 min</span></div>
       <div class="stat"><small>New wishlists</small><b>86</b><span>+4%</span></div>
-      <div class="stat"><small>You earned</small><b>$214.60</b><span>+31%</span></div>
+      <div class="stat"><small>You earned</small><b>$205.88</b><span>+31%</span></div>
     </div>
     <div class="card chart has1"><div class="ctop"><h2>People played each day</h2></div>
-      <div class="bars7"><i style="--h:52%" title="Mon: 142"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
+      <div class="bars7"><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
       <div class="bars7lab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <p class="quiet">Saturday was your best day: 251 people.</p></div>
     <div class="ncards has1">
@@ -1483,41 +1517,51 @@
     <div class="card"><div class="ctop"><h2>Where they live</h2></div>
       <div class="hbars"><div class="hb"><span>United States</span><i style="--w:41%"></i><b>41%</b></div><div class="hb"><span>Mexico</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>United Kingdom</span><i style="--w:9%"></i><b>9%</b></div><div class="hb"><span>Brazil</span><i style="--w:7%"></i><b>7%</b></div><div class="hb"><span>Other places</span><i style="--w:29%"></i><b>29%</b></div></div></div>
     <div class="card"><div class="ctop"><h2>Money</h2></div>
-      <div class="hbars"><div class="hb"><span>Moss Pass</span><i style="--w:100%"></i><b>31 sold</b><small>$107.30 to you</small></div><div class="hb"><span>Frog Island</span><i style="--w:71%"></i><b>22 sold</b><small>$40.04 to you</small></div><div class="hb"><span>Night Mode</span><i style="--w:45%"></i><b>14 sold</b><small>$15.96 to you</small></div><div class="hb"><span>Play time from members</span><i style="--w:0%"></i><b></b><small>$51.30 to you</small></div></div>
-      <p class="quiet">You get 70% after card fees and tax. Paid on the 1st of each month.</p></div>
+      <div class="hbars"><div class="hb"><span>Moss Pass</span><i style="--w:100%"></i><b>$98.58</b><small>31 sold</small></div><div class="hb"><span>Play time from members</span><i style="--w:52%"></i><b>$51.30</b><small>Your share of the members' pool</small></div><div class="hb"><span>Frog Island</span><i style="--w:41%"></i><b>$40.04</b><small>22 sold</small></div><div class="hb"><span>Night Mode</span><i style="--w:16%"></i><b>$15.96</b><small>14 sold</small></div></div>
+      <p class="quiet">Extras: you keep 70% after card fees and tax. Play time: your share of the pool, by how long members play. Paid on the 1st of each month.</p></div>
     <div class="card"><div class="ctop"><h2>Reviews and achievements</h2></div>
       <div class="facts"><div class="fact"><small>Score this week</small><b>4.6 · up from 4.5</b></div><div class="fact"><small>New reviews</small><b>14</b></div><div class="fact"><small>Most earned</small><b>Coin Keeper · 64%</b></div><div class="fact"><small>Rarest</small><b>Moon Jump · 2%</b></div></div></div>
     </div>
     <div class="card sw has1"><b>Show how many people played it</b><small>Players see "1,240 people played this week" on your game page.</small><i></i></div>
-    <p class="quiet has1">We never show who a player is. Any group under 10 people is left out. The same numbers come from <code>npx ruken numbers</code>.</p>
+    <p class="quiet has1">We never show who a player is. Any group under 10 people is left out. The same numbers are in the Ruken CLI.</p>
   </div>
 </section>
 
 <!-- Room: Reviews -->
 <section class="scr" id="s-r-reviews">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
     <div class="rhd"><h1>Reviews</h1><p class="lede has1">4.6 from 128 reviews · 94% would tell a friend. You can answer a review, but not change or remove it.</p></div>
     <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No reviews yet</h2><p class="lede">Players can review Moss Runner once they've played it. Each new review shows up here, and you can answer it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
     <div class="card has1">
-      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><p>Too hard for me on level 3. Maybe an easier way?</p><div class="acts"><button><i data-icon="reply"></i>Answer</button><button><i data-icon="flag"></i>Report</button></div></div>
-      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<span class="st">★★★★★</span></div><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="acts"><button><i data-icon="reply"></i>Answer</button><button><i data-icon="flag"></i>Report</button></div></div>
-      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><p>Fun, but I wish it saved my spot when I leave.</p><div class="reply"><b>You answered</b>Thank you! It saves your spot now, since the update two weeks ago.</div><div class="acts"><button><i data-icon="edit"></i>Change my answer</button></div></div>
+      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span><span class="newm">New</span></div><small class="quiet">Version 1.4 · 2 hours ago</small><p>Too hard for me on level 3. Maybe an easier way?</p>
+        <div class="reply" data-on="anssent"><b>You answered · just now</b>Thanks Sam! Version 1.5 adds an easy mode. It's coming soon.</div>
+        <div data-on="answering ansfail"><div class="area tbox" data-scrollto="typing keys answering">Thanks Sam! Version 1.5 adds an easy mode. It's coming soon.<span class="caret"></span></div><small class="quiet">57 of 500 letters · Sam sees it in their inbox</small><p class="bad1" data-on="ansfail">It didn't send. Check your Wi-Fi or data, then try again.</p><div class="acts"><button onclick="location.hash='r-reviews'">Cancel</button><button class="sendr" onclick="location.hash='r-reviews.anssent'"><span data-off="ansfail">Send</span><span data-on="ansfail">Try again</span></button></div></div>
+        <div class="tag rpd" data-on="reported">You reported this · Ruken is looking</div>
+        <div class="acts" data-off="answering ansfail anssent reported"><button data-cl="pad:ring" onclick="location.hash='r-reviews.answering'"><i data-icon="reply"></i>Answer</button><button onclick="location.hash='r-reviews.report'"><i data-icon="flag"></i>Report</button></div>
+        <div class="acts" data-on="anssent"><button onclick="location.hash='r-reviews.answering'"><i data-icon="edit"></i>Change my answer</button></div></div>
+      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span>Ava<span class="st">★★★★★</span><span class="newm">New</span></div><small class="quiet">Version 1.4 · yesterday</small><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="acts"><button><i data-icon="reply"></i>Answer</button><button><i data-icon="flag"></i>Report</button></div></div>
+      <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>Leo<span class="st">★★★★☆</span></div><small class="quiet">Version 1.2 · 3 weeks ago</small><p>Fun, but I wish it saved my spot when I leave.</p><div class="reply"><b>You answered</b>Thank you! It saves your spot now, since the update two weeks ago.</div><div class="acts"><button><i data-icon="edit"></i>Change my answer</button></div></div>
+      <button class="more">Show more reviews</button>
     </div>
   </div>
 </section>
 
 <!-- Room: Talks -->
 <section class="scr" id="s-r-talks">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="rhd"><h1>Talks</h1><p class="lede has1">You can pin a talk to the top, or close it so nobody adds more. To take something down, report it. Ruken's team checks every report.</p></div>
-    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><button class="main solid"><i data-icon="plus"></i>Start a talk</button></div>
+    <div class="head has1"><div class="rhd"><h1>Talks</h1><p class="lede">You can pin a talk to the top, or close it so nobody adds more. To take something down, report it. Ruken's team checks every report.</p></div><a class="main solid" href="game.html#thread"><i data-icon="plus"></i>Start a talk</a></div>
+    <div class="rhd none1"><h1>Talks</h1></div>
+    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><a class="main solid" href="game.html#thread"><i data-icon="plus"></i>Start a talk</a></div>
     <div class="card has1">
-      <div class="rev flag"><span class="tag">Reported by 3 players · Ruken is looking</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button><i data-icon="flag"></i>Report it too</button></div></div>
-      <div class="rev"><span class="pinned">Pinned</span><b style="font:600 1.1rem/1.25 var(--font-text)">Ideas for level 7</b><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button><i data-icon="lock"></i>Close it</button><button><i data-icon="reply"></i>Answer</button></div></div>
-      <div class="rev"><b style="font:600 1.1rem/1.25 var(--font-text)">How do I get past the purple things?</b><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button>Pin it</button><button><i data-icon="lock"></i>Close it</button><button><i data-icon="reply"></i>Answer</button></div></div>
-      <div class="rev"><span class="pinned">Closed</span><b style="font:600 1.1rem/1.25 var(--font-text)">Version 1.3 bugs</b><small class="quiet">You · 58 replies · closed 2 days ago. Players can still read it.</small><div class="acts"><button>Open it again</button></div></div>
+      <div class="rev flag"><span class="tag">Reported by 3 players · Ruken is looking</span><small class="quiet">A reply in "Is the last boss fair?"</small><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button data-off="reported" onclick="location.hash='r-talks.report'"><i data-icon="flag"></i>Report it too</button><span class="tag rpd" data-on="reported">You reported this too</span></div></div>
+      <div class="rev" data-off="pinmoved"><span class="pinned">Pinned</span><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><span class="pinned cl" data-on="closed">Closed</span><div class="acts"><button>Unpin</button><button data-off="closed" data-cl="pad:ring" onclick="location.hash='r-talks.closeq'"><i data-icon="lock"></i>Close it</button><button data-on="closed" onclick="location.hash='r-talks'">Open it again</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
+      <div class="rev" data-on="pinmoved"><span class="pinned">Pinned</span><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks'">Unpin</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
+      <div class="rev" data-off="pinmoved"><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks.pinmoved'">Pin it</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
+      <div class="rev" data-on="pinmoved"><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Pin it</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
+      <div class="rev"><span class="pinned">Closed</span><a class="ttl" href="game.html#thread">Version 1.3 bugs</a><small class="quiet">You · 58 replies · closed 2 days ago. Players can still read it.</small><div class="acts"><button>Open it again</button></div></div>
+      <button class="more">Show more talks</button>
     </div>
   </div>
 </section>
@@ -1806,13 +1850,14 @@
   </div>
 </section>
 <section class="scr" id="s-bundle">
-  <header class="top"><button class="round" aria-label="Back to the sale"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
   <div class="col">
     <div class="rhd"><h1>Make a bundle</h1><p class="lede">Put extras together for one lower price. People who own some of them pay less.</p></div>
-    <div class="fgroup"><h3>What's in it</h3><div class="tags"><button class="on">Frog Island</button><button class="on">Hat Pack</button><button class="on">Night Mode</button><button>Moss Pass</button></div></div>
-    <div class="card"><div class="ans"><small>On their own</small><b>$5.97</b></div><div class="ans"><small>Bundle price</small><b>$3.99 · you get about $2.50</b></div><div class="ans"><small>Someone who owns Hat Pack pays</small><b>$3.00</b></div></div>
-    <label class="field"><span>Name</span><div class="area one">Moss Runner Extras<span class="caret"></span></div></label>
-    <button class="main solid sticky">Add the bundle</button>
+    <div class="fgroup"><h3>What's in it</h3><div class="tags"><button class="on" data-cl="pad:ring">Frog Island</button><button class="on">Night Mode</button><button class="on">Moss Pass</button><button class="off" aria-disabled="true">Hat Pack · after its check</button></div></div>
+    <div class="fgroup"><h3>Bundle price</h3><div class="prices sm3"><button>$4.99<small>You get $3.18</small></button><button class="on">$6.99<small>You get $4.54</small></button><button>$7.99<small>You get $5.22</small></button></div></div>
+    <div class="card"><div class="ans"><small>On their own</small><b>$9.97</b></div><div class="ans"><small>Bundle price</small><b>$6.99 · you get about $4.54</b></div><div class="ans"><small>Someone who owns Night Mode pays</small><b>$5.00</b></div></div>
+    <label class="field"><span>Name</span><div class="area one tbox" data-cl="!typing.!keys:rest" data-scrollto="typing keys">Moss Runner Extras<span class="caret"></span></div></label>
+    <button class="main solid sticky sendbar" onclick="location.hash='r-store.bundled'">Add the bundle</button>
   </div>
 </section>
 <section class="scr" id="s-shares">
@@ -1933,11 +1978,11 @@
   <div class="rbot"><button class="go">Undo it</button><button class="alt2">Keep $1.99</button></div>
 </section>
 <section id="closeq" class="rpanel done" role="dialog" aria-labelledby="clh">
-  <div class="rtop"><h2 id="clh">Close this talk?</h2><button class="x" aria-label="Close" onclick="location.hash='r-talks'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="clh">Close "Ideas for level 7"?</h2><button class="x" aria-label="Close" onclick="location.hash='r-talks'"><i data-icon="close"></i></button></div>
   <div class="rmid">
   <p>Nobody can add replies. Players can still read it, and you can open it again any time.</p>
   </div>
-  <div class="rbot"><button class="go">Close it</button><button class="alt2">Keep it open</button></div>
+  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='r-talks.closed'">Close it</button><button class="alt2" onclick="location.hash='r-talks'">Keep it open</button></div>
 </section>
 <section id="rollq" class="rpanel done" role="dialog" aria-labelledby="rbh">
   <div class="rtop"><h2 id="rbh">Go back to 1.3?</h2><button class="x" aria-label="Close" onclick="location.hash='versions'"><i data-icon="close"></i></button></div>
@@ -1965,17 +2010,70 @@
 </section>
 
 <!-- S7 Sales, bundles and prices by country -->
-<section class="scr" id="s-sale">
-  <header class="top"><button class="round" aria-label="Back to Store"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+<section class="scr q" id="s-x-more">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i data-cl="!xname:on"></i><i data-cl="!xname.!xwhat:on"></i><i data-cl="!xname.!xwhat:on"></i></div>
+  <header class="top"><span class="where">Add an extra</span><button class="later" onclick="location.hash='r-store.draft'">Finish later</button></header>
   <div class="col">
-    <div class="rhd"><h1>Put things on sale</h1><p class="lede">Pick what, how much off and for how long. Players who wishlisted it hear about it. One sale a month for each game.</p></div>
-    <div class="note toosoonnote"><i data-icon="info"></i><span>Moss Runner had a sale this month. Your next one can start on 12 January.</span></div>
-    <div class="fgroup"><h3>What</h3><div class="tags"><button class="on">Frog Island</button><button class="on">Hat Pack</button><button>Moss Pass</button><button>Night Mode</button></div></div>
+    <div data-on="xname" style="display:contents">
+      <span class="count">Question 2 of 5</span><h1>What's it called?</h1>
+      <div class="box tbox" data-scrollto="typing keys">Cave Levels<span class="caret"></span></div><p class="hint">Players see this name in your store. 11 of 40 letters.</p>
+      <div class="qbtns"><a class="plain" href="#x-kind">Back</a><a class="main solid" href="#x-more.xwhat">Next</a><span class="enter">or press Enter ↵</span></div></div>
+    <div data-on="xwhat" style="display:contents">
+      <span class="count">Question 3 of 5</span><h1>What do players get?</h1>
+      <label class="field"><div class="area tbox" data-scrollto="typing keys">Three new levels deep under the moss, with glowing mushrooms and a mole who races you.<span class="caret"></span></div></label><p class="hint">86 of 300 letters.</p>
+      <div class="strip"><span class="clipbox wd" style="width:150px;aspect-ratio:16/9"><div class="clip" data-scene="neon"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><button class="add wd" style="width:150px"><i data-icon="image"></i>Add a picture</button></div>
+      <div class="qbtns"><a class="plain" href="#x-more.xname">Back</a><a class="main solid" href="#x-price">Next</a><span class="enter">or press Enter ↵</span></div></div>
+    <div data-off="xname xwhat" style="display:contents">
+      <span class="count">Question 5 of 5</span><h1><span data-off="xsent">Check it, then send</span><span data-on="xsent">Cave Levels is waiting for a check</span></h1>
+      <div class="sheet"><div class="ans"><small>Kind</small><b>Something to keep</b><button class="chg" onclick="location.hash='x-kind'">Change</button></div><div class="ans"><small>Name</small><b>Cave Levels</b><button class="chg" onclick="location.hash='x-more.xname'">Change</button></div><div class="ans"><small>What players get</small><b>Three new levels deep under the moss…</b><button class="chg" onclick="location.hash='x-more.xwhat'">Change</button></div><div class="ans"><small>Price</small><b>$1.99 · you get about $1.14</b><button class="chg" onclick="location.hash='x-price'">Change</button></div></div>
+      <p class="quiet" data-off="xsent">Players can't get refunds on extras, so a person checks it works before it goes in the store.</p>
+      <div class="note" data-on="xsent"><i data-icon="clock"></i><span>We'll tell you in your studio inbox when it's checked.</span></div>
+      <div class="qbtns" data-off="xsent"><a class="plain" href="#x-price">Back</a><a class="main solid" href="#x-more.xsent">Send for a check</a></div>
+      <div class="qbtns" data-on="xsent"><a class="main solid" href="#r-store">Back to Store</a></div></div>
+  </div>
+</section>
+<section class="scr" id="s-x-one">
+  <div class="toast" role="status" data-on="xout"><i data-icon="check"></i><span>Frog Island is out of the store. <button class="link" onclick="location.hash='x-one'">Undo</button></span></div>
+  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Frog Island</h1><p class="lede"><span data-off="xout">In the store · 214 sold · $389.26 to you</span><span data-on="xout">Out of the store · the 214 people who bought it keep it</span></p></div>
+    <div class="sheet"><div class="ans"><small>Price</small><b>$2.99 · you get about $1.82</b><button class="chg" onclick="location.hash='x-price'">Change</button></div><div class="ans"><small>What players get</small><b>A whole island of frog levels.</b><button class="chg" onclick="location.hash='x-more.xwhat'">Change</button></div></div>
+    <p class="quiet">Changes are checked before players see them.</p>
+    <button class="link rmlink" data-off="xout" onclick="location.hash='x-one.xoutq'">Take it out of the store</button>
+    <button class="plain" data-on="xout" onclick="location.hash='x-one'">Put it back in the store</button>
+  </div>
+</section>
+<!-- Playtesters (moved here from playtesters.html so it has the studio look; that file now opens this screen) -->
+<section class="scr" id="s-testers">
+  <div class="toast" role="status" data-on="let saidno stopped"><i data-icon="check"></i><span data-on="let">Sam can play 1.5 now. We told Sam.</span><span data-on="saidno">Jo's ask is gone. Jo isn't told.</span><span data-on="stopped">Ava stopped playtesting. Ava isn't told.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="col">
+    <div class="head"><div class="rhd"><h1>Playtesters</h1><p class="lede">Playtesters play version 1.5 free, before everyone else.</p></div><button class="main solid" data-cl="pad:ring" onclick="location.hash='testers.tinvite'"><i data-icon="plus"></i>Invite playtesters</button></div>
+    <div class="card sw" data-cl="askoff:swoff"><b>Let players ask to playtest</b><small><span data-off="askoff">On. Players see a Playtest badge on Moss Runner and can ask.</span><span data-on="askoff">Off. Only people you invite can playtest. Asks already here stay until you answer them.</span></small><i></i></div>
+    <div class="empty" data-on="nobody"><span class="big"><i data-icon="pad"></i></span><h2>Nobody is playtesting yet</h2><p class="lede">Invite a friend, or let players ask.</p></div>
+    <div class="card" data-off="nobody"><div class="ctop"><h2>Asking</h2></div>
+      <div class="person" data-off="let"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span><span><b>Sam wants to playtest</b><small>10 minutes ago</small></span><span class="pbtns"><button class="plain" onclick="location.hash='testers.let'">Let Sam play</button><button class="plain" onclick="location.hash='testers.saidno'">No</button></span></div>
+      <div class="person" data-off="saidno"><span class="avatar" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Jo wants to playtest</b><small>Yesterday</small></span><span class="pbtns"><button class="plain">Let Jo play</button><button class="plain" onclick="location.hash='testers.saidno'">No</button></span></div>
+      <p class="quiet">Saying no goes at once. They aren't told.</p></div>
+    <div class="card" data-off="nobody"><div class="ctop"><h2>Playing</h2></div>
+      <div class="person" data-on="let"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span><span><b>Sam</b><small>Since just now</small></span><span class="pbtns"><button class="plain">Stop</button></span></div>
+      <div class="person" data-off="stopped"><span class="avatar" style="background:linear-gradient(135deg,#ff9fb3,#ff6b8b)"></span><span><b>Ava</b><small>Since 26 November</small></span><span class="pbtns"><button class="plain" onclick="location.hash='testers.stopq'">Stop</button></span></div>
+    </div>
+    <div class="card" data-off="nobody"><div class="ctop"><h2>Invited</h2></div>
+      <div class="person"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Mia</b><small>Invited 27 November · hasn't opened it yet</small></span><span class="pbtns"><button class="plain">Take back</button></span></div>
+    </div>
+  </div>
+</section>
+<section class="scr" id="s-sale">
+  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Put things on sale</h1><p class="lede">Pick what, how much off and for how long. People who wishlisted Moss Runner get a notice. One sale a month for each game.</p></div>
+    <div class="note toosoonnote"><i data-icon="info"></i><span>Moss Runner had a sale this month. Your next one can start on 12 January, and you can set it up now.</span></div>
+    <div class="fgroup"><h3>What</h3><div class="tags"><button class="on" data-cl="pad:ring">Frog Island</button><button class="on">Night Mode</button><button>Moss Pass</button><button class="off" aria-disabled="true">Hat Pack · after its check</button></div></div>
     <div class="fgroup"><h3>How much off</h3><div class="tags one"><button>10%</button><button>25%</button><button class="on">40%</button><button>50%</button><button>75%</button></div></div>
-    <div class="fgroup"><h3>When (CST)</h3><div class="tags one"><button class="on">Fri 12 Dec, 12 PM<br>to Mon 15 Dec, 12 PM</button><button>Pick days</button></div></div>
-    <div class="card"><div class="ans"><small>Frog Island</small><b>$2.99 → $1.79 · you get about $0.97</b></div><div class="ans"><small>Hat Pack</small><b>$0.99 → $0.59 · you get about $0.19</b></div></div>
-    <div class="card sw"><b>Fair prices in other countries</b><small>We set each country's price from yours, so players in Mexico or Brazil pay what feels fair there. You can change any of them.</small><i></i></div>
-    <button class="main solid sticky"><span class="ts0">Start the sale</span><span class="ts1">You can start a sale on 12 January</span></button>
+    <div class="fgroup"><h3>When (Central Time)</h3><div class="tags one"><button class="on"><span class="ts0">Fri 12 Dec, noon<br>to Mon 15 Dec, noon</span><span class="ts1">Mon 12 Jan, noon<br>to Thu 15 Jan, noon</span></button><button onclick="location.hash='sale.daysp'">Pick days</button></div></div>
+    <div class="card"><div class="ans"><small>Frog Island</small><b>$2.99 → $1.79 · you get about $1.01</b></div><div class="ans"><small>Night Mode</small><b>$1.99 → $1.19 · you get about $0.59</b></div></div>
+    <button class="main solid sticky" onclick="location.hash='r-store.onsale'"><span class="ts0">Start the sale</span><span class="ts1">Start the sale on 12 January</span></button>
   </div>
 </section>
 
@@ -2113,6 +2211,43 @@
   <div class="rtop"><h2 id="reh">Retire Coin Keeper?</h2><button class="x" aria-label="Close" onclick="location.hash='a-one'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Players who have it keep it. Nobody new can earn it. You can't bring it back.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='a-one'">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='r-ach'">Retire it</button></div>
+</section>
+<section id="ctryp" class="rpanel done" role="dialog" aria-labelledby="cth">
+  <div class="rtop"><h2 id="cth">Frog Island around the world</h2><button class="x" aria-label="Close" onclick="location.hash='r-store'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="lrows ctry"><div class="lrow"><span>United States</span><b>$2.99</b></div><div class="lrow"><span>Mexico</span><b>MX$39</b><button class="link">Change</button></div><div class="lrow"><span>Brazil</span><b>R$9.90</b><button class="link">Change</button></div><div class="lrow"><span>India</span><b>₹99</b><button class="link">Change</button></div><div class="lrow"><span>Germany</span><b>2,99 €</b><button class="link">Change</button></div><div class="lrow"><span>Japan</span><b>¥400</b><button class="link">Change</button></div></div><p class="quiet">You set your price in dollars. We set the rest from it, and you can change any of them.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='r-store'">Done</button></div>
+</section>
+<section id="xoutq" class="rpanel done" role="dialog" aria-labelledby="xoh">
+  <div class="rtop"><h2 id="xoh">Take Frog Island out of the store?</h2><button class="x" aria-label="Close" onclick="location.hash='x-one'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Nobody new can buy it. The 214 people who bought it keep it. You can put it back any time.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='x-one'">Keep it in</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='x-one.xout'">Take it out</button></div>
+</section>
+<section id="daysp" class="rpanel done" role="dialog" aria-labelledby="dph">
+  <div class="rtop"><h2 id="dph">Pick the sale days</h2><button class="x" aria-label="Close" onclick="location.hash='sale'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="cal"><div class="mo"><button aria-label="Last month"><i data-icon="back"></i></button>December 2026<button aria-label="Next month"><i data-icon="next"></i></button></div><div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span data-cl="never:on" class="">1</span><span data-cl="never:on" class="">2</span><span data-cl="never:on" class="">3</span><span data-cl="never:on" class="">4</span><span data-cl="never:on" class="">5</span><span data-cl="never:on" class="">6</span><span data-cl="never:on" class="">7</span><span data-cl="never:on" class="">8</span><span data-cl="never:on" class="">9</span><span data-cl="never:on" class="">10</span><span data-cl="never:on" class="">11</span><span data-cl="never:on" class="rng">12</span><span data-cl="never:on" class="rng">13</span><span data-cl="never:on" class="rng">14</span><span data-cl="never:on" class="rng">15</span><span data-cl="never:on" class="">16</span><span data-cl="never:on" class="">17</span><span data-cl="never:on" class="">18</span><span data-cl="never:on" class="">19</span><span data-cl="never:on" class="">20</span><span data-cl="never:on" class="">21</span><span data-cl="never:on" class="">22</span><span data-cl="never:on" class="">23</span><span data-cl="never:on" class="">24</span><span data-cl="never:on" class="">25</span><span data-cl="never:on" class="">26</span><span data-cl="never:on" class="">27</span><span data-cl="never:on" class="">28</span><span data-cl="never:on" class="">29</span><span data-cl="never:on" class="">30</span><span data-cl="never:on" class="">31</span></div></div><p class="quiet">From Fri 12 December, noon, to Mon 15 December, noon, Central Time. Up to 14 days.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='sale'">Done</button></div>
+</section>
+<section id="reportp" class="rpanel done" role="dialog" aria-labelledby="rph">
+  <div class="rtop"><h2 id="rph">Report this?</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).split('.')[0]"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Ruken's team looks at every report. They won't know it was you.</p>
+    <div class="lrows"><button class="lrow on">Spam or a scam<span class="tk">✓</span></button><button class="lrow">Rude or hateful<span class="tk">✓</span></button><button class="lrow">Not about the game<span class="tk">✓</span></button><button class="lrow">Something else<span class="tk">✓</span></button></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.reported'">Send report</button></div>
+</section>
+<section id="invitepl" class="rpanel done" role="dialog" aria-labelledby="iph">
+  <div class="rtop"><h2 id="iph">Invite playtesters</h2><button class="x" aria-label="Close" onclick="location.hash='testers'"><i data-icon="close"></i></button></div>
+  <div class="rmid">
+    <code class="cmd"><span data-off="newlink">ruken.io/p/k3Fz9</span><span data-on="newlink">ruken.io/p/Qw7d2</span><span class="cp cpx">Copy</span></code>
+    <p class="quiet" data-on="newlink">New link made. The old link no longer works.</p>
+    <button class="link nlk" data-off="newlink" onclick="location.hash='testers.tinvite.newlink'">Make a new link</button>
+    <h3 class="fh">Your friends</h3>
+    <div class="faces"><button class="face off"><span style="background:linear-gradient(135deg,#ff9fb3,#ff6b8b)"></span>Ava<small>Playing</small></button><button class="face off"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<small>Invited</small></button><button class="face on"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</button><button class="face "><span style="background:linear-gradient(135deg,#c08a5b,#6b4423)"></span>Noah</button><button class="face allf"><span><i data-icon="search"></i></span>All friends</button></div>
+  </div>
+  <div class="rbot"><span class="said">Invited Leo.</span><button class="go" onclick="location.hash='testers'">Done</button></div>
+</section>
+<section id="stopq" class="rpanel done" role="dialog" aria-labelledby="sth">
+  <div class="rtop"><h2 id="sth">Stop Ava playtesting?</h2><button class="x" aria-label="Close" onclick="location.hash='testers'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Ava goes back to the version everyone has. They won't be told.</p></div>
+  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='testers'">Keep Ava</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='testers.stopped'">Stop</button></div>
 </section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
