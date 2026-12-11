@@ -1591,6 +1591,7 @@ body.blank #phonep .rbot .go { opacity: .5; pointer-events: none; }
 .who h1 .vb { margin-left: 0 !important; } @media (max-width: 600px), (max-height: 500px) { .who h1 .vb { margin-left: -4px !important; } }
 body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) { display: none !important; }
 @media (min-width: 601px) { .rpanel .rbot > :is(.go, .alt2) { min-height: 64px; } }
+.play .la-es { display: none !important; } body.les .play .la-es { display: inline !important; } body.les .play .la-en { display: none !important; }
   /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
@@ -1916,7 +1917,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <div class="fcol"><h3>Less of</h3><div class="chips2"><span class="cracing">Racing<button aria-label="Take it off" onclick="go('feedme.chipx')"><i data-icon="close"></i></button></span><span>Scary<button aria-label="Take it off" onclick="go('feedme.chipx')"><i data-icon="close"></i></button></span></div></div>
     </div>
     <div class="pl fload gload"><i><b></b></i><i><b></b></i></div>
-    <p class="lempty">Nothing yet. Watch a few clips and it learns.</p>
+    <div class="lempty emsg"><span class="ebig"><i data-icon="taste"></i></span><h3>Nothing yet</h3><p class="lede">Watch a few clips and it learns.</p></div>
     <p class="sbad glf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
   <footer class="rbot"><p class="sbad fsb">That didn't work. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 fd0 ffr" onclick="go('feedme.fresh')"><span class="g0">Start my feed fresh</span><span class="g5"><span class="spin"></span>Starting fresh</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go askpa" onclick="go('feedme.teen.paskc' + (document.body.classList.contains('pnope') ? '.pnope' : ''))"><span class="pa0">Ask a parent</span><span class="pa2">Ask again</span></button><div class="two pab"><button class="alt2" onclick="go('feedme.teen.pasked.resent')">Send it again</button><button class="alt2" onclick="go('feedme.teen.paskc')">Change number</button></div><button class="go glf" onclick="go('feedme.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button><div class="two fd1"><button class="go" onclick="go('')">Done</button><button class="alt2" onclick="go('feedme')">Undo</button></div></footer>
 </section>

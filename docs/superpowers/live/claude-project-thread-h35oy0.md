@@ -1,4 +1,0 @@
-- Current task: fix the profile page's Fable visual findings (32 reports, /mnt/project-files/reviews/profile-visual-fable/).
-- Last commit: 0f372a8 at 2026-12-11 06:08 UTC (all card areas fixed).
-- Next step: reshoot all states, upload changed shots and gallery to R2, open the PR, merge on green.
-- Open decisions: none.
