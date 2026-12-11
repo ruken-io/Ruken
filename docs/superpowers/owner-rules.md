@@ -285,3 +285,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 17:22 UTC: clear every "New" mark on all galleries; from now on New marks only the coming changes (profile, Studio, the talk overflow fix).
 - 2026-12-11 17:23 UTC: no automated overflow check and no CI gate for it (replaces the 17:07 card's yes): "just fix it bc that's the only place we have that issue; move things around if you need to".
 - 2026-12-11 18:02 UTC (card): the profile page is done (signed off after the switch passes, PRs 33, 38, 41, 45; main 8f94acb). The nine small looks left in profile-switch/consistency/fixed.md stay as they are unless the owner asks.
+- 2026-12-11 18:05 UTC: after the mockups and before any building: first a component and architecture map of every page (the components it uses, its state machine and the page flow), made on Fable; then build the components; then build the app.
