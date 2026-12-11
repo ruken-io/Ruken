@@ -256,3 +256,19 @@ body.pad .padbar.inl { background: var(--felt-raised); }
 @media (orientation: portrait) { body.keys .padkeys { box-shadow: none; } }
 @media (max-height: 500px) and (orientation: landscape) { .padkeys button { min-height: 40px; } }
 .padkeys button .icon { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }
+
+/* Gamepad help picture (drawn once by tools/gamepad.mjs, placed by drawPad in shared.js): felt-green solids with sage
+   edges, the pressed Choose key lit in pale blue, pale blue leaders ending on dots. */
+.pdraw path, .pdraw circle { vector-effect: non-scaling-stroke; }
+.pdraw .gp-e2, .pdraw .gp-e3, .pdraw .gp-lit { fill: none; stroke-linejoin: round; }
+.pdraw .gp-e2 { stroke: #b4cdc2; stroke-opacity: .6; stroke-width: 2.4px; }
+.pdraw .gp-e3 { stroke: #b4cdc2; stroke-opacity: .32; stroke-width: 2px; }
+.pdraw .gp-lit { stroke: #bfe3ff; stroke-width: 2.6px; }
+.pdraw .gp-l2, .pdraw .gp-l3, .pdraw .gp-knurl { fill: none; stroke: #b4cdc2; stroke-width: 1px; stroke-linecap: round; }
+.pdraw .gp-l2 { stroke-opacity: .4; } .pdraw .gp-l3 { stroke-opacity: .17; } .pdraw .gp-knurl { stroke-opacity: .34; }
+.pdraw .gp-bump, .pdraw .gp-dots { fill: #b4cdc2; } .pdraw .gp-bump { opacity: .4; }
+.pdraw .gp-arrow { fill: #b4cdc2; fill-opacity: .3; }
+.pdraw .gp-halo { fill: #111314; opacity: .6; filter: blur(7px); }
+.pdraw .gp-lead { fill: none; stroke: #bfe3ff; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
+.pdraw .gp-pin { fill: #bfe3ff; }
+.pdraw .gp-dim { opacity: .3; }
