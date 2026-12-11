@@ -307,7 +307,7 @@
   .roles p { display: grid; gap: 2px; font: 400 1rem/1.4 var(--font-text); color: var(--sage); } .roles p b { font: 600 1.05rem/1.2 var(--font-text); color: var(--chalk); }
   .tdim { display: none; position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / .55); }
   body.invitep .tdim, body.rolep .tdim { display: block; } body.invitep #invitep, body.rolep #rolep { display: flex; }
-  body.sent .toast { display: flex; } body.sent .waitmem { box-shadow: none; }
+  body.sent .waitmem { box-shadow: none; }
   .mem .avatar, .faces .avatar { border-radius: 50%; corner-shape: round !important; }
   #invitep .box { align-self: stretch; justify-content: flex-start; }
   .agecard { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; box-shadow: inset 0 0 0 2px var(--pay-light); }
@@ -859,6 +859,19 @@
   .faces { display: flex; gap: 14px; flex-wrap: wrap; } .face { display: grid; justify-items: center; gap: 6px; min-width: 64px; font: 600 .95rem/1.1 var(--font-text); } .face > span:first-child { position: relative; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--felt-raised); }
   .face.on > span:first-child { box-shadow: 0 0 0 3px var(--pay-light); } .face.on { color: var(--pay-light); } .face.off { opacity: .5; } .face small { color: var(--sage); font: 400 .8rem/1 var(--font-text); } .face .icon { width: 24px; height: 24px; }
   .fh { font: 600 1.05rem/1.2 var(--font-text); } .nlk { justify-self: start; min-height: 44px; } .said { color: #a8eab3; font: 600 1rem/1.2 var(--font-text); margin-right: auto; align-self: center; }
+  #s-r-page .fact:not(.plainf) { position: relative; padding-right: 34px; } #s-r-page .fact:not(.plainf)::after { content: "›"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 600 1.4rem/1 var(--font-text); color: var(--sage); }
+  #s-r-page .strip { flex-wrap: nowrap; overflow-x: auto; }
+  body.nothing #s-r-numbers .col.wide { width: min(1000px, 100% - 32px); }
+  @media (max-height: 500px) and (orientation: landscape) { .empty { padding: 16px 20px; gap: 8px; } .empty .big { display: none; } .empty h2 { font-size: 1.4rem; } }
+  body.sent #s-team .col, #s-team .col { padding-bottom: 120px; }
+  .top .bellb { position: relative; margin-left: auto; } .top .bellb .dot { position: absolute; right: -4px; top: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; display: grid; place-items: center; background: #e2625e; color: #fff; font: 600 .78rem/1 var(--font-text); }
+  body.ownerq .tdim, body.removeq .tdim { display: block; } body.ownerq #ownerq, body.removeq #removeq { display: flex; } body:is(.ownerq, .removeq) #s-team { display: block; }
+  body:is(.sent, .rolesaved, .removed, .tookback) #s-team .toast { display: flex; }
+  .swl { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 .9rem/1.2 var(--font-text); color: var(--sage); text-align: right; } .minisw.swoff { background: var(--felt); } .minisw.swoff::after { right: auto; left: 4px; background: var(--sage); }
+  #invitep .bad1 { color: #ffb4ae; font-weight: 600; } #s-team .quiet .link { display: inline; min-height: 0; color: var(--pay-light); font-weight: 600; }
+  @media (max-width: 600px) and (orientation: portrait) { .swl span:first-child { display: none; } }
+  @media (max-height: 500px) and (orientation: landscape) { .roles3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .roles3 .choice span { display: none; } #invitep .rmid, #rolep .rmid { gap: 8px; } }
+  .vb.vst { color: #b984af; } .vb.vst .icon { color: #b984af; } a.main { text-decoration: none; }
 </style>
 </head>
 <body class="games">
@@ -1039,7 +1052,7 @@
     <button class="game" onclick="location.hash='live'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cloud Hop</b><span class="state live">Live</span><small>96 people played this week</small></span><i data-icon="next"></i></button>
     </div>
   </div>
-  <div class="toast" role="status"><i data-icon="check"></i><span data-on="thrown">Night Lap thrown away</span><span data-on="saved">Saved. Go on any time from here.</span><span data-on="joined">You're in Pixel Fern</span><span data-on="gone">You left Pixel Fern</span><span data-on="oksent">Sent for a check. We'll tell you in your studio inbox.</span><span data-on="sentbk">Sent back to Leo</span></div>
+  <div class="toast" role="status"><i data-icon="check"></i><span data-on="thrown">Night Lap thrown away</span><span data-on="saved">Saved. Go on any time from here.</span><span data-on="joined">You're in Pixel Fern</span><span data-on="gone">You left Pixel Fern. Leo is its Owner now, and we told Leo.</span><span data-on="oksent">Sent for a check. We'll tell you in your studio inbox.</span><span data-on="sentbk">Sent back to Leo</span></div>
 </section>
 <section class="scr" id="s-gamesempty">
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home.newmem'"><i data-icon="back"></i></button><span class="where">Studio</span></header>
@@ -1336,7 +1349,7 @@
     <div class="card"><div class="ctop"><h2>Clips and pictures</h2></div>
       <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div>
       <div class="cbot"><button class="plain" onclick="location.hash='clips'">Change</button></div></div>
-    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Players</small><b>Just you</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Languages in the game</small><b>English, Spanish</b></button><button class="fact" onclick="location.hash='q-age'"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact" onclick="location.hash='q-kind'"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><div class="fact plainf"><small>Out since</small><b>November 2026</b></div></div></div>
+    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Players</small><b>Just you</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Languages in the game</small><b>English, Spanish</b></button><button class="fact" onclick="location.hash='q-age'"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact" onclick="location.hash='q-kind'"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><div class="fact plainf"><small>Out since</small><b><span data-off="nothing">November 2026</span><span data-on="nothing">Today</span></b></div></div></div>
     <p class="quiet" data-off="typing keys changed">Change something to send it for a check.</p>
     <button class="main solid sticky" data-cl="!typing.!keys:dim" onclick="location.hash='r-page.changed'"><span data-off="changed">Send changes for a check</span><span data-on="changed">Sent for a check</span></button>
   </div>
@@ -1486,7 +1499,7 @@
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later has1" onclick="location.hash='r-numbers.sheetok'"><span class="lgl">Get a spreadsheet</span><span class="lgs">Spreadsheet</span></button></header>
   <div class="col wide">
     <div class="rhd"><h1>Numbers</h1></div>
-    <div class="empty none1"><span class="big"><i data-icon="games"></i></span><h2>No numbers yet</h2><p class="lede">Once people play Moss Runner, you'll see how many played and where they found it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
+    <div class="empty none1"><span class="big"><i data-icon="bars"></i></span><h2>No numbers yet</h2><p class="lede">Once people play Moss Runner, you'll see how many played and where they found it.</p><a class="main solid" href="game.html#ruken.sharep"><i data-icon="share"></i>Share Moss Runner</a></div>
     <div class="range has1" role="tablist"><button class="on">7 days</button><button>28 days</button><button>12 months</button><button>Since it came out</button></div>
     <div class="stats six has1">
       <div class="stat"><small>People played</small><b>1,240</b><span>+18% on last week</span></div>
@@ -1532,7 +1545,7 @@
   <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
     <div class="rhd"><h1>Reviews</h1><p class="lede has1">4.6 from 128 reviews · 94% would tell a friend. You can answer a review, but not change or remove it.</p></div>
-    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No reviews yet</h2><p class="lede">Players can review Moss Runner once they've played it. Each new review shows up here, and you can answer it.</p><button class="main solid"><i data-icon="share"></i>Share Moss Runner</button></div>
+    <div class="empty none1"><span class="big"><i data-icon="star"></i></span><h2>No reviews yet</h2><p class="lede">Players can review Moss Runner once they've played it. Each new review shows up here, and you can answer it.</p><a class="main solid" href="game.html#ruken.sharep"><i data-icon="share"></i>Share Moss Runner</a></div>
     <div class="card has1">
       <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span><span class="newm">New</span></div><small class="quiet">Version 1.4 · 2 hours ago</small><p>Too hard for me on level 3. Maybe an easier way?</p>
         <div class="reply" data-on="anssent"><b>You answered · just now</b>Thanks Sam! Version 1.5 adds an easy mode. It's coming soon.</div>
@@ -1551,9 +1564,9 @@
 <section class="scr" id="s-r-talks">
   <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head has1"><div class="rhd"><h1>Talks</h1><p class="lede">You can pin a talk to the top, or close it so nobody adds more. To take something down, report it. Ruken's team checks every report.</p></div><a class="main solid" href="game.html#thread"><i data-icon="plus"></i>Start a talk</a></div>
+    <div class="head has1"><div class="rhd"><h1>Talks</h1><p class="lede">You can pin a talk to the top, or close it so nobody adds more. To take something down, report it. Ruken's team checks every report.</p></div><a class="main solid" href="game.html#talks.newtalk"><i data-icon="plus"></i>Start a talk</a></div>
     <div class="rhd none1"><h1>Talks</h1></div>
-    <div class="empty none1"><span class="big"><i data-icon="reply"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><a class="main solid" href="game.html#thread"><i data-icon="plus"></i>Start a talk</a></div>
+    <div class="empty none1"><span class="big"><i data-icon="chat"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><a class="main solid" href="game.html#talks.newtalk"><i data-icon="plus"></i>Start a talk</a></div>
     <div class="card has1">
       <div class="rev flag"><span class="tag">Reported by 3 players · Ruken is looking</span><small class="quiet">A reply in "Is the last boss fair?"</small><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button data-off="reported" onclick="location.hash='r-talks.report'"><i data-icon="flag"></i>Report it too</button><span class="tag rpd" data-on="reported">You reported this too</span></div></div>
       <div class="rev" data-off="pinmoved"><span class="pinned">Pinned</span><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><span class="pinned cl" data-on="closed">Closed</span><div class="acts"><button>Unpin</button><button data-off="closed" data-cl="pad:ring" onclick="location.hash='r-talks.closeq'"><i data-icon="lock"></i>Close it</button><button data-on="closed" onclick="location.hash='r-talks'">Open it again</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
@@ -1659,24 +1672,24 @@
 
 <!-- The studio's team (owner card 16:53 UTC 12-05: roles) -->
 <section class="scr" id="s-team">
-  <div class="toast" role="status"><i data-icon="check"></i>Invite sent to Jo</div>
-  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="toast" role="status" data-on="sent rolesaved removed tookback"><i data-icon="check"></i><span data-on="sent">Invite sent to Jo. <button class="link" onclick="location.hash='team.tookback'">Undo</button></span><span data-on="rolesaved">Leo can now see numbers only</span><span data-on="removed">Leo is off the team. <button class="link" onclick="location.hash='team'">Undo</button></span><span data-on="tookback">Invite to Jo taken back</span></div>
+  <header class="top"><button class="round" aria-label="Back to Pixel Fern" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="head"><h1>Pixel Fern's team</h1><button class="main solid"><i data-icon="plus"></i>Invite someone</button></div>
+    <div class="head"><h1>Pixel Fern's team</h1><button class="main solid" data-cl="pad:ring" onclick="location.hash='team.invitep'"><i data-icon="plus"></i>Invite someone</button></div>
     <div class="card">
-      <div class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia (you)</b><small>Owner · shown on Pixel Fern's page</small></span><span class="minisw" aria-label="Show me on the page"></span></div>
-      <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>Can edit</small></span><i data-icon="next"></i></button>
-      <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Can see numbers</small></span><i data-icon="next"></i></button>
-      <div class="mem waitmem"><span class="avatar" style="background:var(--felt)"></span><span><b>Jo</b><small>Can edit · waiting for a yes</small></span><button class="link">Take back</button></div>
+      <div class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia (you)</b><small>Owner · <span data-off="hideme">shown on Pixel Fern's page</span><span data-on="hideme">hidden from Pixel Fern's page</span></small></span><button class="swl" onclick="location.hash='team.hideme'"><span>Show me on the page</span><span class="minisw" data-cl="hideme:swoff" aria-hidden="true"></span></button></div>
+      <button class="mem" data-off="removed" onclick="location.hash='team.rolep'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small><span data-off="rolesaved">Can edit</span><span data-on="rolesaved">Can see numbers</span> · shown on the page</small></span><i data-icon="next"></i></button>
+      <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Can see numbers · hidden from the page</small></span><i data-icon="next"></i></button>
+      <div class="mem waitmem" data-on="sent"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>Can edit · waiting for a yes</small></span><button class="link" onclick="location.hash='team.tookback'">Take back</button></div>
     </div>
     <div class="card roles"><div class="ctop"><h2>Who can do what</h2></div>
       <p><b>Owner</b>Everything, including the team, prices and taking a game off Ruken.</p>
-      <p><b>Can edit</b>Game pages, clips, updates, achievements and talks. An Owner OKs each change before we check it. Not the team, prices or taking a game off.</p>
-      <p><b>Can see numbers</b>Sees Numbers and reviews. Can't change anything.</p>
+      <p><b>Can edit</b>Game pages, clips, updates, achievements and talks. An Owner says yes to each change before we check it. Not the team, prices or taking a game off.</p>
+      <p><b>Can see numbers</b>Numbers and reviews only. Can't change anything.</p>
     </div>
-    <div class="card vcard"><div class="ctop"><span class="vb big"><i data-icon="verified"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The blue tick shows players it's really you.</p><div class="cbot"><button class="link">How it works</button></div></div>
-    <p class="quiet">Who gets a share of the money is set on its own screen, so changing someone's role never changes their pay.</p>
-    <button class="offbtn">Leave Pixel Fern</button>
+    <div class="card vcard"><div class="ctop"><span class="vb vst big"><i data-icon="verified"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The studio tick shows players it's really you.</p><div class="cbot"><button class="link" onclick="location.hash='verify.biz'">How it works</button></div></div>
+    <p class="quiet">Who gets a share of the money is set on its own screen, so changing someone's role never changes their pay. <button class="link" onclick="location.hash='shares'">Money shares</button></p>
+    <button class="offbtn" onclick="location.hash='team.leavep'">Leave Pixel Fern</button>
   </div>
 </section>
 <!-- Seen by the person invited -->
@@ -1705,7 +1718,7 @@
 <section id="leavep" class="rpanel done" role="dialog" aria-labelledby="lvh">
   <div class="rtop"><h2 id="lvh">Who takes over Pixel Fern?</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-  <p>You're its only Owner, so someone has to look after its games when you leave.</p>
+  <p>You're its only Owner, so someone has to look after its games when you leave. They become Owner right away, and we tell them. Your share of the money stops at the end of this month.</p>
   <div class="choices">
     <button class="choice on"><b>Leo</b><span>Becomes Owner. Everything stays as it is.</span></button>
     <button class="choice"><b>Sam</b><span>Becomes Owner. Everything stays as it is.</span></button>
@@ -1713,7 +1726,7 @@
     <button class="choice"><b>Take the games off Ruken</b><span>Players can't find or play them any more.</span></button>
   </div>
   </div>
-  <div class="rbot"><button class="go">Make Leo Owner and leave</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='games.gone'">Make Leo Owner and leave</button></div>
 </section>
 
 <!-- An Owner's OK on a Can edit change (owner card 16:55 UTC) -->
@@ -1772,17 +1785,17 @@
 
 <!-- Studio home (audit, 17:08 UTC): the studio's own rooms beside Your games -->
 <section class="scr" id="s-studio">
-  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span><button class="round bellb" aria-label="Studio inbox, 3 new" onclick="location.hash='inbox'"><i data-icon="bell"></i><span class="dot">3</span></button></header>
   <div class="col">
-    <div class="rhd"><h1>Pixel Fern <span class="vb"><i data-icon="verified"></i></span></h1><p class="lede">Your studio · 3 people · 3 games</p></div>
+    <div class="rhd"><h1><span data-off="solo">Pixel Fern <span class="vb vst"><i data-icon="verified"></i></span></span><span data-on="solo">Cloud Hop Games</span></h1><p class="lede"><span data-off="solo">Your studio · 3 people · 3 games</span><span data-on="solo">Your studio · just you · 1 game</span></p></div>
     <div class="rooms">
-      <button class="room"><span class="ri"><i data-icon="you"></i></span><span><b>Team</b><small>Mia, Leo, Sam · 1 invite waiting</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small>Verified maker since 2 December</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="bag"></i></span><span><b>Money</b><small>$214.60 on 1 January</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="link"></i></span><span><b>AI helpers and keys</b><small>2 keys · GitHub sends on push</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="bell"></i></span><span><b>What we tell you about</b><small>Reviews, reports, sales</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="info"></i></span><span><b>History</b><small>Every change, by who</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="reply"></i></span><span><b>Help from Ruken</b><small>Ask us, or ask us to look again</small></span><i data-icon="next"></i></button>
+      <button class="room" data-cl="pad:ring" onclick="location.hash='team'"><span class="ri"><i data-icon="you"></i></span><span><b>Team</b><small><span data-off="solo">Mia, Leo, Sam · 1 invite waiting</span><span data-on="solo">Just you · invite someone</span></small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='help'"><span class="ri"><i data-icon="help"></i></span><span><b>Help from Ruken</b><small>Ask us, or ask us to look again</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='verify'"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small><span data-off="solo">Verified studio since 2 December</span><span data-on="solo">Not yet · see how to get it</span></small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='money'"><span class="ri"><i data-icon="coin"></i></span><span><b>Money</b><small><span data-off="solo">$214.60 on 1 January</span><span data-on="solo">Nothing yet</span></small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='agent'"><span class="ri"><i data-icon="code"></i></span><span><b>AI helpers and keys</b><small>2 keys · new versions come from GitHub</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='notify'"><span class="ri"><i data-icon="bell"></i></span><span><b>What we tell you about</b><small>Reviews, reports, sales</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Every change, by who</small></span><i data-icon="next"></i></button>
     </div>
   </div>
 </section>
@@ -2249,30 +2262,44 @@
   <div class="rmid"><p>Ava goes back to the version everyone has. They won't be told.</p></div>
   <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='testers'">Keep Ava</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='testers.stopped'">Stop</button></div>
 </section>
+<section id="ownerq" class="rpanel done" role="dialog" aria-labelledby="owh">
+  <div class="rtop"><h2 id="owh">Make Leo an Owner?</h2><button class="x" aria-label="Close" onclick="location.hash='team.rolep.rown'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Leo can then change prices and the team, and take games off Ruken. You can change it back any time.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='team.rolep'">Keep Leo as Can edit</button><button class="alt2" onclick="location.hash='team'">Make Leo an Owner</button></div>
+</section>
+<section id="removeq" class="rpanel done" role="dialog" aria-labelledby="rmh">
+  <div class="rtop"><h2 id="rmh">Remove Leo from the team?</h2><button class="x" aria-label="Close" onclick="location.hash='team.rolep'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Leo can't change Pixel Fern's games any more. What Leo made stays. Leo's share of the money stops at the end of this month.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='team.rolep'">Keep Leo</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='team.removed'">Remove Leo</button></div>
+</section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
   <div class="rtop"><h2 id="ivh">Invite to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-  <div class="box" style="min-height:60px;font-size:1.2rem">jo<span class="caret"></span></div>
-  <button class="mem pick"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>ruken.io/jomakes</small></span><i data-icon="check"></i></button>
-  <div class="choices">
-    <button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
-    <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
-    <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
+  <small class="quiet">Their name, or their ruken.io link</small>
+  <div class="box tbox" style="min-height:60px;font-size:1.2rem" data-cl="blank:rest"><span data-off="blank nofind dupe">jo</span><span data-on="nofind">jojo the great</span><span data-on="dupe">leo</span><span class="caret"></span></div>
+  <button class="mem pick" data-off="blank nofind dupe"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>ruken.io/jomakes</small></span><i data-icon="check"></i></button>
+  <p class="quiet" data-on="nofind">Nobody on Ruken has that name. Check the spelling, or ask them for their ruken.io link.</p>
+  <p class="quiet" data-on="dupe">Leo is already on Pixel Fern's team.</p>
+  <div class="choices roles3">
+    <button class="choice" data-cl="!inos.!iown:on" onclick="location.hash='team.invitep'"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
+    <button class="choice" data-cl="inos:on" onclick="location.hash='team.invitep.inos'"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
+    <button class="choice" data-cl="iown:on" onclick="location.hash='team.invitep.iown'"><b>Owner</b><span>Everything, including the team and prices.</span></button>
   </div>
+  <p class="bad1" data-on="ifail">It didn't send. Check your Wi-Fi or data, then try again.</p>
   </div>
-  <div class="rbot"><button class="go">Send invite</button></div>
+  <div class="rbot"><button class="go" data-cl="blank:dim; nofind:dim; dupe:dim" onclick="location.hash='team.sent'"><span data-off="ifail">Send invite</span><span data-on="ifail">Try again</span></button></div>
 </section>
 <section id="rolep" class="rpanel done" role="dialog" aria-labelledby="rlh">
-  <div class="rtop"><h2 id="rlh">Leo</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="rlh">Leo's role</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-  <div class="choices">
-    <button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
-    <button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
-    <button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button>
+  <div class="choices roles3">
+    <button class="choice" data-cl="!rnos.!rown:on" onclick="location.hash='team.rolep'"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
+    <button class="choice" data-cl="rnos:on" onclick="location.hash='team.rolep.rnos'"><b>Can see numbers</b><span>Numbers and reviews only.</span></button>
+    <button class="choice" data-cl="rown:on" onclick="location.hash='team.rolep.rown'"><b>Owner</b><span>Everything, including the team and prices.</span></button>
   </div>
   </div>
-  <div class="rbot"><button class="go">Save</button><button class="alt2" style="color:#ffb4ae">Remove Leo from the team</button></div>
+  <div class="rbot"><button class="go" data-cl="!rnos.!rown:dim" onclick="location.hash=document.body.classList.contains('rown')?'team.ownerq':'team.rolesaved'">Save</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='team.removeq'">Remove Leo from the team</button></div>
 </section>
 <div class="dim2"></div>
 <section id="throwq" class="rpanel done" role="dialog" aria-labelledby="thh">
