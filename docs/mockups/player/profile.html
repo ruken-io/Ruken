@@ -1780,6 +1780,17 @@ body.tfail .tfailb { justify-items: stretch !important; text-align: left !import
 #waysp .app .dk { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .3) !important; }
 @media (max-width: 600px) and (orientation: portrait) { #waysp .app { font-size: .8rem !important; } #waysp .app > span:first-child { width: 54px !important; height: 54px !important; font-size: 1.25rem !important; } }
 @media (max-height: 500px) and (orientation: landscape) { #waysp .apps { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; } #waysp .app > span:first-child { width: 48px !important; height: 48px !important; } #waysp .app { font-size: .8rem !important; } }
+/* own colours: one main look (white words) and one second look (tan fill) on page and card; team's first private row has no line */
+body.custom .solid, body.custom .acts .follow:not(.on) { color: #fff !important; } body.custom .solid .icon { color: #fff; }
+body.custom .rpanel .alt2 { background: #ebd3a2 !important; color: #34454c !important; } body.custom .rpanel .alt2 .icon { color: #34454c !important; filter: none !important; }
+body.team .rows .rw.rtm { border-top: 0 !important; }
+.who h1 { min-height: 1.25em; }
+/* page loading shapes sit where the page lands (12-11 rerun) */
+body.pload .skel { margin-top: -8px; }
+@media (max-width: 600px) and (orientation: portrait) { body.pload .skel { row-gap: 8px; } .skel .k2 { margin-top: -44px !important; } }
+@media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .skel .k2 { margin-top: -84px !important; } .skel .k3 { margin-top: -2px; } }
+@media (max-height: 500px) and (orientation: landscape) { .skel .k3 { margin-top: -4px; } }
+@media (min-width: 1100px) { .skel .k2 { margin-top: -88px !important; } .skel :is(.k2, .k3, .k4) { margin-left: 28px; } .skel .k5 { margin-top: 14px; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -2300,7 +2311,7 @@ body.tfail .tfailb { justify-items: stretch !important; text-align: left !import
 </section>
 <section id="askp" class="rpanel" role="dialog" aria-labelledby="askph">
   <header class="rtop"><h2 id="askph">Sign in first</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><p class="lede">Ruken keeps what you pick: your wishlist, reviews, talks, the people you follow and what you buy.</p></div>
+  <div class="rmid"><p class="lede">Ruken keeps what you pick: your wishlist, reviews, talks, the makers you follow and what you buy.</p></div>
   <footer class="rbot"><button class="go pf" onclick="location.href='sheets.html#signin'">Sign in</button><button class="alt2" onclick="location.href='sheets.html#signup'">Make an account</button></footer>
 </section>
   <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
