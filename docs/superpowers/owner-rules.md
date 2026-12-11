@@ -297,3 +297,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 19:29 UTC: the paid membership will be $9.99 a month (once it's priced; it stays $0 until then).
 - 2026-12-11 19:33 UTC: 50% of each membership goes into the makers' pool; Ruken keeps 30% of each extras sale (makers keep 70%).
 - 2026-12-11 20:16 UTC: the verified tick's photo ID goes through Didit; nobody at Ruken sees the ID ("Show your photo ID" card: "Start with Didit").
+- 2026-12-11 20:31 UTC: "Studio is good, let's proceed": Studio (mockup step 2) is signed off; next is step 3, ruken.io plus the People and Store leftovers, drawn first and shown before the 3 passes.
