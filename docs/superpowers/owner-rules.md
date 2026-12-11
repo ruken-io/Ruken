@@ -297,3 +297,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 19:29 UTC: the paid membership will be $9.99 a month (once it's priced; it stays $0 until then).
 - 2026-12-11 19:33 UTC: 50% of each membership goes into the makers' pool; Ruken keeps 30% of each extras sale (makers keep 70%).
 - 2026-12-11 20:16 UTC: the verified tick's photo ID goes through Didit; nobody at Ruken sees the ID ("Show your photo ID" card: "Start with Didit").
+- 2026-12-11 20:43 UTC (card): Ruken's acceptance rate shows on ruken.io only once there are real numbers; until then the landing says every game is played by us before it goes out (drawn: `site.html#home`, `#home.rateon`).
+- 2026-12-11 20:43 UTC (card): sign-up and Join get one small line under the main button, "By joining you agree to the Terms and Privacy", linking to the new pages.
