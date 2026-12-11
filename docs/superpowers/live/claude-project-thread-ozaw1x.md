@@ -1,4 +1,0 @@
-- Current task: fix the Studio visual findings (36 reports in /mnt/project-files/reviews/studio-visual/), reshoot galleries
-- Last commit: 01d9a23 (17:25 UTC)
-- Next step: commit the fixes, reshoot all Studio states, upload to R2, open the PR
-- Open decisions: none
