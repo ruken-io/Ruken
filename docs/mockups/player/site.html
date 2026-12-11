@@ -19,7 +19,7 @@
   .scr { display: none; }
   body.home #s-home, body.terms #s-terms, body.privacy #s-privacy, body.cookiep #s-cookiep, body.help #s-help, body.ans #s-ans,
   body.chat #s-chat, body.apps #s-apps, body.listing #s-listing, body.texts #s-texts, body.push #s-push, body.openapp #s-openapp,
-  body.offapp #s-offapp, body.storebuy #s-storebuy { display: block; }
+  body.offapp #s-offapp, body.storebuy #s-storebuy, body.htopic #s-topic { display: block; }
   .xh { display: none !important; }
   a { color: inherit; text-decoration: none; }
 
@@ -410,6 +410,13 @@
   @media (max-width: 900px) { .lpair, .lclose { grid-template-columns: 1fr; } .lshow, #pay, .lprice { grid-template-columns: 1fr; } .lshow.flip { grid-template-columns: 1fr; } .lshow.flip > div:first-child { order: 0; } .ldev { justify-self: center; } .lfoot { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lfoot .wm, .lfoot .lnc { grid-column: span 3; } .lfoot .lnc { justify-self: start; } }
   @media (max-width: 600px) { #s-home .top .ways { display: none; } .lwall { grid-template-columns: repeat(3, 1fr); } .lwall .lc:nth-child(n+4) { display: none; } .lwords { padding: 90px 0 40px; } .lwords h1 { font-size: 2.6rem; } .lwords .say p { font-size: 1.05rem; } .lwords .lbtn, .lwords .main { width: 100%; } .lcard { padding: 22px; } .lsteps { grid-template-columns: 1fr; } .lcl { aspect-ratio: 4 / 3; } .lcl .main { width: 100%; } .lfoot { grid-template-columns: 1fr 1fr; } .lfoot .wm, .lfoot .lnc { grid-column: span 2; } .lfoot nav:last-of-type { grid-column: span 2; } }
   @media (max-height: 500px) { .lhero { min-height: 390px; } .lwords { padding: 72px 0 24px; gap: 10px; } .lwords h1 { font-size: 2.4rem; } .lwords .say p { font-size: 1rem; padding: 6px 12px; } .lwords .news { display: none; } }
+  /* Help articles (owner 2026-12-11 21:36 UTC): each answer is its own page, with its topic above the title and more from the topic under it. */
+  .akick { min-height: 36px; font-size: .98rem; }
+  #s-ans .arel { margin-top: 8px; }
+  #s-ans .card.ask { margin-top: 4px; }
+  /* Reviewer notes 21:38: the cookie switch keeps its size; Get the apps stacks until there's room for words and buttons side by side. */
+  .ckrow .sw { align-self: center; justify-self: end; height: 34px !important; min-height: 0; display: block; }
+  @media (max-width: 1100px) { .getapps { grid-template-columns: 1fr; } }
 </style>
 
 </head>
@@ -651,23 +658,23 @@
     <div class="hsearch typed fnd"><i data-icon="search"></i>money back<span class="caret"></span></div>
     <div class="hsearch typed nof"><i data-icon="search"></i>frog hat colour<span class="caret"></span></div>
     <div class="topics start">
-      <button class="topic"><span class="ri"><i data-icon="phone"></i></span><b>Signing in</b></button>
-      <button class="topic"><span class="ri"><i data-icon="play"></i></span><b>Playing games</b></button>
-      <button class="topic"><span class="ri"><i data-icon="bag"></i></span><b>Buying and membership</b></button>
-      <button class="topic"><span class="ri"><i data-icon="code"></i></span><b>Making games</b></button>
+      <button class="topic" onclick="location.hash='htopic.tsign'"><span class="ri"><i data-icon="phone"></i></span><b>Signing in</b></button>
+      <button class="topic" onclick="location.hash='htopic.tplay'"><span class="ri"><i data-icon="play"></i></span><b>Playing games</b></button>
+      <button class="topic" onclick="location.hash='htopic.tbuy'"><span class="ri"><i data-icon="bag"></i></span><b>Buying and membership</b></button>
+      <button class="topic" onclick="location.hash='htopic.tmake'"><span class="ri"><i data-icon="code"></i></span><b>Making games</b></button>
     </div>
     <h2 class="start">People often ask</h2>
     <div class="rows start">
-      <button class="rw" onclick="location.hash='ans'">How do I cancel my membership?<i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='ans'">I didn't get my code<i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='ans'">A game won't start<i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='ans'">Where are the extras I bought?<i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='ans'">How do I use a gamepad?<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans.acancel'">How do I cancel my membership?<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans.acode'">I didn't get my code<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans.astart'">A game won't start<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans.aextras'">Where are the extras I bought?<i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans.apad'">How do I use a gamepad?<i data-icon="next"></i></button>
     </div>
     <div class="rows fnd">
-      <button class="rw pf" onclick="location.hash='ans'"><span>Getting your <mark>money back</mark> for a membership<small>Only membership can be refunded.</small></span><i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='ans'"><span>Can I get my <mark>money back</mark> for an extra?<small>Extras can't be refunded.</small></span><i data-icon="next"></i></button>
-      <button class="rw" onclick="location.hash='ans'"><span>How do I cancel my membership?<small>In Settings, under Membership.</small></span><i data-icon="next"></i></button>
+      <button class="rw pf" onclick="location.hash='ans.arefund'"><span>Getting your <mark>money back</mark> for a membership<small>Only membership can be refunded.</small></span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans.anoref'"><span>Can I get my <mark>money back</mark> for an extra?<small>Extras can't be refunded.</small></span><i data-icon="next"></i></button>
+      <button class="rw" onclick="location.hash='ans.acancel'"><span>How do I cancel my membership?<small>In Settings, under Membership.</small></span><i data-icon="next"></i></button>
     </div>
     <div class="card nof"><h2>Nothing found for that</h2><p class="quiet">Try other words, or ask Ruken.</p></div>
     <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
@@ -678,18 +685,32 @@
 <section class="scr" id="s-ans">
   <header class="top"><button class="round" aria-label="Back to Help" onclick="location.hash='help'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
   <div class="col">
-    <h1>How do I cancel my membership?</h1>
-    <ol class="steps">
+    <a class="link akick" id="akick" href="#htopic.tbuy">Buying and membership</a>
+    <h1 id="ah">How do I cancel my membership?</h1>
+    <ol class="steps" id="asteps">
       <li>Open your page and tap the gear for Settings.</li>
       <li>Tap Membership, then Cancel membership.</li>
       <li>You stay a member until the end of the month you paid for.</li>
     </ol>
-    <p class="quiet">Changed your mind? Join again from the same place. Everything you bought is still yours.</p>
-    <a class="link" href="profile.html#player.mine.settings.smem">Open Membership<i data-icon="next"></i></a>
+    <p class="quiet" id="anote">Changed your mind? Join again from the same place. Everything you bought is still yours.</p>
+    <a class="link" id="alink" href="profile.html#player.mine.smem">Open Membership<i data-icon="next"></i></a>
     <div class="card"><div class="did"><b>Did this help?</b><button class="plain pf" onclick="location.hash='ans.helpyes'">Yes</button><button class="plain" onclick="location.hash='ans.helpno'">No</button></div>
       <div class="hy"><div class="did" style="display:flex"><b>Did this help?</b><button class="plain picked">Yes</button><button class="plain">No</button></div><p class="quiet">Thanks for telling us.</p></div>
       <div class="hn"><div class="did" style="display:flex"><b>Did this help?</b><button class="plain">Yes</button><button class="plain picked">No</button></div><p class="quiet">Sorry. Ask Ruken and we'll sort it out.</p><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
     </div>
+    <h2 class="arel">More about this</h2>
+    <div class="rows" id="arel"></div>
+    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
+  </div>
+</section>
+
+<!-- One help topic: its articles. -->
+<section class="scr" id="s-topic">
+  <header class="top"><button class="round" aria-label="Back to Help" onclick="location.hash='help'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="col">
+    <h1 id="th">Buying and membership</h1>
+    <div class="rows" id="trows"></div>
+    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
   </div>
 </section>
 
@@ -857,12 +878,43 @@
 </main>
 <script>
 // Each hash part becomes a body class. The landing scrolls to its part when the hash names one (#members #feedhow #makers #getapps).
+
+/* Help articles: one page drawn, filled per article (#ans.<article>). Members' articles, then makers' (Studio's Help from Ruken). */
+const TOPICS = { tsign: 'Signing in', tplay: 'Playing games', tbuy: 'Buying and membership', tmake: 'Making games' };
+const ARTS = {
+  acancel: { t: 'tbuy', h: 'How do I cancel my membership?', s: ['Open your page and tap the gear for Settings.', 'Tap Membership, then Cancel membership.', 'You stay a member until the end of the month you paid for.'], n: 'Changed your mind? Join again from the same place. Everything you bought is still yours.', l: ['Open Membership', 'profile.html#player.mine.smem'] },
+  arefund: { t: 'tbuy', h: 'Getting your money back for a membership', s: ['Open your page and tap the gear for Settings.', 'Tap Membership, then Ask for your money back.', 'This month\'s money goes back the way you paid, and your membership ends.'], n: 'Only membership can be refunded. Extras and season passes can\'t. Joined in the App Store or Google Play? Ask them for it instead.', l: ['Open Membership', 'profile.html#player.mine.smem.mpaid.refundq'] },
+  anoref: { t: 'tbuy', h: 'Can I get my money back for an extra?', s: ['No. Extras and season passes can\'t be refunded. The store says so before you buy.', 'If an extra doesn\'t work, open the game, tap the R tab and Report a problem.'], n: 'We look at every report.', l: ['How to report a problem', '#ans.astart'] },
+  aextras: { t: 'tbuy', h: 'Where are the extras I bought?', s: ['Open the game\'s page and tap Store. What you own says Yours.', 'On a new phone or computer, sign in with the same phone number.', 'In the phone apps, open Settings, Membership, then Restore purchases.'], n: 'What you buy is yours on every phone, tablet and computer you sign in on.', l: ['Open Restore purchases', 'profile.html#player.mine.smem.restored'] },
+  acode: { t: 'tsign', h: 'I didn\'t get my code', s: ['Check the phone number is right.', 'Tap Send it again.', 'Still nothing? Ask Ruken.'], n: 'Ruken never asks for your code. Don\'t share it with anyone.', l: ['Sign in', 'sheets.html#signin'] },
+  astart: { t: 'tplay', h: 'A game won\'t start', s: ['Check your Wi\u2011Fi or data.', 'Tap the R tab, then Start over.', 'Still stuck? Tap Report a problem on the same card.'], n: 'The maker sees what you send, so they can fix it.', l: ['Open a game', 'play.html#open'] },
+  apad: { t: 'tplay', h: 'How do I use a gamepad?', s: ['Connect it to your phone, tablet or computer.', 'Press any button. A ring shows what you\'ll pick.', 'Press the small gamepad ? button to see what each button does.'], n: 'Every game on Ruken works with a gamepad.', l: ['See the buttons', '#help.pad.padhelp'] },
+  mblack: { t: 'tmake', h: 'My game shows a black screen', s: ['Open Studio, then your game, then Preview, and tap Try it.', 'Check index.html sits at the top of your folder, not inside another folder.', 'Check the Ruken kit is loaded before your game starts.'], n: 'Still black? Ask Ruken and send the folder name.', l: ['Open Studio', 'studio.html#home'] },
+  mpaid: { t: 'tmake', h: 'When do I get paid?', s: ['Once a month, for the month before.', 'Add where your money goes in Studio, Money.', 'Your statement shows each game, line by line.'], n: 'How makers are paid is written down for anyone to read.', l: ['Open Money', 'studio.html#money'] },
+  msent: { t: 'tmake', h: 'Why was my game sent back?', s: ['Open your Studio inbox. The note says what to fix.', 'Fix it, then send it again from Check and send.', 'Not sure what it means? Ask Ruken.'], n: 'Every game is played by a person. Most games that are sent back get in after a fix.', l: ['Open your Studio inbox', 'studio.html#inbox'] },
+};
+const artRow = (k) => `<button class="rw" onclick="location.hash='ans.${k}'">${ARTS[k].h}<i data-icon="next"></i></button>`;
+function fillHelp(c) {
+  const k = Object.keys(ARTS).find((x) => c.contains(x)) || 'acancel', a = ARTS[k];
+  document.getElementById('akick').textContent = TOPICS[a.t]; document.getElementById('akick').href = '#htopic.' + a.t;
+  document.getElementById('ah').textContent = a.h;
+  document.getElementById('asteps').innerHTML = a.s.map((x) => `<li>${x}</li>`).join('');
+  document.getElementById('anote').textContent = a.n;
+  const l = document.getElementById('alink'); l.firstChild.textContent = a.l[0]; l.href = a.l[1];
+  const rel = Object.keys(ARTS).filter((x) => x !== k && ARTS[x].t === a.t).slice(0, 3);
+  document.getElementById('arel').innerHTML = rel.map(artRow).join(''); document.querySelector('#s-ans .arel').style.display = rel.length ? '' : 'none';
+  const t = Object.keys(TOPICS).find((x) => c.contains(x)) || 'tbuy';
+  document.getElementById('th').textContent = TOPICS[t];
+  document.getElementById('trows').innerHTML = Object.keys(ARTS).filter((x) => ARTS[x].t === t).map(artRow).join('');
+  if (typeof icon === 'function') document.querySelectorAll('#s-ans [data-icon], #s-topic [data-icon]').forEach((el) => { el.outerHTML = icon(el.dataset.icon, el.className); });
+}
 const PARTS = ['members', 'feedhow', 'makers', 'getapps', 'rate', 'price', 'pay'];
 const v = () => {
   let h = (location.hash || '#home').slice(1);
   const part = PARTS.find((p) => h === p || h.startsWith(p + '.'));
   if (part) h = 'home.' + h;
   const b = document.body; b.className = h.split('.').join(' '); const c = b.classList;
+  fillHelp(c);
   if (c.contains('pad') && c.contains('chat') && !c.contains('chatsign')) c.add('keys');
   requestAnimationFrame(() => b.style.setProperty('--kb', (c.contains('keys') ? document.querySelector('#s-chat .padkeys').offsetHeight : 0) + 'px'));
   const box = document.querySelector('.writer .box');

@@ -241,11 +241,11 @@ Mockup order from here (owner, 2026-12-06 21:25 UTC, "move that up": the Creator
 | 6 | Maker page and its editor | Drawn (`profile.html`, the one page for members, makers and studios, which replaced `maker.html` on 2026-12-06 18:30 UTC: three top layouts, Edit page, colours, banner, song, Open to work, numbers, followers, Share with QR; a new maker's steps are in `studio.html#q-maker`) |
 | 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`); brought to today's card, toast, picked-row and gamepad rules on 2026-12-11; its three passes wait for the owner (2026-12-11 05:39 UTC) |
 | 8 | Social (follow, friends, sends, block, report) | Part (share, friends list, follower lists, report panels); block, mute, restrict and what friends are playing still to draw |
-| 9 | Store: membership, DLC and season passes | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
+| 9 | Store: membership, DLC and season passes | Drawn (`join.html`, with joining in the apps; the game page store in `game.html#store`; Extras while playing and the achievement pop-up in `play.html`; cancel, join again and the membership refund in the profile's Settings) |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
 | 11 | Staff (review, reports, admin) | Needs |
-| 12 | Texts, help and Ruken's own pages | Needs |
-| 13 | Apps (phone and computer) | Needs |
+| 12 | Texts, help and Ruken's own pages | Drawn (`site.html`: landing, Terms, Privacy, Cookies, Help with its articles and topics, the texts Ruken sends; the help chat in the inbox) |
+| 13 | Apps (phone and computer) | Drawn (`site.html`: Get the apps, store pages, push, open in the app, offline, buying through a store; joining through a store in `join.html`) |
 | 14 | Creators: fan clips, live streams, creator pay, the playing-now pulse (owner, 2026-12-06 20:50 to 21:09 UTC) | Part (2026-12-11, mockup step 2: Studio home and the Creator studio in `studio.html`; fan clips, live streams and the playing-now pulse in the feed, game page and profile). Creator pay is drawn with the money at step 7; no review passes yet (owner, 2026-12-11 05:39 UTC) |
 
 ## 3a. Screens the drawn pages open that aren't drawn yet
@@ -254,9 +254,6 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 
 | Page | Button or link | Opens (not drawn) | Topic | Slice |
 |---|---|---|---|---|
-| Play | (no button yet) | Extras while playing, and the buy card a game opens; back in the game with it unlocked | 9 | 9 |
-| Play | (no button yet) | The achievement pop-up when a game reports one | 2 | 9 |
-| Studio, Help from Ruken | Read (each quick answer) | Help articles | 12 | 11 |
 | Studio, Files and Ruken kit | Custom web (Three.js, PixiJS), Godot, Unity, Unreal, GameMaker, Bevy; Guide; 2-minute guide; How your game tells Ruken | The engine guides and the kit guide | 7 | 4 |
 | Studio, Check and send | Why we check games; How it works | Why and how Ruken checks a game | 7 | 4 |
 | Studio, Agreement | Read the whole deal | The maker agreement in full | 7 | 4 |
@@ -315,8 +312,8 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Loading screens: Ruken opening, a game getting ready (V2 00:34) | 3 | Drawn: loading `#app` `#game` `#game.fail` |
 | Start over, Report a problem (game page and play shell 4.2) | 3 | Drawn: play |
 | Play time measured, play pass (game page and play shell 5) | 3 | No screen |
-| Extras button while playing, and a game opening Ruken's buy card (makers' sales 5.2, 5.3) | 9 | Needs |
-| Achievement pop-up when a game reports one (apps spec, Ruken hooks) | 9 | Needs |
+| Extras button while playing, and a game opening Ruken's buy card (makers' sales 5.2, 5.3) | 9 | Drawn: play `#open.hx` `#extras` `#xbuy` (`.xpaying` `.xfail`) `#xgame` `#xgot` (owner, 2026-12-11 21:36 UTC) |
+| Achievement pop-up when a game reports one (apps spec, Ruken hooks) | 9 | Drawn: play `#ach`, and `#ach.anew` with just "New" (owner, 2026-12-11 21:36 UTC) |
 | Signed-out Play asks to sign in, then goes on to the game (V2 21:55) | 3 | Part: sheets `#signin` |
 
 ### Topic 3: Game page
@@ -331,7 +328,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | More from this maker (game page 3.2) | 3 | Drawn: game |
 | Reviews: write, all reviews with bars, sorting, Helpful (apps spec; V2 00:12) | 5 | Drawn: game `#write` `#reviews` |
 | Talks and a talk's thread (V2 07:16, 07:38) | 5 | Drawn: game `#talks` `#thread` |
-| Achievements: what you can earn, which you have, how many players have each; "New" instead of a percent until about 50 players (apps spec; V2 00:36; owner 2026-12-05) | 9 | Drawn: game `#achievements`; the "New" label to draw |
+| Achievements: what you can earn, which you have, how many players have each; "New" instead of a percent until about 50 players (apps spec; V2 00:36; owner 2026-12-05) | 9 | Drawn: game `#achievements`; "New" in the pop-up, play `#ach.anew` |
 | Leaderboards from a game's stats (apps spec, Ruken hooks) | after public launch (V1 roadmap) | Needs |
 | **Store on the game page: DLC and subscriptions, each with its price and Buy** (makers' sales 5.1; owner 07:47) | 9 | Drawn: game `#store`, `#store.buy`, `#custom.bought` |
 | Playtest: Ask to playtest, Take back my ask, Play with the Playtest tag (playtesting) | 4 | Drawn: game `#tester` |
@@ -420,7 +417,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Cancel and join again (V1 slice 1) | 9 | Drawn: profile `#player.mine.smem.mpaid.cancelq` `.cancelled`, Join again |
 | DLC: a one-off extra a member buys (makers' sales) | 9 | Drawn: game `#store` |
 | Subscriptions: in V1 the owner's word meant a season pass, "like battle passes", bought once for a season and never renewing (makers' sales, "31. B"). The owner picked the season pass on the 2026-12-05 08:42 UTC card; drawn as Moss Pass, $4.99 | 9 | Drawn: game `#store` |
-| The buy card: from the game page, the Extras button while playing, or opened by the game; back in the game with it unlocked (makers' sales 5.2) | 9 | Needs |
+| The buy card: from the game page, the Extras button while playing, or opened by the game; back in the game with it unlocked (makers' sales 5.2) | 9 | Drawn: game `#store.buy`; play `#xbuy` `#xgame` `#xgot` |
 | Refunds: dropped for extras and season passes; only Ruken membership is refunded (owner, 2026-12-05 08:55 UTC; V1 makers' sales 5.8 refunded extras bought in the 14 days before a game came off) | 9 | Drawn: store and buy card say extras can't be refunded; membership refund `#player.mine.smem.mpaid.refundq` `.refunded` |
 | Restore purchases, and what you own showing on every device (apps spec) | 11 | Drawn: profile `#player.mine.smem.restored` |
 | A real membership price ($9.99 a month, owner 2026-12-11), free-play day codes, bringing a member (main design 6) | after public launch (V2 00:10: membership stays $0 until then) | Needs, when it comes |
@@ -456,7 +453,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Every notice by text, one link at most, STOP honoured (texts not email) | 11 | Drawn: site `#texts` `.lock` `.notes` `.stop` |
 | Notices a person turns on: new DLC, playtest invite, membership renews (apps spec) | 11 | Drawn: profile `#player.mine.snote`, site `#texts.notes` |
 | Wishlisters told when the game comes out (wishlist) | 12 | Drawn: site `#texts.notes` (the text) |
-| The help chat by text and on Help: Claude Haiku answers, a person takes over (help chat) | 11 | Drawn: Help `site.html#help` `#ans`; the chat is an inbox thread (owner card 2026-12-11), inbox `#ruken.gen` |
+| The help chat by text and on Help: Claude Haiku answers, a person takes over (help chat) | 11 | Drawn: Help `site.html#help` `#ans`; the chat is an inbox thread (owner card 2026-12-11), inbox `#ruken.gen`; help articles, one page each, `site.html#ans.<article>` and topics `#htopic.<topic>`, opened from Help and from the Studio's Help from Ruken (owner, 2026-12-11 21:36 UTC) |
 | About page for players and makers (landing page) | 6 | Drawn: site `#home` (V1's layout, owner 2026-12-11 21:04 UTC), `#home.rateon` |
 | Terms, Privacy, Cookies, Help ported (V2 22:04) | 6 | Drawn: site `#terms` `#privacy` `#cookiep` `#help` (V1's full text comes in at slice 6) |
 
@@ -466,7 +463,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 |---|---|---|
 | Phone apps (Capacitor) and computer apps (Tauri) from the same screens (apps spec) | 11 | Drawn: site `#apps` (download) |
 | App Store, Google Play and Ruken's own download first; Mac App Store, Microsoft Store and Linux stores after public launch (V1 roadmap) | 11, after | Drawn: site `#apps` `.android` `.iphone`, `#listing` |
-| Buying in the apps through each store, 10% higher where a store takes a cut (apps spec) | 11 | Drawn: site `#storebuy` `.storesheet` `.bought` |
+| Buying in the apps through each store, 10% higher where a store takes a cut (apps spec) | 11 | Drawn: site `#storebuy` `.storesheet` `.bought`; joining in the apps, join `#join.app` (`.gp` `.storesheet` `.appno`) `#done.app`; cancel in the store's settings, profile `#player.mine.smem.mpaid.inapp` (owner, 2026-12-11 21:36 UTC) |
 | Push notifications, links that open in the app, the offline screen (apps spec) | 11 | Drawn: site `#push` `.os` `.pushno`, `#openapp`, `#offapp` |
 | A test copy beside the live one (V2's preview per pull request), and feature switches (apps spec) | 1, 11 | No screen |
 | A/B tests (apps spec) | after public launch | No screen |

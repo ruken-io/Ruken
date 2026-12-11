@@ -571,6 +571,45 @@
   @media not ((min-width: 601px) and (min-height: 501px)) { .wr .top .x { width: 44px; height: 44px; } }
   /* a report about something not OK gets the same promise as Report this game */
   #ps .u1 { display: none; } body.unsafe #ps .u0 { display: none; } body.unsafe #ps .u1 { display: inline; }
+  /* Extras while playing and the achievement note (owner 2026-12-11 21:36 UTC). */
+  .grp .xtras { display: none; } body.hx .grp .xtras { display: flex; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.hx .grp .xtras { display: flex; } }
+  body.extras #xp, body:is(.xbuy, .xgame) #xb { display: flex; }
+  body:is(.extras, .xbuy, .xgame) .shadow { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+  body.xgame .xbk { display: none; } .xfrom { display: none; margin: 0; font: 600 .95rem/1.3 var(--font-text); color: var(--sage); } body.xgame .xfrom { display: block; }
+  .xl { display: grid; gap: 10px; }
+  .xi { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px; border-radius: 22px; background: var(--felt-raised); }
+  #xb .xi { grid-template-columns: 64px minmax(0, 1fr); }
+  .xart { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; position: relative; } .xart .clip { position: absolute; inset: 0; }
+  .xt { display: grid; gap: 2px; min-width: 0; } .xt small { font: 600 .82rem/1.2 var(--font-text); color: var(--pay-light); }
+  .xt b { font: 600 1.08rem/1.2 var(--font-text); } .xt span { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .xb { min-height: 48px; min-width: 84px; padding: 0 16px; border-radius: 16px; background: var(--pay); color: #fff; font: 600 1.02rem/1 var(--font-text); }
+  .xyours { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; font: 600 1rem/1 var(--font-text); color: var(--pay-light); } .xyours .icon { width: 20px; height: 20px; }
+  .xpay { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 18px; background: var(--felt-raised); font: 400 1rem/1.3 var(--font-text); }
+  .xpay small { display: block; color: var(--sage); font-size: .85rem; } .xpay b { font-weight: 600; }
+  .xchg { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--felt); font: 600 .98rem/1 var(--font-text); }
+  .xtot b { font-size: 1.2rem; } .xnr { margin: 0; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  #xb .mid { display: grid; gap: 10px; }
+  .x2, .x3, .xbad { display: none !important; }
+  body.xpaying #xb .x0 { display: none; } body.xpaying #xb .x2 { display: inline-flex !important; align-items: center; gap: 10px; } body.xpaying #xb .post { opacity: .8; }
+  body.xfail #xb .x0 { display: none; } body.xfail #xb .x3 { display: inline-flex !important; align-items: center; gap: 10px; } body.xfail #xb .xbad { display: block !important; }
+  .gnote { display: none; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 6; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 140px); padding: 10px 18px 10px 10px; border-radius: 24px; background: var(--felt); box-shadow: inset 0 0 0 2px var(--felt-raised); }
+  body.xgot .xgotn, body.ach .achn { display: flex; }
+  .gnote .gi { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); flex: none; } .gnote .gi .icon { width: 24px; height: 24px; }
+  .gnote .gi.star .icon { fill: var(--pay-light); }
+  .gnote .gt { display: grid; gap: 2px; } .gnote b { font: 600 1.05rem/1.2 var(--font-text); } .gnote small { font: 400 .92rem/1.3 var(--font-text); color: var(--sage); } .gnote .gk { color: var(--pay-light); font-weight: 600; font-size: .82rem; }
+  .gnote .an { display: none; } body.anew .gnote .an { display: block; } body.anew .gnote .ap { display: none; }
+  .newb { display: inline-block; padding: 1px 9px; border-radius: 9px; background: var(--pay-light); color: var(--felt); font: 700 .8rem/1.4 var(--font-text); }
+  body.xgot .tab, body.ach .tab { display: flex; left: 0; border-radius: 0 26px 26px 0; }
+  @media (max-width: 600px) and (orientation: portrait) { .gnote { top: 64px; max-width: calc(100% - 24px); } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    #xp .xl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    #xp .xi { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 12px; align-content: start; }
+    #xp .xi .xart { display: none; } #xp .xi .xb, #xp .xi .xyours { justify-self: start; min-height: 40px; }
+    #xb .xi { display: none; } #xb .mid { gap: 6px; } #xb .xpay { padding: 6px 12px; }
+    #xb .xnr { font-size: .88rem; }
+    body.pad #xp .xt span { display: none; }
+  }
 </style>
 </head>
 <body class="closed">
@@ -597,6 +636,7 @@
     </div>
     <div class="grp">
       <button class="reviews need" onclick="go('reviews')"><i data-icon="star" class="fill"></i><span class="r0">4.6 · 128 reviews</span><span class="r1">No reviews yet</span><i data-icon="next" class="tr"></i></button>
+      <button class="xtras need" onclick="go('extras')"><i data-icon="bag"></i><span>Extras</span><i data-icon="next" class="tr"></i></button>
       <button class="back need" onclick="location.href='game.html'"><i data-icon="back"></i><span>Back to game page</span></button>
     </div>
     </div>
@@ -667,6 +707,40 @@
     <button class="later" onclick="location.href='game.html'">Back to game page</button>
     <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
   </section>
+  <!-- Extras while playing (owner 2026-12-11 21:36 UTC): a game with extras shows Extras on the Play card (#open.hx). It opens the
+       game's store over the paused game (#extras); Buy opens the buy card (#xbuy, .xpaying, .xfail); the game itself can open the
+       same card (#xgame); after paying you're back in the game with it unlocked (#xgot). Extras can't be refunded. -->
+  <section class="wr" id="xp" aria-labelledby="xph">
+    <header class="top"><button class="bk" aria-label="Back" onclick="go('open.hx')"><i data-icon="back"></i></button><h2 id="xph">Extras</h2></header>
+    <div class="mid">
+      <div class="xl">
+        <div class="xi"><span class="xart"><span class="clip" data-scene="moss"></span></span><span class="xt"><small>Season pass</small><b>Moss Pass</b><span>4 new levels and the gold frog hat. Pay once.</span></span><button class="xb">$4.99</button></div>
+        <div class="xi"><span class="xart"><span class="clip" data-scene="mossWide"></span></span><span class="xt"><small>Extra</small><b>Frog Island</b><span>8 new levels</span></span><button class="xb pf" onclick="go('xbuy')">$2.99</button></div>
+        <div class="xi"><span class="xart"><span class="clip" data-scene="tavern"></span></span><span class="xt"><small>Extra</small><b>Night colours</b><span>The whole game at night</span></span><span class="xyours"><i data-icon="check"></i>Yours</span></div>
+      </div>
+    </div>
+    <footer class="bot"><button class="post solid" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
+    <div class="links"><button class="later" onclick="location.href='game.html#store'">The whole store</button></div>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+  </section>
+  <section class="wr small" id="xb" role="dialog" aria-labelledby="xbh">
+    <header class="top"><button class="bk xbk" aria-label="Back" onclick="go('extras')"><i data-icon="back"></i></button><h2 id="xbh">Buy Frog Island</h2></header>
+    <div class="mid">
+      <p class="xfrom">Moss Runner opened this.</p>
+      <div class="xi"><span class="xart"><span class="clip" data-scene="mossWide"></span></span><span class="xt"><b>Frog Island</b><span>8 new levels for Moss Runner</span></span></div>
+      <div class="xpay"><span><small>Pay with</small><b>Card ending 4242</b></span><button class="xchg" onclick="location.href='game.html#store.buy.change'">Change</button></div>
+      <div class="xpay xtot"><span>Total</span><b>$2.99</b></div>
+      <p class="xnr">This can't be refunded.</p>
+    </div>
+    <footer class="bot"><p class="bad xbad">Your card didn't go through, so nothing was taken. Try again, or use another card.</p>
+    <button class="post solid pf" onclick="go('xgot')"><span class="x0">Pay $2.99</span><span class="x2"><span class="spin"></span>Paying</span><span class="x3"><i data-icon="restart"></i>Try again</span></button>
+    <div class="links"><button class="later" onclick="go('closed')">Keep playing</button></div>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+  </section>
+  <!-- After paying, and when a game reports an achievement: a small note at the top edge, never over the game's middle. New games
+       show just "New" until about 50 people have played (owner 2026-12-05); then the share of players who have it. #ach, #ach.anew. -->
+  <div class="gnote xgotn" role="status"><span class="gi"><i data-icon="check"></i></span><span class="gt"><b>Frog Island is yours</b><small>Look for the island on the level map.</small></span></div>
+  <div class="gnote achn" role="status"><span class="gi star"><i data-icon="star"></i></span><span class="gt"><small class="gk">Achievement</small><b>Coin keeper</b><small class="ap">12% of players have it</small><small class="an"><span class="newb">New</span></small></span></div>
   <div class="osk" aria-hidden="true"><span>The phone's own keyboard</span></div>
   <div class="padkeys" aria-label="Keyboard for a gamepad">
     <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>

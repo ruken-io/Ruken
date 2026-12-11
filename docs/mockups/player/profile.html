@@ -2358,6 +2358,9 @@ body.wview .screen { height: 100vh; overflow: hidden; }
   body.muteon .t-mute, body.restricted .t-restr, body.unblocked .t-unblk, body.restored .t-rest { display: inline-flex; }
   @media (min-width: 900px) { .fplay { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-height: 500px) and (orientation: landscape) { .fplay { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fpr .th { width: 56px; height: 40px; } .mrow, .vq button, .prow { min-height: 54px; } }
+  /* Joined in the phone apps (owner 2026-12-11 21:36 UTC): the store charges, so cancelling and money back happen in its settings. */
+  .m-app { display: none !important; }
+  body.mpaid.inapp:not(.cancelled):not(.refunded) .m-app { display: grid !important; } body.mpaid.inapp:not(.cancelled):not(.refunded) .m-paid.mweb { display: none !important; }
 </style>
 </head>
 <body class="maker lbig">
@@ -2962,11 +2965,13 @@ body.wview .screen { height: 100vh; overflow: hidden; }
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="smemh">Membership</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <div class="mcard m-free"><span class="mk">You're a member</span><b>Free in the public beta</b><span>After launch it's $9.99 a month. We'll text you before anything is charged.</span></div>
-    <div class="mcard m-paid"><span class="mk">You're a member</span><b>$9.99 a month</b><span>Next on 11 January, card ending 4242.</span></div>
+    <div class="mcard m-paid mweb"><span class="mk">You're a member</span><b>$9.99 a month</b><span>Next on 11 January, card ending 4242.</span></div>
+    <div class="mcard m-app"><span class="mk">You're a member</span><b>$10.99 a month, through the App Store</b><span>You joined in the iPhone app, so the App Store charges you. Cancel or ask for money back there.</span></div>
     <div class="mcard m-gone"><span class="mk">Cancelled</span><b>You're a member until 11 January</b><span>Nothing more is charged. Everything you bought stays yours.</span></div>
     <div class="mcard m-back"><span class="mk">Money back</span><b>$9.99 is on its way back</b><span>To your card ending 4242. Your membership has ended. Everything you bought stays yours.</span></div>
     <div class="mcard m-none"><span class="mk">Not a member</span><b>Join Ruken to play</b><span>Free in the public beta. $9.99 a month after launch.</span></div>
-    <div class="rows m-paid"><button class="mrow" onclick="go('smem.mpaid.refundq')"><i data-icon="coin"></i><span>Ask for your money back<small>For this month</small></span></button><button class="mrow mred" onclick="go('smem.mpaid.cancelq')"><i data-icon="close"></i><span>Cancel membership</span></button></div>
+    <div class="rows m-app"><button class="mrow pf" onclick="" title="Opens the phone's App Store settings"><i data-icon="apple"></i><span>Open App Store settings<small>Cancel or ask for money back there</small></span></button></div>
+    <div class="rows m-paid mweb"><button class="mrow" onclick="go('smem.mpaid.refundq')"><i data-icon="coin"></i><span>Ask for your money back<small>For this month</small></span></button><button class="mrow mred" onclick="go('smem.mpaid.cancelq')"><i data-icon="close"></i><span>Cancel membership</span></button></div>
     <div class="rows m-free"><button class="mrow mred" onclick="go('smem.cancelq')"><i data-icon="close"></i><span>Cancel membership</span></button></div>
     <div class="rows"><button class="mrow" onclick="go('smem.restored')"><i data-icon="restart"></i><span>Restore purchases<small>In the phone apps, brings back what you bought</small></span></button></div>
     <p class="fine">Only membership can be refunded. Extras and season passes can't.</p></div>
