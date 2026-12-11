@@ -2489,11 +2489,19 @@
   .t-fans .tbot .wide { display: flex; justify-content: flex-start !important; } .t-fans .tbot .fcx { margin-right: auto; }
   .t-fans .row .tile:nth-child(3) { display: block; }
   @media (max-width: 600px) and (orientation: portrait) { .t-fans .row { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .t-fans .row .tile { flex: 0 0 40%; display: block !important; } .t-fans .tile small { display: none; } }
+  /* Three looks, as on Play (owner card 2026-12-11 13:59 UTC): picked Yes/No (same fill as No, pale blue words and a tick, as Play keeps its fill), the dark report box, Try again */
+  #write .yn button { border-radius: 30px; }
+  body:is(.filled, .editing, .busy, .failed, .typing):not(.nostars, .starsonly) #write .yn .y { background: var(--pg-inner) !important; color: var(--pg-accent); box-shadow: none; }
+  body:is(.filled, .editing, .busy, .failed, .typing):not(.nostars, .starsonly) #write .yn .y::after { content: ""; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #report .otherbox .field { min-height: 96px; height: auto; display: block; padding: 14px 16px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 400 1rem/1.4 var(--font-text); }
+  @media (max-height: 500px) and (orientation: landscape) { #report .otherbox .field { min-height: 64px; } }
+  #report .otherbox > span:first-child { font: 400 1.1rem/1.45 var(--font-text); color: #e9f2ee; } /* plain label, like the Feed and Play */
+  @media (max-width: 600px) and (orientation: portrait) { #report .otherbox > span:first-child { font-size: 1rem; } }
 </style>
 </head>
 <body class="ruken">
 <main class="screen solidpage" data-state="ready">
-  <div class="pausebar" role="status"><span>Moss Runner is paused</span><button onclick="location.href='play.html#closed'"><i data-icon="play"></i>Keep playing</button></div>
+  <div class="pausebar" role="status"><span>Game paused</span><button onclick="location.href='play.html#closed'"><i data-icon="play"></i>Keep playing</button></div>
   <div class="banner" aria-hidden="true"><div class="clip" data-scene="mossWide"></div><div class="clip btav" data-scene="tavern"></div><div class="clip bneon" data-scene="neon"></div></div>
   <header class="top">
     <button class="round glass" aria-label="Back"><i data-icon="back"></i></button>

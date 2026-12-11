@@ -11,7 +11,7 @@
      changes are held for a quick check), redrawn in V2's look: solid green panels, solid blue main button, squircles.
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #home (Studio, what + opens) #c-home #c-pick #c-up #c-say #c-sent #c-clip #c-link (Creator studio) #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
-     #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart) #golive #r-version #offhome #throwq
+     #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart .godot .unreal) #golive #r-version #offhome #throwq
      #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty #helpans(.sent) #bundle #shares(.asked) #langcheck #verify.vno #sale.toosoon #sharesyes #undoq #closeq #live.prelaunch.held; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
@@ -633,6 +633,15 @@
   body.pad.keys #s-q-name .box { box-shadow: inset 0 0 0 3px var(--pay-light); }
   body.pad:not(.keys) .qbtns .main { outline: 3px solid #fff; outline-offset: 3px; }
   body.home #s-home, body.c-home #s-c-home, body.c-pick #s-c-pick, body.c-up #s-c-up, body.c-say #s-c-say, body.c-sent #s-c-sent, body.c-clip #s-c-clip, body.c-link #s-c-link { display: block; }
+
+  /* Owner notes 2026-12-11 14:13 UTC */
+  .htile .hgos { display: none; flex-wrap: wrap; gap: 10px; margin: 0 6px; } body.newmem .htile .hgos.h1 { display: flex; } .htile .hgos .hgo { margin: 0; }
+  .htile .hgo.plain { background: var(--felt); color: var(--chalk); }
+  .note.engine.eng, .note.engine.enu { display: none; } body.godot .note.engine.en3, body.unreal .note.engine.en3 { display: none; } body.godot .note.engine.eng, body.unreal .note.engine.enu { display: flex; }
+  body.godot .ech .e3, body.unreal .ech .e3 { background: var(--felt-raised); color: var(--chalk); box-shadow: none; } body.godot .ech .e3::before, body.unreal .ech .e3::before { content: none; }
+  body.godot .ech .eg, body.unreal .ech .eu { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); } body.godot .ech .eg::before, body.unreal .ech .eu::before { content: "✓ "; }
+  .notyet .bz { display: none; } body.biz .notyet .bz { display: inline; } body.biz .notyet .sm { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .htile .hgos { grid-column: 1 / -1; } }
 </style>
 </head>
 <body class="games">
@@ -655,9 +664,9 @@
       </a>
       <a class="htile" href="#c-home">
         <span class="hart cr" aria-hidden="true"><span class="clip" data-scene="moss"></span><span class="hcam"><i data-icon="camera"></i></span></span>
-        <span class="htxt"><b>Creator studio</b><small class="h0">4 fan clips · Twitch linked</small><small class="h1">Post clips of games you love.</small></span>
+        <span class="htxt"><b>Creator studio</b><small class="h0">4 fan clips · Twitch linked</small><small class="h1">Post clips of games you love, and show your Twitch or Kick streams.</small></span>
         <span class="hmeta h0"><span class="state wait">1 waiting for a check</span></span>
-        <span class="hgo h1 main solid"><i data-icon="camera"></i>Post a fan clip</span>
+        <span class="hgos h1"><span class="hgo main solid"><i data-icon="camera"></i>Post a fan clip</span><span class="hgo plain" onclick="event.preventDefault();location.hash='c-link'"><i data-icon="live"></i>Link your stream</span></span>
         <i data-icon="next" class="harr"></i>
       </a>
     </div>
@@ -932,7 +941,8 @@
     <div class="card deal">
       <p><i data-icon="check"></i><span><b>It's still your game.</b> You keep it, and you can take it off Ruken any time.</span></p>
       <p><i data-icon="check"></i><span><b>We check every game and every change</b> before players see it.</span></p>
-      <p><i data-icon="check"></i><span><b>You keep 70% of each sale.</b> Card fees and tax come off first.</span></p>
+      <p><i data-icon="check"></i><span><b>You keep 70% of each sale of an extra.</b> Card fees and tax come off first.</span></p>
+      <p><i data-icon="check"></i><span><b>You get paid when members play.</b> Part of every membership goes into a pool, shared by how long members play each game.</span></p>
       <p><i data-icon="check"></i><span><b>Players can't get refunds on extras,</b> so they must work as you say.</span></p>
       <p><i data-icon="check"></i><span><b>We can take a game off</b> if it breaks the rules. We always tell you why.</span></p>
     </div>
@@ -1098,7 +1108,7 @@
   <div class="col">
     <span class="count">Question 4 of 5</span>
     <h1>How much is Hat Pack?</h1>
-    <div class="prices"><button>$0.99<small>You get $0.46</small></button><button class="on">$1.99<small>You get $1.14</small></button><button>$2.99<small>You get $1.82</small></button><button>$3.99<small>You get $2.50</small></button><button>$4.99<small>You get $3.18</small></button><button>$6.99<small>You get $4.54</small></button><button>$9.99<small>You get $6.58</small></button><button>$14.99<small>You get $9.98</small></button></div>
+    <div class="prices"><button>$0.99<small>You get $0.46</small></button><button class="on">$1.99<small>You get $1.14</small></button><button>$2.99<small>You get $1.82</small></button><button>$3.99<small>You get $2.50</small></button><button>$4.99<small>You get $3.18</small></button><button>$6.99<small>You get $4.54</small></button><button>$9.99<small>You get $6.58</small></button><button>$14.99<small>You get $9.98</small></button><button>$19.99<small>You get $13.38</small></button><button>$24.99<small>You get $16.78</small></button><button>$29.99<small>You get $20.18</small></button><button>$39.99<small>You get $26.98</small></button></div>
     <p class="hint">You get about $1.14 from each $1.99 sale. Card fees and tax come off first, then you keep 70%. You can change the price later.</p>
     <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
   </div>
@@ -1256,8 +1266,10 @@
       <div class="failed"><b>Moss Runner didn't start</b><span>We opened it and saw a blank screen. Check that index.html is in the top folder, then try again.</span><button class="plain">Try again</button></div>
       <div class="cbot"><button class="plain">Change</button></div>
     </div>
-    <div class="fgroup"><h3>Made with</h3><div class="tags one"><button class="on">Unity</button><button>Godot</button><button>Unreal</button><button>GameMaker</button><button>Bevy</button><button>Something else</button></div></div>
-    <div class="note engine"><i data-icon="info"></i><span>Unity: in Build Settings pick <b>Web</b>, set compression to <b>Brotli</b>, then send us the build folder. <a class="link">2-minute guide</a></span></div>
+    <div class="fgroup"><h3>Made with</h3><div class="tags one ech"><button class="on e3">Three.js</button><button>PixiJS</button><button class="eg">Godot</button><button>Unity</button><button>GameMaker</button><button>Bevy</button><button class="eu">Unreal</button><button>Something else</button></div></div>
+    <div class="note engine en3"><i data-icon="info"></i><span>Three.js: your game is already a web page. Send the folder your build makes, with index.html in it. <a class="link">2-minute guide</a></span></div>
+    <div class="note engine eng"><i data-icon="info"></i><span>Godot: pick <b>Export</b>, then <b>Web</b>, and leave thread support off so it plays in every browser. Games written in C# can't make a web version yet. <a class="link">2-minute guide</a></span></div>
+    <div class="note engine enu"><i data-icon="info"></i><span>Unreal can't make a web version yet, so an Unreal game can't go on Ruken for now. <a class="link">What we're watching</a></span></div>
     <p class="hint okhint">Up to 500 MB. It must start in a web browser.</p>
     <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
   </div>
@@ -1366,29 +1378,35 @@
 <section class="scr" id="s-verify">
   <header class="top"><button class="round" aria-label="Back to the team"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, and nobody can buy one.</p></div>
+    <div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, nobody can buy one, and only a few get one. A person at Ruken looks at every ask.</p></div>
     <div class="choices">
       <button class="choice on vmaker"><b><span class="vb"><i data-icon="verified"></i></span> Verified maker</b><span>For a person or a small team making games.</span></button>
       <button class="choice vbiz"><b><span class="vb studio"><i data-icon="business"></i></span> Verified studio</b><span>For a registered company that makes games.</span></button>
     </div>
     <div class="card steps sm">
       <div class="ctop"><h2>What we need</h2></div>
-      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 30 days</b>Moss Runner, since 4 November.</span></p>
-      <p class="ok"><i data-icon="check"></i><span><b>A picture and a line on your page</b>Done.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 3 months</b>Moss Runner, since 2 September.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>5,000 people have played your games</b>8,412 so far.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Your page shows your face or logo, and a line about you</b>Done.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
+      <p><i data-icon="you"></i><span><b>A photo ID for every Owner</b>A person checks it, then we delete it.</span><button class="plain">Show it</button></p>
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
       <p><i data-icon="link"></i><span><b>Show it's you</b>Put ruken.io/pixelfern on your own website, itch.io or YouTube page.</span><button class="plain">Check my link</button></p>
     </div>
     <div class="card steps bz">
       <div class="ctop"><h2>What we need</h2></div>
-      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 30 days</b>Moss Runner, since 4 November.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>A game that's been on Ruken for 3 months</b>Moss Runner, since 2 September.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>5,000 people have played your games</b>8,412 so far.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
       <p><i data-icon="edit"></i><span><b>Your company's legal name and number</b>As it's registered where you are.</span><button class="plain">Add it</button></p>
+      <p><i data-icon="home"></i><span><b>Your company's address</b>Where it really is. A PO box doesn't count.</span><button class="plain">Add it</button></p>
       <p><i data-icon="link"></i><span><b>An email at your company's website</b>Like mia@pixelfern.com. We send it a code.</span><button class="plain">Add it</button></p>
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
     </div>
-    <button class="main solid notyet sticky">Finish 2 things first</button>
+    <button class="main solid notyet sticky"><span class="sm">Finish 3 things first</span><span class="bz">Finish 4 things first</span></button>
     <div class="note vsentnote"><i data-icon="check"></i><span>We're looking at it. We'll tell you in your studio inbox.</span></div>
     <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div><p class="quiet" style="color:var(--chalk)">We looked on pixelfern.com and couldn't find ruken.io/pixelfern. Put that link on your website, then check again.</p><div class="cbot"><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div></div>
-    <p class="quiet">We can take a tick away if a studio pretends to be someone else or breaks the rules.</p>
+    <p class="quiet">We can take a tick away if a maker or studio pretends to be someone else or breaks the rules.</p>
   </div>
 </section>
 
@@ -1586,7 +1604,7 @@
       <p class=""><i data-icon="bag"></i><span><b>The buy card</b>Opens your store inside the game. Not used yet.</span><button class="plain">Guide</button></p>
       <p class=""><i data-icon="games"></i><span><b>Events for Numbers</b>Tell us when a level starts and ends, to see where players stop.</span><button class="plain">Guide</button></p>
     </div>
-    <p class="quiet">Works with any engine. Unity, Godot, Unreal, GameMaker and Bevy each have a ready-made package. Your AI helper can add it for you.</p>
+    <p class="quiet">Three.js and PixiJS games just add the line above. Godot, Unity, GameMaker and Bevy each have a ready-made package. Your AI helper can add it for you.</p>
   </div>
 </section>
 

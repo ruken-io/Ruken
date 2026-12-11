@@ -790,6 +790,10 @@
   body:is(.fanclip, .live) #report .rgm, body:is(.fanclip, .live) #reported .rgm { display: none; }
   body.fanclip #report .what .thumb .clip, body.live #report .what .thumb .clip { display: none !important; } #report .what .thumb .clip.cfc { display: none !important; }
   body:is(.fanclip, .live) #report .what .thumb .clip.cfc { display: block !important; }
+  /* Three looks, as on Play (owner card 2026-12-11 13:59 UTC): the dark report box, Try again after a failed send */
+  .otherbox .field, #report .otherbox .field { min-height: 96px; height: auto; display: block; padding: 14px 16px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 400 1rem/1.4 var(--font-text); }
+  @media (max-height: 500px) and (orientation: landscape) { .otherbox .field, #report .otherbox .field { min-height: 64px; } }
+  body.rfail #report .go .g0 { display: none; } body.rfail #report .go .g3 { display: inline-flex; align-items: center; gap: 10px; }
 </style>
 </head>
 <body>
@@ -991,7 +995,7 @@
     <div class="why"><button>It doesn't work</button><button class="on k pf">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button class="oth">Something else</button></div>
     <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my address</span></label>
     </div>
-    <footer class="pbot"><div class="also"><span><span class="rgm">Stop showing me this game</span><span class="rfc">Stop showing me Rosa's clips</span><span class="rlv">Stop showing me Rosa's streams</span><small><span class="rgm">It won't come up in your feed again.</span><span class="rfc">They won't come up in your feed again.</span><span class="rlv">They won't come up in your feed again.</span></small></span><i class="sw"></i></div><p class="sbad rf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g1"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span></button></footer>
+    <footer class="pbot"><div class="also"><span><span class="rgm">Stop showing me this game</span><span class="rfc">Stop showing me Rosa's clips</span><span class="rlv">Stop showing me Rosa's streams</span><small><span class="rgm">It won't come up in your feed again.</span><span class="rfc">They won't come up in your feed again.</span><span class="rlv">They won't come up in your feed again.</span></small></span><i class="sw"></i></div><p class="sbad rf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g1"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span><span class="g3"><i data-icon="restart"></i>Try again</span></button></footer>
   </section>
   <section id="reported" class="rpanel done" role="dialog" aria-labelledby="rdh">
     <header class="ptop"><span class="big"><i data-icon="check"></i></span><h2 id="rdh">Thanks for telling us</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
