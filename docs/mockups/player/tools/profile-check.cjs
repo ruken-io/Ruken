@@ -7,6 +7,8 @@
 // 3. The type switch (owner 2026-12-11 13:59 UTC): one switch segment per type the person has (Member always, Maker,
 //    Creator), no switch with one type or on a studio's page, the picked type's tabs and only those, a tab row that
 //    fits without scrolling, and a switch under the name and above the buttons, off the banner (owner 14:49 UTC: not on the banner).
+// 4. The switch's end-to-end fixes (reviews/profile-switch/e2e, 12-11): taps land where they say, every view's tabs have their
+//    states, nothing is cut or hidden on a sideways phone, and the Spanish page fits.
 // Run from anywhere: node docs/mockups/player/tools/profile-check.cjs (needs Playwright with Chromium).
 const { chromium } = require('playwright');
 const { join } = require('node:path');
@@ -22,7 +24,7 @@ const TYPES = {
   'player.mine': [[], '', ['Library', 'Reposts', 'Reviews', 'Saved', 'Liked'], 'Library'],
   'team': [[], '', null, ''],
   'maker.lbig': [['Member', 'Maker'], 'Maker', ['Games', 'Work'], 'Games'],
-  'maker.lbig.notopen': [['Member', 'Maker'], 'Maker', ['Games'], 'Games'],
+  'maker.lbig.notopen': [['Member', 'Maker'], 'Maker', null, ''],
   'maker.lbig.vmem': [['Member', 'Maker'], 'Member', ['Reposts', 'Reviews'], 'Reposts'],
   'maker.lbig.vmem.treviews': [['Member', 'Maker'], 'Member', ['Reposts', 'Reviews'], 'Reviews'],
   'maker.lbig.mine': [['Member', 'Maker'], 'Maker', ['Games', 'Work'], 'Games'],
@@ -30,13 +32,58 @@ const TYPES = {
   'maker.llinks.mine.vmem': [['Member', 'Maker'], 'Member', ['Library', 'Reposts', 'Reviews', 'Saved', 'Liked'], 'Library'],
   'maker.lbig.creator': [['Member', 'Maker', 'Creator'], 'Maker', ['Games', 'Work'], 'Games'],
   'maker.lbig.creator.vmem': [['Member', 'Maker', 'Creator'], 'Member', ['Reposts', 'Reviews'], 'Reposts'],
-  'maker.lbig.creator.vcre': [['Member', 'Maker', 'Creator'], 'Creator', ['Clips', 'Streams'], 'Clips'],
-  'maker.lbig.creator.mine.vcre.tstreams': [['Member', 'Maker', 'Creator'], 'Creator', ['Clips', 'Streams'], 'Streams'],
-  'player.creator': [['Member', 'Creator'], 'Creator', ['Clips', 'Streams'], 'Clips'],
-  'player.creator.onair.tstreams': [['Member', 'Creator'], 'Creator', ['Clips', 'Streams'], 'Streams'],
+  'maker.lbig.creator.vcre': [['Member', 'Maker', 'Creator'], 'Creator', ['Fan clips', 'Streams'], 'Fan clips'],
+  'maker.lbig.creator.mine.vcre.tstreams': [['Member', 'Maker', 'Creator'], 'Creator', ['Fan clips', 'Streams'], 'Streams'],
+  'player.creator': [['Member', 'Creator'], 'Creator', ['Fan clips', 'Streams'], 'Fan clips'],
+  'player.creator.onair.tstreams': [['Member', 'Creator'], 'Creator', ['Fan clips', 'Streams'], 'Streams'],
   'player.creator.mine.vmem': [['Member', 'Creator'], 'Member', ['Library', 'Reposts', 'Reviews', 'Saved', 'Liked'], 'Library'],
   'maker.lbig.nobanner.creator': [['Member', 'Maker', 'Creator'], 'Maker', ['Games', 'Work'], 'Games'],
 };
+const seenJs = `const seen = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';`;
+const T = (body) => new Function(`${seenJs} const out = []; const R = (e) => e.getBoundingClientRect(); const side = innerHeight < 500; ${body}; return out;`);
+const fitsJs = `if (document.documentElement.scrollWidth > innerWidth + 1) out.push('the page scrolls sideways (' + document.documentElement.scrollWidth + ')');
+  document.querySelectorAll('.vsw .vw').forEach((e) => { if (seen(e) && R(e).height < 44) out.push('switch segment under 44px'); if (seen(e) && e.scrollWidth > e.clientWidth + 1) out.push('switch segment cut'); });`;
+const countsJs = `const f = [...document.querySelectorAll('.facts .fcount')].filter(seen); if (!f.length) out.push('no counts');
+  f.forEach((e) => { let a = e.parentElement; while (a && a !== document.body) { const cs = getComputedStyle(a); if (/auto|scroll|hidden/.test(cs.overflowY) && R(e).bottom > R(a).bottom + 1) { out.push('a count is hidden inside a box that scrolls'); break; } a = a.parentElement; } });`;
+const wideJs = (sel) => `const x = document.querySelector('${sel}'), g = document.querySelector('.seg'); if (!seen(x)) out.push('${sel} not shown'); else if (seen(g) && R(x).width < R(g).width - 40) out.push('${sel} is ' + Math.round(R(x).width) + ' wide under tabs ' + Math.round(R(g).width) + ' wide');`;
+const tabsJs = (want) => `const t = [...document.querySelectorAll('.seg button')].filter(seen).map((e) => e.textContent.replace(/\\s+/g, ' ').trim()).join(); if (t !== '${want}') out.push('tabs [' + t + '], want [${want}]');`;
+const E2E = [
+  ...['maker.lbig', 'maker.lbig.vmem', 'maker.lbig.mine', 'maker.lbig.mine.vmem', 'player.creator', 'maker.lbig.creator.vcre', 'maker.lbig.creator.mine'].map((h) => [h, T(fitsJs + countsJs)]),
+  ...['maker.lbig.creator.les', 'maker.lbig.creator.mine.les', 'maker.lbig.mine.vmem.les', 'player.creator.tstreams.les', 'team.mine'].map((h) => [h, T(fitsJs + `const g = document.querySelector('.seg'); if (seen(g) && g.scrollWidth > g.clientWidth + 1 && !document.body.classList.contains('les')) out.push('tab row scrolls');`)]),
+  ['player.creator.les', T(`[...document.querySelectorAll('.vsw .vw, .seg button')].filter(seen).forEach((e) => { if (/^(Creator|Fan clips|Streams)$/.test(e.textContent.trim())) out.push('English word in Spanish: ' + e.textContent.trim()); });`)],
+  ['maker.lbig.newmk', T(tabsJs(''))], ['maker.lbig.mine.newmk', T(tabsJs(''))],
+  ['maker.lbig.notopen.tworks', T(`if (seen(document.querySelector('.works'))) out.push('work shows with Open to work off');`)],
+  ['maker.lbig.notopen', T(`if (seen(document.querySelector('.seg'))) out.push('a tab row with one tab');`)],
+  ['player.creator.tstreams.tload', T(`if (!seen(document.querySelector('.tskel'))) out.push('Streams loading not drawn'); if (seen(document.querySelector('.strv'))) out.push('stream rows show while loading');`)],
+  ['player.creator.tstreams.tfail', T(`if (!seen(document.querySelector('.tfailb'))) out.push('Streams failed not drawn');`)],
+  ['maker.lbig.mine.vmem.tload', T(`if (!seen(document.querySelector('.tskel'))) out.push('Library loading not drawn'); if (seen(document.querySelector('.yours'))) out.push('Library rows show while loading');`)],
+  ['maker.lbig.mine.vmem.tfail', T(`if (!seen(document.querySelector('.tfailb'))) out.push('Library failed not drawn');`)],
+  ['player.creator.fcnone', T(`if (!seen(document.querySelector('.tabnone .e-fc'))) out.push('no empty fan clips line');`)],
+  ['player.creator.mine.fcnone', T(`if (!seen(document.querySelector('.tabnone .e-postfc'))) out.push('no Post a fan clip on your own empty tab');`)],
+  ['player.creator.stnone', T(tabsJs(''))],
+  ['player.creator.mine', T(`if (!seen(document.querySelector('.grid .addfc'))) out.push('no Post a fan clip tile on your own page');`)],
+  ['player.creator.tstreams', T(`if (/Not live/.test(document.querySelector('.strv').textContent.replace(/\\s+/g, ' ')) && [...document.querySelectorAll('.strv small')].some((e) => seen(e) && /Not live/.test(e.textContent))) out.push('says Not live right now');`)],
+  ['player.creator.onair.kick.tstreams', T(`const r = [...document.querySelectorAll('.strv .sch')]; if (getComputedStyle(r[1]).boxShadow === 'none' || getComputedStyle(r[0]).boxShadow !== 'none') out.push('the Kick row is not the lit one'); if (!/Kick/.test(document.querySelector('.lvbar b').textContent)) out.push('bar does not say Kick');`)],
+  ['maker.lbig.mine.pad.swpad', T(`const n = [...document.querySelectorAll('.page *')].filter((e) => seen(e) && getComputedStyle(e).outlineStyle !== 'none' && parseFloat(getComputedStyle(e).outlineWidth) >= 2).length; if (n !== 1) out.push(n + ' rings on the page');`)],
+  ['maker.lbig.creator.pad.swpad.vmem', T(`const f = document.querySelector('.vsw .vw.pf'); if (!f || !f.classList.contains('vw-mem')) out.push('ring is not on the picked Member');`)],
+  ['maker.lbig.tposts.tfail.pad', T(`const f = document.querySelector('.tfailb button'); if (getComputedStyle(f).outlineStyle === 'none') out.push('ring is not on Try again');`)],
+  ['maker.lbig.creator.mine.pad.editp.eshow', T(`const f = document.querySelector('#editp .shwpick .pf'); if (!seen(f)) out.push('no ring on Show my page as');`)],
+  ['maker.lbig.creator.mine.editp.eshow', T(`const bs = [...document.querySelectorAll('#editp .shwpick .fr')].filter(seen); if (new Set(bs.map((e) => Math.round(R(e).top))).size > 1) out.push('Show my page as choices stack');`)],
+  ['player.creator.onair.pad.lvpad', T(`if (getComputedStyle(document.querySelector('.lvbar a')).outlineStyle === 'none') out.push('no ring on Watch');`)],
+  ['player.creator.pad.tstreams.stpad', T(`if (getComputedStyle(document.querySelector('.strv .sch')).outlineStyle === 'none') out.push('no ring on a stream row');`)],
+  ['maker.lbig.mine.editp.eow.addwork.awvid', T(`if (!document.querySelector('#addworkp .rtop .x[aria-label=Close]').getAttribute('onclick').includes('leaveq')) out.push('Close throws the work away without asking');`)],
+  ['player.creator.onair.tstreams', T(`if (!/feed-a-reels\.html#fresh\.live\.watch/.test(document.querySelector('.strv .sch').getAttribute('href'))) out.push('the live row leaves Ruken instead of watching here');`)],
+  ['maker.lbig.tworks.wview.w2', T(`const c = document.querySelector('.wvcap'); if (seen(c) && R(c).bottom > innerHeight + 1) out.push('caption under the screen edge');`)],
+  ['maker.lbig.tworks.wview.wvid', T(`const c = document.querySelector('.wvcap'); if (seen(c) && R(c).bottom > innerHeight + 1) out.push('caption under the screen edge');`)],
+];
+if (true) { for (const h of ['maker.lbig.mine', 'maker.lbig.mine.tgames']) E2E.push([h, T(`if (side) { ${wideJs('.mknum')} }`)]); for (const h of ['player.creator.tstreams', 'player.creator.onair.tstreams']) E2E.push([h, T(`if (side) { ${wideJs('.strv')} }`)]); }
+E2E.push(['maker.lbig.mine', T(`if (side) document.querySelectorAll('.acts button .icon').forEach((i) => { if (seen(i) && R(i).width < 16) out.push('a button picture is squashed (' + Math.round(R(i).width) + 'px)'); });`)]);
+// [from, what to tap, where it must land]
+const TAPS = [
+  ['maker.lbig.vmem', '.facts .f-mk:nth-child(3)', 'maker.lbig.vmak.tgames'], ['maker.lbig.mine.vmem', '.facts .f-mk:nth-child(3)', 'maker.lbig.mine.vmak.tgames'],
+  ['maker.lbig.creator.vcre', '.facts .f-mk:nth-child(3)', 'maker.lbig.creator.vmak.tgames'],
+  ['maker.lbig.tworks.wview.w2', '.wvq', 'maker.lbig.tworks.wview.w3'],
+];
 const file = `file://${join(__dirname, '..', 'profile.html')}`;
 
 (async () => {
@@ -107,7 +154,7 @@ const file = `file://${join(__dirname, '..', 'profile.html')}`;
           if (hit(s, R(cover))) out.push('switch sits on the banner');
           const who = R(document.querySelector('.who')); if (s.right > who.right + 1 || s.left < who.left - 1) out.push('switch sticks out of the person column');
           shown.forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push(`switch segment ${words(e)} is cut`); });
-          shown.forEach((e) => { if (R(e).height < 40) out.push(`switch segment ${words(e)} is under 40px tall`); });
+          shown.forEach((e) => { if (R(e).height < 44) out.push(`switch segment ${words(e)} is under 44px tall`); });
         }
         const seg = document.querySelector('.seg');
         if (tabs) {
@@ -124,6 +171,18 @@ const file = `file://${join(__dirname, '..', 'profile.html')}`;
         return out;
       }, [segs, pick, tabs, tpick]);
       found.forEach((f) => faults.push(`${w}x${h} #${hash}: ${f}`));
+    }
+    for (const [hash, test] of E2E) {
+      await open(hash);
+      const found = await p.evaluate(test);
+      found.forEach((f) => faults.push(`${w}x${h} #${hash}: ${f}`));
+    }
+    for (const [from, sel, want] of TAPS) {
+      await open(from);
+      await p.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => x.getClientRects().length); if (e) e.click(); }, sel);
+      await p.waitForTimeout(150);
+      const got = await p.evaluate(() => location.hash.slice(1));
+      if (got !== want) faults.push(`${w}x${h} #${from}: tapping ${sel} lands on #${got}, wants #${want}`);
     }
     await p.close();
   }
