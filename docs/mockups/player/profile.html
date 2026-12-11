@@ -403,7 +403,7 @@
   @media (max-height: 500px) and (orientation: landscape) { body.keys .padkeys { width: calc(100% - 24px); } .padkeys button { min-height: 30px; } }
   body:is(.typing, .keys) .caret { display: inline-block; }
   body.keys.editp #editp .bio2, body.keys.sname #namep .adr, body.keys.fol #folp .fqx, body.keys.songpick #songp .rmid > .fld, body.keys.report #report .field { box-shadow: 0 0 0 3px var(--pay-light); }
-  body.keys.editp #editp .rmid > :not(:nth-child(-n+2)) { display: none; }
+  body.keys.editp #editp .ec1 > :not(:nth-child(-n+2)), body.keys.editp #editp .ec2 { display: none; }
 
   /* Toasts in our colors (felt green, raised edge). */
   .gtoast { display: none; position: fixed; z-index: 40; left: 50%; bottom: 112px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 10px 10px 10px 20px; border-radius: 26px; background: var(--felt); box-shadow: inset 0 0 0 2px var(--felt-raised); color: var(--chalk); font: 600 1.05rem/1.2 var(--font-text); }
@@ -577,7 +577,7 @@
   #addlinkp .l1 { display: none; } body.badlink #addlinkp .l1 { display: inline; } body.badlink #addlinkp .l0 { display: none !important; }
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .three button { min-height: 56px; border-radius: 18px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .three .on { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--pay-light); }
   #morecolp .pals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-height: 500px) and (orientation: landscape) { #editp .rmid { display: block; columns: 2; column-gap: 20px; } #editp .rmid > * { break-inside: avoid; margin-bottom: 12px; } #editp .owsec { display: block; } #editp .owsec > * { margin-bottom: 10px; } #morecolp .pals { grid-template-columns: repeat(4, minmax(0, 1fr)); } .crop { height: 150px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #editp .rmid { display: block; columns: 2; column-gap: 20px; } #editp .ecol > * { break-inside: avoid; margin-bottom: 12px; } #editp .owsec { display: block; } #editp .owsec > * { margin-bottom: 10px; } #morecolp .pals { grid-template-columns: repeat(4, minmax(0, 1fr)); } .crop { height: 150px; } }
   /* Pick a song: the picked song in pale blue with a tick; one width for Pick. */
   .sr .pkw { flex: none; width: 84px; display: grid; justify-items: end; } .sr .pk { width: 84px; } .sr .pkw .icon { display: none; width: 24px; height: 24px; color: var(--pay-light); }
   .sr.on b { color: var(--pay-light); } .sr.on .pk { display: none; } .sr.on .pkw .icon { display: block; margin-right: 0; }
@@ -796,8 +796,8 @@
   .epic .face { background: linear-gradient(135deg, #9b6bff, #ff6b8b); } body.player .epic .face { background: linear-gradient(135deg, #ffb37a, #e8455f); } body.team .epic .face { background: linear-gradient(135deg, #00b49b, #1c4286); }
   .mail .m1 { display: none; } body.bademail #editp .mail .m0 { display: none; } body.bademail #editp .mail .m1 { display: inline; }
   body.leaveq #editp { display: flex !important; filter: brightness(.55); } body.leaveq #leaveq { z-index: 62; }
-  @media (max-height: 500px) and (orientation: landscape) { #editp .fonts { grid-template-columns: 1fr !important; } #editp .rmid h3 { break-after: avoid; } #editp .rmid > * { break-inside: avoid; } }
-  body.keys.editp #editp .rmid > :not(.fl:first-of-type) { display: none !important; } body.keys.editp #editp .rmid { columns: auto !important; }
+  @media (max-height: 500px) and (orientation: landscape) { #editp .fonts { grid-template-columns: 1fr !important; } #editp .rmid h3 { break-after: avoid; } #editp .ecol > * { break-inside: avoid; } }
+  body.keys.editp #editp .ecol > :not(.fbio), body.keys.editp #editp .ec2 { display: none !important; } body.keys.editp #editp .rmid { columns: auto !important; }
   /* Picture, add work, add link. */
   .pc1.pc0 { display: none; } body:not(.bvid) #picp .alt2 .pc0.pc1 { display: inline; } body.bvid #picp .alt2 .pc0.pc1 { display: none; } #picp .alt2 .pc2 .icon { display: none; } body.bvid #picp .alt2 .pc2 .icon { display: inline; }
   @media (max-height: 500px) and (orientation: landscape) { #picp .rmid { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 20px; align-content: start; } #picp .crop { grid-row: span 3; } #picp .crop .frame { height: min(170px, 100% - 16px) !important; }
@@ -1399,6 +1399,72 @@
   }
   /* Work tab: names of two lines keep the small line on one baseline across a row. */
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .wk b { min-height: 2.4em; } }
+/* Edit page */
+.ebanner .clip { padding: 0 !important; background: transparent !important; border-radius: 0 !important; }
+.ebanner .clip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+body.player .esong .art:not(.noart) { background: linear-gradient(135deg, #f48067, #9b6bff); } body.team .esong .art:not(.noart) { background: linear-gradient(135deg, #00b49b, #a7d4e4); }
+.pal .ptk { align-self: center; } .pal .ptk .icon { width: 18px !important; height: 18px !important; display: block; }
+.pal i b { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+.chips2 button { margin: 0 !important; }
+.lk > :is(button, .lkgap) { margin: 0 !important; } .lk > :is(button, .lkgap) ~ :is(button, .lkgap) { margin-left: -6px !important; }
+.ecol { display: contents; }
+@media (max-height: 500px) and (orientation: landscape) {
+  body #editp .rmid { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; columns: auto !important; }
+  body #editp .ecol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  body #editp .ecol > * { margin: 0 !important; }
+  body #editp .owsec > :is(.fine, .ow1) { margin-bottom: 0 !important; }
+  body.keys.editp #editp .rmid { grid-template-columns: 1fr; }
+}
+body.busy.editp #editp .rmid :is(.fl, .fld, .chips2) { opacity: 1 !important; }
+@media (min-width: 700px) and (max-width: 1099px) and (min-height: 900px) { body :is(#editp, #addworkp, #picp, #addlinkp) { top: calc(50% + 32px) !important; max-height: calc(100vh - 100px) !important; } }
+#morecolp .pal.pr { box-shadow: inset 0 0 0 2px var(--pay-light); } #morecolp .pal.pr .ptk { display: inline-flex; color: var(--pay-light); }
+body.colive #morecolp .pal.pr { box-shadow: none; } body.colive #morecolp .pal.pr .ptk { display: none; }
+#leaveq .two button { font-size: 1.1rem !important; }
+#picp .pick2 { display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; } #picp .pick2 .icon { margin: 0 !important; vertical-align: 0 !important; }
+#picp .rbot > * { min-height: 64px !important; }
+/* Layout card */
+.lay .ng1 { display: none; } body.newmk .lay .ng1 { display: inline; } body.newmk .lay .ng0 { display: none; }
+.pinrow .pn2 { display: none !important; } body.p2 .pinrow .pn2 { display: inline !important; } body.p2 .pinrow .clip.pn2 { display: block !important; } body.p2 .pinrow .pn1 { display: none !important; }
+.lays { align-items: stretch !important; } .lay { grid-template-rows: auto 1fr; } .lay .lbl { min-height: 2.3em; align-items: flex-start !important; }
+.lay .pv { min-width: 0 !important; width: 100% !important; overflow: hidden; box-sizing: border-box; }
+@media (max-height: 500px) and (orientation: landscape) { .lay .pv { padding: 7px; gap: 4px; } .lay .pv i { height: 5px; } .lay .pv i.f { height: 20px; } .lay .pv i.c { height: 10px; } .lay .pv .g i { height: 12px; } .lay .pv .g + i { height: 8px; } }
+#pinp .pick > .icon { display: none; }
+#pinp .pick.pk1, body.p2 #pinp .pick.pk2 { box-shadow: inset 0 0 0 2px var(--pay-light); } body.p2 #pinp .pick.pk1 { box-shadow: none; }
+#pinp .pick.pk1 > .icon, body.p2 #pinp .pick.pk2 > .icon { display: block; color: var(--pay-light); margin-left: auto; } body.p2 #pinp .pick.pk1 > .icon { display: none; }
+#pinp .rtop h2 { flex: 1; min-width: 0; text-wrap: wrap; }
+/* Page numbers */
+body.lfail #nump .lockline { display: flex !important; }
+#nump .nbars > * { align-self: start; } #nump .bars { align-content: start; }
+#nump .rng3 button.on, body:not(.r30):not(.r365) #nump .r7, body.r30 #nump .r30, body.r365 #nump .r365 { color: var(--chalk) !important; font-weight: 700; }
+#nump .nm em { text-wrap: balance; }
+@media (max-height: 500px) and (orientation: landscape) {
+  body #nump .nums { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; align-self: start; align-items: stretch !important; }
+  body.team #nump .nums { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #nump .rng3 button { padding: 0 10px !important; gap: 4px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  body.team #nump .nums { grid-template-columns: 1fr !important; }
+  body.team #nump .nm { display: grid !important; grid-template-columns: 1fr auto; align-items: center; height: auto !important; }
+  body.team #nump .nm em { grid-column: 1 / -1; }
+}
+/* Tick card */
+.tk2 .vb { background: none !important; } .tk2 .vb .icon { width: 28px; height: 28px; }
+#nump .rng3 button { white-space: nowrap; }
+/* Song */
+.wave .bars { gap: 0 !important; min-width: 0; width: 100%; }
+.wave .wa::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.ptime .pv { border-radius: 50% !important; corner-shape: round !important; }
+body.songhear .sr.hear .pv { box-shadow: inset 0 0 0 3px var(--pay-light); }
+#songp .rmid > .sfld { position: sticky; top: 0; z-index: 2; } #songp .shf { scroll-margin-bottom: 28px; padding-bottom: 16px; }
+@media (min-width: 700px) and (min-height: 700px) { #songp .rmid { min-height: 400px; } }
+@media (max-width: 400px) { #partph { font-size: 1.45rem; white-space: nowrap; } }
+#songp .sload i { background: none !important; border-radius: 0 !important; border-top: 1px solid rgb(255 255 255 / .1); opacity: 1 !important; height: 64px !important; }
+#songp .sload i::before { content: ""; width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--felt-raised); }
+#songp .sload i b { display: block; height: 14px; width: 45%; border-radius: 7px; background: var(--felt-raised); box-shadow: 0 22px 0 -2px var(--felt-raised); margin-top: -18px; }
+#songp .rmid { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent) !important; mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent) !important; }
+body.hearfail #songp .rmid { -webkit-mask-image: none !important; mask-image: none !important; }
+@media (max-height: 500px) and (orientation: landscape) { #partp .rmid { gap: 6px !important; } #partp .wave { height: 56px !important; } #partp .wave .bars { height: 40px !important; } body.pad #partp .rmid > :first-child, body.partfail #partp .rmid > :first-child { display: none !important; } }
+#songp .rmid > .sfld { box-shadow: 0 -8px 0 4px #112f2c; }
   /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
@@ -1736,7 +1802,7 @@
 </section>
 <section id="editp" class="rpanel" role="dialog" aria-labelledby="editph">
   <header class="rtop"><h2 id="editph"><span class="n-mk">Edit your page</span><span class="n-pl">Edit your page</span><span class="n-st">Edit the studio's page</span></h2><button class="x" aria-label="Close" onclick="go('editp.leaveq')"><i data-icon="close"></i></button></header>
-  <div class="rmid">
+  <div class="rmid"><div class="ecol ec1">
     <div class="epic"><span class="face"></span><button class="pf" onclick="go('editp.picp')"><i data-icon="image"></i>New picture</button></div>
     <label class="fl fbio"><span><span class="n-mk">One line about you</span><span class="n-pl">One line about you</span><span class="n-st">One line about the studio</span></span><span class="fld bio2"><span class="n-mk">Small bright games about moss, coins and frogs. New one every month.<span class="ll"> Every month there is a new one, with new frogs and new coins to find.</span><span class="caret"></span></span><span class="n-pl">Cozy games after work. I review everything I finish.<span class="caret"></span></span><span class="n-st">Three friends making short, happy games.<span class="caret"></span></span></span><span class="ferr e-long">That's too long. Keep it to 100 letters.</span></label>
     <h3>Banner</h3>
@@ -1746,7 +1812,7 @@
     <h3>Song</h3>
     <div class="esong es1"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="tm">0:42 to 1:12</span></small></span><button onclick="go('songpick')">Change</button></div>
     <div class="esong es0"><span class="art noart"><i data-icon="sound"></i></span><span><b>No song</b></span><button onclick="go('songpick.sfresh')">Add a song</button></div>
-    <h3>Title font</h3>
+    </div><div class="ecol ec2"><h3>Title font</h3>
     <div class="fonts"><button class="fr on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></button><button class="fr f-ob" style="font-family:Georgia,serif">Old Book<i data-icon="check"></i></button><button class="fr" style="font-family:var(--font-text);font-weight:700">Plain Bold<i data-icon="check"></i></button></div>
     <h3>Colors</h3>
     <div class="pals">
@@ -1773,7 +1839,7 @@
         <p class="fine wkn">Nothing here yet.</p>
         <button class="addl" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add work</button></div>
     </div>
-    <p class="fine"><span class="n-mk">We check new pictures and links before others see them.</span><span class="n-pl">We check new pictures before others see them.</span><span class="n-st">We check new pictures and links before others see them.</span></p></div>
+    <p class="fine"><span class="n-mk">We check new pictures and links before others see them.</span><span class="n-pl">We check new pictures before others see them.</span><span class="n-st">We check new pictures and links before others see them.</span></p></div></div>
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0"><span class="n-mk">Save my page</span><span class="n-pl">Save my page</span><span class="n-st">Save the page</span></span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
 <section id="picp" class="rpanel" role="dialog" aria-labelledby="picph">
@@ -1848,9 +1914,9 @@
     </div></div>
     <div class="nb2"><h3>Most tapped links</h3>
     <div class="bars">
-      <div class="bar2">Discord<span>164</span><i><b style="width:100%"></b></i></div>
-      <div class="bar2">itch.io<span>98</span><i><b style="width:60%"></b></i></div>
-      <div class="bar2">YouTube<span>50</span><i><b style="width:30%"></b></i></div>
+      <div class="bar2">Discord<span><span class="x7">164</span><span class="x30">742</span></span><i><b style="width:100%"></b></i></div>
+      <div class="bar2">itch.io<span><span class="x7">98</span><span class="x30">438</span></span><i><b style="width:60%"></b></i></div>
+      <div class="bar2">YouTube<span><span class="x7">50</span><span class="x30">222</span></span><i><b style="width:30%"></b></i></div>
     </div></div></div>
     <div class="nskel"><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
     <p class="lempty">Nothing yet. Share your page and visits show up here.</p>
