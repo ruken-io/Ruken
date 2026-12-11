@@ -696,7 +696,6 @@
   
   
   
-  @media (min-width: 1100px) and (min-height: 600px) { body:not(.cardon) .gtoast { left: calc(50% + 200px); } }
   .gtoast .t-unfp { display: none; } body:is(.fol, .folg).unfollowed .gtoast .t-unf { display: none !important; } body:is(.fol, .folg).unfollowed .gtoast .t-unfp { display: inline-flex; align-items: center; gap: 10px; }
   .gtoast .tx { text-wrap: balance; }
   @media (max-width: 600px) and (orientation: portrait) { body:is(.fol, .folg).unfollowed .gtoast { top: auto; bottom: 16px; } }
@@ -719,7 +718,7 @@
   #report .why button { text-wrap: balance; } 
   body.rnone #report .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; }
   @media (max-width: 600px) and (orientation: portrait) { body.rother #report { max-height: 92vh !important; } body.rother #report :is(.q, .what) { display: none; } }
-  @media (max-height: 500px) and (orientation: landscape) { #report .lede { display: none; } #report .why button:last-child:nth-child(odd) { grid-column: span 2; } #report .why { gap: 6px; } #report .sbad { font-size: .95rem; margin: 0; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .lede { display: none; } #report .why { gap: 6px; } #report .sbad { font-size: .95rem; margin: 0; }
     body.keys.report #report :is(.also, .rbot .go, .sbad) { display: none !important; } }
   body.keys.report #report :is(.why, .lede) { display: none !important; } body.keys.report #report .field { flex: none; min-height: 56px; }
   @media (max-width: 600px) and (orientation: portrait) { body.keys.report #report .also { display: none !important; } }
@@ -876,7 +875,6 @@
   .gtoast > span { justify-content: space-between; gap: 14px; } .gtoast button .icon { width: 18px; height: 18px; color: inherit; }
   @media (max-width: 600px) and (orientation: portrait) { .gtoast { top: 78px; bottom: auto; left: 12px; right: 12px; width: auto; max-width: none; transform: none; } body.cardon .gtoast { top: 16px; } }
   @media (max-height: 500px) and (orientation: landscape) { .gtoast { top: 70px; bottom: auto; left: 25%; transform: none; } body.cardon .gtoast { top: auto; bottom: 16px; left: 50%; transform: translateX(-50%); } }
-  @media (min-width: 1100px) { body:not(.cardon) .gtoast { left: calc(50% + 200px); } }
   /* Busy: the card's content and second buttons dim; back and close stay live. */
   body.busy .rpanel :is(.rmid .fl, .rmid .fld, .rmid .chips2, .rmid .why, .rmid .otherbox, .rmid .also, .rbot .alt2, .rbot .linkish, .rbot .two) { opacity: .6; pointer-events: none; }
   /* Done cards: no back beside the tick. */
@@ -895,7 +893,7 @@
     .rpanel .rbot > :is(.sbad, .padbar, .two, .lshare) { grid-column: 1 / -1; }
     .rpanel .rbot > :is(.go, .alt2), .rpanel .rbot .two > button { min-height: 52px; }
     .rpanel .rtop { padding-top: 0; }
-    #report .why button { font-size: .9rem; padding: 0 12px; } #report :is(.what, .q) { display: none !important; }
+    #report .why button { font-size: .9rem; padding: 0 12px; } #report .q { display: none !important; }
     #qrp .rbot .padbar.inl { grid-column: 1 / -1; }
     #codep .boxes { grid-template-columns: repeat(6, 46px); justify-content: start; }
     #nump .nums { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #nump .nm em { overflow-wrap: anywhere; }
@@ -1216,8 +1214,7 @@
   #report .also .sw { background: var(--pay); } body.nohide #report .also .sw { background: #56645f; } body.nohide #report .also .sw::after { left: 4px; right: auto; }
   #reported .hid { display: inline; } body.nohide #reported .hid { display: none; }
   body:is(.rnone, .rother) #report .why .k { background: var(--felt-raised) !important; color: inherit !important; box-shadow: none !important; } body.rnone #report .go .g0 { display: none !important; } body.rnone #report .go .g2 { display: inline !important; } body.rnone #report .go { opacity: .6; pointer-events: none; }
-  body.team #report .rlink, body.player #report .rlink { display: none; }
-  @media (max-width: 600px) and (orientation: portrait) { #report :is(.what) { display: none; } }
+  body.player #report .rlink { display: none; }
   /* Sideways phone: cards fill the screen, so the page's top row and menu bar stay hidden behind. */
   @media (max-height: 500px) and (orientation: landscape) { body.cardon :is(.top, .nav) { visibility: hidden; } }
   /* Custom colors: buttons use the page's own slate everywhere. */
@@ -1257,9 +1254,6 @@
   /* Toasts: one note look (felt with a raised edge), words left and the button at the right end. */
   .gtoast > span { width: 100%; justify-content: space-between; } .gtoast > span > button { margin-left: auto; }
   .gtoast.incard { background: var(--felt) !important; box-shadow: inset 0 0 0 2px var(--felt-raised) !important; }
-  /* Page toasts stay clear of the song chip: right side on tablets and a phone on its side, above the menu bar on phones. */
-  @media (min-width: 601px) and (max-width: 1099px), (max-height: 500px) and (orientation: landscape) { body:not(.cardon) .gtoast { left: auto !important; right: 16px; transform: none !important; } }
-  @media (max-width: 600px) and (orientation: portrait) { body:not(.cardon) .gtoast { top: 142px !important; } }
   /* The menu bar keeps a clear edge over anything felt-coloured that scrolls under it. */
   body .solidpage .nav.glass { box-shadow: 0 0 0 6px var(--felt) !important; }
   @media (max-height: 500px) and (orientation: landscape) { body .solidpage .nav.glass { box-shadow: 0 0 0 6px var(--felt), 0 -8px 0 0 var(--felt) !important; } }
@@ -1326,7 +1320,6 @@
   .rpanel .why button { text-wrap: wrap !important; } .rpanel .why button:not(.on)::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; }
   body .rpanel :is(.why button.on, .two2 .on, .fr.on, .three .on) , body.rother #report .why .oth { box-shadow: none !important; outline: none !important; color: var(--pay-light) !important; }
   body.busy .rpanel .rmid .why { opacity: 1 !important; } body.busy .rpanel .rmid .why button:not(.on) { opacity: .6; }
-  @media (max-width: 600px) and (orientation: portrait) { #report .lede.q { display: none; } #report .why { gap: 6px; } #report .why button { min-height: 48px; gap: 6px; padding-inline: 16px 14px; } }
   /* A scrolling card's fade ends fully hidden, so no ghost letters. */
   .rpanel .rmid.scrolls { mask-image: linear-gradient(#000 calc(100% - 30px), transparent calc(100% - 4px)) !important; }
   .rpanel .rmid.scrolls.scrolled { mask-image: linear-gradient(transparent, #000 18px, #000 calc(100% - 30px), transparent calc(100% - 4px)) !important; }
@@ -1607,6 +1600,27 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
   /* Gamepad ring: outside the button with a gap, on cards as on the page and the game page. */
   body.pad .rpanel .pf { outline-offset: 2px !important; }
   body.pad .rpanel .rmid { padding: 5px; margin: -5px; }
+  /* Toasts: the game page's toast. Under the top bar in the middle (full width on an upright phone), a pale-blue edge,
+     white words (a failure too), the button on raised felt, and a tick in a small green chip. */
+  body:not(.cardon) .gtoast { top: 86px !important; bottom: auto !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+  @media (max-height: 500px) and (orientation: landscape) { body:not(.cardon) .gtoast { top: 70px !important; } }
+  @media (max-width: 600px) and (orientation: portrait) { body:not(.cardon) .gtoast { top: 78px !important; left: 12px !important; right: 12px !important; width: auto !important; transform: none !important; font-size: .95rem !important; } }
+  .gtoast, .gtoast.incard { box-shadow: inset 0 0 0 2px rgb(167 212 228 / .45) !important; }
+  .gtoast button { background: var(--felt-raised) !important; } .gtoast .bad, .gtoast.bad, .gtoast .t-ffail { color: var(--chalk) !important; }
+  .gtoast > span > .icon:first-child { width: 24px !important; height: 24px !important; padding: 3px; border-radius: 50%; corner-shape: round; background: #1f6b4f; color: #fff !important; margin-right: 2px; }
+  .gtoast:has(> span > .icon:first-child) { padding-left: 14px; padding-right: 20px; }
+  /* Report: the game page's card. Who is reported on top, the question, reasons 56px on a phone; the switch says what hiding does. */
+  #report .also > span { display: grid; gap: 4px; } #report .also small { font: 400 .875rem/1.25 var(--font-text); color: var(--sage); }
+  #report .rbot .also { min-height: 52px; }
+  @media (max-width: 600px) and (orientation: portrait) { #report .why { gap: 8px; } #report .why button { min-height: 56px; font-size: 1.02rem; } #report .what span { -webkit-line-clamp: 1; } body.sendfail #report .also small { display: none; } }
+  /* Sideways: one clipped line says who; reasons three across; the switch and Send report side by side. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    #report .what { display: flex !important; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; white-space: nowrap; overflow: hidden; flex: none; }
+    #report .what .avatar { width: 28px !important; height: 28px !important; flex: none; } #report .what > span:not(.avatar) { overflow: hidden; text-overflow: ellipsis; min-width: 0; color: var(--sage); }
+    #report .why { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } #report .why button { min-height: 44px !important; font-size: .9rem !important; padding: 0 12px !important; }
+    #report .also small { display: none !important; }
+    #report .rbot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: center; } #report .rbot > :not(.also, .go) { grid-column: 1 / -1; } #report .rbot > .sbad { order: -1; } #report .rbot > .padbar { order: 5; }
+  }
 </style>
 </head>
 <body class="maker lbig">
@@ -1734,7 +1748,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
   <nav class="nav glass" aria-label="Main">
     <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button><button aria-label="Studio" onclick="navto('studio.html#games')"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new" onclick="navto('inbox.html')"><i data-icon="bell"></i><span class="dot"></span></button><button class="me" aria-label="You" onclick="navto('me')"><i data-icon="you"></i></button>
   </nav>
-  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before others see it.</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Took off Racing</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
+  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved. Players see it now</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before players see it</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Racing taken off</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
   <div class="wviewer" role="dialog" aria-label="Their work">
     <div class="clip wv0 wp1" data-scene="mossWide"></div><div class="clip wv0 wp2" data-scene="tavern"></div><div class="clip wv0 wp4" data-scene="moss"></div><div class="clip wv1" data-scene="neon"></div>
     <button class="round glass wvx" aria-label="Close" onclick="tab('tworks')"><i data-icon="close"></i></button>
@@ -1980,7 +1994,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
         <p class="fine wkn">Nothing here yet.</p>
         <button class="addl" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add work</button></div>
     </div>
-    <p class="fine"><span class="n-mk">We check new pictures and links before others see them.</span><span class="n-pl">We check new pictures before others see them.</span><span class="n-st">We check new pictures and links before others see them.</span></p></div></div>
+    <p class="fine"><span class="n-mk">We check new pictures and links before players see them.</span><span class="n-pl">We check new pictures before players see them.</span><span class="n-st">We check new pictures and links before players see them.</span></p></div></div>
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0"><span class="n-mk">Save my page</span><span class="n-pl">Save my page</span><span class="n-st">Save the page</span></span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
 <section id="picp" class="rpanel" role="dialog" aria-labelledby="picph">
@@ -2119,7 +2133,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <p class="lede q">What's wrong with it?</p>
     <div class="why"><button onclick="go('report')">It's not OK for kids</button><button onclick="go('report')">It's mean or hateful</button><button class="on k pf" onclick="go('report')">It's pretending to be someone else</button><button class="rlink" onclick="go('report')">A link goes somewhere bad</button><button class="oth" onclick="go('report.rother')">Something else</button></div>
     <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">Their links go to a fake shop<span class="caret"></span></span></label></div>
-  <footer class="rbot"><button class="also" onclick="go('report' + (document.body.classList.contains('rother') ? '.rother' : '') + (document.body.classList.contains('nohide') ? '' : '.nohide'))"><span>Hide everything from&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><i class="sw"></i></button><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('reported')"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick a reason</span></button></footer>
+  <footer class="rbot"><button class="also" onclick="go('report' + (document.body.classList.contains('rother') ? '.rother' : '') + (document.body.classList.contains('nohide') ? '' : '.nohide'))"><span><span>Hide everything from&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><small>You won't see their posts any more.</small></span><i class="sw"></i></button><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('reported')"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick a reason</span></button></footer>
 </section>
 <section id="reported" class="rpanel" role="dialog" aria-labelledby="reportedh">
   <header class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="reportedh">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
