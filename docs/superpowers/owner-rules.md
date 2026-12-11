@@ -235,3 +235,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-06 21:35 UTC: carrier registration for our texts (A2P 10DLC) starts at the beginning of slice 11 so it is off the launch path; sign-in codes through Twilio Verify need none.
 - 2026-12-10 22:20 UTC: asked for the latest claude-md-kit (v20, merged as PR 11).
 - 2026-12-10 22:57 UTC: yes to switching the five watching hook checks (checked, liveState, flakyCap, pictures, testsPass) to enforce, and to the pulse and the recap each checking the other's last run.
+- 2026-12-11 00:37 UTC: a member can delete their own talk, like their own replies: it goes right away, no question, no Undo.
+- 2026-12-11 00:38 UTC: a picked playtester can leave the playtest with a quiet "Leave the playtest" button; the game goes back to Not out yet for them.
+- 2026-12-11 00:39 UTC: a talk shared with friends lands in each friend's inbox.
