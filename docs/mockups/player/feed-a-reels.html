@@ -766,7 +766,7 @@
     </div>
     <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span></h1>
     <p class="caption">Jump, grab the coins, don't touch the purple things.</p>
-    <button class="play pf"><i data-icon="play"></i>Play</button>
+    <button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><!-- Owner card 15:18 UTC 12-06: Play for a signed-in person who isn't a member yet opens Join Ruken, here as on the game page; Back and Not now return to the feed. --><i data-icon="play"></i>Play</button>
     <button class="play wish"><span class="w0"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button>
   </section>
   </div>
