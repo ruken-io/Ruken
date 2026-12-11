@@ -1,0 +1,4 @@
+- Current task: redraw the Gamepad help picture once for every page (brief: project files reviews/gamepad-drawing/brief.md)
+- Last commit: aada205 (2026-12-11 05:22 UTC)
+- Next step: open the PR (PR 22's branch had a merge commit with the wrong author), merge on green
+- Open decisions: none

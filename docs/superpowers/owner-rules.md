@@ -244,3 +244,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 03:40 UTC: "I suppose we should have something like a game library where wishlist games, playtest invited, and played games go? this should be a profile option, but personal to the member like saves" (drawn through the profile fix prompt).
 - 2026-12-11 03:40 UTC (card): the game page is done after its Fable rerun ("Yes, game page is done").
 - 2026-12-11 03:40 UTC: "something like a game library where wishlist games, playtest invited, and played games go ... a profile option, but personal to the member like saves": one private Game library on your own profile page (Played, Wishlist, Playtests).
+- 2026-12-11 04:58 UTC (card): Join Ruken is done after its Fable rerun ("Yes, Join is done").
+- 2026-12-11 04:58 UTC: "put a bit more effort into the controller graphic; maybe this will help: https://github.com/wheresryan22/anatomy": the Gamepad help picture is redrawn as a crafted, solid, shaded pad (anatomy's finish), drawn once and shared by every page.
