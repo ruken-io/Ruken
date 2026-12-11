@@ -343,71 +343,210 @@
   .secbtns .ghost { min-height: 64px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border-radius: 30px; background: var(--felt-raised); font: 600 1.15rem/1 var(--font-text); }
   .endcta { text-align: center; } .endcta .secbtns { justify-content: center; }
   @media (max-width: 600px) { .secbtns .main, .secbtns .ghost { width: 100%; justify-content: center; } .endcta { text-align: left; } }
+  /* Landing, V1's layout (owner 2026-12-11 21:04 UTC: "look at what we did for ruken v1"). */
+  #s-home .top { background: transparent; }
+  #s-home .top .ways { display: flex; gap: 4px; margin-right: 6px; }
+  #s-home .top .ways a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 16px; font: 600 1.05rem/1 var(--font-text); color: var(--chalk); }
+  .lhero { position: relative; min-height: max(640px, 100svh); display: grid; align-items: center; overflow: hidden; }
+  .lwall { position: absolute; inset: -40px -40px 0; display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 12px; transform: rotate(-4deg) scale(1.08); }
+  .lwall .lc { display: grid; gap: 12px; align-content: start; }
+  .lwall .lc:nth-child(even) { margin-top: -90px; }
+  .lwall span { display: block; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; position: relative; }
+  .lwall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(17 47 44 / .82), rgb(17 47 44 / .25) 70%); }
+  .lwords { position: relative; z-index: 1; width: min(1180px, 100% - 32px); margin: 0 auto; padding: 110px 0 60px; display: grid; gap: 18px; justify-items: start; }
+  .lwords h1 { display: grid; gap: 8px; justify-items: start; font-size: 4.4rem; line-height: 1; }
+  .lwords h1 > span > span, .lwords .say p { background: var(--felt); padding: 8px 18px 12px; border-radius: 22px; display: inline-block; }
+  .lwords .say { display: grid; gap: 6px; justify-items: start; max-width: 34rem; }
+  .lwords .say p { font: 400 1.2rem/1.45 var(--font-text); color: var(--chalk); padding: 10px 16px; border-radius: 18px; }
+  .lwords .main { border-radius: 30px; }
+  .lwords .news a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--felt-raised); font: 600 1rem/1.2 var(--font-text); }
+  .lwords .news .icon { width: 20px; height: 20px; }
+  .lpair { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 56px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .lcard { display: grid; gap: 14px; align-content: start; padding: 30px; border-radius: 34px; background: var(--felt-raised); scroll-margin-top: 80px; }
+  .lcard p, .lband p { font: 400 1.12rem/1.5 var(--font-text); color: var(--sage); }
+  .lcard ul, .lband ul { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .lcard li, .lband li { position: relative; padding-left: 30px; font: 400 1.08rem/1.45 var(--font-text); }
+  .lcard li::before, .lband li::before { content: ""; position: absolute; left: 4px; top: .5em; width: 12px; height: 12px; border-radius: 4px; background: var(--pay-light); }
+  .lcard .links, .lband .links { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: auto; }
+  .outline { min-height: 60px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border-radius: 30px; box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk); font: 600 1.12rem/1 var(--font-text); }
+  .more { min-height: 48px; display: inline-flex; align-items: center; gap: 8px; font: 600 1.08rem/1 var(--font-text); color: var(--pay-light) !important; }
+  .more .icon { width: 22px; height: 22px; }
+  .lcard .rate { padding: 16px 18px; border-radius: 22px; background: var(--felt-deep); }
+  .lcard .rate b { font: 400 1.35rem/1.25 var(--font-display); color: var(--chalk); }
+  .lcard .rate .big { font-size: 2.2rem; color: var(--pay-light); }
+  .lband { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 72px 0 0; display: grid; gap: 18px; scroll-margin-top: 80px; }
+  .lprice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 30px; border-radius: 34px; background: var(--felt-raised); align-items: center; }
+  .lprice .amount { font: 400 1.2rem/1.3 var(--font-text); color: var(--chalk); }
+  .lprice .amount span { display: block; font: 400 4.2rem/1 var(--font-display); color: var(--pay-light); }
+  .lprice .after { margin: 6px 0 16px; }
+  .lsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; counter-reset: s; }
+  .lsteps li { counter-increment: s; display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: 28px; background: var(--felt-raised); }
+  .lsteps li { padding-left: 24px; } .lsteps li::before { position: static; content: counter(s); width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); font: 400 1.6rem/1 var(--font-display); }
+  .lsteps strong { font: 400 1.5rem/1.15 var(--font-display); }
+  .lsteps span { font: 400 1.05rem/1.45 var(--font-text); color: var(--sage); }
+  .lshow { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+  .lshow > div:first-child { display: grid; gap: 14px; }
+  .lshow.flip { grid-template-columns: auto minmax(0, 1fr); } .lshow.flip > div:first-child { order: 2; }
+  .ldev { width: 300px; height: 620px; border-radius: 44px; padding: 10px; background: #0b1615; overflow: hidden; }
+  .ldev img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; }
+  #pay { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px; align-items: center; }
+  #pay > div:first-child { display: grid; gap: 14px; }
+  .lsplit { display: grid; gap: 16px; padding: 26px; border-radius: 30px; background: var(--felt-raised); }
+  .lsplit .bar { display: grid; gap: 8px; } .lsplit .bar b { font: 600 1.05rem/1.2 var(--font-text); }
+  .lsplit .row { display: flex; gap: 6px; }
+  .lsplit .row > span { min-height: 56px; display: flex; align-items: center; padding: 0 14px; border-radius: 16px; font: 600 1rem/1.2 var(--font-text); }
+  .lsplit .mk { background: var(--pay); color: #fff; } .lsplit .rk { background: var(--felt); color: var(--sage); }
+  .lsplit small { font: 400 .98rem/1.4 var(--font-text); color: var(--sage); }
+  .lclose { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 72px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .lcl { position: relative; aspect-ratio: 16 / 9; border-radius: 34px; overflow: hidden; display: grid; align-content: end; justify-items: start; gap: 14px; padding: 26px; background: var(--ph) center / cover; image-rendering: pixelated; }
+  .lcl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 47 44 / .9), rgb(17 47 44 / 0) 65%); }
+  .lcl > * { position: relative; } .lcl h2 { font-size: 2.2rem; } .lcl .main { border-radius: 30px; min-height: 60px; }
+  .lopen { justify-items: start; } .lopen p { max-width: 44rem; }
+  .lfoot { width: min(1180px, 100% - 32px); margin: 56px auto 0; padding: 32px 0 40px; border-top: 1px solid rgb(255 255 255 / .12); display: grid; grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr)) auto; gap: 20px; align-items: start; }
+  .lfoot .wm { font: 400 1.9rem/1 var(--font-display); }
+  .lfoot nav { display: grid; gap: 2px; } .lfoot nav b { font: 600 1rem/1.4 var(--font-text); margin-bottom: 4px; }
+  .lfoot nav a { min-height: 44px; display: flex; align-items: center; font: 400 1rem/1 var(--font-text); color: var(--sage); }
+  .lfoot small { grid-column: 1 / -1; font: 400 .95rem/1.4 var(--font-text); color: var(--sage); }
+  @media (max-width: 900px) { .lpair, .lclose { grid-template-columns: 1fr; } .lshow, #pay, .lprice { grid-template-columns: 1fr; } .lshow.flip { grid-template-columns: 1fr; } .lshow.flip > div:first-child { order: 0; } .ldev { justify-self: center; } .lfoot { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lfoot .wm, .lfoot .lnc { grid-column: span 3; } .lfoot .lnc { justify-self: start; } }
+  @media (max-width: 600px) { #s-home .top .ways { display: none; } .lwall { grid-template-columns: repeat(3, 1fr); } .lwall .lc:nth-child(n+4) { display: none; } .lwords { padding: 90px 0 40px; } .lwords h1 { font-size: 2.6rem; } .lwords .say p { font-size: 1.05rem; } .lwords .lbtn, .lwords .main { width: 100%; } .lcard { padding: 22px; } .lsteps { grid-template-columns: 1fr; } .lcl { aspect-ratio: 4 / 3; } .lcl .main { width: 100%; } .lfoot { grid-template-columns: 1fr 1fr; } .lfoot .wm, .lfoot .lnc { grid-column: span 2; } .lfoot nav:last-of-type { grid-column: span 2; } }
+  @media (max-height: 500px) { .lhero { min-height: 390px; } .lwords { padding: 72px 0 24px; gap: 10px; } .lwords h1 { font-size: 2.4rem; } .lwords .say p { font-size: 1rem; padding: 6px 12px; } .lwords .news { display: none; } }
 </style>
+
 </head>
 <body class="home">
 <main class="screen">
 
 <!-- The landing page (ruken.io): About for members and makers, How the feed works, the acceptance rate, Get the apps. -->
 <section class="scr" id="s-home">
+  <!-- The landing follows V1's (RukenAppV1 src/routes/about, Lyft's order): the ways in, one line of news, the headline
+       over a wall of games playing with the one blue button, a card for each audience, the price, the steps, three short
+       blocks with the real app beside them, a closing card for each audience, the code, the apps and the links. Its words
+       carry the owner's pitch (2026-12-11 20:57 UTC): players want quick, fun games anywhere and don't call themselves
+       gamers; makers use AI and don't want to sit in a sea of slop. -->
   <header class="top">
     <span class="wm" aria-label="Ruken">Ruken</span>
+    <nav class="ways" aria-label="On this page"><a href="#members">For players</a><a href="#makers">For makers</a></nav>
     <button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button>
     <button class="sin" onclick="location.href='sheets.html#signin'">Sign in</button>
     <button class="lnc" aria-label="Language" onclick="location.href='sheets.html#lang'"><i data-icon="globe"></i><span>English</span></button>
   </header>
-  <div class="hero">
-    <div class="in">
-      <div class="words">
-        <h1>Quick, fun games. Play anywhere.</h1>
-        <p class="lede">Swipe through clips. Tap Play and you're in. Nothing to download, nothing to learn.</p>
-        <div class="btns"><button class="main solid pf startb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><button class="main solid pf feedb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Back to the feed</button><a class="ghost" href="#makers">I make games</a></div>
-        <p class="free">Free while Ruken is in public beta. $9.99 a month after launch.</p>
-      </div>
-      <div class="wall" aria-label="Games on Ruken"><a class="gt" href="game.html#ruken"><span class="clip" data-scene="mossWide"></span><span class="gn"><b>Moss Runner</b><small>Pixel Fern</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="neon"></span><span class="gn"><b>Neon Drift</b><small>Leo Park</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="tavern"></span><span class="gn"><b>Tiny Tavern</b><small>Bramble Co</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="moss" style="filter:hue-rotate(40deg)"></span><span class="gn"><b>Leaf Jump</b><small>Mossy Mia</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="neon" style="filter:hue-rotate(150deg)"></span><span class="gn"><b>Night Bus</b><small>Kip Studio</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="mossWide" style="filter:hue-rotate(-30deg) saturate(1.2)"></span><span class="gn"><b>Frog Island</b><small>Fern &amp; Frog</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="tavern" style="filter:hue-rotate(200deg)"></span><span class="gn"><b>Rainy Cafe</b><small>June Fields</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="moss" style="filter:hue-rotate(160deg) saturate(.7)"></span><span class="gn"><b>Snow Hop</b><small>Nora</small></span></a><a class="gt" href="game.html#ruken"><span class="clip" data-scene="neon" style="filter:hue-rotate(260deg)"></span><span class="gn"><b>Star Loop</b><small>Sam</small></span></a></div>
 
+  <section class="lhero" aria-labelledby="lh1">
+    <div class="lwall" aria-hidden="true">
+      <div class="lc"><span data-scene="moss"></span><span data-scene="neon" style="filter:hue-rotate(150deg)"></span><span data-scene="tavern"></span><span data-scene="moss" style="filter:hue-rotate(160deg) saturate(.7)"></span></div>
+      <div class="lc"><span data-scene="neon"></span><span data-scene="tavern" style="filter:hue-rotate(200deg)"></span><span data-scene="moss" style="filter:hue-rotate(40deg)"></span><span data-scene="neon" style="filter:hue-rotate(260deg)"></span></div>
+      <div class="lc"><span data-scene="tavern"></span><span data-scene="moss" style="filter:hue-rotate(-30deg) saturate(1.2)"></span><span data-scene="neon" style="filter:hue-rotate(90deg)"></span><span data-scene="moss"></span></div>
+      <div class="lc"><span data-scene="moss" style="filter:hue-rotate(40deg)"></span><span data-scene="neon"></span><span data-scene="tavern" style="filter:hue-rotate(120deg)"></span><span data-scene="moss" style="filter:hue-rotate(160deg) saturate(.7)"></span></div>
+      <div class="lc"><span data-scene="neon" style="filter:hue-rotate(150deg)"></span><span data-scene="moss"></span><span data-scene="tavern"></span><span data-scene="neon" style="filter:hue-rotate(260deg)"></span></div>
+      <div class="lc"><span data-scene="tavern" style="filter:hue-rotate(200deg)"></span><span data-scene="neon"></span><span data-scene="moss" style="filter:hue-rotate(-30deg) saturate(1.2)"></span><span data-scene="tavern"></span></div>
     </div>
+    <div class="lwords">
+      <h1 id="lh1"><span><span>Quick, fun games.</span></span><span><span>Play anywhere.</span></span></h1>
+      <div class="say"><p>Ruken is a feed of short game clips. Tap Play and you're in, right here in your browser.</p><p>Nothing to download. Free while Ruken is in public beta.</p></div>
+      <p class="lbtn"><button class="main solid pf startb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><button class="main solid pf feedb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Back to the feed</button></p>
+      <p class="news"><a href="studio.html#home">New: send your game in from Studio, step by step <i data-icon="next"></i></a></p>
+    </div>
+  </section>
+
+  <div class="lpair">
+    <section class="lcard" id="members" aria-labelledby="lmem">
+      <span class="kick">For players</span>
+      <h2 id="lmem">You don't have to be a gamer.</h2>
+      <p>Short, good games for the bus, the couch or your break. Watch a few seconds first. Play the ones you like.</p>
+      <ul>
+        <li>Play anywhere: your phone, tablet or computer. Nothing to install.</li>
+        <li>Five minutes or an hour. Stop any time.</li>
+        <li>No slop. A person plays every game before it goes out.</li>
+        <li>No ads. Not before a game, not during one.</li>
+        <li>Got a controller? Every game works with one.</li>
+      </ul>
+      <p class="links"><button class="outline" onclick="location.href='feed-a-reels.html'">Start playing</button><a class="more" href="#price">See the price</a></p>
+    </section>
+    <section class="lcard" id="makers" aria-labelledby="lmak">
+      <span class="kick">For makers</span>
+      <h2 id="lmak">Made with AI? Welcome. Slop? Not here.</h2>
+      <p>The big stores get thousands of new games a month, and most get almost no players. Ruken is picky: a person plays every game, so yours sits next to good ones.</p>
+      <ul>
+        <li>Use any tools you like. We judge the game, not how it was made.</li>
+        <li>The feed brings you players: new games go to the people likely to love them.</li>
+        <li>Keep 70% of every extra you sell.</li>
+        <li>Half of every membership goes to makers, shared by how long people play.</li>
+        <li>Ship what you already make: Three.js, PixiJS, Godot, Unity, Unreal, GameMaker or Bevy.</li>
+      </ul>
+      <p class="rate" id="rate"><b class="r0">Not every game gets in. Getting in means something.</b><b class="r1"><span class="big">12%</span> of the games sent to Ruken this year got in.</b></p>
+      <p class="links"><button class="outline" onclick="location.href='studio.html#home'">Add your game</button><a class="more" href="#help">Help for makers</a></p>
+    </section>
   </div>
-  <section class="sec" id="members">
-    <header><span class="kick">For players</span><h2>You don't have to be a gamer.</h2><p class="lede">If you've ever played a game on your phone, Ruken is for you.</p></header>
-    <div class="three">
-      <div class="card step"><span class="n"><i data-icon="clock"></i></span><b>Short</b><p class="quiet">Play for five minutes or an hour. Stop any time.</p></div>
-      <div class="card step"><span class="n"><i data-icon="devices"></i></span><b>Anywhere</b><p class="quiet">On the bus, on the couch, on your break. Phone, tablet or computer.</p></div>
-      <div class="card step"><span class="n"><i data-icon="star"></i></span><b>Actually good</b><p class="quiet">A person plays every game before it goes out.</p></div>
-    </div>
-    <p class="quiet padnote">Got a controller? Every game works with one.</p>
-    <div class="secbtns"><button class="main solid pf" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button></div>
-  </section>
 
-  <section class="sec" id="makers">
-    <header><span class="kick">For makers</span><h2>Made with AI? Welcome. Slop? Not here.</h2><p class="lede">The big stores now get thousands of new games a month, and most get almost no players. Here, a person plays every game before it goes out, so yours isn't buried under junk. Use whatever tools you like.</p></header>
-    <div class="split">
-      <div class="facts">
-        <div class="fact"><span class="n"><i data-icon="check"></i></span><span><b>We judge the game, not your tools</b><small>AI, engines, asset packs: all fine. Fun is the bar.</small></span></div>
-        <div class="fact"><span class="n"><i data-icon="play"></i></span><span><b>Seen, not buried</b><small>New games go to the people likely to love them, in their Fresh tab.</small></span></div>
-        <div class="fact"><span class="n"><i data-icon="coin"></i></span><span><b>Keep 70% of every extra</b><small>And half of every membership, shared by play time.</small></span></div>
-        <div class="fact"><span class="n"><i data-icon="code"></i></span><span><b>Ship what you already make</b><small>Three.js, PixiJS, Godot, Unity, Unreal, GameMaker and Bevy.</small></span></div>
+  <section class="lband" id="price" aria-labelledby="lprice">
+    <h2 id="lprice">One price. Every game.</h2>
+    <div class="lprice">
+      <div>
+        <p class="amount"><span>Free</span> while Ruken is in public beta</p>
+        <p class="after">Then $9.99 a month, once Ruken launches.</p>
+        <p><button class="outline" onclick="location.href='join.html#join'">Join Ruken</button></p>
       </div>
-      <div class="rate" id="rate">
-        <span class="kick">Getting in</span>
-        <span class="big r1">12%</span>
-        <b class="r1">of the games sent to Ruken this year got in.</b>
-        <b class="r0">Not every game gets in.</b>
-        <small class="r1">Getting in means something.</small>
-        <small class="r0">Getting in means something.</small>
-        <button class="main solid pf" onclick="location.href='studio.html#home'">Add your game</button>
-      </div>
+      <ul class="perks"><li>Play every game on Ruken</li><li>Your money helps pay the makers whose games you play</li><li>Cancel any time in Settings</li></ul>
     </div>
   </section>
 
-  <section class="sec" id="feedhow">
-    <header><span class="kick">How the feed works</span><h2>Three tabs. You steer them.</h2></header>
-    <div class="tabsdemo">
-      <div class="tabrow"><b>Fresh</b><span>New games picked from what you play, like and skip.</span></div>
-      <div class="tabrow"><b>Followed</b><span>Games from the makers you follow, newest first.</span></div>
-      <div class="tabrow"><b>Your turn</b><span>Games your friends sent you.</span></div>
-      <div class="tabrow"><b>More or less like this</b><span>Tell the feed what you want more of. It listens.</span></div>
+  <section class="lband" id="feedhow" aria-labelledby="lsteps">
+    <h2 id="lsteps">How Ruken works</h2>
+    <ol class="lsteps">
+      <li><strong>Makers send their games</strong><span>From Studio, with a short clip of the game.</span></li>
+      <li><strong>A person plays each one</strong><span>Only the good ones go out.</span></li>
+      <li><strong>You swipe, tap Play and play</strong><span>Your feed learns what you like, and you can steer it.</span></li>
+    </ol>
+  </section>
+
+  <section class="lband lshow" aria-labelledby="lsafe">
+    <div>
+      <span class="kick">For players</span>
+      <h2 id="lsafe">Chosen by people. Safe to play.</h2>
+      <p>A person plays every game before it goes out. No clones, no ads, nothing sneaky.</p>
+      <ul>
+        <li>Games run apart from Ruken. A game never sees your sign-in.</li>
+        <li>Ruken is for people 13 and up. Games marked 18+ are for adults only.</li>
+        <li>See something wrong? Report the game, and we'll take a look.</li>
+        <li>Send a game to a friend. It shows up in their Your turn.</li>
+      </ul>
+      <p><a class="more" href="feed-a-reels.html">Start playing</a></p>
     </div>
+    <div class="ldev" aria-hidden="true"><img src="img/landing/feed.jpg" alt=""></div>
+  </section>
+
+  <section class="lband lshow flip" aria-labelledby="lpage">
+    <div>
+      <span class="kick">For makers</span>
+      <h2 id="lpage">Your clip got seen. Now send them here.</h2>
+      <p>People see your clip and ask where to play. Your Ruken page is the answer: your games, your links and Open to work, one tap from playing.</p>
+      <p><a class="more" href="profile.html#maker.mine">Make your page</a></p>
+    </div>
+    <div class="ldev" aria-hidden="true"><img src="img/landing/maker-page.jpg" alt=""></div>
+  </section>
+
+  <section class="lband" id="pay" aria-labelledby="lpay">
+    <div>
+      <span class="kick">For makers</span>
+      <h2 id="lpay">Makers' pay, in the open</h2>
+      <p>How makers are paid is written down for anyone to read. No secret formula.</p>
+    </div>
+    <div class="lsplit">
+      <div class="bar"><b>An extra someone buys</b><span class="row"><span class="mk" style="flex:70">You get 70%</span><span class="rk" style="flex:30">Ruken 30%</span></span></div>
+      <div class="bar"><b>A member's money</b><span class="row"><span class="mk" style="flex:50">Half to makers, by play time</span><span class="rk" style="flex:50">Half runs Ruken</span></span></div>
+      <small>Tax and payment fees come off first.</small>
+    </div>
+  </section>
+
+  <div class="lclose">
+    <a class="lcl" href="feed-a-reels.html" style="--ph:url('img/landing/friends-playing.png')"><h2>Want to play?</h2><span class="main solid">Start playing</span></a>
+    <a class="lcl" href="studio.html#home" style="--ph:url('img/landing/friends-making.png')"><h2>Made a game?</h2><span class="main solid">Add your game</span></a>
+  </div>
+
+  <section class="lband lopen" aria-labelledby="lopen">
+    <h2 id="lopen">Built in the open.</h2>
+    <p>Most of Ruken's code is on GitHub for anyone to read. The parts that pick what's in your feed and stop cheats stay private.</p>
+    <p><a class="more" href="https://github.com/ruken-io/Ruken"><i data-icon="code"></i>See the code on GitHub</a></p>
   </section>
 
   <section class="sec" id="getapps">
@@ -417,20 +556,16 @@
     </div>
   </section>
 
-  <section class="sec endcta">
-    <h2>Got five minutes? Play something good.</h2>
-    <div class="secbtns"><button class="main solid pf" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><a class="ghost" href="studio.html#home">Add your game</a></div>
-  </section>
-
-  <footer class="foot">
+  <footer class="lfoot">
     <span class="wm">Ruken</span>
-    <nav aria-label="Ruken"><a href="#members">For players</a><a href="#feedhow">How the feed works</a><a href="#makers">For makers</a><a href="#help">Help</a><a href="#apps">Get the apps</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#cookiep">Cookies</a></nav>
+    <nav aria-label="Players"><b>Players</b><a href="feed-a-reels.html">Start playing</a><a href="join.html#join">Join Ruken</a><a href="#help">Help</a></nav>
+    <nav aria-label="Makers"><b>Makers</b><a href="studio.html#home">Add your game</a><a href="#help">Help for makers</a><a href="#pay">How makers are paid</a></nav>
+    <nav aria-label="The small print"><b>The small print</b><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#cookiep">Cookies</a></nav>
     <button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button>
     <small>Ruken, 2026. Texts come from Ruken only. We never ask for your code.</small>
   </footer>
 </section>
 
-<!-- Terms -->
 <section class="scr" id="s-terms">
   <header class="top"><button class="round" aria-label="Back" onclick="location.hash='home'"><i data-icon="back"></i></button><span class="where">Terms</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
   <div class="legal">
@@ -722,7 +857,7 @@
 </main>
 <script>
 // Each hash part becomes a body class. The landing scrolls to its part when the hash names one (#members #feedhow #makers #getapps).
-const PARTS = ['members', 'feedhow', 'makers', 'getapps', 'rate'];
+const PARTS = ['members', 'feedhow', 'makers', 'getapps', 'rate', 'price', 'pay'];
 const v = () => {
   let h = (location.hash || '#home').slice(1);
   const part = PARTS.find((p) => h === p || h.startsWith(p + '.'));

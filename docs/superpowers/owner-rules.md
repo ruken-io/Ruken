@@ -309,3 +309,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 20:57 UTC: the ruken.io landing is GTM optimized and differentiation focused. Players: fun, short games playable anywhere, for people who play games but would not call themselves gamers. Makers: they use AI and don't want to sit in a sea of slop.
 - 2026-12-11 21:01 UTC: do GTM research for the landing; it should be highly optimized for converting.
 - 2026-12-11 21:03 UTC (card): visitors sign in before they play, as now; no play-before-sign-in on the landing.
+- 2026-12-11 21:04 UTC: the landing follows V1's landing (RukenAppV1 /about: Lyft's order, wall of clips behind the words, audience cards, price, steps, real app pictures, makers' pay, closing photo cards, built in the open), which was much better.
