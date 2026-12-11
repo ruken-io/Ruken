@@ -570,6 +570,8 @@
   .wr .top .x { margin-left: auto; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; }
   @media not ((min-width: 601px) and (min-height: 501px)) { .wr .top .x { width: 44px; height: 44px; } }
   /* a report about something not OK gets the same promise as Report this game */
+  /* no owner answer yet on the Feed and game page looks: a failed report keeps "Send report", as the Feed's and game page's report cards do */
+  body.failed.problem #pb .p3 { display: none; } body.failed.problem #pb .p0 { display: inline; }
   #ps .u1 { display: none; } body.unsafe #ps .u0 { display: none; } body.unsafe #ps .u1 { display: inline; }
 </style>
 </head>
