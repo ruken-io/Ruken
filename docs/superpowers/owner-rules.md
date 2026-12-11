@@ -296,3 +296,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 19:19 UTC: the 18+ age check uses Didit (cheapest). 19:23 UTC: face estimate (about $0.10) first, full ID (about $0.33) only when borderline; free face search against banned faces; studio registry check (about $2-3) and proof of address (about $0.20) when a studio applies; maker payout ID check only if Coinflow doesn't do its own; Twilio Verify stays; start on Didit's free plan.
 - 2026-12-11 19:29 UTC: the paid membership will be $9.99 a month (once it's priced; it stays $0 until then).
 - 2026-12-11 19:33 UTC: 50% of each membership goes into the makers' pool; Ruken keeps 30% of each extras sale (makers keep 70%).
+- 2026-12-11 20:16 UTC: the verified tick's photo ID goes through Didit; nobody at Ruken sees the ID ("Show your photo ID" card: "Start with Didit").
