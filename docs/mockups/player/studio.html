@@ -276,7 +276,7 @@
   body.nostart .failed { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: rgb(226 98 94 / .14); } .failed b { font: 600 1.1rem/1.2 var(--font-text); color: #ffb4ae; } .failed span { font: 400 1rem/1.4 var(--font-text); }
   body.nostart .okhint { display: none; }
   body.copy #s-q-files .qbtns .main { background: var(--felt-raised) !important; color: var(--sage); }
-  body.throwq .rdim { display: block; } body.throwq #throwq { display: flex; }
+  body.throwq .rdim { display: block; } body.throwq #throwq { display: flex; } body.throwq.fromq #s-games { display: none !important; }
   @media (max-height: 500px) and (orientation: landscape) { #s-golive .clipbox { width: auto !important; height: 46vh; } }
 
   /* The V1 questions redrawn, empty rooms, the maker's share (16:45-16:46 UTC 12-05). */
@@ -392,6 +392,8 @@
   .ib .plain, .ib .when { grid-column: 3; grid-row: 1 / span 2; } .ib .when { color: var(--sage); font: 400 .95rem/1 var(--font-display); } .ib .plain { background: var(--felt); min-height: 48px; }
   .ib.new b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--pay-light); vertical-align: 2px; }
   #s-inbox .ibempty { display: none; } body.inboxempty #s-inbox .ibempty { display: grid; } body.inboxempty #s-inbox .card { display: none; }
+  body.helpthread #s-helpthread { display: block; } .msgb.mine2 { justify-self: end; } .msgb.rk { justify-self: start; background: var(--felt-raised); }
+  .ib > .icon { grid-column: 3; grid-row: 1 / span 2; width: 22px; height: 22px; color: var(--sage); } .ib .plain { pointer-events: none; }
   @media (max-width: 600px) and (orientation: portrait) { .ib { grid-template-columns: 44px minmax(0, 1fr); } .ib .plain { grid-column: 2; grid-row: auto; justify-self: start; } .ib .when { grid-column: 2; grid-row: auto; } }
   .launch .lh2 { margin-top: 10px; }
   .launch .lnote { color: var(--sage); font: 400 .95rem/1.35 var(--font-text); }
@@ -642,6 +644,76 @@
   body.godot .ech .eg, body.unreal .ech .eu { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); } body.godot .ech .eg::before, body.unreal .ech .eu::before { content: "✓ "; }
   .notyet .bz { display: none; } body.biz .notyet .bz { display: inline; } body.biz .notyet .sm { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { .htile .hgos { grid-column: 1 / -1; } }
+
+  /* ---- End-to-end pass fixes (2026-12-11). Shared: language button and gamepad help in every top row, loading and
+     didn't-load for every screen (.loadng .loadbad), Copied chips (.copied), typing with the phone keyboard (.typing)
+     or our gamepad keyboard (.pad.typing = .keys), the gamepad ring by state (data-cl "...:ring"). ---- */
+  .xh { display: none !important; }
+  html { overflow: auto; } body { overflow: visible !important; }
+  .col, .two { padding-bottom: 120px; }
+  .top .where { flex: 1 1 auto; margin-right: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #s-home .top { justify-content: flex-end; }
+  .top .lnc { flex: none; height: 44px; min-width: 44px; padding: 0 12px; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--felt-raised); color: var(--chalk); font: 600 .95rem/1 var(--font-text); }
+  .top .lnc .icon { width: 20px; height: 20px; }
+  @media (max-width: 600px) { .top .lnc { padding: 0; width: 44px; } .top .lnc span { display: none; } }
+  .top .padq { margin-left: 0; }
+  .stl { display: none !important; }
+  body:is(.loadng, .loadbad) .scr > :not(header):not(.stl):not(.livebg):not(.track) { display: none !important; }
+  body:is(.loadng, .loadbad) .stl { display: grid !important; } body:is(.loadng, .loadbad) .tdim, body:is(.loadng, .loadbad) .nav { display: none !important; }
+  body.loadng .stl .failc, body.loadbad .stl .skl { display: none; }
+  .skl { display: grid; gap: 14px; } .skl i { display: block; border-radius: 26px; background: rgb(255 255 255 / .07); } .skl .k1 { height: 56px; width: 55%; } .skl .k2 { height: 110px; } .skl .k3 { height: 180px; }
+  .stl .failc .main { width: min(420px, 100%); } .stl .failc { border-radius: 32px; }
+  body.pad.loadbad .stl .failc .main { outline: 3px solid #fff; outline-offset: 3px; }
+  .cp { min-height: 44px; min-width: 64px; padding: 0 12px; white-space: nowrap; }
+  .cp .c1 { display: none; } body.copied .cp.cpx .c1 { display: inline; } body.copied .cp.cpx .c0 { display: none; } body.copied .cp.cpx { color: #a8eab3; }
+  body.pad .ring { transform: none !important; box-shadow: none !important; outline: 3px solid #fff !important; outline-offset: 3px; }
+  body.pad .pf.noring { outline: none !important; }
+  body.pad .rpanel .rbot > .go:first-child { outline: 3px solid #fff; outline-offset: 3px; }
+  .osk { display: none; }
+  @media (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+    body.typing:not(.keys) .osk { display: grid; place-items: center; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: 45; background: #d2d7dc; color: #59636d; font: 600 1rem/1 var(--font-text); }
+    body.typing:not(.keys) .qbtns { position: fixed; left: 0; right: 0; bottom: 38vh; z-index: 44; padding: 10px 12px; background: var(--felt); }
+    body.typing:not(.keys) .sticky { bottom: calc(38vh + 12px); } body.typing:not(.keys) :is(.col, .two) { padding-bottom: 50vh; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) { body.typing:not(.keys) .osk { height: 52vh; } body.typing:not(.keys) .qbtns { bottom: 52vh; } body.typing:not(.keys) .sticky { bottom: calc(52vh + 8px); } }
+  body.keys .qbtns { display: flex; position: fixed; left: 0; right: 0; bottom: var(--kb, 280px); z-index: 42; padding: 10px 14px; background: var(--felt); justify-content: flex-end; }
+  body.keys .sticky { bottom: calc(var(--kb, 280px) + 12px); }
+  body:is(.typing, .keys) .tbox { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
+  .rest .caret { display: none !important; } body:is(.typing, .keys) .rest.tbox .caret { display: inline-block !important; }
+  .area.rest, .box.rest { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18); }
+  .padkeys { box-sizing: border-box; max-width: 100vw; } .pk-abc button { padding: 0; } .pk-hints { max-width: calc(100vw - 24px); }
+  .toast .b1 { margin-left: 6px; min-height: 36px; padding: 0 12px; border-radius: 12px; background: var(--felt-raised); color: var(--pay-light); font: 600 .95rem/1 var(--font-text); }
+  .ans small { line-height: 1.35; }
+  .card.outc { border-radius: 32px; } .outc .main { width: min(420px, 100%); }
+
+
+  /* Studio home: each half can be empty on its own (.nomaker, .nocreator; .newmem is both). Signed out: the one sign-in card. */
+  body:is(.nomaker, .nocreator) .htile .h1 { display: none; }
+  body.nomaker .tmk :is(.h0, .harr), body.nocreator .tcr :is(.h0, .harr) { display: none !important; }
+  body.nomaker .tmk small.h1, body.nocreator .tcr small.h1 { display: block; } body.nomaker .tmk .hgo.h1 { display: flex; } body.nocreator .tcr .hgos.h1 { display: flex; }
+  body.signedout .tdim { display: block; } body.signedout #signinp { display: flex; }
+  .hmeta.h0 { cursor: pointer; }
+
+
+  /* Your games: every kind of row (.allrows), other roles (.editor .viewer) and a one-person studio (.solo), done toasts. */
+  .glist2 { display: grid; gap: 18px; }
+  .gwrap { display: grid; gap: 4px; } .tdraft { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; } .tdraft .icon { width: 18px; height: 18px; }
+  .switcher { min-width: 0; white-space: nowrap; } .switcher .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  body:is(.thrown, .saved, .joined, .left, .okd, .sentbk) #s-games .toast { display: flex; }
+  body:is(.okd, .sentbk) #s-games .askrow { display: none !important; }
+  body:is(.editor, .viewer, .solo) .askrow, body:is(.editor, .viewer, .solo) .studio .vb { display: none !important; }
+  body.pad.editor .head .main, body.pad.viewer .head .main { outline: none !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .switcher .avatar { flex: none; } #s-games .top { gap: 8px; } }
+
+
+  /* Throw a draft away from the questions (.fromq), and when it fails (.thfail). Switch studio: rows set in, fits sideways. */
+  .top .tdq { width: 48px; height: 48px; background: var(--felt-raised); color: var(--sage); } .top .tdq .icon { width: 22px; height: 22px; }
+  .rpanel .bad1 { color: #ffb4ae !important; font: 600 1rem/1.4 var(--font-text) !important; }
+  .rpanel .mem:not(.pick) { padding: 8px 14px; border-radius: 20px; } .rpanel .mem + .mem { border-top: 0; }
+  .rpanel .rbot .go { display: flex; align-items: center; justify-content: center; gap: 8px; } .rpanel .rbot .go .icon { width: 22px; height: 22px; }
+  @media (max-height: 500px) and (orientation: landscape) { #switchp .rmid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #switchp .mem { min-height: 52px; padding: 6px 12px; } #switchp .mem small { margin-top: 2px; } }
+  body.pad.switchp #switchp .mem.pick { outline: 3px solid #fff; outline-offset: 2px; } body.pad.switchp #switchp .rbot .go { outline: none; }
+
 </style>
 </head>
 <body class="games">
@@ -649,24 +721,25 @@
 
 <!-- Your games -->
 
-<!-- Studio: what + opens (owner 2026-12-06 21:24 UTC). The Maker studio and the Creator studio, side by side. -->
+<!-- Studio: what + opens (owner 2026-12-06 21:24 UTC). The Maker studio and the Creator studio, side by side.
+     #home.nomaker (no games yet) #home.nocreator (no clips or streams yet) #home.newmem (both) #home.signedout. -->
 <section class="scr" id="s-home">
   <header class="top"><span class="where hm">Studio</span><button class="round padq" aria-label="Gamepad help" onclick="location.hash='home.pad.padhelp'"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="col hcol">
     <h1 class="hh1">Studio</h1>
     <div class="two2">
-      <a class="htile pf" href="#games">
+      <a class="htile tmk pf" href="#games" data-cl="nomaker:noring" onclick="if (document.body.classList.contains('nomaker')) { event.preventDefault(); location.hash = 'gamesempty'; }">
         <span class="hart mk" aria-hidden="true"><span class="clip" data-scene="mossWide"></span></span>
         <span class="htxt"><b>Maker studio</b><small class="h0">Pixel Fern · 3 games</small><small class="h1">Make games? Put yours on Ruken.</small></span>
-        <span class="hmeta h0"><span class="hdot">3</span>new in your studio inbox</span>
-        <span class="hgo h1 main solid"><i data-icon="plus"></i>Add a game</span>
+        <span class="hmeta h0" onclick="event.preventDefault(); location.hash = 'inbox'"><span class="hdot">3</span>new in your studio inbox</span>
+        <span class="hgo h1 main solid" data-cl="pad.nomaker:ring" onclick="event.preventDefault(); event.stopPropagation(); location.hash = 'q-maker'"><i data-icon="plus"></i>Add a game</span>
         <i data-icon="next" class="harr"></i>
       </a>
-      <a class="htile" href="#c-home">
+      <a class="htile tcr" href="#c-home" onclick="if (document.body.classList.contains('nocreator')) { event.preventDefault(); location.hash = 'c-home.cnone.nolink'; }">
         <span class="hart cr" aria-hidden="true"><span class="clip" data-scene="moss"></span><span class="hcam"><i data-icon="camera"></i></span></span>
         <span class="htxt"><b>Creator studio</b><small class="h0">4 fan clips · Twitch linked</small><small class="h1">Post clips of games you love, and show your Twitch or Kick streams.</small></span>
         <span class="hmeta h0"><span class="state wait">1 waiting for a check</span></span>
-        <span class="hgos h1"><span class="hgo main solid"><i data-icon="camera"></i>Post a fan clip</span><span class="hgo plain" onclick="event.preventDefault();location.hash='c-link'"><i data-icon="live"></i>Link your stream</span></span>
+        <span class="hgos h1"><span class="hgo main solid" onclick="event.preventDefault(); event.stopPropagation(); location.hash = 'c-pick'"><i data-icon="camera"></i>Post a fan clip</span><span class="hgo plain" onclick="event.preventDefault(); event.stopPropagation(); location.hash = 'c-link'"><i data-icon="live"></i>Link your stream</span></span>
         <i data-icon="next" class="harr"></i>
       </a>
     </div>
@@ -798,28 +871,43 @@
 </section>
 
 <section class="scr" id="s-games">
-  <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home'"><i data-icon="back"></i></button><button class="switcher"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span>Pixel Fern<i data-icon="down"></i></button><button class="round padq" aria-label="Gamepad help" onclick="location.hash='games.pad.padhelp'"><i data-icon="pad"></i><b>?</b></button><button class="round inboxbtn" aria-label="Studio inbox, 3 new"><i data-icon="bell"></i><span class="dot">3</span></button></header>
+  <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home'"><i data-icon="back"></i></button><button class="switcher" onclick="location.hash='games.switchp'"><span data-off="editor viewer solo"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span></span><span data-on="editor viewer"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span></span><span data-on="solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span class="sn"><span data-off="editor viewer solo">Pixel Fern</span><span data-on="editor viewer">Frog Friends</span><span data-on="solo">Mia</span></span><i data-icon="down"></i></button><button class="round padq" aria-label="Gamepad help" onclick="location.hash=location.hash.slice(1)+'.padhelp'"><i data-icon="pad"></i><b>?</b></button><button class="round inboxbtn" aria-label="Studio inbox, 3 new" onclick="location.hash='inbox'"><i data-icon="bell"></i><span class="dot">3</span></button></header>
   <div class="col">
-    <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid pf"><i data-icon="plus"></i>Add a game</button></div>
-    <button class="studio"><span class="faces"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Your studio · 3 people</small></span><span class="plain">Studio</span></button>
-    <button class="askrow"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's page</b><small>It needs your OK before we check it.</small></span><span class="plain">Look at it</span></button>
-    <button class="game"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
-    <button class="game"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you soon.</small></span><i data-icon="next"></i></button>
-    <button class="game"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button>
+    <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid pf" data-off="editor viewer" onclick="location.hash='q-name'"><i data-icon="plus"></i>Add a game</button></div>
+    <p class="quiet" data-on="editor">You're <b>Can edit</b> here: you change game pages, clips, updates, achievements and talks, and an Owner OKs each change. Only an Owner adds a game.</p>
+    <p class="quiet" data-on="viewer">You're <b>Can see numbers</b> here: tap a game to see its numbers and reviews. You can't change anything.</p>
+    <button class="studio" onclick="location.hash='studiohome'" data-cl="pad.viewer:ring; pad.editor:ring"><span class="faces" data-off="editor viewer solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span class="faces" data-on="editor viewer"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span class="faces" data-on="solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span><b><span data-off="editor viewer solo">Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></span><span data-on="editor viewer">Frog Friends</span><span data-on="solo">Mia</span></b><small data-off="editor viewer solo">Your studio · 3 people</small><small data-on="editor">Can edit · 4 people</small><small data-on="viewer">Can see numbers · 4 people</small><small data-on="solo">Just you</small></span><span class="plain">Team and settings</span></button>
+    <button class="askrow" onclick="location.hash='okchange'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's page</b><small>It needs your OK before we check it.</small></span><span class="plain">Look at it</span></button>
+    <div class="glist2" data-off="editor viewer solo">
+    <button class="game" onclick="location.hash='live'" data-on="!allrows"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
+    <button class="game" onclick="location.hash='live.prelaunch'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state wait">Comes out 30 January</span><small>312 people wishlisted it</small></span><i data-icon="next"></i></button>
+    <button class="game" onclick="location.hash='waiting'" data-on="!allrows"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you in your studio inbox.</small></span><i data-icon="next"></i></button>
+    <button class="game" onclick="location.hash='sentback'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state back">Sent back</span><small>2 small fixes</small></span><i data-icon="next"></i></button>
+    <div class="gwrap" data-on="!thrown"><button class="game" onclick="location.hash='q-about'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button><button class="throw tdraft" onclick="location.hash='throwq'"><i data-icon="bin"></i>Throw Night Lap away</button></div>
+    <button class="game" onclick="location.hash='offhome'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Bog Run</b><span class="state back">Off Ruken</span><small>You took it off on 2 December. Players' saves are kept.</small></span><i data-icon="next"></i></button>
+    </div>
+    <div class="glist2" data-on="editor viewer">
+    <button class="game" onclick="location.hash=document.body.classList.contains('viewer')?'r-numbers':'live'"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Lily Hop</b><span class="state live">Live</span><small>3,020 people played this week</small></span><i data-icon="next"></i></button>
+    <button class="game" onclick="location.hash=document.body.classList.contains('viewer')?'r-numbers':'live'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Pond Party</b><span class="state live">Live</span><small>412 people played this week</small></span><i data-icon="next"></i></button>
+    </div>
+    <div class="glist2" data-on="solo">
+    <button class="game" onclick="location.hash='live'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cloud Hop</b><span class="state live">Live</span><small>96 people played this week</small></span><i data-icon="next"></i></button>
+    </div>
   </div>
+  <div class="toast" role="status"><i data-icon="check"></i><span data-on="thrown">Night Lap thrown away</span><span data-on="saved">Saved. Go on any time from here.</span><span data-on="joined">You're in Pixel Fern</span><span data-on="left">You left Pixel Fern</span><span data-on="okd">Sent for a check. We'll tell you in your studio inbox.</span><span data-on="sentbk">Sent back to Leo</span></div>
 </section>
 <section class="scr" id="s-gamesempty">
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home.newmem'"><i data-icon="back"></i></button><span class="where">Studio</span></header>
   <div class="col">
     <span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span>
-    <div class="empty"><span class="big"><i data-icon="games"></i></span><h2>Make games? Put yours on Ruken.</h2><p class="lede">Answer a few questions, add a clip, and a person checks it. Only the best get in: 12% of games so far. Then anyone can swipe to it and play.</p><button class="main solid"><i data-icon="plus"></i>Add a game</button><div class="aibox"><b>Or let your AI helper do it</b><span>Tell Claude, Cursor or any AI helper: "Put my game on Ruken." It uses the same steps as these screens.</span><code class="cmd">npx ruken mcp<span class="cp">Copy</span></code></div></div>
+    <div class="empty"><span class="big"><i data-icon="games"></i></span><h2>Make games? Put yours on Ruken.</h2><p class="lede">Answer a few questions, add a clip, and a person checks it. Only the best get in. Then anyone can swipe to it and play.</p><button class="main solid pf" onclick="location.hash='q-maker'"><i data-icon="plus"></i>Add a game</button><div class="aibox"><b>Or let your AI helper do it</b><span>Paste this into your AI helper's settings, then tell it: "Put my game on Ruken." It uses the same steps as these screens.</span><code class="cmd">npx ruken mcp<span class="cp cpx">Copy</span></code></div></div>
   </div>
 </section>
 
 <!-- Questions, one per screen -->
 <section class="scr q" id="s-q-name">
   <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 1 of 9</span>
     <h1>What's your game called?</h1>
@@ -831,7 +919,7 @@
 </section>
 <section class="scr q" id="s-q-clips">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 4 of 9</span>
     <h1>Add clips of Moss Runner</h1>
@@ -850,7 +938,7 @@
 </section>
 <section class="scr q" id="s-q-kind">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 6 of 9</span>
     <h1>What kind of game is it?</h1>
@@ -861,7 +949,7 @@
 </section>
 <section class="scr q" id="s-q-age">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 8 of 9</span>
     <h1>What's in Moss Runner?</h1>
@@ -878,7 +966,7 @@
 </section>
 <section class="scr q" id="s-q-when">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 9 of 9</span>
     <h1>When can people play it?</h1>
@@ -900,7 +988,7 @@
 <!-- The V1 questions, redrawn (owner 16:45 UTC 12-05) -->
 <section class="scr q" id="s-q-line">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 2 of 9</span>
     <h1>What's Moss Runner about, in one line?</h1>
@@ -911,7 +999,7 @@
 </section>
 <section class="scr q" id="s-q-about">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 5 of 9</span>
     <h1>Tell players about Moss Runner</h1>
@@ -922,7 +1010,7 @@
 </section>
 <section class="scr q" id="s-q-facts">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 7 of 9</span>
     <h1>Good to know about Moss Runner</h1>
@@ -934,7 +1022,7 @@
   </div>
 </section>
 <section class="scr q" id="s-agree">
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Almost done · first game only</span>
     <h1>The maker deal</h1>
@@ -1239,7 +1327,7 @@
 <!-- First game only: becoming a maker -->
 <section class="scr q" id="s-q-maker">
   <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Your studio · 1 of 4</span>
     <h1>What's your studio called?</h1>
@@ -1252,7 +1340,7 @@
 <!-- The game's files -->
 <section class="scr q" id="s-q-files">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later">Finish later</button></header>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count">Question 3 of 9</span>
     <h1>Where are Moss Runner's files?</h1>
@@ -1335,11 +1423,11 @@
 <section id="switchp" class="rpanel done" role="dialog" aria-labelledby="swh">
   <div class="rtop"><h2 id="swh">Your studios</h2><button class="x" aria-label="Close" onclick="location.hash='games'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-  <button class="mem pick"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Owner · 3 games</small></span><i data-icon="check"></i></button>
-  <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small>Just you · 1 game</small></span></button>
-  <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Frog Friends</b><small>Can edit · 2 games</small></span></button>
+  <button class="mem pick" onclick="location.hash='games'"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></b><small>Owner · 3 games</small></span><i data-icon="check"></i></button>
+  <button class="mem" onclick="location.hash='games.solo'"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small>Just you · 1 game</small></span><i data-icon="next"></i></button>
+  <button class="mem" onclick="location.hash='games.editor'"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Frog Friends</b><small>Can edit · 2 games</small></span><i data-icon="next"></i></button>
   </div>
-  <div class="rbot"><button class="go"><i data-icon="plus"></i>Start a new studio</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='q-maker.another'"><i data-icon="plus"></i>Start a new studio</button></div>
 </section>
 <!-- Leaving as the last Owner (owner card 16:55 UTC; 16:55 UTC: nobody to hand it to, the games go to Ruken or come off) -->
 <section id="leavep" class="rpanel done" role="dialog" aria-labelledby="lvh">
@@ -1429,29 +1517,41 @@
 
 <!-- Studio inbox (owner 17:22 UTC) -->
 <section class="scr" id="s-inbox">
-  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span></header>
   <div class="col">
     <div class="rhd"><h1>Studio inbox</h1><p class="lede">News for Pixel Fern. Your whole team sees it.</p></div>
-    <div class="chips ibchips"><button class="on">Everything</button><button>Needs you</button><button>News</button></div>
-    <div class="card"><div class="ctop"><h2>Needs you</h2></div>
-      <div class="ib new"><span class="ri"><i data-icon="check"></i></span><b>Frog Inn passed our check</b><small>Pick the day players can play it · 3 hours ago</small><button class="plain">Pick a day</button></div>
-      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>Needs an Owner's OK before we check it · 10 minutes ago</small><button class="plain">Look at it</button></div>
-      <div class="ib new"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava needs help with Moss Runner</b><small>"My Hat Pack isn't showing in the game." · 1 hour ago</small><button class="plain">Answer</button></div>
-      <div class="ib new"><span class="ri"><i data-icon="flag"></i></span><b>A player reported a talk</b><small>Moss Runner · "Is the last boss fair?" · 2 hours ago</small><button class="plain">Look at it</button></div>
+    <div class="chips ibchips" data-off="inboxempty"><button data-cl="!needs.!news:on" onclick="location.hash='inbox'">Everything</button><button data-cl="needs:on" onclick="location.hash='inbox.needs'">Needs you</button><button data-cl="news:on" onclick="location.hash='inbox.news'">News</button></div>
+    <div class="card" data-off="news inboxempty"><div class="ctop"><h2>Needs you</h2></div>
+      <button class="ib new" onclick="location.hash='q-when'" data-cl="pad.!news:ring"><span class="ri"><i data-icon="check"></i></span><b>Frog Inn passed our check</b><small>Pick the day members can play it · 3 hours ago</small><span class="plain">Pick a day</span></button>
+      <button class="ib new" onclick="location.hash='okchange'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><b>Leo changed Moss Runner's page</b><small>Needs an Owner's OK before we check it · 10 minutes ago</small><span class="plain">Look at it</span></button>
+      <button class="ib new" onclick="location.hash='sharesyes'"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><b>Mia wants to change shares</b><small>Everyone has to say yes · 30 minutes ago</small><span class="plain">Look at it</span></button>
+      <button class="ib new" onclick="location.hash='helpans'"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span><b>Ava needs help with Moss Runner</b><small>"My Hat Pack isn't showing in the game." · 1 hour ago</small><span class="plain">Answer</span></button>
+      <button class="ib new" onclick="location.hash='r-talks'"><span class="ri"><i data-icon="flag"></i></span><b>A member reported a reply in a talk</b><small>Moss Runner · In "Is the last boss fair?" · 2 hours ago</small><span class="plain">Look at it</span></button>
     </div>
-    <div class="card"><div class="ctop"><h2>News</h2></div>
-      
-      <div class="ib"><span class="ri"><i data-icon="reply"></i></span><b>Ruken answered your question</b><small>"My game shows a black screen"</small><span class="when">2 hours ago</span></div>
-      <div class="ib"><span class="ri"><i data-icon="star"></i></span><b>6 new reviews</b><small>Moss Runner · 5 stars on average</small><span class="when">Today</span></div>
-      <div class="ib"><span class="ri"><i data-icon="bag"></i></span><b>Your sale ended</b><small>Moss Pass sold 48 · you get $54.72</small><span class="when">Monday</span></div>
-      <div class="ib"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo joined Pixel Fern</b><small>Can edit</small><span class="when">Sunday</span></div>
+    <div class="card" data-off="needs inboxempty"><div class="ctop"><h2>News</h2></div>
+      <button class="ib" onclick="location.hash='helpthread'" data-cl="pad.news:ring"><span class="ri"><i data-icon="help"></i></span><b>Ruken answered your question</b><small>"My game shows a black screen" · 2 hours ago</small><i data-icon="next"></i></button>
+      <button class="ib" onclick="location.hash='r-reviews'"><span class="ri"><i data-icon="star"></i></span><b>6 new reviews</b><small>Moss Runner · 5 stars on average · today</small><i data-icon="next"></i></button>
+      <button class="ib" onclick="location.hash='r-store'"><span class="ri"><i data-icon="bag"></i></span><b>Your sale ended</b><small>Moss Pass sold 48 · you get $54.72 · Monday</small><i data-icon="next"></i></button>
+      <button class="ib" onclick="location.hash='team'"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><b>Jo joined Pixel Fern</b><small>Can edit · Sunday</small><i data-icon="next"></i></button>
     </div>
-    <div class="ibempty empty-room"><h2>Nothing new</h2><p class="lede">Checks, reports, reviews and team news show up here.</p></div>
+    <div class="empty ibempty"><span class="big"><i data-icon="bell"></i></span><h2>Nothing new</h2><p class="lede">Checks, reports, reviews and team news show up here.</p></div>
   </div>
 </section>
 
+<!-- Help from Ruken: your question and Ruken's answer, as the member inbox draws it (inbox.html#helpthread). -->
+<section class="scr" id="s-helpthread">
+  <header class="top"><button class="round" aria-label="Back to the studio inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
+  <div class="col">
+    <div class="rhd"><h1>My game shows a black screen</h1><p class="lede">You asked Help from Ruken · Moss Runner</p></div>
+    <div class="msgb mine2"><small>You · yesterday</small><p>Moss Runner shows a black screen on my phone after the last version. It works on my computer.</p></div>
+    <div class="msgb rk"><small>Ruken · 2 hours ago</small><p>Thanks for the clear words! Version 1.4 asks for a phone feature some phones don't have. Turn off "WebGL 2 only" in your build, then send a new version. We'll look again then.</p></div>
+    <div class="note" data-on="hsent"><i data-icon="check"></i><span>Sent. A person answers in your studio inbox.</span></div>
+    <label class="field" data-off="hsent"><div class="area rest tbox"><span class="ph" data-off="typing keys">Write back</span><span data-on="typing keys">Thank you, that fixed it!</span><span class="caret"></span></div></label>
+    <button class="main solid" data-off="hsent" data-cl="!typing.!keys:dim" onclick="location.hash='helpthread.hsent'">Send</button>
+  </div>
+</section>
 
-<!-- Audit 17:45 UTC: the missing ends of new actions -->
+<!-- Audit 17:45 UTC: the missing ends of new actions --><!-- Audit 17:45 UTC: the missing ends of new actions -->
 <section class="scr" id="s-helpans">
   <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
   <div class="col">
@@ -1704,6 +1804,12 @@
     <div class="card sw off"><b>Every new talk</b><small>Only in the studio inbox</small><i></i></div>
   </div>
 </section>
+<!-- Signed out: the + opens Studio with the one sign-in card on top (owner 2026-12-05 23:16 UTC: every signed-out tap gets it). -->
+<section id="signinp" class="rpanel done" role="dialog" aria-labelledby="sih">
+  <div class="rtop"><h2 id="sih">Sign in first</h2><button class="x" aria-label="Close" onclick="location.href='feed-a-reels.html'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Sign in to put your games on Ruken, or to post clips of the games you love.</p></div>
+  <div class="rbot"><button class="go" onclick="location.href='sheets.html#signin'">Sign in</button><button class="alt2" onclick="location.href='sheets.html#signup'">Make an account</button></div>
+</section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
   <div class="rtop"><h2 id="ivh">Invite to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
@@ -1731,11 +1837,12 @@
 </section>
 <div class="dim2"></div>
 <section id="throwq" class="rpanel done" role="dialog" aria-labelledby="thh">
-  <div class="rtop"><h2 id="thh">Throw Night Lap away?</h2><button class="x" aria-label="Close" onclick="location.hash='games'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="thh"><span data-off="fromq">Throw Night Lap away?</span><span data-on="fromq">Throw Moss Runner away?</span></h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).split('.')[0]"><i data-icon="close"></i></button></div>
   <div class="rmid">
   <p>Your answers and clips are deleted. This can't be undone.</p>
+  <p class="bad1" data-on="thfail">That didn't work. Check your Wi-Fi or data, then try again.</p>
   </div>
-  <div class="rbot"><button class="go">Keep it</button><button class="alt2" style="color:#ffb4ae">Throw it away</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash=location.hash.slice(1).split('.')[0]">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash=document.body.classList.contains('fromq')?'games.saved':'games.thrown'"><span data-off="thfail">Throw it away</span><span data-on="thfail">Try again</span></button></div>
 </section>
 <div class="rdim"></div>
 <section id="takeoffp" class="rpanel done" role="dialog" aria-labelledby="toh">
@@ -1762,7 +1869,7 @@
   <div class="rbot"><button class="go" onclick="location.hash='live'">Keep fan clips on</button><button class="alt2 red2" onclick="location.hash='live.fanoff'">Turn off</button></div>
 </section>
 <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
-  <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="location.hash='home.pad'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.padhelp','')"><i data-icon="close"></i></button></div>
   <div class="pfig">
   <span class="pl" data-job="help">This help</span>
   <span class="pl" data-job="back">Back</span>
@@ -1782,13 +1889,38 @@
     <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok">Done</button></div>
   </div>
 </div>
+<div class="osk" aria-hidden="true"><span>Keyboard</span></div>
 </main>
-<script>const v = () => { document.body.className = (location.hash || '#home').slice(1).split('.').join(' '); scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 30); }; v(); addEventListener('hashchange', v); addEventListener('load', () => scrollTo(0, 0));</script>
 <script>
+// Each hash part becomes a body class. A piece marked data-on / data-off shows or hides by state ("a.b c" = a and b, or c;
+// "!a" = not a); data-cl="state:class; state2:class2" adds a class by state (a picked row, the gamepad ring);
+// data-scrollto="state" is where the screen opens scrolled to.
+const M = (c, x) => x.trim().split(/\s+/).some((alt) => alt.split('.').every((k) => (k[0] === '!' ? !c.contains(k.slice(1)) : c.contains(k))));
+const v = () => {
+  const b = document.body; b.className = (location.hash || '#home').slice(1).split('.').join(' '); const c = b.classList;
+  if (c.contains('pad') && c.contains('typing')) c.add('keys');
+  if (c.contains('newmem') || c.contains('signedout')) c.add('nomaker', 'nocreator');
+  document.querySelectorAll('[data-on],[data-off]').forEach((e) => e.classList.toggle('xh', !((!e.dataset.on || M(c, e.dataset.on)) && !(e.dataset.off && M(c, e.dataset.off)))));
+  document.querySelectorAll('[data-cl]').forEach((e) => e.dataset.cl.split(';').forEach((pr) => { const [x, k] = pr.split(':'); if (k) e.classList.toggle(k.trim(), M(c, x)); }));
+  requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
+  scrollTo(0, 0);
+  setTimeout(() => { const t = [...document.querySelectorAll('[data-scrollto]')].find((e) => e.offsetParent && M(c, e.dataset.scrollto)); scrollTo(0, t ? t.getBoundingClientRect().top + scrollY - 96 : 0); }, 40);
+};
+</script>
+<script>
+// Every studio page: the gamepad help button (gamepad only) and the language button in the top row, and one shared
+// loading and didn't-load state (#<screen>.loadng, #<screen>.loadbad).
+document.querySelectorAll('.scr > header.top').forEach((t) => {
+  if (!t.querySelector('.padq')) t.insertAdjacentHTML('beforeend', '<button class="round padq" aria-label="Gamepad help" onclick="location.hash=location.hash.slice(1)+\'.padhelp\'"><i data-icon="pad"></i><b>?</b></button>');
+  t.insertAdjacentHTML('beforeend', '<button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button>');
+  t.insertAdjacentHTML('afterend', '<div class="col stl"><div class="skl" aria-label="Loading"><i class="k1"></i><i class="k2"></i><i class="k2"></i><i class="k3"></i></div><div class="card failc"><div class="ctop"><h2>This didn\'t load</h2></div><p class="lede">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div></div>');
+});
+document.querySelectorAll('.cp').forEach((e) => { if (e.textContent.trim() === 'Copy') e.innerHTML = '<span class="c0">Copy</span><span class="c1">✓ Copied</span>'; });
 document.querySelectorAll('.rpanel .rbot').forEach(host => { const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
   d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span>'; host.appendChild(d); });
 document.querySelectorAll('.rpanel:not(#padhelp) .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x) return;
   const l = document.createElement('button'); l.className = 'lnc'; l.setAttribute('aria-label', 'Language'); l.innerHTML = '<i data-icon="globe"></i><span>English</span>'; t.insertBefore(l, x); });
+v(); addEventListener('hashchange', v); addEventListener('load', () => v());
 </script>
 <script src="shared.js"></script>
 <script src="gamepad.js"></script>
