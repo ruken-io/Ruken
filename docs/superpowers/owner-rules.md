@@ -310,3 +310,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 21:01 UTC: do GTM research for the landing; it should be highly optimized for converting.
 - 2026-12-11 21:03 UTC (card): visitors sign in before they play, as now; no play-before-sign-in on the landing.
 - 2026-12-11 21:04 UTC: the landing follows V1's landing (RukenAppV1 /about: Lyft's order, wall of clips behind the words, audience cards, price, steps, real app pictures, makers' pay, closing photo cards, built in the open), which was much better.
+- 2026-12-11 21:11 UTC: both V1 landing lines still hold for V2: no ads before or during a game; most of Ruken's code is on GitHub, the feed's picking and anti-cheat stay private.
