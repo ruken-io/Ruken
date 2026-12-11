@@ -1,0 +1,4 @@
+- Current task: fix the profile page's Fable visual findings (32 reports, /mnt/project-files/reviews/profile-visual-fable/).
+- Last commit: (shared and page fixes) at 2026-12-11 05:52 UTC.
+- Next step: card fixes by area (report, followers, work viewer, edit page, song, library, feed, settings).
+- Open decisions: none yet.

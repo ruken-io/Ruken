@@ -1251,6 +1251,83 @@
   body.spass:is(.wrongpw, .busy, .nosave, .shortpw) .pw1 .q0 { display: none !important; } body.spass:is(.wrongpw, .busy, .nosave, .shortpw) .pw1 .q1 { display: inline !important; }
   body:not(.les) #langp .rbot .g0.la-es, body.les #langp .rbot .g0.la-en { display: none !important; }
   body.lq1 #langp .langs { display: grid !important; } body.lq1 #langp .langs .lg-es { display: flex !important; }
+  /* ==== Fable visual rerun fixes (12-11) ==== */
+  /* Cards: the same space under the bottom row as above the top row on an upright tablet; an empty bottom row takes no room. */
+  .rpanel .rbot.zero { display: none !important; }
+  /* A card title that would wrap shows the language button as the globe alone; a phone title that still wraps goes a step smaller. */
+  .rpanel .rtop.gl .lnc { padding: 0 !important; width: 44px; } .rpanel .rtop.gl .lnc span { display: none !important; }
+  .rpanel .rtop.sm h2 { font-size: 1.3rem !important; line-height: 1.15; }
+  /* Busy: the whole top row waits together, the language button too. */
+  body.busy .rpanel .rtop :is(.x, .lnc) { opacity: .5; pointer-events: none; }
+  /* Toasts: one note look (felt with a raised edge), words left and the button at the right end. */
+  .gtoast > span { width: 100%; justify-content: space-between; } .gtoast > span > button { margin-left: auto; }
+  .gtoast.incard { background: var(--felt) !important; box-shadow: inset 0 0 0 2px var(--felt-raised) !important; }
+  /* Page toasts stay clear of the song chip: right side on tablets and a phone on its side, above the menu bar on phones. */
+  @media (min-width: 601px) and (max-width: 1099px), (max-height: 500px) and (orientation: landscape) { body:not(.cardon) .gtoast { left: auto !important; right: 16px; transform: none !important; } }
+  @media (max-width: 600px) and (orientation: portrait) { body:not(.cardon) .gtoast { top: 142px !important; } }
+  /* The menu bar keeps a clear edge over anything felt-coloured that scrolls under it. */
+  body .solidpage .nav.glass { box-shadow: 0 0 0 6px var(--felt) !important; }
+  @media (max-height: 500px) and (orientation: landscape) { body .solidpage .nav.glass { box-shadow: 0 0 0 6px var(--felt), 0 -8px 0 0 var(--felt) !important; } }
+  /* The fade under the top bar only once the page has scrolled; the banner rests crisp. */
+  body:not(.scrolled) .top::after { opacity: 0; }
+  /* The playing game is flat at every size. */
+  .feat { box-shadow: none !important; }
+  /* Gamepad rings on the page are drawn inside the button, clear of what is next to it. */
+  body.pad:not(.cardon) .page .pf { outline-offset: -5px !important; }
+  body.pad .rpanel .pf { outline-offset: -3px !important; }
+  /* Sideways phone: Follow and Contact side by side; the tabs and what they hold use the whole width under the person. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .acts { grid-template-columns: 1fr 1fr !important; }
+    .page > :is(.seg, .onlyyou, .tabnone, .tskel, .tfailb, .grid, .works, .revs, .people, .rptlink) { grid-column: 1 / -1; }
+    body.cardon :is(.top, .nav) { visibility: visible !important; }
+  }
+  /* Song chip: solid felt when it won't play, and when there is no banner under it (glass only over a picture). */
+  body:is(.songfail, .nobanner) .solidpage .cover .song.glass { background: var(--felt-raised) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; text-shadow: none !important; box-shadow: none !important; }
+  body.songfail .cover .song .sk1 { color: #ffb4a8; }
+  @media (max-height: 500px) and (orientation: landscape), (min-width: 1100px) { body.nobanner .cover { justify-content: flex-start; } }
+  @media (min-width: 1100px) { body.nobanner .cover .song { margin-left: 28px; } }
+  /* A clip that won't play: one plain felt panel, Try again the felt second button, nothing over the name bar. */
+  body.clipfail .feat { background: var(--felt-raised); } body.clipfail .feat > .clip { visibility: hidden; }
+  .feat .hfail { background: transparent !important; border-radius: 0 !important; }
+  .feat .hfail .solid { background: var(--felt) !important; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .16); }
+  @media (max-width: 600px) { .feat .hfail { bottom: 84px !important; } }
+  /* Upright tablet: Follow and Contact are two equal buttons that don't move when you follow. */
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .who > .acts { display: grid !important; grid-template-columns: repeat(2, 200px); justify-content: center; } .who > .acts > * { width: 100%; } }
+  /* Reviews: the reviewer's own face, five stars of one shape, a plain by-line. */
+  .rv .by .bface { border-radius: 8px; background: linear-gradient(135deg, #9b6bff, #ff6b8b); } body.player .rv .by .bface { background: linear-gradient(135deg, #ffb37a, #e8455f); } body.team .rv .by .bface { background: linear-gradient(135deg, #00b49b, #1c4286); }
+  .rv .st .off { opacity: .35; } .rv .by .bn { flex: 1; min-width: 0; }
+  /* Own colours: the tick and the tab words read on cream. */
+  @media (min-width: 1100px) and (min-height: 600px) { body.custom .who h1 .vb, body.custom .who h1 .vb .icon { color: #1c4286 !important; } }
+  body.custom .seg button { color: #34454c; }
+  body.custom .who h1 .pname, .fonts .fr.f-ob { font-weight: 700; }
+  /* Reposts loading: the same tiles as the grid that comes. */
+  body.tload .tskel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .tskel i { aspect-ratio: 3 / 4; border-radius: 26px; }
+  @media (max-width: 600px) and (orientation: portrait) { body.tload .tskel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+  @media (max-height: 500px) and (orientation: landscape), (min-width: 1100px) { body.tload .tskel { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+  /* Page loading: shapes where the page will be. */
+  @media (max-width: 600px) and (orientation: portrait) { .skel .k1 { height: 110px; border-radius: 24px; } .skel .k2 { width: 72px; height: 72px; border-radius: 24px; margin-top: -44px; } body.pload .pmsg { width: calc(100% - 24px); } .skel .k5 { min-height: 60vh; } }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .skel .k1 { height: 170px; } .skel .k2 { width: 120px; height: 120px; border-radius: 36px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .skel .k2 { width: 64px; height: 64px; border-radius: 22px; } }
+  @media (min-width: 1100px) { body.pload .pmsg { width: min(1180px, 100% - 240px); } body.pload .skel { grid-template-columns: 360px 1fr; column-gap: 48px; } .skel .k1 { height: 240px; } .skel .k2 { width: 120px; height: 120px; border-radius: 36px; } }
+  /* Nothing-here pages: one width for the stacked buttons; centred in the free space on a tablet. */
+  body.hidden .pm :is(.solid, .alt2) { min-width: 220px; justify-content: center; }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .pmsg { padding-bottom: 0; } .pm { min-height: calc(100vh - 76px - 120px); } }
+  .tfailb span { text-wrap: balance; }
+  /* Counts: three on one row sideways; a studio's four as two by two where four don't fit. */
+  @media (max-height: 500px) and (orientation: landscape) { .facts { font-size: .84rem !important; column-gap: 10px !important; } }
+  @media (min-width: 1100px) { .who .facts { column-gap: 12px !important; } }
+  body.team .facts { display: grid !important; grid-template-columns: repeat(2, max-content); column-gap: 22px !important; justify-content: center; }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { body.team .facts { display: flex !important; } }
+  @media (max-height: 500px) and (orientation: landscape), (min-width: 1100px) { body.team .facts { justify-content: start; } }
+  /* Empty tabs: the line and its button sit under the tabs, no tall gap. */
+  .tabnone { min-height: 0 !important; align-content: start; padding: 32px 0 40px; } .tabnone > button { height: auto; align-self: start; justify-self: center; }
+  /* Tile names read on any picture. */
+  .tile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(transparent, rgb(11 36 33 / .72)); pointer-events: none; z-index: 1; } .tile b { z-index: 2; }
+  /* Studio people: the role stays on one line on a phone, the Open to work pill on its own line under it. */
+  @media (max-width: 600px) and (orientation: portrait) { .people .person { flex-wrap: wrap; row-gap: 6px; } .people .person .owork { margin-left: 80px; } }
+  body.svnone.tsaved .tabnone .e-find, body.lvnone.tliked .tabnone .e-find { display: inline-flex; } .tabnone .e-find { background: var(--felt-raised); color: var(--chalk); }
+  @media (max-width: 600px) and (orientation: portrait) { .rows .l7 { display: none; } }
+  /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
 <body class="maker lbig">
@@ -1322,14 +1399,14 @@
         <button class="rw rp1" onclick="go('owned')"><b data-es="Lo que tienes">What you own</b><span class="val"><span class="nw0">2</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
         <button class="rw rp1" onclick="go('feedme')"><b data-es="Tu feed">Your feed</b><i data-icon="next"></i></button>
         <button class="rw rtm" onclick="location.href='studio.html#team'"><b>Your people</b><span class="val">3 people</span><i data-icon="next"></i></button>
-        <button class="rw rnum" onclick="go('nump')"><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0">1,240 visits, last 7 days</span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button>
+        <button class="rw rnum" onclick="go('nump')"><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0">1,240 visits<span class="l7">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button>
       </div>
     </section>
 
     <div class="seg" role="tablist"><button class="s0" onclick="tab('')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <p class="tabnone"><span class="e-gm">No games yet.</span><span class="e-rp">No reposts yet.</span><span class="e-rv">No reviews yet.</span><span class="e-sv">Nothing saved yet.</span><span class="e-lv">Nothing liked yet.</span><span class="e-wk">No work yet.</span>
-      <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add your work</button></p>
+      <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add your work</button><button class="alt2 e-find" onclick="location.href='feed-a-reels.html'"><i data-icon="search"></i>Find games</button></p>
     <div class="tskel"><i></i><i></i><i></i><i></i></div>
     <div class="tfailb"><b>That didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid" onclick="tab(curtab() + '.tload')"><i data-icon="restart"></i>Try again</button></div>
     <div class="grid">
@@ -1352,12 +1429,12 @@
       <a class="wk" href="https://fernandfrog.itch.io/frog-pond" target="_blank" rel="noopener"><span class="wth"><span class="clip" data-scene="tavern"></span><span class="kind glass"><i data-icon="link"></i>Link</span></span><b>Frog Pond, a jam game</b><small>Made in 48 hours</small></a>
     </div>
     <div class="revs">
-      <a class="rv r-pl" href="game.html#reviews"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span class="st">★★★★★</span><p>Short levels, lovely music. The frog at the end made me smile.</p><small class="by"><span class="bface"></span><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · 2 days ago</small></a>
-      <a class="rv r-pl" href="game.html#reviews"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Neon Drift</b><span class="st">★★★★☆</span><p>Fast and pretty. The last track is too hard for me.</p><small class="by"><span class="bface"></span><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · Last week</small></a>
-      <a class="rv r-pl" href="game.html#reviews"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Tiny Tavern</b><span class="st">★★★★★</span><p>I played it three nights in a row.</p><small class="by"><span class="bface"></span><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · In November</small></a>
-      <a class="rv r-mk" href="game.html#reviews"><span class="th"><span class="clip" data-scene="moss"></span></span><b>Coin Hill</b><span class="st">★★★★★</span><p>Every coin is in a clever spot. I want more levels.</p><small class="by"><span class="bface"></span><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · 3 days ago</small></a>
-      <a class="rv r-mk" href="game.html#reviews"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Frog Inn</b><span class="st">★★★★☆</span><p>Cozy and short. The cooking part is the best bit.</p><small class="by"><span class="bface"></span><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · Last week</small></a>
-      <a class="rv r-mk" href="game.html#reviews"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Night Lap</b><span class="st">★★★★★</span><p>The music and the lights are perfect together.</p><small class="by"><span class="bface"></span><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · In November</small></a>
+      <a class="rv r-pl" href="game.html#reviews"><span class="th"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span class="st">★★★★★</span><p>Short levels, lovely music. The frog at the end made me smile.</p><small class="by"><span class="bface"></span><span class="bn"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · 2 days ago</span></small></a>
+      <a class="rv r-pl" href="game.html#reviews"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Neon Drift</b><span class="st">★★★★<span class="off">★</span></span><p>Fast and pretty. The last track is too hard for me.</p><small class="by"><span class="bface"></span><span class="bn"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · Last week</span></small></a>
+      <a class="rv r-pl" href="game.html#reviews"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Tiny Tavern</b><span class="st">★★★★★</span><p>I played it three nights in a row.</p><small class="by"><span class="bface"></span><span class="bn"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · In November</span></small></a>
+      <a class="rv r-mk" href="game.html#reviews"><span class="th"><span class="clip" data-scene="moss"></span></span><b>Coin Hill</b><span class="st">★★★★★</span><p>Every coin is in a clever spot. I want more levels.</p><small class="by"><span class="bface"></span><span class="bn"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · 3 days ago</span></small></a>
+      <a class="rv r-mk" href="game.html#reviews"><span class="th"><span class="clip" data-scene="tavern"></span></span><b>Frog Inn</b><span class="st">★★★★<span class="off">★</span></span><p>Cozy and short. The cooking part is the best bit.</p><small class="by"><span class="bface"></span><span class="bn"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · Last week</span></small></a>
+      <a class="rv r-mk" href="game.html#reviews"><span class="th"><span class="clip" data-scene="neon"></span></span><b>Night Lap</b><span class="st">★★★★★</span><p>The music and the lights are perfect together.</p><small class="by"><span class="bface"></span><span class="bn"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> · In November</span></small></a>
     </div>
     <div class="people">
       <div class="person"><a class="pa pf" href="#maker.lbig"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb"><i data-icon="verified"></i></span></b><small>Art and levels</small></span></a><button class="owork" onclick="location.hash='maker.lbig.work'"><span class="dot"></span>Open to work</button></div>
@@ -1598,7 +1675,7 @@
     <div class="esong es1"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="tm">0:42 to 1:12</span></small></span><button onclick="go('songpick')">Change</button></div>
     <div class="esong es0"><span class="art noart"><i data-icon="sound"></i></span><span><b>No song</b></span><button onclick="go('songpick.sfresh')">Add a song</button></div>
     <h3>Title font</h3>
-    <div class="fonts"><button class="fr on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></button><button class="fr" style="font-family:Georgia,serif">Old Book<i data-icon="check"></i></button><button class="fr" style="font-family:var(--font-text);font-weight:700">Plain Bold<i data-icon="check"></i></button></div>
+    <div class="fonts"><button class="fr on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></button><button class="fr f-ob" style="font-family:Georgia,serif">Old Book<i data-icon="check"></i></button><button class="fr" style="font-family:var(--font-text);font-weight:700">Plain Bold<i data-icon="check"></i></button></div>
     <h3>Colors</h3>
     <div class="pals">
       <button class="pal on"><i class="sw0"><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i><i class="sw1"><b style="background:#004f46"></b><b style="background:#112f2c"></b><b style="background:#006eb8"></b><b style="background:#fff"></b></i><span class="pn">Ruken<span class="ptk"><i data-icon="check"></i></span></span></button>
@@ -1830,7 +1907,7 @@ const signed = () => !document.body.classList.contains('signedout');
 const fol = () => signed() ? go(document.body.classList.contains('followed') ? 'unfollowed' : 'followed') : go('needsign');
 const fol2 = () => signed() ? go((document.body.classList.contains('folg') ? 'folg' : 'fol') + '.pfol') : go('needsign');
 /* A state lower on the page scrolls there, so its shot shows it. */
-const AT = [['tposts', '.seg'], ['treviews', '.seg'], ['tpeople', '.seg'], ['tsaved', '.seg'], ['tliked', '.seg'], ['tworks', '.seg'], ['rpnone', '.seg'], ['tload', '.seg'], ['tfail', '.seg'], ['soundon', '.feat'], ['clipfail', '.feat']];
+const AT = [['tposts', '.seg'], ['treviews', '.seg'], ['tpeople', '.seg'], ['tsaved', '.seg'], ['tliked', '.seg'], ['tworks', '.seg'], ['tload', '.seg'], ['tfail', '.seg'], ['soundon', '.feat'], ['clipfail', '.feat']];
 const v = () => {
   const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' '); persona(); lang(); toastHome();
   requestAnimationFrame(() => {
@@ -1839,6 +1916,7 @@ const v = () => {
     scrollTo(0, 0); let t = null;
     if (!b.classList.contains('player') || [...b.classList].some(k => k !== 'tposts' && AT.some(a => a[0] === k))) for (const [k, sel] of AT) if (b.classList.contains(k)) t = document.querySelector(sel);
     if (t) scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10));
+    if (location.hash === '#maker.lbig.mine') { const y = document.querySelector('.yours'); if (y) scrollTo(0, Math.max(0, y.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10)); }
     const ow = document.querySelector('#editp .owsec'), m = document.querySelector('#editp .rmid');
     if (m) m.scrollTop = b.classList.contains('eow') && ow ? ow.offsetTop - m.offsetTop - 8 : 0;
     const sp = document.querySelector('#setp .rmid'); if (sp) sp.scrollTop = 0;
@@ -1856,10 +1934,17 @@ const v = () => {
     if (b.classList.contains('nosong') || b.classList.contains('nobanner')) into('#editp .ebanner', 40);
     if (b.classList.contains('pad')) { const f = [...document.querySelectorAll('.rpanel .pf')].find(e => e.offsetParent && e.closest('.rmid')); if (f) into('#' + f.closest('.rpanel').id + ' .rmid .pf', 60); }
     document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('one', [...r.children].filter(e => !e.classList.contains('padbar') && getComputedStyle(e).display !== 'none').length === 1));
+    document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('zero', ![...r.children].some(e => getComputedStyle(e).display !== 'none')));
+    fitTitles(); b.classList.toggle('scrolled', scrollY > 4);
     if (sg) { sg.classList.toggle('ovl', sg.scrollLeft > 2); sg.classList.toggle('ovr', sg.scrollLeft + sg.clientWidth < sg.scrollWidth - 2); }
     requestAnimationFrame(() => document.querySelectorAll('.rpanel .rmid').forEach(r => r.classList.toggle('scrolls', r.scrollHeight > r.clientHeight + 2 && r.scrollTop + r.clientHeight < r.scrollHeight - 2)));
   });
 };
+/* A title that wraps: the language button shows the globe alone; on a phone a title that still wraps goes a step smaller. */
+function fitTitles() { document.querySelectorAll('.rpanel .rtop').forEach(t => { t.classList.remove('gl', 'sm'); const h = t.querySelector('h2'); if (!h || !h.offsetParent) return;
+  const lines = () => h.offsetHeight / ((parseFloat(getComputedStyle(h).lineHeight) || parseFloat(getComputedStyle(h).fontSize) * 1.2));
+  if (lines() > 1.4 && t.querySelector('.lnc')) t.classList.add('gl'); if (lines() > 1.4 && innerWidth <= 600) t.classList.add('sm'); }); }
+addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 4), { passive: true });
 v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeout(v, 0));
 /* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
 document.querySelectorAll('.rpanel .rbot').forEach(host => {
