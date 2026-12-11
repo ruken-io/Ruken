@@ -1811,6 +1811,26 @@ body.mine:not(.tlib) .yours { display: none !important; }
 body.tlib :is(.grid, .works, .revs, .people, .tabnone, .tskel, .tfailb, .onlyyou, .rptlink) { display: none !important; }
 body.lgrid .yours { order: -2; }
 @media (max-height: 500px) and (orientation: landscape) { .page > .yours { grid-column: 1 / -1; } }
+
+  /* A creator's page (owner 2026-12-06 20:50 UTC; drawn with the Studio, 2026-12-11): a member who posts fan clips or streams.
+     New states only: #player.creator (their Twitch or Kick under the bio, a Fan clips tab), #player.creator.tclips (the fan clips),
+     #player.creator.onair (live now: a ring on the face and a bar to watch). Approved player pages look as before. */
+  .seg .s9, .strms, .lvbar, .grid .fcl, .face .lvon { display: none; }
+  body.creator .seg .s9 { display: block; } body.creator .strms { display: flex; } body.creator.onair .lvbar { display: flex; }
+  body.tclips .seg .s9 { background: var(--chalk); color: var(--felt-deep); } body.player.tclips .seg .s1 { background: none; color: var(--sage); }
+  body.tclips .grid .gm, body.player.tclips .grid .rp { display: none !important; } body.tclips .grid .fcl { display: block; }
+  .grid .fcl small { position: absolute; left: 12px; right: 12px; bottom: 34px; font: 600 .85rem/1 var(--font-text); text-shadow: var(--glass-ink); opacity: .92; }
+  .strms { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .strms a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 22px; background: var(--felt-raised); color: var(--chalk); text-decoration: none; font: 600 1rem/1 var(--font-text); }
+  .strms .pl2 { padding: 6px 10px; border-radius: 14px; background: var(--felt); font: 700 .85rem/1 var(--font-text); }
+  body.onair .who > .face { box-shadow: 0 0 0 3px var(--felt), 0 0 0 6px #e2625e; position: relative; }
+  .lvbar { align-items: center; gap: 14px; padding: 12px 12px 12px 18px; border-radius: 26px; background: var(--felt-raised); box-shadow: inset 0 0 0 2px #e2625e; }
+  .lvbar .ldot { flex: none; width: 12px; height: 12px; border-radius: 50%; corner-shape: round !important; background: #e2625e; box-shadow: 0 0 0 5px rgb(226 98 94 / .25); }
+  .lvbar span { flex: 1; min-width: 0; display: grid; gap: 4px; } .lvbar b { font: 600 1.1rem/1.2 var(--font-text); } .lvbar small { color: var(--sage); font: 400 .98rem/1.3 var(--font-text); }
+  .lvbar a { flex: none; min-height: 52px; padding: 0 22px; border-radius: 26px; display: inline-flex; align-items: center; gap: 8px; background: var(--pay); color: #fff; text-decoration: none; font: 600 1.1rem/1 var(--font-text); }
+  @media (max-width: 600px) and (orientation: portrait) { .strms { gap: 6px; } .strms a { min-height: 40px; padding: 0 12px 0 6px; gap: 8px; font-size: .92rem; } .strms .pl2 { padding: 5px 8px; font-size: .8rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .strms { justify-content: flex-start; } .strms a { min-height: 38px; font-size: .9rem; } }
+  @media (min-width: 1100px) and (min-height: 600px) { .strms { justify-content: flex-start; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1846,6 +1866,7 @@ body.lgrid .yours { order: -2; }
       </div>
       <p class="bio"><span class="b-mk bnew0">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-mk bnew1">My first game is on the way.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
       <div class="facts"><a class="f-mk fcount" href="javascript:go('fol')"><b><span class="nw0">12.4K</span><span class="nw1">0</span></b><span data-es="seguidores">followers</span></a><a class="f-mk fcount" href="javascript:go('folg')"><b><span class="nw0">180</span><span class="nw1">3</span></b><span data-es="siguiendo">following</span></a><a class="f-mk fcount" href="javascript:tab('')"><b><span class="nw0">4</span><span class="nw1">0</span></b><span data-es="juegos">games</span></a><a class="f-pl fcount" href="javascript:go('fol')"><b><span class="nw0">210</span><span class="nw1">0</span></b>followers</a><a class="f-pl fcount" href="javascript:go('folg')"><b><span class="nw0">96</span><span class="nw1">0</span></b>following</a><a class="f-pl fcount" href="javascript:tab('treviews')"><b><span class="c1">38</span><span class="c0">0</span></b>reviews</a><a class="f-st fcount" href="javascript:go('fol')"><b><span class="nw0">31K</span><span class="nw1">0</span></b>followers</a><a class="f-st fcount" href="javascript:go('folg')"><b><span class="nw0">40</span><span class="nw1">2</span></b>following</a><a class="f-st fcount" href="javascript:tab('tpeople')"><b>3</b>people</a><a class="f-st fcount" href="javascript:tab('')"><b><span class="nw0">4</span><span class="nw1">0</span></b>games</a></div>
+      <div class="strms"><a href="https://www.twitch.tv" target="_blank" rel="noopener"><span class="pl2">Twitch</span>rosaplays</a><a href="https://kick.com" target="_blank" rel="noopener"><span class="pl2">Kick</span>rosaplays</a></div>
       <div class="marks">
         <button class="owork" onclick="go(document.body.classList.contains('mine') ? 'editp.eow' : 'work')"><span class="dot"></span><span data-es="Disponible para trabajar">Open to work</span></button>
         <button class="inteam" onclick="location.hash = document.body.classList.contains('mine') ? 'team.mine' : 'team'"><span class="face"></span>Part of Fern &amp; Frog</button>
@@ -1870,7 +1891,8 @@ body.lgrid .yours { order: -2; }
       <a href="#"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io</span><i data-icon="next"></i></a>
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
-    <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button></div>
+    <div class="lvbar"><span class="ldot"></span><span><b>Live now on Twitch</b><small>Playing Moss Runner · 1.2K watching</small></span><a href="feed-a-reels.html#fresh.live.watch"><i data-icon="live"></i>Watch</a></div>
+    <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button><button class="s9" onclick="tab('tclips')">Fan clips</button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <section class="yours" aria-label="Only you see this">
       <p class="lockline"><i data-icon="lock"></i><span class="lk-me" data-es="Solo tú ves esto.">Only you see this.</span><span class="lk-tm">Only your team sees this.</span></p>
@@ -1893,6 +1915,10 @@ body.lgrid .yours { order: -2; }
     <div class="tskel"><i></i><i></i><i></i><i></i></div>
     <div class="tfailb"><b>That didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid" onclick="tab(curtab() + '.tload')"><i data-icon="restart"></i>Try again</button></div>
     <div class="grid">
+      <a class="tile fcl" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="moss"></div><small>2.3K watched</small><b>Moss Runner</b></a>
+      <a class="tile fcl" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="tavern"></div><small>840 watched</small><b>Frog Inn</b></a>
+      <a class="tile fcl" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="neon"></div><small>1.1K watched</small><b>Neon Drift</b></a>
+      <a class="tile fcl" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="mossWide"></div><small>310 watched</small><b>Moss Runner</b></a>
       <a class="tile gm" href="game.html"><div class="clip" data-scene="moss"></div><span class="badge glass">New</span><b>Moss Runner</b></a>
       <a class="tile gm" href="game.html"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></a>
       <a class="tile gm" href="game.html"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></a>
@@ -1931,12 +1957,12 @@ body.lgrid .yours { order: -2; }
     <span class="wordmark" aria-label="Ruken">R</span>
     <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button>
     <button aria-label="Search" onclick="location.href='feed-a-reels.html#search'"><i data-icon="search"></i></button>
-    <button aria-label="Studio" onclick="navto('studio.html#games')"><i data-icon="plus"></i></button>
+    <button aria-label="Studio" onclick="navto('studio.html#home')"><i data-icon="plus"></i></button>
     <button class="ibell" aria-label="Inbox, 3 new" onclick="navto('inbox.html')"><i data-icon="bell"></i><span class="dot"></span></button>
     <button class="me" aria-label="You" onclick="navto('me')"><i data-icon="you"></i></button>
   </nav>
   <nav class="nav glass" aria-label="Main">
-    <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button><button aria-label="Studio" onclick="navto('studio.html#games')"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new" onclick="navto('inbox.html')"><i data-icon="bell"></i><span class="dot"></span></button><button class="me" aria-label="You" onclick="navto('me')"><i data-icon="you"></i></button>
+    <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button><button aria-label="Studio" onclick="navto('studio.html#home')"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new" onclick="navto('inbox.html')"><i data-icon="bell"></i><span class="dot"></span></button><button class="me" aria-label="You" onclick="navto('me')"><i data-icon="you"></i></button>
   </nav>
   <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved. Players see it now</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before players see it</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Racing taken off</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
   <div class="wviewer" role="dialog" aria-label="Their work">
@@ -2364,13 +2390,13 @@ body.lgrid .yours { order: -2; }
 /* Every tap keeps the page you are on (E2E pass 12-06): go('x') = this page's type, layout and mine/signed out/gamepad, then x. */
 const base = keepTab => { const c = document.body.classList; const t = c.contains('player') ? 'player' : c.contains('team') ? 'team' : 'maker'; let h = t;
   if (t === 'maker') h += '.' + (['llinks', 'lgrid'].find(x => c.contains(x)) || 'lbig');
-  for (const k of ['mine', 'signedout', 'pad', 'custom', 'notopen', 'les', 'nobanner', 'newmk', 'newpl', 'rpnone', 'rvnone', 'svnone', 'lvnone', 'wnone', 'viewer', 'nomemb', 'solo']) if (c.contains(k)) h += '.' + k;
+  for (const k of ['creator', 'onair', 'mine', 'signedout', 'pad', 'custom', 'notopen', 'les', 'nobanner', 'newmk', 'newpl', 'rpnone', 'rvnone', 'svnone', 'lvnone', 'wnone', 'viewer', 'nomemb', 'solo']) if (c.contains(k)) h += '.' + k;
   for (const k of c) if (/^p-/.test(k)) h += '.' + k;
   if (keepTab !== false) { const t = curtab(); if (t) h += '.' + t; } return h; };
 const go = s => { location.hash = base() + (s ? '.' + s : ''); };
 /* Fable E2E rerun 12-11: tabs, lists, Play and the menu bar keep the page you are on. */
 const C = k => document.body.classList.contains(k);
-const TABS = ['tgames', 'tposts', 'treviews', 'tpeople', 'tworks', 'tsaved', 'tliked'];
+const TABS = ['tgames', 'tposts', 'treviews', 'tpeople', 'tworks', 'tsaved', 'tliked', 'tclips'];
 const curtab = () => TABS.find(C) || '';
 const tab = t => { location.hash = base(false) + (t ? '.' + t : ''); };
 const curlist = () => C('folg') ? 'folg' : 'fol';
