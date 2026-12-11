@@ -1,4 +1,0 @@
-- Task: fix ~450 profile consistency findings (Fable rerun, 24 reports), docs only, lane 1
-- Last commit: 5a5f78e (main)
-- Next step: fix by area (top row, buttons, toasts, picked look, code card, lists), reshoot, fixed.md
-- Open decisions: none yet
