@@ -463,7 +463,7 @@
   /* ---- Studio draw (2026-12-11): today's rules on every studio screen, the Studio home behind +, the Creator studio. ---- */
   /* Hashes added: #home (.newmem .pad .padhelp) #c-home (.cnone .onair .unlinkq .cunl .clinked .cdel) #c-pick (.coff .pad.keys)
      #c-up (.cgoing .cfail .clong .cdone) #c-say #c-sent #c-clip (.cwait .cback .chid) #c-link (.lkfail) #live (.fanq .fanoff .pulseon)
-     #q-name.pad.keys #q-facts (Touch and Controller always on). */
+     #q-name.pad.keys #q-facts (Gamepad always on, owner 12-11 19:07). */
 
   /* Cards: centred 560 wide on tablets and sideways (600 on an upright tablet, 640 on a phone held sideways), no shadow,
      language button in the top row; a phone keeps the sheet from the bottom. */
@@ -485,7 +485,7 @@
   .choice.on { box-shadow: inset 0 0 0 2px var(--pay-light); } .choice.on b { color: var(--pay-light); }
   .enter { display: none !important; }
 
-  /* Plays with (owner 2026-12-06 05:00 UTC): every game plays with touch and a controller, so those two can't be unticked. */
+  /* Plays with (owner 2026-12-11 19:07 UTC): every game plays with a gamepad, so it can't be unticked; touch is optional; keyboard and mouse are one option. */
   .tags .lockd { cursor: default; } .tags .lockd .icon { width: 16px; height: 16px; margin: 0 0 0 6px; vertical-align: -2px; opacity: .8; }
   .tags .lockd::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; background: var(--tk); }
   .fgroup .must { font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
@@ -1326,7 +1326,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   /* Picked price: the pale ring and the drawn tick, like every other pick. */
   .prices button.on { position: relative; } .prices button.on::after { content: ""; position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; background: var(--tk); }
   @media (max-width: 600px) and (orientation: portrait) { .prices button.on::after { top: 6px; right: 6px; width: 14px; height: 14px; } }
-  /* Locked chips (Touch, Controller): the tick goes after the word like every picked chip, the lock after it. */
+  /* Locked chips (Gamepad): the tick goes after the word like every picked chip, the lock after it. */
   .tags .lockd::before { display: none !important; }
   .tags .lockd::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -4px; background: var(--tk); order: 3; }
   .tags .lockd { display: inline-flex; align-items: center; } .tags .lockd .icon { order: 4; margin: 0 0 0 6px; }
@@ -1667,9 +1667,11 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <div class="fgroup"><h3>Drinking, smoking or drugs</h3><div class="tags one"><button class="on">None</button><button>Drinking or smoking</button><button>Drugs</button></div></div>
     <div class="fgroup"><h3>Nudity or sex</h3><div class="tags one"><button data-cl="!age18.!refused:on">None</button><button>A little nudity</button><button data-cl="age18:on">Nudity or sex scenes, nothing shown in detail</button><button class="nope" data-cl="refused:on">Sex shown in detail</button></div><p class="bad1" data-on="refused">We can't take games that show sex in detail. Pick another answer to go on.</p></div>
     <div class="fgroup"><h3>Gambling</h3><div class="tags one"><button class="on">None</button><button>With play money</button><button>With real money</button></div></div>
+    <div class="fgroup"><h3>Crude jokes</h3><div class="tags one"><button class="on">None</button><button>Some</button></div></div>
+    <div class="fgroup"><h3>Paid surprise boxes</h3><div class="tags one"><button class="on">None</button><button>Yes, players pay without knowing what's inside</button></div></div>
     <label class="field"><span>Tell players more (you don't have to)</span><div class="area one tbox">One rude word in a song on level 3.<span class="caret"></span></div></label>
-    <div class="card agecard" data-off="age18 refused"><span class="agebig">12+</span><span><b>Moss Runner is for 12 and up</b><small>Players see: "12 and up · A few mild rude words · One rude word in a song on level 3."</small></span></div>
-    <div class="card agecard a18" data-on="age18"><span class="agebig">18+</span><span><b>Moss Runner is for 18 and up</b><small>Only grown-ups who have shown their age can find it or buy its extras. Our team looks at 18+ games before they go live. Players see: "18 and up · Nudity or sex scenes · A few mild rude words."</small></span></div>
+    <div class="card agecard" data-off="age18 refused"><span class="agebig">12+</span><span><b>Moss Runner is for 12 and up</b><small>Players see: "12 and up · A few mild rude words · Players can talk · Extras for sale · One rude word in a song on level 3."</small></span></div>
+    <div class="card agecard a18" data-on="age18"><span class="agebig">18+</span><span><b>Moss Runner is for 18 and up</b><small>Only grown-ups who have shown their age can find it or buy its extras. Our team looks at 18+ games before they go live. Players see: "18 and up · Nudity or sex scenes · A few mild rude words · Players can talk · Extras for sale."</small></span></div>
     <div class="card agecard a0" data-on="refused"><span class="agebig"><i data-icon="close"></i></span><span><b>We can't take Moss Runner like this</b><small>Change the red answer to go on.</small></span></div>
     <p class="hint">Change an answer and the age changes with it. We check it too.</p>
     <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
@@ -1691,7 +1693,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <div class="mo"><button aria-label="Last month"><i data-icon="back"></i></button>January 2027<button aria-label="Next month"><i data-icon="next"></i></button></div>
       <div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span data-cl="!now.!timeset:on; timeset:on; pad:ring">30</span><span>31</span></div>
     </div>
-    <div class="fgroup" data-off="now"><h3>At what time? (Central Time)</h3><div class="tags"><button>9 AM</button><button data-cl="!timeset:on">Noon</button><button>5 PM</button><button>8 PM</button><button data-on="timeset" class="on">3:30 PM</button><button onclick="location.hash='q-when.timep'" data-off="timeset">Another time</button><button onclick="location.hash='q-when.timep'" data-on="timeset">Change time</button></div></div>
+    <div class="fgroup" data-off="now"><h3>At what time? (Central Time)</h3><div class="tags"><button>Midnight</button><button>9 AM</button><button data-cl="!timeset:on">Noon</button><button>5 PM</button><button>8 PM</button><button data-on="timeset" class="on">3:30 PM</button><button onclick="location.hash='q-when.timep'" data-off="timeset">Another time</button><button onclick="location.hash='q-when.timep'" data-on="timeset">Change time</button></div></div>
     <p class="hint" data-off="now timeset">Comes out 30 January at noon Central Time, the same moment for everyone. You can move it later.</p>
     <p class="hint" data-on="timeset">Comes out 30 January at 3:30 PM Central Time, the same moment for everyone. You can move it later.</p>
     <p class="hint" data-on="now">It comes out once we've checked it. We tell you in your Studio inbox.</p>
@@ -1719,10 +1721,10 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   <div class="col">
     <span class="count">Question 5 of 9</span>
     <h1>Tell players about Moss Runner</h1>
-    <label class="field"><div class="area tbox" data-cl="blank:rest"><span class="ph" data-on="blank">What's it like to play? What makes it fun?</span><span data-off="blank full">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</span><span data-on="full">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help. Twelve levels, three worlds, and a secret one if you find every golden leaf. Play with touch, a controller or a keyboard. Your best times stay on your page so friends can try to beat them. New levels come with every season, free for everyone who has the game. Made by two friends in a small town, with music by a cousin who plays the banjo. If you get stuck, the frog gives hints. If you get really stuck, the frog gives better hints. Moss Runner saves on its own, so you can stop any time and go on later from the same spot, on any phone or computer…</span><span class="caret"></span></div></label>
-    <p class="hint" data-off="full blank">It goes on your game page. 212 of 1,000 letters. You can change it later.</p>
-    <p class="hint" data-on="blank">It goes on your game page. Up to 1,000 letters. You can change it later.</p>
-    <p class="hint warn" data-on="full">1,000 of 1,000 letters. That's the most it can hold.</p>
+    <label class="field"><div class="area tbox" data-cl="blank:rest"><span class="ph" data-on="blank">What's it like to play? What makes it fun?</span><span data-off="blank full">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</span><span data-on="full">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help. Twelve levels, three bosses and a secret level if you find every coin. It saves as you go.</span><span class="caret"></span></div></label>
+    <p class="hint" data-off="full blank">It goes on your game page. 189 of 280 letters, the length of a tweet. You can change it later.</p>
+    <p class="hint" data-on="blank">It goes on your game page. Up to 280 letters, the length of a tweet. You can change it later.</p>
+    <p class="hint warn" data-on="full">280 of 280 letters. That's the most it can hold.</p>
     <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
     <div class="qbtns"><a class="plain" href="#q-clips">Back</a><a class="main solid" data-cl="blank:dim" href="#q-kind">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
@@ -1734,7 +1736,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <span class="count" data-off="onechange">Question 7 of 9</span>
     <h1>Good to know about Moss Runner</h1>
     <p class="lede">Tap everything that's true. Players see this on the game page.</p>
-    <div class="fgroup"><h3>Plays with</h3><div class="tags"><button class="lockd" aria-disabled="true">Touch<i data-icon="lock"></i></button><button class="lockd" aria-disabled="true">Controller<i data-icon="lock"></i></button><button class="on" data-cl="pad:ring">Keyboard</button><button>Mouse</button></div><p class="must">Every game on Ruken plays with touch and a controller.</p></div>
+    <div class="fgroup"><h3>Plays with</h3><div class="tags"><button class="lockd" aria-disabled="true">Gamepad<i data-icon="lock"></i></button><button class="on" data-cl="pad:ring">Touch</button><button class="on">Keyboard and mouse</button></div><p class="must">Every game on Ruken plays with a gamepad.</p></div>
     <div class="fgroup"><h3>How many can play</h3><div class="tags"><button class="on">Just you</button><button>Two on one screen</button><button>Online with others</button></div></div>
     <div class="fgroup"><h3>Languages in the game</h3><div class="tags"><button class="on">English</button><button class="on">Spanish</button><button class="on" data-on="langpicked">French</button><button onclick="location.hash='q-facts.langp'"><i data-icon="plus"></i>Add a language</button></div></div>
     <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
@@ -1751,7 +1753,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <p><i data-icon="check"></i><span><b>It's still your game.</b> You keep it, and you can take it off Ruken any time.</span></p>
       <p><i data-icon="check"></i><span><b>We check every game and every change</b> before players see it.</span></p>
       <p><i data-icon="check"></i><span><b>You keep 70% of each sale of an extra.</b> Card fees and tax come off first.</span></p>
-      <p><i data-icon="check"></i><span><b>You get paid when members play.</b> Part of every membership goes into a pool, shared by how long members play each game.</span></p>
+      <p><i data-icon="check"></i><span><b>You get paid when members play.</b> Half of every membership goes into a pool, shared by how long members play each game.</span></p>
       <p><i data-icon="check"></i><span><b>Players can't get refunds on extras,</b> so they must work as you say.</span></p>
       <p><i data-icon="check"></i><span><b>We can take a game off</b> if it breaks the rules. We always tell you why.</span></p>
     </div>
@@ -1784,7 +1786,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <div class="ans"><small>Clips and pictures</small><b>3 clips, 3 pictures</b><span class="mini"><span class="clipbox up" style="aspect-ratio:9/16"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox plus4">+4</span></span><button class="chg" onclick="location.hash='q-clips'">Change</button></div>
       <div class="ans"><small>About it</small><b>Run through a mossy hill country, grab every coin…</b><button class="chg" onclick="location.hash='q-about'">Change</button></div>
       <div class="ans"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><button class="chg" onclick="location.hash='q-kind'">Change</button></div>
-      <div class="ans"><small>Good to know</small><b>Touch, keyboard, controller · Just you · English, Spanish</b><button class="chg" onclick="location.hash='q-facts'">Change</button></div>
+      <div class="ans"><small>Good to know</small><b>Gamepad, touch, keyboard and mouse · Just you · English, Spanish</b><button class="chg" onclick="location.hash='q-facts'">Change</button></div>
       <div class="ans"><small>Who it's for</small><b><span data-off="under18">12 and up · A few mild rude words</span><span data-on="under18">18 and up · Nudity or sex scenes</span></b><button class="chg" onclick="location.hash='q-age'">Change</button></div>
       <div class="ans"><small>Comes out</small><b>30 January 2027, noon Central Time</b><button class="chg" onclick="location.hash='q-when'">Change</button></div>
       <div class="ans"><small>Uses other websites</small><b><span data-off="siteset">None</span><span data-on="siteset">api.mossrunner.dev</span></b><button class="chg" onclick="location.hash='check.sitesp'">Change</button></div>
@@ -1852,7 +1854,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <div class="gamehead">
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
       <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1"><span data-off="held">Coming soon · out 30 January</span><span data-on="held">Waiting for a check</span></span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1"><span data-off="held">Players can find it and wishlist it.</span><span data-on="held">Players see "Coming soon" and can still wishlist it.</span></span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p>
-      <div class="eds" data-on="editions"><span><b>For everyone</b><span class="state live">Live</span></span><span><b>For grown-ups (18+)</b><span class="state wait">Our team is looking</span></span></div>
+      <div class="eds" data-on="editions"><span><b>For everyone</b><span class="state live">Live</span></span><span><b>Uncensored version</b><span class="state wait">Our team is looking</span></span><span><b>Classic version</b><span class="state live">Live</span></span></div>
       <button class="main solid on1 seeit"><span class="pl0"><i data-icon="play"></i>See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1" onclick="location.hash='live.backon'">Put it back on Ruken</button></div>
     </div>
     <div class="note" data-on="passlater"><i data-icon="check"></i><span>Moss Runner is out. Moss Pass joins the store once we've checked it.</span></div>
@@ -1898,11 +1900,11 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg" onclick="location.hash='r-post.edit'">Change</button></div>
       <div class="post has1" data-off="postdel"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg" onclick="location.hash='r-post.edit'">Change</button></div>
       <div class="cbot"><button class="plain" onclick="location.hash='r-post'"><i data-icon="plus"></i>Post an update</button></div></div>
-    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area tbox" data-cl="!typing.!keys:rest; changed:rest" data-scrollto="typing keys">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span data-on="typing keys changed"> New: a secret level!</span><span class="caret"></span></div><span class="quiet"><span data-off="typing keys changed">212 of 1,000 letters</span><span data-on="typing keys changed">233 of 1,000 letters</span></span></div>
+    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area tbox" data-cl="!typing.!keys:rest; changed:rest" data-scrollto="typing keys">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span data-on="typing keys changed"> New: a secret level!</span><span class="caret"></span></div><span class="quiet"><span data-off="typing keys changed">189 of 280 letters</span><span data-on="typing keys changed">210 of 280 letters</span></span></div>
     <div class="card"><div class="ctop"><h2>Clips and pictures</h2></div>
       <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div>
       <div class="cbot"><button class="plain" onclick="location.hash='clips'">Change</button></div></div>
-    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Plays with</small><b>Touch, keyboard, controller</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Players</small><b>Just you</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Languages in the game</small><b>English, Spanish</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-age'"><small>Who it's for</small><b>12 and up · A few mild rude words</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-kind'"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><i data-icon="next" class="farr"></i></button><div class="fact plainf"><small>Out since</small><b><span data-off="nothing">November 2026</span><span data-on="nothing">Today</span></b></div></div></div>
+    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Plays with</small><b>Gamepad, touch, keyboard and mouse</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Players</small><b>Just you</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Languages in the game</small><b>English, Spanish</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-age'"><small>Who it's for</small><b>12 and up · A few mild rude words</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-kind'"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><i data-icon="next" class="farr"></i></button><div class="fact plainf"><small>Out since</small><b><span data-off="nothing">November 2026</span><span data-on="nothing">Today</span></b></div></div></div>
     <p class="quiet" data-off="typing keys changed">Change something to send it for a check.</p>
     <button class="main solid sticky" data-cl="!typing.!keys:dim" onclick="location.hash='r-page.changed'"><span data-off="changed">Send changes for a check</span><span data-on="changed">Sent for a check</span></button>
   </div>
@@ -2082,7 +2084,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <div class="hbars"><div class="hb"><span>United States</span><i style="--w:41%"></i><b>41%</b></div><div class="hb"><span>Mexico</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>United Kingdom</span><i style="--w:9%"></i><b>9%</b></div><div class="hb"><span>Brazil</span><i style="--w:7%"></i><b>7%</b></div><div class="hb"><span>Other places</span><i style="--w:29%"></i><b>29%</b></div></div></div>
     <div class="card"><div class="ctop"><h2>Money</h2></div>
       <div class="hbars"><div class="hb"><span>Moss Pass</span><i style="--w:100%"></i><b>$98.58</b><small>31 sold</small></div><div class="hb"><span>Play time from members</span><i style="--w:52%"></i><b>$51.30</b><small>Your share of the members' pool</small></div><div class="hb"><span>Frog Island</span><i style="--w:41%"></i><b>$40.04</b><small>22 sold</small></div><div class="hb"><span>Night Mode</span><i style="--w:16%"></i><b>$15.96</b><small>14 sold</small></div></div>
-      <p class="quiet">Extras: you keep 70% after card fees and tax. Play time: your share of the pool, by how long members play. Paid on the 1st of each month.</p></div>
+      <p class="quiet">Extras: you keep 70% after card fees and tax. Play time: half of every membership goes into the pool, shared by how long members play. Paid on the 1st of each month.</p></div>
     <div class="card"><div class="ctop"><h2>Reviews and achievements</h2></div>
       <div class="facts"><div class="fact"><small>Score this week</small><b>4.6 · up from 4.5</b></div><div class="fact"><small>New reviews</small><b>14</b></div><div class="fact"><small>Most earned</small><b>Coin Keeper · 64%</b></div><div class="fact"><small>Rarest</small><b>Moon Jump · 2%</b></div></div></div>
     </div>
@@ -2183,12 +2185,13 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <div class="note engine enx e-g"><i data-icon="info"></i><span>GameMaker: pick the <b>HTML5</b> target, build, then send us the folder it makes. <a class="link sg">Short guide</a></span></div>
     <div class="note engine enx e-b"><i data-icon="info"></i><span>Bevy: build it for the web, then send us the folder with index.html in it. The guide has the one command. <a class="link sg">Short guide</a></span></div>
     <div class="note engine enx e-o"><i data-icon="info"></i><span>Something else: if it opens in a web browser from an index.html, it works here. Send that folder. Not sure? <a class="link">Ask us</a></span></div>
-    <div class="card edcard" data-off="zip nogh chooserepo copyfail nostart"><div class="ctop"><h3>Editions</h3></div>
+    <div class="card edcard" data-off="zip nogh chooserepo copyfail nostart"><div class="ctop"><h3>Versions players pick from</h3></div>
       <div class="edr"><span><b>For everyone</b><small class="quiet">These files · branch main</small></span></div>
-      <button class="plain" data-off="edition" onclick="location.hash='q-files.edition'"><i data-icon="plus"></i>Add an 18+ edition</button>
-      <div class="ed18" data-on="edition"><div class="edr"><span><b>For grown-ups (18+)</b><small class="quiet">Its own files · branch adult</small></span><button class="plain">Change</button></div>
-        <div class="edr"><span><b>Its own age answers</b><small class="quiet">Must come out 18+</small></span><button class="plain" onclick="location.hash='q-age.age18'">Answer</button></div>
-        <p class="quiet">Only grown-ups who have shown their age get it. Everyone else gets the everyone edition. Our team looks at it before it goes live, and only a maker 18 or older can send it. Clips and pictures are the same for both, so keep them safe for everyone.</p></div></div>
+      <div class="ed18" data-on="edition"><div class="edr"><span><b>Uncensored version</b><small class="quiet">Its own files · branch uncensored · grown-ups only</small></span><button class="plain">Change</button></div>
+        <div class="edr"><span><b>Uncensored version: its own age answers</b><small class="quiet">Must come out 18+</small></span><button class="plain" onclick="location.hash='q-age.age18'">Answer</button></div>
+        <div class="edr"><span><b>Classic version</b><small class="quiet">Its own files · branch classic · for everyone</small></span><button class="plain">Change</button></div></div>
+      <button class="plain" onclick="location.hash='q-files.edition'"><i data-icon="plus"></i>Add a version</button>
+      <p class="quiet">Add as many as you like, each with its own name and files. Players pick which one to play. A version for grown-ups only shows to people who have shown their age, and only a maker 18 or older can send one. Our team looks at each one before it goes live. Clips and pictures are the same for all of them, so keep them safe for everyone.</p></div>
     <p class="hint okhint">Up to 500 MB. It must start in a web browser.</p>
     <div class="qbtns"><a class="plain" href="#q-line">Back</a><a class="main solid" data-cl="copy nostart copyfail nogh chooserepo zip.!zdone:dim" href="#q-clips">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
@@ -2522,7 +2525,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <p class="ok"><i data-icon="check"></i><span><b>Starts in 2.1 seconds on a phone</b>Under 5 seconds is great.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>34&nbsp;MB</b>Up to 500 MB. Smaller starts faster.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>Runs smoothly on a cheap phone</b>No stutter most of the time.</span></p>
-      <p class="ok"><i data-icon="check"></i><span><b>Works with touch, keyboard and controller</b>As you said in Good to know.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Works with a gamepad, touch, keyboard and mouse</b>As you said in Good to know.</span></p>
       <p class="warn"><i data-icon="info"></i><span><b>No sound until the first tap</b>That's normal in browsers. Nothing to do.</span></p>
       <p class="bad" data-off="clean"><i data-icon="close"></i><span><b>It talks to a website you didn't list</b>api.mossrunner.dev. Add it to your list, or take it out of the game.</span><button class="plain" onclick="location.hash='autocheck.sitesp'">Add it</button></p>
       <p class="ok" data-on="clean"><i data-icon="check"></i><span><b>Talks only to websites you listed</b>api.mossrunner.dev</span></p>
@@ -2539,8 +2542,8 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
     <div class="head"><div class="rhd"><h1>Versions</h1><p class="lede">Every version you sent. Try one, send one, or go back to an old one in one tap.</p></div><button class="main solid" onclick="location.hash='r-version'">Send the newest</button></div>
-    <div class="tags one" data-on="editions"><button data-cl="!adult:on" onclick="location.hash='versions.editions'">For everyone</button><button data-cl="adult:on" onclick="location.hash='versions.editions.adult'">For grown-ups (18+)</button></div>
-    <div class="card" data-off="onev adult">
+    <div class="tags one" data-on="editions"><button data-cl="!adult.!classic:on" onclick="location.hash='versions.editions'">For everyone</button><button data-cl="adult:on" onclick="location.hash='versions.editions.adult'">Uncensored version</button><button data-cl="classic:on" onclick="location.hash='versions.editions.classic'">Classic version</button></div>
+    <div class="card" data-off="onev adult classic">
       <div class="ver" data-on="vwait"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent today · waiting for a check</small></span><span class="state wait">Waiting for a check</span></div>
       <div class="ver vbad" data-on="vback"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent back today</small><span class="why1">The new boss level doesn't start on phones. Fix it, then send it again.</span></span><button class="plain" onclick="location.hash='r-version'">Send again</button></div>
       <div class="ver"><span><b>1.5 · "Faster loading"</b><small>Only playtesters have this</small></span><span class="vbtns"><button class="plain" data-cl="pad:ring" onclick="location.hash='preview'">Try it</button><button class="plain" onclick="location.hash='r-version'">Send to everyone</button></span></div>
@@ -2551,7 +2554,8 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <div class="ver"><span><b>1.2 · "Level 6: the frog pond"</b><small>1 month ago · 31&nbsp;MB</small></span><button class="plain">Go back to this</button></div>
       <div class="ver"><span><b>1.0 · First version</b><small>November · 28&nbsp;MB</small></span><button class="plain">Go back to this</button></div>
     </div>
-    <div class="card" data-on="adult"><div class="ver"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Sent today · from the branch "adult" · 36&nbsp;MB</small></span><span class="state wait">Our team is looking</span></div><p class="quiet">Our team looks at every 18+ version before it goes live. Only grown-ups who have shown their age get this one.</p></div>
+    <div class="card" data-on="adult"><div class="ver"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Sent today · from the branch "uncensored" · 36&nbsp;MB</small></span><span class="state wait">Our team is looking</span></div><p class="quiet">Our team looks at every 18+ version before it goes live. Only grown-ups who have shown their age get this one.</p></div>
+    <div class="card" data-on="classic"><div class="ver live"><span><b>1.2 · "The first levels, as they came out"</b><small>Players have had this for 2 weeks · from the branch "classic" · 22&nbsp;MB</small></span><span class="state live">Live</span></div></div>
     <div class="card" data-on="onev"><div class="ver live"><span><b>1.0 · First version</b><small>Players have this · since today · 28&nbsp;MB</small></span><span class="state live">Live</span></div><p class="quiet">Once you send a new version, the old one shows here so you can go back to it.</p></div>
     <p class="quiet">Saves keep working when you go back. Each version stays for a year.</p>
   </div>

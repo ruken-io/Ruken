@@ -487,8 +487,8 @@
   body.wished .wish .w0 { display: none !important; } body.wished .wish .w1 { display: inline-flex !important; align-items: center; gap: 10px; }
   body.wished .acts .wish.solid { background: var(--pg-card) !important; color: var(--pg-text) !important; box-shadow: inset 0 0 0 2px var(--pg-line); }
   /* Panels on the game page are solid green: there is no clip behind them. */
-  body:is(.sharep, .needsign, .takeback, .adult, .signin, .leaveq) .rdim { display: block; }
-  body.sharep #sharep, body.needsign #ask, body.takeback #takeback, body.adult #adult { display: flex; }
+  body:is(.sharep, .needsign, .takeback, .adult, .signin, .leaveq, .trylink) .rdim { display: block; }
+  body.sharep #sharep, body.needsign #ask, body.takeback #takeback, body.adult #adult, body.trylink #trylink { display: flex; }
   #sharep .faces { display: flex; gap: 16px; overflow: hidden; padding: 4px 2px; }
   #sharep .face { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 72px; font: 600 1rem/1.1 var(--font-text); }
   #sharep .face > span { width: 64px; height: 64px; border-radius: 50%; corner-shape: round; box-shadow: 0 0 0 2px rgb(255 255 255 / .8); }
@@ -2632,7 +2632,7 @@
     <section class="t t-facts box">
       <h2>Good to know</h2>
       <div class="facts">
-        <div><small>Plays with</small><b>Touch, keyboard, gamepad</b></div>
+        <div><small>Plays with</small><b>Gamepad, touch, keyboard and mouse</b></div>
         <div><small>Players</small><b>Just you</b></div>
         <div><small>Words in</small><b>English, Spanish</b></div>
         <div><small>For</small><b>13 and up</b><span class="fnote">A few mild rude words</span></div>
@@ -2917,11 +2917,11 @@
     <p class="h1">Their answer will come to your inbox.</p>
     <div class="rbot"><p class="sbad h0">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go h0"><span class="g0">Send to Pixel Fern</span><span class="g2">Pick what it's about</span><span class="g3">Say what happened</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go h1 pf">Done</button></div>
   </section>
-  <!-- Two editions (owner 15:26 UTC 12-11): a maker can send an 18+ edition beside the one for everyone. Only age-checked grown-ups
-       get this card when they tap Play; everyone else plays the everyone edition and never sees it. -->
+  <!-- Versions (owner 15:26 and 19:05 UTC 12-11): a maker can send as many versions as they like (the Uncensored version is the example).
+       Play opens this card when more than one version is open to you; grown-ups-only versions show only to age-checked grown-ups. -->
   <section id="edp" class="rpanel done" role="dialog" aria-labelledby="edh">
     <div class="rtop"><h2 id="edh">Which one?</h2><button class="x" aria-label="Close" onclick="location.hash='ruken'"><i data-icon="close"></i></button></div>
-    <div class="edrows"><button class="edrow"><span><b>For everyone</b><small>Moss Runner as most people play it.</small></span></button><button class="edrow on"><span><b>For grown-ups (18+)</b><small>More blood and scarier bosses.</small></span><i data-icon="check"></i></button></div>
+    <div class="edrows"><button class="edrow"><span><b>For everyone</b><small>Moss Runner as most people play it.</small></span></button><button class="edrow on"><span><b>Uncensored version</b><small>More blood and scarier bosses.</small></span><i data-icon="check"></i></button><button class="edrow"><span><b>Classic version</b><small>The first levels, as they came out.</small></span></button></div>
     <div class="rbot"><button class="go pf" onclick="location.href='play.html#closed'"><i data-icon="play"></i>Play</button></div>
   </section>
   <section id="adult" class="rpanel done" role="dialog" aria-labelledby="adh">
@@ -2931,6 +2931,14 @@
     <p><span class="ag0">It has:</span><span class="ag1">You can play it when you're 18. It has:</span></p>
     <div class="marks"><span>Blood and gore</span><span>Drugs</span></div>
     <div class="rbot"><button class="go ag0 pf">I'm 18 or over</button><button class="alt2 ag2">Go back</button></div>
+  </section>
+
+  <!-- A try link opened by someone who isn't on the team or a playtester (owner asked 19:12 UTC 12-11): the game's Not out yet page
+       with this card on top. Signed out, the one sign-in card comes first. -->
+  <section id="trylink" class="rpanel" role="dialog" aria-labelledby="tlh">
+    <div class="rtop"><h2 id="tlh">Only playtesters can play it now</h2><button class="x" aria-label="Close" onclick="location.hash='soon'"><i data-icon="close"></i></button></div>
+    <p>Moss Runner isn't out yet. You can ask Pixel Fern to let you playtest it.</p>
+    <div class="rbot"><button class="go pf" onclick="location.hash='soon.asked'"><i data-icon="pad"></i>Ask to playtest</button><button class="alt2" onclick="location.hash='soon'">See the game</button></div>
   </section>
 
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
