@@ -1,4 +1,0 @@
-- Current task: fix the profile switch visual findings (reviews/profile-switch/visual, ~131)
-- Last commit: 6b17f1a (2026-12-11 16:47 UTC)
-- Next step: reshoot changed states to R2, open PR, merge on green, write fixed.md
-- Open decisions: none
