@@ -242,3 +242,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 01:06 UTC (card): changing your phone number asks for your password, texts a code to the new number, and texts the old number that it changed.
 - 2026-12-11 02:20 UTC: "The only new should be just things fixed today": in the R2 galleries, the New mark goes only on states fixed or added today (the owner's day, Central Time); older New marks come off.
 - 2026-12-11 03:40 UTC: "I suppose we should have something like a game library where wishlist games, playtest invited, and played games go? this should be a profile option, but personal to the member like saves" (drawn through the profile fix prompt).
+- 2026-12-11 03:40 UTC (card): the game page is done after its Fable rerun ("Yes, game page is done").
+- 2026-12-11 03:40 UTC: "something like a game library where wishlist games, playtest invited, and played games go ... a profile option, but personal to the member like saves": one private Game library on your own profile page (Played, Wishlist, Playtests).
