@@ -267,7 +267,7 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Play | (no button yet) | Extras while playing, and the buy card a game opens; back in the game with it unlocked | 9 | 9 |
 | Play | (no button yet) | The achievement pop-up when a game reports one | 2 | 9 |
 | Studio, Help from Ruken | Read (each quick answer) | Help articles | 12 | 11 |
-| Studio, Files and Ruken kit | Unity, Godot, Unreal, GameMaker, Bevy; Guide; 2-minute guide; How your game tells Ruken | The engine guides and the kit guide | 7 | 4 |
+| Studio, Files and Ruken kit | Three.js, PixiJS, Godot, Unity, GameMaker, Bevy, Unreal; Guide; 2-minute guide; What we're watching (Unreal); How your game tells Ruken | The engine guides and the kit guide | 7 | 4 |
 | Studio, Check and send | Why we check games; How it works | Why and how Ruken checks a game | 7 | 4 |
 | Studio, Agreement | Read the whole deal | The maker agreement in full | 7 | 4 |
 | Studio, Money | Change (bank); Leo can add a bank or a crypto wallet | Add a bank or a crypto wallet through Coinflow | 10 | 10 |
@@ -524,7 +524,7 @@ Checked again 2026-12-05 against the Maker studio mockup (`docs/mockups/player/s
 | Studios: a studio owns games and the page; people belong to several, each as Owner, Can edit or Can see numbers; invites; shown or hidden on the page | 4 | V1 ties games and `MakerPage` to one user (owner's cards, 16:53-16:55 UTC) |
 | A Can edit change waiting for an Owner's OK, with who changed what | 4 | Before the Ruken check (owner's card, 16:55 UTC) |
 | Leaving a studio: hand over to an Owner, or give the games to Ruken, or take them off | 4 | Owner, 16:55 UTC |
-| Verified ticks: maker or business, the request, what was checked, when given or taken away | 7 | Free, never bought (owner, 16:54 UTC); business needs a legal name, number and a company email |
+| Verified ticks: maker or business, the request, what was checked, when given or taken away | 7 | Free, never bought (owner, 16:54 UTC); business needs a legal name, number and a company email. Owner 2026-12-11 14:13 UTC: only a few get one, a little less strict than old Twitter; a studio also gives its real business address (no PO box). Drawn rules: 3 months on Ruken, 5,000 players, no broken rules in 6 months, page picture and line, photo ID (maker), two-step sign-in, a link back; a person looks at every ask |
 | Age worked out from answers: fighting, scary, rude words, grown-up things, and a free note | 4 | Replaces picking the age (owner's card, 16:53 UTC); V1's `ContentMark` has 3 values |
 
 Already in V1's database: drafts and where the maker stopped, the agreement (`MakerAgreement`), age rating and content marks (blood and gore, sex or nudity, drugs), other websites (`connectHosts`), the "show how many played" switch, new versions (`GamePull`), taken off and thrown away (`GameState`), wishlists, play time by day, the maker name and address (`MakerPage`).
