@@ -1,4 +1,4 @@
-- Task: draw the Studio (Studio home behind +, Maker studio to today's rules, Creator studio, creators on feed/game/profile); brief /mnt/project-files/reviews/studio-draw/brief.md
-- Last commit: 7f04e39 (2026-12-11 09:33 UTC)
-- Next: studio.html rules block and Studio home
-- Open decisions: none yet
+- Current task: draw the Studio (Studio home behind +, Maker studio to today's rules, Creator studio, creators on feed/game/profile); brief /mnt/project-files/reviews/studio-draw/brief.md
+- Last commit: 5e8916e (2026-12-11 09:38 UTC)
+- Next step: commit studio.html, then fan clips, live streams and the pulse on the feed
+- Open decisions: what turning fan clips off does to clips already up (drawn: hidden, back when turned on again; card to owner)
