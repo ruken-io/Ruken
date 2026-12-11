@@ -1,0 +1,4 @@
+- Task: fix the 401 Studio audit findings (studio, playtesters, feed and game creator states)
+- Last commit: c8bc2a1 (2026-12-11T16:15Z)
+- Next step: push, open the draft PR, mark ready, queue auto-merge
+- Open decisions: game.html #adult card vs mature rule 2 (told coordinator)
