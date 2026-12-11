@@ -780,6 +780,38 @@
   .steps p.bad { margin: 0 -10px; padding: 12px 10px; border-radius: 16px; background: rgb(226 98 94 / .14); box-shadow: inset 0 0 0 2px rgb(226 98 94 / .5); } .steps p.bad b { color: #ffb4ae; }
   .mcheck > span:not(.spin) { flex: 1 1 0; min-width: 0; }
   #s-sentback .left .quiet { order: 4; } #s-sentback .left .note { order: 6; }
+  body.share #s-golive { display: block; } body.golive.share .rdim { display: block; } body.golive.share #glshare { display: flex; }
+  .accepted .clipbox.gl { display: block; width: min(520px, 100%) !important; aspect-ratio: 16 / 9; border-radius: 24px; max-height: none; }
+  @media (orientation: portrait) { .accepted .clipbox.gl { width: min(520px, 100%, 48vh) !important; } }
+  .glb { display: grid; gap: 12px; width: min(420px, 100%); }
+  #s-golive .top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; background: none; }
+  @media (max-height: 500px) and (orientation: landscape) { .accepted { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: center; text-align: left; justify-items: start; padding-top: 56px; } .accepted h1 { font-size: 2.4rem; } .accepted > :not(.clipbox) { grid-column: 1; } .accepted .clipbox.gl { grid-column: 2; grid-row: 1 / span 4; width: 100% !important; } .accepted .rate.big { justify-self: start; } .glb { grid-template-columns: 1fr 1fr; width: 100%; } }
+  .shrow button { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); width: 100%; } .shrow .icon { width: 22px; height: 22px; }
+  #glshare .bad1 { color: #ffb4ae; font-weight: 600; }
+  body.held .launch h2.lh2 { color: inherit; } body.held .launch h2.lh1 { color: #ffb4ae; }
+  .swtoast { display: none !important; } body.swfail .swtoast { display: flex !important; } body.swfail .ftoast { display: none !important; }
+  body.swfail .feedsw .s-pulse i { background: var(--felt); } body.swfail .feedsw .s-pulse i::after { right: auto; left: 4px; background: var(--sage); }
+  #s-live .col { padding-bottom: 140px; } #s-versions .col { padding-bottom: 140px; }
+  .launch .lgo { display: grid; grid-template-columns: 24px minmax(0, 1fr) 22px; gap: 10px; align-items: center; min-height: 48px; text-align: left; font: 400 1.02rem/1.35 var(--font-text); } .launch .lgo .icon { width: 20px; height: 20px; } .launch .lgo > .icon:last-child { color: var(--sage); }
+  .launch .lrow2 { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; font: 400 1.02rem/1.35 var(--font-text); } .launch .lrow2 .icon { width: 20px; height: 20px; color: #a8eab3; } .launch .lrow2 .plain { min-height: 44px; background: var(--felt); }
+  .launch .main { justify-self: start; }
+  .room .pl1i { display: none; } body.prelaunch .room .pl1i { display: inline-block; }
+  .feedsw .link { display: inline; min-height: 0; color: var(--pay-light); font-weight: 600; }
+  .eds { display: grid; gap: 8px; margin: 4px 0 6px; } .eds > span { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .eds b { font: 600 1.02rem/1.2 var(--font-text); }
+  body.pad #s-live .room.ring { outline: 3px solid #fff; outline-offset: 3px; }
+  .vtoast { display: flex; } .toast .link { display: inline; min-height: 0; margin-left: 6px; color: var(--pay-light); font-weight: 600; }
+  .vbtns { display: flex; gap: 8px; flex-wrap: wrap; } .ver .why1 { display: block; margin-top: 6px; font: 600 .98rem/1.35 var(--font-text); color: #ffb4ae; }
+  .ver.vbad { margin: 0 -10px; padding: 12px 10px; border-radius: 16px; background: rgb(226 98 94 / .14); }
+  body.vfail .toast.vtoast { display: flex; }
+  #s-r-version .sw { grid-template-columns: minmax(0, 1fr) auto; } #s-r-version .sw .wnew { grid-column: 1; display: block; padding: 10px 14px; border-radius: 14px; background: var(--felt); font: 400 1rem/1.4 var(--font-text); } #s-r-version .sw .link { grid-column: 1; justify-self: start; min-height: 44px; } #s-r-version .sw > i { grid-column: 2; grid-row: 1; }
+  #s-r-version .bad1 { color: #ffb4ae; font-weight: 600; } #s-r-version .drop { margin-top: 10px; width: 100%; }
+  .steps p.nu > .icon { color: var(--sage) !important; }
+  .kitline { flex-wrap: wrap; } .kitline .kl { min-width: 0; overflow-wrap: anywhere; } @media (max-width: 600px) { .kitline { display: grid; } .kitline .cp { justify-self: start; margin-left: 0; } }
+  .pkg { display: grid; gap: 10px; } .pkg b { font: 600 1.15rem/1.2 var(--font-text); } .pkg .main { justify-self: start; }
+  #s-kit .quiet .link { display: inline; min-height: 0; color: var(--pay-light); font-weight: 600; }
+  .edcard { display: grid; gap: 10px; } .edr { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .edr b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .edr .plain { min-height: 44px; background: var(--felt); }
+  .edcard > .plain { justify-self: start; background: var(--felt); } .ed18 { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .1); }
+  @media (orientation: portrait) { #s-golive .accepted { padding-top: 72px; padding-bottom: 32px; } }
 </style>
 </head>
 <body class="games">
@@ -1187,44 +1219,43 @@
 </section>
 <section class="scr" id="s-live">
   <div class="livebg" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
-  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span></header>
   <div class="col" style="width:min(1000px, 100% - 32px)">
     <div class="gamehead">
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
-      <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1">Coming soon · out 30 January</span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1">Players can find it and wishlist it.</span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p><button class="main solid on1"><i data-icon="play"></i><span class="pl0">See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1">Put it back on Ruken</button></div>
+      <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1"><span data-off="held">Coming soon · out 30 January</span><span data-on="held">Waiting for a check</span></span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1"><span data-off="held">Players can find it and wishlist it.</span><span data-on="held">Players see "Coming soon" and can still wishlist it.</span></span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p>
+      <div class="eds" data-on="editions"><span><b>For everyone</b><span class="state live">Live</span></span><span><b>For grown-ups (18+)</b><span class="state wait">Our team is looking</span></span></div>
+      <button class="main solid on1"><span class="pl0"><i data-icon="play"></i>See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1">Put it back on Ruken</button></div>
     </div>
-    <div class="card launch"><div class="ctop"><h2>Needed before 30 January</h2></div>
+    <div class="note" data-on="passlater"><i data-icon="check"></i><span>Moss Runner is out. Moss Pass joins the store once we've checked it.</span></div>
+    <div class="card launch"><div class="ctop"><h2 class="lh1"><span data-off="held">Needed before 30 January</span><span data-on="held">Still needed</span></h2></div>
       <p class="ok"><i data-icon="check"></i><span>Clips and page checked by us</span></p>
-      <p class="ok"><i data-icon="check"></i><span>Release day and time picked</span></p>
+      <div class="lrow2 ok"><i data-icon="check"></i><span>Comes out 30 January, noon Central Time</span><button class="plain" onclick="location.hash='q-when'">Change</button></div>
       <p><i data-icon="todo"></i><span>Moss Pass checked by us (only because you sell it)</span></p>
-      <small class="lnote">Moss Runner comes out on time once these 3 are done. If one isn't, the release waits until it is.</small>
-      <div class="note heldnote"><i data-icon="info"></i><span>30 January came, but Moss Pass isn't checked yet, so Moss Runner is waiting. It comes out as soon as the check is done.</span></div>
+      <small class="lnote">Moss Runner comes out on time once the last one is done. If Moss Pass isn't checked by then, it can come out without it.</small>
+      <div class="note heldnote"><i data-icon="info"></i><span>30 January came, but Moss Pass isn't checked yet, so Moss Runner is waiting.</span></div>
+      <button class="main solid" data-on="prelaunch.!held" onclick="location.hash='live.passlater'">Come out on time without Moss Pass</button>
+      <button class="main solid" data-on="held" onclick="location.hash='live.passlater'">Come out now without Moss Pass</button>
+      <small class="lnote" data-on="prelaunch">Moss Pass joins the store once we've checked it.</small>
       <h2 class="lh2">Good ideas</h2>
-      <p><i data-icon="todo"></i><span>Try it on a phone with your preview link</span></p>
-      <p><i data-icon="todo"></i><span>Playtest with at least 5 people</span></p>
-      <p><i data-icon="todo"></i><span>Check the Spanish words our AI wrote</span></p>
+      <button class="lgo" onclick="location.hash='preview'"><i data-icon="todo"></i><span>Try it on a phone with your preview link</span><i data-icon="next"></i></button>
+      <button class="lgo" onclick="location.href='playtesters.html'"><i data-icon="todo"></i><span>Playtest with at least 5 people</span><i data-icon="next"></i></button>
+      <button class="lgo" onclick="location.hash='langcheck'"><i data-icon="todo"></i><span>Check the Spanish words our AI wrote</span><i data-icon="next"></i></button>
       <small class="lnote">You don't have to do these.</small></div>
     <div class="rooms">
-      <button class="room"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="bag"></i></span><span><b>Store</b><small>3 on sale, 1 season pass</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="star"></i></span><span><b>Achievements</b><small>12 · 2 waiting for a check</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="games"></i></span><span><b>Numbers</b><small>1,240 played this week</small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small>4.6 from 128 · 3 new</small></span><span class="dot">3</span></button>
-      <button class="room"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button>
-      <button class="room"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0">Off · it's out now</span><span class="pl1">Off</span></small></span><i data-icon="next"></i></button>
-      <button class="room"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small>Live: 1.4 · try, send, or go back</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="pad"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="link"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="info"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
+      <button class="room" data-cl="pad:ring" onclick="location.hash='r-page'"><span class="ri"><i data-icon="edit"></i></span><span><b>Game page</b><small>About, what's new, clips, good to know</small></span><i data-icon="next"></i></button><button class="room"><span class="ri"><i data-icon="taste"></i></span><span><b>Make it yours</b><small>Your colours, font and banner</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-store'"><span class="ri"><i data-icon="bag"></i></span><span><b>Store</b><small>3 on sale, 1 season pass</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-ach'"><span class="ri"><i data-icon="star"></i></span><span><b>Achievements</b><small>12 · 2 waiting for a check</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-numbers'"><span class="ri"><i data-icon="bars"></i></span><span><b>Numbers</b><small><span class="pl0">1,240 played this week</span><span class="pl1">312 wishlisted</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='r-reviews'"><span class="ri"><i data-icon="reply"></i></span><span><b>Reviews</b><small><span class="pl0">4.6 from 128 · 3 new</span><span class="pl1">None yet</span></small></span><span class="dot pl0">3</span><i data-icon="next" class="pl1i"></i></button><button class="room" onclick="location.hash='r-talks'"><span class="ri"><i data-icon="share"></i></span><span><b>Talks</b><small>34 talks · 1 reported</small></span><span class="dot">1</span></button><button class="room" onclick="location.href='playtesters.html'"><span class="ri"><i data-icon="pad"></i></span><span><b>Playtesters</b><small><span class="pl0">On · testing 1.5</span><span class="pl1">On · 6 people</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='versions'"><span class="ri"><i data-icon="restart"></i></span><span><b>Versions</b><small><span class="pl0">Live: 1.4 · try, send, or go back</span><span class="pl1">Ready: 1.0</span></small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='kit'"><span class="ri"><i data-icon="code"></i></span><span><b>Ruken kit</b><small>Saves, achievements, the buy card</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='langs'"><span class="ri"><i data-icon="globe"></i></span><span><b>Languages</b><small>Page in 2 of 3 languages</small></span><i data-icon="next"></i></button><button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Who changed what, and when</small></span><i data-icon="next"></i></button>
     </div>
     <div class="card feedsw"><div class="ctop"><h2>In the feed</h2></div>
-      <button class="sw s-fan" onclick="location.hash = document.body.classList.contains('fanoff') ? 'live' : 'live.fanq'"><b>Fan clips</b><small><span class="f0">Members can post clips of Moss Runner. We check each one. 12 are up.</span><span class="f1">Off. Members can't post clips of Moss Runner.</span></small><i></i></button>
-      <button class="sw s-pulse" onclick="location.hash = document.body.classList.contains('pulseon') ? 'live' : 'live.pulseon'"><b>Playing now</b><small><span class="p0">Off. Turn it on to show how many are playing beside the name.</span><span class="p1">Shows how many are playing beside the name.</span></small><i></i></button>
+      <button class="sw s-fan" onclick="location.hash = document.body.classList.contains('fanoff') ? 'live' : 'live.fanq'"><b>Fan clips and streams</b><small><span class="f0"><span class="pl0">Members can post clips of Moss Runner and stream it. We check each clip. <a class="link" href="game.html#ruken.fans">12 clips are up</a></span><span class="pl1">Members can post clips of Moss Runner and stream it. We check each clip. None yet.</span></span><span class="f1">Off. The 12 clips are hidden and streams don't show. Turn it on and they show again.</span></small><i></i></button>
+      <button class="sw s-pulse" onclick="location.hash = document.body.classList.contains('pulseon') ? 'live' : 'live.pulseon'"><b>Playing now</b><small><span class="p0">Off. Turn it on to show how many are playing beside the name.</span><span class="p1">On. 312 playing now. When nobody is playing, the mark hides.</span></small><i></i></button>
     </div>
-    <button class="offbtn on1">Take Moss Runner off Ruken</button>
+    <button class="offbtn on1" onclick="location.hash='live.takeoff'">Take Moss Runner off Ruken</button>
   </div>
 </section>
 
 <!-- Room: Game page -->
-<div class="toast ftoast" role="status"><i data-icon="check"></i><span class="f1">Fan clips are off</span><span class="p1">Playing now is on</span></div>
+<div class="toast ftoast" role="status"><i data-icon="check"></i><span class="f1">Fan clips and streams are off</span><span class="p1">Playing now is on</span></div>
+<div class="toast swtoast" role="status"><i data-icon="close"></i><span>Didn't save. Try again.</span></div>
 <section class="scr" id="s-r-page">
   <div class="toast" role="status"><i data-icon="check"></i>Sent. Players see it once we've checked it.</div>
   <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span><button class="later">See the page</button></header>
@@ -1472,6 +1503,12 @@
     <div class="note engine enx e-g"><i data-icon="info"></i><span>GameMaker: pick the <b>HTML5</b> target, build, then send us the folder it makes. <a class="link">Short guide</a></span></div>
     <div class="note engine enx e-b"><i data-icon="info"></i><span>Bevy: build it for the web, then send us the folder with index.html in it. The guide has the one command. <a class="link">Short guide</a></span></div>
     <div class="note engine enx e-o"><i data-icon="info"></i><span>Something else: if it opens in a web browser from an index.html, it works here. Send that folder. Not sure? <a class="link">Ask us</a></span></div>
+    <div class="card edcard" data-off="zip nogh chooserepo"><div class="ctop"><h3>Editions</h3></div>
+      <div class="edr"><span><b>For everyone</b><small class="quiet">These files · branch main</small></span></div>
+      <button class="plain" data-off="edition" onclick="location.hash='q-files.edition'"><i data-icon="plus"></i>Add an 18+ edition</button>
+      <div class="ed18" data-on="edition"><div class="edr"><span><b>For grown-ups (18+)</b><small class="quiet">Its own files · branch adult</small></span><button class="plain">Change</button></div>
+        <div class="edr"><span><b>Its own age answers</b><small class="quiet">Must come out 18+</small></span><button class="plain" onclick="location.hash='q-age.age18'">Answer</button></div>
+        <p class="quiet">Only grown-ups who have shown their age get it. Everyone else gets the everyone edition. Our team looks at it before it goes live, and only a maker 18 or older can send it. Clips and pictures are the same for both, so keep them safe for everyone.</p></div></div>
     <p class="hint okhint">Up to 500 MB. It must start in a web browser.</p>
     <div class="qbtns"><a class="plain" href="#q-line">Back</a><a class="main solid" data-cl="copy nostart copyfail nogh chooserepo zip.!zdone:dim" href="#q-clips">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
@@ -1479,23 +1516,28 @@
 <!-- Passed the check -->
 <section class="scr" id="s-golive">
   <div class="livebg" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
+  <header class="top"><button class="round" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button><span class="where"></span></header>
   <div class="col accepted">
     <span class="rate big"><i data-icon="star"></i>Only 12% of games get in</span>
     <h1>You're in.</h1>
-    <p class="lede">Moss Runner is live on Ruken. It's one of 8 games that got in this week.</p>
-    <span class="clipbox" style="width:min(520px,100%);aspect-ratio:16/9;border-radius:24px"><div class="clip" data-scene="mossWide"></div></span>
-    <button class="main solid" style="width:min(420px,100%)">See your game</button>
-    <button class="plain" style="width:min(420px,100%)"><i data-icon="share"></i>Share the news</button>
+    <p class="lede" data-off="soon">Moss Runner is live on Ruken. It's one of 8 games that got in this week.</p>
+    <p class="lede" data-on="soon">Moss Runner comes out 30 January at noon Central Time. Until then, players can find it and wishlist it. We tell you in your studio inbox the moment it's out.</p>
+    <span class="clipbox gl"><div class="clip" data-scene="mossWide"></div></span>
+    <div class="glb"><button class="main solid" onclick="location.hash='live'">Go to your game's home</button>
+    <button class="plain" onclick="location.hash='golive.share'"><i data-icon="share"></i>Share the news</button></div>
   </div>
 </section>
 <!-- New version room -->
 <section class="scr" id="s-r-version">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
     <div class="rhd"><h1>New version</h1><p class="lede">Send your newest files. Players keep the version they have until we've checked the new one.</p></div>
-    <div class="card"><div class="ans"><small>Players have</small><b>Sent 2 weeks ago · "Saves your spot"</b></div><div class="ans"><small>Newest on GitHub</small><b>3 hours ago · "Level 7: windy cliffs"</b></div></div>
-    <div class="sw card"><b>Post it in What's new</b><small>We add an update to your game page when it goes out.</small><i></i></div>
-    <button class="main solid">Send the newest version for a check</button>
+    <div class="card"><div class="ans"><small>Players have</small><b>1.4 · "Level 7: windy cliffs"</b></div>
+      <div class="ans" data-off="nogh"><small>Newest on GitHub, becomes 1.6</small><b>3 hours ago · "Faster loading and a new boss"</b></div>
+      <div data-on="nogh"><small class="quiet">No GitHub linked. Drop in a .zip with an index.html inside. It becomes 1.6.</small><button class="drop"><span class="big"><i data-icon="up"></i></span><b>Pick a .zip</b><small class="quiet">or drop it here</small></button></div></div>
+    <div class="sw card"><b>Post it in What's new</b><small>When it goes out, your game page says:</small><span class="wnew">"Faster loading and a new boss in the last world."</span><button class="link" onclick="location.hash='r-post'">Change the words</button><i></i></div>
+    <p class="bad1" data-on="rfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid" data-cl="going:dim" onclick="location.hash='versions.vwait'"><span data-off="going rfail">Send the newest version for a check</span><span data-on="going">Sending…</span><span data-on="rfail"><i data-icon="restart"></i>Try again</span></button>
   </div>
 </section>
 
@@ -1777,17 +1819,25 @@
 
 <!-- S4 Versions -->
 <section class="scr" id="s-versions">
-  <div class="toast" role="status"><i data-icon="check"></i>Players have 1.3 again. It was checked before, so it's live now.</div>
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="toast" role="status" data-on="rollback"><i data-icon="check"></i><span>Players have 1.3 again. <button class="link" onclick="location.hash='versions'">Undo</button></span></div>
+  <div class="toast vtoast" role="status" data-on="vfail"><i data-icon="close"></i><span>Didn't go back. Players still have 1.4. <button class="link" onclick="location.hash='versions.rollq'">Try again</button></span></div>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head"><div class="rhd"><h1>Versions</h1><p class="lede">Every version you sent. Go back to an old one in one tap.</p></div><button class="main solid">Send the newest</button></div>
-    <div class="card">
-      <div class="ver live"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Players have this · since 3 days ago · 34 MB</small></span><span class="state live">Live</span></div>
-      <div class="ver"><span><b>1.5 · "Faster loading"</b><small>Playtesters have this · playtest branch</small></span><span class="state wait">Playtest</span></div>
-      <div class="ver"><span><b>1.3 · "Saves your spot"</b><small>2 weeks ago · 33 MB</small></span><button class="plain">Go back to this</button></div>
+    <div class="head"><div class="rhd"><h1>Versions</h1><p class="lede">Every version you sent. Try one, send one, or go back to an old one in one tap.</p></div><button class="main solid" onclick="location.hash='r-version'">Send the newest</button></div>
+    <div class="tags one" data-on="editions"><button data-cl="!adult:on" onclick="location.hash='versions.editions'">For everyone</button><button data-cl="adult:on" onclick="location.hash='versions.editions.adult'">For grown-ups (18+)</button></div>
+    <div class="card" data-off="onev adult">
+      <div class="ver" data-on="vwait"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent today · waiting for a check</small></span><span class="state wait">Waiting for a check</span></div>
+      <div class="ver vbad" data-on="vback"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent back today</small><span class="why1">The new boss level doesn't start on phones. Fix it, then send it again.</span></span><button class="plain" onclick="location.hash='r-version'">Send again</button></div>
+      <div class="ver"><span><b>1.5 · "Faster loading"</b><small>Only playtesters have this</small></span><span class="vbtns"><button class="plain" data-cl="pad:ring" onclick="location.hash='preview'">Try it</button><button class="plain" onclick="location.hash='r-version'">Send to everyone</button></span></div>
+      <div class="ver live" data-off="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Players have this · since 3 days ago · 34 MB</small></span><span class="state live">Live</span></div>
+      <div class="ver" data-on="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>3 days ago · 34 MB</small></span><button class="plain" onclick="location.hash='versions'">Go forward to this</button></div>
+      <div class="ver live" data-on="rollback"><span><b>1.3 · "Saves your spot"</b><small>Players have this · since just now · 33 MB</small></span><span class="state live">Live</span></div>
+      <div class="ver" data-off="rollback"><span><b>1.3 · "Saves your spot"</b><small>2 weeks ago · 33 MB</small></span><button class="plain" onclick="location.hash='versions.rollq'">Go back to this</button></div>
       <div class="ver"><span><b>1.2 · "Level 6: the frog pond"</b><small>1 month ago · 31 MB</small></span><button class="plain">Go back to this</button></div>
       <div class="ver"><span><b>1.0 · First version</b><small>November · 28 MB</small></span><button class="plain">Go back to this</button></div>
     </div>
+    <div class="card" data-on="adult"><div class="ver"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Sent today · from the branch "adult" · 36 MB</small></span><span class="state wait">Our team is looking</span></div><p class="quiet">Our team looks at every 18+ version before it goes live. Only grown-ups who have shown their age get this one.</p></div>
+    <div class="card" data-on="onev"><div class="ver live"><span><b>1.0 · First version</b><small>Players have this · since today · 28 MB</small></span><span class="state live">Live</span></div><p class="quiet">Once you send a new version, the old one shows here so you can go back to it.</p></div>
     <p class="quiet">Saves keep working when you go back. Each version stays for a year.</p>
   </div>
 </section>
@@ -1810,22 +1860,23 @@
   <div class="rmid">
   <p>Players get 1.3 right away. It was checked before, so it doesn't wait for us. You can go forward to 1.4 again any time.</p>
   </div>
-  <div class="rbot"><button class="go">Go back to 1.3</button><button class="alt2">Keep 1.4</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='versions.rollback'">Go back to 1.3</button><button class="alt2" onclick="location.hash='versions'">Keep 1.4</button></div>
 </section>
 
 <!-- S6 The Ruken kit -->
 <section class="scr" id="s-kit">
-  <header class="top"><button class="round" aria-label="Back to Moss Runner"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="rhd"><h1>Ruken kit</h1><p class="lede">Small pieces your game can use. Add one line, then use what you need.</p></div>
-    <code class="cmd big">&lt;script src="https://ruken.io/kit.js"&gt;&lt;/script&gt;<span class="cp">Copy</span></code>
+    <div class="rhd"><h1>Ruken kit</h1><p class="lede"><span data-off="godot">Small pieces your game can use. Add one line, then use what you need.</span><span data-on="godot">Small pieces your game can use. Add our Godot package, then use what you need.</span></p></div>
+    <code class="cmd big kitline" data-off="godot"><span class="kl">&lt;script src="https://ruken.io/kit.js"&gt;&lt;/script&gt;</span><span class="cp cpx">Copy</span></code>
+    <div class="card pkg" data-on="godot"><b>Ruken kit for Godot</b><small class="quiet">Add it from the Godot Asset Library, or download it.</small><button class="main solid"><i data-icon="down"></i>Get the Godot package</button></div>
     <div class="card steps">
-      <p class="ok"><i data-icon="check"></i><span><b>Saves on every device</b>Moss Runner uses it. Players carry on where they stopped.</span><button class="plain">Guide</button></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Saves on every device</b>Moss Runner uses it. Players carry on where they stopped.</span><button class="plain" data-cl="pad:ring">Guide</button></p>
       <p class="ok"><i data-icon="check"></i><span><b>Achievements</b>12 set up. Your game sends one line when a player gets one.</span><button class="plain">Guide</button></p>
-      <p class=""><i data-icon="bag"></i><span><b>The buy card</b>Opens your store inside the game. Not used yet.</span><button class="plain">Guide</button></p>
-      <p class=""><i data-icon="games"></i><span><b>Events for Numbers</b>Tell us when a level starts and ends, to see where players stop.</span><button class="plain">Guide</button></p>
+      <p class="nu"><i data-icon="bag"></i><span><b>The buy card</b>Opens your store inside the game. Not used yet, so players can buy only from your game page.</span><button class="plain">Guide</button></p>
+      <p class="nu"><i data-icon="bars"></i><span><b>Events for Numbers</b>Tell us when a level starts and ends, to see where players stop.</span><button class="plain">Guide</button></p>
     </div>
-    <p class="quiet">Custom web games, like Three.js or PixiJS, just add the line above. Godot, Unity, Unreal, GameMaker and Bevy each have a ready-made package. Your AI helper can add it for you.</p>
+    <p class="quiet">Custom web games, like Three.js or PixiJS, add the line. Godot, Unity, Unreal, GameMaker and Bevy each have a ready-made package. <button class="link" onclick="location.hash='agent'">Your AI helper can add it for you</button></p>
   </div>
 </section>
 
@@ -1954,6 +2005,13 @@
     <div class="sites"><div class="site"><b>api.mossrunner.dev</b><button class="plain">Remove</button></div><div class="sbox tbox"><span>Add a website, like scores.mygame.com</span></div></div></div>
   <div class="rbot"><button class="go" onclick="location.hash=document.body.classList.contains('autocheck')?'autocheck.clean':'check.siteset'">Done</button></div>
 </section>
+<section id="glshare" class="rpanel done" role="dialog" aria-labelledby="gsh">
+  <div class="rtop"><h2 id="gsh">Share Moss Runner</h2><button class="x" aria-label="Close" onclick="location.hash='golive'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><code class="cmd">ruken.io/g/moss-runner<span class="cp cpx">Copy</span></code>
+    <div class="shrow"><button><i data-icon="share"></i>More ways to share</button></div>
+    <p class="bad1" data-on="shfail">That didn't work. Try again.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='golive'">Done</button></div>
+</section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
   <div class="rtop"><h2 id="ivh">Invite to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
@@ -2008,9 +2066,9 @@
   <div class="rbot"><button class="go" onclick="location.hash='c-home'">Keep it linked</button><button class="alt2 red2" onclick="location.hash='c-home.cunl'">Unlink</button></div>
 </section>
 <section id="fanq" class="rpanel done" role="dialog" aria-labelledby="fqh">
-  <div class="rtop"><h2 id="fqh">Turn fan clips off?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><p>Members can't post new clips of Moss Runner, and the 12 already up are hidden. Turn it back on any time and they show again.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='live'">Keep fan clips on</button><button class="alt2 red2" onclick="location.hash='live.fanoff'">Turn off</button></div>
+  <div class="rtop"><h2 id="fqh">Turn fan clips and streams off?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Members can't post new clips of Moss Runner, the 12 already up are hidden, and streams of Moss Runner stop showing in the feed. Turn it back on any time and they show again.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='live'">Keep them on</button><button class="alt2 red2" onclick="location.hash='live.fanoff'">Turn off</button></div>
 </section>
 <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
   <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.padhelp','')"><i data-icon="close"></i></button></div>
