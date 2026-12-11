@@ -345,7 +345,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | The text code screen (texts not email) | 3 | Drawn: sheets `#code` `.wrong` `.resent` |
 | "What should friends call you?" after the code (name and member address) | 3 | Drawn: sheets `#name` `#name.taken` |
 | About you: birthday kept, country and state filled in (online servers and player place) | 3 | Drawn: sheets `#about` |
-| Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent #keep #needcookies`, you `#one.cookies`; the full Cookies page is slice 6 |
+| Cookie consent notice and the Cookies page (cookie consent) | 3 | Drawn: sheets `#consent` (.ckon) `#keep`, profile Settings `scook` (.ckoff), site.html `#cookiep`; sign-in cookies always on, two switches everywhere (owner card 2026-12-11 22:55 UTC) |
 | A parent's yes by texted link for under-18s (learned feed I) | 3 | Drawn: sheets `#parent #parentsent #parentask #parentdone` with every state, inbox `#inbox #inbox.pnope`, you `#one.teen` |
 | Delete my account, 14-day wait (V2 22:17) | 3 | Drawn: profile Settings, Delete my account (with Keep my account) |
 | Change name, phone and password (everything editable D) | 3 | Drawn: profile Settings (Name, Phone number with its code, Password) |
