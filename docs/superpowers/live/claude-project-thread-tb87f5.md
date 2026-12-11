@@ -1,0 +1,4 @@
+- Task: profile owner fixes 07:53 UTC 12-11 (Add work buttons; Library tab on your own page)
+- Last commit: a401ff8 (2026-12-11 08:14 UTC)
+- Next: open PR, green, merge; write fixed.md
+- Open decisions: none

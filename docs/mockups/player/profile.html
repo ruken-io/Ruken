@@ -1791,6 +1791,26 @@ body.pload .skel { margin-top: -8px; }
 @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .skel .k2 { margin-top: -84px !important; } .skel .k3 { margin-top: -2px; } }
 @media (max-height: 500px) and (orientation: landscape) { .skel .k3 { margin-top: -4px; } }
 @media (min-width: 1100px) { .skel .k2 { margin-top: -88px !important; } .skel :is(.k2, .k3, .k4) { margin-left: 28px; } .skel .k5 { margin-top: 14px; } }
+/* Owner 07:53 UTC 12-11: "phone has elements outside the button". The picked Add work kind shows its tick in place of its
+   picture, so icon and words fit a third of the row at every size; a failed picture's Try again sits at the tile's foot,
+   clear of Take it off in the corner. */
+#addworkp .three button { gap: 8px; }
+body:not(.awvid, .awlink) #addworkp .aw0 .icon:first-child, body.awvid #addworkp .aw1 .icon:first-child, body.awlink #addworkp .aw2 .icon:first-child { display: none !important; }
+body:not(.awvid, .awlink) #addworkp .aw0 .icon:last-child, body.awvid #addworkp .aw1 .icon:last-child, body.awlink #addworkp .aw2 .icon:last-child { width: 22px !important; height: 22px !important; }
+body.awfail #addworkp .awup .awre { top: auto !important; bottom: 6px; width: 40px !important; height: 40px !important; margin: 0 0 0 -20px !important; }
+body.awfail #addworkp .awup .awre .icon { width: 20px; height: 20px; }
+/* Owner 07:53 UTC 12-11: "I don't like how you have to scroll to see tabs for the member view of your own page".
+   On your own page the tabs come first: Keep playing, Game library, What you own and the other "Only you see this" rows
+   live in a private Library tab, first in the row and picked by default (.tlib); Games is .tgames there. Others never see it. */
+.seg .s8 { display: none; } body.mine .seg .s8 { display: block; }
+.seg .s8 .icon { width: 16px; height: 16px; margin-right: 6px; vertical-align: -2px; }
+body.tlib.tlib .seg button:not(.s8) { background: none !important; color: var(--sage) !important; }
+body.tlib .seg .s8 { background: var(--chalk) !important; color: var(--felt-deep) !important; }
+body.custom.tlib .seg .s8 { background: #34454c !important; color: #ebd3a2 !important; } body.custom.tlib.tlib .seg button:not(.s8) { color: #34454c !important; }
+body.mine:not(.tlib) .yours { display: none !important; }
+body.tlib :is(.grid, .works, .revs, .people, .tabnone, .tskel, .tfailb, .onlyyou, .rptlink) { display: none !important; }
+body.lgrid .yours { order: -2; }
+@media (max-height: 500px) and (orientation: landscape) { .page > .yours { grid-column: 1 / -1; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1850,6 +1870,8 @@ body.pload .skel { margin-top: -8px; }
       <a href="#"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io</span><i data-icon="next"></i></a>
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
+    <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button></div>
+    <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <section class="yours" aria-label="Only you see this">
       <p class="lockline"><i data-icon="lock"></i><span class="lk-me" data-es="Solo tú ves esto.">Only you see this.</span><span class="lk-tm">Only your team sees this.</span></p>
       <h2 class="kp" data-es="Sigue jugando">Keep playing</h2>
@@ -1866,9 +1888,6 @@ body.pload .skel { margin-top: -8px; }
         <button class="rw rnum" onclick="go('nump')"><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0">1,240 visits<span class="l7">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button>
       </div>
     </section>
-
-    <div class="seg" role="tablist"><button class="s0" onclick="tab('')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button></div>
-    <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <p class="tabnone"><span class="e-gm"><b>No games yet</b><small>New games show up here.</small></span><span class="e-rp"><b>No reposts yet</b><small>Reposts show up here.</small></span><span class="e-rv"><b>No reviews yet</b><small>Reviews show up here.</small></span><span class="e-sv"><b>Nothing saved yet</b><small>Games you save show up here.</small></span><span class="e-lv"><b>Nothing liked yet</b><small>Clips you like show up here.</small></span><span class="e-wk"><b>No work yet</b><small>Work shows up here.</small></span>
       <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add your work</button><button class="alt2 e-find" onclick="location.href='feed-a-reels.html'"><i data-icon="search"></i>Find games</button></p>
     <div class="tskel"><i></i><i></i><i></i><i></i></div>
@@ -2351,7 +2370,7 @@ const base = keepTab => { const c = document.body.classList; const t = c.contain
 const go = s => { location.hash = base() + (s ? '.' + s : ''); };
 /* Fable E2E rerun 12-11: tabs, lists, Play and the menu bar keep the page you are on. */
 const C = k => document.body.classList.contains(k);
-const TABS = ['tposts', 'treviews', 'tpeople', 'tworks', 'tsaved', 'tliked'];
+const TABS = ['tgames', 'tposts', 'treviews', 'tpeople', 'tworks', 'tsaved', 'tliked'];
 const curtab = () => TABS.find(C) || '';
 const tab = t => { location.hash = base(false) + (t ? '.' + t : ''); };
 const curlist = () => C('folg') ? 'folg' : 'fol';
@@ -2373,16 +2392,16 @@ const signed = () => !document.body.classList.contains('signedout');
 const fol = () => signed() ? go(document.body.classList.contains('followed') ? 'unfollowed' : 'followed') : go('needsign');
 const fol2 = () => signed() ? go((document.body.classList.contains('folg') ? 'folg' : 'fol') + '.pfol') : go('needsign');
 /* A state lower on the page scrolls there, so its shot shows it. */
-const AT = [['tposts', '.seg'], ['treviews', '.seg'], ['tpeople', '.seg'], ['tsaved', '.seg'], ['tliked', '.seg'], ['tworks', '.seg'], ['tload', '.seg'], ['tfail', '.seg'], ['soundon', '.feat'], ['clipfail', '.feat']];
+const AT = [['tgames', '.seg'], ['tposts', '.seg'], ['treviews', '.seg'], ['tpeople', '.seg'], ['tsaved', '.seg'], ['tliked', '.seg'], ['tworks', '.seg'], ['tload', '.seg'], ['tfail', '.seg'], ['soundon', '.feat'], ['clipfail', '.feat']];
 const v = () => {
-  const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' '); persona(); lang(); toastHome();
+  const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' '); if (C('mine') && !curtab()) b.classList.add('tlib'); persona(); lang(); toastHome();
   requestAnimationFrame(() => {
     b.classList.toggle('cardon', [...document.querySelectorAll('.rpanel')].some(p => getComputedStyle(p).display !== 'none'));
     b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px');
     scrollTo(0, 0); let t = null;
     if (!b.classList.contains('player') || [...b.classList].some(k => k !== 'tposts' && AT.some(a => a[0] === k))) for (const [k, sel] of AT) if (b.classList.contains(k)) t = document.querySelector(sel);
     if (t) scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10));
-    if (location.hash === '#maker.lbig.mine') { const y = document.querySelector('.yours'); if (y) scrollTo(0, Math.max(0, y.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10)); }
+    if (location.hash === '#maker.lbig.mine') { const y = document.querySelector('.seg'); if (y) scrollTo(0, Math.max(0, y.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10)); }
     const ow = document.querySelector('#editp .owsec'), m = document.querySelector('#editp .rmid');
     if (m) m.scrollTop = b.classList.contains('eow') && ow ? ow.offsetTop - m.offsetTop - 8 : 0;
     const sp = document.querySelector('#setp .rmid'); if (sp) sp.scrollTop = 0;
