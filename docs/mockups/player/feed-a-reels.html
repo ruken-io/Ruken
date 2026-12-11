@@ -743,6 +743,53 @@
   @media (max-height: 500px) and (orientation: landscape) { #padhelp .pfig { max-width: 400px; } #padhelp .pl { font-size: .8rem; } }
   body.padmenu .who .pf { outline: none !important; }
   body.padmenu :is(.nav, .side) button.on { outline: 3px solid #fff; outline-offset: 2px; }
+
+  /* Creators (owner 2026-12-06 20:48-20:54 UTC; drawn with the Studio, 2026-12-11). New states only; every approved state looks as before.
+     #fanclip: a member's fan clip of a game. The creator's face and name lead (a small camera mark on the face), the game's maker sits
+     under the name; Play still opens the game. #live: a creator streaming the game on Twitch or Kick plays muted; Watch here opens
+     it (#live.watch), Play opens the game, Open on Twitch is in the stream view. #playing: how many are playing now, beside the name,
+     only when the maker turned it on. #fanclip.report and #live.report reuse the report card. */
+  .who .avatar.cr, .who .nfc, .who .nlv, .byline, .lvacts, .livetag, .stream, .pnow, #report :is(.rfc, .rlv), #reported :is(.rfc, .rlv) { display: none; }
+  .who .avatar.cr { position: relative; overflow: visible; background: linear-gradient(135deg, #ffb37a, #e2625e); }
+  .who .avatar.cr .cmark { position: absolute; right: -6px; bottom: -6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--felt); color: #fff; box-shadow: 0 0 0 2px #fff; }
+  .who .avatar.cr .cmark .icon { width: 14px; height: 14px; display: none; filter: none !important; }
+  body:is(.fanclip, .live) .who .avatar.mk, body:is(.fanclip, .live) .who .nmk { display: none; }
+  body:is(.fanclip, .live) .who .avatar.cr { display: block; }
+  body.fanclip .who .avatar.cr .cmark .cfc, body.live .who .avatar.cr .cmark .clv { display: block; }
+  body.live .who .cmark { background: #e2625e; }
+  body.fanclip .who .nfc, body.live .who .nlv { display: inline; }
+  body:is(.fanclip, .live) .byline { display: block; margin: -8px 0 0; font: 600 1.05rem/1.2 var(--font-text); } .byline a { color: inherit; opacity: .92; text-decoration: none; }
+  body.live .who > .play.pf, body.live .who > .play.wish { display: none; } body.live .lvacts { display: flex; gap: 12px; margin-top: 10px; } body.live .lvacts .play { margin-top: 0; }
+  body.live .livetag { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 6px 14px 6px 6px; border-radius: 18px; background: rgb(0 0 0 / .35); color: #fff; font: 600 1rem/1 var(--font-text); }
+  .livetag b { padding: 6px 10px; border-radius: 12px; background: #e2625e; letter-spacing: .04em; font-size: .9rem; }
+  @media (max-width: 600px) and (orientation: portrait) { body.live .lvacts .play { min-height: 56px; padding: 0 14px; font-size: 1.05rem; white-space: nowrap; gap: 8px; } body.live .lvacts .play .icon { width: 22px; height: 22px; } body.live .lvacts { gap: 8px; } .stream .splayer { width: calc(100% - 24px) !important; } }
+  @media (orientation: portrait) { .stream { grid-template-rows: auto auto 1fr !important; } .stream .splayer { width: calc(100% - 32px); margin-top: 8px; } .stream .sbot { align-self: start; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.live .lvacts { margin-top: 4px; } body.live .livetag { padding: 4px 10px 4px 4px; font-size: .9rem; } }
+  body.watch .stream { display: grid; position: fixed; inset: 0; z-index: 70; background: var(--felt); color: #fff; grid-template-rows: auto 1fr auto; }
+  .stream .stop { display: flex; align-items: center; gap: 14px; padding: 16px; } .stream .sname { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .stream .stop .round { width: 52px; height: 52px; background: var(--felt-raised); box-shadow: none; text-shadow: none; }
+  .stream .sname .avatar { width: 48px; height: 48px; border-radius: 16px; flex: none; box-shadow: none; background: linear-gradient(135deg, #ffb37a, #e2625e); } .stream .sname b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .stream .sname small { display: flex; align-items: center; gap: 8px; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .livedot { width: 10px; height: 10px; border-radius: 50%; background: #e2625e; flex: none; }
+  .stream .splayer { position: relative; align-self: center; justify-self: center; width: min(100% - 32px, calc((100vh - 240px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; }
+  .stream .splayer .clip { position: absolute; inset: 0; display: block !important; }
+  .stream .splat { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px; background: rgb(0 0 0 / .45); font: 700 .9rem/1 var(--font-text); }
+  .stream .sbot { display: flex; align-items: center; gap: 16px; padding: 16px; flex-wrap: wrap; } .stream .sbot > span { flex: 1; min-width: 0; } .stream .sbot b { display: block; font: 400 1.6rem/1.1 var(--font-display); } .stream .sbot small { color: var(--sage); font: 600 1rem/1.3 var(--font-text); }
+  .stream .play { min-height: 60px; padding: 0 30px; font-size: 1.25rem; background: var(--pay); box-shadow: none; text-shadow: none; backdrop-filter: none; border-radius: 30px; }
+  .stream .linkout { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; color: var(--pay-light); font: 600 1.05rem/1 var(--font-text); text-decoration: none; }
+  .stream .follow { min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--felt-raised); text-shadow: none; box-shadow: none; backdrop-filter: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .stream .sbot .linkout { width: 100%; justify-content: center; order: 3; } .stream .sbot .play { flex: 1; } .stream .stop { padding: 12px; } .stream .stop .round { width: 48px; height: 48px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .stream .splayer { width: min(100% - 32px, calc((100vh - 150px) * 16 / 9)); border-radius: 16px; } .stream .stop, .stream .sbot { padding: 8px 16px; } .stream .play { min-height: 48px; } .stream .sbot b { font-size: 1.3rem; } }
+  body.pad.watch .stream .sbot .play { outline: 3px solid #fff; outline-offset: 3px; }
+  .pnow { align-items: center; gap: 8px; margin-left: 14px; vertical-align: middle; font: 600 1.05rem/1 var(--font-text); }
+  body.playing .who .pnow { display: inline-flex; }
+  .pnow i, .pnow i::after { corner-shape: round !important; }
+  .pnow i { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #a8eab3; box-shadow: 0 0 0 2px rgb(0 0 0 / .2); }
+  .pnow i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #a8eab3; opacity: .7; }
+  @media (max-width: 600px) and (orientation: portrait) { .pnow { margin-left: 10px; font-size: .95rem; } .pnow i { width: 10px; height: 10px; } }
+  body.fanclip #report b.rfc, body.live #report b.rlv { display: block; } body.fanclip #report .rfc, body.live #report .rlv, body.fanclip #reported .rfc, body.live #reported .rlv { display: inline; }
+  body:is(.fanclip, .live) #report .rgm, body:is(.fanclip, .live) #reported .rgm { display: none; }
+  body.fanclip #report .what .thumb .clip, body.live #report .what .thumb .clip { display: none !important; } #report .what .thumb .clip.cfc { display: none !important; }
+  body:is(.fanclip, .live) #report .what .thumb .clip.cfc { display: block !important; }
 </style>
 </head>
 <body>
@@ -760,17 +807,26 @@
 
   <section class="who">
     <div class="row">
-      <a class="avatar" href="profile.html#maker.lbig" aria-label="Pixel Fern's page" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></a>
-      <a class="maker-name" href="profile.html#maker.lbig" style="color:inherit;text-decoration:none">Pixel Fern</a>
+      <a class="avatar mk" href="profile.html#maker.lbig" aria-label="Pixel Fern's page" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></a>
+      <a class="avatar cr" href="profile.html#player.creator" aria-label="Rosa's page"><span class="cmark"><i data-icon="camera" class="cfc"></i><i data-icon="live" class="clv"></i></span></a>
+      <a class="maker-name" href="profile.html#maker.lbig" style="color:inherit;text-decoration:none"><span class="nmk">Pixel Fern</span><span class="nfc">Rosa</span><span class="nlv">Rosa</span></a>
       <button class="follow glass"><span class="f0">Follow</span><span class="f1 alt"><i data-icon="check"></i>Following</span></button>
     </div>
-    <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span></h1>
-    <p class="caption">Jump, grab the coins, don't touch the purple things.</p>
+    <span class="livetag" role="img" aria-label="Live now, 1,200 watching"><b>LIVE</b><span>1.2K watching</span></span>
+    <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span><span class="pnow" role="img" aria-label="312 people playing now"><i></i>312 playing</span></h1>
+    <p class="byline"><a href="profile.html#maker.lbig">by Pixel Fern</a></p>
+    <p class="caption"><span class="nmk">Jump, grab the coins, don't touch the purple things.</span><span class="nfc">Level 4 without one hit. Took me all night.</span><span class="nlv">First try at the purple tower. Come say hi!</span></p>
     <button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><!-- Owner card 15:18 UTC 12-06: Play for a signed-in person who isn't a member yet opens Join Ruken, here as on the game page; Back and Not now return to the feed. --><i data-icon="play"></i>Play</button>
+    <div class="lvacts"><button class="play pf" onclick="location.hash='live.watch'"><i data-icon="live"></i>Watch here</button><button class="play glass" onclick="location.href='play.html#closed'"><i data-icon="play"></i>Play</button></div>
     <button class="play wish"><span class="w0"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button>
   </section>
   </div>
 
+  <section class="stream" role="dialog" aria-label="Rosa, live">
+    <header class="stop"><button class="round" aria-label="Back to the feed" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="sname"><span class="avatar"></span><span><b>Rosa</b><small><span class="livedot"></span>Live on Twitch · 1.2K watching</small></span></span><button class="follow">Follow</button></header>
+    <div class="splayer"><div class="clip" data-scene="mossWide"></div><span class="splat"><span class="livedot"></span>Twitch</span></div>
+    <div class="sbot"><span><b>Moss Runner</b><small>by Pixel Fern</small></span><button class="play pf" onclick="location.href='play.html#closed'"><i data-icon="play"></i>Play</button><a class="linkout" href="https://www.twitch.tv" target="_blank" rel="noopener">Open on Twitch<i data-icon="next"></i></a></div>
+  </section>
   <div class="toast" role="status"><span class="t1">That didn't save</span><span class="t2">Removed from Your turn</span><span class="t3">Stopped following Pixel Fern</span><button class="tu">Undo</button><button class="tr">Try again</button></div>
   <div class="hint glass-heavy" role="status"><span class="s"><i data-icon="muted"></i><span class="hph">Tap the glowing button for sound</span><span class="hpc">Click the glowing button for sound</span><span class="hpd">Sound is off. Go to the speaker button to turn it on.</span></span></div>
 
@@ -912,7 +968,7 @@
     <span class="wordmark" aria-label="Ruken">R</span>
     <button class="on" aria-label="Feed"><i data-icon="home"></i></button>
     <button aria-label="Search"><i data-icon="search"></i></button>
-    <button aria-label="Studio"><i data-icon="plus"></i></button>
+    <button aria-label="Studio" onclick="location.href='studio.html#home'"><i data-icon="plus"></i></button>
     <button class="ibell" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button>
     <button aria-label="You"><i data-icon="you"></i></button>
   </nav>
@@ -923,23 +979,23 @@
   </div>
 
   <nav class="nav glass" aria-label="Main">
-    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Studio"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
+    <button class="on" aria-label="Feed"><i data-icon="home"></i></button><button aria-label="Studio" onclick="location.href='studio.html#home'"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 5 new"><i data-icon="bell"></i><span class="dot"></span></button><button aria-label="You"><i data-icon="you"></i></button>
   </nav>
 </main>
   <div class="rdim"></div>
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
-    <header class="ptop"><h2 id="rph">Report this game</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
+    <header class="ptop"><h2 id="rph"><span class="rgm">Report this game</span><span class="rfc">Report this fan clip</span><span class="rlv">Report this stream</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
     <div class="pbody">
-    <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><b>Moss Runner</b><span>by Pixel Fern</span></div>
+    <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span><span class="clip cfc" data-scene="moss"></span></span><b class="rgm">Moss Runner</b><b class="rfc">Rosa's fan clip</b><b class="rlv">Rosa, live on Twitch</b><span><span class="rgm">by Pixel Fern</span><span class="rfc">of Moss Runner</span><span class="rlv">playing Moss Runner</span></span></div>
     <p class="q">What's wrong with it?</p>
     <div class="why"><button>It doesn't work</button><button class="on k pf">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button class="oth">Something else</button></div>
     <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my address</span></label>
     </div>
-    <footer class="pbot"><div class="also"><span>Stop showing me this game<small>It won't come up in your feed again.</small></span><i class="sw"></i></div><p class="sbad rf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g1"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span></button></footer>
+    <footer class="pbot"><div class="also"><span><span class="rgm">Stop showing me this game</span><span class="rfc">Stop showing me Rosa's clips</span><span class="rlv">Stop showing me Rosa's streams</span><small><span class="rgm">It won't come up in your feed again.</span><span class="rfc">They won't come up in your feed again.</span><span class="rlv">They won't come up in your feed again.</span></small></span><i class="sw"></i></div><p class="sbad rf">That didn't send. Check your Wi-Fi or data, then try again.</p><button class="go"><span class="g0">Send report</span><span class="g1"><span class="spin"></span>Sending</span><span class="g2">Pick a reason</span></button></footer>
   </section>
   <section id="reported" class="rpanel done" role="dialog" aria-labelledby="rdh">
     <header class="ptop"><span class="big"><i data-icon="check"></i></span><h2 id="rdh">Thanks for telling us</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
-    <div class="pbody"><p>We'll look at it soon.<span class="hid"> You won't see this game in your feed again.</span></p></div>
+    <div class="pbody"><p>We'll look at it soon.<span class="hid"><span class="rgm"> You won't see this game in your feed again.</span><span class="rfc"> You won't see Rosa's clips in your feed again.</span><span class="rlv"> You won't see Rosa's streams in your feed again.</span></span></p></div>
     <footer class="pbot"><button class="go pf">Done</button></footer>
   </section>
   <section id="ask" class="rpanel done" role="dialog" aria-labelledby="akh">
