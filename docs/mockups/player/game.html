@@ -1138,7 +1138,8 @@
   .pk-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; width: max-content; max-width: 100%; margin: 0 auto 4px; padding: 6px 10px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 600 .82rem/1 var(--font-text); }
   .pk-hints span { display: inline-flex; align-items: center; gap: 6px; } .pk-hints kbd { width: 26px; height: 26px; }
   body:is(.busy, .nosave) #takeback .go > .g0 { display: none; } body.busy #takeback .go > .g5, body.nosave #takeback .go > .g1 { display: inline-flex; align-items: center; gap: 8px; }
-  body.pad:is(.soon, .asked):not(.tester) .acts .wish { outline: 3px solid #fff; outline-offset: 2px; }
+  body.pad.soon:not(.tester, .asked, .takeback) .acts .wish { outline: 3px solid #fff; outline-offset: 2px; }
+  body.pad.asked.declined:not(.takeback) .acts .wish { outline: 3px solid #fff; outline-offset: 2px; }
   body.achievements.pad .achchips .c-all, body.talks.pad #talks > .main, body.store.pad:not(.buy) #store .passbuy.main { outline: 3px solid #fff; outline-offset: 2px; }
 
   /* ===== Game page consistency pass (16 Opus 5.5 high reports, 03:47 UTC 12-06) ===== */
@@ -1296,8 +1297,8 @@
   @media (max-height: 500px) and (orientation: landscape) { .ach em { grid-column: 2; justify-self: start; } .ach { grid-template-columns: 64px minmax(0, 1fr); } }
   /* Get help: no tick before a pick; while typing on a phone or sideways the box shows, not the reasons. */
   body.fresh #helpp .chips .on::after { display: none; }
-  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body:is(.typing, .keys) #helpp :is(p.h0, .hpick) { display: none !important; } }
-  body.typing #helpp { bottom: calc(38vh + 8px); }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.helpask:is(.typing, .keys) #helpp :is(p.h0, .hpick) { display: none !important; } }
+  body.helpask.typing #helpp { bottom: calc(38vh + 8px); }
   /* Cards: the bottom row keeps the card's padding under the main button; a fade says the list goes on. */
   .rpanel .rbot { padding-bottom: 28px; bottom: -28px; }
   @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot { padding-bottom: 14px; bottom: -14px; } }
@@ -1339,7 +1340,7 @@
   body.busy #takeback .alt2 { opacity: .6; pointer-events: none; }
   /* Not out yet: the note people came for sits above the main button on phones; tablet notes go under the buttons. */
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
-    .t-head .outnow-note, body.invited .t-head .invite-note, body.declined .t-head .declined-note { order: 3 !important; padding: 10px 14px; }
+    .t-head .outnow-note, body.invited .t-head .invite-note { order: 3 !important; padding: 10px 14px; } body.declined .t-head .declined-note { padding: 10px 14px; }
   }
   @media (orientation: portrait) { .t-head .asked-note, .t-head .declined-note, .t-head .invite-note { order: 10; } }
   body.tester .acts .play .tag2 { background: #fff; color: var(--pay); }
@@ -1430,7 +1431,8 @@
   body.reported:not(.nohide) .conv:has(#spam) { display: none; }
   #report :is(.why button, .also > span > span) { text-wrap: balance; }
   @media (max-height: 500px) and (orientation: landscape) { #report .why button:last-child:nth-child(odd) { grid-column: span 2; } }
-  body.pad .rpanel .rbot { padding-bottom: 16px; bottom: 0; }
+  body.pad .rpanel .rbot { bottom: -28px; }
+  @media (max-height: 500px) and (orientation: landscape) { body.pad .rpanel .rbot { bottom: -14px; } }
   #sharep .face.all > span { box-shadow: 0 0 0 2px var(--felt-raised) !important; }
   @media (max-width: 600px) and (orientation: portrait) { body.other #report { max-height: 92vh; } body.other #report .q, body.other #report .what { display: none; } }
   /* Achievements (visual 16, 17). */
@@ -1529,13 +1531,13 @@
   .tbot .wide:not(.write, .main2) > .icon { margin-left: auto; } .tbot .wide:is(.write, .main2) > .icon { margin-left: 0; }
   /* ===== Game page E2E Fable rerun (15 Fable 5.2 reports on e965759, fixed 12-11) ===== */
   /* B1. Typing in Get help moves the card above the phone keyboard on phones and tablets only; a computer keeps the card as it is. */
-  @media (min-width: 901px) and (min-height: 501px) { body.typing #helpp { bottom: auto; } }
+  @media (min-width: 1024px) and (min-height: 501px) { body.helpask.typing #helpp { bottom: auto; } }
   @media (max-height: 500px) and (orientation: landscape) {
-    body.typing #helpp { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; top: auto !important; bottom: calc(52vh + 8px) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: min(760px, calc(100% - 24px)) !important; max-height: none !important; padding: 10px !important; border-radius: 26px !important; overflow: visible; }
-    body.typing #helpp > :not(.harea, .rbot) { display: none !important; }
-    body.typing #helpp .harea { min-height: 56px; margin: 0; padding: 10px 14px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
-    body.typing #helpp .rbot { position: static; padding: 0 !important; margin: 0; background: none; box-shadow: none; } body.typing #helpp .rbot::before, body.typing #helpp .rbot .padbar, body.typing #helpp .rbot .sbad { display: none; }
-    body.typing #helpp .rbot .go { min-height: 56px; padding: 0 22px; }
+    body.helpask.typing #helpp { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; top: auto !important; bottom: calc(52vh + 8px) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: min(760px, calc(100% - 24px)) !important; max-height: none !important; padding: 10px !important; border-radius: 26px !important; overflow: visible; }
+    body.helpask.typing #helpp > :not(.harea, .rbot) { display: none !important; }
+    body.helpask.typing #helpp .harea { min-height: 56px; margin: 0; padding: 10px 14px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+    body.helpask.typing #helpp .rbot { position: static; padding: 0 !important; margin: 0; background: none; box-shadow: none; } body.helpask.typing #helpp .rbot::before, body.helpask.typing #helpp .rbot .padbar, body.helpask.typing #helpp .rbot .sbad { display: none; }
+    body.helpask.typing #helpp .rbot .go { min-height: 56px; padding: 0 22px; }
   }
   /* A topic picked, nothing written yet: Send stays dimmed and says what is missing (#helpask.picked). Closing the card keeps nothing. */
   #helpp .go > .g3 { display: none; }
@@ -1604,9 +1606,9 @@
   #talks .tl-none .empty2 { display: grid; gap: 6px; padding: 8px 0; } #talks .tl-none .empty2 span { font: 400 1rem/1.4 var(--font-text); color: var(--pg-soft); }
   body.newest #talks .tl-new, body.bymaker:not(.none) #talks .tl-mk, body.bymaker.none #talks .tl-none { display: grid; }
   body:is(.newest, .bymaker) #talks .tl-busy { display: none; }
-  #talks .tsort .c-busy { background: var(--pg-text); color: var(--pg-card); } body:is(.newest, .bymaker) #talks .tsort .c-busy { background: var(--pg-inner); color: var(--pg-text); }
+  #talks .tsort .c-busy { background: var(--pg-text); color: var(--pg-card); } body:is(.newest, .bymaker) #talks .tsort .c-busy { background: var(--pg-card); color: var(--pg-text); }
   body.newest #talks .tsort .c-new, body.bymaker #talks .tsort .c-mk { background: var(--pg-text); color: var(--pg-card); }
-  body:is(.newest, .bymaker) #talks .tmore, body:is(.newest, .bymaker) #talks .rshow { display: none !important; }
+  body.bymaker #talks .tmore, body.bymaker #talks .rshow, body.newest #talks .tmore { display: none !important; }
   @media (max-width: 600px) and (orientation: portrait) { #talks > .chips { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; } }
   /* A talk: the empty one you just started, and signed out. */
   #thread .noreplies, #thread .signreply, #thread .cb2 { display: none; }
@@ -1720,10 +1722,9 @@
   body.pad.unwished .bento .pf { outline: none !important; } body.pad.unwished .tu9 button { outline: 3px solid #fff; outline-offset: 2px; }
   /* Leave the playtest: a quiet button for a picked playtester; the Stop asking card in its leave words. */
   .lvbtn { display: none; min-height: 48px; align-items: center; gap: 8px; font: 600 1.05rem/1 var(--font-text); color: var(--pg-soft); text-decoration: underline; text-underline-offset: 4px; justify-self: start; }
-  body:is(.invited, .tester):not(.takeback) .lvbtn { display: flex; }
+  body:is(.invited, .tester) .lvbtn { display: flex; }
   #takeback .lv1 { display: none; } body.leaving #takeback .lv0 { display: none; } body.leaving #takeback .lv1 { display: inline; }
   #takeback .rtop .x { display: grid; }
-  #takeback .rbot { padding-bottom: 0; } body:not(.pad) #takeback .rbot { margin-bottom: -12px; }
   /* Gamepad: the ring on Stop asking (#asked.pad) and on Keep asking in the card (#asked.takeback.pad). */
   body.pad.asked:not(.takeback) .bento .pf { outline: none !important; } body.pad.asked:not(.takeback) .asked-note button { outline: 3px solid #fff; outline-offset: 2px; }
   body.pad.takeback #takeback .alt2.pf { outline: 3px solid #fff; outline-offset: 3px; }
@@ -1734,9 +1735,7 @@
   @media (max-width: 600px) and (orientation: portrait) { .t-head :is(.asked-note, .declined-note, .outnow-note) { order: 10 !important; } .t-head .invite-note { order: 3 !important; } }
   @media (max-height: 500px) and (orientation: landscape) { .t-head :is(.asked-note, .declined-note, .outnow-note) { order: 4 !important; } .t-head .invite-note { order: 3 !important; } }
   @media (min-width: 601px) and (orientation: portrait), (orientation: landscape) and (min-height: 501px) {
-    body:is(.asked, .declined, .outnow) .t-head .hbot { order: 1 !important; margin-top: 4px; }
-    .t-head :is(.asked-note, .declined-note, .outnow-note) { order: 2 !important; }
-    body:is(.asked, .declined, .outnow) .t-head .stats { order: 3 !important; }
+    .t-head :is(.asked-note, .declined-note, .outnow-note) { order: 10 !important; }
   }
   /* Out today: the countdown never splits; On your wishlist stays on one line beside its tick. */
   .opens .cd { white-space: nowrap; }
@@ -1759,7 +1758,7 @@
   /* Loading: the chip shapes line up with the panels. */
   body.loading #reviews > .rsort { margin-left: 0 !important; margin-right: 0 !important; }
   /* A review's small line breaks only between its parts, never leaving a dot at a line end (the script wraps the parts). */
-  .meta .mp { white-space: nowrap; } .meta .mp + .mp::before { content: "· "; }
+  .meta .mp { white-space: nowrap; } .meta .mp:not(:last-child)::after { content: " ·"; }
   /* The playtester view: Play takes the whole row on a phone, so its Playtest tag fits; the wishlist stays as an icon. */
   .acts .wib { display: none; } body.tester .acts .wib { display: grid; place-items: center; } body.tester .acts .wib .icon { color: var(--pay-light); }
   @media (max-width: 600px) and (orientation: portrait) { body.tester .acts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } body.tester .acts .play { grid-column: 1 / -1; } }
@@ -1791,7 +1790,6 @@
   body.write.keys #write .wbot { bottom: var(--kb); }
   body:is(.typing, .keys) #write .wtx { display: none; } body:is(.typing, .keys) #write .wtyp { display: inline; }
   /* A gamepad doesn't move the stars. */
-  body.write.pad #write .stars5 { gap: 8px; }
   /* The report card on a small phone: every reason in view. */
   @media (max-width: 600px) and (orientation: portrait) { #report .why button { min-height: 44px !important; } #report { gap: 10px; } }
   /* B8. Deleting your review lands back where you came from with a short toast (#ruken.deleted); your talk too (#talks.talkdeleted). */
@@ -2000,12 +1998,12 @@
   .bgrid .bown { display: none; } body.ownpic .bgrid .bown { display: block; } .bgrid .bspin { display: none; } body.ownpic.busy .bgrid .bspin { display: grid; position: absolute; inset: 0; place-items: center; background: rgb(0 0 0 / .5); }
   body.ownpic.upfail .bgrid .bown { opacity: .4; box-shadow: 0 0 0 3px #ffb4a8 !important; }
   /* The 18+ card: no drag handle, no fade, no spare band; Sign in in the top bar for a grown-up with an account. */
-  #adult::before { display: none !important; } #adult .rbot::before { display: none !important; } body:not(.pad) #adult .rbot { padding-bottom: 0; margin-bottom: -12px; }
+  #adult::before { display: none !important; } #adult .rbot::before { display: none !important; }
   body.adult:not(.teen) .top .signbtn { display: inline-flex !important; align-items: center; }
   /* B15. Pages a shared link can land on: Sign in and the language button in the top bar when signed out; the gamepad ? keeps its corner. */
   .top .lnb { display: none; min-height: 52px; padding: 0 16px; border-radius: 26px; corner-shape: squircle; align-items: center; gap: 8px; font: 600 1.05rem/1 var(--font-text); color: var(--chalk); }
   .top .lnb .icon { width: 20px; height: 20px; }
-  body:is(.signedout, .adult, .gone, .missing, .offline) .top .lnb { display: inline-flex; }
+  body:is(.signedout, .gone, .missing, .offline):not(.adult) .top .lnb { display: inline-flex; }
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .top .lnb { min-height: 44px; width: 44px; padding: 0; justify-content: center; } .top .lnb span { display: none; } }
   body.missing .top .lnb, body.missing .top .padq { margin-left: auto; } body.missing .top .lnb + .signbtn + .padq, body.missing .top .lnb ~ .padq { margin-left: 0; }
   body.gone.signedout #gone .kp { display: none; }
@@ -2022,6 +2020,181 @@
   /* Leave without saving: both buttons share the row; the gamepad hints go under them, as on every card. */
   body.leaveq .ebot { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; } body.leaveq .ebot :is(.done, .notnow) { width: auto !important; min-width: 0; margin: 0 !important; } body.leaveq .ebot .padbar { order: 3; grid-column: 1 / -1; justify-self: center; }
   body.leaveq .ebot :is(.done, .notnow) { white-space: nowrap; padding: 0 12px !important; } @media (max-width: 600px) and (orientation: portrait) { body.leaveq .ebot :is(.done, .notnow) { font-size: 1.1rem !important; } }
+  /* ===== Game page visual Fable rerun (32 Fable 5.2 reports on 7a859ec, fixed 12-11) ===== */
+  /* The top bar sits on a solid band in the page's colour, so nothing scrolled shows behind or between its buttons. */
+  .screen > .top { background: var(--pg-bg); }
+  .top > * { flex: none; } .top .ttl { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+  /* An upright phone: every top-bar button one height, square where round, never squeezed. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .top .round, .top .lnb { width: 52px; height: 52px; min-height: 52px; }
+    .top .signbtn { min-height: 52px; border-radius: 26px; padding: 0 14px; }
+    body.pad:is(.signedout, .adult, .gone, .missing, .offline) .top { gap: 6px; }
+  }
+  /* Good to know: every answer sits right under its label. */
+  .facts > * { align-content: start; }
+  /* The gamepad ? sits inside its button's corner. */
+  .padq b { right: -2px; top: -2px; min-width: 18px; height: 18px; font-size: .72rem; line-height: 18px; border-radius: 9px; }
+  /* Cards: the same room under the bottom row as round the rest of the card; the row still covers words that scroll. */
+  .rpanel .rbot { margin-bottom: -28px; }
+  body.pad .rpanel .rbot { padding-bottom: 28px; }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot, body.pad .rpanel .rbot { padding-bottom: 14px; margin-bottom: -14px; } }
+  .rpanel > p { text-wrap: balance; }
+  /* Done cards: the language button is the globe alone, so a short title stays on one line. */
+  .rpanel.done .rtop .lnc span { display: none; } .rpanel.done .rtop .lnc { width: 44px; padding: 0; justify-content: center; }
+  /* Toasts: an edge that shows on both greens; words-only toasts have even sides and the same height as the rest. */
+  .gtoast, .saved-toast { box-shadow: inset 0 0 0 2px rgb(167 212 228 / .45) !important; }
+  .gtoast.nobtn { padding: 10px 20px; } .gtoast.nobtn > span { min-height: 44px; justify-content: center; text-align: center; }
+  @media (max-width: 600px) and (orientation: portrait) { .gtoast > span { text-align: center; } }
+  /* The gamepad keyboard is a flat panel on our solid pages. */
+  body.keys .padkeys { box-shadow: inset 0 2px 0 var(--felt-raised); }
+  /* Batch 1. The third review is set like the other two, its words cut to two lines when the tile is only just tall enough. */
+  .bento.packed .t-reviews.roomy .rev.r3 { display: grid; }
+  .t-reviews .rev.r3 > p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  body.custom .dlcs .buy, body.edit:not(.tried) .dlcs .buy { background: rgb(52 69 76 / .2) !important; box-shadow: inset 0 0 0 2px #34454c; color: #34454c; }
+  /* The strip starts on the clip's left edge; the picked picture's ring is drawn inside it; a time an arrow covers is hidden. */
+  .t-hero .thumbs { padding-top: 0; padding-bottom: 0; padding-left: 0; margin: 0; }
+  .t-hero .thumbs .on { box-shadow: none; } .t-hero .thumbs .on::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--pg-accent); pointer-events: none; }
+  .t-hero .thumbs span.under .kind { visibility: hidden; }
+  body.pad .t-head .acts { column-gap: 14px; }
+  /* The maker's colours: the sound button and the tick read on any picture and on cream. */
+  body:is(.custom, .edit) .hero .playclip.glass { background: var(--pg-card) !important; color: var(--pg-text) !important; }
+  body:is(.custom, .edit) .maker .vb .vfill { fill: var(--pg-text); stroke: var(--pg-text); } body:is(.custom, .edit) .maker .vb .vtick { stroke: var(--pg-card); }
+  /* Game names on pictures: a taller, darker shade under the name. */
+  .tile::after { height: 62%; background: linear-gradient(transparent, rgb(0 0 0 / .74)); }
+  /* Sideways, an open card hides the top bar's right-hand buttons rather than cutting them; Back stays. */
+  @media (max-height: 500px) and (orientation: landscape) { body.cardup .screen > .top > :not(:first-child) { visibility: hidden; } }
+  /* Batch 2. Get help typing sideways keeps a slim top row; the gamepad's ring is the key's, the box only shows it is being typed in. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.helpask:is(.typing, .keys) #helpp > .rtop { display: flex !important; grid-column: 1 / -1; min-height: 44px; gap: 10px; }
+    body.helpask:is(.typing, .keys) #helpp .rtop h2 { font-size: 1.2rem; min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.helpask.keys #helpp { padding: 14px !important; }
+  }
+  @media (max-width: 900px) and (orientation: portrait) { body.helpask.typing #helpp { bottom: calc(38vh + 8px) !important; } }
+  body.pad.keys #helpp .harea { outline: none; box-shadow: inset 0 0 0 2px var(--pay-light); }
+  @media (min-width: 601px) and (orientation: portrait), (orientation: landscape) and (min-height: 501px) { body.helpask.keys #helpp .hpick { display: grid !important; } }
+  /* The four reasons are an even two by two (sideways they fit one row); the picked one is framed and keeps its width. */
+  #helpp .hpick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #helpp .hpick button { position: relative; justify-content: flex-start; padding: 0 36px 0 14px; text-align: left; }
+  #helpp .chips.hpick .on { color: var(--chalk); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  #helpp .chips.hpick .on::after { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+  @media (max-height: 500px) and (orientation: landscape) { #helpp .hpick { grid-template-columns: repeat(4, auto); justify-content: start; } }
+  body.busy #helpp .hpick { opacity: 1; } body.busy #helpp .hpick > :not(.on) { opacity: .5; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.sendfail #helpp .harea { min-height: 64px; height: 64px; } }
+  /* Loading: every block a rounded tile, with lighter shapes where the clip, the strip, the title and Play will be. */
+  body.loading .bento > * { border-radius: 26px; }
+  body.loading .bento :is(.hero, .thumbs, h1, .acts .play) { visibility: visible !important; color: transparent !important; background: var(--pg-inner) !important; border-radius: 18px; box-shadow: none !important; }
+  body.loading .bento :is(.hero, .thumbs, h1, .acts .play) * { visibility: hidden !important; }
+  body.loading .bento h1 { width: 60%; }
+  /* Try again keeps its width while it turns into Trying; the spinner is white. */
+  .hero .hfail button { display: inline-grid; } .hero .hfail button > :is(.hf0, .hf1) { grid-area: 1 / 1; display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; }
+  .hero .hfail .hf1, body.trying .hero .hfail .hf0 { visibility: hidden; } body.trying .hero .hfail .hf1 { visibility: visible; }
+  .hero .hfail .spin { border-color: rgb(255 255 255 / .35); border-top-color: #fff; border-width: 3px; }
+  /* This is your game: under the Play row at every size. */
+  .t-head .ownbar { order: 20 !important; margin: 6px 0 0 !important; }
+  /* Batch 3. The report card: what is reported is one whole line; the reasons an even grid. */
+  #report .what { flex: none; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .what { min-height: 40px; } #report .why button:last-child:nth-child(odd) { grid-column: auto; } }
+  /* Every card's top row stays put while its words scroll. */
+  .rpanel .rtop { position: sticky; top: -28px; z-index: 3; background: var(--felt); }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop { top: -12px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rtop { top: -14px; } }
+  /* Batch 4. With a gamepad the ring on a toast's button has room. */
+  body.pad .gtoast:not(.nobtn) { padding: 14px 14px 14px 20px; } body.pad .gtoast button { box-shadow: none; }
+  /* The main button is one size whatever it says. */
+  .acts .wish { font-size: 1.75rem !important; } @media (max-width: 600px) and (orientation: portrait) { .acts .wish { font-size: 1.4rem !important; } body:is(.wished, .declined) .acts .wish { grid-column: 1 / -1; } }
+  /* Every card's language button is the globe alone, so titles keep their line. */
+  .rpanel .rtop .lnc span { display: none; } .rpanel .rtop .lnc { width: 44px; padding: 0; justify-content: center; }
+  /* Follow keeps the width of Following, so the bell never moves. */
+  @media (min-width: 601px), (orientation: landscape) { .maker .follow { min-width: 128px; justify-content: center; } }
+  body.keys #helpp .pf { outline: none !important; }
+  .hero .hfail button > :is(.hf0, .hf1) { justify-self: center; }
+  @media (max-width: 600px) and (orientation: portrait) { #helpp .hpick button { min-height: 52px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #helpp .hpick button { white-space: nowrap; padding-right: 34px; } }
+  /* Batch 5-6. The viewer: the time of the picked video; one plain Watch again when a video ends; no dark bushes behind the buttons. */
+  .viewer .vctl .tm2 { display: none; } body.first .viewer .vctl .tm0 { display: none; } body.first .viewer .vctl .tm2 { display: inline; }
+  .viewer .vend { display: none; position: absolute; inset: 0; place-content: center; justify-items: center; background: rgb(0 0 0 / .55); z-index: 1; }
+  .viewer .vend button { min-height: 56px; padding: 0 26px; border-radius: 28px; display: inline-flex; align-items: center; gap: 10px; font: 600 1.15rem/1 var(--font-text); }
+  body.ended .viewer .vend { display: grid; }
+  .viewer svg g[fill="#1f5e3c"] { display: none; }
+  .viewer { background: var(--felt-deep); } .viewer .vb, .viewer .vctl .vb { background: var(--felt-raised) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+  .viewer .vctl .icon { filter: none !important; }
+  @media (min-width: 601px) and (orientation: portrait) { .viewer .stage2 { padding: 0 16px; } .viewer .nav2 { z-index: 2; } .viewer .nav2.l { left: 28px; } .viewer .nav2.r { right: 28px; } }
+  @media (max-width: 600px) and (orientation: portrait) { .viewer .stage2 { padding-bottom: 68px; } }
+  @media (min-width: 601px) and (orientation: landscape) and (min-height: 501px) { body.tallvid .viewer .media { width: min(100%, calc((100vh - 302px) * 9 / 16)); } }
+  @media (min-width: 601px) and (orientation: portrait) { body.tallvid .viewer .media { width: min(100%, calc((100vh - 318px) * 9 / 16)); } }
+  @media (max-width: 600px) and (orientation: portrait) { body.tallvid .viewer .media { width: min(100%, calc((100vh - 318px) * 9 / 16)); } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.tallvid .viewer .vctl { left: calc((100% - 100vw) / 2 + 90px) !important; right: calc((100% - 100vw) / 2 + 90px) !important; } body.tallvid .viewer .vctl small { display: inline; } body.tallvid .viewer .media { overflow: visible; }
+    .viewer .media { width: min(100%, calc((100vh - 100px) * 16 / 9)); } .viewer .stage2 { padding-bottom: 16px; }
+  }
+  .viewer .vfail { background: rgb(0 0 0 / .88); }
+  body.viewing.sharep .viewer .vdots { visibility: hidden; } body.viewing.sharep .viewer .media { opacity: .25; }
+  .rdim { background: rgb(0 0 0 / .65); }
+  /* Show older updates, more talks and more replies simply make the one list longer. */
+  body.updates.more #updates .ups:has(+ .umore) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 0; }
+  body.updates.more #updates .umore { margin-top: -18px; border-top-left-radius: 0; border-top-right-radius: 0; padding-top: 0; }
+  body.updates.more #updates .umore .post:first-child { border-top: 1px solid var(--pg-line); padding-top: 10px; }
+  /* Batch 7-8. Share: the friends list fades where it goes on; sent faces keep a clear ring; picked faces keep their size. */
+  #friends2 .flist { max-height: min(60vh, 480px); -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); padding-bottom: 20px; }
+  @media (max-height: 500px) and (orientation: landscape) { #friends2 .flist { max-height: 140px; } }
+  body:is(.picked, .busy, .sendfail, .multi, .sent) #sharep .face.on > span, body.multi #sharep .face.m > span { box-shadow: 0 0 0 2px var(--pay-light), inset 0 0 0 2px var(--pay-light) !important; }
+  body.sent #sharep .face.on > span, body.multi.sent #sharep .face.m > span { box-shadow: 0 0 0 2px var(--pay-light), inset 0 0 0 2px var(--pay-light) !important; }
+  body.sent #sharep .face.on::after, body.multi.sent #sharep .face.m::after { box-shadow: 0 0 0 2px var(--felt); }
+  @media (max-height: 500px) and (orientation: landscape) { #sharep .face { min-width: 56px; } #sharep .faces { gap: 14px; padding-left: 0; } }
+  @media (max-width: 600px) and (orientation: portrait) { #sharep .faces { justify-content: space-between; } }
+  body.pad #sharep .face { gap: 14px; } body.pad #sharep .faces { padding-left: 8px; }
+  /* The hero's sound button never pokes over a phone sheet. */
+  @media (max-width: 600px) and (orientation: portrait) { body.cardup .hero .playclip { visibility: hidden; } }
+  /* Sideways after Sent: rows by name, so Undo sits beside Copy link and More ways. */
+  @media (max-height: 500px) and (orientation: landscape) { body.sent #sharep .rbot .go { grid-row: 1; } body.sent #sharep .rbot :is(.two, .undo) { grid-row: 2; } body.sent #sharep .rbot :is(.sbad, .undid) { grid-row: 3; } }
+  body:not(.pad) #ways2 .rbot { display: none; }
+  /* The stacked share buttons are one height. */
+  body.shareout #sharep .signrow { min-height: 64px; } @media (max-height: 500px) and (orientation: landscape) { body.shareout #sharep .signrow, #sharep .two button, #sharep .cp { min-height: 54px !important; } }
+  /* Centred share cards keep their top still and grow downward. */
+  @media (min-width: 601px) and (min-height: 501px) { :is(#sharep, #friends2, #ways2) { top: max(24px, 50vh - 270px); transform: translateX(-50%); } }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel .rbot, body.pad .rpanel .rbot { padding-bottom: 22px; margin-bottom: -22px; bottom: -22px; } }
+  body.outnow .t-head .outnow-note { box-shadow: inset 0 0 0 2px var(--pg-accent) !important; }
+  .t-head .asked-note b { display: block; margin: 0 0 4px; }
+  @media (min-width: 601px) and (max-width: 1023px) and (orientation: portrait) { .t-head .asked-note b { display: inline; margin: 0 6px 0 0; } }
+  .opens .sep { display: none; }
+  @media (min-width: 601px) and (max-width: 1023px) and (orientation: portrait) { .opens .sep { display: inline; } }
+  body.pad .maker .follow { box-shadow: inset 0 0 0 2px var(--pg-line); }
+  @media (max-height: 500px) and (orientation: landscape) { .t-head :is(.asked-note, .declined-note, .outnow-note) { order: 1 !important; } .t-head .asked-note b { display: inline; margin: 0 6px 0 0; } .t-head .asked-note { padding: 8px 8px 8px 14px; } }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.wished, .declined) .t-head .acts { grid-template-columns: 1fr 1fr !important; } body:is(.wished, .declined) .t-head .acts .ib { width: auto; justify-self: stretch; } }
+  .t-head .asked-note { row-gap: 10px; }
+  body.pad .rpanel .rbot { gap: 14px; }
+  @media (max-width: 600px) and (orientation: portrait) { .t-head .lvbtn { order: 15; } }
+  body.tester .t-head .acts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } body.tester .t-head .acts .play { grid-column: 1 / -1; } body.tester .t-head .acts .ib { width: auto; justify-self: stretch; }
+  @media (max-height: 500px) and (orientation: landscape) { .t-head .invite-note { padding: 10px 14px !important; } .t-head .invite-note > b { display: block; font-size: 1.1rem; } .t-head .invite-note .solid { min-height: 56px; font-size: 1.25rem; } body.pad.invited .invite-note .solid { outline-offset: 2px; } }
+  #reviews .rmine .rev.mine2 { padding: 18px 22px; }
+  @media (max-width: 600px) and (orientation: portrait) { #reviews .rmine .rev.mine2 { padding: 16px 18px; } }
+  #reviews .bars { gap: 6px; } #reviews .bars div { font-size: .9rem; }
+  @media (max-height: 500px) and (orientation: landscape) { #reviews > .hd + .t { grid-template-columns: 1fr auto; align-items: center; } #reviews > .hd + .t .write { width: auto; padding: 0 24px; } }
+  @media (min-width: 601px) and (min-height: 501px) { .rpanel .rtop .lnc, .rpanel.done .rtop .lnc { width: 52px; height: 52px; } .rpanel.done .rtop:has(.big) h2 { font-size: 1.7rem; } }
+  .st .se, .stars .se { opacity: .32; } .stars .spart { position: relative; display: inline-block; } .stars .sfill { position: absolute; left: 0; top: 0; width: 60%; overflow: hidden; white-space: nowrap; }
+  #reviews .rmine .mans { background: var(--pg-card); }
+  @media (max-width: 600px) and (orientation: portrait) { body.noplaytest #reviews > .rsort .c-low { grid-column: 1 / -1; } }
+  body.more #reviews .rmore { box-shadow: none; padding-top: 0; } body.more #reviews .rmore > .rev:first-child { border-top: 1px solid var(--pg-line); padding-top: 16px; } body.more #reviews .s-all { padding-bottom: 14px; }
+  .bars > div { font-variant-numeric: tabular-nums; }
+  body.reviews.busy #reviews .rshow { opacity: .7; pointer-events: none; } body.reviews.busy #reviews .rshow .spin { border-color: rgb(255 255 255 / .3); border-top-color: var(--pg-text); }
+  #write .says { visibility: visible !important; } #write .says .sy1 { display: none; } #write .says .sy0 { color: var(--pg-soft); font-weight: 400; }
+  body:is(.filled, .editing, .typing, .busy, .failed, .starsonly) #write .says .sy1 { display: inline; } body:is(.filled, .editing, .typing, .busy, .failed, .starsonly) #write .says .sy0 { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { #report .why button { height: auto; min-height: 44px; padding-block: 10px; } }
+  body.reported.onrev:not(.nohide) #reviews .rev.ava + .rev { border-top: 0; padding-top: 0; margin-top: 0; }
+  #reviews .reply.sans .help { margin: -4px 0 -10px; }
+  @media (min-width: 1000px) { .pausebar { padding-inline: max(16px, calc((100vw - 760px) / 2)); } }
+  @media (max-height: 500px) and (orientation: landscape) { body.write:is(.typing, .keys) #write .wgo { padding: 0 22px; white-space: nowrap; width: auto; } }
+  #write .says, #write .need { font: 600 1rem/1.35 var(--font-text); min-height: 1.35em; } #write .says .sy0 { font-weight: 400; }
+  @media (min-width: 601px) and (max-width: 1023px) and (orientation: portrait) { body.write:not(.typing, .keys) #write { min-height: calc(100vh - 80px); display: flex; flex-direction: column; } body.write:not(.typing, .keys) #write .t:has(.area) { flex: 1; display: flex; flex-direction: column; } body.write:not(.typing, .keys) #write .area { flex: 1; } body.write:not(.typing, .keys) #write .wbot { margin-top: auto; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.write:is(.typing, .keys) #write > :not(.hd, .t:has(.area), .wbot) { display: none !important; } body.write:is(.typing, .keys) #write .t:has(.area) > :not(.area, .q) { display: none; } body.write:is(.typing, .keys) #write .area { margin: 5px; width: calc(100% - 10px); min-height: 100px; height: 100px; } }
+  body.answered .rev.mine .sans { background: var(--pg-card); }
+  .sans .help .stime { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .sans .sw2 small { display: none; } .sans .help { display: flex; align-items: center; } .sans .help .stime { display: inline; margin-right: auto; color: var(--pg-soft); font: 400 .9rem/1.2 var(--font-text); } }
+  @media (min-width: 1200px) { body.pad .screen > .top .padq { position: absolute; right: 16px; top: 74px; } }
+  body.pad.helped .t-reviews .rev.ava .help .y1 { outline: 3px solid var(--pay-light); outline-offset: 3px; }
+  body.pad.helped .t-reviews .rev.ava .help { column-gap: 14px; } body.pad.helped .t-reviews .rev.ava .help .y1 { margin-left: 6px; }
+  @media (max-width: 600px) and (orientation: portrait) { #talks > .tsort { display: grid; grid-template-columns: 1fr 1fr; } #talks > .tsort .c-mk { grid-column: 1 / -1; } }
+  /* ===== end of the visual Fable rerun fixes ===== */
 </style>
 </head>
 <body class="ruken">
@@ -2062,7 +2235,7 @@
                     <p class="line">Jump, grab the coins, don't touch the purple things.</p>
           <div class="tags"><a class="tag" href="feed-a-reels.html#search">Jumping</a><a class="tag" href="feed-a-reels.html#search">Cute</a><a class="tag" href="feed-a-reels.html#search">Short levels</a></div>
         </div>
-      <span class="opens"><span class="o0">Comes out 30 January, 12 PM CST</span><span class="o1">Out today at 12 PM CST · <span class="cd">in 2 hours 14 minutes</span></span></span>
+      <span class="opens"><span class="o0">Comes out 30 January, 12 PM CST</span><span class="o1">Out today at 12 PM CST <span class="sep">· </span><span class="cd">in 2 hours 14 minutes</span></span></span>
       <!-- Out now shows on the first visit after release only; on the wishlist the game moves to Out now. -->
       <div class="outnow-note"><b>Out now!</b>It was on your wishlist.</div>
       <div class="asked-note"><span><b>You asked to playtest</b>We'll tell you if you're picked.</span><button onclick="location.hash='asked.takeback'">Stop asking</button></div>
@@ -2071,7 +2244,7 @@
       <div class="stats">
         <section class="t stat score"><small><span class="pr0">Reviews</span><span class="pr1">From playtesters</span></small><b>4.6 <span class="stars">★★★★★</span></b><span class="verdict"><span class="pr0">Players love it</span><span class="pr1">Playtesters love it</span></span><span class="new alt">New</span></section>
         <section class="t stat played"><small><span class="pr0">This week</span><span class="pr1">Playtesters</span></small><b><span class="pr0"><span class="ng0">1,240</span><span class="ng1">38</span></span><span class="pr1">86</span></b><span><span class="pr0">people played</span><span class="pr1">played so far</span></span></section>
-        <section class="t stat out-now"><small>Out since</small><b><span class="on0">Nov 2026</span><span class="on1">Today</span></b><span class="on0">Updated 3 days ago</span></section>
+        <section class="t stat out-now"><small>Out since</small><b><span class="on0">Nov 2026</span><span class="on1">Today</span></b><span class="on0">Updated 3 days ago</span><span class="on1">at 12 PM CST</span></section>
         <section class="t stat out-soon"><small>Comes out</small><b><span class="d0">30 Jan</span><span class="d1">Today</span></b><span><span class="d0">2027</span><span class="d1">12 PM CST</span></span></section>
         <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
       </div>
@@ -2087,7 +2260,7 @@
       <div class="stats">
         <section class="t stat score"><small><span class="pr0">Reviews</span><span class="pr1">From playtesters</span></small><b>4.6 <span class="stars">★★★★★</span></b><span class="verdict"><span class="pr0">Players love it</span><span class="pr1">Playtesters love it</span></span><span class="new alt">New</span></section>
         <section class="t stat played"><small><span class="pr0">This week</span><span class="pr1">Playtesters</span></small><b><span class="pr0"><span class="ng0">1,240</span><span class="ng1">38</span></span><span class="pr1">86</span></b><span><span class="pr0">people played</span><span class="pr1">played so far</span></span></section>
-        <section class="t stat out-now"><small>Out since</small><b><span class="on0">Nov 2026</span><span class="on1">Today</span></b><span class="on0">Updated 3 days ago</span></section>
+        <section class="t stat out-now"><small>Out since</small><b><span class="on0">Nov 2026</span><span class="on1">Today</span></b><span class="on0">Updated 3 days ago</span><span class="on1">at 12 PM CST</span></section>
         <section class="t stat out-soon"><small>Comes out</small><b><span class="d0">30 Jan</span><span class="d1">Today</span></b><span><span class="d0">2027</span><span class="d1">12 PM CST</span></span></section>
         <section class="t stat ready"><small>Ready in</small><b>5 sec</b><span>No download</span></section>
       </div>
@@ -2114,7 +2287,7 @@
       <div class="club"><span class="art"><div class="clip" data-scene="moss"></div></span><div class="txt"><span class="kicker">Season pass</span><b>Moss Pass</b><small class="ps0">4 new levels, the gold frog hat and your name in the thank-yous. Pay once.</small><small class="ps1">This season is over. Everyone who bought it keeps every level.</small></div><button class="buy solid" onclick="location.hash='store.buy.pass'">Buy Moss Pass · $4.99</button><span class="have passhave"><i data-icon="check"></i>You have this</span></div>
       <div class="dlcs">
         <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Frog Island</b><small>8 new levels</small><button class="buy">Buy · $2.99</button></article>
-        <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><b>Night Mode</b><small>Every level after dark</small><span class="have"><i data-icon="check"></i>You have this</span></article>
+        <article class="dlc own night"><span class="art"><div class="clip" data-scene="moss"></div></span><b>Night Mode</b><small>Every level after dark</small><button class="buy nbuy">Buy · $1.99</button><span class="have"><i data-icon="check"></i>You have this</span></article>
         <article class="dlc"><span class="art"><div class="clip" data-scene="mossWide"></div></span><b>Hat Pack</b><small>6 hats for your runner</small><button class="buy">Buy · $0.99</button></article>
       </div>
       <div class="tbot"><button class="wide" onclick="location.hash='store'">All 5 extras<i data-icon="next"></i></button></div>
@@ -2133,9 +2306,9 @@
         <div class="t-score sumrow">
       <div class="big"><span class="n">4.6</span><span class="stars">★★★★★</span><span class="meta"><span class="ng0">128 reviews</span><span class="ng1">9 reviews</span> · 94% would tell a friend</span></div>
       <div class="bars"><div>5★<b style="--p:72%"></b></div><div>4★<b style="--p:18%"></b></div><div>3★<b style="--p:6%"></b></div><div>2★<b style="--p:2%"></b></div><div>1★<b style="--p:2%"></b></div></div>
-      <div class="empty2"><b>No stars yet</b><span>The score shows after 3 reviews.</span></div>
+      <div class="empty2"><b>No score yet</b><span>The score shows after 3 reviews.</span></div>
         </div>
-        <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta"><span class="cg0">Played 2 hours · On 1.4 · <span class="mj">just now</span><span class="ma">2 days ago</span></span><span class="cg1">Played 2 hours · Changed after 1.4 · just now</span></span><p><span class="cg0">Lovely little game. Level 3 is hard, but the frog is worth it.</span><span class="cg1">Lovely little game. Level 3 got easier in 1.5, and the frog is worth it.</span></p><div class="own"><button onclick="location.hash='write.editing'"><i data-icon="edit"></i>Change</button></div><div class="sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span class="mkb">Maker</span><small>1 hour ago</small></span><p>Thanks! Level 3 gets a little easier in the next update.</p><div class="help"><button class="rpt" aria-label="Report this answer" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></div></article>
+        <article class="rev mine"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta"><span class="cg0">Played 2 hours · On 1.4 · <span class="mj">just now</span><span class="ma">2 days ago</span></span><span class="cg1">Played 2 hours · <span style="white-space:nowrap">Changed after 1.4</span> · just now</span></span><p><span class="cg0">Lovely little game. Level 3 is hard, but the frog is worth it.</span><span class="cg1">Lovely little game. Level 3 got easier in 1.5, and the frog is worth it.</span></p><div class="own"><button onclick="location.hash='write.editing'"><i data-icon="edit"></i>Change</button></div><div class="sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span class="mkb">Maker</span><small>1 hour ago</small></span><p>Thanks! Level 3 gets a little easier in the next update.</p><div class="help"><button class="rpt" aria-label="Report this answer" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></div></article>
         <div class="empty2"><b>No reviews yet</b><span>Be the first to say what you think.</span></div>
         <article class="rev ava"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
         <article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · On 1.4 · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button class="n1">No</button><button class="rpt" aria-label="Report this review"><i data-icon="flag"></i><span>Report</span></button></div></article>
@@ -2175,7 +2348,7 @@
          Write a review again shows it. The same goes for Change your review and Start a talk. -->
     <div class="hd"><small>Moss Runner</small><h1><span class="e0">Write a review</span><span class="e1">Change your review</span></h1></div>
     <div class="vnote e1"><i data-icon="info"></i><span>Moss Runner has changed since you wrote this. Your review will say “Changed after 1.4.”</span></div>
-    <div class="t"><span class="q">How many stars?</span><div class="stars5"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div><span class="says">4 stars: really good</span><div class="need">Pick how many stars first.</div></div>
+    <div class="t"><span class="q">How many stars?</span><div class="stars5"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div><span class="says"><span class="sy0">Tap a star</span><span class="sy1">4 stars: really good</span></span><div class="need">Pick how many stars first.</div></div>
     <div class="t"><span class="q">Would you tell a friend to play it?</span><div class="yn"><button class="y">Yes</button><button>No</button></div></div>
     <div class="t"><span class="q">What did you think?</span><div class="area"><span class="ph e0">What did you like? What could be better?</span><span class="e1 wtx">Lovely little game. Level 3 is hard, but the frog is worth it.<span class="caret"></span></span><span class="wtyp">Lovely little game. Level 3 is hard<span class="caret"></span></span></div><span class="hint">Be kind. Others will read this.</span>
       <div class="tog">Show that I played for 2 hours<i></i></div></div>
@@ -2188,11 +2361,11 @@
       <button class="wide write solidw" onclick="if (document.body.classList.contains('fromplay')) location.href='play.html#write'; else location.hash='write'"><i data-icon="star"></i>Write a review</button><p class="cantnote">You can write a review after playing 15&nbsp;minutes. 9 more minutes to go.</p></div>
     <div class="chips rsort"><button class="c-help" onclick="location.hash='reviews'">Most helpful</button><button class="c-new" onclick="location.hash='reviews.newest'">Newest</button><button class="c-low" onclick="location.hash='reviews.lowest'">Lowest first</button><button class="c-pt" onclick="location.hash='reviews.testers'">From playtesters</button></div>
     <div class="t rmine"><article class="rev mine2"><span class="yours">Your review</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span>You<span class="st">★★★★☆</span></div><span class="meta">Played 2 hours · On 1.4 · 2 days ago</span><p>Lovely little game. Level 3 is hard, but the frog is worth it.</p><div class="own"><button onclick="location.hash='write.editing'"><i data-icon="edit"></i>Change</button></div><div class="reply sans mans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span class="mkb">Maker</span><small>1 hour ago</small></span><p>Thanks! Level 3 gets a little easier in the next update.</p><div class="help"><button class="rpt" aria-label="Report this answer"><i data-icon="flag"></i><span>Report</span></button></div></div></article></div>
-    <div class="t sorted s-low"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ff9f43,#c0392b)"></span>Ben<span class="st">★☆☆☆☆</span></div><span class="meta">Played 15 minutes · On 1.3 · 1 month ago</span><p>It froze on level 2 for me.</p><div class="help">Helpful? <button>Yes · 2</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 20 minutes · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
+    <div class="t sorted s-low"><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ff9f43,#c0392b)"></span>Ben<span class="st">★☆☆☆☆</span></div><span class="meta">Played 15 minutes · On 1.3 · 1 month ago</span><p>It froze on level 2 for me.</p><div class="help">Helpful? <button>Yes · 2</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 20 minutes · On 1.3 · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3f8f7a,#c9e7a6)"></span>Rui<span class="st">★★☆☆☆</span></div><span class="meta">Played 30 minutes · On 1.4 · 1 week ago</span><p>Cute, but the jumps feel floaty to me.</p><div class="help">Helpful? <button>Yes · 3</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#7b5ea7,#f2b5d4)"></span>Lena<span class="st">★★★☆☆</span></div><span class="meta">Played 1 hour · On 1.4 · 4 days ago</span><p>Nice to look at. I wanted more levels.</p><div class="help">Helpful? <button>Yes · 1</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <div class="t sorted s-pt"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<span class="st">★★★★☆</span></div><span class="meta">Played 1 hour · On 1.3 · 2 weeks ago</span><p>Short and sweet. I finished it on the bus.</p><div class="help">Helpful? <button>Yes · 6</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <div class="t s-all"><article class="rev ava"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · On 1.4 · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#bb7125,#ffdd00)"></span>Kai<span class="st">★★★★★</span></div><span class="meta">Played 3 hours · On 1.3 · 3 weeks ago</span><p>Short levels, so I play one on every break.</p><div class="help">Helpful? <button>Yes · 11</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · Changed after 1.4 · 1 week ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="reply sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span class="mkb">Maker</span><small>6 days ago</small></span><p>Thank you! It saves your spot now, since the update two weeks ago.</p><div class="help"><button class="rpt" aria-label="Report this answer"><i data-icon="flag"></i><span>Report</span></button></div></div><div class="help">Helpful? <button>Yes · 9</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <div class="t sorted s-new"><article class="rev ava"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#ff6b8b)"></span>Ava<span class="st">★★★★★</span></div><span class="meta">Played 2 hours · On 1.4 · 3 days ago</span><p>So cute and so hard to put down. The coin jumps on level 4 are perfect.</p><div class="help">Helpful? <button class="y1"><span class="c0">Yes · 24</span><span class="c1 alt">Yes · 25</span></button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo<span class="st">★★★★☆</span></div><span class="meta">Played 40 minutes · Changed after 1.4 · 1 week ago</span><p>Fun, and since 1.4 it saves my spot when I leave.</p><div class="reply sans"><span class="sw2"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><b>Pixel Fern</b><span class="mkb">Maker</span><small>6 days ago</small></span><p>Thank you! It saves your spot now, since the update two weeks ago.</p><div class="help"><button class="rpt" aria-label="Report this answer"><i data-icon="flag"></i><span>Report</span></button></div></div><div class="help">Helpful? <button>Yes · 9</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#ae5224,#eeb480)"></span>Mina<span class="st">★★★★★</span></div><span class="meta">Played 5 hours · On 1.4 · 2 weeks ago</span><p>My kids and I take turns. The frog at the end made us cheer.</p><div class="help">Helpful? <button>Yes · 17</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<span class="st">★★★★☆</span></div><span class="meta">Played 1 hour · On 1.3 · 2 weeks ago</span><p>Short and sweet. I finished it on the bus.</p><div class="help">Helpful? <button>Yes · 6</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
-    <div class="t rmore"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<span class="st">★★★★☆</span></div><span class="meta">Played 1 hour · On 1.3 · 2 weeks ago</span><p>Short and sweet. I finished it on the bus.</p><div class="help">Helpful? <button>Yes · 6</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 20 minutes · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
+    <div class="t rmore"><article class="rev"><span class="ptag"><i data-icon="pad"></i>Played in the playtest</span><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>Noor<span class="st">★★★★☆</span></div><span class="meta">Played 1 hour · On 1.3 · 2 weeks ago</span><p>Short and sweet. I finished it on the bus.</p><div class="help">Helpful? <button>Yes · 6</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article><article class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span></div><span class="meta">Played 20 minutes · On 1.3 · 3 weeks ago</span><p>Too hard for me on level 3. Maybe an easier way?</p><div class="help">Helpful? <button>Yes · 4</button><button class="n1">No</button><button class="rpt" aria-label="Report this review" onclick="location.hash='reviews.report.onrev'"><i data-icon="flag"></i><span>Report</span></button></div></article></div>
     <p class="sbad rbad">We can't load more. Check your Wi&#8209;Fi or data, then try again.</p>
     <button class="wide rshow" onclick="location.hash='reviews.more'"><span class="spin"></span><span class="m0">Show more reviews</span><span class="m5">Loading</span><span class="m1"><i data-icon="restart"></i>Try again</span></button>
   </section>
@@ -2200,9 +2373,9 @@
     <div class="hd"><small>Moss Runner</small><h1>34 talks</h1></div>
     <button class="main solid" onclick="location.hash='newtalk'"><i data-icon="plus"></i>Start a talk</button>
     <div class="chips tsort"><button class="c-busy" onclick="location.hash='talks'">Busy now</button><button class="c-new" onclick="location.hash='talks.newest'">Newest</button><button class="c-mk" onclick="location.hash='talks.bymaker'">From the maker</button></div>
-    <div class="t tl-busy"><div class="tk mk"><b>Ideas for level 7</b><small>Pixel Fern <span class="mkb">Maker</span> · last reply 1&nbsp;hour&nbsp;ago</small><span class="n">31<small>replies</small></span></div><div class="tk rosa" onclick="location.hash='thread'"><b>How do I get past the purple things?</b><small>Rosa · last reply 20&nbsp;minutes&nbsp;ago</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · last reply yesterday</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · last reply 2&nbsp;days&nbsp;ago</small><span class="n">5<small>replies</small></span></div><div class="tk"><b>The frog is the best part</b><small>Sam · last reply 4&nbsp;days&nbsp;ago</small><span class="n">3<small>replies</small></span></div><div class="tk mk"><span class="pin">Closed by the maker</span><b>Version 1.3 bugs</b><small>Pixel Fern <span class="mkb">Maker</span> · 2&nbsp;days&nbsp;ago</small><span class="n">58<small>replies</small></span></div></div>
-    <div class="t tl-new"><div class="tk"><b>Hat ideas</b><small>Zoe · started 1&nbsp;hour&nbsp;ago</small><span class="n">2<small>replies</small></span></div><div class="tk rosa" onclick="location.hash='thread'"><b>How do I get past the purple things?</b><small>Rosa · started yesterday</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · started 2&nbsp;days&nbsp;ago</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · started 3&nbsp;days&nbsp;ago</small><span class="n">5<small>replies</small></span></div></div>
-    <div class="t tl-mk"><div class="tk"><b>Ideas for level 7</b><small>Pixel Fern <span class="mkb">Maker</span> · last reply 1&nbsp;hour&nbsp;ago</small><span class="n">31<small>replies</small></span></div><div class="tk"><span class="pin">Closed by the maker</span><b>Version 1.3 bugs</b><small>Pixel Fern <span class="mkb">Maker</span> · 2&nbsp;days&nbsp;ago</small><span class="n">58<small>replies</small></span></div></div>
+    <div class="t tl-busy"><div class="tk mk"><b>Ideas for level 7</b><small>Pixel Fern <span class="mkb">Maker</span> · <span style="white-space:nowrap">last reply 1&nbsp;hour&nbsp;ago</span></small><span class="n">31<small>replies</small></span></div><div class="tk rosa" onclick="location.hash='thread'"><b>How do I get past the purple things?</b><small>Rosa · last reply 20&nbsp;minutes&nbsp;ago</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · last reply yesterday</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · last reply 2&nbsp;days&nbsp;ago</small><span class="n">5<small>replies</small></span></div><div class="tk"><b>The frog is the best part</b><small>Sam · last reply 4&nbsp;days&nbsp;ago</small><span class="n">3<small>replies</small></span></div><div class="tk mk"><span class="pin">Closed by the maker</span><b>Version 1.3 bugs</b><small>Pixel Fern <span class="mkb">Maker</span> · 2&nbsp;days&nbsp;ago</small><span class="n">58<small>replies</small></span></div></div>
+    <div class="t tl-new"><div class="tk"><b>Hat ideas</b><small>Zoe · started 1&nbsp;hour&nbsp;ago</small><span class="n">2<small>replies</small></span></div><div class="tk rosa" onclick="location.hash='thread'"><b>How do I get past the purple things?</b><small>Rosa · started yesterday</small><span class="n">12<small>replies</small></span></div><div class="tk"><b>Share your best coin run</b><small>Leo · started 2&nbsp;days&nbsp;ago</small><span class="n">8<small>replies</small></span></div><div class="tk"><b>Is there a way to play with a friend?</b><small>Mina · started 3&nbsp;days&nbsp;ago</small><span class="n">5<small>replies</small></span></div><div class="tk"><b>Which level is your favourite?</b><small>Noor · started 4&nbsp;days&nbsp;ago</small><span class="n">7<small>replies</small></span></div><div class="tk"><b>The frog at the end</b><small>Kai · started 5&nbsp;days&nbsp;ago</small><span class="n">3<small>replies</small></span></div></div>
+    <div class="t tl-mk"><div class="tk"><b>Ideas for level 7</b><small>Pixel Fern <span class="mkb">Maker</span> · <span style="white-space:nowrap">last reply 1&nbsp;hour&nbsp;ago</span></small><span class="n">31<small>replies</small></span></div><div class="tk"><span class="pin">Closed by the maker</span><b>Version 1.3 bugs</b><small>Pixel Fern <span class="mkb">Maker</span> · 2&nbsp;days&nbsp;ago</small><span class="n">58<small>replies</small></span></div></div>
     <div class="t tl-none"><div class="empty2"><b>Nothing from Pixel Fern yet</b><span>Talks Pixel Fern starts will show here.</span></div></div>
     <div class="t tmore"><div class="tk"><b>Speedrun times</b><small>Kai · last reply 5&nbsp;days&nbsp;ago</small><span class="n">4<small>replies</small></span></div><div class="tk"><b>Level 3 is too hard</b><small>Sam · last reply 1&nbsp;week&nbsp;ago</small><span class="n">9<small>replies</small></span></div></div>
     <p class="sbad rbad">We can't load more. Check your Wi&#8209;Fi or data, then try again.</p>
@@ -2312,10 +2485,10 @@
   <div class="gtoast" role="status"><span class="tu1"><span class="tw">Stopped following <span style="white-space:nowrap">Pixel Fern</span></span><button>Undo</button></span><span class="tu2"><span class="tw">Repost taken off</span><button>Undo</button></span><span class="tu3"><span class="tw">That didn't save</span><button><i data-icon="restart"></i>Try again</button></span><span class="tu4">Thanks! Your review is up.</span><span class="tu5"><i data-icon="check"></i>Saved.</span><span class="tu6">News about Moss Runner will come to your inbox.</span><span class="tu9"><span class="tw">Taken off your wishlist</span><button>Undo</button></span><span class="tu10">You stopped asking</span><span class="tu11">You left the playtest</span><span class="tu12">Your review is deleted.</span><span class="tu13"><i data-icon="check"></i>Your talk is up.</span><span class="tu14">Your talk is deleted.</span><span class="tu15"><span class="tw">That didn't delete</span><button><i data-icon="restart"></i>Try again</button></span><span class="tu8"><span class="tw">No more news about Moss Runner</span><button>Undo</button></span><span class="tu7">We'll tell you when Moss Runner comes out.</span></div>
   <section class="viewer" aria-label="Videos and pictures">
     <div class="vtop"><b></b><button class="vb padq2" aria-label="Gamepad buttons"><i data-icon="pad"></i></button><button class="vb" aria-label="Share"><i data-icon="share"></i></button><button class="vb" aria-label="Close"><i data-icon="close"></i></button></div>
-    <div class="stage2"><div class="media"><div class="clip vclip" data-scene="mossWide"></div><div class="clip pclip" data-scene="moss"></div><div class="vctl"><button class="vb" aria-label="Pause"><span class="pz0"><i data-icon="pause"></i></span><span class="pz1"><i data-icon="play"></i></span><span class="pz2" aria-label="Watch again"><i data-icon="restart"></i></span></button><span class="bar"></span><small><span class="tm0">0:24 / 1:05</span><span class="tm1">1:05 / 1:05</span></small><button class="vb" aria-label="Sound"><span class="pz0"><i data-icon="sound"></i></span><span class="mu1"><i data-icon="muted"></i></span></button></div><div class="vload"><span class="spin"></span></div><div class="vfail"><b><span class="vf0">This video won't play</span><span class="vf1">This picture won't show</span></b><button class="solid pf"><i data-icon="restart"></i>Try again</button></div></div>
+    <div class="stage2"><div class="media"><div class="clip vclip" data-scene="mossWide"></div><div class="clip pclip" data-scene="moss"></div><div class="vctl"><button class="vb" aria-label="Pause"><span class="pz0"><i data-icon="pause"></i></span><span class="pz1"><i data-icon="play"></i></span><span class="pz2" aria-label="Watch again"><i data-icon="restart"></i></span></button><span class="bar"></span><small><span class="tm0">0:24 / 1:05</span><span class="tm1">1:05 / 1:05</span><span class="tm2">0:12 / 0:32</span></small><button class="vb" aria-label="Sound"><span class="pz0"><i data-icon="sound"></i></span><span class="mu1"><i data-icon="muted"></i></span></button></div><div class="vend"><button class="solid"><i data-icon="restart"></i>Watch again</button></div><div class="vload"><span class="spin"></span></div><div class="vfail"><b><span class="vf0">This video won't play</span><span class="vf1">This picture won't show</span></b><button class="solid pf"><i data-icon="restart"></i>Try again</button></div></div>
       <button class="vb nav2 l" aria-label="Back one"><i data-icon="next"></i></button><button class="vb nav2 r" aria-label="Next one"><i data-icon="next"></i></button></div>
     <div class="vdots" aria-hidden="true"><i class="d0"></i><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i><i class="d7"></i></div>
-    <div class="strip"><span class="s0"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>0:32</b></span><span class="s1 on"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>1:05</b></span><span class="s2"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s3"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s4"><div class="clip" data-scene="moss"></div><b class="kind"><i data-icon="play"></i>0:18</b></span><span class="s5"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s6"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s7"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span></div>
+    <div class="strip"><span class="s0"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>0:32</b></span><span class="s1 on"><div class="clip" data-scene="mossWide"></div><b class="kind"><i data-icon="play"></i>1:05</b></span><span class="s2"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s3"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s4"><div class="clip" data-scene="moss"></div><b class="kind"><i data-icon="play"></i>0:18</b></span><span class="s5"><div class="clip" data-scene="mossWide"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s6"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span><span class="s7"><div class="clip" data-scene="moss"></div><b class="kind" aria-label="Picture"><i data-icon="image"></i></b></span></div>
   </section>
   <section id="buy" class="rpanel" role="dialog" aria-labelledby="byh">
     <div class="rtop"><button class="bk bback" aria-label="Back"><i data-icon="back"></i></button><h2 id="byh"><span class="bp0">Buy Frog Island</span><span class="bp1">Buy Moss Pass</span><span class="bc1">How you pay</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
@@ -2458,8 +2631,8 @@
 </main>
 <script>
 /* A state that lives lower on the page scrolls there, so its shot shows it (E2E pass 12-06). */
-const AT = [['helped', '.t-reviews .rev:not(.mine) .help'], ['noreviews', '.t-reviews'], ['mine', '.t-reviews .rev.mine'], ['cantreview', '.t-reviews .tilenote'], ['notalks', '.t-talk'], ['newgame', '.t-ach'], ['noach', '.t-ach'], ['noextras', '.t-store'], ['ended', '.t-store'], ['passown', '.t-store'], ['clipfail', '.t-hero'], ['updates0', '.t-new'], ['jump', '.t-reviews'], ['fewreviews', '.t-reviews'], ['deleted', '.t-reviews']];
-const SUBAT = [['liked', '#leo', 'thread'], ['replying', '#leo', 'thread'], ['typing', '#leo', 'thread'], ['posted', '.rp.minep', 'thread'], ['more', '.morek .rp', 'thread'], ['gonereply', '#sam', 'thread'], ['reported', '#sam', 'thread'], ['more', '#reviews .rmore', 'reviews'], ['moreoff', '#reviews .rmore', 'reviews'], ['mine', '#reviews .rmine', 'reviews'], ['withpic', '#newtalk .npic', 'newtalk'], ['busy', '#newtalk .ntgo', 'newtalk'], ['sendfail', '#newtalk .ntfail', 'newtalk'], ['newest', '#reviews .rsort', 'reviews'], ['lowest', '#reviews .rsort', 'reviews'], ['testers', '#reviews .rsort', 'reviews'], ['typing', '#write .area', 'write'], ['keys', '#write .area', 'write'], ['typing', '#newtalk .area', 'newtalk'], ['allreplies', '#thread .moreall', 'thread'], ['end', '#thread .cb2', 'thread'], ['nostars', '#write .need', 'write'],
+const AT = [['helped', '.t-reviews .rev:not(.mine)'], ['noreviews', '.t-reviews'], ['mine', '.t-reviews .rev.mine'], ['cantreview', '.t-reviews .write'], ['notalks', '.t-talk'], ['newgame', '.t-ach'], ['noach', '.t-ach'], ['noextras', '.t-store'], ['ended', '.t-store'], ['passown', '.t-store'], ['clipfail', '.t-hero'], ['updates0', '.t-new'], ['jump', '.t-reviews'], ['fewreviews', '.t-reviews'], ['deleted', '.t-reviews']];
+const SUBAT = [['liked', '#leo', 'thread'], ['replying', '#leo', 'thread'], ['typing', '#leo', 'thread'], ['posted', '.rp.minep', 'thread'], ['more', '.morek .rp', 'thread'], ['gonereply', '#sam', 'thread'], ['reported', '#sam', 'thread'], ['more', '#reviews .rmore', 'reviews'], ['moreoff', '#reviews .rmore', 'reviews'], ['mine', '#reviews .rmine', 'reviews'], ['withpic', '#newtalk .npic', 'newtalk'], ['busy', '#newtalk .ntgo', 'newtalk'], ['sendfail', '#newtalk .ntfail', 'newtalk'], ['newest', '#reviews .rsort', 'reviews'], ['lowest', '#reviews .rsort', 'reviews'], ['testers', '#reviews .rsort', 'reviews'], ['typing', '#write .t:has(.area)', 'write'], ['keys', '#write .t:has(.area)', 'write'], ['typing', '#newtalk .area', 'newtalk'], ['allreplies', '#thread .moreall', 'thread'], ['end', '#thread .cb2', 'thread'], ['nostars', '#write .t', 'write'],
   ['notitle', '#newtalk .field2', 'newtalk'], ['keys', '#newtalk .field2', 'newtalk'], ['more', '#talks .tmore', 'talks'], ['more', '#updates .umore', 'updates'], ['end', '#reviews .rmore', 'reviews']];
 /* Wide screens: tiles stack under the tile above them, column by column, so no row leaves holes (owner 04:57 UTC 12-06). */
 const pack = (keep) => {
@@ -2504,7 +2677,8 @@ const pack = (keep) => {
   }
   g.style.gridTemplateAreas = 'none'; g.style.gridTemplateRows = 'none'; g.style.gridAutoRows = '1px'; g.style.rowGap = '0px';
   for (const t of vis) { t.e.style.gridColumn = (t.c0 + 1) + ' / span ' + t.n; t.e.style.gridRow = (t.start + 1) + ' / span ' + Math.max(1, t.h + gap); t.e.style.alignSelf = t.stretch ? 'stretch' : 'start'; t.e.style.marginBottom = ''; }
-  vis.forEach(t => { t.e.style.alignSelf = 'start'; t.e.style.height = t.stretch ? t.h + 'px' : ''; });
+  /* An empty Reviews tile ends under its button, not stretched (first visual pass, kept in the Fable rerun). */
+  vis.forEach(t => { t.e.style.alignSelf = 'start'; t.e.style.height = t.stretch && !(t.e.matches('.t-reviews') && document.body.classList.contains('noreviews')) ? t.h + 'px' : ''; });
   const rv = vis.find(t => t.e.matches('.t-reviews'));
   if (rv && rv.stretch && !rv.e.classList.contains('roomy')) { const r3 = rv.e.querySelector('.rev.r3'); rv.e.classList.add('roomy'); const need = r3 ? r3.getBoundingClientRect().height + 28 : 1e9; rv.e.classList.remove('roomy');
     if (rv.h - rv.nat > need) { rv.e.classList.add('roomy'); return pack(true); } }
@@ -2526,6 +2700,12 @@ const v = () => {
       if (c.contains('thread') && (c.contains('typing') || c.contains('keys')) && bar) top = t.getBoundingClientRect().bottom + scrollY - (bar.getBoundingClientRect().top - 8);
       scrollTo(0, Math.max(0, top));
     }
+    /* Change your review: the shot ends on Delete my review (visual Fable rerun). */
+    if (c.contains('write') && c.contains('editing') && !c.contains('typing') && !c.contains('keys') && !c.contains('busy')) scrollTo(0, document.documentElement.scrollHeight);
+    /* A phone on its side: the form's own point (words, Posting, Didn't post) is in view (visual Fable rerun). */
+    if (c.contains('write') && innerHeight < 500 && ['filled', 'busy', 'failed'].some(k => c.contains(k)) && !c.contains('typing') && !c.contains('keys')) scrollTo(0, document.documentElement.scrollHeight);
+    /* Gamepad on Stop asking: the ringed button comes fully into view (visual Fable rerun). */
+    if (c.contains('asked') && c.contains('pad') && !c.contains('takeback') && !c.contains('declined')) { const n = document.querySelector('.t-head .asked-note'); const r = n && n.getBoundingClientRect(); if (r && r.bottom > innerHeight - 12) scrollTo(0, r.bottom + scrollY - innerHeight + 16); }
   };
   go(); setTimeout(go, 40); setTimeout(after, 70);
 };
@@ -2536,9 +2716,19 @@ const after = () => {
   const th = document.querySelector('.t-hero .thumbs'); if (th) th.scrollLeft = c.contains('strip2') ? th.scrollWidth : 0;
   /* A toast on the game page sits over the clip's middle and is never wider than the clip. */
   const t = document.querySelector('.gtoast'), hero = document.querySelector('.t-hero .hero');
-  if (t) { t.style.left = t.style.right = t.style.maxWidth = t.style.transform = t.style.width = '';
-    if (vis(t) && vis(hero) && innerWidth > 600) { const r = hero.getBoundingClientRect();
-      Object.assign(t.style, { left: (r.left + r.width / 2) + 'px', right: 'auto', transform: 'translateX(-50%)', width: 'max-content', maxWidth: (r.width - 32) + 'px' }); } }
+  /* Visual Fable rerun (12-11): it floats inside the clip, 12px from its top, at every size; anywhere else it sits centred at the bottom, clear of what it is about. */
+  if (t) { t.style.left = t.style.right = t.style.maxWidth = t.style.transform = t.style.width = t.style.top = t.style.bottom = ''; t.classList.remove('nobtn');
+    const sp = [...t.children].find(vis); if (sp && !sp.querySelector('button')) t.classList.add('nobtn');
+    const r = vis(hero) ? hero.getBoundingClientRect() : null;
+    if (vis(t) && r && r.top >= 0 && r.bottom <= innerHeight + 40) Object.assign(t.style, { left: (r.left + r.width / 2) + 'px', right: 'auto', top: (r.top + 12) + 'px', transform: 'translateX(-50%)', width: 'max-content', maxWidth: (r.width - 24) + 'px' });
+    else if (vis(t)) { const bar = [...document.querySelectorAll('#thread .replybar, .sub .wbot')].find(vis); Object.assign(t.style, { left: '50%', right: 'auto', top: 'auto', bottom: ((bar ? innerHeight - bar.getBoundingClientRect().top : 0) + 24) + 'px', transform: 'translateX(-50%)', width: 'max-content', maxWidth: 'min(560px, calc(100% - 32px))' }); } }
+  /* Visual Fable rerun: a time an arrow lies over is hidden; sideways, an open card hides the top bar's right-hand buttons. */
+  if (th) { const ars = [...document.querySelectorAll('.t-hero :is(.tnext, .tprev)')].filter(vis).map(e => e.getBoundingClientRect());
+    th.querySelectorAll(':scope > span').forEach(sp => { const k = sp.querySelector('.kind'); sp.classList.remove('under'); if (!k) return; const kr = k.getBoundingClientRect(), tr = th.getBoundingClientRect();
+      if (ars.some(a => kr.right > a.left - 4 && kr.left < a.right + 4) || kr.right < tr.left + 4 || kr.left > tr.right - 4) sp.classList.add('under'); }); }
+  const vs = document.querySelector('.viewer .strip'); if (vs && vis(vs)) { vs.scrollLeft = 0; const on = vs.querySelector(c.contains('last') ? '.s7' : c.contains('first') ? '.s0' : '.on');
+    if (on) { const r = on.getBoundingClientRect(), sr = vs.getBoundingClientRect(); if (r.right > sr.right - 40) vs.scrollLeft += r.right - sr.right + 56; } }
+  c.toggle('cardup', [...document.querySelectorAll('.rpanel, #padhelp')].some(vis));
   /* A card fades above its bottom row only when its words really scroll. */
   document.querySelectorAll('.rpanel, .edit-panel').forEach(p => p.classList.toggle('scrolls', getComputedStyle(p).display !== 'none' && p.scrollHeight > p.clientHeight + 2));
   /* Report: Something else brings its box into view; otherwise the picked reason stays clear of the bottom row. */
@@ -2551,6 +2741,10 @@ const after = () => {
   if (c.contains('edit') && !c.contains('leaveq') && matchMedia('(orientation: portrait) and (max-width: 1099px)').matches) { const h = document.querySelector('.t-head'); if (h) scrollTo(0, Math.max(0, h.getBoundingClientRect().top + scrollY - 76)); }
 };
 /* A review's small line breaks only between its parts. */
+/* One star shape: empty stars are the same star, dimmed; 4.6 shows its last star part filled (visual Fable rerun). */
+document.querySelectorAll('.sans').forEach(a => { const t = a.querySelector('.sw2 small'), h = a.querySelector('.help'); if (t && h) h.insertAdjacentHTML('afterbegin', '<small class="stime">' + t.textContent + '</small>'); });
+document.querySelectorAll('.st').forEach(st => { st.innerHTML = st.textContent.replace(/☆/g, '<span class="se">★</span>'); });
+document.querySelectorAll('.stars').forEach(st => { if (st.textContent.trim() === '★★★★★') st.innerHTML = '★★★★<span class="spart"><span class="se">★</span><span class="sfill">★</span></span>'; });
 document.querySelectorAll('.rev .meta').forEach(m => { if (m.children.length) return; m.innerHTML = m.textContent.split(' · ').map(x => '<span class="mp">' + x + '</span>').join(' '); });
 /* Every card's top row carries the language button, beside Close (owner 21:17 UTC 12-05). */
 document.querySelectorAll('.rpanel .rtop').forEach(r => { const b = document.createElement('button'); b.className = 'lnc'; b.setAttribute('aria-label', 'Language: English');
