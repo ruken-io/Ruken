@@ -1,4 +1,0 @@
-- Task: fix the 310 gaps from the Fable E2E rerun of the profile page (profile-audit-fable)
-- Last commit: 223d689
-- Next step: reshoot every state at 4 sizes, rebuild the R2 profile gallery, write fixed.md, open the PR
-- Open decisions: none
