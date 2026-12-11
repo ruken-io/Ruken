@@ -401,6 +401,11 @@
   /* Terms and Privacy line under the sign-up button (owner card 2026-12-11 20:43 UTC). */
   .tos { text-align: center; } .tos a { color: var(--pay-light); font-weight: 600; text-decoration: none; }
   a.linkish { text-decoration: none; }
+  /* ruken.io E2E fixes (12-11): the Terms line stays one small line, Sign in stays in view, links tall enough to tap, quiet while sending. */
+  #signup .tos { font-size: .85rem; line-height: 1.3; margin: -4px 0; } #signup .tos a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
+  body.sending #signup .tos a { opacity: .55; pointer-events: none; }
+  @media (max-width: 600px) and (orientation: portrait) { #signup .tos { font-size: .78rem; white-space: nowrap; } #signup { gap: 10px; } #signup > .note:not(.tos) { font-size: .88rem; } #signup .swap { min-height: 40px; } body.pad #signup { gap: 6px; } body.pad #signup label { gap: 4px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #signup > .tos { order: 1; } #signup > .padbar, #signup > .pk-hints { order: 2; } }
 </style>
 </head>
 <body class="signin">

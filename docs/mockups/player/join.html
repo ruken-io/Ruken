@@ -535,6 +535,18 @@
   body.storesheet .rdim { display: block !important; opacity: 1 !important; z-index: 30; }
   /* The app has no Coinflow Pay step and no Sign in button in the top row: you're signed in to the app. */
   body.app .signbtn { display: none !important; }
+  /* ruken.io E2E fixes (12-11): in-app Join copy, the store's note above the plan, waiting / failed / no connection, Restore purchases; Terms line fits. */
+  .ap1, .appbad, .appoff, .restp, .j1, .j2 { display: none !important; } body.app .ap1 { display: inline !important; } body.app .ap0 { display: none !important; }
+  body.app .whenp { display: none !important; }
+  body.app.appfail .appbad, body.app.appoffl .appoff { display: block !important; } body.app .restp { display: block !important; grid-column: 1 / -1; order: 10; text-align: center; color: var(--pay-light); font-weight: 600; min-height: 44px; display: grid !important; place-items: center; }
+  body.appwait .go1 .j0, body.appfail .go1 .j0, body.appoffl .go1 .j0 { display: none !important; } body.appwait .go1 .j1 { display: inline-flex !important; align-items: center; gap: 10px; } body:is(.appfail, .appoffl) .go1 .j2 { display: inline !important; }
+  body.appwait .go1 { opacity: .8; } body.appwait #s-join .cbot .quiet { opacity: .55; }
+  .go1 .spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff; corner-shape: round !important; display: inline-block; }
+  .warn.noapp, .warn.appbad, .warn.appoff { margin: 0 0 4px; }
+  #s-join .cbot .tos a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
+  @media (max-width: 600px) and (orientation: portrait) { #s-join .cbot .tos { font-size: .78rem; white-space: nowrap; } body.app #s-join .restp { min-height: 36px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #s-join .plancard .cbot { grid-template-columns: auto auto minmax(0, 1fr); } #s-join .cbot .tos { grid-column: auto; order: 3; text-align: left; font-size: .82rem; } body.app #s-join .restp { grid-column: auto; order: 4; } body.app #s-join .plancard .cbot { grid-template-columns: auto auto minmax(0, 1fr) auto; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.app #s-join .plancard > .ctop { order: -3; } body.app #s-join .plancard > .warn { order: -2; } body.app #s-join .plancard > .appl { order: -1; } }
 </style>
 </head>
 <body class="join">
@@ -546,20 +558,22 @@
         <div class="wall"><span><div class="clip" data-scene="mossWide"></div></span><span><div class="clip" data-scene="neon"></div></span><span><div class="clip" data-scene="tavern"></div></span></div>
         <span class="kick">Membership</span>
         <h1><span class="m0">Join Ruken to play</span><span class="m1">You're already a member</span></h1>
-        <p class="lede">Games by small makers, right in your browser.</p>
+        <p class="lede"><span class="ap0">Games by small makers, right in your browser.</span><span class="ap1">Games by small makers, ready to play.</span></p>
       </div>
       <div class="col">
         <div class="card plancard">
           <div class="ctop"><h2>Pick a plan</h2></div>
+          <p class="warn noapp">You stopped, so nothing was taken.</p>
+          <p class="warn appbad"><span class="as">The App Store</span><span class="gs">Google Play</span> didn't take the payment, so nothing was taken.</p>
+          <p class="warn appoff">No connection. Check your Wi&#8209;Fi or data, then try again.</p>
+          <p class="beta appl"><i data-icon="info"></i><span><b><span class="as">The App Store</span><span class="gs">Google Play</span> takes a cut, so it's $10.99 here, $9.99 on ruken.io.</b><span class="b2"> Cancel any time in <span class="as">the App Store</span><span class="gs">Google Play</span>.</span></span></p>
           <div class="plans" role="radiogroup" aria-label="Plan">
             <button class="plan on" role="radio" aria-checked="true"><b>Monthly</b><span class="price"><span class="pw">$0</span><span class="pa">$10.99</span></span><small>a month</small></button>
-            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Quarterly</b><span class="price">Later</span><small>When paid plans start</small></button>
-            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small>When paid plans start</small></button>
+            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Quarterly</b><span class="price">Later</span><small class="whenp">When paid plans start</small></button>
+            <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small class="whenp">When paid plans start</small></button>
           </div>
           <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b><span class="b2"> We'll text you before it ever costs money. You can stop any time.</span></span></p>
-          <p class="beta appl"><i data-icon="info"></i><span><b><span class="as">The App Store</span><span class="gs">Google Play</span> takes a cut, so it's $10.99 here.</b><span class="b2"> It's $9.99 on ruken.io. Cancel any time in <span class="as">the App Store</span><span class="gs">Google Play</span>.</span></span></p>
-          <p class="warn noapp">You closed <span class="as">the App Store</span><span class="gs">Google Play</span>, so nothing was taken.</p>
-          <div class="cbot"><button class="main solid pf go1" onclick="joinGo()">Continue</button><button class="quiet" onclick="location.href=from">Not now</button><p class="fine tos">By joining you agree to the <a href="site.html#terms">Terms</a> and <a href="site.html#privacy">Privacy</a>.</p></div>
+          <div class="cbot"><button class="main solid pf go1" onclick="joinGo()"><span class="j0">Continue</span><span class="j1"><span class="spin"></span>Joining</span><span class="j2">Try again</span></button><button class="quiet" onclick="location.href=from">Not now</button><p class="fine tos">By joining you agree to the <a href="site.html#terms">Terms</a> and <a href="site.html#privacy">Privacy</a>.</p><a class="fine restp" href="profile.html#player.mine.smem.mpaid.inapp.restored">Already paid? Restore purchases</a></div>
         </div>
         <div class="card memcard">
           <div class="ctop"><span class="big"><i data-icon="check"></i></span><h2>Play any game</h2></div>
@@ -621,7 +635,7 @@
        not a copy of Apple's or Google's screens; the phone draws the real one. -->
   <div class="storesh" role="dialog" aria-label="The store's own payment sheet"><div class="sh1"><span><span class="as">App Store</span><span class="gs">Google Play</span></span><button class="shx" onclick="location.hash=appH('join.app.appno')">Cancel</button></div>
     <dl><dt>Item</dt><dd>Ruken membership, monthly</dd><dt>Account</dt><dd>rosa@example.com</dd><dt>Price</dt><dd>$10.99 a month</dd><dt>Renews</dt><dd>Every month until you cancel</dd></dl>
-    <button class="shpay" onclick="location.hash=appH('done.app')"><span class="as">Subscribe</span><span class="gs">Subscribe</span></button></div>
+    <button class="shpay" onclick="location.hash=appH('join.app.appwait')"><span class="as">Subscribe</span><span class="gs">Subscribe</span></button></div>
   <section id="signp" class="rpanel" role="dialog" aria-labelledby="sgh">
     <div class="rtop"><h2 id="sgh">Sign in first</h2><button class="x" aria-label="Close" onclick="location.hash='join.signedout'"><i data-icon="close"></i></button></div>
     <p>Then you go straight back to joining.</p>
