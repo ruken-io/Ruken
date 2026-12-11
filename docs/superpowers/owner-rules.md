@@ -279,3 +279,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 15:26 UTC: "Game page needs changes too so we can select the version we want to play, this can be a modal to keep things simple" (drawn: game page `#ruken.editions`).
 - 2026-12-11 17:09 UTC: "opus for flow, fable for looks, sonnet for consistency": mockup review passes run end to end on Opus 5.5, visual on Fable 5.2, consistency on Sonnet 5.5 (all medium).
 - 2026-12-11 17:10 UTC (card): yes, write the reviewer models into CLAUDE.md Settings too.
+- 2026-12-11 17:18 UTC: "these should also be combined, like landing should encompass many of these": the remaining mockup steps merge into fewer, larger ones, with the landing page taking in Ruken's own pages, help, texts and apps.
+- 2026-12-11 17:19 UTC (card): two steps remain: (3) ruken.io (landing, About, Terms, Help, get the apps, our texts) plus People's and Store's leftovers on drawn pages; (4) Staff and all the money.
