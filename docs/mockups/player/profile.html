@@ -485,7 +485,7 @@
   body.newmk:not(.tposts, .treviews, .tworks, .tsaved, .tliked) .e-gm, body.rpnone .e-rp, body.rvnone .e-rv, body.svnone .e-sv, body.lvnone .e-lv, body.wnone .e-wk { display: block; }
   body.mine.newmk .e-add, body.mine.wnone .e-addw { display: inline-flex; }
   body.newmk:not(.tposts, .treviews, .tworks, .tsaved, .tliked) .grid, body.rpnone .grid, body.rvnone .revs, body.svnone.tsaved .grid, body.lvnone.tliked .grid, body.wnone .works { display: none !important; }
-  body.newmk :is(.feat, .chips) { display: none !important; } body.newmk .bigl { display: grid; } body.newmk .bigl .lgame { display: none; } body.newmk .facts .f-mk:nth-child(3) b::before { content: "0"; } body.newmk .facts .f-mk:nth-child(3) b { font-size: 0; } body.newmk .facts .f-mk:nth-child(3) b::before { font-size: 1rem; }
+  body.newmk :is(.feat, .chips) { display: none !important; } body.newmk .bigl { display: grid; } body.newmk .bigl .lgame { display: none; }
   body.newmk :is(.kprow, .who .owork) { display: none; } .kpnone { display: none; font: 400 1rem/1.3 var(--font-text); color: var(--sage); } body.newmk .kpnone { display: block; }
   body.newmk .rnum .val, body.newmk .rp1 .val { visibility: hidden; }
 
@@ -1146,7 +1146,7 @@
   body.wnone #editp .wkrow { display: none; } body.wnone #editp .wkn { display: block; }
   #editp .mail .m2 { display: none; }
   #editp .lk small { overflow-wrap: anywhere; line-height: 1.2; }
-  body.busy.editp #editp .rmid { opacity: .6; pointer-events: none; } body.busy .rpanel .rtop .x { opacity: .5; pointer-events: none; }
+  body.busy.editp #editp .rmid { opacity: .6; pointer-events: none; } body.busy .rpanel .rtop :is(.x, .lnc) { opacity: .5; pointer-events: none; }
   @media (max-height: 500px) and (orientation: landscape) { #editp .rmid { display: flex !important; } }
   /* Picture, link, work, skill, colors, leave. */
   .zoom { display: flex; align-items: center; gap: 12px; } .zoom button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; } .zoom .zt { flex: 1; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .2); position: relative; } .zoom .zt i { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; border-radius: 3px; background: var(--pay-light); } .zoom .zt i::after { content: ""; position: absolute; right: -12px; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
@@ -1204,8 +1204,8 @@
   @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { #songp .rmid { justify-content: flex-start; } }
   /* Pick the part. */
   #partp :is(.h2, .t1, .t2, .pfl, .pwait) { display: none; } body.moved #partp .t0, body.atend #partp .t0 { display: none; } body.moved #partp .t1, body.atend #partp .t2 { display: inline; }
-  body.moved .wave .win { left: calc(12px + (100% - 24px) * 26 / 56 - 4px); } body.atend .wave .win { left: calc(12px + (100% - 24px) * 46 / 56 - 4px); }
-  body.moved .wave .bars i:nth-child(n+14):nth-child(-n+23), body.atend .wave .bars i:nth-child(n+14):nth-child(-n+23) { background: rgb(255 255 255 / .28); } body.moved .wave .bars i:nth-child(n+27):nth-child(-n+36), body.atend .wave .bars i:nth-child(n+47):nth-child(-n+56) { background: #fff; }
+  body.moved .wave .win { left: calc(12px + (100% - 24px) * 30 / 56 - 4px); } body.atend .wave .win { left: calc(12px + (100% - 24px) * 46 / 56 - 4px); }
+  body.moved .wave .bars i:nth-child(n+14):nth-child(-n+23), body.atend .wave .bars i:nth-child(n+14):nth-child(-n+23) { background: rgb(255 255 255 / .28); } body.moved .wave .bars i:nth-child(n+31):nth-child(-n+40), body.atend .wave .bars i:nth-child(n+47):nth-child(-n+56) { background: #fff; }
   .wave .wa { position: absolute; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; display: grid; place-items: center; background: var(--pay-light); color: var(--felt-deep); } .wave .wa.wl { left: -14px; } .wave .wa.wr { right: -14px; } .wave .wa .icon { width: 16px; height: 16px; }
   body.parthear .wave .bars i:nth-child(n+14):nth-child(-n+17) { background: var(--pay-light); }
   body.partfail #partp .pfl { display: block; } body.partfail #partp .ptime :is(.h0, .h1) { display: none !important; } body.partfail #partp .ptime .h2 { display: grid; }
@@ -1370,7 +1370,7 @@
   .wviewer :is(.wvbar, .wvcap, .wvp, .wvq) { position: relative !important; inset: auto !important; transform: none !important; width: auto !important; }
   .wviewer .wvp { grid-column: 1; grid-row: 3; } .wviewer .wvq { grid-column: 3; grid-row: 3; } body.wvid .wviewer .wvcap { grid-column: 1 / -1; }
   .wvbar .wvb { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .14); flex: none; color: #fff; }
-  .wvn { top: 26px !important; } body.wvid .wviewer .wvn { display: none !important; }
+  .wvn { top: 22px !important; } body.wvid .wviewer .wvn { display: none !important; }
   body.wview:not(.w2, .w3, .w4) .wvp, body.w4 .wvq { visibility: hidden; display: grid !important; }
   body.wfail:not(.w4) .wviewer .wvq, body.wload:not(.w4) .wviewer .wvq { display: grid !important; visibility: visible; }
   body.wfail .wviewer .wvfail { inset: 0 0 auto 0 !important; top: 50% !important; transform: translateY(-70%); }
@@ -1384,7 +1384,7 @@
     .wviewer .wvcap { position: absolute !important; top: 14px !important; left: 120px !important; right: 140px !important; padding: 8px 14px; } .wviewer .wvcap small { display: none; }
   }
   /* Work tab: names of two lines keep the small line on one baseline across a row. */
-  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .wk b { min-height: 2.4em; } }
+  @media (max-width: 600px) and (orientation: portrait) { .wk b { min-height: 2.4em; } }
 /* Edit page */
 .ebanner .clip { padding: 0 !important; background: transparent !important; border-radius: 0 !important; }
 .ebanner .clip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -1429,7 +1429,7 @@ body.lfail #nump .lockline { display: flex !important; }
 }
 @media (max-width: 600px) and (orientation: portrait) {
   body.team #nump .nums { grid-template-columns: 1fr !important; }
-  body.team #nump .nm { display: grid !important; grid-template-columns: 1fr auto; align-items: center; height: auto !important; }
+  body.team #nump .nm:not(.nct) { display: grid !important; grid-template-columns: 1fr auto; align-items: center; height: auto !important; }
   body.team #nump .nm em { grid-column: 1 / -1; }
 }
 /* Tick card */
@@ -1448,12 +1448,12 @@ body.songhear .sr.hear .pv { box-shadow: inset 0 0 0 3px var(--pay-light); }
 #songp .sload i b { display: block; height: 14px; width: 45%; border-radius: 7px; background: var(--felt-raised); box-shadow: 0 22px 0 -2px var(--felt-raised); margin-top: -18px; }
 #songp .rmid { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent) !important; mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent) !important; }
 body.hearfail #songp .rmid { -webkit-mask-image: none !important; mask-image: none !important; }
-@media (max-height: 500px) and (orientation: landscape) { #partp .rmid { gap: 6px !important; } #partp .wave { height: 56px !important; } #partp .wave .bars { height: 40px !important; } body.pad #partp .rmid > :first-child, body.partfail #partp .rmid > :first-child { display: none !important; } }
+@media (max-height: 500px) and (orientation: landscape) { #partp .rmid { gap: 6px !important; } #partp .wave { height: 56px !important; } #partp .wave .bars { height: 40px !important; } body.pad #partp .rmid > :first-child { display: none !important; } body.partfail #partp .rmid > .fine { display: none !important; } }
 #songp .rmid > .sfld { box-shadow: 0 -8px 0 4px #112f2c; }
 /* Edit page states */
 body.cswap .pal .sw1 { display: grid !important; }
 .lk .ydn { display: none !important; } body.newlink .lk .ydn { display: grid !important; } body.newlink .lk .yg { display: none !important; }
-@media (max-width: 520px) { #editp .lk.lnew .lkgap { display: none !important; } }
+@media (max-width: 520px), (max-height: 500px) and (orientation: landscape) { #editp .lk.lnew .lkgap { display: none !important; } }
 /* Picture card */
 #picp .go .u1, #picp .go .u2 { display: none; } #picp .go > span { display: inline-flex; align-items: center; gap: 10px; }
 body.picfail.picp #picp .rbot .go { display: flex !important; opacity: 1 !important; pointer-events: auto !important; } body.picfail #picp .go .u0 { display: none; } body.picfail #picp .go .u1 { display: inline-flex; }
@@ -1673,7 +1673,7 @@ body.colive #morecolp .pal.pr { box-shadow: none !important; }
 #editp .cswb .ctk { display: none; } body.cswap #editp .cswb { color: var(--pay-light); } body.cswap #editp .cswb .ctk { display: inline-block; color: var(--pay-light); }
 /* a main button you can't use yet: the game page's dark blue, never a fade */
 body.lblank #addlinkp .rbot .go, body.blank #phonep .rbot .go, body:is(.songwait, .songnone) #songp .sgo, body.partwait #partp .pdn,
-body.addskill:not(.keys) #skillp .rbot .go, body.addwork:not(.awlink, .awvid, .awfail, .awnoname, .keys, .busy) #addworkp .rbot .go,
+body.addskill:not(.keys) #skillp .rbot .go, body.addwork:not(.awlink, .awvid, .awfail, .awnoname, .keys, .typing, .busy, .nosave) #addworkp .rbot .go, body.addwork.vidup #addworkp .rbot .go, body.addwork.vidlong #addworkp .rbot .go, body.addwork.awvid.awnone #addworkp .rbot .go,
 body.spass:not(.wrongpw, .shortpw, .locked, .passdone, .busy, .forgot, .keys, .nosave) #passp .rbot .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; opacity: 1 !important; pointer-events: none; }
 /* Leave without saving: the game page's card (Close in the top row, Leave above Keep editing; side by side only sideways) */
 #leaveq .two { grid-template-columns: 1fr !important; }
@@ -1795,7 +1795,7 @@ body.pload .skel { margin-top: -8px; }
    picture, so icon and words fit a third of the row at every size; a failed picture's Try again sits at the tile's foot,
    clear of Take it off in the corner. */
 #addworkp .three button { gap: 8px; }
-body:not(.awvid, .awlink) #addworkp .aw0 .icon:first-child, body.awvid #addworkp .aw1 .icon:first-child, body.awlink #addworkp .aw2 .icon:first-child { display: none !important; }
+
 body:not(.awvid, .awlink) #addworkp .aw0 .icon:last-child, body.awvid #addworkp .aw1 .icon:last-child, body.awlink #addworkp .aw2 .icon:last-child { width: 22px !important; height: 22px !important; }
 body.awfail #addworkp .awup .awre { top: auto !important; bottom: 6px; width: 40px !important; height: 40px !important; margin: 0 0 0 -20px !important; }
 body.awfail #addworkp .awup .awre .icon { width: 20px; height: 20px; }
@@ -1963,7 +1963,7 @@ body.vidup #addworkp .awv .th > .clip { opacity: .35; } body.vidup #addworkp .aw
 body.vidfail #addworkp .awv .th > .clip { opacity: .45; } body.vidfail #addworkp .awv .th .awre { display: grid !important; position: absolute; left: 50%; top: 50%; width: 44px !important; height: 44px !important; margin: -22px 0 0 -22px; border-radius: 50% !important; background: var(--pay) !important; color: #fff; place-items: center; }
 #addworkp .awv .vlen { position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; border-radius: 10px; background: rgb(0 0 0 / .55); color: #fff; font: 600 .85rem/1 var(--font-text); }
 body:is(.vidup, .vidfail) #addworkp .awv .vlen { display: none; }
-body.addwork:is(.busy, .vidup) #addworkp .rbot .go, body.addwork.awnone:not(.awlink) #addworkp .rbot .go { opacity: .55; pointer-events: none; }
+body.addwork.busy #addworkp .rbot .go { pointer-events: none; }
 body.addwork.busy #addworkp .rbot .go { opacity: 1; background: #045e95 !important; }
 #addworkp .rbot .go > :is(.g5, .g1) { display: none; } #addworkp .rbot .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 body.addwork.busy #addworkp .rbot .go > .g0, body.addwork.nosave #addworkp .rbot .go > .g0 { display: none; } body.addwork.busy #addworkp .rbot .go > .g5, body.addwork.nosave #addworkp .rbot .go > .g1 { display: inline-flex; align-items: center; gap: 10px; }
@@ -1983,6 +1983,133 @@ body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: 
 @media (max-width: 400px) { #partph { font-size: 22px !important; } }
 .padbar .mv1 { display: none; } body.pad.songpart #partp .padbar .mv0 { display: none; } body.pad.songpart #partp .padbar .mv1 { display: inline; }
 @media (max-height: 500px) and (orientation: landscape) { body.pad #partp .rmid > :first-child { display: flex !important; } body.pad #partp .rmid > .fine { display: none; } }
+/* ===== Switch visual fixes (reviews/profile-switch/visual, 12-11). ===== */
+/* Sideways phone: the person on the left, everything else on the right beside them from the top, like a portfolio.
+   No empty band under the links, no bare right side in the Member and Creator views; the tabs show on the first screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .page { grid-template-columns: 270px minmax(0, 1fr) !important; grid-template-rows: repeat(18, auto) 1fr; row-gap: 0 !important; }
+  .page > .who { grid-column: 1 !important; grid-row: 1 / -1 !important; }
+  .page > :not(.who) { grid-column: 2 !important; margin-bottom: 18px; }
+  .page > :is(.grid, .works) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .page > .tskel { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } body.tload .tskel i:nth-child(n+4) { display: none; }
+  .top { padding-left: 280px !important; }
+  .facts { flex-wrap: nowrap !important; column-gap: 10px !important; font-size: .82rem !important; white-space: nowrap; }
+}
+/* The switch: the picked type is the strongest thing in it, the same at every size (pale blue with dark words and the tick);
+   the others are sage, like tabs not picked. The column never grows for Spanish words or the live dot. One plain ring. */
+.who > .vsw { min-width: 0; max-width: 100%; }
+.vsw .vw { min-width: 0; color: var(--sage) !important; }
+body[data-view="mem"] .vsw .vw-mem, body[data-view="mak"] .vsw .vw-mak, body[data-view="cre"] .vsw .vw-cre { background: var(--pay-light) !important; color: var(--felt-deep) !important; font-weight: 700; }
+body.custom .vsw .vw { color: #34454c !important; }
+body.custom[data-view="mem"] .vsw .vw-mem, body.custom[data-view="mak"] .vsw .vw-mak, body.custom[data-view="cre"] .vsw .vw-cre { background: #34454c !important; color: #ebd3a2 !important; }
+body.pad.swpad .vsw .vw.pf { box-shadow: inset 0 0 0 5px var(--felt-deep) !important; transform: none !important; outline: 3px solid #fff !important; outline-offset: -1px !important; }
+@media (min-width: 1100px) and (min-height: 600px) {
+  .vsw .vw { flex: 1 1 auto; padding: 0 12px !important; }
+  body.les .vsw .vw { font-size: .86rem; padding: 0 8px !important; gap: 4px; } body.les .vsw .vw .icon { width: 14px; height: 14px; }
+  body.onair .vsw .vw { padding: 0 9px !important; gap: 5px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .vsw .vw { flex: 1 1 auto !important; padding: 0 6px !important; gap: 4px; }
+  body.les .vsw .vw { font-size: .78rem; padding: 0 5px !important; gap: 3px; } body.les .vsw .vw .icon { display: none; }
+  body.les[data-view="mem"] .vsw .vw-mem .icon, body.les[data-view="mak"] .vsw .vw-mak .icon, body.les[data-view="cre"] .vsw .vw-cre .icon { display: inline-block !important; width: 12px; height: 12px; }
+  body.onair .vsw .vdot { margin-left: 3px; }
+}
+/* The page. */
+.lvbar a span { flex: none !important; display: inline !important; }
+.tile.fcl::after { height: 62%; background: linear-gradient(transparent, rgb(11 36 33 / .92)); }
+.grid .fcl small { opacity: 1 !important; color: var(--chalk); }
+.grid .addfc::after { display: none !important; }
+body.tfail .tfailb { margin: 0 !important; }
+.sch .pl2, .strv .stmine .pl2 { box-sizing: border-box; min-width: 72px; width: 72px; height: 36px; padding: 0 6px !important; display: inline-grid !important; place-items: center; text-align: center; }
+.acts button .icon { flex: none; width: 20px; height: 20px; }
+body.pad.stpad .strv .sch:first-child { outline-offset: -5px !important; }
+body.pad.lvpad .lvbar a { outline-offset: -5px !important; }
+/* Streams loading: each slab hints at a row (label at the left, name beside it) and is as tall as the row. */
+body.tstreams.tload .tskel i { position: relative; }
+body.tstreams.tload .tskel i::before, body.tstreams.tload .tskel i::after { content: ""; position: absolute; top: 50%; border-radius: 12px; background: var(--felt); }
+body.tstreams.tload .tskel i::before { left: 12px; width: 72px; height: 36px; margin-top: -18px; } body.tstreams.tload .tskel i::after { left: 100px; width: 120px; height: 14px; margin-top: -7px; border-radius: 7px; }
+@media (max-width: 600px) and (orientation: portrait) {
+  body.tstreams.tload .tskel i { height: 68px !important; }
+  .sch .pl2, .strv .stmine .pl2 { min-width: 64px; width: 64px; }
+  body.tstreams.tload .tskel i::before { width: 64px; } body.tstreams.tload .tskel i::after { left: 90px; }
+  .sch .lv1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Tabs that are not your own five keep the page's tab size in Spanish. */
+  body.les[data-view]:not(.mine) .seg button, body.les.mine[data-view="mak"] .seg button, body.les.mine[data-view="cre"] .seg button { font-size: .88rem !important; padding: 0 5px !important; }
+  body.les .marks { flex-wrap: wrap !important; justify-content: center; } body.les .marks > * { white-space: nowrap; }
+}
+@media (max-width: 400px) {
+  /* Your own five tabs on a small phone: the lock line under the row says it is yours, so the tab drops its lock and the words breathe. */
+  body.mine[data-view="mem"] .seg .s8 .icon, body.team.mine .seg .s8 .icon { display: none !important; }
+  body.mine[data-view="mem"]:not(.les) .seg button, body.team.mine .seg button { padding: 0 8px !important; }
+}
+/* Upright tablet: loading shows whole rows of the three-wide grid, and work is three across like games. */
+@media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) {
+  body.tload:not(.tstreams) .tskel i:nth-child(n+4) { display: none; }
+  .works { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+/* Counts: the press area stays 44 tall, but the row takes less room, so the chips sit closer and your own tabs reach the first phone screen. */
+.facts .fcount { position: relative; min-height: 30px !important; } .facts .fcount::after { content: ""; position: absolute; inset: -7px -3px; }
+/* Sideways phone. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .top .tlang { width: 44px !important; height: 44px !important; min-height: 44px !important; }
+  body.player:not(.mine) .who > .acts, body.team:not(.mine) .who > .acts, body.mine:not(.team, [data-view="mak"]) .who > .acts { grid-template-columns: minmax(0, 1fr) !important; }
+  .acts button { gap: 6px !important; } .acts button .icon { width: 18px; height: 18px; }
+  body.les .acts .editme { font-size: .9rem; padding-inline: 8px !important; }
+  #editp .cbtns button { padding: 0 12px !important; gap: 6px; font-size: .95rem; }
+  #editp .lk > button { width: 40px !important; min-width: 40px !important; height: 40px !important; } #editp .lk { gap: 4px !important; column-gap: 4px !important; } #editp .lk small { font-size: .82rem !important; }
+  #editp .esong .tm { white-space: nowrap; }
+  /* Edit your page: the left column stays beside the right one to the end, so no half of the card is bare. */
+  body #editp .ec1 { position: sticky; bottom: 0; align-self: end; }
+  #picp .zoom { margin-block: auto; }
+  body.wview .wviewer .wvload, body.wview .wviewer .wvfail { align-self: start !important; aspect-ratio: 16 / 9; height: auto !important; }
+  .wviewer .wvcap { top: 12px !important; height: 52px; box-sizing: border-box; display: flex !important; align-items: center; }
+  /* Add work: a video and its button stack; the failed picture's two buttons stand apart; with a gamepad the hints share the button's row. */
+  #addworkp .awv .awth .th.wide { width: 120px !important; height: 68px !important; min-height: 0 !important; } body.awvid #addworkp .awv .addl .icon { display: none; }
+  body.awvid #addworkp .awv .addl { min-width: 0; line-height: 1.15 !important; text-align: center; white-space: normal; } body.awvid.awnone #addworkp .awv .addl { grid-column: 1 / -1; }
+  body.pad.addwork #addworkp .awp .th { width: 64px !important; height: 64px !important; } body.pad.addwork #addworkp .addl { min-height: 44px !important; }
+  body.pad.addwork #addworkp .rbot { display: grid !important; } body.pad.addwork #addworkp .rbot > .go { grid-column: 1 !important; }
+  body.awfail #addworkp .awup .awre { left: 6px !important; margin: 0 !important; }
+  body.pad.addwork #addworkp .rbot { grid-template-columns: minmax(0, 1fr) auto !important; align-items: center; } body.pad.addwork #addworkp .rbot > .padbar { grid-column: auto !important; }
+  body:is(.keys, .typing).addwork #addworkp .rmid { grid-template-columns: minmax(0, 1fr) !important; } body:is(.keys, .typing).addwork #addworkp .awn { grid-column: 1 / -1 !important; }
+  body.typing.addwork #addworkp .rbot { display: none !important; }
+}
+/* Add work everywhere. */
+body.addwork:is(.busy, .nosave) #addworkp .awup .spin { display: none !important; } body.addwork:is(.busy, .nosave, .awnoname) #addworkp .awup > .clip { opacity: 1 !important; }
+body.addwork:is(.busy, .nosave, .awnoname) #addworkp .awup .awx { display: grid !important; }
+#addworkp .awv .vl1 { display: none; } body.vidlong #addworkp .awv .vl1 { display: block; } body.vidlong #addworkp .awv .vl0 { display: none; }
+body:is(.vidfail, .vidlong) #addworkp .awv .th { box-shadow: none !important; } body:is(.vidfail, .vidlong) #addworkp .awv .th::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px #ffb4a8; pointer-events: none; z-index: 3; }
+body:is(.keys, .typing).addwork #addworkp :is(.three, .awp, .awv, .awl, .awn ~ .fl) { display: none !important; }
+body.typing.addwork #addworkp .w0 { display: none; } body.typing.addwork #addworkp .w1 { display: inline; }
+@media (min-width: 700px) and (max-width: 1099px) and (min-height: 900px) { body:is(.keys, .typing) :is(#editp, #addworkp) { top: auto !important; } }
+@media (min-width: 1100px) { #addworkp .awv .th.wide { max-height: 220px; } #delp .rtop h2 { font-size: 28px !important; } }
+@media (max-width: 600px) and (orientation: portrait) {
+  #addworkp .rmid { gap: 20px !important; }
+  body:is(.vidfail, .vidlong) #addworkp .awv .th.wide { height: 120px !important; aspect-ratio: auto !important; }
+}
+@media (max-width: 400px) { #addworkp .three button .icon:first-child { display: none !important; } }
+/* Edit your page. */
+#editp .cswb .ctk { width: 14px !important; height: 14px !important; }
+body.nosong .cover .song { display: none !important; }
+@media (max-width: 400px) { #editp .fonts .fr { font-size: .9rem !important; padding: 0 6px !important; gap: 4px; white-space: nowrap; } }
+/* Pick the part: while it plays, a playhead runs the frame's height and the part not heard yet is half strength. */
+body.parthear .wave .head { top: 0 !important; bottom: 0 !important; width: 3px; background: #fff !important; }
+body.parthear .wave .head::before { content: ""; position: absolute; top: -4px; left: -5px; width: 13px; height: 13px; border-radius: 50%; corner-shape: round !important; background: #fff; }
+body.parthear .wave .bars i:nth-child(n+14):nth-child(-n+17) { background: #fff !important; } body.parthear .wave .bars i:nth-child(n+18):nth-child(-n+23) { opacity: .5; }
+@media (max-height: 500px) and (orientation: landscape) {
+  body.pad #partp .rmid > :first-child { min-height: 0 !important; } body.pad #partp .rmid > :first-child .art { width: 36px !important; height: 36px !important; }
+  body.pad #partp .wave { height: 48px !important; } body.pad #partp .wave .bars { height: 34px !important; } body.pad #partp .rmid { gap: 4px !important; }
+}
+/* Work viewer: an arrow with nowhere to go stays, in the can't-use-yet look. */
+body.wview:not(.w2, .w3, .w4) .wvp, body.w4 .wvq { visibility: visible !important; opacity: .35; pointer-events: none; }
+/* Your own page on an upright phone with the switch: the tabs come first again (owner 07:53 UTC). Your own address is on
+   Share, so it steps aside here, and the person block is a little tighter. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body.mine:is([data-types="2"], [data-types="3"]) .who > .handle { display: none !important; }
+  body.mine:is([data-types="2"], [data-types="3"]) .who { gap: 4px !important; }
+  body.mine:is([data-types="2"], [data-types="3"]) .who > .face { width: 64px !important; height: 64px !important; border-radius: 22px !important; margin-top: -40px !important; }
+  body.mine:is([data-types="2"], [data-types="3"]) .acts .editme { min-height: 48px !important; }
+  body.mine:is([data-types="2"], [data-types="3"]) .page { row-gap: 12px !important; }
+}
 </style>
 </head>
 <body class="maker lbig">
@@ -2022,7 +2149,7 @@ body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: 
       <div class="strms"><a href="https://www.twitch.tv" target="_blank" rel="noopener"><span class="pl2">Twitch</span>rosaplays</a><a href="https://kick.com" target="_blank" rel="noopener"><span class="pl2">Kick</span>rosaplays</a></div>
       <div class="marks">
         <button class="owork" onclick="go(document.body.classList.contains('mine') ? 'editp.eow' : 'work')"><span class="dot"></span><span data-es="Disponible para trabajar">Open to work</span></button>
-        <button class="inteam" onclick="location.hash = document.body.classList.contains('mine') ? 'team.mine' : 'team'"><span class="face"></span>Part of Fern &amp; Frog</button>
+        <button class="inteam" onclick="location.hash = document.body.classList.contains('mine') ? 'team.mine' : 'team'"><span class="face"></span><span data-es="Parte de Fern &amp; Frog">Part of Fern &amp; Frog</span></button>
       </div>
       <div class="picno"><b>We couldn't use your new picture</b><span>It showed something we don't allow. Your old picture stays.</span><button class="alt2 pf" onclick="go('editp.picp')"><i data-icon="image"></i>Pick another picture</button>
       </div>
@@ -2053,13 +2180,13 @@ body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: 
       <p class="lockline"><i data-icon="lock"></i><span class="lk-me" data-es="Solo tú ves esto.">Only you see this.</span><span class="lk-tm">Only your team sees this.</span></p>
       <h2 class="kp" data-es="Sigue jugando">Keep playing</h2>
       <div class="kprow">
-        <button class="kc" onclick="play()"><div class="clip" data-scene="mossWide"></div><span class="in glass"><span><b>Moss Runner</b><small>Played 2 hours</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
-        <button class="kc" onclick="play()"><div class="clip" data-scene="tavern"></div><span class="in glass"><span><b>Tiny Tavern</b><small>Played 40 minutes</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
+        <button class="kc" onclick="play()"><div class="clip" data-scene="mossWide"></div><span class="in glass"><span><b>Moss Runner</b><small data-es="Jugado 2 horas">Played 2 hours</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
+        <button class="kc" onclick="play()"><div class="clip" data-scene="tavern"></div><span class="in glass"><span><b>Tiny Tavern</b><small data-es="Jugado 40 minutos">Played 40 minutes</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
       </div>
       <p class="kpnone">Games you play show up here.</p>
       <div class="rows">
-        <button class="rw rp1" onclick="go('glib')"><b data-es="Tus juegos">Game library</b><span class="val"><span class="nw0">12 games</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
-        <button class="rw rp1" onclick="go('owned')"><b data-es="Lo que tienes">What you own</b><span class="val"><span class="nw0">2 extras</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
+        <button class="rw rp1" onclick="go('glib')"><b data-es="Tus juegos">Game library</b><span class="val"><span class="nw0" data-es="12 juegos">12 games</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
+        <button class="rw rp1" onclick="go('owned')"><b data-es="Lo que tienes">What you own</b><span class="val"><span class="nw0" data-es="2 extras">2 extras</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
         <button class="rw rp1" onclick="go('feedme')"><b data-es="Tu feed">Your feed</b><i data-icon="next"></i></button>
         <button class="rw rtm" onclick="location.href='studio.html#team'"><b>Your people</b><span class="val">3 people</span><i data-icon="next"></i></button>
         <button class="rw rnum" onclick="go('nump')"><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0"><span data-es="1.240 visitas">1,240 visits</span><span class="l7" data-es=", últimos 7 días">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button>
@@ -2080,7 +2207,7 @@ body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: 
       <a class="tile gm" href="game.html"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></a>
       <a class="tile gm" href="game.html#soon"><div class="clip" data-scene="moss"></div><span class="badge glass">Playtest</span><b>Frog Pond</b></a>
       <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="neon"></div><b>Neon Drift</b></a>
-      <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><b>Night Lap</b></a>
+      <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></a>
       <a class="tile rp" href="feed-a-reels.html#fresh"><div class="clip" data-scene="moss"></div><b>Leaf Jump</b></a>
       <a class="tile sv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><b>Frog Inn</b></a>
       <a class="tile sv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="neon"></div><b>Night Lap</b></a>
@@ -2128,7 +2255,7 @@ body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: 
   </nav>
   <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved. Players see it now</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before players see it</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Racing taken off</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
   <div class="wviewer" role="dialog" aria-label="Their work">
-    <div class="clip wv0 wp1" data-scene="mossWide"></div><div class="clip wv0 wp2" data-scene="tavern"></div><div class="clip wv0 wp3" data-scene="neon"></div><div class="clip wv0 wp4" data-scene="moss"></div><div class="clip wv1" data-scene="neon"></div>
+    <div class="clip wv0 wp1" data-scene="mossWide"></div><div class="clip wv0 wp2" data-scene="tavern"></div><div class="clip wv0 wp3" data-scene="mossWide" style="transform: scaleX(-1)"></div><div class="clip wv0 wp4" data-scene="moss"></div><div class="clip wv1" data-scene="neon"></div>
     <button class="round glass wvx" aria-label="Close" onclick="tab('tworks')"><i data-icon="close"></i></button>
     <button class="round glass padq wpadq" aria-label="Gamepad buttons"><i data-icon="pad"></i><b>?</b></button>
     <span class="wvn glass"><span class="wp1">1 of 4</span><span class="wp2">2 of 4</span><span class="wp3">3 of 4</span><span class="wp4">4 of 4</span></span>
@@ -2340,16 +2467,16 @@ body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: 
     <h3 class="shwrow" data-es="Mostrar mi página como">Show my page as</h3>
     <div class="fonts shwrow shwpick"><button class="fr sw-mem" onclick="go('editp.eshow.mainmem')"><span data-es="Miembro">Member</span><i data-icon="check"></i></button><button class="fr sw-mak" onclick="go('editp.eshow.mainmak')"><span data-es="Desarrollador">Maker</span><i data-icon="check"></i></button><button class="fr sw-cre" onclick="go('editp.eshow.maincre')"><span data-es="Creador">Creator</span><i data-icon="check"></i></button></div>
     <p class="fine shwrow" data-es="Tu página abre así, para ti y para todos. Cualquiera puede cambiar.">Your page opens on this, for you and for everyone. Anyone can switch.</p>
-    <h3>Banner</h3>
+    <h3 class="hban">Banner</h3>
     <div class="ebanner"><span class="clip e-mk" data-scene="mossWide"></span><span class="clip e-pl" data-scene="tavern"></span><span class="clip e-st" data-scene="neon"></span><b class="enob">No banner</b></div>
     <div class="two2"><button onclick="go('editp.picp.bpic')"><i data-icon="image"></i>Picture</button><button class="on bvo" onclick="go('editp.picp.bvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button></div>
     <button class="linkish nob" onclick="go('editp.nobanner')">No banner</button>
-    <h3>Song</h3>
+    <h3 class="hsong">Song</h3>
     <div class="esong es1"><span class="art"></span><span><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="tm">0:42 to 1:12</span></small></span><button onclick="go('songpick')">Change</button></div>
     <div class="esong es0"><span class="art noart"><i data-icon="sound"></i></span><span><b>No song</b></span><button onclick="go('songpick.sfresh')">Add a song</button></div>
     </div><div class="ecol ec2"><h3>Title font</h3>
     <div class="fonts"><button class="fr on" style="font-family:var(--font-display)">Young Serif<i data-icon="check"></i></button><button class="fr f-ob" style="font-family:Georgia,serif">Old Book<i data-icon="check"></i></button><button class="fr" style="font-family:var(--font-text);font-weight:700">Plain Bold<i data-icon="check"></i></button></div>
-    <h3>Colors</h3>
+    <h3 class="hcol">Colors</h3>
     <div class="pals">
       <button class="pal on"><i class="sw0"><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i><i class="sw1"><b style="background:#004f46"></b><b style="background:#112f2c"></b><b style="background:#006eb8"></b><b style="background:#fff"></b></i><span class="pn">Ruken<span class="ptk"><i data-icon="check"></i></span></span></button>
       <button class="pal"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i>Olive</button>
@@ -2401,7 +2528,7 @@ body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: 
   <div class="rmid">
     <div class="three"><button class="aw0 pf" onclick="go('editp.eow.addwork')"><i data-icon="image"></i>Pictures<i data-icon="check"></i></button><button class="aw1" onclick="go('editp.eow.addwork.awvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button><button class="aw2" onclick="go('editp.eow.addwork.awlink')"><i data-icon="link"></i>Link<i data-icon="check"></i></button></div>
     <div class="awp"><div class="awth"><span class="th"><span class="clip" data-scene="mossWide"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th"><span class="clip" data-scene="moss"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th awup"><span class="clip" data-scene="tavern"></span><span class="spin"></span><button class="awre" aria-label="Try again"><i data-icon="restart"></i></button><button class="awx" aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl" onclick="go('editp.eow.addwork')"><i data-icon="image"></i>Add pictures</button></div>
-    <div class="awv"><div class="awth"><span class="th wide"><span class="clip" data-scene="neon"></span><span class="spin"></span><span class="vlen">0:24</span><button class="awre" aria-label="Try again" onclick="go('editp.eow.addwork.awvid.vidup')"><i data-icon="restart"></i></button><button aria-label="Take it off" onclick="go('editp.eow.addwork.awvid.awnone')"><i data-icon="close"></i></button></span></div><button class="addl" onclick="go('editp.eow.addwork.awvid')"><i data-icon="film"></i><span class="av0">Pick another video</span><span class="av1">Pick a video</span></button><p class="ferr e-vfail">That video didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
+    <div class="awv"><div class="awth"><span class="th wide"><span class="clip" data-scene="neon"></span><span class="spin"></span><span class="vlen vl0">0:24</span><span class="vlen vl1">1:12</span><button class="awre" aria-label="Try again" onclick="go('editp.eow.addwork.awvid.vidup')"><i data-icon="restart"></i></button><button aria-label="Take it off" onclick="go('editp.eow.addwork.awvid.awnone')"><i data-icon="close"></i></button></span></div><button class="addl" onclick="go('editp.eow.addwork.awvid')"><i data-icon="film"></i><span class="av0">Pick another video</span><span class="av1">Pick a video</span></button><p class="ferr e-vfail">That video didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
     <label class="fl awl">Paste the link<span class="fld"><span class="al0">fernandfrog.itch.io/frog-pond</span><span class="al1">fernandfrog frog pond</span><span class="al2 empty">For example: you.itch.io/game</span></span><span class="ferr e-alink">That link doesn't look right. Check it and try again.</span></label>
     <label class="fl awn">What is it?<span class="fld"><span class="w0 empty">For example: Leaf Jump art</span><span class="w1">Art for Leaf Jump<span class="caret"></span></span></span><span class="ferr e-noname">Type what it is.</span></label>
     <label class="fl">One more line, if you like<span class="fld empty">For example: The tiles</span></label>
@@ -2631,20 +2758,23 @@ const v = () => {
     if (b.classList.contains('bademail')) into('#editp .mail', 80);
     if (b.classList.contains('keys') && b.classList.contains('editp')) into('#editp .bio2', 40);
     if (b.classList.contains('editp') && !b.classList.contains('keys')) { const sh = innerHeight < 500 || innerWidth < 600;
-      if (b.classList.contains('cswap')) into('#editp .pals', 60);
+      if (b.classList.contains('cswap')) into('#editp .hcol', 8);
       if (b.classList.contains('wnone')) into('#editp .wkn', 60);
-      if (sh && b.classList.contains('longline')) into('#editp .fbio', 16); }
+      if (sh && b.classList.contains('longline')) { into('#editp .fbio', 8); if (innerHeight < 500) { const r = document.querySelector('#editp .rmid'), e = document.querySelector('#editp .e-long'); if (r && e && e.offsetParent) r.scrollTop += e.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom + 12; } } }
     if (b.classList.contains('awnoname')) into('#addworkp .awn', 30);
     if (b.classList.contains('picfail')) into('#picp .e-pfail', 200);
-    if (b.classList.contains('keys') && b.classList.contains('addwork')) into('#addworkp .awn', 40);
+    if ((b.classList.contains('keys') || b.classList.contains('typing')) && b.classList.contains('addwork')) into('#addworkp .awn', 8);
     if (b.classList.contains('lmore')) into('#folp .fmore2', innerHeight < 500 ? 70 : 200); if (b.classList.contains('lmorefail')) into('#folp .fmf', innerHeight < 500 ? 90 : 200);
-    if (b.classList.contains('badsite')) into('#editp .site', 80);
-    if (b.classList.contains('noreach')) into('#editp .e-reach', 40);
+    const lab = (sel) => { const e = document.querySelector(sel); return e && e.closest('label'); };
+    const intoEl = (e, box) => { const r = e && e.closest('.rmid'); if (e && r) r.scrollTop = Math.max(0, e.getBoundingClientRect().top - r.getBoundingClientRect().top + r.scrollTop - box); };
+    if (b.classList.contains('badsite')) intoEl(lab('#editp .site'), 8);
+    if (b.classList.contains('noreach')) intoEl(lab(innerHeight < 500 ? '#editp .site' : '#editp .mail'), 8);
     if (b.classList.contains('newlink')) into('#editp .lnew', 120);
-    if (b.classList.contains('newwork')) into('#editp .wknew', innerHeight < 500 ? 60 : 160);
-    if (b.classList.contains('eshow')) into('#editp h3.shwrow', 40);
-    if (b.classList.contains('nobanner')) into('#editp .ebanner', innerHeight < 500 ? 56 : 40);
-    if (b.classList.contains('nosong')) into('#editp .es0', 60);
+    if (b.classList.contains('newwork')) { into('#editp .wknew', 160); if (innerHeight < 500) { const r = document.querySelector('#editp .rmid'); if (r) r.scrollTop = r.scrollHeight; } }
+    if (b.classList.contains('eshow')) into('#editp h3.shwrow', 8);
+    if (b.classList.contains('nobanner')) into('#editp .hban', 8);
+    if (b.classList.contains('nosong')) into('#editp .hsong', 8);
+    if (b.classList.contains('addwork') && (b.classList.contains('busy') || b.classList.contains('nosave')) && innerWidth < 600) { const r = document.querySelector('#addworkp .rmid'); if (r) r.scrollTop = r.scrollHeight; }
     if (b.classList.contains('pad') && !b.classList.contains('keys') && !b.classList.contains('deleting')) { const f = [...document.querySelectorAll('.rpanel .pf')].find(e => e.offsetParent && e.closest('.rmid')); if (f && f.getBoundingClientRect().bottom > f.closest('.rmid').getBoundingClientRect().bottom - 30) into('#' + f.closest('.rpanel').id + ' .rmid .pf', 60); }
     document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('one', [...r.children].filter(e => !e.classList.contains('padbar') && getComputedStyle(e).display !== 'none').length === 1));
     document.querySelectorAll('.rpanel .rbot').forEach(r => r.classList.toggle('zero', ![...r.children].some(e => getComputedStyle(e).display !== 'none')));
