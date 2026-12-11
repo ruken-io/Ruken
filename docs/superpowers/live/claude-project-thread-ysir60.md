@@ -1,4 +1,0 @@
-- Task: fix the profile switch's 72 end-to-end gaps (reviews/profile-switch/e2e) plus studio-audit batch 12 findings 8-20.
-- Last commit: 583bb34
-- Next step: reshoot all profile states, upload to R2, update the gallery, write fixed.md, open the PR.
-- Open decisions: none (owner card 15:20 UTC: your own page opens on your main type).
