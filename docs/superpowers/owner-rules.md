@@ -302,3 +302,8 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 20:44 UTC: "It's free for now, but 9.99 on launch": the membership is free during the public beta and $9.99 a month from launch; ruken.io and Settings say both (replaces the 20:43 "Ruken is $9.99" reading; Join keeps its approved $0 screens).
 - 2026-12-11 20:43 UTC (card): in the phone apps the buy card says plainly that the store takes a cut, so it costs a little more there, and names the ruken.io price.
 - 2026-12-11 20:43 UTC (card): Block, Mute and Restrict sit behind a ⋯ button in the top row of another member's page, with Report; the Report link at the page foot stays.
+- 2026-12-11 20:54 UTC (card): the ruken.io landing is the longer page with sections (members, how the feed works, makers with the acceptance rate, get the apps, footer).
+- 2026-12-11 20:55 UTC (card): a signed-in member who opens ruken.io lands on the feed; the landing is for new visitors and the About link.
+- 2026-12-11 20:55 UTC (card): the top of the ruken.io landing is a wall of games, Xbox Game Pass style (tiles with each game's name), beside the words.
+- 2026-12-11 20:55 UTC (card): the Ask Ruken help chat lives in the member's inbox, as a thread like the drawn questions to studios (the helper answers first, a person takes over); Ask Ruken on Help opens it.
+- 2026-12-11 20:57 UTC: the ruken.io landing is GTM optimized and differentiation focused. Players: fun, short games playable anywhere, for people who play games but would not call themselves gamers. Makers: they use AI and don't want to sit in a sea of slop.
