@@ -1013,10 +1013,10 @@
   </div>
 </section>
 <section class="scr q" id="s-c-up">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
-  <header class="top"><button class="round" aria-label="Back to Which game" onclick="location.hash='c-pick'"><i data-icon="back"></i></button><span class="where">Post a fan clip</span></header>
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on" data-off="fromgame"></i><i></i></div>
+  <header class="top"><button class="round" aria-label="Back" onclick="if (document.body.classList.contains('fromgame')) location.href='game.html#ruken.fans'; else location.hash='c-pick'"><i data-icon="back"></i></button><span class="where">Post a fan clip</span></header>
   <div class="col">
-    <span class="count">2 of 3</span>
+    <span class="count"><span data-off="fromgame">2 of 3</span><span data-on="fromgame">1 of 2</span></span>
     <h1><span data-off="nlap">Add your clip of Moss Runner</span><span data-on="nlap">Pick a new clip of Night Lap</span></h1>
     <p class="note" data-on="nlap"><i data-icon="info"></i><span>Your words stay. The new clip takes the place of the one we sent back.</span></p>
     <p class="lede">An edited video from your phone or computer, 15 to 60 seconds. Upright or wide. No songs you didn't make.</p>
@@ -1026,7 +1026,7 @@
         <small class="ug">We make it small so it starts fast.</small><small class="uf">Check your Wi-Fi or data, then try again.</small><small class="ul"><span data-on="clong">Fan clips are 15 to 60 seconds. Cut it shorter, then pick it again.</span><span data-on="cshort">Fan clips are 15 to 60 seconds. Pick a longer one.</span><span data-on="cnovid">Save it again as a video from your phone or editor, then pick it.</span><span data-on="cbig">Fan clips can be up to 1 GB. Save it smaller, then pick it again.</span></small><small class="uo">Upright · 0:42</small>
         <span class="bar ug"><i style="width:64%"></i></span></span>
       <button class="plain ug" onclick="location.hash='c-up'">Stop</button><a class="main solid uf pf" href="#c-up.cgoing"><i data-icon="restart"></i>Try again</a><button class="plain uf" onclick="location.hash='c-up'">Pick another</button><button class="plain ul" onclick="location.hash='c-up'">Pick another</button><button class="plain uo" onclick="location.hash='c-up'">Change</button></div>
-    <div class="qbtns"><a class="plain" href="#c-pick">Back</a><button class="main solid nx" data-cl="pad.cdone:ring" onclick="if (document.body.classList.contains('cdone')) location.hash='c-say'">Next</button></div>
+    <div class="qbtns"><button class="plain" onclick="if (document.body.classList.contains('fromgame')) location.href='game.html#ruken.fans'; else location.hash='c-pick'">Back</button><button class="main solid nx" data-cl="pad.cdone:ring" onclick="if (document.body.classList.contains('cdone')) location.hash='c-say'">Next</button></div>
   </div>
 </section>
 <section class="scr q" id="s-c-say">
