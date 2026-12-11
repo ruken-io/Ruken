@@ -277,6 +277,16 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Studio, the check | (staff side) | Staff review, AI verdicts, appeals, reports queue, take-downs, held pictures and links, the record of staff actions | 11 | 8 |
 | Apps | (no screen yet) | Download page, App Store and Google Play pages, buying through a store, restore purchases, links that open the app | 13 | 11 |
 | Creator studio, Sent for a check; one fan clip | (inbox) | The creator's inbox notices: a fan clip passed, was sent back, or was hidden because the maker turned fan clips off | 14 | 10a |
+| Studio, Preview | Try it | A try mode for team and playtesters: the game runs without saving, with a "This is a try" bar | 7 | 4 |
+| Studio, Team and AI helpers | Turn it on (two-step sign-in) | Turning on two-step sign-in for an Owner | 4 | 4 |
+| Studio, Verified tick | Add it (studio: legal name and number, address, company email and its code) | The three forms for the studio tick | 7 | 7 |
+| Studio, Files | Short guide (was "2-minute guide") | The short guide to sending a game | 7 | 4 |
+| Studio, Files and Versions | Add the 18+ edition | Who sees which edition: age-checked grown-ups get the 18+ one, everyone else the everyone one (owner 15:26 UTC 12-11); the edition card on the game page is drawn (`game.html#ruken.editions`) | 7 | 4 |
+| Studio, a live game | (inbox) | The release-day line in the Studio inbox ("Moss Runner is out") | 7 | 4 |
+| Studio, a hidden picture or link | (inbox) | The notice when a held picture or link is put back up | 7 | 8 |
+| Creator studio, one fan clip | (staff side) | The list of reasons a fan clip is sent back, each with its plain fix line (music we can't use, not this game, someone else's video, not OK for kids, too blurry) | 14 | 10a |
+| Creator studio, Your fan clips | (inbox) | A hidden clip coming back when its maker turns fan clips on again ("Back in the feed") | 14 | 10a |
+| Game page, Fan clips and streams | (no button yet) | All fan clips of a game, live streams first | 14 | 10a |
 
 ## 4. Every feature, by topic
 
@@ -389,13 +399,14 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | A live game's home, a list of rooms; changing a live game, held for review (maker screens redesign 10.3; everything editable A) | 4 | Drawn: `studio.html` (2026-12-05) |
 | A maker's numbers: wishlists, plays, play time; "Show how many people played it" switch (wishlist; game page and play shell) | 4 | Drawn: `studio.html` (2026-12-05) |
 | Test videos before they go out (learned feed E) | 4 | Drawn: studio `#clips` |
-| Playtesters page: switch, invite link, Asking, Playing, Stop (playtesting) | 4 | Drawn: playtesters `#list` `#empty` `#invite` `#stop` |
+| Playtesters page: switch, invite link, Asking, Playing, Stop (playtesting) | 4 | Drawn: studio `#testers` (moved from playtesters.html on 2026-12-11; old links redirect) |
 | Edit the game page: about, what's new, release date, facts (controls, players, languages), genres and moods, the game's colours, clips and pictures (owner, 2026-12-05 16:32 UTC) | 4 | Drawn: `studio.html` (2026-12-05) |
 | Look after talks: reply as the maker, hide, report (owner, 2026-12-05 16:32 UTC) | 5 | Drawn: `studio.html` (2026-12-05) |
 | Make store extras (DLC and season passes) and achievements (owner, 2026-12-05 16:32 UTC; makers' sales 5.5) | 9 | Drawn: `studio.html` (2026-12-05) |
 | Achievements and stats a game reports; anonymous player analytics (apps spec, Ruken hooks) | 9 | Needs |
 | Everything from the terminal or an AI agent: `npx ruken`, `npx ruken mcp`, full parity (Ruken from your computer) | 4 | No screen beyond the sign-in Yes; needs drawing |
 | Plays with: touch and a controller are always ticked and can't be unticked, because every game on Ruken plays with both (owner, 2026-12-06 05:00 UTC) | 4 | Drawn: studio `#q-facts` (2026-12-11) |
+| Editions: an 18+ edition sent on its own branch or zip beside the everyone edition, with its own age answers (must come out 18+), a staff check, only makers 18+ may send it, clips stay safe for everyone (owner, 2026-12-11 15:26 UTC) | 4 | Drawn: studio `#q-files.edition`, `#versions.editions`, `#live.editions`; game page `#ruken.editions` |
 | A live game's "In the feed" card: the Fan clips switch (on to start; turning it off asks first) and the Playing now switch (off to start) | 10a | Drawn: studio `#live` `#live.fanq` `#live.fanoff` `#live.pulseon` (2026-12-11) |
 | Beta builds | replaced | V1 owner, 2026-11-28 07:10 UTC: "Or playtesting instead of beta"; playtests are the beta |
 
@@ -554,6 +565,10 @@ Owner, 2026-12-05 16:58 UTC: everything in the Maker studio works from `npx ruke
 | Store extras, with the "you get" share shown beside each price | `extras`, `extras add`, `extras take-off` | 9 |
 | A game's Fan clips and Playing now switches | `set fan-clips on`/`off`, `set playing-now on`/`off` | 10a |
 | The Creator studio: post a fan clip, your clips, delete one, link or unlink Twitch or Kick | `fan-clips`, `fan-clips post`, `fan-clips delete`, `streams`, `streams link`, `streams unlink` | 10a |
+| AI helper keys: list, make, remove | `keys`, `keys make --role`, `keys remove` | 4 |
+| History: every change, and undoing one | `history`, `history undo` | 4 |
+| What we tell you about | `notices`, `notices set` | 4 |
+| An 18+ edition beside the everyone one | `files --edition adult`, `editions` | 4 |
 
 Every command keeps V1's rules: it answers in the same words as the screen, and a parity test fails when a screen action has no command. That test is how the gap stays closed.
 
