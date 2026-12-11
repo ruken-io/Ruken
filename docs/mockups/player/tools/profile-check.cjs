@@ -6,7 +6,7 @@
 //    rows sit in it; other people never see the Library tab ("you have to scroll to see tabs").
 // 3. The type switch (owner 2026-12-11 13:59 UTC): one switch segment per type the person has (Member always, Maker,
 //    Creator), no switch with one type or on a studio's page, the picked type's tabs and only those, a tab row that
-//    fits without scrolling, and a switch that sits on the banner clear of the song, the picture and the name.
+//    fits without scrolling, and a switch under the name and above the buttons, off the banner (owner 14:49 UTC: not on the banner).
 // Run from anywhere: node docs/mockups/player/tools/profile-check.cjs (needs Playwright with Chromium).
 const { chromium } = require('playwright');
 const { join } = require('node:path');
@@ -103,7 +103,10 @@ const file = `file://${join(__dirname, '..', 'profile.html')}`;
           const R = (e) => e.getBoundingClientRect(), hit = (a, c) => a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1;
           const s = R(sw), cover = document.querySelector('.cover');
           for (const [n, e] of [['song', document.querySelector('.cover .song')], ['picture', document.querySelector('.who > .face')], ['name', document.querySelector('.who h1')]]) if (seen(e) && hit(s, R(e))) out.push(`switch covers the ${n}`);
-          if (!document.body.classList.contains('nobanner')) { const c = R(cover); if (s.left < c.left || s.right > c.right || s.top < c.top || s.bottom > c.bottom) out.push('switch is not on the banner'); }
+          if (s.top < R(document.querySelector('.who .handle')).bottom - 1 || s.bottom > R(document.querySelector('.who .acts')).top + 1) out.push('switch is not between the name and the buttons');
+          if (hit(s, R(cover))) out.push('switch sits on the banner');
+          const who = R(document.querySelector('.who')); if (s.right > who.right + 1 || s.left < who.left - 1) out.push('switch sticks out of the person column');
+          shown.forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push(`switch segment ${words(e)} is cut`); });
           shown.forEach((e) => { if (R(e).height < 40) out.push(`switch segment ${words(e)} is under 40px tall`); });
         }
         const seg = document.querySelector('.seg');

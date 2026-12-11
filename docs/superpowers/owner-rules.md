@@ -266,3 +266,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 14:32 UTC: "new isn't by the day, it's by if I told you to change something on the page": a gallery's New mark goes only on states changed because the owner asked for a change on that page.
 - 2026-12-11 14:32 UTC: "stop using opus high": sessions run Opus 5.5 at medium, not high (reviewers stay Fable 5.2 medium).
 - 2026-12-11 14:45 UTC: "Made with" has one Custom web choice for Three.js and PixiJS games; Unreal makes web versions again as of its latest release, so Unreal games can go on Ruken.
+- 2026-12-11 14:49 UTC: "Absolutely not" (the switch on the banner, beside the song); card 14:52 UTC: the Member / Maker / Creator switch sits under the name as a solid row, above the buttons, not on the banner.

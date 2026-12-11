@@ -1836,19 +1836,16 @@ body.lgrid .yours { order: -2; }
    creator and making the tabs shown switch off that". One page; a Member / Maker / Creator switch on the banner, one
    segment per type the person has (none with one type); the tabs follow the picked type. Set by pickView():
    body[data-view] mem|mak|cre, [data-types] how many, [data-has] which, [data-tab] the picked tab button. ===== */
-.vsw { display: none; position: absolute; top: 12px; right: 12px; z-index: 1; gap: 2px; padding: 4px; border-radius: 26px; }
+.vsw { display: none; gap: 4px; padding: 4px; border-radius: 26px; background: var(--felt-raised); justify-self: center; }
 body[data-types="2"] .vsw, body[data-types="3"] .vsw { display: flex; }
-.vsw .vw { display: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; color: #fff; font: 600 1rem/1 var(--font-text); white-space: nowrap; }
+.vsw .vw { display: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; color: var(--chalk); font: 600 1rem/1 var(--font-text); white-space: nowrap; }
 body[data-has~="mem"] .vsw .vw-mem, body[data-has~="mak"] .vsw .vw-mak, body[data-has~="cre"] .vsw .vw-cre { display: inline-flex; }
 .vsw .vw .icon { display: none; width: 18px; height: 18px; }
-body[data-view="mem"] .vsw .vw-mem, body[data-view="mak"] .vsw .vw-mak, body[data-view="cre"] .vsw .vw-cre { background: rgb(255 255 255 / .16); color: var(--pay-light); padding-left: 10px; }
+body[data-view="mem"] .vsw .vw-mem, body[data-view="mak"] .vsw .vw-mak, body[data-view="cre"] .vsw .vw-cre { background: var(--felt); color: var(--pay-light); padding-left: 10px; }
 body[data-view="mem"] .vsw .vw-mem .icon, body[data-view="mak"] .vsw .vw-mak .icon, body[data-view="cre"] .vsw .vw-cre .icon { display: inline-block; }
 .vdot { display: none; width: 9px; height: 9px; border-radius: 50%; corner-shape: round !important; background: #e2625e; box-shadow: 0 0 0 3px rgb(226 98 94 / .3); flex: none; }
 body.onair .vdot { display: inline-block; } .seg .s10 .vdot { margin-left: 7px; vertical-align: 1px; }
 body.pad.swpad .vsw .vw.pf { outline: 3px solid #fff; outline-offset: -1px; } body.pad.swpad .acts .follow { outline: none; }
-body.nobanner .cover .vsw { position: relative; inset: auto; background: var(--felt-raised) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; margin: 4px 0 8px 10px; }
-body.nobanner .cover:has(.vsw) { flex-wrap: wrap; column-gap: 10px; } body.nobanner .cover .vsw.vsw { transform: none; left: auto; top: auto; margin: 4px 0 8px; }
-body.nobanner .vsw .vw:not(:is([data-view="mem"] .vw-mem, [data-view="mak"] .vw-mak, [data-view="cre"] .vw-cre)) { color: var(--chalk); }
 /* The tabs per type: Member = Library (yours), Reposts, Reviews, Saved and Liked (yours); Maker = Games, Work while
    Open to work is on; Creator = Clips, Streams. The maker's chosen top only shows in the Maker view. */
 .seg .s10 { display: none; }
@@ -1879,8 +1876,6 @@ body.tstreams :is(.grid, .works, .revs, .people, .tabnone, .tskel, .tfailb, .onl
 body.onair .strv .sch:first-child { box-shadow: inset 0 0 0 2px #e2625e; }
 /* Upright phone: the switch sits at the banner's foot, between the song and the picture; every tab set fits the row. */
 @media (max-width: 600px) and (orientation: portrait) {
-  body:is([data-types="2"], [data-types="3"]):not(.nobanner) .cover { height: 168px !important; }
-  .vsw { top: 70px; left: 50%; right: auto; transform: translateX(-50%); }
   .vsw .vw { padding: 0 13px; font-size: .95rem; }
   body[data-view] .seg { grid-auto-columns: minmax(max-content, 1fr); overflow: visible; mask-image: none !important; }
   body[data-view] .seg button { padding: 0 5px !important; font-size: .88rem; }
@@ -1889,7 +1884,10 @@ body.onair .strv .sch:first-child { box-shadow: inset 0 0 0 2px #e2625e; }
 }
 body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !important; }
 #editp .shwpick { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
-@media (max-height: 500px) and (orientation: landscape) { .vsw { top: 8px; right: 8px; padding: 3px; } .vsw .vw { min-height: 40px; padding: 0 12px; font-size: .92rem; } }
+@media (max-height: 500px) and (orientation: landscape) { .vsw { justify-self: start; } }
+/* Computer: the side card is raised felt, so the switch is flat felt across the card, its picked segment raised. */
+@media (min-width: 1100px) and (min-height: 600px) { .who > .vsw { justify-self: stretch; background: var(--felt); } .vsw .vw { flex: 1; justify-content: center; } body[data-view="mem"] .vsw .vw-mem, body[data-view="mak"] .vsw .vw-mak, body[data-view="cre"] .vsw .vw-cre { background: var(--felt-raised); } }
+@media (max-height: 500px) and (orientation: landscape) { .who > .vsw { justify-self: stretch; gap: 2px; padding: 3px; } .vsw .vw { flex: 1; justify-content: center; min-height: 40px; padding: 0 6px; gap: 4px; font-size: .88rem; } .vsw .vw .icon { width: 14px; height: 14px; } body[data-view] .vsw .vw { padding-left: 6px; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1906,7 +1904,6 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
   </header>
   <div class="cover" aria-label="Banner"><div class="clip cv-mk" data-scene="mossWide"></div><div class="clip cv-pl" data-scene="tavern"></div><div class="clip cv-st" data-scene="neon"></div>
     <button class="song glass" onclick="go(document.body.classList.contains('songon') ? '' : 'songload')"><span class="art"></span><span class="stx"><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small class="sk0"><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="from">Spotify</span></small><small class="sk1">This song won't play</small></span><span class="eq3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp sp0" aria-label="Play the song"><i data-icon="play"></i></span><span class="sp spw" aria-label="Starting the song"><span class="spin"></span></span><span class="sp sp1" aria-label="Stop the song"><i data-icon="pause"></i></span><span class="sp sp2" aria-label="Try again" onclick="event.stopPropagation(); go('')"><i data-icon="restart"></i></span></button>
-    <div class="vsw glass" role="tablist" aria-label="Show this page as"><button class="vw vw-mem" role="tab" onclick="view('vmem')"><i data-icon="check"></i><span data-es="Miembro">Member</span></button><button class="vw vw-mak" role="tab" onclick="view('vmak')"><i data-icon="check"></i><span data-es="Creador de juegos">Maker</span></button><button class="vw vw-cre" role="tab" onclick="view('vcre')"><i data-icon="check"></i><span>Creator</span><span class="vdot" aria-label="Live now"></span></button></div>
   </div>
   <div class="pmsg"><span class="skel"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span>
     <div class="pm pfail0"><span class="bigi"><i data-icon="nowifi"></i></span><b>This page didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid pf" onclick="go('pload')"><i data-icon="restart"></i>Try again</button></div>
@@ -1918,6 +1915,7 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
       <span class="face" role="img" aria-label="Their picture"></span>
       <h1><span class="pname"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button class="vb n-mk" aria-label="Verified maker" onclick="go('vinfo')"><i data-icon="verified"></i></button><button class="vb studio n-st" aria-label="Verified studio" onclick="go('vinfo')"><i data-icon="business"></i></button></h1>
       <span class="handle"><span class="n-mk"><span class="ha0">ruken.io/@pixelfern</span><span class="ha1">ruken.io/@fern.games</span></span><span class="n-pl">ruken.io/@rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
+      <div class="vsw" role="tablist" aria-label="Show this page as"><button class="vw vw-mem" role="tab" onclick="view('vmem')"><i data-icon="check"></i><span data-es="Miembro">Member</span></button><button class="vw vw-mak" role="tab" onclick="view('vmak')"><i data-icon="check"></i><span data-es="Creador de juegos">Maker</span></button><button class="vw vw-cre" role="tab" onclick="view('vcre')"><i data-icon="check"></i><span>Creator</span><span class="vdot" aria-label="Live now"></span></button></div>
       <div class="acts">
         <button class="follow solid" onclick="fol()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button>
         <button class="contact" onclick="go('work')">Contact</button>
