@@ -794,6 +794,28 @@
   .otherbox .field, #report .otherbox .field { min-height: 96px; height: auto; display: block; padding: 14px 16px; border-radius: 18px; background: var(--felt-raised); color: #fff; font: 400 1rem/1.4 var(--font-text); }
   @media (max-height: 500px) and (orientation: landscape) { .otherbox .field, #report .otherbox .field { min-height: 64px; } }
   body.rfail #report .go .g0 { display: none; } body.rfail #report .go .g3 { display: inline-flex; align-items: center; gap: 10px; }
+  /* Studio audit batch 11 (2026-12-11): creator states only. #live.ended (owner card 15:10 UTC 12-11: a saved stream after it ends keeps
+     Like, Save, Repost and Share; it shows the still, "Rosa was live", Play and Watch on Twitch). #live.watch.wload / .wfail / .ended,
+     #live.kick (Kick words), #fanclip.tapped (Following Rosa), #fanclip.unfollowed (toast names Rosa). */
+  .endtag, .lvt, .kk, .trs, .sover, .scap { display: none; } body.kick .kk { display: inline; } body.kick .tw { display: none; }
+  body:is(.fanclip, .live) .tpf { display: none; } body:is(.fanclip, .live) .trs { display: inline; }
+  body.live.ended .livetag, body.live.ended .lvw { display: none !important; } body.live.ended .lvt { display: inline-flex; text-decoration: none; }
+  body.live.ended .endtag { display: block; width: max-content; max-width: 100%; align-self: flex-start; padding: 8px 14px; border-radius: 18px; background: rgb(0 0 0 / .35); color: #fff; font: 600 1rem/1.2 var(--font-text); }
+  body.live.ended .who .cmark { background: var(--felt); }
+  .stream .follow .f1 { display: none; } body.tapped .stream .follow .f0 { display: none; } body.tapped .stream .follow .f1 { display: inline-flex; align-items: center; gap: 6px; }
+  .stream .sname .avatar { display: block; }
+  .sover { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; background: rgb(16 48 44 / .86); }
+  .ssnd { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: rgb(0 0 0 / .45); color: #fff; } .ssnd .icon { width: 24px; height: 24px; }
+  .stream .sname small > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .stream .sname > span { min-width: 0; } .stream .sname small { min-width: 0; } .stream .sname small > span:last-child { min-width: 0; } .stream .stop .round, .stream .stop .follow { flex: none; } body.watch .stream { grid-template-columns: minmax(0, 1fr); } body.live .lvt, body.live .lvt:visited { color: #fff; }
+  body.watch:is(.wfail, .ended, .wload) .ssnd { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { body.watch:is(.wfail, .ended) .stream .splayer { aspect-ratio: 1 / 1; } }
+  .sover b { font: 400 1.6rem/1.15 var(--font-display); } .sover > span { font: 400 1rem/1.4 var(--font-text); color: var(--chalk, #fff); } .sbtns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .sover .linkout { background: none; }
+  body.watch.wload .sload, body.watch.wfail .sfailw, body.watch.ended .sendw { display: grid; } body.watch.ended .splat, body.watch.ended .stop .livedot, body.watch.ended .swc { display: none; }
+  body.watch.ended .sbot > .play, body.watch:is(.wfail, .wload) .sbot > .play { display: none; }
+  @media (max-height: 500px) and (orientation: landscape) { body.live .lvacts .play { white-space: nowrap; padding: 0 16px; } }
+  @media (max-width: 600px) and (orientation: portrait) { .stream .swc { display: none; } .stream .scap { display: block; margin-top: 6px; } .stream .stop .follow { padding: 0 12px; } .stream .stop { gap: 8px; } .stream .stop .round { width: 44px; height: 44px; } .stream .sname .avatar { width: 40px; height: 40px; } .sover b { font-size: 1.25rem; } }
+  @media (min-width: 601px), (orientation: landscape) { .stream .scap { display: block; margin-top: 6px; } .stream .scap .swc2 { display: none; } .stream .scap { font-size: .95rem; } }
 </style>
 </head>
 <body>
@@ -812,26 +834,29 @@
   <section class="who">
     <div class="row">
       <a class="avatar mk" href="profile.html#maker.lbig" aria-label="Pixel Fern's page" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></a>
-      <a class="avatar cr" href="profile.html#player.creator" aria-label="Rosa's page"><span class="cmark"><i data-icon="camera" class="cfc"></i><i data-icon="live" class="clv"></i></span></a>
-      <a class="maker-name" href="profile.html#maker.lbig" style="color:inherit;text-decoration:none"><span class="nmk">Pixel Fern</span><span class="nfc">Rosa</span><span class="nlv">Rosa</span></a>
+      <a class="avatar cr" href="profile.html#player.creator" aria-label="Rosa's page. Rosa made this, it's not the game's maker."><span class="cmark"><i data-icon="camera" class="cfc"></i><i data-icon="live" class="clv"></i></span></a>
+      <a class="maker-name" href="profile.html#maker.lbig" style="color:inherit;text-decoration:none" onclick="if (document.body.classList.contains('fanclip') || document.body.classList.contains('live')) { event.preventDefault(); location.href = 'profile.html#player.creator'; }"><span class="nmk">Pixel Fern</span><span class="nfc">Rosa</span><span class="nlv">Rosa</span></a>
       <button class="follow glass"><span class="f0">Follow</span><span class="f1 alt"><i data-icon="check"></i>Following</span></button>
     </div>
-    <span class="livetag" role="img" aria-label="Live now, 1,200 watching"><b>LIVE</b><span>1.2K watching</span></span>
+    <span class="livetag" role="img" aria-label="Live now, 1,200 watching"><b>LIVE</b><span>1.2k watching</span></span><span class="endtag">Rosa was live on <span class="tw">Twitch</span><span class="kk">Kick</span> · ended 2 hours ago</span>
     <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span><span class="pnow" role="img" aria-label="312 people playing now"><i></i>312 playing</span></h1>
     <p class="byline"><a href="profile.html#maker.lbig">by Pixel Fern</a></p>
     <p class="caption"><span class="nmk">Jump, grab the coins, don't touch the purple things.</span><span class="nfc">Level 4 without one hit. Took me all night.</span><span class="nlv">First try at the purple tower. Come say hi!</span></p>
     <button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><!-- Owner card 15:18 UTC 12-06: Play for a signed-in person who isn't a member yet opens Join Ruken, here as on the game page; Back and Not now return to the feed. --><i data-icon="play"></i>Play</button>
-    <div class="lvacts"><button class="play pf" onclick="location.hash='live.watch'"><i data-icon="live"></i>Watch here</button><button class="play glass" onclick="location.href='play.html#closed'"><i data-icon="play"></i>Play</button></div>
+    <div class="lvacts"><button class="play glass lvw" onclick="location.hash='live.watch'"><i data-icon="live"></i>Watch here</button><button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><i data-icon="play"></i>Play</button><a class="play glass lvt" href="https://www.twitch.tv" target="_blank" rel="noopener"><i data-icon="next"></i>Watch on <span class="tw">Twitch</span><span class="kk">Kick</span></a></div>
     <button class="play wish"><span class="w0"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button>
   </section>
   </div>
 
   <section class="stream" role="dialog" aria-label="Rosa, live">
-    <header class="stop"><button class="round" aria-label="Back to the feed" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="sname"><span class="avatar"></span><span><b>Rosa</b><small><span class="livedot"></span>Live on Twitch · 1.2K watching</small></span></span><button class="follow">Follow</button></header>
-    <div class="splayer"><div class="clip" data-scene="mossWide"></div><span class="splat"><span class="livedot"></span>Twitch</span></div>
-    <div class="sbot"><span><b>Moss Runner</b><small>by Pixel Fern</small></span><button class="play pf" onclick="location.href='play.html#closed'"><i data-icon="play"></i>Play</button><a class="linkout" href="https://www.twitch.tv" target="_blank" rel="noopener">Open on Twitch<i data-icon="next"></i></a></div>
+    <header class="stop"><button class="round" aria-label="Back to the feed" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="sname"><a class="avatar" href="profile.html#player.creator" aria-label="Rosa's page"></a><span><b>Rosa</b><small><span class="livedot"></span><span>Live on <span class="tw">Twitch</span><span class="kk">Kick</span><span class="swc"> · 1.2k watching</span></span></small></span></span><button class="follow"><span class="f0">Follow</span><span class="f1 alt"><i data-icon="check"></i>Following</span></button><button class="round smore" aria-label="Report this stream" onclick="location.hash='live.report'"><i data-icon="flag"></i></button></header>
+    <div class="splayer"><div class="clip" data-scene="mossWide"></div><button class="ssnd" aria-label="Sound is on, tap to mute"><i data-icon="sound"></i></button><span class="splat"><span class="livedot"></span><span class="tw">Twitch</span><span class="kk">Kick</span></span>
+      <div class="sover sload" role="status" aria-label="Loading the stream"><span class="spin"></span></div>
+      <div class="sover sfailw"><b>This stream won't play</b><span>Check your Wi-Fi or data, then try again.</span><span class="sbtns"><button class="play pf" onclick="location.hash='live.watch'"><i data-icon="restart"></i>Try again</button><a class="linkout" href="https://www.twitch.tv" target="_blank" rel="noopener">Open on <span class="tw">Twitch</span><span class="kk">Kick</span><i data-icon="next"></i></a></span></div>
+      <div class="sover sendw"><b>Rosa's stream ended</b><span>Thanks for watching. Moss Runner is one tap away.</span><span class="sbtns"><button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><i data-icon="play"></i>Play Moss Runner</button><button class="linkout" onclick="location.hash='fresh'">Back to the feed</button></span></div></div>
+    <div class="sbot"><span><b>Moss Runner</b><small>by Pixel Fern</small><small class="scap">"First try at the purple tower. Come say hi!" · <span class="swc2">1.2k watching</span></small></span><button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><i data-icon="play"></i>Play</button><a class="linkout" href="https://www.twitch.tv" target="_blank" rel="noopener">Open on <span class="tw">Twitch</span><span class="kk">Kick</span><i data-icon="next"></i></a></div>
   </section>
-  <div class="toast" role="status"><span class="t1">That didn't save</span><span class="t2">Removed from Your turn</span><span class="t3">Stopped following Pixel Fern</span><button class="tu">Undo</button><button class="tr">Try again</button></div>
+  <div class="toast" role="status"><span class="t1">That didn't save</span><span class="t2">Removed from Your turn</span><span class="t3">Stopped following <span class="tpf">Pixel Fern</span><span class="trs">Rosa</span></span><button class="tu">Undo</button><button class="tr">Try again</button></div>
   <div class="hint glass-heavy" role="status"><span class="s"><i data-icon="muted"></i><span class="hph">Tap the glowing button for sound</span><span class="hpc">Click the glowing button for sound</span><span class="hpd">Sound is off. Go to the speaker button to turn it on.</span></span></div>
 
   <div class="padbar fpad" aria-hidden="true"><span><kbd class="fb s" title="Bottom button"></kbd><span class="hp0">Play</span><span class="hp1">Wishlist</span><span class="hp2">Choose</span></span><span><kbd class="fb n" title="Top button"></kbd>Game page</span><span><kbd class="dp" title="Stick or arrows">↕</kbd>Up, down: next game</span><span><kbd class="dp h" title="Stick or arrows"></kbd>Sideways: buttons</span><span><kbd class="sh l" title="Left shoulder button"></kbd><kbd class="sh r" title="Right shoulder button"></kbd>Tabs</span></div>

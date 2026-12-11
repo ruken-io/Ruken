@@ -906,6 +906,21 @@
     body:is(.cgoing, .cfail, .clong, .cdone, .cshort, .cnovid, .cbig) #s-c-up .lede { display: none; } #s-c-up .upl { grid-template-columns: 72px minmax(0, 1fr) auto; }
   }
   @media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) { #s-c-say .fcprev { width: 300px; } #s-c-up .drop { min-height: 360px; } #s-c-pick .gp { min-height: 96px; } #s-c-pick .gp .clipbox { width: 140px; } #s-c-pick .gp { grid-template-columns: 140px minmax(0, 1fr) auto; } }
+  body.cappealp .tdim { display: block; } body.cappealp #cappealp { display: flex; }
+  .sentcol .big, .cempty .big { background: #1f6b4f; color: #fff; }
+  @media (min-width: 1000px) and (min-height: 700px) { .sentcol { min-height: calc(100vh - 120px); align-content: center; padding-top: 0; } }
+  .ctxt .state.hidn { background: var(--felt-raised); color: var(--chalk); } .fc .state:not(.live):not(.wait):not(.back) { background: var(--felt); color: var(--chalk); }
+  .glink { color: inherit; text-decoration: none; } .byl { margin-top: -10px; color: var(--sage); font: 600 1.05rem/1.2 var(--font-text); text-decoration: none; }
+  .capq { font: 400 1.1rem/1.4 var(--font-text); color: var(--chalk); } .capq span { display: none; } .capq .k0 { display: inline; } body:is(.cwait, .cback, .chid) .capq .k0 { display: none !important; }
+  body.cwait .capq .k1, body.cback .capq .k2, body.chid .capq .k3 { display: inline !important; }
+  .byl span { display: none; } .byl .k0 { display: inline; } body:is(.cwait, .cback, .chid) .byl .k0 { display: none !important; } body.cwait .byl .k1, body.cback .byl .k2, body.chid .byl .k3 { display: inline !important; }
+  .why { gap: 8px; } .why b { font-size: 1.15rem; }
+  .bplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / .4); color: #fff; } .bplay .icon { width: 34px; height: 34px; }
+  .bsnd { position: absolute; right: 12px; bottom: 12px; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: rgb(0 0 0 / .4); color: #fff; } .bsnd .icon { width: 24px; height: 24px; }
+  #s-c-clip .link.cappl { justify-self: start; }
+  body.cback .cbtns .plain.k0, body.cback a.plain.k0 { display: none !important; }
+  @media (max-width: 600px) and (orientation: portrait) { #s-c-clip .bigclip { width: 44%; } }
+  @media (max-height: 500px) and (orientation: landscape) { #s-c-clip .bigclip { max-height: calc(100vh - 100px); width: auto; } #s-c-clip .cclip { grid-template-columns: auto minmax(0, 1fr); } }
 </style>
 </head>
 <body class="games">
@@ -960,6 +975,7 @@
     <div class="cempty"><span class="big"><i data-icon="camera"></i></span><h2>No fan clips yet</h2><p class="lede">Post a clip of a game you love. It shows in the feed with your name on it.</p></div>
     <div class="clist">
       <h2>Your fan clips</h2>
+      <a class="fc" data-on="cjust" href="#c-clip.cwait"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><span class="state wait">Waiting for a check</span><small>Sent just now. We'll tell you in your inbox.</small></span><i data-icon="next"></i></a>
       <a class="fc fc0" href="#c-clip"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><span class="state live">In the feed</span><small>2,310 people watched it</small></span><i data-icon="next"></i></a>
       <a class="fc" href="#c-clip.cwait"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>We'll tell you in your inbox.</small></span><i data-icon="next"></i></a>
       <a class="fc" href="#c-clip.cback"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><span class="state back">Sent back</span><small>It has music we can't use.</small></span><i data-icon="next"></i></a>
@@ -1001,7 +1017,8 @@
   <header class="top"><button class="round" aria-label="Back to Which game" onclick="location.hash='c-pick'"><i data-icon="back"></i></button><span class="where">Post a fan clip</span></header>
   <div class="col">
     <span class="count">2 of 3</span>
-    <h1>Add your clip of Moss Runner</h1>
+    <h1><span data-off="nlap">Add your clip of Moss Runner</span><span data-on="nlap">Pick a new clip of Night Lap</span></h1>
+    <p class="note" data-on="nlap"><i data-icon="info"></i><span>Your words stay. The new clip takes the place of the one we sent back.</span></p>
     <p class="lede">An edited video from your phone or computer, 15 to 60 seconds. Upright or wide. No songs you didn't make.</p>
     <button class="drop u0" data-cl="pad:ring" onclick="location.hash='c-up.cgoing'"><span class="big"><i data-icon="film"></i></span><b>Pick a video</b></button>
     <div class="upl u1"><span class="clipbox"><span class="clip" data-scene="moss"></span></span>
@@ -1031,7 +1048,7 @@
     <span class="big"><i data-icon="check"></i></span>
     <h1>Sent for a check</h1>
     <p class="lede">A person looks at every fan clip before others see it. We'll tell you in your inbox.</p>
-    <a class="main solid pf" href="#c-home">Back to your clips</a>
+    <a class="main solid pf" data-cl="pad:ring" href="#c-home.cjust">Back to the Creator studio</a>
     <a class="plain" href="#c-pick">Post another</a>
   </div>
 </section>
@@ -1040,17 +1057,20 @@
 <section class="scr" id="s-c-clip">
   <header class="top"><button class="round" aria-label="Back to the Creator studio" onclick="location.hash='c-home'"><i data-icon="back"></i></button><span class="where">Your fan clips</span></header>
   <div class="col cclip">
-    <span class="bigclip"><span class="clip k0" data-scene="moss"></span><span class="clip k1" data-scene="tavern"></span><span class="clip k2" data-scene="neon"></span><span class="clip k3" data-scene="mossWide"></span></span>
+    <span class="bigclip"><span class="clip k0" data-scene="moss"></span><span class="clip k1" data-scene="tavern"></span><span class="clip k2" data-scene="neon"></span><span class="clip k3" data-scene="mossWide"></span><button class="bplay" aria-label="Play your clip"><i data-icon="play"></i></button><button class="bsnd" aria-label="Turn sound on"><i data-icon="muted"></i></button></span>
     <div class="ctxt">
-      <span class="state live k0">In the feed</span><span class="state wait k1">Waiting for a check</span><span class="state back k2">Sent back</span><span class="state k3">Hidden</span>
-      <h1><span class="k0">Moss Runner</span><span class="k1">Frog Inn</span><span class="k2">Night Lap</span><span class="k3">Bog Bash</span></h1>
-      <p class="lede k0">Level 4 without one hit. Took me all night.</p>
+      <span class="state live k0">In the feed</span><span class="state wait k1">Waiting for a check</span><span class="state back k2">Sent back</span><span class="state hidn k3">Hidden</span>
+      <h1><a class="glink" href="game.html#ruken"><span class="k0">Moss Runner</span><span class="k1">Frog Inn</span><span class="k2">Night Lap</span><span class="k3">Bog Bash</span></a></h1>
+      <a class="byl" href="profile.html#maker.lbig"><span class="k0">by Pixel Fern</span><span class="k1">by Frog Friends</span><span class="k2">by Mia</span><span class="k3">by Marsh Co.</span></a>
+      <p class="capq"><span class="k0">"Level 4 without one hit. Took me all night."</span><span class="k1">"The frog chef dance, frame by frame."</span><span class="k2">"Fastest lap I've ever done."</span><span class="k3">"Bog Bash with my little brother."</span></p>
       <p class="lede k1">Sent 1 hour ago. A person looks at every fan clip. We'll tell you in your inbox.</p>
       <div class="why k2"><b>Why we sent it back</b><p>It has music we can't use. Take the song out, or use music you made, then send it again.</p></div>
+      <div class="note" data-on="cappealed"><i data-icon="check"></i><span>Sent. A different person looks. We'll tell you in your inbox.</span></div>
       <p class="lede k3">Marsh Co. turned fan clips off for Bog Bash, so nobody sees it now. If they turn them on again, it's back in the feed.</p>
-      <div class="cnums k0"><span><b>2,310</b><small>watched it</small></span><span><b>184</b><small>tapped Play</small></span><span><b>96</b><small>likes</small></span></div>
-      <div class="cbtns"><a class="main solid k2 pf" href="#c-up.cdone"><i data-icon="film"></i>Pick a new video</a><button class="plain k0 pf"><i data-icon="share"></i>Share</button><button class="plain del" onclick="location.hash='c-home.cdel'"><i data-icon="bin"></i>Delete clip</button></div>
+      <div class="cnums k0"><span><b>2,310</b><small>watched it</small></span><span><b>184</b><small>tapped Play</small></span><span><b>1.2k</b><small>likes</small></span></div>
       <p class="bad1" data-on="delfail">It didn't delete. Check your Wi-Fi or data, then try again.</p>
+      <div class="cbtns"><a class="main solid k2 pf" data-cl="pad:ring" href="#c-up.nlap"><i data-icon="film"></i>Pick a new video</a><a class="plain k0 pf" data-cl="pad:ring" href="feed-a-reels.html#fresh.fanclip"><i data-icon="play"></i>See it in the feed</a><a class="plain k0" href="feed-a-reels.html#fresh.fanclip.share"><i data-icon="share"></i>Share</a><button class="plain del" onclick="location.hash='c-home.cdel'"><i data-icon="bin"></i><span data-off="delfail">Delete clip</span><span data-on="delfail">Try again</span></button></div>
+      <button class="link cappl" data-on="cback" data-off="cappealed" onclick="location.hash='c-clip.cback.cappealp'">Don't agree? Ask us to look again</button>
     </div>
   </div>
 </section>
@@ -2400,6 +2420,12 @@
   <div class="rmid"><p>Your own website, itch.io page or YouTube page. We look for ruken.io/cloudhop there.</p>
     <div class="area one tbox" data-scrollto="typing keys" style="padding:14px;border-radius:18px;background:var(--felt-raised)">cloudhop.itch.io<span class="caret"></span></div></div>
   <div class="rbot"><button class="go" onclick="location.hash='verify.vno.checking'">Check it</button></div>
+</section>
+<section id="cappealp" class="rpanel done" role="dialog" aria-labelledby="caph">
+  <div class="rtop"><h2 id="caph">Ask us to look again</h2><button class="x" aria-label="Close" onclick="location.hash='c-clip.cback'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Tell us why you think we got it wrong. A different person looks. You can ask once.</p>
+    <div class="area tbox" data-scrollto="typing keys" style="min-height:110px;padding:14px;border-radius:18px;background:var(--felt-raised)">The song is mine. I made it for this clip.<span class="caret"></span></div><p class="hint">41 of 500 letters</p></div>
+  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='c-clip.cback.cappealed'">Send</button></div>
 </section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
