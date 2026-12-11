@@ -1719,6 +1719,27 @@ body.nosave #feedp .ffr { background: var(--pay) !important; color: #fff !import
 @media (max-height: 500px) and (orientation: landscape) { body.fresh #feedp .rbot .fd1 { grid-template-columns: 1fr 1fr !important; } }
 .rpanel .fld .ccd, #phonep .phf .cc { align-self: stretch; min-height: 0 !important; margin: 0 4px 0 -18px !important; padding: 0 12px 0 18px !important; border-radius: 0 !important; background: none !important; border-right: 1px solid #c9d3cf; color: var(--felt-deep) !important; font: 600 1.1rem/1 var(--font-text) !important; display: inline-flex; align-items: center; gap: 4px; min-width: 64px; box-sizing: border-box; }
 .rpanel .fld .ccd .icon, #phonep .phf .cc .icon { width: 16px; height: 16px; color: #4d5f5a; }
+/* code card (12-11 rerun): the approved sign-in code sheet */
+#codep .boxes { display: grid; grid-template-columns: repeat(6, 64px) !important; gap: 10px !important; justify-content: start !important; }
+#codep .boxes span { width: 64px !important; height: 64px !important; aspect-ratio: auto !important; max-height: none !important; font: 600 1.3rem/1 var(--font-text) !important; border-radius: 14px; }
+@media (max-width: 600px), (max-height: 500px) and (orientation: landscape) { #codep .boxes { grid-template-columns: repeat(6, 46px) !important; } #codep .boxes span { width: 46px !important; height: 46px !important; } }
+body.keys.scode #codep .boxes span { height: 46px !important; }
+body:is(.cwrong, .cold) #codep .boxes span { box-shadow: 0 0 0 3px #ff8a78 !important; }
+body.scode:not(.cfull, .cwrong, .cold, .busy, .cmany, .resent) #codep .b5, body:is(.keys, .typing).scode #codep .b5 { box-shadow: 0 0 0 3px var(--pay-light) !important; }
+body.resent #codep .boxes span:first-child { box-shadow: 0 0 0 3px var(--pay-light) !important; }
+body.cmany #codep .boxes { opacity: 1 !important; } body.cmany #codep .boxes :is(.b5, .b6) i { visibility: visible !important; }
+body.resent #codep .e-resent { display: block !important; color: #a8eab3; }
+#codep .rs1, #codep .rs2, #codep .cold1 { display: none !important; } body.resent #codep .rs2 { display: inline !important; } body.resent #codep .rs0 { display: none !important; }
+body.cold #codep .cold1 { display: flex !important; align-items: center; justify-content: center; } body.cold #codep .cgo, body.cold #codep .resend { display: none !important; }
+body:is(.cold, .cmany) #codep .cgo { display: none; } body.cmany #codep .cgo { display: flex !important; }
+body.cold #codep .ctwo { grid-template-columns: 1fr !important; }
+body.pwflow #codep .cchg { display: none !important; } body.pwflow #codep .ctwo { grid-template-columns: 1fr !important; }
+#codep .ctwo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+body.cmany #codep .cgo { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; opacity: 1 !important; pointer-events: none; }
+body:is(.cmany, .resent) #codep .resend { background: #0a3d36 !important; color: rgb(255 255 255 / .82) !important; opacity: 1 !important; pointer-events: none; }
+#codep .ct1 { display: none; } @media (max-width: 600px) and (orientation: portrait) { #codep .ct0 { display: none; } #codep .ct1 { display: inline; } }
+body.cmany #codep .rs0 { display: inline !important; }
+@media (max-height: 500px) and (orientation: landscape) { #codep .rbot { grid-template-columns: 1fr 1fr 1fr !important; } #codep .rbot > .sbad { grid-column: 1 / -1; } #codep .ctwo { display: contents !important; } body:is(.cold, .pwflow) #codep .rbot { grid-template-columns: 1fr 1fr !important; } #codep .rmid { flex: none !important; overflow: visible !important; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1934,12 +1955,12 @@ body.nosave #feedp .ffr { background: var(--pay) !important; color: #fff !import
   <footer class="rbot"></footer>
 </section>
 <section id="codep" class="rpanel" role="dialog" aria-labelledby="codeph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go(document.body.classList.contains('pwflow') ? 'spass.forgot' : 'sphone')"><i data-icon="back"></i></button><h2 id="codeph">Type the code</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go(document.body.classList.contains('pwflow') ? 'spass.forgot' : 'sphone')"><i data-icon="back"></i></button><h2 id="codeph"><span class="ct0">Type the code we texted you</span><span class="ct1">Type the code</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="lede"><span class="cf0">We sent 6 numbers to +1 (555) 388-2914.</span><span class="cf1">We sent 6 numbers to your phone, the one ending in 0142.</span></p>
     <div class="boxes"><span>4</span><span>8</span><span>2</span><span class="b4"><i>7</i></span><span class="b5"><i>1</i></span><span class="b6"><i>9</i></span></div>
-    <p class="ferr e-wrongc">That code doesn't match. Check the text and try again.</p><p class="ferr e-oldc">That code is too old. We can send you a new one.</p><p class="ferr e-manyc">Too many tries. Wait a little, then ask for a new code.</p><p class="good e-resent"><i data-icon="check"></i>We sent a new code.</p></div>
-  <footer class="rbot"><p class="sbad">No connection. Check your Wi&#8209;Fi or data, then try again.</p><button class="go cgo" onclick="go(document.body.classList.contains('pwflow') ? 'spass.pwnew' : 'sphone.phonedone')"><span class="g0">Check the code</span><span class="g5"><span class="spin"></span>Checking</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 resend" onclick="go('scode.resent' + (document.body.classList.contains('pwflow') ? '.pwflow' : ''))"><span class="rs0">Send it again</span><span class="rs1">Send me a new code</span><span class="rs2">Sent</span></button></footer>
+    <p class="ferr e-wrongc">That code doesn't match. Check the text and try again.</p><p class="ferr e-oldc">That code is too old. Tap Send me a new code.</p><p class="ferr e-manyc">Too many tries. Wait a little, then tap Send it again.</p><p class="good e-resent">We sent a new code. Use the newest text.</p></div>
+  <footer class="rbot"><p class="sbad">No connection. Check your Wi&#8209;Fi or data, then try again.</p><button class="go cgo" onclick="go(document.body.classList.contains('pwflow') ? 'spass.pwnew' : 'sphone.phonedone')"><span class="g0">Check the code</span><span class="g5"><span class="spin"></span>Checking</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go cold1" onclick="go('scode.resent' + (document.body.classList.contains('pwflow') ? '.pwflow' : ''))">Send me a new code</button><div class="two ctwo"><button class="alt2 resend" onclick="go('scode.resent' + (document.body.classList.contains('pwflow') ? '.pwflow' : ''))"><span class="rs0">Send it again</span><span class="rs2">Wait 30 seconds</span></button><button class="alt2 cchg" onclick="go('sphone')">Change number</button></div></footer>
 </section>
 <section id="passp" class="rpanel" role="dialog" aria-labelledby="passph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="passph"><span class="nd0">Password</span><span class="nd1">Password changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
