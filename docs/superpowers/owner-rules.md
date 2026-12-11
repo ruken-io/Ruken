@@ -307,3 +307,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 20:55 UTC (card): the top of the ruken.io landing is a wall of games, Xbox Game Pass style (tiles with each game's name), beside the words.
 - 2026-12-11 20:55 UTC (card): the Ask Ruken help chat lives in the member's inbox, as a thread like the drawn questions to studios (the helper answers first, a person takes over); Ask Ruken on Help opens it.
 - 2026-12-11 20:57 UTC: the ruken.io landing is GTM optimized and differentiation focused. Players: fun, short games playable anywhere, for people who play games but would not call themselves gamers. Makers: they use AI and don't want to sit in a sea of slop.
+- 2026-12-11 21:01 UTC: do GTM research for the landing; it should be highly optimized for converting.

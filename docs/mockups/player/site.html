@@ -339,6 +339,10 @@
   @media (min-width: 1200px) { .hero h1 { font-size: 5rem; } .wall { grid-template-columns: repeat(3, 190px); } }
   @media (min-width: 601px) and (max-width: 1000px) and (min-height: 501px) { .hero .in { grid-template-columns: 1fr; gap: 28px; } .hero h1 { font-size: 3.3rem; } .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gt:nth-child(n+7) { display: none; } }
   .padnote { margin: 14px 0 0; }
+  .secbtns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .secbtns .ghost { min-height: 64px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border-radius: 30px; background: var(--felt-raised); font: 600 1.15rem/1 var(--font-text); }
+  .endcta { text-align: center; } .endcta .secbtns { justify-content: center; }
+  @media (max-width: 600px) { .secbtns .main, .secbtns .ghost { width: 100%; justify-content: center; } .endcta { text-align: left; } }
 </style>
 </head>
 <body class="home">
@@ -372,20 +376,11 @@
       <div class="card step"><span class="n"><i data-icon="star"></i></span><b>Actually good</b><p class="quiet">A person plays every game before it goes out.</p></div>
     </div>
     <p class="quiet padnote">Got a controller? Every game works with one.</p>
-  </section>
-
-  <section class="sec" id="feedhow">
-    <header><span class="kick">How the feed works</span><h2>Three tabs. You steer them.</h2></header>
-    <div class="tabsdemo">
-      <div class="tabrow"><b>Fresh</b><span>New games picked from what you play, like and skip.</span></div>
-      <div class="tabrow"><b>Followed</b><span>Games from the makers you follow, newest first.</span></div>
-      <div class="tabrow"><b>Your turn</b><span>Games your friends sent you.</span></div>
-      <div class="tabrow"><b>More or less like this</b><span>Tell the feed what you want more of. It listens.</span></div>
-    </div>
+    <div class="secbtns"><button class="main solid pf" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button></div>
   </section>
 
   <section class="sec" id="makers">
-    <header><span class="kick">For makers</span><h2>Made with AI? Welcome. Slop? Not here.</h2><p class="lede">Use whatever tools you like. A person plays every game before it goes out, so yours never drowns in a flood of junk.</p></header>
+    <header><span class="kick">For makers</span><h2>Made with AI? Welcome. Slop? Not here.</h2><p class="lede">The big stores now get thousands of new games a month, and most get almost no players. Here, a person plays every game before it goes out, so yours isn't buried under junk. Use whatever tools you like.</p></header>
     <div class="split">
       <div class="facts">
         <div class="fact"><span class="n"><i data-icon="check"></i></span><span><b>We judge the game, not your tools</b><small>AI, engines, asset packs: all fine. Fun is the bar.</small></span></div>
@@ -405,11 +400,26 @@
     </div>
   </section>
 
+  <section class="sec" id="feedhow">
+    <header><span class="kick">How the feed works</span><h2>Three tabs. You steer them.</h2></header>
+    <div class="tabsdemo">
+      <div class="tabrow"><b>Fresh</b><span>New games picked from what you play, like and skip.</span></div>
+      <div class="tabrow"><b>Followed</b><span>Games from the makers you follow, newest first.</span></div>
+      <div class="tabrow"><b>Your turn</b><span>Games your friends sent you.</span></div>
+      <div class="tabrow"><b>More or less like this</b><span>Tell the feed what you want more of. It listens.</span></div>
+    </div>
+  </section>
+
   <section class="sec" id="getapps">
     <div class="getapps">
       <div><h2>Get the apps</h2><p class="quiet">Ruken works in your browser too. The apps add alerts and open links right away.</p></div>
       <div class="btns"><a class="storeb" href="#apps"><i data-icon="laptop"></i>Download for your computer</a><a class="storeb" href="#apps.iphone"><i data-icon="apple"></i>App Store</a><a class="storeb" href="#apps.android"><i data-icon="phone"></i>Google Play</a></div>
     </div>
+  </section>
+
+  <section class="sec endcta">
+    <h2>Got five minutes? Play something good.</h2>
+    <div class="secbtns"><button class="main solid pf" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><a class="ghost" href="studio.html#home">Add your game</a></div>
   </section>
 
   <footer class="foot">
