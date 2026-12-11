@@ -238,3 +238,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 00:37 UTC: a member can delete their own talk, like their own replies: it goes right away, no question, no Undo.
 - 2026-12-11 00:38 UTC: a picked playtester can leave the playtest with a quiet "Leave the playtest" button; the game goes back to Not out yet for them.
 - 2026-12-11 00:39 UTC: a talk shared with friends lands in each friend's inbox.
+- 2026-12-11 00:23 UTC: "Let's not bang them all out at once": the Fable reruns go one page at a time, at most 5 reviewer threads at once, each pass fixed before the next.
+- 2026-12-11 01:06 UTC (card): changing your phone number asks for your password, texts a code to the new number, and texts the old number that it changed.
+- 2026-12-11 02:20 UTC: "The only new should be just things fixed today": in the R2 galleries, the New mark goes only on states fixed or added today (the owner's day, Central Time); older New marks come off.
