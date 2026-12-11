@@ -281,3 +281,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 17:10 UTC (card): yes, write the reviewer models into CLAUDE.md Settings too.
 - 2026-12-11 17:18 UTC: "these should also be combined, like landing should encompass many of these": the remaining mockup steps merge into fewer, larger ones, with the landing page taking in Ruken's own pages, help, texts and apps.
 - 2026-12-11 17:19 UTC (card): two steps remain: (3) ruken.io (landing, About, Terms, Help, get the apps, our texts) plus People's and Store's leftovers on drawn pages; (4) Staff and all the money.
+- 2026-12-11 17:06 UTC: no overflow anywhere: nothing may stick out of its card (the talk reply's time and Report spilled on a phone). Fixed on the game page talk: on an upright phone the time sits under the name, Report on a reply is the flag alone, the buttons wrap before they would spill.
+- 2026-12-11 17:22 UTC: clear every "New" mark on all galleries; from now on New marks only the coming changes (profile, Studio, the talk overflow fix).
+- 2026-12-11 17:23 UTC: no automated overflow check and no CI gate for it (replaces the 17:07 card's yes): "just fix it bc that's the only place we have that issue; move things around if you need to".

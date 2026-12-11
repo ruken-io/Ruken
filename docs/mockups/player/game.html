@@ -2515,6 +2515,23 @@
   .edrow > span { flex: 1; display: grid; gap: 4px; } .edrow b { font: 600 1.15rem/1.2 var(--font-text); } .edrow small { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
   #edp .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
   .edrow.on b { color: #a7d4e4; } .edrow > .icon { width: 24px; height: 24px; color: #a7d4e4; }
+  /* Studio visual pass (2026-12-11): fan clips and streams tile only. */
+  body.fnoclips .t-fans .row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fmk a { gap: 6px; background: var(--pg-inner); box-shadow: inset 0 0 0 1px var(--pg-line); } .fmk a .icon { width: 18px; height: 18px; }
+  @media (max-width: 600px) and (orientation: portrait) { .t-fans .row { padding: 6px 16px 6px 6px; margin: -6px -16px -6px -6px; } .t-fans .tile small { display: block !important; } .t-fans .row .tile { min-height: 104px; } }
+  /* Talk replies on an upright phone (owner 2026-12-11 17:06 UTC: nothing may stick out of a reply card). The time goes
+     under the name, Report on a reply is the flag alone, the buttons wrap before they would spill, and long words break. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    #thread .rp .who { flex-wrap: wrap !important; row-gap: 2px; }
+    #thread .rp .who small { flex: 0 0 100% !important; order: 3; margin-left: 0 !important; padding-left: 46px; white-space: normal; }
+    #thread .rp.kid .who small { padding-left: 40px; }
+    #thread .rp .acts2 { flex-wrap: wrap !important; row-gap: 8px; }
+    #thread .kids .acts2 .rpt span { display: none !important; }
+    #thread .kids .acts2 .rpt { padding: 0 12px; }
+    #thread .rp, #thread .kids, #thread .conv { min-width: 0; }
+    #thread .rp p, #thread .rp .to { overflow-wrap: anywhere; min-width: 0; }
+  }
+  @media (max-width: 359px) and (orientation: portrait) { #thread .kids .acts2 { gap: 4px; } #thread .kids .acts2 button { padding: 0 10px; } #thread .rp.kid.mk { padding: 12px 10px; } }
 </style>
 </head>
 <body class="ruken">
@@ -2652,9 +2669,9 @@
     </section>
     <section class="t t-fans box">
       <h2>Fan clips and streams</h2>
-        <div class="row"><a class="tile tlv" href="feed-a-reels.html#fresh.live.watch"><div class="clip" data-scene="mossWide"></div><b class="lvb">LIVE</b><span>Rosa<small>1.2k watching</small></span></a><a class="tile tfc" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="moss"></div><span>Rosa<small>Fan clip</small></span></a><a class="tile tfc" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="mossWide"></div><span>Kai<small>Fan clip</small></span></a><a class="tile tfc tfc3" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="moss"></div><span>Ana<small>Fan clip</small></span></a></div>
+        <div class="row"><a class="tile tlv" href="feed-a-reels.html#fresh.live.watch"><div class="clip" data-scene="mossWide"></div><b class="lvb">LIVE</b><span>Rosa<small>1.2k watching</small></span></a><a class="tile tfc" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="mossWide"></div><span>Rosa<small>Fan clip</small></span></a><a class="tile tfc" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="mossWide"></div><span>Kai<small>Fan clip</small></span></a><a class="tile tfc tfc3" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="moss"></div><span>Ana<small>Fan clip</small></span></a></div>
         <div class="empty2 fne"><b>No fan clips yet</b><span>Post the first one.</span></div>
-        <p class="fmk"><span>Fan clips and streams are on for your game.</span><a href="studio.html#live">Change</a></p>
+        <p class="fmk"><span>Fan clips and streams are on for your game.</span><a href="studio.html#live">Change<i data-icon="next"></i></a></p>
         <div class="tbot"><button class="wide fcpost" onclick="const c = document.body.classList; location.href = c.contains('signedout') ? '#ruken.fans.signedout.needsign' : c.contains('notmember') ? 'join.html#join' : 'studio.html#c-up.fromgame'"><i data-icon="camera"></i><span class="fcx">Post a fan clip</span><i data-icon="next"></i></button></div>
     </section>
     <section class="t t-more box">
