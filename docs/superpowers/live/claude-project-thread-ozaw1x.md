@@ -1,4 +1,4 @@
-- Task: fix the Studio visual findings (36 reports in /mnt/project-files/reviews/studio-visual/), reshoot galleries
-- Last commit: a67774b (16:49 UTC)
-- Next: shared CSS and script fixes in studio.html, then batch by batch
+- Current task: fix the Studio visual findings (36 reports in /mnt/project-files/reviews/studio-visual/), reshoot galleries
+- Last commit: 01d9a23 (17:25 UTC)
+- Next step: commit the fixes, reshoot all Studio states, upload to R2, open the PR
 - Open decisions: none
