@@ -838,6 +838,17 @@
   @media (min-width: 1000px) and (min-height: 600px) { body.watch .stream .sbot { width: min(100% - 32px, calc((100vh - 240px) * 16 / 9)); justify-self: center; padding-left: 0; padding-right: 0; } }
   body.playing .who .pnow { gap: 14px; }
   @media (max-width: 600px) and (orientation: portrait) { body.playing .who .pnow { display: flex; width: max-content; margin: 6px 0 0 6px; } }
+
+  /* A long post (owner asked 19:06 UTC 12-11): the words stop after two lines with "more"; "more" opens the whole post over the clip, "less" closes it. */
+  .who .nlc, .capmore, .capmore .cm1 { display: none; }
+  body.longcap .who :is(.nmk, .nfc, .nlv) { display: none !important; } body.longcap .who .nlc { display: inline; }
+  body.longcap .caption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; }
+  body.longcap .capmore { display: inline-flex; align-self: flex-start; min-height: 44px; align-items: center; padding: 0; background: none; border: 0; color: #fff; font: 700 0.95rem/1 var(--font-text); }
+  body.longcap.capopen .caption { display: block; -webkit-line-clamp: unset; max-height: 40vh; overflow-y: auto; }
+  body.longcap.capopen .capmore .cm0 { display: none; } body.longcap.capopen .capmore .cm1 { display: inline; }
+  body.longcap.capopen::before { content: ""; position: fixed; inset: 0; background: linear-gradient(to top, rgb(16 28 22 / .85) 0, rgb(16 28 22 / .55) 55%, transparent 85%); pointer-events: none; z-index: 1; }
+  body.longcap.capopen .who { z-index: 3; }
+  @media (max-height: 500px) and (orientation: landscape) { body.longcap .capmore { display: none; } }
 </style>
 </head>
 <body>
@@ -863,7 +874,7 @@
     <span class="livetag" role="img" aria-label="Live now, 1,200 watching"><b>LIVE</b><span>1.2k watching</span></span><span class="endtag">Rosa was live on <span class="tw">Twitch</span><span class="kk">Kick</span> · ended 2 hours ago</span>
     <h1 class="game-name">Moss Runner<span class="ptchip" role="img" aria-label="You can playtest this"><i data-icon="pad"></i></span><span class="pnow" role="img" aria-label="312 people playing now"><i></i>312 playing</span></h1>
     <p class="byline"><a href="profile.html#maker.lbig">by Pixel Fern</a></p>
-    <p class="caption"><span class="nmk">Jump, grab the coins, don't touch the purple things.</span><span class="nfc">Level 4 without one hit. Took me all night.</span><span class="nlv">First try at the purple tower. Come say hi!</span></p>
+    <p class="caption"><span class="nmk">Jump, grab the coins, don't touch the purple things.</span><span class="nfc">Level 4 without one hit. Took me all night.</span><span class="nlv">First try at the purple tower. Come say hi!</span><span class="nlc">Level 4 without one hit. Took me all night, and I mean all night: the purple things on the second bridge move faster than they look, so wait for the third one to pass, jump on the coin block, and only then go. Thanks to everyone in Rosa's talk for the bridge trick!</span></p><button class="capmore" onclick="location.hash = document.body.classList.contains('capopen') ? 'fresh.fanclip.longcap' : 'fresh.fanclip.longcap.capopen'"><span class="cm0">more</span><span class="cm1">less</span></button>
     <button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><!-- Owner card 15:18 UTC 12-06: Play for a signed-in person who isn't a member yet opens Join Ruken, here as on the game page; Back and Not now return to the feed. --><i data-icon="play"></i>Play</button>
     <div class="lvacts"><button class="play pf" onclick="location.href = document.body.classList.contains('notmember') ? 'join.html?from=feed#join' : 'play.html#closed'"><i data-icon="play"></i>Play</button><button class="play glass lvw" onclick="location.hash='live.watch'"><i data-icon="live"></i>Watch here</button><a class="play glass lvt" href="https://www.twitch.tv" target="_blank" rel="noopener"><i data-icon="next"></i><span>Open on <span class="tw">Twitch</span><span class="kk">Kick</span></span></a></div>
     <button class="play wish"><span class="w0"><i data-icon="heart"></i>Wishlist</span><span class="w1 alt"><i data-icon="check"></i>On your wishlist</span></button>

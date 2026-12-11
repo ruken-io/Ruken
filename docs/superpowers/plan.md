@@ -86,6 +86,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games stay up, handed to their studio or to Ruken (owner 19:29 UTC 12-06); the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
 - [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
 - [ ] Only countries where both Coinflow takes payments and our texts (Twilio Verify) arrive can sign up; one list in one place; anyone else sees a plain "Ruken isn't in your country yet" with a wishlist-style "Tell me when" (owner, 2026-12-05 17:24 UTC, "for now")
+- [ ] The 18+ age check runs on Didit (owner, 2026-12-11 19:19 UTC, cheapest): a face age estimate (about $0.10) first, a full ID check (about $0.33) only when it's borderline, a free face search against banned faces; start on Didit's free plan; Twilio Verify stays for sign-in codes (owner, 19:23 UTC)
 - [ ] Cookie consent notice and gating (ported)
 - [ ] Play: clip grows into the game in a sandboxed frame from the games Worker; the R tab on the edge opens the Play card (spec section 3, 23:38 UTC to 00:20 UTC); the tab drags along either edge
 - [ ] Game page as a bento grid (spec section 3, 00:02 and 00:36 UTC): opens from the Play card and from tapping the clip in the feed; achievements tile
@@ -154,7 +155,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 
 **Slice 10: Maker money** (V1 roadmap slice 5, money model)
 - [ ] Splits: who shares a game's money and in what shares
-- [ ] The ledger, the members' pool by play time, monthly statements
+- [ ] The ledger, the members' pool by play time, monthly statements: half of every membership goes into the makers' pool; Ruken keeps 30% of each extras sale (owner, 2026-12-11 19:33 UTC)
 - [ ] Connect your bank, what you're owed, payouts through Coinflow ($25 minimum; to a bank where Coinflow pays out, else USDC to a wallet; owner card 2026-12-05 17:25 UTC), the staff money screens with a second person
 - [ ] The public split page and questions about a line
 - [ ] Money held as USDC in the middle; Ruken and each maker pick how they cash out: cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC). Crypto payments stay. How it works is looked into when this slice starts, not before (owner: "no research now")
@@ -281,7 +282,7 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Studio, Team and AI helpers | Turn it on (two-step sign-in) | Turning on two-step sign-in for an Owner | 4 | 4 |
 | Studio, Verified tick | Add it (studio: legal name and number, address, company email and its code) | The three forms for the studio tick | 7 | 7 |
 | Studio, Files | Short guide (was "2-minute guide") | The short guide to sending a game | 7 | 4 |
-| Studio, Files and Versions | Add the 18+ edition | Who sees which edition: age-checked grown-ups get the 18+ one, everyone else the everyone one (owner 15:26 UTC 12-11); the edition card on the game page is drawn (`game.html#ruken.editions`) | 7 | 4 |
+| Studio, Files and Versions | Add a version | As many versions as the maker likes (owner 19:05 UTC 12-11; the Uncensored version is the example drawn); grown-ups-only versions show only to age-checked grown-ups (owner 15:26 UTC 12-11); the version card on the game page is drawn (`game.html#ruken.editions`) | 7 | 4 |
 | Studio, a live game | (inbox) | The release-day line in the Studio inbox ("Moss Runner is out") | 7 | 4 |
 | Studio, a hidden picture or link | (inbox) | The notice when a held picture or link is put back up | 7 | 8 |
 | Creator studio, one fan clip | (staff side) | The list of reasons a fan clip is sent back, each with its plain fix line (music we can't use, not this game, someone else's video, not OK for kids, too blurry) | 14 | 10a |
@@ -405,8 +406,8 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Make store extras (DLC and season passes) and achievements (owner, 2026-12-05 16:32 UTC; makers' sales 5.5) | 9 | Drawn: `studio.html` (2026-12-05) |
 | Achievements and stats a game reports; anonymous player analytics (apps spec, Ruken hooks) | 9 | Needs |
 | Everything from the terminal or an AI agent: `npx ruken`, `npx ruken mcp`, full parity (Ruken from your computer) | 4 | No screen beyond the sign-in Yes; needs drawing |
-| Plays with: touch and a controller are always ticked and can't be unticked, because every game on Ruken plays with both (owner, 2026-12-06 05:00 UTC) | 4 | Drawn: studio `#q-facts` (2026-12-11) |
-| Editions: an 18+ edition sent on its own branch or zip beside the everyone edition, with its own age answers (must come out 18+), a staff check, only makers 18+ may send it, clips stay safe for everyone (owner, 2026-12-11 15:26 UTC) | 4 | Drawn: studio `#q-files.edition`, `#versions.editions`, `#live.editions`; game page `#ruken.editions` |
+| Plays with: Gamepad is always ticked and can't be unticked; Touch is optional; Keyboard and mouse are one option (owner, 2026-12-11 19:07 UTC, replacing the 2026-12-06 05:00 rule) | 4 | Drawn: studio `#q-facts` (2026-12-11) |
+| Versions: as many as the maker likes, each on its own branch or zip with its own name and age answers; the Uncensored version (called that, not 18+, owner 19:04 UTC) must come out 18+; a staff check; only makers 18+ may send a grown-ups version; clips stay safe for everyone (owner, 2026-12-11 15:26 and 19:05 UTC) | 4 | Drawn: studio `#q-files.edition`, `#versions.editions` (`.adult`, `.classic`), `#live.editions`; game page `#ruken.editions` |
 | A live game's "In the feed" card: the Fan clips switch (on to start; turning it off asks first) and the Playing now switch (off to start) | 10a | Drawn: studio `#live` `#live.fanq` `#live.fanoff` `#live.pulseon` (2026-12-11) |
 | Beta builds | replaced | V1 owner, 2026-11-28 07:10 UTC: "Or playtesting instead of beta"; playtests are the beta |
 
@@ -434,7 +435,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | The buy card: from the game page, the Extras button while playing, or opened by the game; back in the game with it unlocked (makers' sales 5.2) | 9 | Needs |
 | Refunds: dropped for extras and season passes; only Ruken membership is refunded (owner, 2026-12-05 08:55 UTC; V1 makers' sales 5.8 refunded extras bought in the 14 days before a game came off) | 9 | Part (store and buy card say extras can't be refunded; the membership refund still to draw) |
 | Restore purchases, and what you own showing on every device (apps spec) | 11 | Needs |
-| A real membership price, free-play day codes, bringing a member (main design 6) | after public launch (V2 00:10: membership stays $0) | Needs, when it comes |
+| A real membership price ($9.99 a month, owner 2026-12-11), free-play day codes, bringing a member (main design 6) | after public launch (V2 00:10: membership stays $0 until then) | Needs, when it comes |
 
 ### Topic 10: Maker money
 
@@ -442,7 +443,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 |---|---|---|
 | Making an extra on one short form; staff check it, playing to see it unlocks (makers' sales 5.5) | 9 | Needs |
 | Splits: who shares a game's money and in what shares (makers' sales 5.6) | 10 | Needs |
-| The ledger, the members' pool by play time, monthly statements (V1 slice 5, done in V1's code) | 10 | Needs (the statement) |
+| The ledger, the members' pool by play time, monthly statements (V1 slice 5, done in V1's code); 50% of each membership goes into the pool, Ruken keeps 30% of extras sales (owner, 2026-12-11 19:33 UTC) | 10 | Needs (the statement); the maker deal says "Half of every membership" |
 | Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Part: studio `#money` `#shares`; adding a bank or wallet, the tax form and a statement still to draw |
 | Money held as USDC in the middle; Ruken and makers cash out as cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC) | 10 | Needs; looked into when slice 10 starts |
 | The public split page and questions about a line (V1 slice 5) | 10 | Needs |
@@ -536,8 +537,8 @@ Checked again 2026-12-05 against the Maker studio mockup (`docs/mockups/player/s
 | Studios: a studio owns games and the page; people belong to several, each as Owner, Can edit or Can see numbers; invites; shown or hidden on the page | 4 | V1 ties games and `MakerPage` to one user (owner's cards, 16:53-16:55 UTC) |
 | A Can edit change waiting for an Owner's OK, with who changed what | 4 | Before the Ruken check (owner's card, 16:55 UTC) |
 | Leaving a studio: hand over to an Owner, or give the games to Ruken, or take them off | 4 | Owner, 16:55 UTC |
-| Verified ticks: maker or business, the request, what was checked, when given or taken away | 7 | Free, never bought (owner, 16:54 UTC); business needs a legal name, number and a company email. Owner 2026-12-11 14:13 UTC: only a few get one, a little less strict than old Twitter; a studio also gives its real business address (no PO box). Drawn rules: 3 months on Ruken, 5,000 players, no broken rules in 6 months, page picture and line, photo ID (maker), two-step sign-in, a link back; a person looks at every ask |
-| Age worked out from answers: fighting, scary, rude words, grown-up things, and a free note | 4 | Replaces picking the age (owner's card, 16:53 UTC); V1's `ContentMark` has 3 values |
+| Verified ticks: maker or business, the request, what was checked, when given or taken away | 7 | Free, never bought (owner, 16:54 UTC); business needs a legal name, number and a company email. Owner 2026-12-11 14:13 UTC: only a few get one, a little less strict than old Twitter; a studio also gives its real business address (no PO box). Drawn rules: 3 months on Ruken, 5,000 players, no broken rules in 6 months, page picture and line, photo ID (maker), two-step sign-in, a link back; a person looks at every ask. Checks run on Didit (owner, 2026-12-11 19:23 UTC): when a studio applies, a company registry check (about $2-3) and proof of address (about $0.20); a maker payout ID check only if Coinflow doesn't run its own |
+| Age worked out from answers: fighting, scary, rude words, drinking or drugs, nudity or sex, gambling, crude jokes, paid surprise boxes, and a free note; lined up with the IARC questionnaire areas; players also see "Players can talk" and "Extras for sale" (owner, 2026-12-11 19:09 UTC) | 4 | Replaces picking the age (owner's card, 16:53 UTC); V1's `ContentMark` has 3 values |
 
 Already in V1's database: drafts and where the maker stopped, the agreement (`MakerAgreement`), age rating and content marks (blood and gore, sex or nudity, drugs), other websites (`connectHosts`), the "show how many played" switch, new versions (`GamePull`), taken off and thrown away (`GameState`), wishlists, play time by day, the maker name and address (`MakerPage`).
 
@@ -568,7 +569,7 @@ Owner, 2026-12-05 16:58 UTC: everything in the Maker studio works from `npx ruke
 | AI helper keys: list, make, remove | `keys`, `keys make --role`, `keys remove` | 4 |
 | History: every change, and undoing one | `history`, `history undo` | 4 |
 | What we tell you about | `notices`, `notices set` | 4 |
-| An 18+ edition beside the everyone one | `files --edition adult`, `editions` | 4 |
+| More versions beside the one for everyone | `files --version <name>`, `versions` | 4 |
 
 Every command keeps V1's rules: it answers in the same words as the screen, and a parity test fails when a screen action has no command. That test is how the gap stays closed.
 
