@@ -1,0 +1,4 @@
+- Task: move the profile type switch under the name (owner card 2026-12-11 14:52 UTC), lane 1
+- Last commit: aa16d59 (2026-12-11 14:54 UTC)
+- Next step: reshoot profile states to R2, PR, merge, tell coordinator and mockups thread
+- Open decisions: none
