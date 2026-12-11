@@ -1,4 +1,0 @@
-- Current task: fix the profile switch consistency findings (reviews/profile-switch/consistency, 16 reports).
-- Last commit: acd1cd8 (main merged in, 2026-12-11 17:35 UTC)
-- Next step: commit the fixes, open the PR, reshoot the gallery, write fixed.md.
-- Open decisions: none.
