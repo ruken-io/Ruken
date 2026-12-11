@@ -532,7 +532,7 @@
   body.snamedone #namep .fl, body.passdone #passp .fl, body.phonedone #phonep .fl { display: none; }
   #namep .a1, #namep .sugg { display: none; } body:is(.taken) #namep .sugg { display: flex; } body.badaddr #namep .a0 { display: none; } body.badaddr #namep .a1 { display: inline; }
   body.taken .e-taken, body.badaddr .e-bad, body.shortph .e-short, body.usedph .e-used, body.toomany .e-many, body.wrongpw .e-wrong, body.shortpw .e-shortpw, body.bademail .e-mail, body.badlink .e-link { display: block !important; }
-  body.taken #namep .adr, body.badaddr #namep .adr, body.shortph #phonep .fld, body.usedph #phonep .fld, body.wrongpw #passp .fl:first-child .fld, body.shortpw #passp .fl:nth-child(2) .fld, body.bademail #editp .mail, body.badlink #addlinkp .fld { box-shadow: 0 0 0 3px #ffb4a8; }
+  body.taken #namep .adr, body.badaddr #namep .adr, body.shortph #phonep .fld, body.usedph #phonep .fld, body.wrongpw #passp .pw1, body.shortpw #passp .pw2, body.bademail #editp .mail, body.badlink #addlinkp .fld { box-shadow: 0 0 0 3px #ffb4a8; }
   .sugg { flex-wrap: wrap; gap: 8px; } .sugg button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); }
   body.noconn #phonep .nc { display: block; }
   .ccd { display: inline-flex; align-items: center; gap: 2px; padding-right: 10px; margin-right: 4px; border-right: 1px solid #c9d2cf; } .ccd .icon { width: 16px; height: 16px; color: #55635f; }
@@ -696,7 +696,6 @@
   
   
   
-  @media (min-width: 1100px) and (min-height: 600px) { body:not(.cardon) .gtoast { left: calc(50% + 200px); } }
   .gtoast .t-unfp { display: none; } body:is(.fol, .folg).unfollowed .gtoast .t-unf { display: none !important; } body:is(.fol, .folg).unfollowed .gtoast .t-unfp { display: inline-flex; align-items: center; gap: 10px; }
   .gtoast .tx { text-wrap: balance; }
   @media (max-width: 600px) and (orientation: portrait) { body:is(.fol, .folg).unfollowed .gtoast { top: auto; bottom: 16px; } }
@@ -705,7 +704,7 @@
   body.keys .rpanel .pf { outline: none !important; }
   .rpanel .rmid { padding: 4px 6px; margin: -4px -6px; }
   .rpanel .rmid.scrolls { mask-image: linear-gradient(#000 calc(100% - 36px), transparent); }
-  body.taken #namep .adr, body.badaddr #namep .adr, body.shortph #phonep .fld, body.usedph #phonep .fld, body.wrongpw #passp .fl:first-child .fld, body.shortpw #passp .fl:nth-child(2) .fld, body.bademail #editp .mail, body.badlink #addlinkp .fld { box-shadow: inset 0 0 0 3px #ffb4a8 !important; }
+  body.taken #namep .adr, body.badaddr #namep .adr, body.shortph #phonep .fld, body.usedph #phonep .fld, body.wrongpw #passp .pw1, body.shortpw #passp .pw2, body.bademail #editp .mail, body.badlink #addlinkp .fld { box-shadow: inset 0 0 0 3px #ffb4a8 !important; }
   body.keys.editp #editp .bio2, body.keys.sname #namep .adr, body.keys.fol #folp .fqx, body.keys.songpick #songp .rmid > .fld, body.keys.report #report .field, body.keys.spass #passp .pw2 { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
   .boxes span.cur { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
   .rpanel h2 { text-wrap: balance; } .rpanel :is(.lede, .fine, .ferr, .sbad) { text-wrap: pretty; } .pm :is(b, span) { text-wrap: balance; }
@@ -719,7 +718,7 @@
   #report .why button { text-wrap: balance; } 
   body.rnone #report .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; }
   @media (max-width: 600px) and (orientation: portrait) { body.rother #report { max-height: 92vh !important; } body.rother #report :is(.q, .what) { display: none; } }
-  @media (max-height: 500px) and (orientation: landscape) { #report .lede { display: none; } #report .why button:last-child:nth-child(odd) { grid-column: span 2; } #report .why { gap: 6px; } #report .sbad { font-size: .95rem; margin: 0; }
+  @media (max-height: 500px) and (orientation: landscape) { #report .lede { display: none; } #report .why { gap: 6px; } #report .sbad { font-size: .95rem; margin: 0; }
     body.keys.report #report :is(.also, .rbot .go, .sbad) { display: none !important; } }
   body.keys.report #report :is(.why, .lede) { display: none !important; } body.keys.report #report .field { flex: none; min-height: 56px; }
   @media (max-width: 600px) and (orientation: portrait) { body.keys.report #report .also { display: none !important; } }
@@ -783,7 +782,6 @@
   #feedp .rtop .big.fd1 { display: none; } body.fresh #feedp .rtop .big.fd1 { display: grid !important; } body.fresh #feedp .rbot { display: none !important; }
   body.lnone #feedp :is(.rbot, .lede.fd0) { display: none !important; }
   body.teen:not(.pyes) #feedp .tgt .sw { opacity: .5; }
-  #feedp .askpa { min-height: 56px; border-radius: 28px; }
   .chips2 button { width: 44px !important; height: 44px !important; margin: -5px -6px -5px 0; } .chips2 span { min-height: 52px; padding: 0 4px 0 16px !important; }
   @media (max-height: 500px) and (orientation: landscape) { #feedp .rmid { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 20px; align-content: start; } #feedp .rmid > :is(.lede, .lempty, .tgl, .askpa) { grid-column: 1 / -1; } #feedp .rmid > h3:nth-of-type(1) { grid-column: 1; grid-row: 2; } #feedp .rmid > .chips2:nth-of-type(1) { grid-column: 1; grid-row: 3; } #feedp .rmid > h3:nth-of-type(2) { grid-column: 2; grid-row: 2; } #feedp .rmid > .chips2:nth-of-type(2) { grid-column: 2; grid-row: 3; } .chips2 span { min-height: 44px; } }
   /* Edit your page. */
@@ -815,7 +813,7 @@
   body.songhear .sr.hear .pv { background: var(--felt-raised) !important; }
   
   .sr .pkw { width: 28px !important; } .sr.on .pkw .icon { margin-right: 0 !important; }
-  @media (min-width: 1000px) { body.keys .padkeys { width: min(640px, 100% - 24px); left: 50%; transform: translateX(-50%); } }
+  @media (min-width: 1000px) { body.keys .padkeys { width: min(760px, 100% - 24px); left: 50%; transform: translateX(-50%); } }
   /* Your lists. */
   .lnb { display: none !important; } body.lnone .rpanel .lnb { display: inline-flex !important; align-items: center; justify-content: center; }
   .gl small + small { display: block; } .gl > a > span:not(.th) { display: grid; gap: 2px; min-width: 0; }
@@ -877,7 +875,6 @@
   .gtoast > span { justify-content: space-between; gap: 14px; } .gtoast button .icon { width: 18px; height: 18px; color: inherit; }
   @media (max-width: 600px) and (orientation: portrait) { .gtoast { top: 78px; bottom: auto; left: 12px; right: 12px; width: auto; max-width: none; transform: none; } body.cardon .gtoast { top: 16px; } }
   @media (max-height: 500px) and (orientation: landscape) { .gtoast { top: 70px; bottom: auto; left: 25%; transform: none; } body.cardon .gtoast { top: auto; bottom: 16px; left: 50%; transform: translateX(-50%); } }
-  @media (min-width: 1100px) { body:not(.cardon) .gtoast { left: calc(50% + 200px); } }
   /* Busy: the card's content and second buttons dim; back and close stay live. */
   body.busy .rpanel :is(.rmid .fl, .rmid .fld, .rmid .chips2, .rmid .why, .rmid .otherbox, .rmid .also, .rbot .alt2, .rbot .linkish, .rbot .two) { opacity: .6; pointer-events: none; }
   /* Done cards: no back beside the tick. */
@@ -896,7 +893,7 @@
     .rpanel .rbot > :is(.sbad, .padbar, .two, .lshare) { grid-column: 1 / -1; }
     .rpanel .rbot > :is(.go, .alt2), .rpanel .rbot .two > button { min-height: 52px; }
     .rpanel .rtop { padding-top: 0; }
-    #report .why button { font-size: .9rem; padding: 0 12px; } #report :is(.what, .q) { display: none !important; }
+    #report .why button { font-size: .9rem; padding: 0 12px; } #report .q { display: none !important; }
     #qrp .rbot .padbar.inl { grid-column: 1 / -1; }
     #codep .boxes { grid-template-columns: repeat(6, 46px); justify-content: start; }
     #nump .nums { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #nump .nm em { overflow-wrap: anywhere; }
@@ -905,7 +902,6 @@
   #codep .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   /* Computer: card buttons the size the game page uses. */
   @media (min-width: 1200px) and (min-height: 700px) { .rpanel .rbot .go { min-height: 68px; font-size: 1.35rem; } .rpanel .two button, .rpanel .alt2 { min-height: 60px; font-size: 1.15rem; border-radius: 30px; } }
-  @media (min-width: 601px) and (orientation: portrait) { .rpanel .rbot { padding-bottom: 24px; } }
   /* Picked: pale blue words and a tick at the end, no ring (Make it yours on the game page). */
   .two2 .on, .fr.on, .three .on { box-shadow: none !important; outline: none !important; color: var(--pay-light); }
   .three button .icon:last-child { display: none; } .three .on .icon:last-child { display: inline; width: 18px; height: 18px; }
@@ -1065,7 +1061,7 @@
   body.toomany #phonep .rbot .go { background: var(--felt-raised) !important; color: var(--sage); pointer-events: none; }
   .pk-num { display: none; } body.keys:is(.sphone, .scode, .paskc) .pk-num { display: flex; flex-direction: column; gap: 6px; } body.keys:is(.sphone, .scode, .paskc) .pk-abc { display: none !important; }
   .pk-num .r { display: grid !important; grid-template-columns: repeat(10, 1fr); }
-  #ccp .ccl button { padding: 0 4px; } #ccp .ccl small { margin-left: auto; } #ccp .ccl .icon { display: none; } #ccp .ccl .on .icon { display: inline; margin-left: 0; }
+  #ccp .ccl button { padding: 0; } #ccp .ccl small { margin-left: auto; } #ccp .ccl .icon { display: none; } #ccp .ccl .on .icon { display: inline; margin-left: 0; }
   /* Code. */
   #codep :is(.cf1, .rs1, .rs2) { display: none; } body.pwflow #codep .cf0 { display: none; } body.pwflow #codep .cf1 { display: inline; }
   body.cold #codep .rs0, body.cmany #codep .rs0, body.resent #codep .rs0 { display: none; } body:is(.cold, .cmany) #codep .rs1 { display: inline; } body.resent #codep .rs2 { display: inline; } body.resent #codep .resent { opacity: .6; pointer-events: none; }
@@ -1088,7 +1084,7 @@
   #langp .lfld { min-height: 56px; border-radius: 16px; padding: 0 8px 0 16px; display: flex; align-items: center; gap: 8px; background: #fff; color: var(--felt-deep); font: 400 1.15rem/1.3 var(--font-text); } #langp .lfld .icon { width: 22px; height: 22px; color: #5b6b66; }
   #langp .lfld :is(.q1, .q2) { display: none; } #langp .lfld .q0 { color: #6b7772; } body:is(.lq1, .lq2) #langp .lfld .q0, body:is(.lq1, .lq2) #langp .lfld .c0 { display: none !important; } body.lq1 #langp .lfld .q1, body.lq2 #langp .lfld .q2 { display: inline; } body:is(.lq1, .lq2) #langp .lfld .clr { display: grid; }
   body.lq1 #langp .langs > :not(.lg-es) { display: none; } body.lq2 #langp .langs { display: none; } #langp .lede.q2 { display: none; } body.lq2 #langp .lede.q2 { display: block; }
-  #langp .langs .spin { display: none; width: 20px; height: 20px; } body.busy.slang #langp .lg-en .spin { display: inline-block; margin-left: 6px; } body.busy.slang #langp .lg-en .icon { display: none; }
+  #langp .langs .spin { display: none; width: 20px; height: 20px; } 
   #langp .langs button .icon { display: none; margin-left: 0; } body:not(.les) #langp .lg-en .icon, body.les #langp .lg-es .icon { display: inline; }
   body:not(.les) #langp .lg-en, body.les #langp .lg-es { color: var(--pay-light); }
   #langp .rbot .g1 { display: none; } body.nosave.slang #langp .rbot .g0 { display: none !important; } body.nosave.slang #langp .rbot .g1 { display: inline-flex; align-items: center; gap: 10px; }
@@ -1144,7 +1140,7 @@
   .esong.es0 { display: none; } body.nosong #editp .es1 { display: none; } body.nosong #editp .es0 { display: flex; } .esong .noart { display: grid; place-items: center; background: var(--felt) !important; color: var(--sage); } .esong .noart .icon { width: 22px; height: 22px; }
   .pal .sw1 { display: none; } body.cswap .pal .sw0 { display: none; } body.cswap .pal .sw1 { display: flex; } .pal .pn { display: inline-flex; align-items: center; gap: 6px; } .pal .ptk { display: none; } .pal.on .ptk, .pal .ptk { width: 18px; height: 18px; } .pal.on .ptk { display: inline-flex; color: var(--pay-light); }
   body.cswap #editp .cswb { color: var(--pay-light); }
-  #editp .lnew { display: none; } body.newlink #editp .lnew { display: flex; } #editp .lnew small { color: #e2b540; }
+  #editp .lnew { display: none; } body.newlink #editp .lnew { display: flex; } #editp .lnew small { color: var(--pay-light); }
   #editp .e-reach, #editp .e-site, #editp .site :is(.m1, .m2), #editp .wkn { display: none; } body.noreach #editp .e-reach { display: block; } body.noreach #editp .mail .m0, body.noreach #editp .site .m0 { display: none; } body.noreach #editp :is(.mail, .site) .m2 { display: inline; }
   body.badsite #editp .site .m0 { display: none; } body.badsite #editp .site .m1 { display: inline; } body.badsite #editp .e-site { display: block; } body.badsite #editp .site { box-shadow: inset 0 0 0 3px #ffb4a8; }
   body.wnone #editp .wkrow { display: none; } body.wnone #editp .wkn { display: block; }
@@ -1156,11 +1152,11 @@
   .zoom { display: flex; align-items: center; gap: 12px; } .zoom button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-raised); flex: none; } .zoom .zt { flex: 1; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .2); position: relative; } .zoom .zt i { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; border-radius: 3px; background: var(--pay-light); } .zoom .zt i::after { content: ""; position: absolute; right: -12px; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
   .mn1 { display: block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; }
   body.bvid #picp .zoom { display: none; } .crop { position: relative; } .crop .cspin { display: none; } body.busy.picp .crop .cspin { display: grid; place-items: center; position: absolute; inset: 0; background: rgb(0 0 0 / .45); border-radius: inherit; }
-  body.busy.picp #picp .rbot .go { opacity: .5; pointer-events: none; } body.busy.picp #picp .pick2 { opacity: .5; }
+  body.busy.picp #picp .rbot .go { pointer-events: none; } body.busy.picp #picp .pick2 { opacity: .6; }
   #picp :is(.e-pfail, .e-vlong) { display: none; } body.picfail.picp #picp .e-pfail, body.vlong #picp .e-vlong { display: block; } body:is(.vlong) #picp .rbot .go, body.picfail.picp #picp .rbot .go { display: none; }
   #addlinkp :is(.l1, .l2, .l3, .l4, .e-dup) { display: none; } #addlinkp .lk.l0 { display: flex; }
   body:is(.badlink, .lblank, .duplink, .lother) #addlinkp :is(.l0) { display: none !important; } body.badlink #addlinkp .l1, body.lblank #addlinkp .l2, body.duplink #addlinkp .l3 { display: inline; } body.lother #addlinkp span.l4 { display: inline; } body.lother #addlinkp :is(.fl.l4) { display: grid; } body.lother #addlinkp .lk.l4 { display: flex; }
-  body.duplink #addlinkp .e-dup { display: block; } body:is(.badlink, .duplink) #addlinkp .fld { box-shadow: inset 0 0 0 3px #ffb4a8; } body:is(.lblank, .badlink, .duplink) #addlinkp .rbot .go { opacity: .5; pointer-events: none; }
+  body.duplink #addlinkp .e-dup { display: block; } body:is(.badlink, .duplink) #addlinkp .fld { box-shadow: inset 0 0 0 3px #ffb4a8; }
   #addworkp :is(.awv, .awl, .e-noname, .w1, .e-awfail) { display: none; } body:is(.awvid, .awlink) #addworkp .awp { display: none; } body.awvid #addworkp .awv, body.awlink #addworkp .awl { display: grid; gap: 10px; }
   #addworkp .three .aw0 { color: var(--pay-light); } body:is(.awvid, .awlink) #addworkp .three .aw0 { color: inherit; } body.awvid #addworkp .three .aw1, body.awlink #addworkp .three .aw2 { color: var(--pay-light); }
   #addworkp .three button .icon:last-child { display: none; } body:not(.awvid, .awlink) #addworkp .aw0 .icon:last-child, body.awvid #addworkp .aw1 .icon:last-child, body.awlink #addworkp .aw2 .icon:last-child { display: inline; width: 18px; height: 18px; }
@@ -1178,7 +1174,7 @@
   #vinfop .asktick { display: none; } body.mine.newmk #vinfop .asktick { display: inline-flex; align-self: center; }
   /* Page numbers. */
   #nump .x30, #nump .nskel { display: none; } body:is(.r30, .r365) #nump .x7 { display: none; } body:is(.r30, .r365) #nump .x30 { display: inline; }
-  #nump .rng3 button { background: var(--felt-raised); } body:not(.r30, .r365) #nump .r7, body.r30 #nump .r30, body.r365 #nump .r365 { color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  #nump .rng3 button { background: var(--felt-raised); } body:not(.r30, .r365) #nump .r7, body.r30 #nump .r30, body.r365 #nump .r365 { color: var(--pay-light); }
   #nump .rng3 .icon { display: none; } body:not(.r30, .r365) #nump .r7 .icon, body.r30 #nump .r30 .icon, body.r365 #nump .r365 .icon { display: inline; width: 18px; height: 18px; }
   body.lload.nump #nump :is(.nums, .nbars) { display: none !important; } body.lload.nump #nump .nskel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .nskel i { height: 96px; border-radius: 18px; background: var(--felt-raised); } .nskel b { grid-column: 1 / -1; height: 36px; border-radius: 12px; background: var(--felt-raised); }
   .nbars { display: grid; gap: 18px; } .nbars > div { display: grid; gap: 10px; }
@@ -1201,10 +1197,10 @@
   #songp .sfh { display: none; } body.sfresh #songp .sfh { display: block; } body.sfresh #songp .sr:not(.on) { display: none; } body.sfresh.nosong #songp .songs, body.sfresh.nosong #songp .sfh { display: none; }
   body.slfail #songp .songs { display: none; } body.slfail #songp .sfail { display: block; } body.slfail #songp .go .g0 { display: none; } body.slfail #songp .go .g1 { display: inline-flex; align-items: center; gap: 10px; } body.slfail #songp .fine { display: none; }
   #songp .sload { display: none; } body.songwait #songp .sload { display: grid; gap: 10px; } #songp .sload i { display: flex; align-items: center; gap: 12px; height: 64px; padding: 8px; border-radius: 18px; background: var(--felt-raised); } #songp .sload b { display: block; width: 48px; height: 48px; border-radius: 12px; background: rgb(255 255 255 / .08); }
-  body:is(.songwait, .songnone) #songp .sgo { opacity: .5; pointer-events: none; }
+  
   #songp .shf { display: none; } body.hearfail #songp .shf { display: block; } body.hearfail #songp .sr.hear .pv { box-shadow: inset 0 0 0 3px #ffb4a8; }
-  body.s2 #songp .sr.on { background: none; } body.s2 #songp .sr.on .pkw { visibility: hidden; } body.s2 #songp .sr.hear { box-shadow: inset 0 0 0 3px var(--pay-light); } #songp .sr.hear .pkw { visibility: hidden; } body.s2 #songp .sr.hear .pkw { visibility: visible; }
-  #songp .snos { display: none; } body.mine.songpick:not(.sfresh, .nosong) #songp .snos { display: flex; }
+  body.s2 #songp .sr.on { background: none; } body.s2 #songp .sr.on .pkw { visibility: hidden; } #songp .sr.hear .pkw { visibility: hidden; } body.s2 #songp .sr.hear .pkw { visibility: visible; }
+  #songp .snos { display: none; } body.mine.songpick:not(.nosong) #songp .snos { display: flex; } body.keys.songpick #songp .snos { display: none !important; }
   @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { #songp .rmid { justify-content: flex-start; } }
   /* Pick the part. */
   #partp :is(.h2, .t1, .t2, .pfl, .pwait) { display: none; } body.moved #partp .t0, body.atend #partp .t0 { display: none; } body.moved #partp .t1, body.atend #partp .t2 { display: inline; }
@@ -1217,9 +1213,8 @@
   /* Report. */
   #report .also .sw { background: var(--pay); } body.nohide #report .also .sw { background: #56645f; } body.nohide #report .also .sw::after { left: 4px; right: auto; }
   #reported .hid { display: inline; } body.nohide #reported .hid { display: none; }
-  body.rnone #report .why .on { background: var(--felt-raised) !important; color: inherit !important; box-shadow: none !important; } body.rnone #report .go .g0 { display: none !important; } body.rnone #report .go .g2 { display: inline !important; } body.rnone #report .go { opacity: .6; pointer-events: none; }
-  body.team #report .rlink, body.player #report .rlink { display: none; }
-  @media (max-width: 600px) and (orientation: portrait) { #report :is(.what) { display: none; } }
+  body:is(.rnone, .rother) #report .why .k { background: var(--felt-raised) !important; color: inherit !important; box-shadow: none !important; } body.rnone #report .go .g0 { display: none !important; } body.rnone #report .go .g2 { display: inline !important; } body.rnone #report .go { opacity: .6; pointer-events: none; }
+  body.player #report .rlink { display: none; }
   /* Sideways phone: cards fill the screen, so the page's top row and menu bar stay hidden behind. */
   @media (max-height: 500px) and (orientation: landscape) { body.cardon :is(.top, .nav) { visibility: hidden; } }
   /* Custom colors: buttons use the page's own slate everywhere. */
@@ -1255,16 +1250,10 @@
   /* Cards: the same space under the bottom row as above the top row on an upright tablet; an empty bottom row takes no room. */
   .rpanel .rbot.zero { display: none !important; }
   /* A card title that would wrap shows the language button as the globe alone; a phone title that still wraps goes a step smaller. */
-  .rpanel .rtop.gl .lnc { padding: 0 !important; width: 44px; } .rpanel .rtop.gl .lnc span { display: none !important; }
-  .rpanel .rtop.sm h2 { font-size: 1.3rem !important; line-height: 1.15; }
   /* Busy: the whole top row waits together, the language button too. */
-  body.busy .rpanel .rtop :is(.x, .lnc) { opacity: .5; pointer-events: none; }
   /* Toasts: one note look (felt with a raised edge), words left and the button at the right end. */
   .gtoast > span { width: 100%; justify-content: space-between; } .gtoast > span > button { margin-left: auto; }
   .gtoast.incard { background: var(--felt) !important; box-shadow: inset 0 0 0 2px var(--felt-raised) !important; }
-  /* Page toasts stay clear of the song chip: right side on tablets and a phone on its side, above the menu bar on phones. */
-  @media (min-width: 601px) and (max-width: 1099px), (max-height: 500px) and (orientation: landscape) { body:not(.cardon) .gtoast { left: auto !important; right: 16px; transform: none !important; } }
-  @media (max-width: 600px) and (orientation: portrait) { body:not(.cardon) .gtoast { top: 142px !important; } }
   /* The menu bar keeps a clear edge over anything felt-coloured that scrolls under it. */
   body .solidpage .nav.glass { box-shadow: 0 0 0 6px var(--felt) !important; }
   @media (max-height: 500px) and (orientation: landscape) { body .solidpage .nav.glass { box-shadow: 0 0 0 6px var(--felt), 0 -8px 0 0 var(--felt) !important; } }
@@ -1274,7 +1263,6 @@
   .feat { box-shadow: none !important; }
   /* Gamepad rings on the page are drawn inside the button, clear of what is next to it. */
   body.pad:not(.cardon) .page .pf { outline-offset: -5px !important; }
-  body.pad .rpanel .pf { outline-offset: -3px !important; }
   /* Sideways phone: Follow and Contact side by side; the tabs and what they hold use the whole width under the person. */
   @media (max-height: 500px) and (orientation: landscape) {
     .acts { grid-template-columns: 1fr 1fr !important; }
@@ -1330,9 +1318,8 @@
   /* Report: the Hide row reads from the left; a pick keeps its line breaks; one picked look on every card. */
   #report .also { text-align: left; width: 100%; } #report .also > span { flex: 1; }
   .rpanel .why button { text-wrap: wrap !important; } .rpanel .why button:not(.on)::after { content: ""; flex: none; width: 22px; height: 22px; margin-left: auto; }
-  body .rpanel :is(.why button.on, .two2 .on, .fr.on, .three .on) , body.rother #report .why .oth { box-shadow: inset 0 0 0 2px var(--pay-light) !important; color: var(--chalk) !important; }
+  body .rpanel :is(.why button.on, .two2 .on, .fr.on, .three .on) , body.rother #report .why .oth { box-shadow: none !important; outline: none !important; color: var(--pay-light) !important; }
   body.busy .rpanel .rmid .why { opacity: 1 !important; } body.busy .rpanel .rmid .why button:not(.on) { opacity: .6; }
-  @media (max-width: 600px) and (orientation: portrait) { #report .lede.q { display: none; } #report .why { gap: 6px; } #report .why button { min-height: 48px; gap: 6px; padding-inline: 16px 14px; } }
   /* A scrolling card's fade ends fully hidden, so no ghost letters. */
   .rpanel .rmid.scrolls { mask-image: linear-gradient(#000 calc(100% - 30px), transparent calc(100% - 4px)) !important; }
   .rpanel .rmid.scrolls.scrolled { mask-image: linear-gradient(transparent, #000 18px, #000 calc(100% - 30px), transparent calc(100% - 4px)) !important; }
@@ -1346,13 +1333,13 @@
   /* Tick card: Done clear of the last row on phones. */
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #vinfop .rbot { margin-top: 12px; } }
   /* Followers: a short list makes a short card; Clear is our own 44px round button; Done shows once. */
-  body:is(.fq, .fnomatch, .lfail) #folp { height: auto !important; min-height: 0 !important; }
+  body.lfail #folp { height: auto !important; min-height: 0 !important; }
   .rpanel .clr { width: 44px !important; height: 44px !important; border-radius: 50% !important; corner-shape: round !important; background: var(--felt-raised) !important; color: #fff !important; place-items: center; }
   .rpanel .clr .icon { color: #fff !important; } #folp .fqx { padding-right: 6px !important; }
   body.fnomatch #folp .fqx .clr { display: grid; } body.lfail #folp .fqx { display: none !important; }
   body.unfollowed #folp .fg0 .pp-nora button { font-size: .98rem !important; }
   @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { #folp { height: min(960px, calc(100vh - 160px)); } }
-  @media (max-height: 500px) and (orientation: landscape) { #folp .fdone { display: none !important; } body.lnone #folp .folhead { grid-template-columns: 1fr; } #folp .fnone { gap: 10px !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { #folp .fdone { display: none !important; } body:is(.lnone, .lfail) #folp .folhead { grid-template-columns: 1fr; } #folp .fnone { gap: 10px !important; } }
   body.lnone #folp .lempty { padding: 16px 0; }
   body.lnone:is(.fol, .folg) .facts .nw0 { display: none !important; } body.lnone:is(.fol, .folg) .facts .nw1 { display: inline !important; }
   body.keys #folp .fdone { display: none !important; }
@@ -1368,7 +1355,6 @@
   body.keys .rpanel .rmid { mask-image: none !important; }
   /* Typing with a gamepad on a phone on its side: a compact keyboard, so the box and a result show above it. */
   @media (max-height: 500px) and (orientation: landscape) {
-    body.keys .padkeys .pk-hints { display: none; } body.keys .padkeys button { min-height: 26px !important; }
     body.keys:is(.fol, .folg, .songpick, .slang) .rpanel .rtop { display: none !important; }
     body.keys:is(.fol, .folg) #folp .folhead { grid-template-columns: 1fr; }
   }
@@ -1419,7 +1405,7 @@ body.busy.editp #editp .rmid :is(.fl, .fld, .chips2) { opacity: 1 !important; }
 @media (min-width: 700px) and (max-width: 1099px) and (min-height: 900px) { body :is(#editp, #addworkp, #picp, #addlinkp) { top: calc(50% + 32px) !important; max-height: calc(100vh - 100px) !important; } }
 #morecolp .pal.pr { box-shadow: inset 0 0 0 2px var(--pay-light); } #morecolp .pal.pr .ptk { display: inline-flex; color: var(--pay-light); }
 body.colive #morecolp .pal.pr { box-shadow: none; } body.colive #morecolp .pal.pr .ptk { display: none; }
-#leaveq .two button { font-size: 1.1rem !important; }
+
 #picp .pick2 { display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; } #picp .pick2 .icon { margin: 0 !important; vertical-align: 0 !important; }
 #picp .rbot > * { min-height: 64px !important; }
 /* Layout card */
@@ -1435,7 +1421,6 @@ body.colive #morecolp .pal.pr { box-shadow: none; } body.colive #morecolp .pal.p
 /* Page numbers */
 body.lfail #nump .lockline { display: flex !important; }
 #nump .nbars > * { align-self: start; } #nump .bars { align-content: start; }
-#nump .rng3 button.on, body:not(.r30):not(.r365) #nump .r7, body.r30 #nump .r30, body.r365 #nump .r365 { color: var(--chalk) !important; font-weight: 700; }
 #nump .nm em { text-wrap: balance; }
 @media (max-height: 500px) and (orientation: landscape) {
   body #nump .nums { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; align-self: start; align-items: stretch !important; }
@@ -1457,7 +1442,7 @@ body.lfail #nump .lockline { display: flex !important; }
 body.songhear .sr.hear .pv { box-shadow: inset 0 0 0 3px var(--pay-light); }
 #songp .rmid > .sfld { position: sticky; top: 0; z-index: 2; } #songp .shf { scroll-margin-bottom: 28px; padding-bottom: 16px; }
 @media (min-width: 700px) and (min-height: 700px) { #songp .rmid { min-height: 400px; } }
-@media (max-width: 400px) { #partph { font-size: 1.45rem; white-space: nowrap; } }
+
 #songp .sload i { background: none !important; border-radius: 0 !important; border-top: 1px solid rgb(255 255 255 / .1); opacity: 1 !important; height: 64px !important; }
 #songp .sload i::before { content: ""; width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--felt-raised); }
 #songp .sload i b { display: block; height: 14px; width: 45%; border-radius: 7px; background: var(--felt-raised); box-shadow: 0 22px 0 -2px var(--felt-raised); margin-top: -18px; }
@@ -1480,7 +1465,6 @@ body.busy.picp #picp .zoom { opacity: .5; pointer-events: none; } body.busy.picp
 /* Add work */
 #addworkp .three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 #addworkp .three button { min-width: 0; padding-inline: 8px !important; justify-content: center; }
-body:not(.awvid, .awlink) #addworkp .aw0, body.awvid #addworkp .aw1, body.awlink #addworkp .aw2 { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk) !important; }
 #addworkp .th > button { width: 32px !important; height: 32px !important; border-radius: 50% !important; corner-shape: round !important; background: var(--felt) !important; color: #fff; display: grid; place-items: center; }
 #addworkp .th > button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 #addworkp .awup .awre, #addworkp .awup .awx { display: none !important; } body.awfail #addworkp .awup .awx { display: grid !important; }
@@ -1524,9 +1508,9 @@ body.lload.feedme #feedp .gload i > *, body.lload.feedme #feedp .gload i::before
 @media (min-width: 1100px) and (min-height: 600px) { .picno { background: var(--felt) !important; } .picno button { background: var(--felt-raised) !important; } }
 @media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lede.ld0 { display: none !important; } }
 body.teen.pasked #feedp .tgt .pa0 { display: none !important; }
-@media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lockline { display: none !important; } #feedp .pab { grid-template-columns: 1fr 1fr; } body.chipx #feedp .tgl small { display: none !important; } }
+@media (max-height: 500px) and (orientation: landscape) { #feedp .pab { grid-template-columns: 1fr 1fr; } body.chipx #feedp .tgl small { display: none !important; } }
 #vinfop .vt1 { display: none; } body.mine.newmk #vinfop .vt1 { display: inline; } body.mine.newmk #vinfop .vt0 { display: none; }
-body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; } body.s2 #songp .sr.hear .pkw .icon { display: block !important; } body.s2 #songp .sr.on b { color: inherit !important; }
+body.s2 #songp .sr.hear .pkw .icon { display: block !important; } body.s2 #songp .sr.hear b { color: var(--pay-light); } body.s2 #songp .sr.on b { color: inherit !important; }
 /* Settings cards */
 .sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nw { white-space: nowrap; }
 #partp .pfl { text-align: center; }
@@ -1541,7 +1525,7 @@ body.sname:not(.nmtype) #namep .nmf .caret { display: none !important; }
   #devp .dev button { min-height: 40px !important; }
   .langs { max-height: none !important; overflow: visible !important; }
 }
-@media (max-width: 600px) and (orientation: portrait) { body.taken #namep .fine.nd0 { display: none; } #devp .rtop h2 { font-size: 1.3rem !important; } .langs { max-height: none !important; overflow: visible !important; } }
+@media (max-width: 600px) and (orientation: portrait) { body.taken #namep .fine.nd0 { display: none; } .langs { max-height: none !important; overflow: visible !important; } }
 @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.kept #setp .rbot .gtoast { min-height: 44px !important; padding: 6px 14px !important; } }
 .gone { background: var(--felt-raised) !important; }
 body.toomany #phonep .rbot .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; }
@@ -1549,18 +1533,18 @@ body.toomany #phonep .rbot .go { background: #0b4a72 !important; color: rgb(255 
 body.wrongpw #passp .pw1, body.shortpw #passp .pw2 { box-shadow: inset 0 0 0 3px #ffb4a8 !important; } body.shortpw #passp .pw1 { box-shadow: none !important; }
 body.keys.spass #passp .pw1f { display: none !important; }
 body.scode:not(.cfull, .cwrong, .cold, .busy, .cmany, .resent) #codep .b5 { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
-@media (min-width: 1000px) { body.keys .rpanel { width: 640px !important; max-width: calc(100vw - 24px) !important; } }
-@media (min-width: 601px) and (max-width: 1099px) and (max-height: 500px) { .d-tb { display: none !important; } .dev .d-ph:not(.d-tb), .t-dev .d-ph:not(.d-tb) { display: inline !important; } .dev span.d-tb, .dev b > span.d-tb, .dev small > span.d-tb { display: none !important; } }
+
+@media (min-width: 601px) and (max-width: 1099px) and (max-height: 500px) { .d-tb:not(.d-ph) { display: none !important; } #devp .dev .d-ph, .gtoast .t-dev .d-ph { display: inline !important; } .dev span.d-tb:not(.d-ph), .dev b > span.d-tb:not(.d-ph), .dev small > span.d-tb:not(.d-ph) { display: none !important; } }
 @media (min-width: 400px) { .langs { -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent); mask-image: linear-gradient(#000 calc(100% - 32px), transparent); } }
 .langs button + button { border-top: 0 !important; background-image: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)); background-size: 100% 1px; background-position: top; background-repeat: no-repeat; }
 body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !important; }
 @media (min-width: 1100px), (max-height: 500px) and (orientation: landscape) { #langp .langs button:nth-child(2) { background-image: none !important; } }
 .gtoast > span:not(:has(button)) { justify-content: flex-start !important; gap: 10px; }
-@media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop.sm { gap: 6px !important; } .rpanel .rtop.sm h2 { font-size: 1.2rem !important; } }
+
 /* Settings cards, part 2 */
 .d3 .i1, .t-dev2 .i1 { display: none; }
 @media (min-width: 601px) and (max-width: 1099px) and (min-height: 501px) { .d3 .i1, .t-dev2 .i1 { display: inline; } .d3 .i0, .t-dev2 .i0 { display: none; } }
-body.busy.sdev #devp .dev button, body.busy .rpanel .rtop .lnc { opacity: .45; pointer-events: none; }
+body.busy.sdev #devp .dev button { opacity: .6; pointer-events: none; }
 @media (max-height: 500px) and (orientation: landscape) { #devp .dev { padding-block: 6px !important; } }
 #devp .dload i { height: 64px !important; } #devp .dload i:last-child { border-bottom: 0 !important; }
 #devp .dload i b { width: 28px !important; height: 28px !important; border-radius: 8px !important; flex: none; }
@@ -1570,13 +1554,13 @@ body:is(.resent, .cmany) #codep .resend { opacity: .5; pointer-events: none; }
 body.cold #codep .resend { background: var(--pay) !important; color: #fff !important; }
 body:is(.keys, .typing).scode #codep .b5 { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
 body.keys.sphone #phonep .phf { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
-body.blank #phonep .rbot .go { opacity: .5; pointer-events: none; }
+
 #phonep .phf .cc .p4c { display: none; } body.p4 #phonep .phf .cc .p1c { display: none; } body.p4 #phonep .phf .cc .p4c { display: inline; }
-#ccp .ccl { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; } #ccp .rbot { display: none !important; }
+#ccp .ccl { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
 #ccp .ccl .icon { margin-left: 10px !important; visibility: hidden; display: block !important; width: 24px; } #ccp .ccl .on .icon { visibility: visible; } #ccp .ccl small { margin-left: auto !important; }
 #langp .lg-en .spin { margin-left: auto !important; }
 @media (min-width: 601px) and (max-width: 1099px) and (min-height: 900px) { #langp .langs { max-height: calc(56px * 9.5) !important; } }
-#delp .rbot > :is(.go, .alt2) { min-height: 60px !important; font-size: 1.1rem !important; }
+
 @media (max-height: 500px) and (orientation: landscape) {
   body.locked #passp .pwl { grid-column: 1 / -1; } body.pwnew #passp .rmid > .pw2f { grid-column: 1 / -1; }
   body.nosave #langp .langs { max-height: calc(56px * 2.5) !important; overflow-y: auto !important; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
@@ -1593,6 +1577,220 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
 @media (min-width: 601px) { .rpanel .rbot > :is(.go, .alt2) { min-height: 64px; } }
 .play .la-es { display: none !important; } body.les .play .la-es { display: inline !important; } body.les .play .la-en { display: none !important; }
   /* ==== end Fable visual rerun fixes ==== */
+
+  /* ==== Fable consistency rerun fixes (12-11): the approved game page is the pattern ==== */
+  /* Every card: the page behind dims as much as on the game page. */
+  .rdim { background: rgb(0 0 0 / .65) !important; }
+  /* Top row: the language button is the globe alone, the twin of Close (44px on phones, 52px from tablets up). */
+  .rpanel .rtop .lnc { width: 44px; height: 44px; min-height: 0 !important; padding: 0 !important; justify-content: center; border-radius: 50% !important; corner-shape: squircle; color: var(--chalk) !important; }
+  .rpanel .rtop .lnc span { display: none !important; } .rpanel .rtop .lnc .icon { width: 24px !important; height: 24px !important; color: inherit; }
+  @media (min-width: 601px) and (min-height: 501px) { .rpanel .rtop .lnc { width: 52px; height: 52px; } }
+  @media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop :is(.x, .big) { width: 44px !important; height: 44px !important; } }
+  @media (min-width: 1100px) and (min-height: 600px) { .rpanel .rtop h2 { font-size: 2rem !important; } }
+  /* The line under a card's title: near-white, the game page's size. Small print stays sage. */
+  .rpanel .lede:not(.q) { color: #e9f2ee; font-size: 1rem; }
+  @media (min-width: 601px) and (min-height: 501px) { .rpanel .lede:not(.q) { font-size: 1.1rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .lede:not(.q) { font-size: .95rem; } }
+  /* Bottom buttons: main and second one height and one word size (64px; 54px on a phone on its side; 68px on a computer). */
+  .rpanel .rbot :is(.go, .alt2), .rpanel .rbot :is(.two, .pab) > button { min-height: 64px !important; border-radius: 30px !important; font-size: 1.25rem !important; }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot :is(.go, .alt2), .rpanel .rbot :is(.two, .pab) > button { min-height: 54px !important; } }
+  @media (min-width: 1100px) and (min-height: 600px) { .rpanel .rbot :is(.go, .alt2), .rpanel .rbot :is(.two, .pab) > button { min-height: 68px !important; } .rpanel .rbot .go { font-size: 1.3rem !important; } .rpanel .rbot :is(.alt2, .two > button, .pab > button) { font-size: 1.35rem !important; } }
+  /* Gamepad ring: outside the button with a gap, on cards as on the page and the game page. */
+  body.pad .rpanel .pf { outline-offset: 2px !important; }
+  body.pad .rpanel .rmid { padding: 5px; margin: -5px; }
+  /* Toasts: the game page's toast. Under the top bar in the middle (full width on an upright phone), a pale-blue edge,
+     white words (a failure too), the button on raised felt, and a tick in a small green chip. */
+  body:not(.cardon) .gtoast { top: 86px !important; bottom: auto !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+  @media (max-height: 500px) and (orientation: landscape) { body:not(.cardon) .gtoast { top: 70px !important; } }
+  @media (max-width: 600px) and (orientation: portrait) { body:not(.cardon) .gtoast { top: 78px !important; left: 12px !important; right: 12px !important; width: auto !important; transform: none !important; font-size: .95rem !important; } }
+  .gtoast, .gtoast.incard { box-shadow: inset 0 0 0 2px rgb(167 212 228 / .45) !important; }
+  .gtoast button { background: var(--felt-raised) !important; } .gtoast .bad, .gtoast.bad, .gtoast .t-ffail { color: var(--chalk) !important; }
+  .gtoast > span > .icon:first-child { width: 24px !important; height: 24px !important; padding: 3px; border-radius: 50%; corner-shape: round; background: #1f6b4f; color: #fff !important; margin-right: 2px; }
+  .gtoast:has(> span > .icon:first-child) { padding-left: 14px; padding-right: 20px; }
+  /* Report: the game page's card. Who is reported on top, the question, reasons 56px on a phone; the switch says what hiding does. */
+  #report .also > span { display: grid; gap: 4px; } #report .also small { font: 400 .875rem/1.25 var(--font-text); color: var(--sage); }
+  #report .rbot .also { min-height: 52px; }
+  @media (max-width: 600px) and (orientation: portrait) { #report .why { gap: 8px; } #report .why button { min-height: 56px; font-size: 1.02rem; } #report .what span { -webkit-line-clamp: 1; } body.sendfail #report .also small { display: none; } }
+  /* Sideways: one clipped line says who; reasons three across; the switch and Send report side by side. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    #report .what { display: flex !important; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; white-space: nowrap; overflow: hidden; flex: none; }
+    #report .what .avatar { width: 28px !important; height: 28px !important; flex: none; } #report .what > span:not(.avatar) { overflow: hidden; text-overflow: ellipsis; min-width: 0; color: var(--sage); }
+    #report .why { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } #report .why button { min-height: 44px !important; font-size: .9rem !important; padding: 0 12px !important; }
+    #report .also small { display: none !important; }
+    #report .rbot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: center; } #report .rbot > :not(.also, .go) { grid-column: 1 / -1; } #report .rbot > .sbad { order: -1; } #report .rbot > .padbar { order: 5; }
+  }
+  /* Followers: Done is the main button (a card's only bottom button is blue, as on the game page); loading rows sit on the
+     list's 68px pitch and carry straight on from the last row; more that didn't load reads like the game page's lists. */
+  #folp .rmid { flex: 1 1 auto; }
+  body.lload #folp .fload, body.lmore #folp .fmore2 { gap: 0 !important; margin-top: 0 !important; border-top: 0 !important; }
+  body.lmore #folp .rmid:has(.fmore2) { row-gap: 0; } body.lmore #folp .pl.fg0, body.lmore #folp .pl.fg1 { margin-bottom: 0; }
+  body.lmore #folp .fmore2 i:first-child { border-top: 1px solid rgb(255 255 255 / .08); }
+  body.lmorefail #folp .fmf { display: grid !important; gap: 10px; } #folp .fmf .sbad { margin: 0; } #folp .fmfb { min-height: 56px; width: 100%; }
+  #folp .emsg h3 { color: var(--chalk); }
+  /* A team member's page: the team chip, and a banner of their own. */
+  body.player.pteam .marks .inteam { display: inline-flex !important; } body.player.pteam .marks { display: flex !important; }
+  body.player.pteam .cover .cv-pl { display: none !important; } body.player.pteam .cover .cv-st { display: block !important; }
+  /* Top bar: the game page's height (buttons 12px from the top) and the language button signed out; the gamepad badge's size. */
+  .top { padding-top: 12px !important; padding-bottom: 12px !important; }
+  .padq b { right: -2px !important; top: -2px !important; min-width: 18px !important; height: 18px !important; font-size: .72rem !important; line-height: 18px !important; border-radius: 9px !important; }
+  .top .tlang { display: none; min-height: 52px; padding: 0 18px 0 14px; border-radius: 26px; align-items: center; gap: 8px; font: 600 1.05rem/1 var(--font-text); flex: none; }
+  .top .tlang .icon { width: 24px; height: 24px; }
+  body:is(.signedout, .pgone, .pfail, .hidden) .top .tlang { display: inline-flex; }
+  @media (max-width: 1099px) { .top .tlang { width: 52px; padding: 0; justify-content: center; } .top .tlang span { display: none; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.signedout .top .shareb { display: none !important; } }
+  /* Upright tablet: a button on its own sits in the middle. */
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .who > .acts { grid-template-columns: repeat(auto-fit, 200px) !important; } }
+  /* Whole-page messages: the game page's picture, title, line and button. */
+  .pm .bigi { width: 96px; height: 96px; border-radius: 50%; corner-shape: squircle; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); }
+  .pm .bigi .icon { width: 46px; height: 46px; filter: none; }
+  .pm > b { font-size: 1.8rem !important; } .pm > span:not(.bigi) { font-size: 1.15rem !important; }
+  @media (min-width: 1100px) and (min-height: 600px) { .pm > b { font-size: 2.2rem !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { .pm .bigi { width: 64px; height: 64px; } .pm > b { font-size: 1.6rem !important; } }
+  .pm .solid, .pm .alt2 { min-height: 64px !important; border-radius: 30px !important; font-size: 1.2rem !important; justify-content: center; }
+  /* A clip that won't play: the game page's look. The clip stays, dimmed; two lines; the main blue Try again. */
+  body.clipfail .feat { background: transparent !important; } body.clipfail .feat > .clip { visibility: visible !important; }
+  .feat .hfail { background: rgb(0 0 0 / .55) !important; } .feat .hfail b { font-size: 1.2rem !important; } .feat .hfail .hf2 { font: 400 1rem/1.4 var(--font-text); color: var(--chalk); }
+  .feat .hfail .solid { background: var(--pay) !important; box-shadow: none !important; min-height: 56px !important; border-radius: 30px !important; font-size: 1.1rem !important; }
+  /* The clip's sound button: the game page's felt button. */
+  .feat .snd { width: 52px !important; height: 52px !important; background: var(--felt-raised) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+  @media (max-height: 500px) and (orientation: landscape) { body.hidden .pm.hid0 { grid-template-columns: 220px 220px; justify-content: center; } body.hidden .pm.hid0 > :not(button) { grid-column: 1 / -1; } }
+/* song card (12-11 rerun): loading rows sit like song rows; failure lines above the buttons; part lines left */
+#songp .sload { gap: 0 !important; } #songp .sload i { height: 66px !important; padding: 0 !important; border-top: 0 !important; } #songp .sload i + i { border-top: 1px solid rgb(255 255 255 / .1) !important; }
+@media (max-height: 500px) and (orientation: landscape) { #songp .sload i { height: 54px !important; } #songp .sload i::before { width: 40px !important; height: 40px !important; } }
+#songp .rbot .sbad { grid-column: 1 / -1; margin: 0 0 4px; padding: 0 !important; flex-basis: 100%; }
+#partp .pfl, #partp .fine { text-align: left !important; }
+body.pad.songpart #partp .win.pf { box-shadow: none !important; }
+/* edit page (12-11 rerun): match the game page's Make it yours and the sign-in sheet */
+#editp .ebanner { flex: none; height: 96px; }
+body.nobanner #editp .two2:not(.cbtns) .bvo { color: inherit !important; } body.nobanner #editp .two2:not(.cbtns) .bvo .icon:last-child { display: none !important; }
+.rpanel h3, .rpanel .fl { color: #fff; font: 600 1.05rem/1.2 var(--font-text); } .rpanel .fl { gap: 10px; }
+.rpanel .fld { min-height: 60px; border-radius: 18px; background: rgb(255 255 255 / .94); }
+.pal { min-width: 0; overflow: hidden; } .pal i { min-width: 0; } .pal .pn { line-height: 18px; min-height: 18px; }
+.pal .ptk, #morecolp .pal .ptk, body.colive #morecolp .pal.po .ptk, #morecolp .pal.pr .ptk { display: none !important; }
+.pal.on, #morecolp .pal.pr, body.colive #morecolp .pal.po { outline: none !important; box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
+body.colive #morecolp .pal.pr { box-shadow: none !important; }
+#morecolp .mcl { margin: 0 0 4px; }
+#editp .cswb .ctk { display: none; } body.cswap #editp .cswb { color: var(--pay-light); } body.cswap #editp .cswb .ctk { display: inline-block; color: var(--pay-light); }
+/* a main button you can't use yet: the game page's dark blue, never a fade */
+body.lblank #addlinkp .rbot .go, body.blank #phonep .rbot .go, body:is(.songwait, .songnone) #songp .sgo, body.partwait #partp .pdn,
+body.addskill:not(.keys) #skillp .rbot .go, body.addwork:not(.awlink, .awvid, .awfail, .awnoname, .keys, .busy) #addworkp .rbot .go,
+body.spass:not(.wrongpw, .shortpw, .locked, .passdone, .busy, .forgot, .keys, .nosave) #passp .rbot .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; opacity: 1 !important; pointer-events: none; }
+/* Leave without saving: the game page's card (Close in the top row, Leave above Keep editing; side by side only sideways) */
+#leaveq .two { grid-template-columns: 1fr !important; }
+@media (max-height: 500px) and (orientation: landscape) { #leaveq .two { grid-template-columns: 1fr 1fr !important; } }
+#leaveq .lede { color: #e9f2ee; }
+/* error ring on the box the line is about; reach line under the website box */
+body.noreach #editp :is(.mail, .site) { box-shadow: inset 0 0 0 3px #ffb4a8 !important; }
+/* Layout card: Change like the song's Change; Save my page */
+.pinrow button { background: rgb(255 255 255 / .08) !important; min-height: 44px !important; height: 44px; border-radius: 22px !important; }
+.pinrow .th .clip.pn2 { display: none !important; } body.p2 .pinrow .th .clip.pn2 { display: block !important; } body.p2 .pinrow .th .clip.pn1 { display: none !important; }
+body.cswap #editp .cswb > .icon:first-child { display: none; }
+/* picture card and Add work (12-11 rerun) */
+#picp .uv1 { display: none; } body.bvid #picp .uv1 { display: inline; } body.bvid #picp .uv0 { display: none; }
+body.bvid #picp .alt2 .pc2 { display: inline-flex !important; align-items: center; gap: 10px; } body.bvid #picp .alt2 .pc2 .icon { width: 24px; height: 24px; }
+body.busy.picp #picp .rbot .go { opacity: 1 !important; } body.busy.picp #picp :is(.zoom, .pick2) { opacity: .6 !important; }
+body.picfail #picp .e-pfail { margin-bottom: 0 !important; } #picp .rmid { gap: 12px; }
+#addworkp .three button { min-width: 0; } #addworkp .three button .icon { flex: none; width: 22px; height: 22px; } #addworkp .three button .icon:last-child { width: 14px; height: 14px; }
+#addworkp .addl, #addworkp .awv .addl { background: var(--felt-raised); box-shadow: none; min-height: 64px; border-radius: 30px; font: 600 1.2rem/1 var(--font-text); }
+.awth .th button { width: 44px; height: 44px; top: 4px; right: 4px; background: rgb(255 255 255 / .16); backdrop-filter: blur(6px); }
+.awth .th button .icon { width: 20px; height: 20px; }
+#addworkp .fld { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; } #addworkp .fl { min-width: 0; gap: 10px !important; } #addworkp .rmid { gap: 24px; }
+#addworkp .rbot .e-awfail { margin: 0 0 4px; }
+.rpanel .rbot .alt2 { font-size: inherit; }
+/* Page numbers (12-11 rerun): loading shapes sit where the numbers do; empty block like the others; numbers on one line */
+body.lload.nump #nump .nskel { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-column: 1 / -1; } body.lload.nump.team #nump .nskel { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } body.lload.team #nump .nskel i:nth-child(4) { display: none; }
+.nskel i { height: 100px; }
+@media (max-width: 600px) { body.lload.nump #nump .nskel { grid-template-columns: 1fr 1fr !important; } }
+body.lnone #nump .lempty.emsg { display: grid !important; grid-column: 1 / -1; margin: auto 0; padding: 12px 0; }
+#nump .nm { align-content: start; } #nump .nm small { line-height: 24px; white-space: nowrap; } #nump .nm b { line-height: 1.1; }
+.rpanel .emsg h3, #nump .emsg h3 { font: 400 1.7rem/1.1 var(--font-display) !important; color: #fff !important; margin: 0 !important; }
+@media (max-height: 500px) and (orientation: landscape) { .rpanel .emsg .ebig { width: 56px; height: 56px; } .rpanel .emsg .ebig .icon { width: 28px; height: 28px; } .rpanel .emsg h3 { font-size: 1.4rem; } .rpanel .emsg { gap: 6px; } }
+/* library, What you own, Your feed (12-11 rerun) */
+body.lload :is(#glibp, #ownedp) .gload i { height: 74px !important; border: 0 !important; border-radius: 20px !important; background: var(--felt-raised) !important; padding: 0 10px !important; gap: 14px; }
+body.lload :is(#glibp, #ownedp) .gload i b { width: 104px; height: 58px; border-radius: 12px; background: rgb(255 255 255 / .08); }
+body.lload :is(#glibp, #ownedp) .gload i::before { width: 34%; height: 14px; border-radius: 7px; background: rgb(255 255 255 / .08); box-shadow: 0 22px 0 -2px rgb(255 255 255 / .08); margin-top: -22px; }
+body.lload :is(#glibp, #ownedp) .gload i::after { width: 84px; height: 48px; border-radius: 24px; background: rgb(255 255 255 / .08); }
+@media (max-width: 600px) and (orientation: portrait) { body.lload :is(#glibp, #ownedp) .gload i b { width: 72px; height: 48px; } body.lload :is(#glibp, #ownedp) .gload i::after { width: 52px; } }
+#glibp .gll .gl, #ownedp .gl { min-height: 64px; min-width: 0; box-sizing: border-box; max-width: 100%; } #ownedp .gll { min-width: 0; }
+.gl .wsh, .gl .pbtn, .gl .solid { border-radius: 24px !important; }
+#feedp .emsg { gap: 12px !important; } body.lnone #feedp .emsg { display: grid !important; } #feedp .emsg h3 { margin: 0 !important; }
+body.nosave #feedp .ffr { background: var(--pay) !important; color: #fff !important; box-shadow: none !important; }
+#feedp .pab { grid-template-columns: 1fr 1fr !important; }
+@media (max-height: 500px) and (orientation: landscape) { body.fresh #feedp .rbot .fd1 { grid-template-columns: 1fr 1fr !important; } }
+.rpanel .fld .ccd, #phonep .phf .cc { align-self: stretch; min-height: 0 !important; margin: 0 4px 0 -18px !important; padding: 0 12px 0 18px !important; border-radius: 0 !important; background: none !important; border-right: 1px solid #c9d3cf; color: var(--felt-deep) !important; font: 600 1.1rem/1 var(--font-text) !important; display: inline-flex; align-items: center; gap: 4px; min-width: 64px; box-sizing: border-box; }
+.rpanel .fld .ccd .icon, #phonep .phf .cc .icon { width: 16px; height: 16px; color: #4d5f5a; }
+/* code card (12-11 rerun): the approved sign-in code sheet */
+#codep .boxes { display: grid; grid-template-columns: repeat(6, 64px) !important; gap: 10px !important; justify-content: start !important; }
+#codep .boxes span { width: 64px !important; height: 64px !important; aspect-ratio: auto !important; max-height: none !important; font: 600 1.3rem/1 var(--font-text) !important; border-radius: 14px; }
+@media (max-width: 600px), (max-height: 500px) and (orientation: landscape) { #codep .boxes { grid-template-columns: repeat(6, 46px) !important; } #codep .boxes span { width: 46px !important; height: 46px !important; } }
+body.keys.scode #codep .boxes span { height: 46px !important; }
+body:is(.cwrong, .cold) #codep .boxes span { box-shadow: 0 0 0 3px #ff8a78 !important; }
+body.scode:not(.cfull, .cwrong, .cold, .busy, .cmany, .resent) #codep .b5, body:is(.keys, .typing).scode #codep .b5 { box-shadow: 0 0 0 3px var(--pay-light) !important; }
+body.resent #codep .boxes span:first-child { box-shadow: 0 0 0 3px var(--pay-light) !important; }
+body.cmany #codep .boxes { opacity: 1 !important; } body.cmany #codep .boxes :is(.b5, .b6) i { visibility: visible !important; }
+body.resent #codep .e-resent { display: block !important; color: #a8eab3; }
+#codep .rs1, #codep .rs2, #codep .cold1 { display: none !important; } body.resent #codep .rs2 { display: inline !important; } body.resent #codep .rs0 { display: none !important; }
+body.cold #codep .cold1 { display: flex !important; align-items: center; justify-content: center; } body.cold #codep .cgo, body.cold #codep .resend { display: none !important; }
+body:is(.cold, .cmany) #codep .cgo { display: none; } body.cmany #codep .cgo { display: flex !important; }
+body.cold #codep .ctwo { grid-template-columns: 1fr !important; }
+body.pwflow #codep .cchg { display: none !important; } body.pwflow #codep .ctwo { grid-template-columns: 1fr !important; }
+#codep .ctwo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+body.cmany #codep .cgo { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; opacity: 1 !important; pointer-events: none; }
+body:is(.cmany, .resent) #codep .resend { background: #0a3d36 !important; color: rgb(255 255 255 / .82) !important; opacity: 1 !important; pointer-events: none; }
+#codep .ct1 { display: none; } @media (max-width: 600px) and (orientation: portrait) { #codep .ct0 { display: none; } #codep .ct1 { display: inline; } }
+body.cmany #codep .rs0 { display: inline !important; }
+@media (max-height: 500px) and (orientation: landscape) { #codep .rbot { grid-template-columns: 1fr 1fr 1fr !important; } #codep .rbot > .sbad { grid-column: 1 / -1; } #codep .ctwo { display: contents !important; } body:is(.cold, .pwflow) #codep .rbot { grid-template-columns: 1fr 1fr !important; } #codep .rmid { flex: none !important; overflow: visible !important; } }
+/* settings (12-11 rerun) */
+#passp .pt1 { display: none; } body.pwnew #passp .pt1 { display: inline; } body.pwnew #passp .pt0 { display: none; }
+#passp .pwl { color: #ffb4a8 !important; font-weight: 600; }
+#setp .sbtm .sout { min-height: 64px !important; height: 64px; border-radius: 30px !important; font-size: inherit; }
+@media (max-height: 500px) and (orientation: landscape) { #setp .sbtm .sout { min-height: 54px !important; height: 54px; } }
+@media (min-width: 1100px) and (min-height: 501px) { #setp .sbtm .sout { min-height: 68px !important; height: 68px; } }
+body.deleting #setp .rbot .sbtm { gap: 10px; } body.deleting #setp .rbot { gap: 10px; }
+body.lfail.settings #setp .rbot p.snf { display: block !important; margin: 0 0 4px; }
+body.taken #namep .sugg button { background: rgb(255 255 255 / .94) !important; color: var(--felt-deep) !important; min-height: 48px; border-radius: 24px; padding: 0 18px; font: 600 1rem/1 var(--font-text); box-shadow: none !important; }
+body.typing.sname #namep .adr { box-shadow: inset 0 0 0 3px var(--pay-light); }
+#namep .adr, #namep .nmf { width: 100%; box-sizing: border-box; }
+#devp .dev.d3 b > .i1, .gtoast .t-dev2 .i1 { display: none !important; } #devp .dev.d3 b > .i0, .gtoast .t-dev2 .i0 { display: inline !important; }
+@media (min-width: 601px) and (max-width: 1099px) and (min-height: 501px) { #devp .dev.d3 b > .i1, .gtoast .t-dev2 .i1 { display: inline !important; } #devp .dev.d3 b > .i0, .gtoast .t-dev2 .i0 { display: none !important; } }
+body.lload.sdev #devp .dload { gap: 0 !important; } body.lload.sdev #devp .dload i { height: 66px !important; } body.lload.sdev #devp .dall { display: flex !important; background: #0a3d36 !important; color: rgb(255 255 255 / .82) !important; pointer-events: none; }
+@media (max-height: 500px) and (orientation: landscape) { body:is(.typing, .keys).sname #namep .rmid { grid-template-columns: minmax(0, 1fr) !important; } body:is(.typing, .keys).sname #namep .rmid > .fl { width: 100%; } }
+/* work viewer (12-11 rerun): the game page's viewer colours, Close where the top bar's button was, failed and loading over the frame */
+body.wview .wviewer { background: var(--felt-deep) !important; }
+.wviewer .glass, .wviewer .wvb { background: var(--felt-raised) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+.wviewer .wvx { top: 12px !important; right: 12px !important; }
+body.wload .wviewer > .clip { background: none !important; } body.wload .wviewer > .clip > * { visibility: visible !important; }
+body.wview .wviewer .wvload, body.wview .wviewer .wvfail { position: relative !important; inset: auto !important; transform: none !important; grid-row: 1; grid-column: 1 / -1; align-self: stretch; justify-self: stretch; border-radius: 14px; z-index: 2; }
+body.wload .wviewer .wvload { display: grid !important; place-items: center; background: rgb(0 0 0 / .65); } body.wload .wviewer .wvload .spin { width: 64px; height: 64px; border-width: 5px; }
+body.wfail .wviewer::before { background: #000 !important; }
+body.wfail .wviewer .wvfail { display: grid !important; place-content: center; justify-items: center; gap: 14px; background: rgb(0 0 0 / .88); padding: 16px; }
+.wviewer .wvfail b { font: 600 1.2rem/1.2 var(--font-text) !important; color: #fff; }
+.wviewer .wvfail .solid { min-height: 56px !important; height: 56px; padding: 0 24px !important; border-radius: 24px !important; display: flex; align-items: center; gap: 10px; background: var(--pay) !important; color: #fff; font: 600 1.1rem/1 var(--font-text) !important; }
+@media (max-height: 500px) and (orientation: landscape) { body.wview .wviewer .wvload, body.wview .wviewer .wvfail { grid-column: 2; } }
+/* tabs (12-11 rerun): empty tab like the game page's empty reviews; a failed tab in a felt card */
+.tabnone > span b { display: block; color: #fff; font: 600 1.2rem/1.2 var(--font-text); } .tabnone > span small { display: block; margin-top: 6px; color: var(--sage); font: 400 1rem/1.4 var(--font-text); }
+body.tfail .tfailb { justify-items: stretch !important; text-align: left !important; background: var(--felt-raised); border-radius: 20px; padding: 20px !important; gap: 8px !important; margin: 12px 0; }
+.tfailb b { font: 600 1.2rem/1.2 var(--font-text) !important; color: #fff; } .tfailb span { color: var(--sage); }
+.tfailb .solid { min-height: 56px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; background: var(--pay); color: #fff; font: 600 1.1rem/1 var(--font-text); }
+@media (max-height: 500px) and (orientation: landscape) { .who > .acts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } .who > .acts > * { min-width: 0; } }
+/* More ways (12-11 rerun): the game page's tiles */
+#waysp .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px 10px !important; }
+#waysp .app { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 .95rem/1.15 var(--font-text) !important; text-align: center; }
+#waysp .app > span:first-child { width: 64px !important; height: 64px !important; border-radius: 20px !important; corner-shape: squircle; display: grid; place-items: center; font: 600 1.5rem/1 var(--font-text) !important; color: #fff; }
+#waysp .app .dk { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .3) !important; }
+@media (max-width: 600px) and (orientation: portrait) { #waysp .app { font-size: .8rem !important; } #waysp .app > span:first-child { width: 54px !important; height: 54px !important; font-size: 1.25rem !important; } }
+@media (max-height: 500px) and (orientation: landscape) { #waysp .apps { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; } #waysp .app > span:first-child { width: 48px !important; height: 48px !important; } #waysp .app { font-size: .8rem !important; } }
+/* own colours: one main look (white words) and one second look (tan fill) on page and card; team's first private row has no line */
+body.custom .solid, body.custom .acts .follow:not(.on) { color: #fff !important; } body.custom .solid .icon { color: #fff; }
+body.custom .rpanel .alt2 { background: #ebd3a2 !important; color: #34454c !important; } body.custom .rpanel .alt2 .icon { color: #34454c !important; filter: none !important; }
+body.team .rows .rw.rtm { border-top: 0 !important; }
+.who h1 { min-height: 1.25em; }
+/* page loading shapes sit where the page lands (12-11 rerun) */
+body.pload .skel { margin-top: -8px; }
+@media (max-width: 600px) and (orientation: portrait) { body.pload .skel { row-gap: 8px; } .skel .k2 { margin-top: -44px !important; } }
+@media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { .skel .k2 { margin-top: -84px !important; } .skel .k3 { margin-top: -2px; } }
+@media (max-height: 500px) and (orientation: landscape) { .skel .k3 { margin-top: -4px; } }
+@media (min-width: 1100px) { .skel .k2 { margin-top: -88px !important; } .skel :is(.k2, .k3, .k4) { margin-left: 28px; } .skel .k5 { margin-top: 14px; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1602,6 +1800,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <span class="ttl"></span>
     <button class="round glass" aria-label="Search" onclick="location.href='feed-a-reels.html#search'"><i data-icon="search"></i></button>
     <button class="round glass shareb" aria-label="Share this page" onclick="go('qr')"><i data-icon="share"></i></button>
+    <button class="glass tlang" aria-label="Language: English" onclick="location.href='sheets.html#lang'"><i data-icon="globe"></i><span>English</span></button>
     <button class="glass signbtn" onclick="location.href='sheets.html#signin'">Sign in</button>
     <button class="round glass gear" aria-label="Settings" onclick="go('settings')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button class="round glass padq" aria-label="Gamepad buttons" onclick="go('padhelp')"><i data-icon="pad"></i><b>?</b></button>
@@ -1610,9 +1809,9 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <button class="song glass" onclick="go(document.body.classList.contains('songon') ? '' : 'songload')"><span class="art"></span><span class="stx"><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small class="sk0"><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="from">Spotify</span></small><small class="sk1">This song won't play</small></span><span class="eq3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp sp0" aria-label="Play the song"><i data-icon="play"></i></span><span class="sp spw" aria-label="Starting the song"><span class="spin"></span></span><span class="sp sp1" aria-label="Stop the song"><i data-icon="pause"></i></span><span class="sp sp2" aria-label="Try again" onclick="event.stopPropagation(); go('')"><i data-icon="restart"></i></span></button>
   </div>
   <div class="pmsg"><span class="skel"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span>
-    <div class="pm pfail0"><b>This page didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid pf" onclick="go('pload')"><i data-icon="restart"></i>Try again</button></div>
-    <div class="pm pgone0"><b>This page isn't here</b><span>It moved, or it was taken down.</span><button class="solid pf" onclick="location.href='feed-a-reels.html'">Back to the feed</button></div>
-    <div class="pm hid0"><b>You hid <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></b><span>You won't see anything from them.</span><button class="solid pf" onclick="go('')">Show again</button><button class="alt2" onclick="location.href='feed-a-reels.html'">Back to the feed</button></div>
+    <div class="pm pfail0"><span class="bigi"><i data-icon="nowifi"></i></span><b>This page didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid pf" onclick="go('pload')"><i data-icon="restart"></i>Try again</button></div>
+    <div class="pm pgone0"><span class="bigi"><i data-icon="search"></i></span><b>This page isn't here</b><span>It moved, or it was taken down.</span><button class="solid pf" onclick="location.href='feed-a-reels.html'">Back to the feed</button></div>
+    <div class="pm hid0"><span class="bigi"><i data-icon="flag"></i></span><b>You hid <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></b><span>You won't see anything from them.</span><button class="solid pf" onclick="go('')">Show again</button><button class="alt2" onclick="location.href='feed-a-reels.html'">Back to the feed</button></div>
   </div>
   <div class="page">
     <section class="who">
@@ -1631,14 +1830,14 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
         <button class="owork" onclick="go(document.body.classList.contains('mine') ? 'editp.eow' : 'work')"><span class="dot"></span><span data-es="Disponible para trabajar">Open to work</span></button>
         <button class="inteam" onclick="location.hash = document.body.classList.contains('mine') ? 'team.mine' : 'team'"><span class="face"></span>Part of Fern &amp; Frog</button>
       </div>
-      <div class="picno"><b>We didn't use your new picture</b><span>It showed something we don't allow. Your old picture stays.</span><button class="alt2 pf" onclick="go('editp.picp')"><i data-icon="image"></i>Pick another</button>
+      <div class="picno"><b>We couldn't use your new picture</b><span>It showed something we don't allow. Your old picture stays.</span><button class="alt2 pf" onclick="go('editp.picp')"><i data-icon="image"></i>Pick another picture</button>
       </div>
     </section>
     <section class="feat" aria-label="Their game, playing">
       <div class="clip" data-scene="mossWide"></div>
       <button class="snd glass" aria-label="Sound" onclick="go(document.body.classList.contains('soundon') ? '' : 'soundon')"><span class="sd0"><i data-icon="muted"></i></span><span class="sd1"><i data-icon="sound"></i></span></button>
       <div class="fbar glass"><span><b>Moss Runner</b></span><button class="play solid" onclick="play()"><i data-icon="play"></i><span class="la-en">Play</span><span class="la-es">Jugar</span></button></div>
-      <div class="hfail"><b>This video won't play</b><button class="solid" onclick="go('')"><i data-icon="restart"></i>Try again</button></div>
+      <div class="hfail"><b>This video won't play</b><span class="hf2">Check your Wi&#8209;Fi or data, then try again.</span><button class="solid" onclick="go('')"><i data-icon="restart"></i>Try again</button></div>
     </section>
     <nav class="chips" aria-label="Their links">
       <a href="#"><span class="mark" style="background:#5865f2">D</span>Discord</a>
@@ -1652,7 +1851,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
     <section class="yours" aria-label="Only you see this">
-      <p class="lockline"><i data-icon="lock"></i><span class="lk-me" data-es="Solo tú ves esta parte.">Only you see this part.</span><span class="lk-tm">Only your team sees this part.</span></p>
+      <p class="lockline"><i data-icon="lock"></i><span class="lk-me" data-es="Solo tú ves esto.">Only you see this.</span><span class="lk-tm">Only your team sees this.</span></p>
       <h2 class="kp" data-es="Sigue jugando">Keep playing</h2>
       <div class="kprow">
         <button class="kc" onclick="play()"><div class="clip" data-scene="mossWide"></div><span class="in glass"><span><b>Moss Runner</b><small>Played 2 hours</small></span><span class="cont"><i data-icon="play"></i></span></span></button>
@@ -1661,7 +1860,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <p class="kpnone">Games you play show up here.</p>
       <div class="rows">
         <button class="rw rp1" onclick="go('glib')"><b data-es="Tus juegos">Game library</b><span class="val"><span class="nw0">12 games</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
-        <button class="rw rp1" onclick="go('owned')"><b data-es="Lo que tienes">What you own</b><span class="val"><span class="nw0">2</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
+        <button class="rw rp1" onclick="go('owned')"><b data-es="Lo que tienes">What you own</b><span class="val"><span class="nw0">2 extras</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
         <button class="rw rp1" onclick="go('feedme')"><b data-es="Tu feed">Your feed</b><i data-icon="next"></i></button>
         <button class="rw rtm" onclick="location.href='studio.html#team'"><b>Your people</b><span class="val">3 people</span><i data-icon="next"></i></button>
         <button class="rw rnum" onclick="go('nump')"><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0">1,240 visits<span class="l7">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button>
@@ -1670,7 +1869,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
 
     <div class="seg" role="tablist"><button class="s0" onclick="tab('')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
-    <p class="tabnone"><span class="e-gm">No games yet.</span><span class="e-rp">No reposts yet.</span><span class="e-rv">No reviews yet.</span><span class="e-sv">Nothing saved yet.</span><span class="e-lv">Nothing liked yet.</span><span class="e-wk">No work yet.</span>
+    <p class="tabnone"><span class="e-gm"><b>No games yet</b><small>New games show up here.</small></span><span class="e-rp"><b>No reposts yet</b><small>Reposts show up here.</small></span><span class="e-rv"><b>No reviews yet</b><small>Reviews show up here.</small></span><span class="e-sv"><b>Nothing saved yet</b><small>Games you save show up here.</small></span><span class="e-lv"><b>Nothing liked yet</b><small>Clips you like show up here.</small></span><span class="e-wk"><b>No work yet</b><small>Work shows up here.</small></span>
       <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add your work</button><button class="alt2 e-find" onclick="location.href='feed-a-reels.html'"><i data-icon="search"></i>Find games</button></p>
     <div class="tskel"><i></i><i></i><i></i><i></i></div>
     <div class="tfailb"><b>That didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid" onclick="tab(curtab() + '.tload')"><i data-icon="restart"></i>Try again</button></div>
@@ -1720,7 +1919,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
   <nav class="nav glass" aria-label="Main">
     <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button><button aria-label="Studio" onclick="navto('studio.html#games')"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new" onclick="navto('inbox.html')"><i data-icon="bell"></i><span class="dot"></span></button><button class="me" aria-label="You" onclick="navto('me')"><i data-icon="you"></i></button>
   </nav>
-  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before others see it.</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Took off Racing</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
+  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved. Players see it now</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before players see it</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Racing taken off</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
   <div class="wviewer" role="dialog" aria-label="Their work">
     <div class="clip wv0 wp1" data-scene="mossWide"></div><div class="clip wv0 wp2" data-scene="tavern"></div><div class="clip wv0 wp4" data-scene="moss"></div><div class="clip wv1" data-scene="neon"></div>
     <button class="round glass wvx" aria-label="Close" onclick="tab('tworks')"><i data-icon="close"></i></button>
@@ -1752,7 +1951,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <button class="lay l3" onclick="lay('lgrid')"><span class="tk"><i data-icon="check"></i></span><span class="pv"><i class="c"></i><span class="g"><i></i><i></i><i></i><i></i><i></i><i></i></span><i></i></span><span class="lbl">Your games<i data-icon="check"></i></span></button>
     </div>
     <div class="gl pinrow"><span class="th"><span class="clip pn1" data-scene="mossWide"></span><span class="clip pn2" data-scene="neon"></span></span><span><b><span class="pn1">Moss Runner</span><span class="pn2">Neon Drift</span></b><small>Playing on top</small></span><button onclick="go('look.pinp' + (document.body.classList.contains('p2') ? '.p2' : ''))">Change</button></div></div>
-  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0">Save my page</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
 <section id="pinp" class="rpanel" role="dialog" aria-labelledby="pinph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('look')"><i data-icon="back"></i></button><h2 id="pinph">Which game plays?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -1763,7 +1962,6 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
   <header class="rtop"><h2 id="setph">Settings</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <div class="gone" role="status"><b>Your account goes away on 19&nbsp;December</b><span>Until then nothing is lost.</span></div>
-    <p class="sbad snf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p>
     <div class="rows">
       <button class="rw pf" onclick="go('sname')"><b>Name and address</b><span class="val">Pixel Fern</span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('sphone.sppw')"><b>Phone number</b><span class="val">•••• 0142</span><i data-icon="next"></i></button>
@@ -1772,10 +1970,10 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <button class="rw" onclick="go('slang')"><b>Language</b><span class="val"><span class="la-en">English</span><span class="la-es">Español</span></span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('scook')"><b>Cookies</b><span class="val">On</span><i data-icon="next"></i></button>
     </div></div>
-  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go keep" onclick="go('settings.kept')"><span class="g0">Keep my account</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go snf" onclick="go('settings')"><i data-icon="restart"></i>Try again</button><div class="two sbtm"><button class="alt2 sout" onclick="location.href='feed-a-reels.html'">Sign out</button><button class="linkish del" onclick="go('sdel')">Delete my account</button></div></footer>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go keep" onclick="go('settings.kept')"><span class="g0">Keep my account</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><p class="sbad snf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p><button class="go snf" onclick="go('settings')"><i data-icon="restart"></i>Try again</button><div class="two sbtm"><button class="alt2 sout" onclick="location.href='feed-a-reels.html'">Sign out</button><button class="linkish del" onclick="go('sdel')">Delete my account</button></div></footer>
 </section>
 <section id="namep" class="rpanel" role="dialog" aria-labelledby="nameph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="nameph"><span class="nd0">Name and address</span><span class="nd1">All changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="nameph"><span class="nd0">Name and address</span><span class="nd1">Name and address changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <label class="fl fname">Name<span class="fld nmf"><span class="nm0">Pixel Fern</span><span class="nm1 empty">Your name</span><span class="caret"></span></span><span class="ferr e-noname">Type a name.</span></label>
     <label class="fl fadr">Your member address<span class="fld adr"><span class="cc">ruken.io/@</span><span class="a0">pixelfern<span class="caret"></span></span><span class="a1">pixel fern!<span class="caret"></span></span><span class="a2">fern<span class="caret"></span></span><span class="a3">fern.games<span class="caret"></span></span></span>
@@ -1786,9 +1984,9 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go(document.body.classList.contains('snamedone') ? 'settings' : 'sname.snamedone')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button></footer>
 </section>
 <section id="phonep" class="rpanel" role="dialog" aria-labelledby="phoneph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go('sphone.sppw')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="phoneph"><span class="nd0">New phone number</span><span class="nd1">Phone number changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('sphone.sppw')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="phoneph"><span class="nd0">Phone number</span><span class="nd1">Phone number changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <p class="fine nd0">Your number ends in 0142 right now. Type the new one.</p>
+    <p class="lede nd0">Your number ends in 0142 right now. Type the new one.</p>
     <label class="fl nd0"><span class="sro">New phone number</span><span class="fld phf"><button class="cc ccd" onclick="go('sphone.ccpick')"><span class="p1c">+1</span><span class="p4c">+44</span><i data-icon="down"></i></button><span class="p0">(555) 388-2914<span class="caret"></span></span><span class="p1">(555) 388<span class="caret"></span></span><span class="p2 empty">Your new number<span class="caret"></span></span><span class="p3">(555) 38<span class="caret"></span></span><span class="p4">7700 900123<span class="caret"></span></span></span>
       <span class="ferr e-short">That phone number looks too short. Check it and try again.</span><span class="ferr e-used">Someone already uses this number on Ruken. Type a different one.</span><span class="ferr e-shut">Ruken isn't open in that country yet.</span></label>
     <p class="fine nd0">We text a code to check it's yours.</p>
@@ -1803,25 +2001,25 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
 </section>
 <section id="ccp" class="rpanel" role="dialog" aria-labelledby="ccph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('sphone')"><i data-icon="back"></i></button><h2 id="ccph">Pick your country</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><div class="langs ccl"><button class="on pf" onclick="go('sphone')">United States<small>+1</small><i data-icon="check"></i></button><button onclick="go('sphone')">Canada<small>+1</small><i data-icon="check"></i></button><button onclick="go('sphone.p4')">United Kingdom<small>+44</small><i data-icon="check"></i></button><button onclick="go('sphone')">Mexico<small>+52</small><i data-icon="check"></i></button><button onclick="go('sphone.p4.shutph')">Brazil<small>+55</small><i data-icon="check"></i></button><button onclick="go('sphone')">Germany<small>+49</small><i data-icon="check"></i></button><button onclick="go('sphone')">Philippines<small>+63</small><i data-icon="check"></i></button></div></div>
-  <footer class="rbot"></footer>
+  <div class="rmid"><span class="fld lfld ccf"><i data-icon="search"></i><span class="empty">Find your country</span></span><div class="langs ccl"><button class="on pf" onclick="go('sphone')">United States<small>+1</small><i data-icon="check"></i></button><button onclick="go('sphone')">Canada<small>+1</small><i data-icon="check"></i></button><button onclick="go('sphone')">Mexico<small>+52</small><i data-icon="check"></i></button><button onclick="go('sphone.p4')">United Kingdom<small>+44</small><i data-icon="check"></i></button><button onclick="go('sphone.p4.shutph')">Brazil<small>+55</small><i data-icon="check"></i></button><button onclick="go('sphone')">India<small>+91</small><i data-icon="check"></i></button><button onclick="go('sphone')">Philippines<small>+63</small><i data-icon="check"></i></button></div></div>
+  <footer class="rbot"><button class="go" onclick="go('sphone')">Done</button></footer>
 </section>
 <section id="codep" class="rpanel" role="dialog" aria-labelledby="codeph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go(document.body.classList.contains('pwflow') ? 'spass.forgot' : 'sphone')"><i data-icon="back"></i></button><h2 id="codeph">Type the code</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go(document.body.classList.contains('pwflow') ? 'spass.forgot' : 'sphone')"><i data-icon="back"></i></button><h2 id="codeph"><span class="ct0">Type the code we texted you</span><span class="ct1">Type the code</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="lede"><span class="cf0">We sent 6 numbers to +1 (555) 388-2914.</span><span class="cf1">We sent 6 numbers to your phone, the one ending in 0142.</span></p>
     <div class="boxes"><span>4</span><span>8</span><span>2</span><span class="b4"><i>7</i></span><span class="b5"><i>1</i></span><span class="b6"><i>9</i></span></div>
-    <p class="ferr e-wrongc">That code doesn't match. Check the text and try again.</p><p class="ferr e-oldc">That code is too old. We can send you a new one.</p><p class="ferr e-manyc">Too many tries. Wait a little, then ask for a new code.</p><p class="good e-resent"><i data-icon="check"></i>We sent a new code.</p></div>
-  <footer class="rbot"><p class="sbad">No connection. Check your Wi&#8209;Fi or data, then try again.</p><button class="go cgo" onclick="go(document.body.classList.contains('pwflow') ? 'spass.pwnew' : 'sphone.phonedone')"><span class="g0">Check the code</span><span class="g5"><span class="spin"></span>Checking</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 resend" onclick="go('scode.resent' + (document.body.classList.contains('pwflow') ? '.pwflow' : ''))"><span class="rs0">Send it again</span><span class="rs1">Send me a new code</span><span class="rs2">Sent</span></button></footer>
+    <p class="ferr e-wrongc">That code doesn't match. Check the text and try again.</p><p class="ferr e-oldc">That code is too old. Tap Send me a new code.</p><p class="ferr e-manyc">Too many tries. Wait a little, then tap Send it again.</p><p class="good e-resent">We sent a new code. Use the newest text.</p></div>
+  <footer class="rbot"><p class="sbad">No connection. Check your Wi&#8209;Fi or data, then try again.</p><button class="go cgo" onclick="go(document.body.classList.contains('pwflow') ? 'spass.pwnew' : 'sphone.phonedone')"><span class="g0">Check the code</span><span class="g5"><span class="spin"></span>Checking</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go cold1" onclick="go('scode.resent' + (document.body.classList.contains('pwflow') ? '.pwflow' : ''))">Send me a new code</button><div class="two ctwo"><button class="alt2 resend" onclick="go('scode.resent' + (document.body.classList.contains('pwflow') ? '.pwflow' : ''))"><span class="rs0">Send it again</span><span class="rs2">Wait 30 seconds</span></button><button class="alt2 cchg" onclick="go('sphone')">Change number</button></div></footer>
 </section>
 <section id="passp" class="rpanel" role="dialog" aria-labelledby="passph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="passph"><span class="nd0">Password</span><span class="nd1">Password changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="passph"><span class="nd0"><span class="pt0">Password</span><span class="pt1">Pick a new password</span></span><span class="nd1">Password changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="lede pwl">Too many wrong tries. To keep your account safe, we'll text you a code and you pick a new password.</p>
     <label class="fl nd0 pw1f">Your password now<span class="fld pw1"><span class="q0 empty">Your password</span><span class="q1">••••••••••</span><span class="q2">•••<span class="caret"></span></span></span><span class="ferr e-wrong">That password doesn't match. Try again, or use <span class="nw">Forgot your password</span>.</span></label>
     <label class="fl nd0 pw2f">New password<span class="fld pw2"><span class="pe empty">At least 8 characters</span><span class="pd">••••••••••••</span><span class="pd5">•••••</span><span class="caret"></span></span><span class="ferr e-shortpw">Your password needs at least 8 characters.</span></label>
     <p class="lede nd1">Use your new password next time you sign in.</p></div>
-  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go pwgo" onclick="go(document.body.classList.contains('passdone') ? 'settings' : 'spass.passdone')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button><button class="go pwlk" onclick="go('spass.forgot')">Text me a code</button><button class="linkish nd0 pwfg" onclick="go('spass.forgot')">Forgot your password?</button></footer>
+  <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go pwgo" onclick="go(document.body.classList.contains('passdone') ? 'settings' : 'spass.passdone')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button><button class="go pwlk" onclick="go('spass.forgot')">Text me the code</button><button class="linkish nd0 pwfg" onclick="go('spass.forgot')">Forgot your password?</button></footer>
 </section>
 <section id="forgotp" class="rpanel" role="dialog" aria-labelledby="forgotph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('spass')"><i data-icon="back"></i></button><h2 id="forgotph">Forgot your password?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -1838,13 +2036,13 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <p class="lede donly">You're only signed in here.</p>
     <p class="sbad dfail">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p>
     <p class="fine dv0">Don't know one? Sign it out, then change your password.</p></div>
-  <footer class="rbot"><p class="sbad">That didn't work. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 dv0 dall" onclick="go('sdev.devall')"><span class="g0">Sign out everywhere else</span><span class="g5"><span class="spin"></span>Signing out</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go dfail" onclick="go('sdev.lload')"><i data-icon="restart"></i>Try again</button><button class="go dv1 donly" onclick="go('settings')">Done</button></footer>
+  <footer class="rbot"><p class="sbad">That didn't go through. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 dv0 dall" onclick="go('sdev.devall')"><span class="g0">Sign out everywhere else</span><span class="g5"><span class="spin"></span>Signing out</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go dfail" onclick="go('sdev.lload')"><i data-icon="restart"></i>Try again</button><button class="go dv1 donly" onclick="go('settings')">Done</button></footer>
 </section>
 <section id="langp" class="rpanel" role="dialog" aria-labelledby="langph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="langph"><span class="la-en">Language</span><span class="la-es">Idioma</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <span class="fld lfld"><i data-icon="search"></i><span class="caret c0"></span><span class="q0 empty"><span class="la-en">Find a language</span><span class="la-es">Busca un idioma</span></span><span class="q1">esp<span class="caret"></span></span><span class="q2">klingon<span class="caret"></span></span><button class="clr" aria-label="Clear" onclick="go('slang')"><i data-icon="close"></i></button></span>
-    <div class="langs"><button class="lg-en pf" onclick="go('slang')">English<small class='enx'><span class='la-es'>Inglés</span></small><i data-icon="check"></i><span class="spin"></span></button><button class="lg-es" onclick="go('slang.les')">Español<small><span class='la-en'>Spanish</span></small><i data-icon="check"></i></button><button class="lg-pt" onclick="go('slang.les')">Português<small><span class='la-en'>Portuguese</span><span class='la-es'>Portugués</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Français<small><span class='la-en'>French</span><span class='la-es'>Francés</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Deutsch<small><span class='la-en'>German</span><span class='la-es'>Alemán</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">日本語<small><span class='la-en'>Japanese</span><span class='la-es'>Japonés</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Italiano<small><span class='la-en'>Italian</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Türkçe<small><span class='la-en'>Turkish</span><span class='la-es'>Turco</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Polski<small><span class='la-en'>Polish</span><span class='la-es'>Polaco</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Filipino<i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">한국어<small><span class='la-en'>Korean</span><span class='la-es'>Coreano</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">العربية<small><span class='la-en'>Arabic</span><span class='la-es'>Árabe</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Bahasa Indonesia<small><span class='la-en'>Indonesian</span><span class='la-es'>Indonesio</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Tiếng Việt<small><span class='la-en'>Vietnamese</span><span class='la-es'>Vietnamita</span></small><i data-icon="check"></i></button></div>
+    <div class="langs"><button class="lg-en pf" onclick="go('slang')">English<small class='enx'><span class='la-es'>Inglés</span></small><i data-icon="check"></i><span class="spin"></span></button><button class="lg-es" onclick="go('slang.les')">Español<small><span class='la-en'>Spanish</span></small><i data-icon="check"></i></button><button class="lg-pt" onclick="go('slang.les')">Português<small><span class='la-en'>Portuguese</span><span class='la-es'>Portugués</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Français<small><span class='la-en'>French</span><span class='la-es'>Francés</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Deutsch<small><span class='la-en'>German</span><span class='la-es'>Alemán</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">日本語<small><span class='la-en'>Japanese</span><span class='la-es'>Japonés</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Italiano<small><span class='la-en'>Italian</span><span class='la-es'>Italiano</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Bahasa Indonesia<small><span class='la-en'>Indonesian</span><span class='la-es'>Indonesio</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Tiếng Việt<small><span class='la-en'>Vietnamese</span><span class='la-es'>Vietnamita</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Türkçe<small><span class='la-en'>Turkish</span><span class='la-es'>Turco</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Polski<small><span class='la-en'>Polish</span><span class='la-es'>Polaco</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Filipino<small><span class='la-en'>Filipino</span><span class='la-es'>Filipino</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">한국어<small><span class='la-en'>Korean</span><span class='la-es'>Coreano</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">العربية<small><span class='la-en'>Arabic</span><span class='la-es'>Árabe</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">हिन्दी<small><span class='la-en'>Hindi</span><span class='la-es'>Hindi</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Nederlands<small><span class='la-en'>Dutch</span><span class='la-es'>Neerlandés</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">Kiswahili<small><span class='la-en'>Swahili</span><span class='la-es'>Suajili</span></small><i data-icon="check"></i></button><button class="lg-x" onclick="go('slang.les')">ไทย<small><span class='la-en'>Thai</span><span class='la-es'>Tailandés</span></small><i data-icon="check"></i></button></div>
     <p class="lede q2">We don't have that language yet. You can keep using <span class="la-en">English</span><span class="la-es">Español</span>.</p></div>
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('settings')"><span class="g0 la-en">Done</span><span class="g0 la-es">Listo</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
@@ -1901,7 +2099,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <div class="pl fload gload"><i><b></b></i><i><b></b></i></div>
     <div class="lempty emsg"><span class="ebig"><i data-icon="bag"></i></span><h3>Nothing bought yet</h3><p class="lede">Extras you buy in a game show up here.</p></div>
     <p class="sbad glf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><p class="fine gfo">Yours on every phone and computer you sign in on.</p><button class="go glf" onclick="go('owned.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button></footer>
+  <footer class="rbot"><p class="fine gfo">Yours on every phone, tablet and computer you sign in on.</p><button class="go glf" onclick="go('owned.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button></footer>
 </section>
 <section id="feedp" class="rpanel" role="dialog" aria-labelledby="feedph">
   <header class="rtop"><span class="big fd1"><i data-icon="check"></i></span><h2 id="feedph"><span class="fd0">Your feed</span><span class="fd1">Started fresh</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -1919,7 +2117,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <div class="pl fload gload"><i><b></b></i><i><b></b></i></div>
     <div class="lempty emsg"><span class="ebig"><i data-icon="taste"></i></span><h3>Nothing yet</h3><p class="lede">Watch a few clips and it learns.</p></div>
     <p class="sbad glf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><p class="sbad fsb">That didn't work. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 fd0 ffr" onclick="go('feedme.fresh')"><span class="g0">Start my feed fresh</span><span class="g5"><span class="spin"></span>Starting fresh</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go askpa" onclick="go('feedme.teen.paskc' + (document.body.classList.contains('pnope') ? '.pnope' : ''))"><span class="pa0">Ask a parent</span><span class="pa2">Ask again</span></button><div class="two pab"><button class="alt2" onclick="go('feedme.teen.pasked.resent')">Send it again</button><button class="alt2" onclick="go('feedme.teen.paskc')">Change number</button></div><button class="go glf" onclick="go('feedme.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button><div class="two fd1"><button class="go" onclick="go('')">Done</button><button class="alt2" onclick="go('feedme')">Undo</button></div></footer>
+  <footer class="rbot"><p class="sbad fsb">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 fd0 ffr" onclick="go('feedme.fresh')"><span class="g0">Start my feed fresh</span><span class="g5"><span class="spin"></span>Starting fresh</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go askpa" onclick="go('feedme.teen.paskc' + (document.body.classList.contains('pnope') ? '.pnope' : ''))"><span class="pa0">Ask a parent</span><span class="pa2">Ask again</span></button><div class="two pab"><button class="alt2" onclick="go('feedme.teen.pasked.resent')">Send it again</button><button class="alt2" onclick="go('feedme.teen.paskc')">Change number</button></div><button class="go glf" onclick="go('feedme.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button><div class="two fd1"><button class="go" onclick="go('')">Done</button><button class="alt2" onclick="go('feedme')">Undo</button></div></footer>
 </section>
 <section id="paskp" class="rpanel" role="dialog" aria-labelledby="paskph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('feedme.teen' + (document.body.classList.contains('pnope') ? '.pnope' : ''))"><i data-icon="back"></i></button><h2 id="paskph">Ask a parent</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -1948,7 +2146,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button>
       <button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button>
     </div>
-    <div class="two2 cbtns"><button class="cswb" onclick="go(document.body.classList.contains('cswap') ? 'editp' : 'editp.cswap')"><i data-icon="restart"></i>Swap colors</button><button onclick="go('editp.morecol')"><i data-icon="more"></i>More colors</button></div>
+    <div class="two2 cbtns"><button class="cswb" onclick="go(document.body.classList.contains('cswap') ? 'editp' : 'editp.cswap')"><i data-icon="restart"></i>Swap colors<i data-icon="check" class="ctk"></i></button><button onclick="go('editp.morecol')"><i data-icon="more"></i>More colors</button></div>
     <h3 class="mko">Links</h3>
     <div class="mko lkl"><div class="lk"><span class="mark" style="background:#5865f2">D</span><span>Discord<small><span class="n-mk">discord.gg/pixelfern</span><span class="n-pl"></span><span class="n-st">discord.gg/fernandfrog</span></small></span><span class="lkgap"></span><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io<small>pixelfern.itch.io</small></span><button aria-label="Move up"><i data-icon="up"></i></button><button aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk"><span class="mark" style="background:#ff0033">▶</span><span>YouTube<small>youtube.com/@pixelfern</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap yg"></span><button class="ydn" aria-label="Move down"><i data-icon="down"></i></button><button aria-label="Take it off"><i data-icon="close"></i></button></div><div class="lk lnew"><span class="mark" style="background:#9146ff">T</span><span>Twitch<small>Being checked</small></span><button aria-label="Move up"><i data-icon="up"></i></button><span class="lkgap"></span><button aria-label="Take it off"><i data-icon="close"></i></button></div></div>
     <button class="addl mko" onclick="go('editp.addlink.lblank')"><i data-icon="plus"></i>Add a link</button>
@@ -1956,9 +2154,9 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <button class="tgl owt" onclick="go(document.body.classList.contains('owoff') ? 'editp.eow' : 'editp.eow.owoff')"><span>Open to work<small>Shows a badge, a Contact button and your work.</small></span><i class="sw"></i></button>
       <p class="fine ow1">Your work stays saved. Visitors don't see it.</p>
       <div class="ow0"><h3>What you can help with</h3><div class="chips2"><span>Pixel art<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Levels<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Godot<button aria-label="Take it off"><i data-icon="close"></i></button></span><span>Small games for brands<button aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl" onclick="go('editp.eow.addskill')"><i data-icon="plus"></i>Add a skill</button></div>
-      <p class="sbad ow0 e-reach">Add an email or a website, so people can reach you.</p>
       <label class="fl ow0">Your email<span class="fld mail"><span class="m0">hello@pixelfern.com<span class="caret"></span></span><span class="m1">hello@pixelfern<span class="caret"></span></span><span class="m2 empty">For example: you@mail.com</span></span><span class="ferr e-mail">That email doesn't look right. Check it and try again.</span></label>
       <label class="fl ow0">Your website<span class="fld site"><span class="m0">pixelfern.com</span><span class="m1">pixelfern</span><span class="m2 empty">For example: yourname.com</span></span><span class="ferr e-site">That website doesn't look right. Check it and try again.</span></label>
+      <p class="sbad ow0 e-reach">Add an email or a website, so people can reach you.</p>
       <div class="ow0"><h3>Your work</h3>
         <div class="wkrow"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span>Pixel art for Leaf Jump<small>Pictures</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
         <div class="wkrow"><span class="th"><span class="clip" data-scene="neon"></span></span><span>Trailer for Night Lap<small>Video</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
@@ -1966,7 +2164,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
         <p class="fine wkn">Nothing here yet.</p>
         <button class="addl" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add work</button></div>
     </div>
-    <p class="fine"><span class="n-mk">We check new pictures and links before others see them.</span><span class="n-pl">We check new pictures before others see them.</span><span class="n-st">We check new pictures and links before others see them.</span></p></div></div>
+    <p class="fine"><span class="n-mk">We check new pictures and links before players see them.</span><span class="n-pl">We check new pictures before players see them.</span><span class="n-st">We check new pictures and links before players see them.</span></p></div></div>
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('saved')"><span class="g0"><span class="n-mk">Save my page</span><span class="n-pl">Save my page</span><span class="n-st">Save the page</span></span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
 <section id="picp" class="rpanel" role="dialog" aria-labelledby="picph">
@@ -1975,8 +2173,8 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <div class="crop pf"><span class="clip" data-scene="mossWide"></span><span class="frame"></span><span class="cspin"><span class="spin"></span></span></div>
     <div class="zoom pc0 pc1z"><button aria-label="Smaller"><b class="mn1"></b></button><span class="zt"><i></i></span><button aria-label="Bigger"><i data-icon="plus"></i></button></div>
     <p class="fine pc2">It plays without sound, over and over.</p>
-    <p class="ferr e-pfail">That didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
-  <footer class="rbot"><button class="go" onclick="go(document.body.classList.contains('picfail') ? 'editp.picp.busy' : 'editp')"><span class="u0">Use this</span><span class="u1"><i data-icon="restart"></i>Try again</span><span class="u2"><span class="spin"></span>Going up</span></button><button class="alt2 pick2" onclick="go('editp.picp' + (document.body.classList.contains('bvid') ? '.bvid' : document.body.classList.contains('bpic') ? '.bpic' : '') + '.busy')"><span class="pc0"><i data-icon="image"></i>Pick another picture</span><span class="pc1"><i data-icon="image"></i>Pick another picture</span><span class="pc2"><i data-icon="film"></i>Pick another video</span></button></footer>
+    <p class="ferr e-pfail">That picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
+  <footer class="rbot"><button class="go" onclick="go(document.body.classList.contains('picfail') ? 'editp.picp.busy' : 'editp')"><span class="u0">Use this</span><span class="u1"><i data-icon="restart"></i>Try again</span><span class="u2"><span class="spin"></span><span class="uv0">Adding your picture</span><span class="uv1">Adding your video</span></span></button><button class="alt2 pick2" onclick="go('editp.picp' + (document.body.classList.contains('bvid') ? '.bvid' : document.body.classList.contains('bpic') ? '.bpic' : '') + '.busy')"><span class="pc0"><i data-icon="image"></i>Pick another picture</span><span class="pc1"><i data-icon="image"></i>Pick another picture</span><span class="pc2"><i data-icon="film"></i>Pick another video</span></button></footer>
 </section>
 <section id="addlinkp" class="rpanel" role="dialog" aria-labelledby="addlinkph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="addlinkph">Add a link</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -1985,7 +2183,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <div class="lk l0"><span class="mark" style="background:#9146ff">T</span><span>Twitch<small>twitch.tv/pixelfern</small></span></div>
     <label class="fl l4">What to call it<span class="fld">My shop</span></label>
     <div class="lk l4"><span class="mark" style="background:var(--pay)"><i data-icon="link"></i></span><span>My shop<small>pixelfern.art/shop</small></span></div></div>
-  <footer class="rbot"><button class="go pf" onclick="go('editp.newlink')">Add it</button></footer>
+  <footer class="rbot"><button class="go pf" onclick="go('editp.newlink')">Add a link</button></footer>
 </section>
 <section id="addworkp" class="rpanel" role="dialog" aria-labelledby="addworkph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="addworkph">Add work</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -1996,21 +2194,21 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <label class="fl awl">Paste the link<span class="fld">fernandfrog.itch.io/frog-pond</span></label>
     <label class="fl awn">What is it?<span class="fld"><span class="w0 empty">For example: Art for Leaf Jump</span><span class="w1">Art for Leaf Jump<span class="caret"></span></span></span><span class="ferr e-noname">Type what it is.</span></label>
     <label class="fl">One more line, if you like<span class="fld empty">For example: Characters and tiles</span></label>
-    <p class="ferr e-awfail">A picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><button class="go" onclick="go('editp.eow')">Add it</button></footer>
+</div>
+  <footer class="rbot"><p class="ferr e-awfail">That picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('editp.eow')">Add work</button></footer>
 </section>
 <section id="skillp" class="rpanel" role="dialog" aria-labelledby="skillph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="skillph">Add a skill</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid"><label class="fl">What can you help with?<span class="fld skf"><span class="k0 empty">For example: Music</span><span class="k1">Sound<span class="caret"></span></span></span></label></div>
-  <footer class="rbot"><button class="go pf" onclick="go('editp.eow')">Add it</button></footer>
+  <footer class="rbot"><button class="go pf" onclick="go('editp.eow')">Add a skill</button></footer>
 </section>
 <section id="morecolp" class="rpanel" role="dialog" aria-labelledby="morecolph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="morecolph">More colors</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><div class="pals"><button class="pal pr pf" onclick="go('editp.morecol')"><i><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i><span class="pn">Ruken<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal po" onclick="go('editp.morecol.colive')"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><span class="pn">Olive<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button><button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button><button class="pal"><i><b style="background:#23734a"></b><b style="background:#e9e2c8"></b><b style="background:#1d2a22"></b><b style="background:#e2b540"></b></i>Moss</button><button class="pal"><i><b style="background:#f48067"></b><b style="background:#fde9d9"></b><b style="background:#3b1f2b"></b><b style="background:#00b49b"></b></i>Coral</button><button class="pal"><i><b style="background:#1d1f3d"></b><b style="background:#c7c9f0"></b><b style="background:#f4f0e6"></b><b style="background:#ff6b8b"></b></i>Night</button><button class="pal"><i><b style="background:#c9a66b"></b><b style="background:#f6efe1"></b><b style="background:#4a3a28"></b><b style="background:#2a7de1"></b></i>Sand</button></div><p class="fine">Every set goes together.</p></div>
+  <div class="rmid"><p class="lede mcl">Every set comes from a classic color book, so they always go together. Pick one to try it.</p><div class="pals"><button class="pal pr pf" onclick="go('editp.morecol')"><i><b style="background:#112f2c"></b><b style="background:#004f46"></b><b style="background:#fff"></b><b style="background:#006eb8"></b></i><span class="pn">Ruken<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal po" onclick="go('editp.morecol.colive')"><i><b style="background:#6b7140"></b><b style="background:#ebd3a2"></b><b style="background:#34454c"></b><b style="background:#bb7125"></b></i><span class="pn">Olive<span class="ptk"><i data-icon="check"></i></span></span></button><button class="pal"><i><b style="background:#1c4286"></b><b style="background:#a7d4e4"></b><b style="background:#f4f0e6"></b><b style="background:#e2b540"></b></i>Harbor</button><button class="pal"><i><b style="background:#5a1f2c"></b><b style="background:#f3d9de"></b><b style="background:#2b1a1f"></b><b style="background:#b984af"></b></i>Plum</button><button class="pal"><i><b style="background:#23734a"></b><b style="background:#e9e2c8"></b><b style="background:#1d2a22"></b><b style="background:#e2b540"></b></i>Moss</button><button class="pal"><i><b style="background:#f48067"></b><b style="background:#fde9d9"></b><b style="background:#3b1f2b"></b><b style="background:#00b49b"></b></i>Coral</button><button class="pal"><i><b style="background:#1d1f3d"></b><b style="background:#c7c9f0"></b><b style="background:#f4f0e6"></b><b style="background:#ff6b8b"></b></i>Night</button><button class="pal"><i><b style="background:#c9a66b"></b><b style="background:#f6efe1"></b><b style="background:#4a3a28"></b><b style="background:#2a7de1"></b></i>Sand</button></div></div>
   <footer class="rbot"><button class="go" onclick="go('editp')">Done</button></footer>
 </section>
 <section id="leaveq" class="rpanel" role="dialog" aria-labelledby="leaveqh">
-  <header class="rtop"><h2 id="leaveqh">Leave without saving?</h2></header>
+  <header class="rtop"><h2 id="leaveqh">Leave without saving?</h2><button class="x" aria-label="Close" onclick="go('editp')"><i data-icon="close"></i></button></header>
   <div class="rmid"><p class="lede">Your changes will be lost.</p></div>
   <footer class="rbot"><div class="two"><button class="go" onclick="go('')">Leave</button><button class="alt2 pf" onclick="go('editp')">Keep editing</button></div></footer>
 </section>
@@ -2046,23 +2244,23 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
       <div class="bar2">YouTube<span><span class="x7">50</span><span class="x30">222</span></span><i><b style="width:30%"></b></i></div>
     </div></div></div>
     <div class="nskel"><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
-    <p class="lempty">Nothing yet. Share your page and visits show up here.</p>
+    <div class="lempty emsg"><span class="ebig"><i data-icon="share"></i></span><h3>Nothing yet</h3><p class="lede">Share your page and visits show up here.</p></div>
     <p class="sbad nf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
   <footer class="rbot"><button class="go nmd" onclick="go(document.body.classList.contains('lfail') ? 'nump.lload' : '')"><span class="g0">Done</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go lshare" onclick="go('qr')"><i data-icon="share"></i>Share your page</button></footer>
 </section>
 <section id="folp" class="rpanel" role="dialog" aria-labelledby="folph">
   <header class="rtop"><h2 id="folph"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <div class="folhead"><div class="seg2"><button class="g0" onclick="go('fol')"><span class="c1"><span class="n-mk">12.4K</span><span class="n-pl">210</span><span class="n-st">31K</span></span><span class="c0">0</span> followers</button><button class="g1" onclick="go('folg')"><span class="c1"><span class="n-mk">180</span><span class="n-pl">96</span><span class="n-st">40</span></span><span class="c0">0</span> following</button></div>
+    <div class="folhead"><div class="seg2"><button class="g0" onclick="go('fol')"><span class="c1"><span class="n-mk">12.4K</span><span class="n-pl">210</span><span class="n-st">31K</span></span><span class="c0">0</span> followers</button><button class="g1" onclick="go('folg')"><span class="c1"><span class="n-mk">180</span><span class="n-pl">96</span><span class="n-st">40</span></span><span class="c0">3</span> following</button></div>
     <span class="fld fqx"><i data-icon="search"></i><span class="fq0">Find someone</span><span class="fq1">mi<span class="caret"></span></span><span class="fq2">zzz<span class="caret"></span></span><button class="clr" aria-label="Clear" onclick="go(curlist())"><i data-icon="close"></i></button></span></div>
     <div class="pl fg0"><div class="pp pp-nora"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>@nora</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-mia"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia</b><small><span class="fy">Follows you</span><span class="fyh">@mia</span></small></span></a><button class="pf" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-leo"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small>@leo</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-sam"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>@sam</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-kai"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#1c4286)"></span><span><b>Kai</b><small>@kai</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ava"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#9b6bff)"></span><span><b>Ava</b><small>@ava</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-ben"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#f48067,#6b7140)"></span><span><b>Ben</b><small>@ben</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-zoe"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#e2b540)"></span><span><b>Zoe</b><small>@zoe</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-tom"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#1c4286,#ff6b8b)"></span><span><b>Tom</b><small>@tom</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-ivy"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#00b49b)"></span><span><b>Ivy</b><small>@ivy</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div></div>
-    <div class="pl fg1 l-mk"><div class="pp pp-ff"><a class="ppl" href="profile.html#team" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog <span class="vb studio"><i data-icon="business"></i></span></b><small>fernandfrog</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-neon"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>@neonkit</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-toad"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>@toadhall</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ava"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#9b6bff)"></span><span><b>Ava</b><small>@ava</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-ben"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#f48067,#6b7140)"></span><span><b>Ben</b><small>@ben</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-zoe"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#e2b540)"></span><span><b>Zoe</b><small>@zoe</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-tom"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#1c4286,#ff6b8b)"></span><span><b>Tom</b><small>@tom</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ivy"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#00b49b)"></span><span><b>Ivy</b><small>@ivy</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div></div><div class="pl fg1 l-pl"><div class="pp pp-fern"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb"><i data-icon="verified"></i></span></b><small>@pixelfern</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-nora"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>@nora</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ff"><a class="ppl" href="profile.html#team" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog <span class="vb studio"><i data-icon="business"></i></span></b><small>@fernandfrog</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-ava"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#9b6bff)"></span><span><b>Ava</b><small>@ava</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ben"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#f48067,#6b7140)"></span><span><b>Ben</b><small>@ben</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-zoe"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#e2b540)"></span><span><b>Zoe</b><small>@zoe</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-tom"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#1c4286,#ff6b8b)"></span><span><b>Tom</b><small>@tom</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ivy"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#00b49b)"></span><span><b>Ivy</b><small>@ivy</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div></div><div class="pl fg1 l-st"><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-toad"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>@toadhall</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-neon"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>@neonkit</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ava"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#9b6bff)"></span><span><b>Ava</b><small>@ava</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ben"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#f48067,#6b7140)"></span><span><b>Ben</b><small>@ben</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-zoe"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#e2b540)"></span><span><b>Zoe</b><small>@zoe</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-tom"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#1c4286,#ff6b8b)"></span><span><b>Tom</b><small>@tom</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ivy"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#00b49b)"></span><span><b>Ivy</b><small>@ivy</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-kai"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#1c4286)"></span><span><b>Kai</b><small>@kai</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div></div>
+    <div class="pl fg1 l-mk"><div class="pp pp-ff"><a class="ppl" href="profile.html#team" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog <span class="vb studio"><i data-icon="business"></i></span></b><small>fernandfrog</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-neon"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>@neonkit</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-toad"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>@toadhall</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ava"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#9b6bff)"></span><span><b>Ava</b><small>@ava</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-ben"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#f48067,#6b7140)"></span><span><b>Ben</b><small>@ben</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-zoe"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#e2b540)"></span><span><b>Zoe</b><small>@zoe</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-tom"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#1c4286,#ff6b8b)"></span><span><b>Tom</b><small>@tom</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ivy"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#00b49b)"></span><span><b>Ivy</b><small>@ivy</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div></div><div class="pl fg1 l-pl"><div class="pp pp-fern"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Pixel Fern <span class="vb"><i data-icon="verified"></i></span></b><small>@pixelfern</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-nora"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>@nora</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ff"><a class="ppl" href="profile.html#team" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Fern &amp; Frog <span class="vb studio"><i data-icon="business"></i></span></b><small>fernandfrog</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-ava"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#9b6bff)"></span><span><b>Ava</b><small>@ava</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ben"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#f48067,#6b7140)"></span><span><b>Ben</b><small>@ben</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-zoe"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#e2b540)"></span><span><b>Zoe</b><small>@zoe</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-tom"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#1c4286,#ff6b8b)"></span><span><b>Tom</b><small>@tom</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ivy"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#00b49b)"></span><span><b>Ivy</b><small>@ivy</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div></div><div class="pl fg1 l-st"><div class="pp pp-lumi"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lumi <span class="vb"><i data-icon="verified"></i></span></b><small>@lumi</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-toad"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Toad Hall</b><small>@toadhall</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-neon"><a class="ppl" href="profile.html#maker.lbig" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Neon Kit</b><small>@neonkit</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ava"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#a7d4e4,#9b6bff)"></span><span><b>Ava</b><small>@ava</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ben"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#f48067,#6b7140)"></span><span><b>Ben</b><small>@ben</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-zoe"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#00b49b,#e2b540)"></span><span><b>Zoe</b><small>@zoe</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-tom"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#1c4286,#ff6b8b)"></span><span><b>Tom</b><small>@tom</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div><div class="pp pp-ivy"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#6b7140,#00b49b)"></span><span><b>Ivy</b><small>@ivy</small></span></a><button class="ing" onclick="go('fol.unfollowed')"><span class="f1"><i data-icon="check"></i>Following</span><span class="f0">Follow</span></button></div><div class="pp pp-kai"><a class="ppl" href="profile.html#player" onclick="setTimeout(v)"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#1c4286)"></span><span><b>Kai</b><small>@kai</small></span></a><button class="" onclick="fol2()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div></div>
     <div class="pl fload"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     <div class="lempty emsg"><span class="ebig"><i data-icon="you"></i></span><h3><span class="g0t">No followers yet</span><span class="g1t">Not following anyone yet</span></h3></div>
     <div class="fnone emsg"><span class="ebig"><i data-icon="search"></i></span><h3>Nothing found</h3><p class="lede">Check the spelling, or try a shorter word.</p><button class="alt2" onclick="go('fol')">Show everyone</button></div>
-    <div class="pl fload fmore2"><i><b></b></i><i><b></b></i></div><p class="sbad fmf">The rest didn't load. <button class="linkish" onclick="go(curlist() + '.lmore')">Try again</button></p>
+    <div class="pl fload fmore2"><i><b></b></i><i><b></b></i></div><div class="fmf"><p class="sbad">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 fmfb" onclick="go(curlist() + '.lmore')"><i data-icon="restart"></i>Try again</button></div>
     <p class="sbad nf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><button class="go nf" onclick="go(curlist() + '.lload')"><i data-icon="restart"></i>Try again</button><button class="alt2 fdone" onclick="go('')">Done</button></footer>
+  <footer class="rbot"><button class="go nf" onclick="go(curlist() + '.lload')"><i data-icon="restart"></i>Try again</button><button class="go fdone" onclick="go('')">Done</button></footer>
 </section>
 <section id="qrp" class="rpanel" role="dialog" aria-labelledby="qrph">
   <header class="rtop"><h2 id="qrph">Share <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2073,7 +2271,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
 </section>
 <section id="waysp" class="rpanel" role="dialog" aria-labelledby="waysph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('qr')"><i data-icon="back"></i></button><h2 id="waysph">More ways</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><div class="apps"><button class="app pf"><span style="background:#34c759"><i data-icon="chat"></i></span>Text</button><button class="app"><span style="background:#2a7de1"><i data-icon="mail"></i></span>Email</button><button class="app"><span style="background:#25d366">W</span>WhatsApp</button><button class="app"><span style="background:#5865f2">D</span>Discord</button><button class="app"><span style="background:#1877f2">f</span>Facebook</button><button class="app"><span class="dk" style="background:#111">X</span>X</button><button class="app"><span style="background:#ff4500">R</span>Reddit</button><button class="app"><span style="background:#e1306c">I</span>Instagram</button></div></div>
+  <div class="rmid"><div class="apps"><button class="app pf"><span style="background:#34c759">T</span>Text</button><button class="app"><span style="background:#2a7de1">@</span>Email</button><button class="app"><span style="background:#25d366">W</span>WhatsApp</button><button class="app"><span style="background:#5865f2">D</span>Discord</button><button class="app"><span style="background:#1877f2">f</span>Facebook</button><button class="app"><span class="dk" style="background:#111">X</span>X</button><button class="app"><span style="background:#ff4500">R</span>Reddit</button><button class="app"><span style="background:#e1306c">I</span>Instagram</button></div></div>
   <footer class="rbot"></footer>
 </section>
 <section id="songp" class="rpanel" role="dialog" aria-labelledby="songph">
@@ -2082,11 +2280,10 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <span class="fld sfld"><i data-icon="search"></i><span class="sq0">moss<span class="caret"></span></span><span class="sq1">mosz<span class="caret"></span></span><span class="sq2 empty">Find a song</span><button class="clr" aria-label="Clear" onclick="go('songpick.sfresh')"><i data-icon="close"></i></button></span>
     <h3 class="sfh">Your song now</h3>
     <div class="songs"><div class="sr on"><span class="art" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Moss Waltz</b><small>Lumi</small></span><button class="pv pf" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr hear" onclick="go('songpick.s2')"><span class="art" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Moss and Stone</b><small>The Ponds</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#f48067,#9b6bff)"></span><span><b>Mossy Morning</b><small>June Fields</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Moss Lullaby</b><small>Leo Hart</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div></div>
-    <div class="sload"><i><b></b></i><i><b></b></i><i><b></b></i></div>
-    <p class="lede snone">No songs called mosz.</p>
-    <p class="sbad sfail">Songs didn't load.</p><p class="sbad shf">That song won't play. Try another.</p>
+    <div class="sload"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <p class="lede snone">Nothing found</p>
     <p class="fine">Songs come from Spotify. Visitors hear a short part.</p></div>
-  <footer class="rbot"><button class="go sgo" onclick="go(document.body.classList.contains('slfail') ? 'songpick.songwait' : 'songpart')"><span class="g0">Next</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 snos" onclick="go('editp.nosong')">Take the song off</button></footer>
+  <footer class="rbot"><p class="sbad sfail">That didn't load. Check your Wi‑Fi or data, then try again.</p><p class="sbad shf">This song won't play. Try another.</p><button class="go sgo" onclick="go(document.body.classList.contains('slfail') ? 'songpick.songwait' : 'songpart')"><span class="g0">Next</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 snos" onclick="go('editp.nosong')">Take the song off</button></footer>
 </section>
 <section id="partp" class="rpanel" role="dialog" aria-labelledby="partph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('songpick')"><i data-icon="back"></i></button><h2 id="partph">Pick the part</h2><button class="x" aria-label="Close" onclick="go('editp.leaveq')"><i data-icon="close"></i></button></header>
@@ -2105,7 +2302,7 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <p class="lede q">What's wrong with it?</p>
     <div class="why"><button onclick="go('report')">It's not OK for kids</button><button onclick="go('report')">It's mean or hateful</button><button class="on k pf" onclick="go('report')">It's pretending to be someone else</button><button class="rlink" onclick="go('report')">A link goes somewhere bad</button><button class="oth" onclick="go('report.rother')">Something else</button></div>
     <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">Their links go to a fake shop<span class="caret"></span></span></label></div>
-  <footer class="rbot"><button class="also" onclick="go('report' + (document.body.classList.contains('rother') ? '.rother' : '') + (document.body.classList.contains('nohide') ? '' : '.nohide'))"><span>Hide everything from&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><i class="sw"></i></button><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('reported')"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick a reason</span></button></footer>
+  <footer class="rbot"><button class="also" onclick="go('report' + (document.body.classList.contains('rother') ? '.rother' : '') + (document.body.classList.contains('nohide') ? '' : '.nohide'))"><span><span>Hide everything from&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><small>You won't see their posts any more.</small></span><i class="sw"></i></button><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('reported')"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick a reason</span></button></footer>
 </section>
 <section id="reported" class="rpanel" role="dialog" aria-labelledby="reportedh">
   <header class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="reportedh">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2166,7 +2363,11 @@ const PEOPLE = { leo: ['Leo', 'ruken.io/@leo', 'linear-gradient(135deg,#e2b540,#
 const NPL = [...document.querySelectorAll('.pname .n-pl, .handle .n-pl')].map(e => [e, e.textContent]);
 const persona = () => { const k = [...document.body.classList].find(x => /^p-/.test(x)), p = k && PEOPLE[k.slice(2)];
   NPL.forEach(([e, t], i) => { e.textContent = p ? p[e.closest('.handle') ? 1 : 0] : t; });
-  const f = document.querySelector('.who > .face'); if (f) f.style.background = p ? p[2] : ''; };
+  const f = document.querySelector('.who > .face'); if (f) f.style.background = p ? p[2] : '';
+  /* A team member's page reads like them: their own line, counts and song, and the team chip (Fable consistency rerun 12-11). */
+  const x = k && PX[k.slice(2)]; PXE.forEach(([e, t], i) => { e.textContent = x ? x.t[i] : t; }); document.body.classList.toggle('pteam', !!x); };
+const PX = { leo: { t: ['I make the music for Fern & Frog games. Chiptune most days.', '1,480', '64', '9', 'Small Hours', 'Leo'] }, sam: { t: ['I write the code for Fern & Frog games. Frogs first, bugs second.', '512', '140', '21', 'Loop Forever', 'Sam'] } };
+const PXE = [document.querySelector('.bio .b-pl'), ...[...document.querySelectorAll('.facts .f-pl b')].map(b => b.firstElementChild), ...document.querySelectorAll('.cover .song .s-pl')].filter(Boolean).map(e => [e, e.textContent]);
 const lay = l => { location.hash = base().replace(/\.(lbig|llinks|lgrid)/, '.' + l) + '.look'; };
 const signed = () => !document.body.classList.contains('signedout');
 const fol = () => signed() ? go(document.body.classList.contains('followed') ? 'unfollowed' : 'followed') : go('needsign');
@@ -2197,8 +2398,7 @@ const v = () => {
     if (b.classList.contains('awnoname')) into('#addworkp .awn', 30);
     if (b.classList.contains('picfail')) into('#picp .e-pfail', 200);
     if (b.classList.contains('keys') && b.classList.contains('addwork')) into('#addworkp .awn', 40);
-    if (b.classList.contains('awfail') && innerHeight >= 500) into('#addworkp .e-awfail', 120);
-    if (b.classList.contains('hearfail')) into('#songp .shf', 200); if (b.classList.contains('slfail')) into('#songp .sfail', 40); if (b.classList.contains('lmore')) into('#folp .fmore2', innerHeight < 500 ? 70 : 200); if (b.classList.contains('lmorefail')) into('#folp .fmf', innerHeight < 500 ? 90 : 200);
+    if (b.classList.contains('lmore')) into('#folp .fmore2', innerHeight < 500 ? 70 : 200); if (b.classList.contains('lmorefail')) into('#folp .fmf', innerHeight < 500 ? 90 : 200);
     if (b.classList.contains('badsite')) into('#editp .site', 80);
     if (b.classList.contains('noreach')) into('#editp .e-reach', 40);
     if (b.classList.contains('newlink')) into('#editp .lnew', 120);
@@ -2212,10 +2412,10 @@ const v = () => {
     requestAnimationFrame(() => document.querySelectorAll('.rpanel .rmid').forEach(r => r.classList.toggle('scrolls', r.scrollHeight > r.clientHeight + 2 && r.scrollTop + r.clientHeight < r.scrollHeight - 2)));
   });
 };
-/* A title that wraps: the language button shows the globe alone; on a phone a title that still wraps goes a step smaller. */
-function fitTitles() { document.querySelectorAll('.rpanel .rtop').forEach(t => { t.classList.remove('gl', 'sm'); const h = t.querySelector('h2'); if (!h || !h.offsetParent) return;
+/* A title that wraps marks its row (wrap2); the title keeps its size and wraps, as on the game page. */
+function fitTitles() { document.querySelectorAll('.rpanel .rtop').forEach(t => { t.classList.remove('wrap2'); const h = t.querySelector('h2'); if (!h || !h.offsetParent) return;
   const lines = () => h.offsetHeight / ((parseFloat(getComputedStyle(h).lineHeight) || parseFloat(getComputedStyle(h).fontSize) * 1.2));
-  if (lines() > 1.4 && t.querySelector('.lnc')) t.classList.add('gl'); if (lines() > 1.4 && innerWidth <= 600) t.classList.add('sm'); }); }
+  if (lines() > 1.4) t.classList.add('wrap2'); }); }
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 4), { passive: true });
 v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeout(v, 0));
 /* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
@@ -2226,7 +2426,7 @@ document.querySelectorAll('.rpanel .rbot').forEach(host => {
 });
 document.querySelectorAll('.rpanel .rmid').forEach(r => r.addEventListener('scroll', () => { r.classList.toggle('scrolls', r.scrollHeight > r.clientHeight + 2 && r.scrollTop + r.clientHeight < r.scrollHeight - 2); r.classList.toggle('scrolled', r.scrollTop > 2); }));
 /* Language button on every card's top row, like the game page (not on the Language card itself). */
-document.querySelectorAll('.rpanel:not(#langp):not(#padhelp) .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x || x.getAttribute('aria-label') !== 'Close') return;
+document.querySelectorAll('.rpanel:not(#langp) .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x || x.getAttribute('aria-label') !== 'Close') return;
   const l = document.createElement('button'); l.className = 'lnc'; l.setAttribute('aria-label', 'Language'); l.innerHTML = '<i data-icon="globe"></i><span class="la-en">English</span><span class="la-es">Español</span>'; l.onclick = () => go('slang'); t.insertBefore(l, x); });
 /* People rows: each Follow / Following flips only its own row, and the toast names that person. */
 document.querySelectorAll('#folp .pp > button, .tpeople-list .pp > button').forEach(btn => { const row = btn.closest('.pp'), id = [...row.classList].find(k => /^pp-/.test(k)).slice(3);
