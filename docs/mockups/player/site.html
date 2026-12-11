@@ -249,7 +249,9 @@
   .noti .pic { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #2b3033; color: #fff; font: 400 1.2rem/1 var(--font-display); corner-shape: round !important; }
   .noti b { font: 600 .95rem/1.2 system-ui, sans-serif; color: #fff; display: flex; justify-content: space-between; } .noti b small { font-weight: 400; color: #c9ced1; }
   .noti span { font: 400 .95rem/1.35 system-ui, sans-serif; color: #eef0f1; }
-  .st-stop, .st-notes { display: none !important; } body.stop .st-stop, body.notes .st-notes { display: block !important; }
+  .st-stop, .st-notes, .st-help { display: none !important; } body.stop .st-stop, body.notes .st-notes, body.thelp .st-help { display: block !important; } body.thelp .st-code { display: none !important; }
+  /* Owner card 2026-12-11 22:49 UTC: someone who can't sign in asks Ruken by text, no sign-in (#texts.thelp; Help's Still stuck card and sign-in articles point here). */
+  .txtask { font: 500 1rem/1.4 var(--font-text); } .txtask a { color: var(--pay-light, #a7d4e4); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; min-height: 44px; padding-top: 10px; }
   body.stop .st-code, body.notes .st-code { display: none !important; }
   .rules { display: grid; gap: 10px; }
   .rule { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: 22px; background: var(--felt-raised); }
@@ -773,7 +775,7 @@
       <button class="rw" onclick="location.hash='ans.acancel'"><span>How do I cancel my membership?<small>In Settings, under Membership.</small></span><i data-icon="next"></i></button>
     </div>
     <div class="card nof"><h2>Nothing found for that</h2><p class="quiet">Try other words.</p></div>
-    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
+    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to 78536</a></p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
   </div>
 </section>
 
@@ -792,11 +794,11 @@
     <a class="link" id="alink" href="profile.html#player.mine.smem">Open Membership<i data-icon="next"></i></a>
     <div class="card"><div class="did"><b>Did this help?</b><span class="yn"><button class="plain pf" onclick="location.hash=artH('helpyes')">Yes</button><button class="plain" onclick="location.hash=artH('helpno')">No</button></span></div>
       <div class="hy"><div class="did shown"><b>Did this help?</b><span class="yn"><button class="plain picked">Yes</button><button class="plain">No</button></span></div><p class="quiet">Thanks for telling us.</p></div>
-      <div class="hn"><div class="did shown"><b>Did this help?</b><span class="yn"><button class="plain">Yes</button><button class="plain picked">No</button></span></div><p class="quiet">Sorry. Ask Ruken and we'll sort it out.</p><button class="main solid pf askb" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
+      <div class="hn"><div class="did shown"><b>Did this help?</b><span class="yn"><button class="plain">Yes</button><button class="plain picked">No</button></span></div><p class="quiet">Sorry. Ask Ruken and we'll sort it out.</p><button class="main solid pf askb" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
     </div>
     <h2 class="arel">More about this</h2>
     <div class="rows" id="arel"></div>
-    <div class="card ask aask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p></div><button class="main solid askb" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
+    <div class="card ask aask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to 78536</a></p></div><button class="main solid askb" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
     <div class="card agone"><h2>We couldn't find that answer</h2><p class="quiet">It may have moved. Search Help or pick a topic.</p><button class="main solid pf" onclick="location.hash='help'">Go to Help</button></div>
   </div>
 </section>
@@ -807,7 +809,7 @@
   <div class="col">
     <h1 id="th">Buying and membership</h1>
     <div class="rows" id="trows"></div>
-    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first.writing'"><i data-icon="chat"></i>Ask Ruken</button></div>
+    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to 78536</a></p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
   </div>
 </section>
 
@@ -912,6 +914,10 @@
         <div class="sms st-stop st-start">Done. Ruken won't text you again, except sign-in codes. Reply START to turn texts back on.</div>
         <div class="sms me st-start">START</div>
         <div class="sms st-start">You're back. Pick what we text you in Settings, Texts we send.</div>
+        <div class="sms me st-help">HELP I can't sign in. The code never comes.</div>
+        <div class="sms st-help">Ruken helper (an AI) here. Is the number you typed this phone's number? If it is, wait a minute, then tap Send it again.</div>
+        <div class="sms me st-help">Still nothing</div>
+        <div class="sms st-help">Sorry. A person at Ruken has it now and will text you back here.</div>
       </div>
     </div>
     <div class="rules">
@@ -920,6 +926,7 @@
       <div class="rule"><span class="n"><i data-icon="link"></i></span><span><b>One link at most</b><small>Always ruken.io. Never a code in a link.</small></span></div>
       <div class="rule"><span class="n"><i data-icon="close"></i></span><span><b>STOP works</b><small>Reply STOP to any text. Sign-in codes still come, because you asked for them.</small></span></div>
       <div class="rule"><span class="n"><i data-icon="bell"></i></span><span><b>You pick what comes</b><small>Settings, then Texts we send.</small></span></div>
+      <div class="rule"><span class="n"><i data-icon="chat"></i></span><span><b>Can't sign in? Text us</b><small>Text HELP to 78536. Our helper answers, and a person takes over if you need one.</small></span></div>
       <a class="link pf" href="profile.html#player.mine.settings.snote">Open Texts we send<i data-icon="next"></i></a>
     </div>
   </div>
@@ -1025,7 +1032,7 @@ function fillHelp(c) {
   const found = Object.keys(ARTS).find((x) => c.contains(x)), k = found || 'acancel', a = ARTS[k]; ART = k;
   c.toggle('agonep', c.contains('ans') && c.contains('gone'));
   c.toggle('aplain', !!a.plain); c.toggle('amake', a.t === 'tmake');
-  document.querySelectorAll('#s-ans .askb').forEach((bt) => bt.setAttribute('onclick', a.t === 'tmake' ? "location.href='studio.html#help'" : "location.href='inbox.html#ruken.gen.first.writing'"));
+  document.querySelectorAll('#s-ans .askb').forEach((bt) => bt.setAttribute('onclick', a.t === 'tmake' ? "location.href='studio.html#help'" : a.t === 'tsign' ? "location.hash='texts.thelp'" : "location.href='inbox.html#ruken.gen.first'"));
   document.getElementById('akick').textContent = TOPICS[a.t]; document.getElementById('akick').href = '#htopic.' + a.t;
   document.getElementById('ah').textContent = a.h;
   document.getElementById('asteps').innerHTML = a.s.map((x) => `<li>${x}</li>`).join('');
