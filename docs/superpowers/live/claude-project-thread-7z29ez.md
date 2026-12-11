@@ -1,0 +1,4 @@
+- Task: fix the 59 Join consistency findings (Fable rerun), join.html plus small shared.css and game.html changes.
+- Last commit: (this one)
+- Next: open the PR, merge on green, write fixed.md.
+- Open decisions: none.
