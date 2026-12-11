@@ -11,7 +11,7 @@ const out = []; const ok = (name, cond, info) => out.push(`${cond ? 'PASS' : 'FA
   const def = `window.R = ${R.toString()};`;
   const ev = (sz, hash, body, file) => at(sz, hash, new Function(def + body), undefined, file).catch(e => ({ error: e.message.split('\n')[0] }));
   // 1.1 / 1.3 sideways tiles one curve, pictures on one line, labels start on one line
-  { const v = await ev('s', 'open', `const bs=[...document.querySelectorAll('.row button,.grp button')]; return {rad:bs.map(x=>getComputedStyle(x).borderTopLeftRadius), ic:bs.map(x=>Math.round(x.querySelector('.icon:not([style*=none])')?.getBoundingClientRect().y ?? -1)), lab:bs.map(x=>Math.round([...x.querySelectorAll('span')].find(s=>s.offsetParent)?.getBoundingClientRect().y))};`);
+  { const v = await ev('s', 'open', `const bs=[...document.querySelectorAll('.row button,.grp button')].filter(x=>x.getClientRects().length>0); return {rad:bs.map(x=>getComputedStyle(x).borderTopLeftRadius), ic:bs.map(x=>Math.round(x.querySelector('.icon:not([style*=none])')?.getBoundingClientRect().y ?? -1)), lab:bs.map(x=>Math.round([...x.querySelectorAll('span')].find(s=>s.offsetParent)?.getBoundingClientRect().y))};`);
     ok('1.1 sideways tiles one radius', new Set(v.rad).size === 1, v.rad); ok('1.3 sideways pictures one line', Math.max(...v.ic) - Math.min(...v.ic) <= 1, v.ic); ok('1.3 labels start one line', Math.max(...v.lab) - Math.min(...v.lab) <= 1, v.lab); }
   for (const sz of ['t','p','c']) { const v = await ev(sz, 'open', `return [getComputedStyle(document.querySelector('.grp')).borderTopLeftRadius, getComputedStyle(document.querySelector('.row button')).borderTopLeftRadius]`); ok(`1.2 ${sz} grp radius = tiles`, v[0] === v[1], v); }
   // 1.4 drag rail gap

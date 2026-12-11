@@ -314,3 +314,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 21:03 UTC (card): visitors sign in before they play, as now; no play-before-sign-in on the landing.
 - 2026-12-11 21:04 UTC: the landing follows V1's landing (RukenAppV1 /about: Lyft's order, wall of clips behind the words, audience cards, price, steps, real app pictures, makers' pay, closing photo cards, built in the open), which was much better.
 - 2026-12-11 21:11 UTC: both V1 landing lines still hold for V2: no ads before or during a game; most of Ruken's code is on GitHub, the feed's picking and anti-cheat stay private.
+- 2026-12-11 21:33 UTC: "proceed to 3 loop": run the three review passes (E2E, visual, consistency) on step 3's pages.
+- 2026-12-11 21:36 UTC: "Do these": draw the three items left from step 3: help article pages (each quick answer its own page), joining through the App Store or Google Play inside the apps, and the achievement pop-up plus extras while playing.
+- 2026-12-11 21:37 UTC: halt the step 3 review and reset it until those pages are drawn; then the three passes start fresh on everything.
