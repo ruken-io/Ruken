@@ -83,7 +83,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Search
 
 **Slice 3: Accounts and play**
-- [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games come off Ruken; the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
+- [ ] As V1: the text code screen, "What should friends call you?", About you (birthday kept, country and state filled in); change name, phone and password; a deleted maker's games stay up, handed to their studio or to Ruken (owner 19:29 UTC 12-06); the game page's media marks each thumbnail as a screenshot or a video (owner, 2026-12-05 07:47 UTC)
 - [ ] Sign up and sign in with phone and password (existing accounts work); birth date at sign-up, under-13s refused
 - [ ] Only countries where both Coinflow takes payments and our texts (Twilio Verify) arrive can sign up; one list in one place; anyone else sees a plain "Ruken isn't in your country yet" with a wishlist-style "Tell me when" (owner, 2026-12-05 17:24 UTC, "for now")
 - [ ] Cookie consent notice and gating (ported)
@@ -444,7 +444,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Reports queue; take down a game or page; suspend an account; remove a review, each with a reason (main design 5.5; apps spec) | 8 | Needs |
 | Photos and banners checked for nudity and violence; links checked against an unsafe-sites list (apps spec) | 8 | Needs (the held states) |
 | Every staff action recorded; money actions need a second person (main design 5.5) | 8 | Needs |
-| A deleted maker's games come off Ruken (purge takes games off) | 3 | No screen |
+| A deleted maker's games stay up, handed to their studio or to Ruken if nobody takes them (owner 19:29 UTC 12-06) | 3 | Drawn (profile Delete card) |
 
 ### Topic 12: Texts, help and Ruken's own pages
 
