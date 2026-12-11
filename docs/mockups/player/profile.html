@@ -1831,6 +1831,65 @@ body.lgrid .yours { order: -2; }
   @media (max-width: 600px) and (orientation: portrait) { .strms { gap: 6px; } .strms a { min-height: 40px; padding: 0 12px 0 6px; gap: 8px; font-size: .92rem; } .strms .pl2 { padding: 5px 8px; font-size: .8rem; } }
   @media (max-height: 500px) and (orientation: landscape) { .strms { justify-content: flex-start; } .strms a { min-height: 38px; font-size: .9rem; } }
   @media (min-width: 1100px) and (min-height: 600px) { .strms { justify-content: flex-start; } }
+
+/* ===== Owner 2026-12-11 13:59 UTC: "allowing people to switch account types in the banner area between maker, member,
+   creator and making the tabs shown switch off that". One page; a Member / Maker / Creator switch on the banner, one
+   segment per type the person has (none with one type); the tabs follow the picked type. Set by pickView():
+   body[data-view] mem|mak|cre, [data-types] how many, [data-has] which, [data-tab] the picked tab button. ===== */
+.vsw { display: none; position: absolute; top: 12px; right: 12px; z-index: 1; gap: 2px; padding: 4px; border-radius: 26px; }
+body[data-types="2"] .vsw, body[data-types="3"] .vsw { display: flex; }
+.vsw .vw { display: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; color: #fff; font: 600 1rem/1 var(--font-text); white-space: nowrap; }
+body[data-has~="mem"] .vsw .vw-mem, body[data-has~="mak"] .vsw .vw-mak, body[data-has~="cre"] .vsw .vw-cre { display: inline-flex; }
+.vsw .vw .icon { display: none; width: 18px; height: 18px; }
+body[data-view="mem"] .vsw .vw-mem, body[data-view="mak"] .vsw .vw-mak, body[data-view="cre"] .vsw .vw-cre { background: rgb(255 255 255 / .16); color: var(--pay-light); padding-left: 10px; }
+body[data-view="mem"] .vsw .vw-mem .icon, body[data-view="mak"] .vsw .vw-mak .icon, body[data-view="cre"] .vsw .vw-cre .icon { display: inline-block; }
+.vdot { display: none; width: 9px; height: 9px; border-radius: 50%; corner-shape: round !important; background: #e2625e; box-shadow: 0 0 0 3px rgb(226 98 94 / .3); flex: none; }
+body.onair .vdot { display: inline-block; } .seg .s10 .vdot { margin-left: 7px; vertical-align: 1px; }
+body.pad.swpad .vsw .vw.pf { outline: 3px solid #fff; outline-offset: -1px; } body.pad.swpad .acts .follow { outline: none; }
+body.nobanner .cover .vsw { position: relative; inset: auto; background: var(--felt-raised) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; margin: 4px 0 8px 10px; }
+body.nobanner .cover:has(.vsw) { flex-wrap: wrap; column-gap: 10px; } body.nobanner .cover .vsw.vsw { transform: none; left: auto; top: auto; margin: 4px 0 8px; }
+body.nobanner .vsw .vw:not(:is([data-view="mem"] .vw-mem, [data-view="mak"] .vw-mak, [data-view="cre"] .vw-cre)) { color: var(--chalk); }
+/* The tabs per type: Member = Library (yours), Reposts, Reviews, Saved and Liked (yours); Maker = Games, Work while
+   Open to work is on; Creator = Clips, Streams. The maker's chosen top only shows in the Maker view. */
+.seg .s10 { display: none; }
+body[data-view] .seg button { display: none !important; }
+body[data-view="mem"] .seg :is(.s1, .s2), body[data-view="mem"].mine .seg :is(.s8, .s5, .s6),
+body[data-view="mak"] .seg .s0, body[data-view="mak"]:not(.notopen) .seg .s7, body[data-view="cre"] .seg :is(.s9, .s10) { display: block !important; }
+body[data-view][data-view] .seg button { background: none !important; color: var(--sage) !important; }
+body[data-view][data-tab="s0"] .seg .s0, body[data-view][data-tab="s1"] .seg .s1, body[data-view][data-tab="s2"] .seg .s2, body[data-view][data-tab="s5"] .seg .s5,
+body[data-view][data-tab="s6"] .seg .s6, body[data-view][data-tab="s7"] .seg .s7, body[data-view][data-tab="s8"] .seg .s8, body[data-view][data-tab="s9"] .seg .s9,
+body[data-view][data-tab="s10"] .seg .s10 { background: var(--chalk) !important; color: var(--felt-deep) !important; }
+body.custom[data-view][data-view] .seg button { color: #34454c !important; }
+body.custom[data-view][data-tab="s0"] .seg .s0, body.custom[data-view][data-tab="s1"] .seg .s1, body.custom[data-view][data-tab="s2"] .seg .s2, body.custom[data-view][data-tab="s5"] .seg .s5,
+body.custom[data-view][data-tab="s6"] .seg .s6, body.custom[data-view][data-tab="s7"] .seg .s7, body.custom[data-view][data-tab="s8"] .seg .s8 { background: #34454c !important; color: #ebd3a2 !important; }
+body.maker:not([data-view="mak"]) :is(.feat, .chips, .bigl) { display: none !important; }
+body[data-view]:not([data-view="mak"]) .acts .layb { display: none !important; }
+body[data-view] .who .strms { display: none !important; }
+body[data-view="mem"] .yours .rnum { display: none !important; }
+.mknum { display: none !important; } body[data-view="mak"].mine:not(.tworks, .tload, .tfail, .newmk) .mknum { display: grid !important; }
+.mknum .rw > .icon:first-child { width: 18px; height: 18px; color: var(--sage); }
+/* Streams: their Twitch and Kick, with Live now while they stream. */
+.strv { display: none; gap: 10px; } body.tstreams .strv { display: grid; }
+body.tstreams :is(.grid, .works, .revs, .people, .tabnone, .tskel, .tfailb, .onlyyou) { display: none !important; }
+.sch { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 18px 10px 12px; border-radius: 24px; background: var(--felt-raised); color: var(--chalk); text-decoration: none; }
+.sch .pl2 { flex: none; padding: 8px 12px; border-radius: 14px; background: var(--felt); font: 700 .92rem/1 var(--font-text); }
+.sch .stx { flex: 1; min-width: 0; display: grid; gap: 5px; } .sch b { font: 600 1.15rem/1.1 var(--font-text); } .sch small { font: 400 .98rem/1.2 var(--font-text); color: var(--sage); }
+.sch > .icon { color: var(--sage); flex: none; }
+.sch .lv1 { display: none; } body.onair .sch .lv1 { display: block; color: #ffb4a8; } body.onair .sch .lv0 { display: none; }
+body.onair .strv .sch:first-child { box-shadow: inset 0 0 0 2px #e2625e; }
+/* Upright phone: the switch sits at the banner's foot, between the song and the picture; every tab set fits the row. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body:is([data-types="2"], [data-types="3"]):not(.nobanner) .cover { height: 168px !important; }
+  .vsw { top: 70px; left: 50%; right: auto; transform: translateX(-50%); }
+  .vsw .vw { padding: 0 13px; font-size: .95rem; }
+  body[data-view] .seg { grid-auto-columns: minmax(max-content, 1fr); overflow: visible; mask-image: none !important; }
+  body[data-view] .seg button { padding: 0 5px !important; font-size: .88rem; }
+  body[data-view] .seg .s8 .icon { margin-right: 4px; width: 14px; height: 14px; }
+  .sch { min-height: 68px; } .sch b { font-size: 1.05rem; }
+}
+body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !important; }
+#editp .shwpick { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+@media (max-height: 500px) and (orientation: landscape) { .vsw { top: 8px; right: 8px; padding: 3px; } .vsw .vw { min-height: 40px; padding: 0 12px; font-size: .92rem; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1847,6 +1906,7 @@ body.lgrid .yours { order: -2; }
   </header>
   <div class="cover" aria-label="Banner"><div class="clip cv-mk" data-scene="mossWide"></div><div class="clip cv-pl" data-scene="tavern"></div><div class="clip cv-st" data-scene="neon"></div>
     <button class="song glass" onclick="go(document.body.classList.contains('songon') ? '' : 'songload')"><span class="art"></span><span class="stx"><b><span class="s-mk">Moss Waltz</span><span class="s-pl">Rainy Window</span><span class="s-st">Three Friends</span></b><small class="sk0"><span class="s-mk">Lumi</span><span class="s-pl">June Fields</span><span class="s-st">The Ponds</span> · <span class="from">Spotify</span></small><small class="sk1">This song won't play</small></span><span class="eq3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp sp0" aria-label="Play the song"><i data-icon="play"></i></span><span class="sp spw" aria-label="Starting the song"><span class="spin"></span></span><span class="sp sp1" aria-label="Stop the song"><i data-icon="pause"></i></span><span class="sp sp2" aria-label="Try again" onclick="event.stopPropagation(); go('')"><i data-icon="restart"></i></span></button>
+    <div class="vsw glass" role="tablist" aria-label="Show this page as"><button class="vw vw-mem" role="tab" onclick="view('vmem')"><i data-icon="check"></i><span data-es="Miembro">Member</span></button><button class="vw vw-mak" role="tab" onclick="view('vmak')"><i data-icon="check"></i><span data-es="Creador de juegos">Maker</span></button><button class="vw vw-cre" role="tab" onclick="view('vcre')"><i data-icon="check"></i><span>Creator</span><span class="vdot" aria-label="Live now"></span></button></div>
   </div>
   <div class="pmsg"><span class="skel"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span>
     <div class="pm pfail0"><span class="bigi"><i data-icon="nowifi"></i></span><b>This page didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid pf" onclick="go('pload')"><i data-icon="restart"></i>Try again</button></div>
@@ -1892,7 +1952,8 @@ body.lgrid .yours { order: -2; }
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
     <div class="lvbar"><span class="ldot"></span><span><b>Live now on Twitch</b><small>Playing Moss Runner · 1.2K watching</small></span><a href="feed-a-reels.html#fresh.live.watch"><i data-icon="live"></i>Watch</a></div>
-    <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button><button class="s9" onclick="tab('tclips')">Fan clips</button></div>
+    <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button><button class="s9" onclick="tab('tclips')">Clips</button><button class="s10" onclick="tab('tstreams')">Streams<span class="vdot" aria-label="Live now"></span></button></div>
+    <div class="rows mknum"><button class="rw" onclick="go('nump')"><i data-icon="lock"></i><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0">1,240 visits<span class="l7">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <section class="yours" aria-label="Only you see this">
       <p class="lockline"><i data-icon="lock"></i><span class="lk-me" data-es="Solo tú ves esto.">Only you see this.</span><span class="lk-tm">Only your team sees this.</span></p>
@@ -1931,6 +1992,11 @@ body.lgrid .yours { order: -2; }
       <a class="tile sv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="moss"></div><b>Coin Hill</b></a>
       <a class="tile lv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="moss"></div><b>Leaf Jump</b></a>
       <a class="tile lv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></a>
+    </div>
+    <div class="strv">
+      <a class="sch" href="https://www.twitch.tv" target="_blank" rel="noopener"><span class="pl2">Twitch</span><span class="stx"><b><span class="n-mk">pixelfern</span><span class="n-pl">rosaplays</span></b><small class="lv1">Live now · Playing Moss Runner</small><small class="lv0">Not live right now</small></span><i data-icon="next"></i></a>
+      <a class="sch" href="https://kick.com" target="_blank" rel="noopener"><span class="pl2">Kick</span><span class="stx"><b><span class="n-mk">pixelfern</span><span class="n-pl">rosaplays</span></b><small>Not live right now</small></span><i data-icon="next"></i></a>
+      <p class="fine">Streams of Ruken games show in the feed while they're live.</p>
     </div>
     <div class="works">
       <button class="wk" onclick="tab('tworks.wview')"><span class="wth"><span class="clip" data-scene="mossWide"></span><span class="kind glass"><i data-icon="image"></i>Pictures</span></span><b>Pixel art for Leaf Jump</b><small>Characters and tiles</small></button>
@@ -2175,6 +2241,9 @@ body.lgrid .yours { order: -2; }
   <div class="rmid"><div class="ecol ec1">
     <div class="epic"><span class="face"></span><button class="pf" onclick="go('editp.picp')"><i data-icon="image"></i>New picture</button></div>
     <label class="fl fbio"><span><span class="n-mk">One line about you</span><span class="n-pl">One line about you</span><span class="n-st">One line about the studio</span></span><span class="fld bio2"><span class="n-mk">Small bright games about moss, coins and frogs. New one every month.<span class="ll"> Every month there is a new one, with new frogs and new coins to find.</span><span class="caret"></span></span><span class="n-pl">Cozy games after work. I review everything I finish.<span class="caret"></span></span><span class="n-st">Three friends making short, happy games.<span class="caret"></span></span></span><span class="ferr e-long">That's too long. Keep it to 100 letters.</span></label>
+    <h3 class="shwrow">Show my page as</h3>
+    <div class="fonts shwrow shwpick"><button class="fr sw-mem" onclick="go('editp.eshow.mainmem')"><span data-es="Miembro">Member</span><i data-icon="check"></i></button><button class="fr sw-mak" onclick="go('editp.eshow.mainmak')"><span>Maker</span><i data-icon="check"></i></button><button class="fr sw-cre" onclick="go('editp.eshow.maincre')"><span>Creator</span><i data-icon="check"></i></button></div>
+    <p class="fine shwrow">People see this first. They can switch.</p>
     <h3>Banner</h3>
     <div class="ebanner"><span class="clip e-mk" data-scene="mossWide"></span><span class="clip e-pl" data-scene="tavern"></span><span class="clip e-st" data-scene="neon"></span><b class="enob">No banner</b></div>
     <div class="two2"><button onclick="go('editp.picp.bpic')"><i data-icon="image"></i>Picture</button><button class="on bvo" onclick="go('editp.picp.bvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button></div>
@@ -2390,15 +2459,27 @@ body.lgrid .yours { order: -2; }
 /* Every tap keeps the page you are on (E2E pass 12-06): go('x') = this page's type, layout and mine/signed out/gamepad, then x. */
 const base = keepTab => { const c = document.body.classList; const t = c.contains('player') ? 'player' : c.contains('team') ? 'team' : 'maker'; let h = t;
   if (t === 'maker') h += '.' + (['llinks', 'lgrid'].find(x => c.contains(x)) || 'lbig');
-  for (const k of ['creator', 'onair', 'mine', 'signedout', 'pad', 'custom', 'notopen', 'les', 'nobanner', 'newmk', 'newpl', 'rpnone', 'rvnone', 'svnone', 'lvnone', 'wnone', 'viewer', 'nomemb', 'solo']) if (c.contains(k)) h += '.' + k;
+  for (const k of ['vmem', 'vmak', 'vcre', 'mainmem', 'mainmak', 'maincre', 'creator', 'onair', 'mine', 'signedout', 'pad', 'custom', 'notopen', 'les', 'nobanner', 'newmk', 'newpl', 'rpnone', 'rvnone', 'svnone', 'lvnone', 'wnone', 'viewer', 'nomemb', 'solo']) if (c.contains(k)) h += '.' + k;
   for (const k of c) if (/^p-/.test(k)) h += '.' + k;
   if (keepTab !== false) { const t = curtab(); if (t) h += '.' + t; } return h; };
 const go = s => { location.hash = base() + (s ? '.' + s : ''); };
 /* Fable E2E rerun 12-11: tabs, lists, Play and the menu bar keep the page you are on. */
 const C = k => document.body.classList.contains(k);
-const TABS = ['tgames', 'tposts', 'treviews', 'tpeople', 'tworks', 'tsaved', 'tliked', 'tclips'];
+const TABS = ['tgames', 'tposts', 'treviews', 'tpeople', 'tworks', 'tsaved', 'tliked', 'tclips', 'tstreams'];
 const curtab = () => TABS.find(C) || '';
-const tab = t => { location.hash = base(false) + (t ? '.' + t : ''); };
+/* One page, a Member / Maker / Creator switch on the banner (owner 2026-12-11 13:59 UTC); the tabs follow the picked type.
+   Types: Member always; Maker on a maker's page; Creator with .creator. A studio's team page has no switch.
+   The page opens on the person's main type (Maker, else Creator, else Member); .vmem .vmak .vcre pick another. */
+let implied = null;
+const types = () => C('team') ? [] : ['mem', ...(C('maker') ? ['mak'] : []), ...(C('creator') ? ['cre'] : [])];
+const mainView = () => { const t = types(), m = ['mainmem', 'mainmak', 'maincre'].find(C); if (m && t.includes(m.slice(4))) return m.slice(4); return t.includes('mak') ? 'mak' : t.includes('cre') ? 'cre' : 'mem'; };
+const pickView = () => { const b = document.body, t = types(); if (!t.length) { delete b.dataset.view; delete b.dataset.types; return ''; }
+  let w = ['vmem', 'vmak', 'vcre'].find(C); w = w && w.slice(1);
+  if (!w) { const k = curtab(); w = ['tposts', 'treviews', 'tsaved', 'tliked'].includes(k) ? 'mem' : ['tclips', 'tstreams'].includes(k) ? 'cre' : ['tgames', 'tworks'].includes(k) ? 'mak' : mainView(); }
+  if (!t.includes(w)) w = t[0];
+  b.dataset.view = w; b.dataset.types = t.length; b.dataset.has = t.join(' '); b.dataset.main = mainView(); return w; };
+const view = x => { location.hash = base(false).replace(/\.v(mem|mak|cre)\b/g, '') + '.' + x; };
+const tab = t => { const w = document.body.dataset.view, x = base(false).replace(/\.v(mem|mak|cre)\b/g, '') + (w && w !== mainView() ? '.v' + w : ''); location.hash = x + (t ? '.' + t : ''); };
 const curlist = () => C('folg') ? 'folg' : 'fol';
 const curglib = () => 'glib' + (C('gwish') ? '.gwish' : C('gtest') ? '.gtest' : '');
 const play = () => { if (signed()) location.href = 'loading.html#game'; else go('needsign'); };
@@ -2420,12 +2501,14 @@ const fol2 = () => signed() ? go((document.body.classList.contains('folg') ? 'fo
 /* A state lower on the page scrolls there, so its shot shows it. */
 const AT = [['tgames', '.seg'], ['tposts', '.seg'], ['treviews', '.seg'], ['tpeople', '.seg'], ['tsaved', '.seg'], ['tliked', '.seg'], ['tworks', '.seg'], ['tload', '.seg'], ['tfail', '.seg'], ['soundon', '.feat'], ['clipfail', '.feat']];
 const v = () => {
-  const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' '); if (C('mine') && !curtab()) b.classList.add('tlib'); persona(); lang(); toastHome();
+  const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' '); const vw = pickView(); if (C('mine') && !curtab() && (C('team') || vw === 'mem')) b.classList.add('tlib'); implied = null; if (!curtab() && !C('team')) { implied = vw === 'cre' ? 'tclips' : vw === 'mem' && C('maker') && !C('mine') ? 'tposts' : null; if (implied) b.classList.add(implied); } if (vw) b.dataset.tab = C('tlib') ? 's8' : { tgames: 's0', tposts: 's1', treviews: 's2', tworks: 's7', tsaved: 's5', tliked: 's6', tclips: 's9', tstreams: 's10' }[curtab()] || (vw === 'mak' ? 's0' : vw === 'cre' ? 's9' : 's1'); else delete b.dataset.tab;
+  document.querySelectorAll('#editp .shwpick .fr').forEach(e => { e.classList.toggle('on', e.classList.contains('sw-' + mainView())); e.style.display = types().includes(e.className.match(/sw-(\w+)/)[1]) ? '' : 'none'; });
+  document.querySelectorAll('.vsw .vw').forEach(e => e.classList.remove('pf')); if (C('swpad')) { const f = [...document.querySelectorAll('.vsw .vw')].find(e => e.offsetParent && !e.classList.contains('vw-' + vw)); if (f) f.classList.add('pf'); } persona(); lang(); toastHome();
   requestAnimationFrame(() => {
     b.classList.toggle('cardon', [...document.querySelectorAll('.rpanel')].some(p => getComputedStyle(p).display !== 'none'));
     b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px');
     scrollTo(0, 0); let t = null;
-    if (!b.classList.contains('player') || [...b.classList].some(k => k !== 'tposts' && AT.some(a => a[0] === k))) for (const [k, sel] of AT) if (b.classList.contains(k)) t = document.querySelector(sel);
+    if ((!b.classList.contains('player') || [...b.classList].some(k => k !== 'tposts' && AT.some(a => a[0] === k))) && !(implied && curtab() === implied)) for (const [k, sel] of AT) if (b.classList.contains(k)) t = document.querySelector(sel);
     if (t) scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10));
     if (location.hash === '#maker.lbig.mine') { const y = document.querySelector('.seg'); if (y) scrollTo(0, Math.max(0, y.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 10)); }
     const ow = document.querySelector('#editp .owsec'), m = document.querySelector('#editp .rmid');
@@ -2447,6 +2530,7 @@ const v = () => {
     if (b.classList.contains('badsite')) into('#editp .site', 80);
     if (b.classList.contains('noreach')) into('#editp .e-reach', 40);
     if (b.classList.contains('newlink')) into('#editp .lnew', 120);
+    if (b.classList.contains('eshow')) into('#editp h3.shwrow', 40);
     if (b.classList.contains('nobanner')) into('#editp .ebanner', innerHeight < 500 ? 56 : 40);
     if (b.classList.contains('nosong')) into('#editp .es0', 60);
     if (b.classList.contains('pad') && !b.classList.contains('keys') && !b.classList.contains('deleting')) { const f = [...document.querySelectorAll('.rpanel .pf')].find(e => e.offsetParent && e.closest('.rmid')); if (f && f.getBoundingClientRect().bottom > f.closest('.rmid').getBoundingClientRect().bottom - 30) into('#' + f.closest('.rpanel').id + ' .rmid .pf', 60); }
