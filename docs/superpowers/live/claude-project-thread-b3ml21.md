@@ -1,0 +1,4 @@
+- Task: fix the 31 Play consistency Fable findings (reviews/play-consistency-fable/fix-prompt.md), lane 1.
+- Last commit: (this commit) Play-only fixes in play.html, check 3.8 updated.
+- Next: owner's answer on the Feed/game page form looks (card in the mockups thread), then reshoot, fixed.md, PR.
+- Open decisions: owner card "Match Feed and game page to Play on three small form looks?" (08:29 UTC, waiting).
