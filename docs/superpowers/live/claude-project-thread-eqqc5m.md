@@ -1,4 +1,0 @@
-- Task: fix the 409 findings of the game page consistency Fable rerun (reviews/game-consistency-fable), lane 1, docs only.
-- Last commit: 83b7834 on main, fixes committed next (2026-12-11 03:29 UTC)
-- Next step: write fixed.md, open the draft PR, then ready and auto-merge on green.
-- Open decisions: none.
