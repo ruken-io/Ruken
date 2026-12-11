@@ -2322,7 +2322,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <p class="ok"><i data-icon="check"></i><span><b>5,000 people have played your games</b>8,412 so far.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>Your page shows your face or logo, and a line about you</b>Done.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
-      <p data-cl="ready:ok"><i data-icon="you" data-off="ready"></i><i data-icon="check" data-on="ready"></i><span><b>A photo ID for every Owner</b><span data-off="ready">A person checks it, then we delete it.</span><span data-on="ready">Checked, and deleted.</span></span><button class="plain" data-off="ready" onclick="location.hash='verify.idp'">Show it</button></p>
+      <p data-cl="ready:ok"><i data-icon="you" data-off="ready"></i><i data-icon="check" data-on="ready"></i><span><b>A photo ID for every Owner</b><span data-off="ready">Didit checks it for us. We never see it.</span><span data-on="ready">Checked by Didit.</span></span><button class="plain" data-off="ready" onclick="location.hash='verify.idp'">Show it</button></p>
       <p data-cl="ready:ok"><i data-icon="lock" data-off="ready"></i><i data-icon="check" data-on="ready"></i><span><b>Two-step sign-in for every Owner</b><span data-off="ready">Mia still needs to turn it on.</span><span data-on="ready">Mia has it on.</span></span><button class="plain" data-off="ready">Turn it on</button></p>
       <p data-cl="vno.!biz:badrow; ready:ok"><i data-icon="link" data-off="ready"></i><i data-icon="check" data-on="ready"></i><span><b>Show it's you</b><span data-on="ready">Found on cloudhop.games.</span><span data-off="vno ready">Put ruken.io/cloudhop on your own website, itch.io or YouTube page.</span><span data-on="vno">We couldn't find ruken.io/cloudhop on cloudhop.games.</span></span><button class="plain" data-off="vno ready" onclick="location.hash='verify.vsitep'">Check my link</button></p>
     </div>
@@ -2910,9 +2910,8 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
 </section>
 <section id="idp" class="rpanel done" role="dialog" aria-labelledby="idh">
   <div class="rtop"><h2 id="idh">Show your photo ID</h2><button class="x" aria-label="Close" onclick="location.hash='verify'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><p>A passport, driving licence or ID card. One person at Ruken looks at it, then we delete it.</p>
-    <div class="drops"><button class="drop"><span class="big"><i data-icon="photo"></i></span><b>Take a photo</b></button><button class="drop"><span class="big"><i data-icon="image"></i></span><b>Pick a photo</b></button></div></div>
-  <div class="rbot"><button class="go dim">Send</button></div>
+  <div class="rmid"><p>A passport, driving licence or ID card. Didit checks it for us, so nobody at Ruken sees it. We're only told it's you.</p></div>
+  <div class="rbot"><button class="go" data-cl="pad:ring">Start with Didit</button></div>
 </section>
 <section id="vsitep" class="rpanel done" role="dialog" aria-labelledby="vsh">
   <div class="rtop"><h2 id="vsh">Where did you put the link?</h2><button class="x" aria-label="Close" onclick="location.hash='verify'"><i data-icon="close"></i></button></div>
