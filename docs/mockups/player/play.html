@@ -608,7 +608,45 @@
     #xp .xi .xart { display: none; } #xp .xi .xb, #xp .xi .xyours { justify-self: start; min-height: 40px; }
     #xb .xi { display: none; } #xb .mid { gap: 6px; } #xb .xpay { padding: 6px 12px; }
     #xb .xnr { font-size: .88rem; }
-    body.pad #xp .xt span { display: none; }
+  }
+  /* ruken.io E2E fixes (2026-12-11, source 2089262): Extras five across sideways, dimmed with no connection (#open.hx.offline);
+     extras loading (#extras.xload) and didn't load (#extras.xlfail, .offline); "Buy · price" and "You have this"; the pass buy card
+     (#xbuy.pass); in the phone apps (#extras.app, #xbuy.app); how to pay without leaving the game (#xbuy.xchange); first card
+     (#xbuy.first, .typing); paying hides Change; no connection (#xbuy.xoff); Close on the card a game opens; gamepad word follows the top button. */
+  @media (max-height: 500px) and (orientation: landscape) { body.hx .card .mid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  body.hx.offline .grp .xtras { opacity: .4; pointer-events: none; }
+  .xsk, .xlf, .ap, .pv1, .xc1, .xgx, .xform, .xways, .xdone, .xobad, .xapl, .e1, .xl1 { display: none !important; }
+  .xsk { gap: 10px; } .xsk span { display: block; height: 84px; border-radius: 22px; background: var(--felt-raised); opacity: .7; }
+  body.xload #xp .xl, body.xlfail #xp .xl { display: none; } body.xload #xp .xsk { display: grid !important; }
+  body.xlfail #xp .xlf { display: grid !important; gap: 10px; justify-items: start; padding: 18px; border-radius: 22px; background: var(--felt-raised); } .xlf b { font: 600 1.2rem/1.2 var(--font-text); } .xlf p { margin: 0; color: var(--sage); font: 400 1rem/1.35 var(--font-text); } .xlf .solid { min-height: 48px; padding: 0 20px; border-radius: 16px; display: inline-flex; align-items: center; gap: 8px; }
+  body.offline .xlf .xl0 { display: none; } body.offline .xlf .xl1 { display: inline !important; }
+  body.app .wp { display: none; } body.app .ap { display: inline !important; } body.app .xapl { display: block !important; margin: 0; font: 400 .95rem/1.35 var(--font-text); color: var(--sage); }
+  body.app #xb .xchg { display: none; }
+  body.pass .pv0 { display: none; } body.pass .pv1 { display: inline !important; } body.pass .xart .clip.pv1 { display: block !important; }
+  body.xgame .xgx { display: grid !important; } body.xgame .e0 { display: none; } body.xgame .e1 { display: inline !important; }
+  .wr.small .later.kp { width: 100%; padding: 0 24px; font: 600 1.05rem/1 var(--font-text); }
+  body.xpaying #xb .xchg { display: none; } body.xpaying #xb :is(.xbk, .kp, .xgx) { opacity: .4; pointer-events: none; }
+  body.xoff #xb .x0 { display: none; } body.xoff #xb .x3 { display: inline-flex !important; align-items: center; gap: 10px; } body.xoff #xb .xobad { display: block !important; }
+  body.xchange #xb :is(.xc0, .xi, .xpw, .xtot, .xnr, .xfrom, .xpb, .kp, .xapl) { display: none !important; } body.xchange #xb .xc1 { display: inline !important; }
+  body.xchange #xb .xways { display: grid !important; gap: 8px; } body.xchange #xb .xdone { display: flex !important; }
+  .xways button { min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 18px; background: var(--felt-raised); font: 600 1.02rem/1 var(--font-text); text-align: left; } .xways .icon { width: 22px; height: 22px; flex: none; } .xways .tk { margin-left: auto; color: var(--pay-light); } .xways .on { box-shadow: inset 0 0 0 2px var(--pay-light); }
+  body.first #xb .xpw { display: none; } body.first #xb .xform { display: grid !important; gap: 10px; }
+  .xform label { display: grid; gap: 6px; font: 600 .92rem/1.2 var(--font-text); color: var(--sage); } .x2c { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fld { display: flex; align-items: center; min-height: 52px; padding: 0 14px; border-radius: 16px; background: var(--felt-raised); color: #fff; font: 500 1.05rem/1 var(--font-text); } .fld.on { box-shadow: inset 0 0 0 2px var(--pay-light); } .fld .ph { color: var(--sage); opacity: .8; }
+  body.pad.xbuy:not(.xchange, .first) #xb .xpb, body.pad.xgame #xb .xpb { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .gnote { left: 64px; transform: none; max-width: calc(100% - 76px); width: auto; }
+    #xp .xi { grid-template-columns: 64px minmax(0, 1fr); row-gap: 8px; } #xp .xi .xb, #xp .xi .xyours { grid-column: 2; justify-self: start; } #xp .xi .xyours { padding: 0; min-height: 32px; }
+    body.typing #xb .xform > label:last-child { display: none; }
+    body.typing #xb { bottom: 38vh !important; border-radius: 40px !important; max-height: calc(62vh - 8px); overflow: auto; } body.typing #xb :is(.xi, .xnr, .xfrom, .kp, .padbar) { display: none !important; } body.typing #xb::before { display: none; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.pad #xp .xt span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } body.pad #xp .xi { gap: 4px; }
+    body.pad #xp .bot .links { display: none; }
+    body.first #xb .xform { grid-template-columns: 1.4fr 1fr 1fr; } body.first #xb .x2c { display: contents; } body.first #xb .xform > label:last-child { display: none; }
+    body.xchange #xb .xways { grid-template-columns: 1fr 1fr; } body.xchange #xb .xways button { min-height: 46px; }
+    body.typing #xb { top: 6px !important; transform: translateX(-50%) !important; max-height: calc(48vh - 12px); overflow: hidden; } body.typing #xb :is(.top, .xtot, .xnr, .xfrom, .kp, .padbar, .xapl) { display: none !important; } body.typing #xb .xform { grid-template-columns: 1fr; } body.typing #xb .xform label:not(:first-child), body.typing #xb .x2c { display: none !important; }
+    .wr.small .later.kp { min-height: 46px; }
   }
 </style>
 </head>
@@ -714,28 +752,34 @@
     <header class="top"><button class="bk" aria-label="Back" onclick="go('open.hx')"><i data-icon="back"></i></button><h2 id="xph">Extras</h2></header>
     <div class="mid">
       <div class="xl">
-        <div class="xi"><span class="xart"><span class="clip" data-scene="moss"></span></span><span class="xt"><small>Season pass</small><b>Moss Pass</b><span>4 new levels and the gold frog hat. Pay once.</span></span><button class="xb">$4.99</button></div>
-        <div class="xi"><span class="xart"><span class="clip" data-scene="mossWide"></span></span><span class="xt"><small>Extra</small><b>Frog Island</b><span>8 new levels</span></span><button class="xb pf" onclick="go('xbuy')">$2.99</button></div>
-        <div class="xi"><span class="xart"><span class="clip" data-scene="tavern"></span></span><span class="xt"><small>Extra</small><b>Night colours</b><span>The whole game at night</span></span><span class="xyours"><i data-icon="check"></i>Yours</span></div>
+        <div class="xi"><span class="xart"><span class="clip" data-scene="moss"></span></span><span class="xt"><small>Season pass</small><b>Moss Pass</b><span>4 new levels and the gold frog hat. Pay once.</span></span><button class="xb" onclick="go('xbuy.pass' + (document.body.classList.contains('app') ? '.app' : ''))">Buy · <span class="wp">$4.99</span><span class="ap">$5.49</span></button></div>
+        <div class="xi"><span class="xart"><span class="clip" data-scene="mossWide"></span></span><span class="xt"><small>Extra</small><b>Frog Island</b><span>8 new levels</span></span><button class="xb pf" onclick="go('xbuy' + (document.body.classList.contains('app') ? '.app' : ''))">Buy · <span class="wp">$2.99</span><span class="ap">$3.29</span></button></div>
+        <div class="xi"><span class="xart"><span class="clip" data-scene="tavern"></span></span><span class="xt"><small>Extra</small><b>Night colours</b><span>The whole game at night</span></span><span class="xyours"><i data-icon="check"></i>You have this</span></div>
       </div>
+      <div class="xsk" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="xlf"><b>Extras didn't load</b><p><span class="xl0">Something went wrong on our side.</span><span class="xl1">Check your Wi-Fi or data, then try again.</span></p><button class="solid pf" onclick="go('extras')"><i data-icon="restart"></i>Try again</button></div>
     </div>
-    <footer class="bot"><button class="post solid" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
+    <footer class="bot"><p class="xapl">The App Store takes a cut, so prices here are a little higher than on ruken.io.</p><button class="post solid" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
     <div class="links"><button class="later" onclick="location.href='game.html#store'">The whole store</button></div>
     <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
   </section>
   <section class="wr small" id="xb" role="dialog" aria-labelledby="xbh">
-    <header class="top"><button class="bk xbk" aria-label="Back" onclick="go('extras')"><i data-icon="back"></i></button><h2 id="xbh">Buy Frog Island</h2></header>
+    <header class="top"><button class="bk xbk" aria-label="Back" onclick="xBack()"><i data-icon="back"></i></button><h2 id="xbh"><span class="xc0">Buy <span class="pv0">Frog Island</span><span class="pv1">Moss Pass</span></span><span class="xc1">How to pay</span></h2><button class="x xgx" aria-label="Close" onclick="go('closed')"><i data-icon="close"></i></button></header>
     <div class="mid">
       <p class="xfrom">Moss Runner opened this.</p>
-      <div class="xi"><span class="xart"><span class="clip" data-scene="mossWide"></span></span><span class="xt"><b>Frog Island</b><span>8 new levels for Moss Runner</span></span></div>
-      <div class="xpay"><span><small>Pay with</small><b>Card ending 4242</b></span><button class="xchg" onclick="location.href='game.html#store.buy.change'">Change</button></div>
-      <div class="xpay xtot"><span>Total</span><b>$2.99</b></div>
+      <div class="xi"><span class="xart"><span class="clip pv0" data-scene="mossWide"></span><span class="clip pv1" data-scene="moss"></span></span><span class="xt"><b><span class="pv0">Frog Island</span><span class="pv1">Moss Pass</span></b><span><span class="pv0">8 new levels for Moss Runner</span><span class="pv1">4 new levels and the gold frog hat. Pay once.</span></span></span></div>
+      <div class="xpay xpw"><span><small>Pay with</small><b><span class="wp">Card ending 4242</span><span class="ap">The App Store</span></b></span><button class="xchg" onclick="xH('xchange')">Change</button></div>
+      <div class="xform"><label>Card number<span class="fld on"><span>4242 4242 4242</span><span class="caret"></span></span></label><div class="x2c"><label>Expires<span class="fld"><span class="ph">MM / YY</span></span></label><label>Code on the back<span class="fld"><span class="ph">123</span></span></label></div><label>Name on card<span class="fld"><span class="ph">Your name</span></span></label></div>
+      <div class="xways"><button class="on"><i data-icon="card"></i><span>Card ending 4242</span><i data-icon="check" class="tk"></i></button><button><i data-icon="phone"></i><span>Apple Pay</span></button><button><i data-icon="coin"></i><span>Pay with crypto</span></button><button onclick="xH('first')"><i data-icon="plus"></i><span>Add a card</span></button></div>
+      <div class="xpay xtot"><span>Total</span><b><span class="pv0"><span class="wp">$2.99</span><span class="ap">$3.29</span></span><span class="pv1"><span class="wp">$4.99</span><span class="ap">$5.49</span></span></b></div>
       <p class="xnr">This can't be refunded.</p>
+      <p class="xapl">The App Store takes a cut, so it's <span class="pv0">$3.29 here, $2.99</span><span class="pv1">$5.49 here, $4.99</span> on ruken.io.</p>
     </div>
-    <footer class="bot"><p class="bad xbad">Your card didn't go through, so nothing was taken. Try again, or use another card.</p>
-    <button class="post solid pf" onclick="go('xgot')"><span class="x0">Pay $2.99</span><span class="x2"><span class="spin"></span>Paying</span><span class="x3"><i data-icon="restart"></i>Try again</span></button>
-    <div class="links"><button class="later" onclick="go('closed')">Keep playing</button></div>
-    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+    <footer class="bot"><p class="bad xbad">Your card didn't go through, so nothing was taken. Try again, or use another card.</p><p class="bad xobad">That didn't go through, so nothing was taken. Check your Wi-Fi or data, then try again.</p>
+    <button class="post solid pf xpb" onclick="go('xgot')"><span class="x0">Pay <span class="pv0"><span class="wp">$2.99</span><span class="ap">$3.29</span></span><span class="pv1"><span class="wp">$4.99</span><span class="ap">$5.49</span></span></span><span class="x2"><span class="spin"></span>Paying</span><span class="x3"><i data-icon="restart"></i>Try again</span></button>
+    <button class="post solid xdone" onclick="xH('')">Done</button>
+    <button class="later kp" onclick="go('closed')">Keep playing</button>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd><span class="e0">Back</span><span class="e1">Close</span></span><span><kbd class="dp"></kbd>Move</span></div></footer>
   </section>
   <!-- After paying, and when a game reports an achievement: a small note at the top edge, never over the game's middle. New games
        show just "New" until about 50 people have played (owner 2026-12-05); then the share of players who have it. #ach, #ach.anew. -->
@@ -755,6 +799,10 @@
 </main>
 <script>
   /* go(): keeps the side the R tab is on, so every card opens on that side. */
+  /* Buy card while playing: keep the item (pass), the app and the gamepad when moving between its states. */
+  const xKeep = () => [...document.body.classList].filter(k => ['xbuy', 'xgame', 'pass', 'app', 'pad', 'rside'].includes(k));
+  const xH = x => { location.hash = [...xKeep().filter(k => k !== 'rside'), ...(x ? x.split('.') : [])].join('.') + (document.body.classList.contains('rside') ? '.rside' : ''); };
+  const xBack = () => { const c = document.body.classList; if (c.contains('xchange') || c.contains('first')) xH(''); else go('extras' + (c.contains('app') ? '.app' : '') + (c.contains('pad') ? '.pad' : '')); };
   const go = h => { const r = document.body.classList.contains('rside'); location.hash = h === 'closed' ? (r ? 'closedright' : 'closed') : h === 'open' ? (r ? 'openright' : 'open') : (r ? h + '.rside' : h); };
   const v = () => { const b = document.body; b.className = (location.hash || "#closed").slice(1).split(".").join(" "); const c = b.classList; if (c.contains('openright') || c.contains('closedright')) c.add('rside'); requestAnimationFrame(() => { b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'); requestAnimationFrame(fit); }); }; v(); addEventListener('hashchange', v);
   /* fit(): a scroll area whose whole content shows drops its fade and the fade's room, so nothing looks cut or faded. */

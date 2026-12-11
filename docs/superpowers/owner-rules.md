@@ -318,3 +318,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 21:36 UTC: "Do these": draw the three items left from step 3: help article pages (each quick answer its own page), joining through the App Store or Google Play inside the apps, and the achievement pop-up plus extras while playing.
 - 2026-12-11 21:37 UTC: halt the step 3 review and reset it until those pages are drawn; then the three passes start fresh on everything.
 - 2026-12-11 22:49 UTC (card): someone who can't sign in reaches Ask Ruken by text, with no sign-in.
+- 2026-12-11 22:55 UTC (card): cookies: sign-in cookies are always on with no yes needed; the cookie notice, Settings and the Cookies page all offer the same two switches (finds what breaks, shows what people like).
