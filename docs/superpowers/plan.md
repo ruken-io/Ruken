@@ -267,7 +267,7 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Play | (no button yet) | Extras while playing, and the buy card a game opens; back in the game with it unlocked | 9 | 9 |
 | Play | (no button yet) | The achievement pop-up when a game reports one | 2 | 9 |
 | Studio, Help from Ruken | Read (each quick answer) | Help articles | 12 | 11 |
-| Studio, Files and Ruken kit | Three.js, PixiJS, Godot, Unity, GameMaker, Bevy, Unreal; Guide; 2-minute guide; What we're watching (Unreal); How your game tells Ruken | The engine guides and the kit guide | 7 | 4 |
+| Studio, Files and Ruken kit | Custom web (Three.js, PixiJS), Godot, Unity, Unreal, GameMaker, Bevy; Guide; 2-minute guide; How your game tells Ruken | The engine guides and the kit guide | 7 | 4 |
 | Studio, Check and send | Why we check games; How it works | Why and how Ruken checks a game | 7 | 4 |
 | Studio, Agreement | Read the whole deal | The maker agreement in full | 7 | 4 |
 | Studio, Money | Change (bank); Leo can add a bank or a crypto wallet | Add a bank or a crypto wallet through Coinflow | 10 | 10 |
