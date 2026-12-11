@@ -849,6 +849,8 @@
   body.longcap.capopen::before { content: ""; position: fixed; inset: 0; background: linear-gradient(to top, rgb(16 28 22 / .85) 0, rgb(16 28 22 / .55) 55%, transparent 85%); pointer-events: none; z-index: 1; }
   body.longcap.capopen .who { z-index: 3; }
   @media (max-height: 500px) and (orientation: landscape) { body.longcap .capmore { min-height: 32px; } body.longcap.capopen .caption { max-height: 96px; } body.longcap.capopen .who { top: auto; } }
+  /* Members in Search (step 3, 2026-12-11; plan topic 8, slice 7): #search.srmem adds a Members group after Makers. */
+  #search .srm { display: none !important; } body.srmem #search h3.srm { display: block !important; } body.srmem #search .mk.srm { display: grid !important; }
 </style>
 </head>
 <body>
@@ -1019,6 +1021,9 @@
       <h3>Makers</h3>
       <div class="mk mk1"><a class="mkl" href="profile.html#maker.lbig"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Moss Works</b><small>4 games</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
       <div class="mk"><a class="mkl" href="profile.html#maker.lbig"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#c98b5b)"></span><span><b>Mossy Mia</b><small>1 game</small></span></a><button class="fw">Follow</button></div>
+      <h3 class="srm">Members</h3>
+      <div class="mk srm"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#f6a07a,#e8455f)"></span><span><b>Mossfan</b><small>ruken.io/@mossfan</small></span></a><button class="fw">Follow</button></div>
+      <div class="mk srm"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#006eb8)"></span><span><b>Rosa Moss</b><small>ruken.io/@rosamoss · Follows you</small></span></a><button class="fw">Follow</button></div>
     </div>
     <div class="s s2 msg"><span class="big"><i data-icon="search"></i></span><h2>Nothing found</h2><p>Check the spelling, or try a shorter word.</p></div>
     <div class="s s3 msg"><span class="swait" role="status" aria-label="Looking"></span><p>Looking</p></div>

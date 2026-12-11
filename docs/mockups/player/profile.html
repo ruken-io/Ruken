@@ -2301,6 +2301,63 @@ body.newmk #delp .mkdel { display: none !important; }
 body.cardon { position: relative; } body.cardon .rdim { position: absolute !important; inset: 0 !important; height: auto !important; }
 body.wview .screen { height: 100vh; overflow: hidden; }
 /* CONS-END */
+
+  /* Step 3 (ruken.io and the leftovers, 2026-12-11): Settings rows for texts, People, video quality, membership and
+     Ruken's own pages; what friends see; Block, Mute and Restrict behind the ⋯ button on another member's page (owner card
+     20:43 UTC); membership free in the public beta, $9.99 a month after launch (owner 20:44 UTC). */
+  .moreb { display: none !important; } body:not(.mine):not(.team) .moreb { display: grid !important; }
+  body:is(.pmenu, .blockq, .restrq, .snote, .speople, .svid, .smem, .cancelq, .refundq, .sfriends) .rdim { display: block; }
+  body.pmenu #pmenup, body.blockq #blockqp, body.restrq #restrqp, body.snote #snotep, body.speople #speoplep, body.svid #svidp,
+  body.smem #smemp, body.cancelq #cancelqp, body.refundq #refundqp, body.sfriends #sfriendsp { display: flex; }
+  body:is(.cancelq, .refundq) #smemp { display: none !important; }
+  .rows + .rows.own { margin-top: 2px; }
+  .mrow { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 18px; width: 100%; color: var(--chalk); text-align: left; font: 600 1.1rem/1.2 var(--font-text); }
+  .mrow + .mrow { border-top: 1px solid rgb(255 255 255 / .1); }
+  .mrow > span { flex: 1; } .mrow small { display: block; margin-top: 4px; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .mrow > .icon { width: 24px; height: 24px; color: var(--pay-light); flex: none; } .mrow.mred, .mrow.mred > .icon { color: #ffb4a8; }
+  .pseg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 22px; background: var(--felt-raised); }
+  .pseg button { min-height: 50px; border-radius: 18px; font: 600 1rem/1 var(--font-text); color: var(--sage); }
+  .pseg button.on { background: var(--felt-deep); color: var(--pay-light); }
+  .prow { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 12px 0 14px; }
+  .prow + .prow { border-top: 1px solid rgb(255 255 255 / .1); }
+  .prow .face { width: 44px; height: 44px; border-radius: 14px; flex: none; box-shadow: none; }
+  .prow > span { flex: 1; min-width: 0; } .prow b { display: block; font: 600 1.05rem/1.2 var(--font-text); } .prow small { display: block; margin-top: 3px; font: 400 .92rem/1.2 var(--font-text); color: var(--sage); }
+  .prow button { min-height: 44px; padding: 0 16px; border-radius: 16px; background: var(--felt); font: 600 .98rem/1 var(--font-text); flex: none; }
+  .pl-b, .pl-m, .pl-r, .pl-0 { display: none !important; }
+  body.speople:not(.pmuted):not(.prestr):not(.pnone) .pl-b, body.pmuted:not(.pnone) .pl-m, body.prestr:not(.pnone) .pl-r { display: grid !important; } body.pnone .pl-0 { display: grid !important; }
+  .pseg .t-b, .pseg .t-m, .pseg .t-r { } body.speople:not(.pmuted):not(.prestr) .pseg .t-b, body.pmuted .pseg .t-m, body.prestr .pseg .t-r { background: var(--felt-deep); color: var(--pay-light); }
+  .pempty { justify-items: center; gap: 8px; padding: 28px 16px; text-align: center; border-radius: 24px; background: var(--felt-raised); } .pempty b { font: 400 1.4rem/1.1 var(--font-display); } .pempty span { color: var(--sage); }
+  .vq { display: grid; gap: 8px; }
+  .vq button { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 0 18px; border-radius: 20px; background: var(--felt-raised); text-align: left; font: 600 1.1rem/1.2 var(--font-text); }
+  .vq button > span { flex: 1; } .vq small { display: block; margin-top: 4px; font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+  .vq button.on { background: var(--felt-deep); color: var(--pay-light); } .vq button.on::after { content: ""; width: 22px; height: 22px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .vq .q-s { display: none; } body.vsave .vq .q-a { background: var(--felt-raised); color: var(--chalk); } body.vsave .vq .q-a::after { display: none; }
+  body.vsave .vq .q-sv { background: var(--felt-deep); color: var(--pay-light); } body.vsave .vq .q-sv::after { content: ""; width: 22px; height: 22px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .mcard { display: grid; gap: 6px; padding: 18px; border-radius: 24px; background: var(--felt-raised); }
+  .mcard .mk { font: 600 .95rem/1 var(--font-text); color: var(--pay-light); } .mcard b { font: 400 1.7rem/1.1 var(--font-display); } .mcard span { color: var(--sage); font: 400 1rem/1.4 var(--font-text); }
+  .m-free, .m-paid, .m-gone, .m-none, .m-back { display: none !important; }
+  body.smem:not(.mpaid):not(.cancelled):not(.notmem):not(.refunded) .m-free { display: grid !important; }
+  body.mpaid:not(.cancelled):not(.refunded) .m-paid, body.cancelled .m-gone, body.notmem .m-none, body.refunded .m-back { display: grid !important; }
+  .rbot .m-free, .rbot .m-paid, .rbot .m-gone, .rbot .m-none, .rbot .m-back { justify-self: stretch; }
+  body:is(.smem) .rbot .mrow2 { display: flex; }
+  .ntgl { display: grid; gap: 8px; }
+  .ntgl .tgl .sw.off { background: rgb(255 255 255 / .2); } .ntgl .tgl .sw.off::after { right: auto; left: 4px; }
+  body.nstop .ntgl .sw { background: rgb(255 255 255 / .2); } body.nstop .ntgl .sw::after { right: auto; left: 4px; }
+  .nst { display: none !important; } body.nstop .nst { display: flex !important; }
+  .fpr, a.rw { color: inherit; text-decoration: none; }
+  .fplay { display: none; } body.friend:not(.mine) .fplay { display: grid; }
+  .fplay { gap: 8px; width: 100%; margin: 4px 0 6px; }
+  .fpr { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px 8px 8px; border-radius: 22px; background: var(--felt-raised); text-align: left; }
+  .fpr .th { position: relative; width: 76px; height: 48px; border-radius: 14px; overflow: hidden; flex: none; } .fpr .th .clip { position: absolute; inset: 0; display: block !important; }
+  .fpr > span:not(.th) { flex: 1; min-width: 0; } .fpr small { display: block; font: 600 .9rem/1 var(--font-text); color: var(--sage); } .fpr b { display: block; margin-top: 5px; font: 600 1.05rem/1.2 var(--font-text); }
+  .fpr .ldot2 { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #a8eab3; corner-shape: round !important; }
+  .fpr > .icon { width: 22px; height: 22px; color: var(--sage); flex: none; }
+  body.blocked .pmsg { display: grid; } body.blocked :is(.cover, .page) { display: none; } body.blocked .blk0 { display: grid; }
+  body.blocked .pm :is(.solid, .alt2) { min-width: 220px; justify-content: center; }
+  body:is(.muteon, .restricted, .unblocked, .restored) .gtoast { display: block; }
+  body.muteon .t-mute, body.restricted .t-restr, body.unblocked .t-unblk, body.restored .t-rest { display: inline-flex; }
+  @media (min-width: 900px) { .fplay { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-height: 500px) and (orientation: landscape) { .fplay { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fpr .th { width: 56px; height: 40px; } .mrow, .vq button, .prow { min-height: 54px; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -2310,6 +2367,7 @@ body.wview .screen { height: 100vh; overflow: hidden; }
     <span class="ttl"></span>
     <button class="round glass" aria-label="Search" onclick="location.href='feed-a-reels.html#search'"><i data-icon="search"></i></button>
     <button class="round glass shareb" aria-label="Share this page" onclick="go('qr')"><i data-icon="share"></i></button>
+    <button class="round glass moreb" aria-label="More" onclick="signed() ? go('pmenu') : go('needsign')"><i data-icon="more"></i></button>
     <button class="glass tlang" aria-label="Language: English" onclick="location.href='sheets.html#lang'"><i data-icon="globe"></i><span>English</span></button>
     <button class="glass signbtn" onclick="location.href='sheets.html#signin'">Sign in</button>
     <button class="round glass gear" aria-label="Settings" onclick="go('settings')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -2321,6 +2379,7 @@ body.wview .screen { height: 100vh; overflow: hidden; }
   <div class="pmsg"><span class="skel"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span>
     <div class="pm pfail0"><span class="bigi"><i data-icon="nowifi"></i></span><b>This page didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid pf" onclick="go('pload')"><i data-icon="restart"></i>Try again</button></div>
     <div class="pm pgone0"><span class="bigi"><i data-icon="search"></i></span><b>This page isn't here</b><span>It moved, or it was taken down.</span><button class="solid pf" onclick="location.href='feed-a-reels.html'">Back to the feed</button></div>
+    <div class="pm blk0"><span class="bigi"><i data-icon="close"></i></span><b>You blocked <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></b><span>They can't see your page or find you. They aren't told.</span><button class="solid pf" onclick="go('unblocked')">Unblock</button><button class="alt2" onclick="location.href='feed-a-reels.html'">Back to the feed</button></div>
     <div class="pm hid0"><span class="bigi"><i data-icon="flag"></i></span><b>You hid <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></b><span>You won't see anything from them.</span><button class="solid pf" onclick="go('')">Show again</button><button class="alt2" onclick="location.href='feed-a-reels.html'">Back to the feed</button></div>
   </div>
   <div class="page">
@@ -2363,6 +2422,11 @@ body.wview .screen { height: 100vh; overflow: hidden; }
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><span class="go0" aria-label="Opens outside Ruken"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>
     </nav>
     <div class="lvbar"><span class="ldot"></span><span><b><span class="lk0" data-es="En directo en Twitch">Live on Twitch</span><span class="lk1" data-es="En directo en Kick">Live on Kick</span></b><small data-es="Jugando a Moss Runner · 1.2k mirando">Playing Moss Runner · 1.2k watching</small></span><a href="feed-a-reels.html#fresh.live.watch"><i data-icon="live"></i><span data-es="Ver aquí">Watch here</span></a></div>
+    <div class="fplay" aria-label="What they're playing">
+      <a class="fpr pf" href="game.html#ruken"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span><small><span class="ldot2"></span>Playing now</small><b>Moss Runner</b></span><i data-icon="next"></i></a>
+      <a class="fpr" href="game.html#ruken"><span class="th"><span class="clip" data-scene="neon"></span></span><span><small>Played this week</small><b>Neon Drift</b></span><i data-icon="next"></i></a>
+      <a class="fpr" href="game.html#ruken"><span class="th"><span class="clip" data-scene="tavern"></span></span><span><small>Just earned</small><b>Last call, in Tiny Tavern</b></span><i data-icon="next"></i></a>
+    </div>
     <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button><button class="s9" onclick="tab('tclips')" data-es="Clips de fans">Fan clips</button><button class="s10" onclick="tab('tstreams')"><span data-es="Directos">Streams</span><span class="vdot" aria-label="Live now"></span></button></div>
     <div class="rows mknum"><button class="rw" onclick="go('nump')"><i data-icon="lock"></i><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0"><span data-es="1.240 visitas">1,240 visits</span><span class="l7" data-es=", últimos 7 días">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button></div>
     <div class="rows crow"><button class="rw" onclick="location.href='studio.html#c-home'"><i data-icon="lock"></i><b data-es="Estudio de creador">Creator studio</b><span class="val" data-es="Tus clips de fans">Your fan clips</span><i data-icon="next"></i></button></div>
@@ -2444,7 +2508,7 @@ body.wview .screen { height: 100vh; overflow: hidden; }
   <nav class="nav glass" aria-label="Main">
     <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button><button aria-label="Studio" onclick="navto('studio.html#home')"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new" onclick="navto('inbox.html')"><i data-icon="bell"></i><span class="dot"></span></button><button class="me" aria-label="You" onclick="navto('me')"><i data-icon="you"></i></button>
   </nav>
-  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved. Players see it now</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before players see it</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Racing taken off</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
+  <div class="gtoast" role="status"><span class="t-mute"><i data-icon="check"></i><span class="tx"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> muted. Their reposts and reviews won't show for you.</span><button onclick="go('')">Undo</button></span><span class="t-restr"><i data-icon="check"></i><span class="tx"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> restricted</span><button onclick="go('')">Undo</button></span><span class="t-unblk"><i data-icon="check"></i><span class="tx">Unblocked <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span></span><span class="t-rest"><i data-icon="check"></i><span class="tx">Everything you bought is back on this phone</span></span><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved. Players see it now</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before players see it</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Racing taken off</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
   <section class="wvw" role="dialog" aria-label="Their work">
     <div class="vtop"><b><span class="wv0">Pixel art for Leaf Jump</span><span class="wv1">Trailer for Night Lap</span></b><button class="vb padq2" aria-label="Gamepad buttons" onclick="go('padhelp')"><i data-icon="pad"></i><b>?</b></button><button class="vb" aria-label="Close" onclick="tab('tworks')"><i data-icon="close"></i></button></div>
     <div class="stage2"><div class="media"><div class="clip pclip wp1" data-scene="mossWide"></div><div class="clip pclip wp2" data-scene="tavern"></div><div class="clip pclip wp3" data-scene="mossWide" style="transform: scaleX(-1)"></div><div class="clip pclip wp4" data-scene="moss"></div><div class="clip vclip" data-scene="neon"></div><div class="vctl"><button class="vb" aria-label="Pause" onclick="tab('tworks.wview.wvid' + (C('wpause') ? '' : '.wpause'))"><span class="pz0"><i data-icon="pause"></i></span><span class="pz1"><i data-icon="play"></i></span></button><span class="bar"></span><small>0:12 / 0:34</small><button class="vb" aria-label="Sound" onclick="tab('tworks.wview.wvid' + (C('wmute') ? '' : '.wmute'))"><span class="pz0"><i data-icon="sound"></i></span><span class="mu1"><i data-icon="muted"></i></span></button></div><div class="vload"><span class="spin"></span></div><div class="vfail"><b><span class="vf0">This video won't play</span><span class="vf1">This picture won't show</span></b><button class="solid pf" onclick="tab('tworks.wview' + (C('wvid') ? '.wvid' : '') + '.wload')"><i data-icon="restart"></i>Try again</button></div></div>
@@ -2490,6 +2554,17 @@ body.wview .screen { height: 100vh; overflow: hidden; }
       <button class="rw" onclick="go('sdev')"><b>Where you're signed in</b><span class="val">3 places</span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('slang')"><b>Language</b><span class="val"><span class="la-en">English</span><span class="la-es">Español</span></span><i data-icon="next"></i></button>
       <button class="rw" onclick="go('scook')"><b>Cookies</b><span class="val">On</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('smem')"><b>Membership</b><span class="val">Free in the beta</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('snote')"><b>Texts we send</b><span class="val">3 on</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('sfriends')"><b>What friends see</b><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('speople')"><b>People</b><span class="val">Blocked, muted</span><i data-icon="next"></i></button>
+      <button class="rw" onclick="go('svid')"><b>Video quality</b><span class="val">Auto</span><i data-icon="next"></i></button>
+    </div>
+    <div class="rows own">
+      <a class="rw" href="site.html#help"><b>Help</b><i data-icon="next"></i></a>
+      <a class="rw" href="site.html#home"><b>About Ruken</b><i data-icon="next"></i></a>
+      <a class="rw" href="site.html#terms"><b>Terms</b><i data-icon="next"></i></a>
+      <a class="rw" href="site.html#privacy"><b>Privacy</b><i data-icon="next"></i></a>
     </div></div>
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go keep" onclick="go('settings.kept')"><span class="g0">Keep my account</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><p class="sbad snf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p><button class="go snf" onclick="go('settings')"><i data-icon="restart"></i>Try again</button><div class="two sbtm"><button class="alt2 sout" onclick="location.href='feed-a-reels.html'">Sign out</button><button class="linkish del" onclick="go('sdel')">Delete my account</button></div></footer>
 </section>
@@ -2573,7 +2648,7 @@ body.wview .screen { height: 100vh; overflow: hidden; }
     <p class="lede">We save a few small things in your browser. They keep you signed in, let you play and thank the maker who sent you.</p>
     <button class="tgl pf" onclick="go('scook.cookq')"><span>Cookies are on<small>Off signs you out. You can still watch clips, but you can't play.</small></span><i class="sw"></i></button>
     <p class="fine">No ads. We never sell your data.</p></div>
-  <footer class="rbot"><button class="linkish">Read the whole Cookies page</button></footer>
+  <footer class="rbot"><a class="linkish" href="site.html#cookiep">Read the whole Cookies page</a></footer>
 </section>
 <section id="cookq" class="rpanel" role="dialog" aria-labelledby="cookqh">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('scook')"><i data-icon="back"></i></button><h2 id="cookqh">Turn cookies off?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2818,6 +2893,94 @@ body.wview .screen { height: 100vh; overflow: hidden; }
     <div class="ptime"><button class="pv" aria-label="Hear this part" onclick="go(document.body.classList.contains('parthear') ? 'songpart' : 'songpart.parthear')"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span><span class="h2"><i data-icon="restart"></i></span></button><b><span class="t0">0:42 to 1:12</span><span class="t1">1:40 to 2:10</span><span class="t2">2:35 to 3:05</span></b></div>
     <p class="fine">Players hear this part.</p></div>
   <footer class="rbot"><p class="sbad pfl">That part didn't play. Check your Wi&#8209;Fi or data, then try again.</p><button class="go pdn" onclick="go('editp')">Done</button></footer>
+</section>
+<!-- Step 3 (2026-12-11): the ⋯ menu on another member's page (owner card 20:43 UTC), and its Block and Restrict cards. -->
+<section id="pmenup" class="rpanel" role="dialog" aria-labelledby="pmenuh">
+  <header class="rtop"><h2 id="pmenuh"><span><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="rows">
+    <button class="mrow pf" onclick="go('muteon')"><i data-icon="muted"></i><span>Mute<small>Hide their reposts and reviews. They aren't told.</small></span></button>
+    <button class="mrow" onclick="go('restrq')"><i data-icon="lock"></i><span>Restrict<small>Their replies to you show only to them.</small></span></button>
+    <button class="mrow mred" onclick="go('blockq')"><i data-icon="close"></i><span>Block<small>They can't see your page or find you.</small></span></button>
+    <button class="mrow" onclick="go('report.rnone')"><i data-icon="flag"></i><span>Report this page</span></button>
+  </div></div>
+</section>
+<section id="blockqp" class="rpanel" role="dialog" aria-labelledby="blockqh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('pmenu')"><i data-icon="back"></i></button><h2 id="blockqh"><span>Block <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span>?</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">They can't see your page, find you or answer you. They aren't told. Unblock them any time in Settings, People.</p></div>
+  <footer class="rbot"><p class="sbad">That didn't go through. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('blocked')"><span class="g0">Block</span><span class="g5"><span class="spin"></span>Blocking</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 pf" onclick="go('')">Cancel</button></footer>
+</section>
+<section id="restrqp" class="rpanel" role="dialog" aria-labelledby="restrqh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('pmenu')"><i data-icon="back"></i></button><h2 id="restrqh"><span>Restrict <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span>?</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">Their replies to your reviews and talks show only to them. You can still see their page. They aren't told.</p></div>
+  <footer class="rbot"><button class="go" onclick="go('restricted')"><span class="g0">Restrict</span></button><button class="alt2 pf" onclick="go('')">Cancel</button></footer>
+</section>
+
+<!-- Settings: texts, what friends see, People, video quality, membership (step 3, 2026-12-11). -->
+<section id="snotep" class="rpanel" role="dialog" aria-labelledby="snoteh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="snoteh">Texts we send</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <p class="lede">Pick what we text you. Sign-in codes always come.</p>
+    <div class="note2 nst tgl"><span>You texted STOP, so these are off<small>Turn one on here, or text START.</small></span></div>
+    <div class="ntgl">
+      <button class="tgl pf"><span>Playtest invites<small>When a maker lets you in</small></span><i class="sw"></i></button>
+      <button class="tgl"><span>New extras<small>In games you own</small></span><i class="sw"></i></button>
+      <button class="tgl"><span>Wishlist games coming out</span><i class="sw"></i></button>
+      <button class="tgl"><span>Membership renews<small>From launch, a text before each month</small></span><i class="sw off"></i></button>
+    </div>
+    <p class="fine">One link at most in each text, always ruken.io. Reply STOP to any text to stop them all.</p></div>
+  <footer class="rbot"><a class="linkish" href="site.html#texts.notes">See what our texts look like</a></footer>
+</section>
+<section id="sfriendsp" class="rpanel" role="dialog" aria-labelledby="sfriendsh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="sfriendsh">What friends see</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <p class="lede">Friends are people you follow who follow you back. They see these on your page.</p>
+    <div class="ntgl">
+      <button class="tgl pf"><span>What I'm playing now</span><i class="sw"></i></button>
+      <button class="tgl"><span>What I played</span><i class="sw"></i></button>
+      <button class="tgl"><span>What I earned<small>Achievements in games</small></span><i class="sw off"></i></button>
+    </div></div>
+</section>
+<section id="speoplep" class="rpanel" role="dialog" aria-labelledby="speopleh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="speopleh">People</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="pseg"><button class="t-b" onclick="go('speople')">Blocked</button><button class="t-m" onclick="go('speople.pmuted')">Muted</button><button class="t-r" onclick="go('speople.prestr')">Restricted</button></div>
+    <div class="rows pl-b"><div class="prow"><span class="face" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Dex</b><small>ruken.io/@dex</small></span><button class="pf" onclick="go('speople.unblocked')">Unblock</button></div><div class="prow"><span class="face" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Kip</b><small>ruken.io/@kip</small></span><button>Unblock</button></div></div>
+    <div class="rows pl-m"><div class="prow"><span class="face" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><span><b>Nora</b><small>ruken.io/@nora</small></span><button class="pf">Unmute</button></div></div>
+    <div class="rows pl-r"><div class="prow"><span class="face" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span><span><b>Jo</b><small>ruken.io/@jo</small></span><button class="pf">Unrestrict</button></div></div>
+    <div class="pempty pl-0"><b>Nobody here</b><span>People you block, mute or restrict show here.</span></div>
+  </div>
+</section>
+<section id="svidp" class="rpanel" role="dialog" aria-labelledby="svidh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="svidh">Video quality</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><div class="vq">
+    <button class="q-a on pf" onclick="go('svid')"><span>Auto<small>The best your connection can play</small></span></button>
+    <button class="q-sv" onclick="go('svid.vsave')"><span>Save data<small>Clips look softer and use less data</small></span></button>
+    <button class="q-b" onclick="go('svid')"><span>Best<small>Sharpest clips, uses the most data</small></span></button>
+  </div><p class="fine">For clips in the feed and on game pages. Games pick their own.</p></div>
+</section>
+<section id="smemp" class="rpanel" role="dialog" aria-labelledby="smemh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="smemh">Membership</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid">
+    <div class="mcard m-free"><span class="mk">You're a member</span><b>Free in the public beta</b><span>After launch it's $9.99 a month. We'll text you before anything is charged.</span></div>
+    <div class="mcard m-paid"><span class="mk">You're a member</span><b>$9.99 a month</b><span>Next on 11 January, card ending 4242.</span></div>
+    <div class="mcard m-gone"><span class="mk">Cancelled</span><b>You're a member until 11 January</b><span>Nothing more is charged. Everything you bought stays yours.</span></div>
+    <div class="mcard m-back"><span class="mk">Money back</span><b>$9.99 is on its way back</b><span>To your card ending 4242. Your membership has ended. Everything you bought stays yours.</span></div>
+    <div class="mcard m-none"><span class="mk">Not a member</span><b>Join Ruken to play</b><span>Free in the public beta. $9.99 a month after launch.</span></div>
+    <div class="rows m-paid"><button class="mrow" onclick="go('smem.mpaid.refundq')"><i data-icon="coin"></i><span>Ask for your money back<small>For this month</small></span></button><button class="mrow mred" onclick="go('smem.mpaid.cancelq')"><i data-icon="close"></i><span>Cancel membership</span></button></div>
+    <div class="rows m-free"><button class="mrow mred" onclick="go('smem.cancelq')"><i data-icon="close"></i><span>Cancel membership</span></button></div>
+    <div class="rows"><button class="mrow" onclick="go('smem.restored')"><i data-icon="restart"></i><span>Restore purchases<small>In the phone apps, brings back what you bought</small></span></button></div>
+    <p class="fine">Only membership can be refunded. Extras and season passes can't.</p></div>
+  <footer class="rbot"><button class="go m-gone pf" onclick="location.href='join.html#join'">Join again</button><button class="go m-none pf" onclick="location.href='join.html#join'">Join Ruken</button></footer>
+</section>
+<section id="cancelqp" class="rpanel" role="dialog" aria-labelledby="cancelqh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('smem')"><i data-icon="back"></i></button><h2 id="cancelqh">Cancel your membership?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede"><span class="c-paid">You stay a member until 11 January, and nothing more is charged.</span> Everything you bought stays yours. Join again any time.</p></div>
+  <footer class="rbot"><p class="sbad">That didn't go through. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('smem.mpaid.cancelled')"><span class="g0">Cancel membership</span><span class="g5"><span class="spin"></span>Cancelling</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 pf" onclick="go('smem.mpaid')">Keep it</button></footer>
+</section>
+<section id="refundqp" class="rpanel" role="dialog" aria-labelledby="refundqh">
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('smem.mpaid')"><i data-icon="back"></i></button><h2 id="refundqh">Get this month's $9.99 back?</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <div class="rmid"><p class="lede">It goes back to your card ending 4242, and your membership ends now. Extras and season passes stay yours, and can't be refunded.</p></div>
+  <footer class="rbot"><p class="sbad">That didn't go through. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('smem.mpaid.refunded')"><span class="g0">Send it back</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 pf" onclick="go('smem.mpaid')">Keep my membership</button></footer>
 </section>
 <section id="report" class="rpanel" role="dialog" aria-labelledby="reporth">
   <header class="rtop"><h2 id="reporth">Report this page</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>

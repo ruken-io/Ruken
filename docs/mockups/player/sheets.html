@@ -398,6 +398,9 @@
     #nocountry > .main.v-ask { grid-column: 1; } #nocountry > .plain { grid-column: 2; }
     #name .chips { justify-content: flex-end; }
   }
+  /* Terms and Privacy line under the sign-up button (owner card 2026-12-11 20:43 UTC). */
+  .tos { text-align: center; } .tos a { color: var(--pay-light); font-weight: 600; text-decoration: none; }
+  a.linkish { text-decoration: none; }
 </style>
 </head>
 <body class="signin">
@@ -446,6 +449,7 @@
     <p class="sbad nc">No connection. Check your Wi-Fi or data, then try again.</p>
     <button class="main solid s-normal"><span class="t-go">Text me the code</span><span class="t-busy"><span class="spin"></span>Texting you</span></button>
     <button class="main solid s-taken" onclick="location.hash='signin'">Sign in instead</button>
+    <p class="note tos">By joining you agree to the <a href="site.html#terms">Terms</a> and <a href="site.html#privacy">Privacy</a>.</p>
     <button class="linkish swap" onclick="location.hash='signin'">Have an account? Sign in</button>
   </section>
 
@@ -494,7 +498,7 @@
     </div>
     <p class="note">No ads. We never sell your data. You can change your answer any time on your page, under Settings.</p>
     <button class="main solid"><span class="t-first">I agree</span><span class="t-again">I agree, let me sign in</span></button>
-    <button class="linkish">Read the whole Cookies page</button>
+    <a class="linkish" href="site.html#cookiep">Read the whole Cookies page</a>
   </section>
   <section id="needcookies" class="sheet glass-heavy" role="dialog" aria-labelledby="nk">
     <div class="hd"><h2 id="nk">Playing needs cookies</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>

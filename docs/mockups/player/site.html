@@ -130,10 +130,10 @@
   body.saved .toast.sv { display: flex; }
 
   /* Help: search, the common questions, then Ask Ruken. */
-  .search { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 22px; background: var(--felt-raised); font: 400 1.15rem/1 var(--font-text); color: var(--sage); }
-  .search.typed { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk); }
-  .search .icon { width: 24px; height: 24px; color: var(--sage); }
-  .search .caret { width: 2px; height: 26px; margin-left: -10px; background: var(--pay-light); }
+  .hsearch { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 22px; background: var(--felt-raised); font: 400 1.15rem/1 var(--font-text); color: var(--sage); }
+  .hsearch.typed { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk); }
+  .hsearch .icon { width: 24px; height: 24px; color: var(--sage); }
+  .hsearch .caret { width: 2px; height: 26px; margin-left: -10px; background: var(--pay-light); }
   .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .topic { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 80px; padding: 12px 16px; border-radius: 22px; background: var(--felt-raised); text-align: left; }
   .topic .ri { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--felt); color: var(--pay-light); }
@@ -148,7 +148,7 @@
   .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
   .ask .main { border-radius: 30px; }
   .nof { display: none; } body.nofound .nof { display: grid; } body.nofound .fnd { display: none; }
-  .fnd { display: none; } body.found .fnd { display: grid; } body.found .start { display: none; } body.nofound .start { display: none; }
+  .fnd { display: none; } body.found .fnd { display: grid; } body.found .hsearch.fnd, body.nofound .hsearch.nof { display: flex; } body.found .start { display: none; } body.nofound .start { display: none; }
   .steps { display: grid; gap: 10px; counter-reset: s; list-style: none; }
   .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; font: 400 1.1rem/1.5 var(--font-text); counter-increment: s; }
   .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: var(--felt-raised); color: var(--pay-light); font: 600 1.05rem/1 var(--font-text); }
@@ -352,7 +352,7 @@
       <h1>Swipe games. Tap Play. You're in.</h1>
       <p class="lede">Short, good games that open right here. Phone, tablet and computer.</p>
       <div class="btns"><button class="main pf startb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start swiping</button><button class="main pf feedb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Back to the feed</button><a class="ghost" href="#makers">I make games</a></div>
-      <p class="free">Free while Ruken is in public beta.</p>
+      <p class="free">Free while Ruken is in public beta. $9.99 a month after launch.</p>
     </div>
   </div>
 
@@ -476,8 +476,8 @@
       <h2>Your choices</h2>
       <div class="ck">
         <div class="ckrow"><b>Keeps Ruken working</b><small>Signing in, your language, your games' saves.</small><span class="always">Always on</span></div>
-        <div class="ckrow"><b>Finds what breaks</b><small>Tells us when a screen fails, so we can fix it.</small><i class="sw"></i></div>
-        <div class="ckrow pf"><b>Shows what people like</b><small>Which screens people use, never who you are.</small><i class="sw off"></i></div>
+        <div class="ckrow" onclick="location.hash='cookiep.saved'"><b>Finds what breaks</b><small>Tells us when a screen fails, so we can fix it.</small><i class="sw"></i></div>
+        <div class="ckrow pf" onclick="location.hash='cookiep.saved'"><b>Shows what people like</b><small>Which screens people use, never who you are.</small><i class="sw off"></i></div>
       </div>
       <h2>The cookies we use</h2>
       <p>Ruken's own, to keep you signed in. Sentry's, to find what breaks. PostHog's, to see what people use. Both keep their data in Europe.</p>
@@ -493,9 +493,9 @@
   <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
   <div class="col">
     <h1>How can we help?</h1>
-    <div class="search start pf"><i data-icon="search"></i>Search help</div>
-    <div class="search typed fnd"><i data-icon="search"></i>money back<span class="caret"></span></div>
-    <div class="search typed nof"><i data-icon="search"></i>frog hat colour<span class="caret"></span></div>
+    <div class="hsearch start pf"><i data-icon="search"></i>Search help</div>
+    <div class="hsearch typed fnd"><i data-icon="search"></i>money back<span class="caret"></span></div>
+    <div class="hsearch typed nof"><i data-icon="search"></i>frog hat colour<span class="caret"></span></div>
     <div class="topics start">
       <button class="topic"><span class="ri"><i data-icon="phone"></i></span><b>Signing in</b></button>
       <button class="topic"><span class="ri"><i data-icon="play"></i></span><b>Playing games</b></button>
@@ -596,7 +596,7 @@
 <section class="scr" id="s-listing">
   <header class="top"><button class="round" aria-label="Back" onclick="location.hash='apps'"><i data-icon="back"></i></button><span class="where">Our page on the App Store and Google Play</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
   <div class="col">
-    <div class="lst"><span class="appicon">R</span><span style="display:grid;gap:6px"><h1>Ruken</h1><span class="quiet">Swipe games. Tap Play.</span><span class="quiet">Free · Extras for sale in some games</span></span></div>
+    <div class="lst"><span class="appicon">R</span><span style="display:grid;gap:6px"><h1>Ruken</h1><span class="quiet">Swipe games. Tap Play.</span><span class="quiet">Free in the public beta · Extras for sale in some games</span></span></div>
     <div class="shots">
       <figure><div class="ph"><div class="clip" data-scene="moss"></div><b>Swipe games</b></div><figcaption>The feed</figcaption></figure>
       <figure><div class="ph"><div class="clip" data-scene="neon"></div><b>Tap Play</b></div><figcaption>Playing</figcaption></figure>

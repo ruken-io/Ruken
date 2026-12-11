@@ -299,3 +299,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 20:16 UTC: the verified tick's photo ID goes through Didit; nobody at Ruken sees the ID ("Show your photo ID" card: "Start with Didit").
 - 2026-12-11 20:43 UTC (card): Ruken's acceptance rate shows on ruken.io only once there are real numbers; until then the landing says every game is played by us before it goes out (drawn: `site.html#home`, `#home.rateon`).
 - 2026-12-11 20:43 UTC (card): sign-up and Join get one small line under the main button, "By joining you agree to the Terms and Privacy", linking to the new pages.
+- 2026-12-11 20:44 UTC: "It's free for now, but 9.99 on launch": the membership is free during the public beta and $9.99 a month from launch; ruken.io and Settings say both (replaces the 20:43 "Ruken is $9.99" reading; Join keeps its approved $0 screens).
+- 2026-12-11 20:43 UTC (card): in the phone apps the buy card says plainly that the store takes a cut, so it costs a little more there, and names the ruken.io price.
+- 2026-12-11 20:43 UTC (card): Block, Mute and Restrict sit behind a ⋯ button in the top row of another member's page, with Report; the Report link at the page foot stays.
