@@ -714,6 +714,41 @@
   @media (max-height: 500px) and (orientation: landscape) { #switchp .rmid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #switchp .mem { min-height: 52px; padding: 6px 12px; } #switchp .mem small { margin-top: 2px; } }
   body.pad.switchp #switchp .mem.pick { outline: 3px solid #fff; outline-offset: 2px; } body.pad.switchp #switchp .rbot .go { outline: none; }
 
+  body.passq .rdim { display: block; } body.passq #passq { display: flex; }
+  #s-helpans .bad1 { font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
+  #s-helpans .ans small { display: block; margin-bottom: 6px; }
+  .note .link { display: inline; min-height: 0; margin-left: 6px; }
+  .box { flex-wrap: wrap; } .box .ph { color: var(--sage); } .box.tb2 { display: block; padding: 18px 22px; line-height: 1.35; } .box.tb2 .caret, .box .caret { display: inline-block; vertical-align: -6px; }
+  .box.sm { min-height: 56px; font-size: 1.2rem; } .box.bad { box-shadow: inset 0 0 0 3px #e2625e !important; }
+  .addr .free { white-space: nowrap; } .addr .link { display: inline; min-height: 0; } .addr.bad1 { color: #ffb4ae; font-weight: 600; } .hint.warn { color: #ffd59a; font-weight: 600; }
+  body.pad.keys .q .box.tbox, body.pad.keys .q .area.tbox { box-shadow: inset 0 0 0 3px var(--pay-light); }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .q .qbtns { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 14px 32px 22px; background: var(--felt); justify-content: flex-end; } .q .col { padding-bottom: 140px; } }
+  .filecard .cpok { display: flex; gap: 10px; align-items: center; font: 600 1.05rem/1.3 var(--font-text); color: #a8eab3; } .filecard .cpok .icon { width: 22px; height: 22px; }
+  .copying { flex-wrap: wrap; row-gap: 4px; } .copying small { white-space: nowrap; }
+  body.nostart #s-q-files .qbtns .main, body.copyfail #s-q-files .qbtns .main { background: var(--felt-raised) !important; color: var(--sage); }
+  body.copyfail .failed.cf { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: rgb(226 98 94 / .14); }
+  .repos { display: grid; gap: 8px; } .repos button { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 18px; border-radius: 16px; background: var(--felt); font: 600 1.05rem/1.2 var(--font-text); text-align: left; } .repos button.on { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--pay-light); }
+  .note.engine.enx { display: none; } body:is(.unity,.gm,.bevy,.other) .note.engine.en3 { display: none; }
+  body.unity .note.engine.e-u, body.gm .note.engine.e-g, body.bevy .note.engine.e-b, body.other .note.engine.e-o { display: flex; }
+  body:is(.unity,.gm,.bevy,.other) .ech .e3 { background: var(--felt-raised); color: var(--chalk); box-shadow: none; } body:is(.unity,.gm,.bevy,.other) .ech .e3::before { content: none; }
+  body.unity .ech .x-u, body.gm .ech .x-g, body.bevy .ech .x-b, body.other .ech .x-o { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  body.unity .ech .x-u::before, body.gm .ech .x-g::before, body.bevy .ech .x-b::before, body.other .ech .x-o::before { content: "✓ "; }
+  #s-q-files .drop, #s-q-clips .drop { width: 100%; }
+  .clipbox .rm { position: absolute; right: 6px; top: 6px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: rgb(17 19 20 / .78); color: var(--chalk); } .clipbox .rm .icon { width: 18px; height: 18px; }
+  .clipbox .lead { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 4px 8px; border-radius: 8px; background: var(--pay-light); color: #10222c; font: 600 .8rem/1 var(--font-text); }
+  .clipbox.cgo::after { content: ""; position: absolute; inset: 0; background: rgb(17 19 20 / .55); } .clipbox .cbar { position: absolute; left: 8px; right: 8px; bottom: 10px; z-index: 2; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .25); } .clipbox .cbar i { display: block; height: 100%; width: 58%; border-radius: 3px; background: var(--pay-light); }
+  .clipbox.cbad { box-shadow: inset 0 0 0 3px #e2625e; } .clipbox.cbad::after { content: ""; position: absolute; inset: 0; background: rgb(17 19 20 / .5); }
+  .clipnote { font: 600 .98rem/1.4 var(--font-text); color: #ffb4ae; } .clipnote .link { display: inline; min-height: 0; }
+  @media (max-width: 600px) { #s-q-clips .strip { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; } #s-q-clips .strip .clipbox.wd, #s-q-clips .strip .add.wd { width: auto; } }
+  body.typing:not(.keys) .sendbar { position: fixed; left: 12px; right: 12px; bottom: calc(38vh + 10px); z-index: 44; }
+  body.keys .sendbar { position: fixed; left: 12px; right: 12px; bottom: calc(var(--kb) + 10px); z-index: 44; }
+  @media (min-width: 1000px) { body.keys .sendbar, body.typing .sendbar { position: static; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.typing:not(.keys) .sendbar { bottom: calc(52vh + 8px); }
+    body:is(.typing, .keys) .scr > header.top { position: static; }
+    body:is(.typing, .keys) .q .col > :not(.tbox):not(.qbtns):not(h1) { display: none; }
+    body:is(.typing, .keys) .q h1 { font-size: 1.3rem; } body:is(.typing, .keys) .rhd .lede { display: none; }
+    body:is(.typing, .keys) .area.tbox { min-height: 0; max-height: 76px; overflow: hidden; } }
 </style>
 </head>
 <body class="games">
@@ -894,7 +929,7 @@
     <button class="game" onclick="location.hash='live'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cloud Hop</b><span class="state live">Live</span><small>96 people played this week</small></span><i data-icon="next"></i></button>
     </div>
   </div>
-  <div class="toast" role="status"><i data-icon="check"></i><span data-on="thrown">Night Lap thrown away</span><span data-on="saved">Saved. Go on any time from here.</span><span data-on="joined">You're in Pixel Fern</span><span data-on="left">You left Pixel Fern</span><span data-on="okd">Sent for a check. We'll tell you in your studio inbox.</span><span data-on="sentbk">Sent back to Leo</span></div>
+  <div class="toast" role="status"><i data-icon="check"></i><span data-on="thrown">Night Lap thrown away</span><span data-on="saved">Saved. Go on any time from here.</span><span data-on="joined">You're in Pixel Fern</span><span data-on="gone">You left Pixel Fern</span><span data-on="oksent">Sent for a check. We'll tell you in your studio inbox.</span><span data-on="sentbk">Sent back to Leo</span></div>
 </section>
 <section class="scr" id="s-gamesempty">
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home.newmem'"><i data-icon="back"></i></button><span class="where">Studio</span></header>
@@ -911,10 +946,12 @@
   <div class="col">
     <span class="count">Question 1 of 9</span>
     <h1>What's your game called?</h1>
-    <div class="box">Moss Runner<span class="caret"></span></div>
-    <p class="addr">Its page: <b>ruken.io/g/moss-runner</b> <span class="cp">Change</span> <span class="free">✓ It's free</span></p>
+    <div class="box tbox" data-cl="blank:rest; taken:bad" data-scrollto="typing keys"><span class="ph" data-on="blank">Your game's name</span><span data-off="blank taken">Moss Runner</span><span data-on="taken">Frog Inn</span><span class="caret"></span></div>
+    <p class="addr" data-off="blank addrtype taken">Its page: <b>ruken.io/g/moss-runner</b> <button class="link" onclick="location.hash='q-name.addrtype'">Change</button> <span class="free">✓ It's free</span></p>
+    <p class="addr bad1" data-on="taken">✗ ruken.io/g/frog-inn is taken. <button class="link" onclick="location.hash='q-name'">Use frog-inn-game</button></p>
+    <div data-on="addrtype"><p class="addr">Its page:</p><div class="box tbox sm" data-scrollto="typing keys"><span class="quiet">ruken.io/g/</span>moss-run<span class="caret"></span></div><p class="addr"><span class="free">✓ It's free</span> · Letters, numbers and - only.</p></div>
     <p class="hint">You can change the name later. The page address stays the same, so links you've shared keep working.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="qbtns"><a class="plain" href="#games">Back</a><a class="main solid" data-cl="blank taken:dim" href="#q-line">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-q-clips">
@@ -925,15 +962,18 @@
     <h1>Add clips of Moss Runner</h1>
     <p class="lede">These play in the feed. Show the game being played, 15 to 60 seconds each. Add at least one.</p>
     <div class="clips card">
-      <h3>Upright, for phones <small>2 added, up to 5</small></h3>
-      <div class="strip"><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:32</b></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:45</b></span><button class="add up"><i data-icon="plus"></i>Add</button></div>
-      <h3>Wide, for computers <small>1 added, up to 5</small></h3>
-      <div class="strip"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><b>0:48</b></span><button class="add wd"><i data-icon="plus"></i>Add a wide clip</button></div>
-      <h3>Pictures <small>3 added, up to 10</small></h3>
-      <div class="strip"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div></span><button class="add wd"><i data-icon="image"></i>Add a picture</button></div>
+      <h3>Upright, for phones <small><span data-off="blank full">2 added, up to 5</span><span data-on="blank">None yet, up to 5</span><span data-on="full">5 added, that's the most</span></small></h3>
+      <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><i class="lead">First</i><b>0:32</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:45</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span data-on="full" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:21</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:38</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:50</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span class="clipbox up cgo" data-on="going"><div class="clip" data-scene="moss"></div><span class="cbar"><i></i></span></span><span class="clipbox up cbad" data-on="fail long"><div class="clip" data-scene="moss"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><button class="add up" data-off="full"><i data-icon="plus"></i>Add an upright clip</button></div>
+      <p class="quiet" data-on="going">Sending your clip… <button class="link">Stop</button></p>
+      <p class="clipnote" data-on="fail">It didn't send. Check your Wi-Fi or data. <button class="link" onclick="location.hash='q-clips.going'">Try again</button></p>
+      <p class="clipnote" data-on="long">That one is 1 minute 40 seconds. Clips are 15 to 60 seconds. Cut it shorter, then add it again.</p>
+      <h3>Wide, for computers <small><span data-off="blank">1 added, up to 5</span><span data-on="blank">None yet, up to 5</span></small></h3>
+      <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><i class="lead">First</i><b>0:48</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><button class="add wd"><i data-icon="plus"></i>Add a wide clip</button></div>
+      <h3>Pictures <small><span data-off="blank">3 added, up to 10</span><span data-on="blank">None yet, up to 10</span></small></h3>
+      <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd"><div class="clip" data-scene="moss"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><button class="add wd"><i data-icon="image"></i>Add a picture</button></div>
     </div>
-    <p class="hint">Only have one shape? That's fine. We fit it to the other.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <p class="hint">Only have upright clips, or only wide ones? That's fine. We make the other shape for you. The clip marked First plays first.</p>
+    <div class="qbtns"><a class="plain" href="#q-files">Back</a><a class="main solid" data-cl="blank going:dim" href="#q-about">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-q-kind">
@@ -992,9 +1032,11 @@
   <div class="col">
     <span class="count">Question 2 of 9</span>
     <h1>What's Moss Runner about, in one line?</h1>
-    <div class="box">Jump, grab the coins, don't touch the purple things.<span class="caret"></span></div>
-    <p class="hint">It shows under the name in the feed. 51 of 60 letters.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="box tbox tb2" data-cl="blank:rest" data-scrollto="typing keys"><span class="ph" data-on="blank">One line about your game</span><span data-off="blank full">Jump, grab the coins, don't touch the purple things.</span><span data-on="full">Jump, grab the coins, dodge the purple things, save the frogs.</span><span class="caret"></span></div>
+    <p class="hint" data-off="full blank">It shows under the name in the feed. 51 of 60 letters.</p>
+    <p class="hint" data-on="blank">It shows under the name in the feed. Up to 60 letters.</p>
+    <p class="hint warn" data-on="full">60 of 60 letters. That's the most it can hold.</p>
+    <div class="qbtns"><a class="plain" href="#q-name">Back</a><a class="main solid" data-cl="blank:dim" href="#q-files">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-q-about">
@@ -1326,15 +1368,16 @@
 
 <!-- First game only: becoming a maker -->
 <section class="scr q" id="s-q-maker">
-  <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
+  <div class="track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash=document.body.classList.contains('another')?'games':'home'"><i data-icon="back"></i></button><span class="where"><span data-off="another">Add a game</span><span data-on="another">Start another studio</span></span></header>
   <div class="col">
-    <span class="count">Your studio · 1 of 4</span>
+    <span class="count">First, your studio</span>
     <h1>What's your studio called?</h1>
-    <div class="box">Pixel Fern<span class="caret"></span></div>
-    <p class="addr">Your page: <b>ruken.io/pixelfern</b> <span class="cp">Change</span> <span class="free">✓ It's free</span></p>
-    <p class="hint">Just you? Use your own name. Players see this name on every clip. You can bring in your team after.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="box tbox" data-scrollto="typing keys"><span data-off="another">Pixel Fern</span><span data-on="another">Fern Nights</span><span class="caret"></span></div>
+    <p class="addr">Your page: <b data-off="another">ruken.io/pixelfern</b><b data-on="another">ruken.io/fernnights</b> <span class="free">✓ It's free</span></p>
+    <p class="hint" data-off="another">Just you? Use your own name. Members see this name on every clip. You can bring in your team after.</p>
+    <p class="hint" data-on="another">A new studio has its own page and team. Pixel Fern and its games stay as they are.</p>
+    <div class="qbtns"><a class="plain" href="#home">Back</a><a class="main solid" href="#q-name">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <!-- The game's files -->
@@ -1345,21 +1388,38 @@
     <span class="count">Question 3 of 9</span>
     <h1>Where are Moss Runner's files?</h1>
     <div class="choices filechoice">
-      <button class="choice on"><b>On GitHub</b><span>We copy your newest version each time you send it.</span></button>
-      <button class="choice"><b>On my computer</b><span>Drop in a .zip with an index.html inside.</span></button>
+      <button class="choice" data-cl="!zip:on" onclick="location.hash='q-files'"><b>On GitHub</b><span>We copy your newest version each time you send it.</span></button>
+      <button class="choice" data-cl="zip:on" onclick="location.hash='q-files.zip'"><b>On my computer</b><span>Drop in a .zip with an index.html inside.</span></button>
     </div>
-    <div class="card filecard">
+    <div class="card filecard" data-off="zip nogh chooserepo">
       <div class="ctop"><span><b style="font:600 1.1rem/1.2 var(--font-text)">pixelfern/moss-runner</b><br><small class="quiet">Connected as pixelfern</small></span></div>
+      <div class="cpok" data-off="copy nostart copyfail"><i data-icon="check"></i>Copied. It starts.</div>
       <div class="copying"><span class="spin"></span>Copying your game… <small class="quiet">12 of 34 MB</small></div>
       <div class="failed"><b>Moss Runner didn't start</b><span>We opened it and saw a blank screen. Check that index.html is in the top folder, then try again.</span><button class="plain">Try again</button></div>
-      <div class="cbot"><button class="plain">Change</button></div>
+      <div class="failed cf"><b>We couldn't copy it</b><span>GitHub stopped answering. Check your Wi-Fi or data, then try again.</span><button class="plain" onclick="location.hash='q-files.copy'">Try again</button></div>
+      <div class="cbot"><button class="plain" onclick="location.hash='q-files.chooserepo'">Change</button></div>
     </div>
-    <div class="fgroup"><h3>Made with</h3><div class="tags one ech"><button class="on e3">Custom web</button><button class="eg">Godot</button><button>Unity</button><button class="eu">Unreal</button><button>GameMaker</button><button>Bevy</button><button>Something else</button></div></div>
-    <div class="note engine en3"><i data-icon="info"></i><span>Custom web, like Three.js or PixiJS: your game is already a web page. Send the folder your build makes, with index.html in it. <a class="link">2-minute guide</a></span></div>
-    <div class="note engine eng"><i data-icon="info"></i><span>Godot: pick <b>Export</b>, then <b>Web</b>, and leave thread support off so it plays in every browser. Games written in C# can't make a web version yet. <a class="link">2-minute guide</a></span></div>
-    <div class="note engine enu"><i data-icon="info"></i><span>Unreal: when you package, pick the <b>Web</b> platform, then send us the folder it makes. <a class="link">2-minute guide</a></span></div>
+    <div class="card filecard" data-on="nogh"><div class="ctop"><h3>Connect GitHub</h3></div><p class="quiet">We only read the project you pick. You can disconnect any time.</p><div class="cbot"><button class="main solid" onclick="location.hash='q-files.chooserepo'">Connect GitHub</button></div></div>
+    <div class="card filecard" data-on="chooserepo"><div class="ctop"><h3>Which project?</h3></div><small class="quiet">Connected as pixelfern</small>
+      <div class="repos"><button class="on" onclick="location.hash='q-files'">pixelfern/moss-runner<span>✓</span></button><button onclick="location.hash='q-files'">pixelfern/night-lap</button><button onclick="location.hash='q-files'">pixelfern/frog-inn</button></div>
+      <p class="quiet">Not there? <button class="link">Let Ruken see more projects</button></p></div>
+    <div data-on="zip">
+      <button class="drop" data-off="zgoing zfail zbig znoidx zdone"><span class="big"><i data-icon="up"></i></span><b>Pick a .zip</b><small class="quiet">or drop it here</small></button>
+      <div class="upl card" data-on="zgoing zfail zbig znoidx zdone"><span class="ub"><b><span data-on="zgoing">Sending moss-runner.zip</span><span data-on="zfail">It didn't send</span><span data-on="zbig">It's 612 MB</span><span data-on="znoidx">There's no index.html in it</span><span data-on="zdone">✓ Sent. It starts.</span></b>
+        <small class="quiet" data-on="zgoing">12 of 34 MB</small><small data-on="zfail">Check your Wi-Fi or data, then try again.</small><small data-on="zbig">Games are up to 500 MB. Make it smaller, then pick it again.</small><small data-on="znoidx">Put index.html in the top folder of the .zip, then pick it again.</small><small class="quiet" data-on="zdone">moss-runner.zip · 34 MB</small>
+        <span class="bar" data-on="zgoing"><i style="width:35%"></i></span></span>
+        <button class="plain" data-on="zgoing" onclick="location.hash='q-files.zip'">Stop</button><button class="main solid" data-on="zfail" onclick="location.hash='q-files.zip.zgoing'"><i data-icon="restart"></i>Try again</button><button class="plain" data-on="zbig znoidx zdone" onclick="location.hash='q-files.zip'"><span data-on="zdone">Change</span><span data-off="zdone">Pick another</span></button></div>
+    </div>
+    <div class="fgroup"><h3>Made with</h3><div class="tags one ech"><button class="on e3" onclick="location.hash='q-files'">Custom web</button><button class="eg" onclick="location.hash='q-files.godot'">Godot</button><button class="x-u" onclick="location.hash='q-files.unity'">Unity</button><button class="eu" onclick="location.hash='q-files.unreal'">Unreal</button><button class="x-g" onclick="location.hash='q-files.gm'">GameMaker</button><button class="x-b" onclick="location.hash='q-files.bevy'">Bevy</button><button class="x-o" onclick="location.hash='q-files.other'">Something else</button></div></div>
+    <div class="note engine en3"><i data-icon="info"></i><span>Custom web, like Three.js or PixiJS: your game is already a web page. Send the folder your build makes, with index.html in it. <a class="link">Short guide</a></span></div>
+    <div class="note engine eng"><i data-icon="info"></i><span>Godot: pick <b>Export</b>, then <b>Web</b>, and leave thread support off so it plays in every browser. Games written in C# can't make a web version yet. <a class="link">Short guide</a></span></div>
+    <div class="note engine enu"><i data-icon="info"></i><span>Unreal: when you package, pick the <b>Web</b> platform, then send us the folder it makes. <a class="link">Short guide</a></span></div>
+    <div class="note engine enx e-u"><i data-icon="info"></i><span>Unity: in <b>Build Settings</b> pick <b>Web</b>, build, then send us the folder it makes. <a class="link">Short guide</a></span></div>
+    <div class="note engine enx e-g"><i data-icon="info"></i><span>GameMaker: pick the <b>HTML5</b> target, build, then send us the folder it makes. <a class="link">Short guide</a></span></div>
+    <div class="note engine enx e-b"><i data-icon="info"></i><span>Bevy: build it for the web, then send us the folder with index.html in it. The guide has the one command. <a class="link">Short guide</a></span></div>
+    <div class="note engine enx e-o"><i data-icon="info"></i><span>Something else: if it opens in a web browser from an index.html, it works here. Send that folder. Not sure? <a class="link">Ask us</a></span></div>
     <p class="hint okhint">Up to 500 MB. It must start in a web browser.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="qbtns"><a class="plain" href="#q-line">Back</a><a class="main solid" data-cl="copy nostart copyfail nogh chooserepo zip.!zdone:dim" href="#q-clips">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <!-- Passed the check -->
@@ -1546,23 +1606,26 @@
     <div class="msgb mine2"><small>You · yesterday</small><p>Moss Runner shows a black screen on my phone after the last version. It works on my computer.</p></div>
     <div class="msgb rk"><small>Ruken · 2 hours ago</small><p>Thanks for the clear words! Version 1.4 asks for a phone feature some phones don't have. Turn off "WebGL 2 only" in your build, then send a new version. We'll look again then.</p></div>
     <div class="note" data-on="hsent"><i data-icon="check"></i><span>Sent. A person answers in your studio inbox.</span></div>
-    <label class="field" data-off="hsent"><div class="area rest tbox"><span class="ph" data-off="typing keys">Write back</span><span data-on="typing keys">Thank you, that fixed it!</span><span class="caret"></span></div></label>
-    <button class="main solid" data-off="hsent" data-cl="!typing.!keys:dim" onclick="location.hash='helpthread.hsent'">Send</button>
+    <label class="field" data-off="hsent"><div class="area rest tbox" data-scrollto="typing keys"><span class="ph" data-off="typing keys">Write back</span><span data-on="typing keys">Thank you, that fixed it!</span><span class="caret"></span></div></label>
+    <button class="main solid sendbar" data-off="hsent" data-cl="!typing.!keys:dim" onclick="location.hash='helpthread.hsent'">Send</button>
   </div>
 </section>
 
 <!-- Audit 17:45 UTC: the missing ends of new actions --><!-- Audit 17:45 UTC: the missing ends of new actions -->
 <section class="scr" id="s-helpans">
-  <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to the studio inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
   <div class="col">
     <div class="rhd"><h1>Ava needs help</h1><p class="lede">Only Ava and your team see this. Your answer goes to Ava's inbox.</p></div>
-    <div class="card"><div class="ans"><small>Moss Runner · Something I bought<br>1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
-    <label class="field a0"><div class="area">Sorry! It's fixed now. Start the game again and it'll be there.<span class="caret"></span></div></label>
-    <button class="main solid a0">Send to Ava</button>
-    <div class="msgb a1"><small>Pixel Fern · just now</small><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
-    <div class="note a1"><i data-icon="check"></i><span>Sent. It's in Ava's inbox now.</span></div>
-    <button class="main solid a1">Back to Studio inbox</button>
-    <p class="quiet a0">Something you can't fix? <button class="link">Pass it to Ruken</button></p>
+    <div class="card"><div class="ans"><small>Moss Runner · Something I bought · 1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
+    <div class="msgb" data-on="sent"><small>Pixel Fern · just now</small><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
+    <div class="note" data-on="sent"><i data-icon="check"></i><span>It's in Ava's inbox. <button class="link" onclick="location.hash='helpans'">Undo</button></span></div>
+    <p class="quiet" data-on="sent">If Ava writes back, it shows in your Studio inbox.</p>
+    <div class="note" data-on="passed"><i data-icon="check"></i><span>Passed to Ruken. A person from Ruken answers Ava, and you see it here.</span></div>
+    <label class="field" data-off="sent passed"><div class="area tbox" data-cl="blank:rest" data-scrollto="typing keys"><span class="ph" data-on="blank">Write to Ava</span><span data-off="blank">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="caret"></span></div></label>
+    <p class="bad1" data-on="sendfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid sendbar" data-off="sent passed" data-cl="blank:dim; sending:dim" onclick="location.hash='helpans.sent'"><span data-off="sending sendfail">Send to Ava</span><span data-on="sending">Sending…</span><span data-on="sendfail"><i data-icon="restart"></i>Try again</span></button>
+    <button class="main solid" data-on="sent passed" onclick="location.hash='inbox'">Back to Studio inbox</button>
+    <p class="quiet" data-off="sent passed">Something you can't fix? <button class="link" onclick="location.hash='helpans.passq'">Pass it to Ruken</button></p>
   </div>
 </section>
 <section class="scr" id="s-sharesyes">
@@ -1810,6 +1873,11 @@
   <div class="rmid"><p>Sign in to put your games on Ruken, or to post clips of the games you love.</p></div>
   <div class="rbot"><button class="go" onclick="location.href='sheets.html#signin'">Sign in</button><button class="alt2" onclick="location.href='sheets.html#signup'">Make an account</button></div>
 </section>
+<section id="passq" class="rpanel done" role="dialog" aria-labelledby="pqh">
+  <div class="rtop"><h2 id="pqh">Pass this to Ruken?</h2><button class="x" aria-label="Close" onclick="location.hash='helpans'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>A person from Ruken answers Ava. We tell Ava: "Ruken is looking at this for Pixel Fern." You still see every message here.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='helpans.passed'">Pass it to Ruken</button><button class="alt2" onclick="location.hash='helpans'">Keep it</button></div>
+</section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
   <div class="rtop"><h2 id="ivh">Invite to Pixel Fern</h2><button class="x" aria-label="Close" onclick="location.hash='team'"><i data-icon="close"></i></button></div>
@@ -1904,7 +1972,7 @@ const v = () => {
   document.querySelectorAll('[data-cl]').forEach((e) => e.dataset.cl.split(';').forEach((pr) => { const [x, k] = pr.split(':'); if (k) e.classList.toggle(k.trim(), M(c, x)); }));
   requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
   scrollTo(0, 0);
-  setTimeout(() => { const t = [...document.querySelectorAll('[data-scrollto]')].find((e) => e.offsetParent && M(c, e.dataset.scrollto)); scrollTo(0, t ? t.getBoundingClientRect().top + scrollY - 96 : 0); }, 40);
+  setTimeout(() => { const t = [...document.querySelectorAll('[data-scrollto]')].find((e) => e.offsetParent && M(c, e.dataset.scrollto)); scrollTo(0, t ? t.getBoundingClientRect().top + scrollY - (innerHeight < 500 ? 44 : 96) : 0); }, 40);
 };
 </script>
 <script>
