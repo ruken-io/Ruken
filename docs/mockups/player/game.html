@@ -1744,7 +1744,7 @@
   /* Loading: the chip shapes line up with the panels. */
   body.loading #reviews > .rsort { margin-left: 0 !important; margin-right: 0 !important; }
   /* A review's small line breaks only between its parts, never leaving a dot at a line end (the script wraps the parts). */
-  .meta .mp { white-space: nowrap; } .meta .mp:not(:last-child)::after { content: " ·"; }
+  .meta .mp { white-space: normal; } /* nowrap pushed long lines (Leo, "Changed after 1.4") past the card on phones; the &nbsp;s keep each part whole */ .meta .mp:not(:last-child)::after { content: " ·"; }
   /* The playtester view: Play takes the whole row on a phone, so its Playtest tag fits; the wishlist stays as an icon. */
   .acts .wib { display: none; } body.tester .acts .wib { display: grid; place-items: center; } body.tester .acts .wib .icon { color: var(--pay-light); }
   @media (max-width: 600px) and (orientation: portrait) { body.tester .acts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } body.tester .acts .play { grid-column: 1 / -1; } }
