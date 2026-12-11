@@ -1199,8 +1199,8 @@
   #songp .sload { display: none; } body.songwait #songp .sload { display: grid; gap: 10px; } #songp .sload i { display: flex; align-items: center; gap: 12px; height: 64px; padding: 8px; border-radius: 18px; background: var(--felt-raised); } #songp .sload b { display: block; width: 48px; height: 48px; border-radius: 12px; background: rgb(255 255 255 / .08); }
   body:is(.songwait, .songnone) #songp .sgo { opacity: .5; pointer-events: none; }
   #songp .shf { display: none; } body.hearfail #songp .shf { display: block; } body.hearfail #songp .sr.hear .pv { box-shadow: inset 0 0 0 3px #ffb4a8; }
-  body.s2 #songp .sr.on { background: none; } body.s2 #songp .sr.on .pkw { visibility: hidden; } body.s2 #songp .sr.hear { box-shadow: inset 0 0 0 3px var(--pay-light); } #songp .sr.hear .pkw { visibility: hidden; } body.s2 #songp .sr.hear .pkw { visibility: visible; }
-  #songp .snos { display: none; } body.mine.songpick:not(.sfresh, .nosong) #songp .snos { display: flex; }
+  body.s2 #songp .sr.on { background: none; } body.s2 #songp .sr.on .pkw { visibility: hidden; } #songp .sr.hear .pkw { visibility: hidden; } body.s2 #songp .sr.hear .pkw { visibility: visible; }
+  #songp .snos { display: none; } body.mine.songpick:not(.nosong) #songp .snos { display: flex; } body.keys.songpick #songp .snos { display: none !important; }
   @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { #songp .rmid { justify-content: flex-start; } }
   /* Pick the part. */
   #partp :is(.h2, .t1, .t2, .pfl, .pwait) { display: none; } body.moved #partp .t0, body.atend #partp .t0 { display: none; } body.moved #partp .t1, body.atend #partp .t2 { display: inline; }
@@ -1512,7 +1512,7 @@ body.lload.feedme #feedp .gload i > *, body.lload.feedme #feedp .gload i::before
 body.teen.pasked #feedp .tgt .pa0 { display: none !important; }
 @media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lockline { display: none !important; } #feedp .pab { grid-template-columns: 1fr 1fr; } body.chipx #feedp .tgl small { display: none !important; } }
 #vinfop .vt1 { display: none; } body.mine.newmk #vinfop .vt1 { display: inline; } body.mine.newmk #vinfop .vt0 { display: none; }
-body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; } body.s2 #songp .sr.hear .pkw .icon { display: block !important; } body.s2 #songp .sr.on b { color: inherit !important; }
+body.s2 #songp .sr.hear .pkw .icon { display: block !important; } body.s2 #songp .sr.hear b { color: var(--pay-light); } body.s2 #songp .sr.on b { color: inherit !important; }
 /* Settings cards */
 .sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nw { white-space: nowrap; }
 #partp .pfl { text-align: center; }
@@ -1656,6 +1656,12 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
   /* The clip's sound button: the game page's felt button. */
   .feat .snd { width: 52px !important; height: 52px !important; background: var(--felt-raised) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
   @media (max-height: 500px) and (orientation: landscape) { body.hidden .pm.hid0 { grid-template-columns: 220px 220px; justify-content: center; } body.hidden .pm.hid0 > :not(button) { grid-column: 1 / -1; } }
+/* song card (12-11 rerun): loading rows sit like song rows; failure lines above the buttons; part lines left */
+#songp .sload { gap: 0 !important; } #songp .sload i { height: 66px !important; padding: 0 !important; border-top: 0 !important; } #songp .sload i + i { border-top: 1px solid rgb(255 255 255 / .1) !important; }
+@media (max-height: 500px) and (orientation: landscape) { #songp .sload i { height: 54px !important; } #songp .sload i::before { width: 40px !important; height: 40px !important; } }
+#songp .rbot .sbad { grid-column: 1 / -1; margin: 0 0 4px; padding: 0 !important; flex-basis: 100%; }
+#partp .pfl, #partp .fine { text-align: left !important; }
+body.pad.songpart #partp .win.pf { box-shadow: none !important; }
 </style>
 </head>
 <body class="maker lbig">
@@ -2146,11 +2152,10 @@ body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) 
     <span class="fld sfld"><i data-icon="search"></i><span class="sq0">moss<span class="caret"></span></span><span class="sq1">mosz<span class="caret"></span></span><span class="sq2 empty">Find a song</span><button class="clr" aria-label="Clear" onclick="go('songpick.sfresh')"><i data-icon="close"></i></button></span>
     <h3 class="sfh">Your song now</h3>
     <div class="songs"><div class="sr on"><span class="art" style="background:linear-gradient(135deg,#e2b540,#6b7140)"></span><span><b>Moss Waltz</b><small>Lumi</small></span><button class="pv pf" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr hear" onclick="go('songpick.s2')"><span class="art" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Moss and Stone</b><small>The Ponds</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#f48067,#9b6bff)"></span><span><b>Mossy Morning</b><small>June Fields</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div><div class="sr"><span class="art" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Moss Lullaby</b><small>Leo Hart</small></span><button class="pv" aria-label="Hear a bit"><span class="h0"><i data-icon="play"></i></span><span class="h1"><i data-icon="pause"></i></span></button><span class="pkw"><i data-icon="check"></i></span></div></div>
-    <div class="sload"><i><b></b></i><i><b></b></i><i><b></b></i></div>
-    <p class="lede snone">No songs called mosz.</p>
-    <p class="sbad sfail">Songs didn't load.</p><p class="sbad shf">That song won't play. Try another.</p>
+    <div class="sload"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <p class="lede snone">Nothing found</p>
     <p class="fine">Songs come from Spotify. Visitors hear a short part.</p></div>
-  <footer class="rbot"><button class="go sgo" onclick="go(document.body.classList.contains('slfail') ? 'songpick.songwait' : 'songpart')"><span class="g0">Next</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 snos" onclick="go('editp.nosong')">Take the song off</button></footer>
+  <footer class="rbot"><p class="sbad sfail">That didn't load. Check your Wi‑Fi or data, then try again.</p><p class="sbad shf">This song won't play. Try another.</p><button class="go sgo" onclick="go(document.body.classList.contains('slfail') ? 'songpick.songwait' : 'songpart')"><span class="g0">Next</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 snos" onclick="go('editp.nosong')">Take the song off</button></footer>
 </section>
 <section id="partp" class="rpanel" role="dialog" aria-labelledby="partph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('songpick')"><i data-icon="back"></i></button><h2 id="partph">Pick the part</h2><button class="x" aria-label="Close" onclick="go('editp.leaveq')"><i data-icon="close"></i></button></header>
@@ -2266,7 +2271,7 @@ const v = () => {
     if (b.classList.contains('picfail')) into('#picp .e-pfail', 200);
     if (b.classList.contains('keys') && b.classList.contains('addwork')) into('#addworkp .awn', 40);
     if (b.classList.contains('awfail') && innerHeight >= 500) into('#addworkp .e-awfail', 120);
-    if (b.classList.contains('hearfail')) into('#songp .shf', 200); if (b.classList.contains('slfail')) into('#songp .sfail', 40); if (b.classList.contains('lmore')) into('#folp .fmore2', innerHeight < 500 ? 70 : 200); if (b.classList.contains('lmorefail')) into('#folp .fmf', innerHeight < 500 ? 90 : 200);
+    if (b.classList.contains('lmore')) into('#folp .fmore2', innerHeight < 500 ? 70 : 200); if (b.classList.contains('lmorefail')) into('#folp .fmf', innerHeight < 500 ? 90 : 200);
     if (b.classList.contains('badsite')) into('#editp .site', 80);
     if (b.classList.contains('noreach')) into('#editp .e-reach', 40);
     if (b.classList.contains('newlink')) into('#editp .lnew', 120);
