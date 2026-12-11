@@ -141,7 +141,6 @@
   .padq { display: none !important; position: relative; margin-left: auto; color: var(--chalk); }
   body.pad .padq { display: grid !important; }
   .padq b { position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #fff; color: #0b2421; font: 800 .8rem/20px var(--font-text); text-align: center; }
-  body.padhelp .padq { outline: 3px solid #fff; outline-offset: 2px; }
   body.done .top { display: none; }
   /* One name each: the plan here, the card on Pay. The picked plan wears the same tick as every other picker. */
   .plan.on::after { content: "✓"; top: 12px; right: 14px; width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; outline: none; color: var(--pay-light); font: 700 1.3rem/1 var(--font-text); }
@@ -259,7 +258,7 @@
     .rpanel .rbot { gap: 8px; } .rpanel .alt2, #s-pay .alt2 { min-height: 48px; } #signp .rbot { grid-template-columns: 1fr 1fr; } #signp .icons { display: none; }
     .rpanel .go { min-height: 54px; } .memcard .big { width: 44px; height: 44px; }
   }
-  @media (min-width: 1200px) and (min-height: 700px) { .rpanel .rtop h2 { font-size: 2rem; } .rpanel .go { min-height: 68px; font-size: 1.35rem; } .rpanel .alt2, #s-pay .alt2 { min-height: 60px; font-size: 1.15rem; } .rpanel { gap: 16px; } }
+  @media (min-width: 1200px) and (min-height: 700px) { .rpanel .rtop h2 { font-size: 2rem; } .rpanel .go { min-height: 68px; } .rpanel .alt2, #s-pay .alt2 { min-height: 60px; font-size: 1.15rem; } .rpanel { gap: 16px; } }
   .m1 { display: none; } body.member .m0 { display: none; } body.member .m1 { display: inline; }
   /* One can't-use-yet look: dim blue with 82% white words, on the page and above the keyboard. */
   #s-pay .go, .kbar .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82); box-shadow: none !important; }
@@ -303,7 +302,6 @@
   }
   body.pad .rpanel .pf { transform: none !important; box-shadow: none !important; outline: 3px solid #fff !important; outline-offset: 2px; }
   #s-pay .usecard { display: none; } body.failed #s-pay .usecard { display: flex; }
-  body.bad #s-pay .why { display: none; }
   /* Join visual pass (12-06). */
   body.signedout .top .signbtn ~ .padq { margin-left: 0; }
   .plan.off { opacity: 1; } .plan.off :is(b, .price) { color: rgb(255 255 255 / .55); } .plan.off small { color: var(--sage); }
@@ -342,7 +340,6 @@
   /* Pinned bars: a soft fade above; sideways they span the screen with the buttons kept to the column. */
   @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
     :is(#s-join .plancard, #s-join .memcard, #s-pay .card) > .cbot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(to top, var(--felt), transparent); pointer-events: none; }
-    body.loadfail #s-pay .card > .cbot { position: static; transform: none; width: auto; border: 0; padding: 16px 0 0; background: none; } body.loadfail #s-pay .card > .cbot::before { display: none; } body.loadfail .wrap { padding-bottom: 48px; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
     :is(#s-join .plancard, #s-join .memcard, #s-pay .card) > .cbot { left: 0; right: 0; transform: none; width: auto; border-radius: 0; padding-inline: max(12px, (100% - 640px) / 2); }
@@ -362,7 +359,7 @@
     #s-join .plancard .plan.on { order: 1; } #s-join .plancard .beta { order: 2; } #s-join .plancard .plan.off { order: 3; grid-column: auto; } #s-join .plancard .cbot { order: 4; }
   }
   /* Computer: Try again and Use another card on one row, so the failed card fits. */
-  @media (min-width: 1000px) and (orientation: landscape) { body.failed #s-pay .gos { grid-template-columns: 1fr 1fr; } body.failed #s-pay .card { gap: 12px; } }
+  @media (min-width: 1000px) and (orientation: landscape) { body.failed #s-pay .gos { grid-template-columns: 1fr 1fr; } }
   /* An empty card number on a computer: the typing line at the start of the box. */
   @media (min-width: 1000px) and (orientation: landscape) { body.pay:not(.typing, .bad, .keys, .pad) #s-pay .cn .caret { order: -1; margin: 0 1px 0 0; } }
   /* A gamepad after a failed payment: the ring on Try again. */
@@ -403,7 +400,7 @@
   .rpanel .rbot .alt2 { min-height: 64px; }
   @media (min-width: 1200px) and (min-height: 700px) { .rpanel .rbot .alt2 { min-height: 68px; font-size: 1.35rem; } }
   @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot .alt2 { min-height: 48px; } }
-  .rpanel .rbot { padding-bottom: 16px; } @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot { padding-bottom: 6px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot { padding-bottom: 6px; } }
   /* Every card's top row carries the language button beside Close (owner 21:17 UTC 12-05), the globe alone as on the game page. */
   .rpanel .rtop .lnc { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; corner-shape: squircle; background: var(--felt-raised); color: var(--chalk); }
   .rpanel .rtop .lnc span { display: none; } .rpanel .rtop .lnc .icon { width: 24px; height: 24px; filter: none; }
@@ -423,13 +420,12 @@
   @media (max-height: 500px) and (orientation: landscape) { body.member #s-join { row-gap: 10px; } body.member #s-join .wall { align-self: start; } }
   /* Sideways phone: the Later tiles keep their two lines in the middle; no slivers of the moss bushes in the short picture. */
   @media (max-height: 500px) and (orientation: landscape) {
-    .plan.off { align-content: center; }
     #s-join .wall [data-scene=mossWide] svg g[fill="#1f5e3c"] { display: none; }
   }
   /* Pay on the upright tablet: the three ways to pay on one row, so the step fits; after a failure the two buttons share a row too. */
   @media (orientation: portrait) and (min-width: 601px) {
     #s-pay .wallets { grid-template-columns: 1fr 1fr 1.4fr; } #s-pay .wallet.crypto { grid-column: auto; }
-    body:is(.failed, .offbuy) #s-pay .gos { grid-template-columns: 1fr 1fr; } body:is(.failed, .offbuy) #s-pay .by { display: none; } body:is(.failed, .offbuy) #s-pay .card { gap: 12px; }
+    body.failed #s-pay .gos { grid-template-columns: 1fr 1fr; } body:is(.failed, .offbuy) #s-pay .col:last-child .card { gap: 12px; }
     /* Paying didn't load: the game wall under the cards fills the screen. */
     body.loadfail #s-pay .sumcol { display: contents; } body.loadfail #s-pay .pwall { display: grid; order: 9; aspect-ratio: 16 / 7; }
   }
@@ -439,7 +435,7 @@
   /* Computer: Pay fits the window, and the game wall takes the left column's spare height so both columns end on one line. */
   @media (min-width: 1000px) and (orientation: landscape) {
     body.pay .wrap { padding-bottom: 40px; }
-    body:is(.failed, .offbuy, .bad) #s-pay .by { display: none; } body:is(.failed, .offbuy, .bad) #s-pay .card { gap: 12px; } body:is(.failed, .offbuy, .bad) .wrap { padding-bottom: 20px; }
+    body:is(.failed, .offbuy, .bad) #s-pay .by { display: none; } body:is(.failed, .offbuy, .bad) .wrap { padding-bottom: 20px; }
     #s-pay .sumcol { display: flex; flex-direction: column; align-self: stretch; } #s-pay .sumcol .pwall { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
   }
   /* Phones: the pinned bar's fade ends solid, so a row above it is either readable or gone. */
@@ -454,8 +450,6 @@
     /* Crypto: one clean card over the page; while the wallet answers, only the sentence, the spinner and Stop. */
     body.crypto #s-pay .card > .cbot { visibility: hidden; }
     body.cwait #cryp .rows { display: none; }
-    /* Gamepad help clears the top row. */
-    #padhelp .pfig { max-width: 340px; } #padhelp { transform: translate(-50%, calc(-50% + 18px)); }
   }
   /* Coinflow loading: our line stays, and the shapes sit where the boxes and their names will be. */
   body.loading #s-pay .shapes { row-gap: 16px; column-gap: 10px; } body.loading #s-pay .shapes .sh:nth-child(n+5):not(.s) { margin-top: 25px; } #s-pay .shapes > .sh.s { margin: 0 auto; } #s-pay .shapes > .sh:nth-child(3) { margin-top: -6px; }
@@ -474,17 +468,60 @@
   .kbar .two { align-items: end; } .kbar .two label { align-content: end; }
   /* Computer, gamepad keyboard: the page beside the keyboard is dimmed more, so no half words show. */
   @media (min-width: 1000px) and (orientation: landscape) { body.keys .rdim { background: rgb(8 20 18 / .88); } }
-  /* One Move picture with four arrows wherever moving goes four ways. */
-  body.pad .pk-hints kbd.dp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z' fill='%23fff'/%3E%3Cpath d='M16 5.5l2.6 3.6h-5.2zM16 26.5l2.6-3.6h-5.2zM5.5 16l3.6-2.6v5.2zM26.5 16l-3.6-2.6v5.2z' fill='%230b2421'/%3E%3C/svg%3E"); }
   /* You're in, gamepad help: the Play button behind the card is hidden so no blue strip shows under it. */
   body.done.padhelp #s-done .main { visibility: hidden; }
   /* Join has no tabs or menu bar, so the bumpers and triggers are faded, as the game page fades the parts with no job. */
   #padhelp .pdraw .nojob { fill: rgb(255 255 255 / .04); stroke: rgb(255 255 255 / .3); }
+  /* Join consistency Fable rerun (12-11): the same as the approved game page and Getting in. */
+  /* Signed out: the language button beside Sign in, as on the game page. */
+  .top .lnb { display: none; margin-left: auto; min-height: 52px; padding: 0 16px; border-radius: 26px; corner-shape: squircle; align-items: center; gap: 8px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); color: var(--chalk); }
+  .top .lnb .icon { width: 20px; height: 20px; } body.signedout .top .lnb { display: inline-flex; } body.signedout .top .lnb ~ .signbtn { margin-left: 0; }
+  @media (max-width: 600px) and (orientation: portrait) { .top .lnb { width: 52px; padding: 0; justify-content: center; } .top .lnb span { display: none; } .top { padding: 12px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .top .lnb { min-height: 44px; width: 44px; padding: 0; justify-content: center; } .top .lnb span { display: none; } .top { padding: 12px; } }
+  /* The page behind a card dims as much as on the game page; the gamepad ? button hides while its help is open. */
+  .rdim { background: rgb(0 0 0 / .65); } body.padhelp .padq { visibility: hidden; }
+  /* A wrong card number: the reason right under the box, as on the game page's Add a card. Sideways it stays in the bottom row, where the whole sentence shows. */
+  body.bad #s-pay .why { display: block; } body.bad .w4 { display: none; }
+  @media (max-height: 500px) and (orientation: landscape) { body.bad #s-pay .why { display: none; } body.bad .w4 { display: block; } }
+  /* The box being typed in wears the game's pale blue ring, hugging the box; the typing line sits right after the text. */
+  #s-pay .field, .kbar .field { outline: none !important; } .field { gap: 0; } .field .caret { margin-left: 2px; }
+  @media (min-width: 1000px) and (orientation: landscape) {
+    body.pay:not(.pad, .filled, .paying, .failed, .offbuy, .bad, .loading, .loadfail, .crypto, .signin, .padhelp, .keys) #s-pay .field.cn, body.typing #s-pay .field.cn { box-shadow: 0 0 0 3px var(--pay-light); }
+    body.typing.exp #s-pay .field.cn { box-shadow: none; } body.typing.exp #s-pay .two label:first-child .field { box-shadow: 0 0 0 3px var(--pay-light); }
+  }
+  body:is(.typing, .keys) .kbar .field.on { box-shadow: 0 0 0 3px var(--pay-light); }
+  body.bad #s-pay .field.cn { box-shadow: inset 0 0 0 3px #ffb4a8; }
+  /* Typing with the phone's keyboard: room to scroll, so the bar lands on a clean break as with the gamepad keyboard. */
+  @media (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.typing .wrap { padding-bottom: 60vh; } }
+  body.keys .wrap { padding-bottom: 60vh; }
+  /* The gamepad number keyboard is Getting in's: 1 to 0 on one row, then Delete and Done. */
+  .pk-n { display: flex; flex-direction: column; gap: 6px; }
+  /* Pay with crypto is the game page's card: rows 8px apart, a white 20px arrow, the sage line; 52px rows on phones. */
+  #cryp .rows, #cryp .cshapes { gap: 8px; } #cryp .orow .icon:last-child { width: 20px; height: 20px; color: var(--chalk); }
+  #cryp > p:is(.c0, .c1) { color: var(--sage); font-size: 1.05rem; } #cryp .warn { text-wrap: balance; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #cryp .orow, #cryp .cshapes .sh { min-height: 52px; height: 52px; } }
+  @media (max-width: 600px) and (orientation: portrait) { #cryp > p:is(.c0, .c1) { font-size: .95rem; } }
+  /* Not now is a filled second button, as on Getting in. */
+  #s-join .cbot .quiet { min-height: 68px; padding: 0 22px; border-radius: 30px; corner-shape: squircle; background: var(--felt); color: var(--chalk); font: 600 1.25rem/1 var(--font-text); }
+  @media (max-width: 600px) and (orientation: portrait) { #s-join .cbot .quiet { min-height: 64px; background: var(--felt-raised); } #s-pay .cbot :is(.main, .alt2), #s-join .cbot .main { min-height: 64px; } }
+  /* Computer: Use another card is the game's size; Already a member sits in the middle; the game wall stays when the form didn't load. */
+  @media (min-width: 1200px) and (min-height: 700px) { #s-pay .alt2 { min-height: 68px; font-size: 1.35rem; } }
+  @media (min-width: 1000px) and (orientation: landscape) { body.member #s-join { grid-template-rows: auto auto auto; } body.loadfail #s-pay .sumcol .pwall { min-height: 240px; flex: 1 0 240px; } }
+  /* Sideways phone: the game's sizes for buttons, boxes and the keyboard; the bar over the keyboard is 640 wide like Getting in's. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    #s-pay .gos .go, #s-join .cbot :is(.main, .quiet), #s-done .pf, .kbar .kgo { font-size: 1.25rem; } #s-join .cbot .quiet { min-height: 54px; background: var(--felt-raised); }
+    #s-pay .wallet, #s-pay .wallet.crypto, #s-pay .field { min-height: 44px; height: 44px; }
+    body.pay:is(.filled, .paying) .wrap { padding-bottom: 170px; }
+    #s-pay .shapes > .sh, #s-pay .shapes > .sh:nth-child(-n+3) { height: 44px; } body.loading #s-pay .shapes .sh:nth-child(n+5):not(.s) { margin-top: 28px; }
+    .rpanel .rbot .alt2, .rpanel .alt2, #s-pay .alt2 { min-height: 54px; }
+    body:is(.typing, .keys) .kbar { left: 50%; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); border-radius: 26px; }
+    body.keys .padkeys button { min-height: 36px; font-size: .95rem; } body.keys .pk-hints { font-size: .8rem; } body.keys .pk-hints kbd { width: 22px; height: 22px; }
+  }
 </style>
 </head>
 <body class="join">
 <main class="screen solidpage" data-state="ready">
-  <header class="top"><button class="round" aria-label="Back" onclick="jBack()"><!-- Back on Pay goes to step 1 with the plan still picked; Back and Not now on step 1 go back to where Play was tapped (the game page, or the feed). --><i data-icon="back"></i></button><span class="mark">Ruken</span><button class="signbtn" onclick="location.hash='join.signedout.signin'">Sign in</button><button class="round padq" aria-label="Gamepad buttons" onclick="padHelp(true)"><i data-icon="pad"></i><b>?</b></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="jBack()"><!-- Back on Pay goes to step 1 with the plan still picked; Back and Not now on step 1 go back to where Play was tapped (the game page, or the feed). --><i data-icon="back"></i></button><span class="mark">Ruken</span><button class="lnb" aria-label="Language: English" onclick="location.href='sheets.html#lang'"><i data-icon="globe"></i><span>English</span></button><button class="signbtn" onclick="location.hash='join.signedout.signin'">Sign in</button><button class="round padq" aria-label="Gamepad buttons" onclick="padHelp(true)"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="wrap">
     <section id="s-join" class="step">
       <div class="col">
@@ -535,7 +572,7 @@
           <div class="cfw">
           <div class="wallets"><button class="wallet w1st"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto" onclick="location.hash='pay.crypto'">Pay with crypto</button></div>
           <span class="or">or a card</span>
-          <label>Card number<span class="field cn"><span class="f0 ph">1234 1234 1234 1234</span><span class="f1">4242 4242 4242 4242</span><span class="f2">4242 4242 42</span><span class="f3">4242 4242</span><span class="caret"></span></span><small class="why">That number is too short. Check your card.</small></label>
+          <label>Card number<span class="field cn"><span class="f0 ph">1234 1234 1234 1234</span><span class="f1">4242 4242 4242 4242</span><span class="f2">4242 4242 42</span><span class="f3">4242 4242</span><span class="caret"></span></span><small class="why">That card number is too short. Check your card.</small></label>
           <div class="two">
             <label>Expires<span class="field"><span class="f0 ph">MM / YY</span><span class="f1">08 / 29</span></span></label>
             <label>Code on the back<span class="field"><span class="f0 ph">123</span><span class="f1">737</span></span></label>
@@ -604,11 +641,9 @@
   <div class="osk" aria-hidden="true"><span>Keyboard</span></div>
   <div class="padkeys" aria-label="Keyboard for a gamepad">
     <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
-    <div class="pk-abc pk-n">
-      <div class="r"><button>1</button><button>2</button><button>3</button></div>
-      <div class="r"><button>4</button><button class="on">5</button><button>6</button></div>
-      <div class="r"><button>7</button><button>8</button><button>9</button></div>
-      <div class="r"><button aria-label="Delete"><i data-icon="del"></i></button><button>0</button><button class="ok" onclick="location.hash=document.body.classList.contains('exp') ? 'pay.pad.keys.name' : 'pay.pad.keys.exp'">Done</button></div>
+    <div class="pk-n">
+      <div class="r"><button>1</button><button>2</button><button>3</button><button>4</button><button class="on">5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div>
+      <div class="r"><button class="w" style="grid-column: span 5"><i data-icon="del"></i>Delete</button><button class="w ok" style="grid-column: span 5" onclick="location.hash=document.body.classList.contains('exp') ? 'pay.pad.keys.name' : 'pay.pad.keys.exp'">Done</button></div>
     </div>
     <div class="pk-abc pk-l">
       <div class="r"><button>q</button><button>w</button><button class="on">e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
@@ -645,22 +680,23 @@ const v = () => {
     let r = t.getBoundingClientRect(); if (fields) { const a = t.querySelector('label').getBoundingClientRect(), z = [...t.querySelectorAll('label')].pop().getBoundingClientRect(); r = { top: a.top, bottom: z.bottom, height: z.bottom - a.top }; }
     const bar = document.querySelector('#s-pay .card > .cbot'), fixedBar = bar && getComputedStyle(bar).position === 'fixed';
     const bottom = fixedBar ? bar.getBoundingClientRect().top : innerHeight, top = document.querySelector('.top').getBoundingClientRect().bottom;
-    if (r.top < top || r.bottom > bottom) {
+    if (r.top < top || r.bottom > bottom - (fields ? 40 : 0)) {
       if (card && !fixedBar) t.scrollIntoView({ block: 'start' });
       /* Filled and joining start the view at the "or a card" line, so the cut under the top row falls in a gap (Fable visual rerun 12-11). */
-      else if (fields) scrollTo(0, Math.max(0, document.querySelector('#s-pay .or').getBoundingClientRect().top + scrollY - top - 12));
+      /* Sideways the view starts at the first box's name, so Name on card clears the pinned bar (consistency Fable rerun 12-11). */
+      else if (fields) scrollTo(0, Math.max(0, document.querySelector(innerHeight <= 500 && innerWidth > innerHeight ? '#s-pay .cfw > label' : '#s-pay .or').getBoundingClientRect().top + scrollY - top - 12));
       else if (r.height > bottom - top - 12) scrollTo(0, Math.max(0, r.top + scrollY - top - 8));
       else scrollTo(0, Math.max(0, r.top + scrollY - (top + (bottom - top - r.height) / 2)));
     }
   }
   requestAnimationFrame(() => { b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px');
     /* The gamepad keyboard's bar lands on a clean break: the "or a card" line ends just above it (Fable visual rerun 12-11). */
-    if (c.contains('keys')) requestAnimationFrame(() => { const kt = document.querySelector('.kbar').getBoundingClientRect().top, o = document.querySelector('#s-pay .or').getBoundingClientRect();
+    if (c.contains('keys') || c.contains('typing')) requestAnimationFrame(() => { const kt = document.querySelector('.kbar').getBoundingClientRect().top, o = document.querySelector('#s-pay .or').getBoundingClientRect();
       if (o.bottom > kt - 8 || o.bottom < kt - 60) scrollTo(0, Math.max(0, o.bottom + scrollY - kt + 12)); }); });
 };
 /* The top row's fade shows only once the page has moved under it. */
 const sc = () => document.documentElement.classList.toggle('scrolled', scrollY > 2); addEventListener('scroll', sc, { passive: true });
-v(); sc(); addEventListener('hashchange', v); addEventListener('load', () => { scrollTo(0, 0); v(); });
+v(); sc(); addEventListener('hashchange', v); addEventListener('load', () => { scrollTo(0, 0); v(); }); document.fonts.ready.then(() => v());
 /* The code to scan: a fixed made-up pattern, 25 by 25, with the three corner squares. */
 (() => { const n = 25; let seed = 7, d = ''; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const fin = (x, y) => [[0, 0], [n - 7, 0], [0, n - 7]].some(([a, b]) => x >= a - 1 && x <= a + 7 && y >= b - 1 && y <= b + 7);

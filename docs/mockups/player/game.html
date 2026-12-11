@@ -2472,6 +2472,10 @@
   .ownbar button.ownedit { min-height: 56px; border-radius: 22px; background: var(--pg-card) !important; }
   /* In the maker's colours Buy is the page's other second buttons: a fill, no edge. */
   body:is(.custom, .edit) .buy:not(.solid), body:is(.custom, .edit) .dlc .buy { box-shadow: none !important; }
+  /* Pay with crypto: words for the device in your hands, the same as Join's (Join consistency Fable rerun, 12-11). */
+  #cryp2 .dtb, #cryp2 .dpc { display: none; }
+  @media (orientation: portrait) and (min-width: 601px) { #cryp2 .dph { display: none; } #cryp2 .dtb { display: inline; } }
+  @media (orientation: landscape) and (min-height: 501px) { #cryp2 .dph, #cryp2 .dtb { display: none; } #cryp2 .dpc { display: inline; } }
 </style>
 </head>
 <body class="ruken">
@@ -2787,7 +2791,7 @@
     <!-- Pay with crypto on the Buy card: Coinflow's crypto checkout in our card, the same as Join's (#store.buy.cpay, #store.buy.cpay.cfail). -->
     <div class="rtop"><button class="bk" aria-label="Back" onclick="location.hash = location.hash.slice(1).replace(/\.(cpay|cfail)/g, '')"><i data-icon="back"></i></button><h2 id="cy2h">Pay with crypto</h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></div>
     <p class="hint q">Pick where your wallet is.</p>
-    <div class="rows"><button class="orow pf">A wallet on this device<i data-icon="next"></i></button><button class="orow">A wallet on my phone<i data-icon="next"></i></button></div>
+    <div class="rows"><button class="orow pf"><span class="dph">A wallet on this phone</span><span class="dtb">A wallet on this tablet</span><span class="dpc">A wallet on this computer</span><i data-icon="next"></i></button><button class="orow"><span class="dph">A wallet on another phone</span><span class="dtb dpc">A wallet on my phone</span><i data-icon="next"></i></button></div>
     <p class="warn w3">Your wallet said no, so nothing was taken. Pick a wallet again, or pay another way.</p>
     <div class="rbot"><p class="hint">Coinflow keeps your wallet safe. This can't be refunded.</p></div>
   </section>
