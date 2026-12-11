@@ -802,6 +802,8 @@
   body.live.ended .livetag, body.live.ended .lvw { display: none !important; } body.live.ended .lvt { display: inline-flex; text-decoration: none; }
   body.live.ended .endtag { display: block; width: max-content; max-width: 100%; align-self: flex-start; padding: 8px 14px; border-radius: 18px; background: rgb(0 0 0 / .35); color: #fff; font: 600 1rem/1.2 var(--font-text); }
   body.live.ended .who .cmark { background: var(--felt); }
+  body.live .lvacts .play.glass { background: var(--glass-bg); }
+  @media (max-width: 600px) and (orientation: portrait) { body.live .lvacts .lvt .icon { display: none; } body.live .lvacts .lvt { padding: 0 14px; } }
   .stream .follow .f1 { display: none; } body.tapped .stream .follow .f0 { display: none; } body.tapped .stream .follow .f1 { display: inline-flex; align-items: center; gap: 6px; }
   .stream .sname .avatar { display: block; }
   .sover { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; background: rgb(16 48 44 / .86); }

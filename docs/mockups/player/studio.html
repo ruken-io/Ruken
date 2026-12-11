@@ -903,7 +903,7 @@
   @media (max-width: 600px) and (orientation: portrait) { body:is(.keys, .typing) #s-c-pick :is(.count, .track) { display: none; } }
   @media (max-height: 500px) and (orientation: landscape) {
     body:is(.keys, .typing) #s-c-pick :is(h1, .count) { display: none; } body:is(.keys, .typing) #s-c-pick .col > .glist { display: grid !important; } body:is(.keys, .typing) #s-c-pick .gp { min-height: 52px; padding: 4px 8px; } body:is(.keys, .typing) #s-c-pick .gp .clipbox { width: 64px; }
-    body:is(.cgoing, .cfail, .clong, .cdone, .cshort, .cnovid, .cbig) #s-c-up .lede { display: none; } #s-c-up .upl { grid-template-columns: 72px minmax(0, 1fr) auto; }
+    body:is(.cgoing, .cfail, .clong, .cdone, .cshort, .cnovid, .cbig) #s-c-up .lede { display: none; } #s-c-up .upl { grid-template-columns: 72px minmax(0, 1fr) auto auto; } #s-c-up .upl > :is(.plain, .main) { white-space: nowrap; } body.typing #s-c-pick .qbtns { display: none !important; }
   }
   @media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) { #s-c-say .fcprev { width: 300px; } #s-c-up .drop { min-height: 360px; } #s-c-pick .gp { min-height: 96px; } #s-c-pick .gp .clipbox { width: 140px; } #s-c-pick .gp { grid-template-columns: 140px minmax(0, 1fr) auto; } }
   body.cappealp .tdim { display: block; } body.cappealp #cappealp { display: flex; }
@@ -1220,6 +1220,20 @@
     <p class="hint" data-on="now">It comes out once we've checked it. We tell you in your studio inbox.</p>
     <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
     <div class="qbtns"><a class="plain" href="#q-age">Back</a><a class="main solid" href="#agree">Next</a><span class="enter">or press Enter ↵</span></div>
+  </div>
+</section>
+<!-- The V1 questions, redrawn (owner 16:45 UTC 12-05) -->
+<section class="scr q" id="s-q-line">
+  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
+  <div class="col">
+    <span class="count">Question 2 of 9</span>
+    <h1>What's Moss Runner about, in one line?</h1>
+    <div class="box tbox tb2" data-cl="blank:rest" data-scrollto="typing keys"><span class="ph" data-on="blank">One line about your game</span><span data-off="blank full">Jump, grab the coins, don't touch the purple things.</span><span data-on="full">Jump, grab the coins, dodge the purple things, save the frogs.</span><span class="caret"></span></div>
+    <p class="hint" data-off="full blank">It shows under the name in the feed. 51 of 60 letters.</p>
+    <p class="hint" data-on="blank">It shows under the name in the feed. Up to 60 letters.</p>
+    <p class="hint warn" data-on="full">60 of 60 letters. That's the most it can hold.</p>
+    <div class="qbtns"><a class="plain" href="#q-name">Back</a><a class="main solid" data-cl="blank:dim" href="#q-files">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-q-about">
@@ -2185,11 +2199,11 @@
     <div class="empty" data-on="nothing"><span class="big"><i data-icon="coin"></i></span><h2>Nothing yet</h2><p class="lede">When players buy your extras or play your games, the money shows up here. We pay on the 1st of each month.</p></div>
     <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 1 January</small><b>$214.60</b><span class="flat">Extras $163.30 · play time $51.30</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>We pay from</small><b>$25</b><span class="flat">Less than that rolls into next month</span></div></div>
     <div class="card"><div class="ctop"><h2>Who gets a share</h2></div>
-      <div data-off="newshares" style="display:contents"><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div></div>
+      <div data-off="newshares nothing" style="display:contents"><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div></div><div data-on="nothing" style="display:contents"><div class="ans"><small>You</small><b>100%</b></div></div>
       <div data-on="newshares" style="display:contents"><div class="ans"><small>Mia</small><b>50%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><div class="ans"><small>Sam</small><b>10%</b></div></div>
       <p class="quiet" data-off="asked newshares nothing">Both said yes to these shares. A change needs everyone's yes again.</p>
       <p class="quiet" data-on="newshares">Everyone said yes. These shares start on 1 January.</p>
-      <p class="quiet" data-on="nothing">Just you, 100%. Add people in Team first.</p>
+      <p class="quiet" data-on="nothing">Just you for now. To share the money, add people in Team first.</p>
       <p class="wait1" data-on="asked"><span class="spin"></span>Waiting for Leo and Sam to say yes</p>
       <div class="cbot"><button class="plain" style="justify-self:start" data-off="asked" data-cl="pad:ring" onclick="location.hash='shares'">Change shares</button><button class="plain" style="justify-self:start" data-on="asked" onclick="location.hash='shares.asked'">See the ask</button></div></div>
     <div class="card steps" data-off="nothing leo">
