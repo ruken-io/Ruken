@@ -1,4 +1,0 @@
-- Current task: draw the owner's 21:36 extras (help articles, joining through a store in the apps, extras and achievements while playing)
-- Last commit: 7912553 at 22:04Z
-- Next step: open the pull request, merge, then prep fresh E2E batches for ruken.io
-- Open decisions: none
