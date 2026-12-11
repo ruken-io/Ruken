@@ -260,3 +260,6 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 14:13 UTC: extras get 4 more prices, up to $39.99.
 - 2026-12-11 14:13 UTC: the verified tick says plainly what it asks for, and is stricter: a little less strict than old Twitter; not many people should have it.
 - 2026-12-11 14:13 UTC: a verified studio gives its business address; a PO box doesn't count.
+- 2026-12-11 14:31 UTC (card): a paused game's bar says "Game paused" everywhere, not the game's name.
+- 2026-12-11 14:32 UTC: "new isn't by the day, it's by if I told you to change something on the page": a gallery's New mark goes only on states changed because the owner asked for a change on that page.
+- 2026-12-11 14:32 UTC: "stop using opus high": sessions run Opus 5.5 at medium, not high (reviewers stay Fable 5.2 medium).
