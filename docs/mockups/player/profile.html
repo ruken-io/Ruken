@@ -1527,6 +1527,36 @@ body.teen.pasked #feedp .tgt .pa0 { display: none !important; }
 @media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lockline { display: none !important; } #feedp .pab { grid-template-columns: 1fr 1fr; } body.chipx #feedp .tgl small { display: none !important; } }
 #vinfop .vt1 { display: none; } body.mine.newmk #vinfop .vt1 { display: inline; } body.mine.newmk #vinfop .vt0 { display: none; }
 body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; } body.s2 #songp .sr.hear .pkw .icon { display: block !important; } body.s2 #songp .sr.on b { color: inherit !important; }
+/* Settings cards */
+.sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nw { white-space: nowrap; }
+#partp .pfl { text-align: center; }
+.handle .ha1 { display: none; } body.snamedone .handle .ha1 { display: inline; } body.snamedone .handle .ha0 { display: none; }
+body:is(.busy, .nosave).sname #namep .a0 { display: none !important; } body:is(.busy, .nosave).sname #namep .a3 { display: inline !important; }
+body.sname:not(.nmtype) #namep .nmf .caret { display: none !important; }
+@media (max-height: 500px) and (orientation: landscape) {
+  #setp .rw { min-height: 58px !important; } #setp .rw:nth-child(n+3) { border-top: 1px solid rgb(255 255 255 / .1) !important; }
+  body:is(.typing, .keys).sname #namep .fadr, body:is(.typing, .keys).sname #namep .adr { width: 100% !important; box-sizing: border-box; }
+  #namep .adr > span { white-space: nowrap; }
+  #passp .rbot { column-gap: 20px !important; }
+  #devp .dev button { min-height: 40px !important; }
+  .langs { max-height: none !important; overflow: visible !important; }
+}
+@media (max-width: 600px) and (orientation: portrait) { body.taken #namep .fine.nd0 { display: none; } #devp .rtop h2 { font-size: 1.3rem !important; } .langs { max-height: none !important; overflow: visible !important; } }
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { body.kept #setp .rbot .gtoast { min-height: 44px !important; padding: 6px 14px !important; } }
+.gone { background: var(--felt-raised) !important; }
+body.toomany #phonep .rbot .go { background: #0b4a72 !important; color: rgb(255 255 255 / .82) !important; }
+#phonep .phf .cc { background: color-mix(in srgb, var(--sage) 35%, transparent) !important; color: var(--felt-deep) !important; }
+body.wrongpw #passp .pw1, body.shortpw #passp .pw2 { box-shadow: inset 0 0 0 3px #ffb4a8 !important; } body.shortpw #passp .pw1 { box-shadow: none !important; }
+body.keys.spass #passp .pw1f { display: none !important; }
+body.scode:not(.cfull, .cwrong, .cold, .busy, .cmany, .resent) #codep .b5 { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
+@media (min-width: 1000px) { body.keys .rpanel { width: 640px !important; max-width: calc(100vw - 24px) !important; } }
+@media (min-width: 601px) and (max-width: 1099px) and (max-height: 500px) { .d-tb { display: none !important; } .dev .d-ph:not(.d-tb), .t-dev .d-ph:not(.d-tb) { display: inline !important; } .dev span.d-tb, .dev b > span.d-tb, .dev small > span.d-tb { display: none !important; } }
+@media (min-width: 400px) { .langs { -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent); mask-image: linear-gradient(#000 calc(100% - 32px), transparent); } }
+.langs button + button { border-top: 0 !important; background-image: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)); background-size: 100% 1px; background-position: top; background-repeat: no-repeat; }
+body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !important; }
+@media (min-width: 1100px), (max-height: 500px) and (orientation: landscape) { #langp .langs button:nth-child(2) { background-image: none !important; } }
+.gtoast > span:not(:has(button)) { justify-content: flex-start !important; gap: 10px; }
+@media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop.sm { gap: 6px !important; } .rpanel .rtop.sm h2 { font-size: 1.2rem !important; } }
   /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
@@ -1553,7 +1583,7 @@ body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; 
     <section class="who">
       <span class="face" role="img" aria-label="Their picture"></span>
       <h1><span class="pname"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button class="vb n-mk" aria-label="Verified maker" onclick="go('vinfo')"><i data-icon="verified"></i></button><button class="vb studio n-st" aria-label="Verified studio" onclick="go('vinfo')"><i data-icon="business"></i></button></h1>
-      <span class="handle"><span class="n-mk">ruken.io/@pixelfern</span><span class="n-pl">ruken.io/@rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
+      <span class="handle"><span class="n-mk"><span class="ha0">ruken.io/@pixelfern</span><span class="ha1">ruken.io/@fern.games</span></span><span class="n-pl">ruken.io/@rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
       <div class="acts">
         <button class="follow solid" onclick="fol()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button>
         <button class="contact" onclick="go('work')">Contact</button>
@@ -1710,7 +1740,7 @@ body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; 
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go keep" onclick="go('settings.kept')"><span class="g0">Keep my account</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go snf" onclick="go('settings')"><i data-icon="restart"></i>Try again</button><div class="two sbtm"><button class="alt2 sout" onclick="location.href='feed-a-reels.html'">Sign out</button><button class="linkish del" onclick="go('sdel')">Delete my account</button></div></footer>
 </section>
 <section id="namep" class="rpanel" role="dialog" aria-labelledby="nameph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="nameph"><span class="nd0">Name and address</span><span class="nd1">Name and address changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="nameph"><span class="nd0">Name and address</span><span class="nd1">All changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <label class="fl fname">Name<span class="fld nmf"><span class="nm0">Pixel Fern</span><span class="nm1 empty">Your name</span><span class="caret"></span></span><span class="ferr e-noname">Type a name.</span></label>
     <label class="fl fadr">Your member address<span class="fld adr"><span class="cc">ruken.io/@</span><span class="a0">pixelfern<span class="caret"></span></span><span class="a1">pixel fern!<span class="caret"></span></span><span class="a2">fern<span class="caret"></span></span><span class="a3">fern.games<span class="caret"></span></span></span>
@@ -1723,8 +1753,8 @@ body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; 
 <section id="phonep" class="rpanel" role="dialog" aria-labelledby="phoneph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('sphone.sppw')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="phoneph"><span class="nd0">New phone number</span><span class="nd1">Phone number changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <p class="fine nd0">Your number now ends in 0142.</p>
-    <label class="fl nd0">New phone number<span class="fld phf"><button class="cc ccd" onclick="go('sphone.ccpick')">+1<i data-icon="down"></i></button><span class="p0">(555) 388-2914<span class="caret"></span></span><span class="p1">(555) 388<span class="caret"></span></span><span class="p2 empty">Your new number<span class="caret"></span></span><span class="p3">(555) 38<span class="caret"></span></span><span class="p4">+44 7700 900123<span class="caret"></span></span></span>
+    <p class="fine nd0">Your number ends in 0142 right now. Type the new one.</p>
+    <label class="fl nd0"><span class="sro">New phone number</span><span class="fld phf"><button class="cc ccd" onclick="go('sphone.ccpick')">+1<i data-icon="down"></i></button><span class="p0">(555) 388-2914<span class="caret"></span></span><span class="p1">(555) 388<span class="caret"></span></span><span class="p2 empty">Your new number<span class="caret"></span></span><span class="p3">(555) 38<span class="caret"></span></span><span class="p4">+44 7700 900123<span class="caret"></span></span></span>
       <span class="ferr e-short">That phone number looks too short. Check it and try again.</span><span class="ferr e-used">Someone already uses this number on Ruken. Type a different one.</span><span class="ferr e-shut">Ruken isn't open in that country yet.</span></label>
     <p class="fine nd0">We text a code to check it's yours.</p>
     <p class="lede nd1">From now on, sign in with (555) 388-2914. We also texted your old number to say it changed.</p></div>
@@ -1742,7 +1772,7 @@ body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; 
   <footer class="rbot"></footer>
 </section>
 <section id="codep" class="rpanel" role="dialog" aria-labelledby="codeph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go(document.body.classList.contains('pwflow') ? 'spass.forgot' : 'sphone')"><i data-icon="back"></i></button><h2 id="codeph">Type the code we texted you</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go(document.body.classList.contains('pwflow') ? 'spass.forgot' : 'sphone')"><i data-icon="back"></i></button><h2 id="codeph">Type the code</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="lede"><span class="cf0">We sent 6 numbers to +1 (555) 388-2914.</span><span class="cf1">We sent 6 numbers to your phone, the one ending in 0142.</span></p>
     <div class="boxes"><span>4</span><span>8</span><span>2</span><span class="b4"><i>7</i></span><span class="b5"><i>1</i></span><span class="b6"><i>9</i></span></div>
@@ -1753,7 +1783,7 @@ body.s2 #songp .sr.hear { border-radius: 18px; padding-inline: 10px !important; 
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="passph"><span class="nd0">Password</span><span class="nd1">Password changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="lede pwl">Too many wrong tries. To keep your account safe, we'll text you a code and you pick a new password.</p>
-    <label class="fl nd0 pw1f">Your password now<span class="fld pw1"><span class="q0 empty">Your password</span><span class="q1">••••••••••</span><span class="q2">•••<span class="caret"></span></span></span><span class="ferr e-wrong">That password doesn't match. Try again, or use Forgot your password.</span></label>
+    <label class="fl nd0 pw1f">Your password now<span class="fld pw1"><span class="q0 empty">Your password</span><span class="q1">••••••••••</span><span class="q2">•••<span class="caret"></span></span></span><span class="ferr e-wrong">That password doesn't match. Try again, or use <span class="nw">Forgot your password</span>.</span></label>
     <label class="fl nd0 pw2f">New password<span class="fld pw2"><span class="pe empty">At least 8 characters</span><span class="pd">••••••••••••</span><span class="pd5">•••••</span><span class="caret"></span></span><span class="ferr e-shortpw">Your password needs at least 8 characters.</span></label>
     <p class="lede nd1">Use your new password next time you sign in.</p></div>
   <footer class="rbot"><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go pwgo" onclick="go(document.body.classList.contains('passdone') ? 'settings' : 'spass.passdone')"><span class="g0">Save</span><span class="g5"><span class="spin"></span>Saving</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button><button class="go pwlk" onclick="go('spass.forgot')">Text me a code</button><button class="linkish nd0 pwfg" onclick="go('spass.forgot')">Forgot your password?</button></footer>
