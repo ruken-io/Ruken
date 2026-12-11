@@ -73,17 +73,17 @@ const E2E = [
   ['player.creator.pad.tstreams.stpad', T(`if (getComputedStyle(document.querySelector('.strv .sch')).outlineStyle === 'none') out.push('no ring on a stream row');`)],
   ['maker.lbig.mine.editp.eow.addwork.awvid', T(`if (!document.querySelector('#addworkp .rtop .x[aria-label=Close]').getAttribute('onclick').includes('leaveq')) out.push('Close throws the work away without asking');`)],
   ['player.creator.onair.tstreams', T(`if (!/feed-a-reels\.html#fresh\.live\.watch/.test(document.querySelector('.strv .sch').getAttribute('href'))) out.push('the live row leaves Ruken instead of watching here');`)],
-  ['maker.lbig.tworks.wview.w2', T(`const c = document.querySelector('.wvcap'); if (seen(c) && R(c).bottom > innerHeight + 1) out.push('caption under the screen edge');`)],
-  ['maker.lbig.tworks.wview.wvid', T(`const c = document.querySelector('.wvcap'); if (seen(c) && R(c).bottom > innerHeight + 1) out.push('caption under the screen edge');`)],
+  ['maker.lbig.tworks.wview.w2', T(`const c = document.querySelector('.wvw .vtop b'); if (seen(c) && R(c).bottom > innerHeight + 1) out.push('caption under the screen edge');`)],
+  ['maker.lbig.tworks.wview.wvid', T(`const c = document.querySelector('.wvw .vtop b'); if (seen(c) && R(c).bottom > innerHeight + 1) out.push('caption under the screen edge');`)],
 ];
 if (true) { for (const h of ['maker.lbig.mine', 'maker.lbig.mine.tgames']) E2E.push([h, T(`if (side) { ${wideJs('.mknum')} }`)]); for (const h of ['player.creator.tstreams', 'player.creator.onair.tstreams']) E2E.push([h, T(`if (side) { ${wideJs('.strv')} }`)]); }
 E2E.push(['maker.lbig.mine', T(`if (side) document.querySelectorAll('.acts button .icon').forEach((i) => { if (seen(i) && R(i).width < 16) out.push('a button picture is squashed (' + Math.round(R(i).width) + 'px)'); });`)]);
 // 5. The switch's visual fixes (reviews/profile-switch/visual, 12-11): no empty band or bare right side on a sideways phone, counts
-//    on one line there, the picked type is the strong one (pale blue) at every size with one plain ring, stream names in one column,
+//    on one line there, the picked type is the owner's picked look (pale blue words, tick after; consistency pass 12-11) at every size with one plain ring, stream names in one column,
 //    Watch centred, one gap under the tabs, a new maker's counts alike, your own tabs start above the menu bar on a phone.
 const V5 = [
   ...['maker.lbig', 'maker.lbig.vmem', 'player.creator', 'maker.lgrid', 'maker.lbig.mine.vmem', 'player'].map((h) => [h, T(`if (side) { const g = document.querySelector('.seg'), w = document.querySelector('.who'); if (seen(g) && !seen(document.querySelector('.feat')) && R(g).top > innerHeight) out.push('tabs start under the first screen (' + Math.round(R(g).top) + ')'); if (seen(g) && R(g).left < R(w).right) out.push('tabs run under the person column'); if (seen(g) && seen(document.querySelector('.feat')) && R(g).top - R(document.querySelector('.chips')).bottom > 40) out.push('an empty band above the tabs'); const f = [...document.querySelectorAll('.facts .fcount')].filter(seen); if (new Set(f.map((e) => Math.round(R(e).top))).size > 1) out.push('counts on two lines'); }`)]),
-  ...['maker.lbig', 'maker.lbig.vmem', 'player.creator', 'maker.lbig.creator.les'].map((h) => [h, T(`const v = document.body.dataset.view, e = document.querySelector('.vsw .vw-' + v); if (getComputedStyle(e).backgroundColor !== 'rgb(167, 212, 228)') out.push('picked type is not the strong one'); const w = document.querySelector('.who'), s = document.querySelector('.vsw'); if (R(s).right > R(w).right + 1) out.push('switch sticks out of the person column');`)]),
+  ...['maker.lbig', 'maker.lbig.vmem', 'player.creator', 'maker.lbig.creator.les'].map((h) => [h, T(`const v = document.body.dataset.view, e = document.querySelector('.vsw .vw-' + v); if (getComputedStyle(e).color !== 'rgb(167, 212, 228)') out.push('picked type is not pale blue words'); const tk = e.querySelector('.icon'); if (!tk || !seen(tk) || R(tk).left < R(e.querySelector('span')).right - 1) out.push('picked type has no tick after its word'); const w = document.querySelector('.who'), s = document.querySelector('.vsw'); if (R(s).right > R(w).right + 1) out.push('switch sticks out of the person column');`)]),
   ['maker.lbig.creator.pad.swpad', T(`const f = document.querySelector('.vsw .vw.pf'); if (f && (getComputedStyle(f).transform !== 'none' || /167, 212, 228/.test(getComputedStyle(f).boxShadow))) out.push('the switch ring has a halo or grows');`)],
   ['player.creator.tstreams', T(`const n = [...document.querySelectorAll('.strv .sch')].filter(seen).map((e) => Math.round(R(e.querySelector('.stx') || e).left)); if (new Set(n).size > 1) out.push('stream names start at ' + n.join(', '));`)],
   ['player.creator.onair', T(`const a = document.querySelector('.lvbar a'), i = a.querySelector('.icon'), t = a.querySelector('span'); const mid = (R(i).left + R(t).right) / 2, am = (R(a).left + R(a).right) / 2; if (Math.abs(mid - am) > 4) out.push('Watch is not centred');`)],
@@ -95,7 +95,7 @@ const V5 = [
 const TAPS = [
   ['maker.lbig.vmem', '.facts .f-mk:nth-child(3)', 'maker.lbig.vmak.tgames'], ['maker.lbig.mine.vmem', '.facts .f-mk:nth-child(3)', 'maker.lbig.mine.vmak.tgames'],
   ['maker.lbig.creator.vcre', '.facts .f-mk:nth-child(3)', 'maker.lbig.creator.vmak.tgames'],
-  ['maker.lbig.tworks.wview.w2', '.wvq', 'maker.lbig.tworks.wview.w3'],
+  ['maker.lbig.tworks.wview.w2', '.wvw :is(.nav2.r, .strip .s2)', 'maker.lbig.tworks.wview.w3'],
 ];
 const file = `file://${join(__dirname, '..', 'profile.html')}`;
 
@@ -109,7 +109,7 @@ const file = `file://${join(__dirname, '..', 'profile.html')}`;
       await open(hash);
       const found = await p.evaluate(() => {
         const out = [], seen = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
-        const aw = document.querySelector('#addworkp'), root = seen(aw) ? aw : document.querySelector('.wviewer');
+        const aw = document.querySelector('#addworkp'), root = seen(aw) ? aw : document.querySelector('.wvw');
         const btns = [...root.querySelectorAll('button')].filter(seen).filter((x) => !x.closest('.padbar, .padkeys, .nav, .top, .side'));
         for (const x of btns) {
           const r = x.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
