@@ -377,7 +377,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | The page editor, one question at a time, like submission (feed and maker's page 5.5) | 4 | Drawn: maker `#grid.mine #e-pic #e-line #e-links #e-games` |
 | A new maker's three steps: address, page, first game (main design 5.7) | 4 | Drawn: maker `#start` |
 | Report this page (main design 5.5) | 4 | Drawn: maker `#grid.report` |
-| A Member / Maker / Creator switch on the banner, one segment per type the person has (none with one type, none on a studio's page); the tabs follow the picked type: Member = Library (yours), Reposts, Reviews, Saved and Liked (yours); Maker = the chosen top, Games, Work while Open to work is on, Page numbers on your own page; Creator = Clips, Streams. The page opens on the person's main type, set by "Show my page as" in Edit page (owner, 2026-12-11 13:59 UTC) | 4 | Drawn: `profile.html` `#maker.lbig.vmem` `#maker.lbig.creator.vcre` `#player.creator.onair.tstreams` `#...mine.editp.eshow` `#...pad.swpad` |
+| A Member / Maker / Creator switch under the name (a solid row above the buttons, never on the banner: owner card 2026-12-11 14:52 UTC), one segment per type the person has (none with one type, none on a studio's page); the tabs follow the picked type: Member = Library (yours), Reposts, Reviews, Saved and Liked (yours); Maker = the chosen top, Games, Work while Open to work is on, Page numbers on your own page; Creator = Clips, Streams. The page opens on the person's main type, set by "Show my page as" in Edit page (owner, 2026-12-11 13:59 UTC) | 4 | Drawn: `profile.html` `#maker.lbig.vmem` `#maker.lbig.creator.vcre` `#player.creator.onair.tstreams` `#...mine.editp.eshow` `#...pad.swpad` |
 
 ### Topic 7: Maker studio
 
