@@ -848,7 +848,7 @@
   body.longcap.capopen .capmore .cm0 { display: none; } body.longcap.capopen .capmore .cm1 { display: inline; }
   body.longcap.capopen::before { content: ""; position: fixed; inset: 0; background: linear-gradient(to top, rgb(16 28 22 / .85) 0, rgb(16 28 22 / .55) 55%, transparent 85%); pointer-events: none; z-index: 1; }
   body.longcap.capopen .who { z-index: 3; }
-  @media (max-height: 500px) and (orientation: landscape) { body.longcap .capmore { display: none; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.longcap .capmore { min-height: 32px; } body.longcap.capopen .caption { max-height: 96px; } body.longcap.capopen .who { top: auto; } }
 </style>
 </head>
 <body>

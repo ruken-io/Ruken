@@ -155,7 +155,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 
 **Slice 10: Maker money** (V1 roadmap slice 5, money model)
 - [ ] Splits: who shares a game's money and in what shares
-- [ ] The ledger, the members' pool by play time, monthly statements: half of every membership goes into the makers' pool; Ruken keeps 30% of each extras sale (owner, 2026-12-11 19:33 UTC)
+- [ ] The ledger, the members' pool by play time, monthly statements: half of every membership goes into that pool; Ruken keeps 30% of each extras sale (owner, 2026-12-11 19:33 UTC)
 - [ ] Connect your bank, what you're owed, payouts through Coinflow ($25 minimum; to a bank where Coinflow pays out, else USDC to a wallet; owner card 2026-12-05 17:25 UTC), the staff money screens with a second person
 - [ ] The public split page and questions about a line
 - [ ] Money held as USDC in the middle; Ruken and each maker pick how they cash out: cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC). Crypto payments stay. How it works is looked into when this slice starts, not before (owner: "no research now")

@@ -294,5 +294,5 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 19:12 UTC: a try link opened by someone who isn't on the team or a playtester shows the game's Not out yet page with a card: "Only playtesters can play it now", Ask to playtest, See the game (game page `#soon.trylink`).
 - 2026-12-11 19:13 UTC: mockup review passes: end to end on Fable 5.2 (was Opus), visual on Fable 5.2, consistency on Opus 5.5 (was Sonnet, owner 19:13), all medium.
 - 2026-12-11 19:19 UTC: the 18+ age check uses Didit (cheapest). 19:23 UTC: face estimate (about $0.10) first, full ID (about $0.33) only when borderline; free face search against banned faces; studio registry check (about $2-3) and proof of address (about $0.20) when a studio applies; maker payout ID check only if Coinflow doesn't do its own; Twilio Verify stays; start on Didit's free plan.
-- 2026-12-11 19:30 UTC: the paid membership will be $9.99 a month (once it's priced; it stays $0 until then).
+- 2026-12-11 19:29 UTC: the paid membership will be $9.99 a month (once it's priced; it stays $0 until then).
 - 2026-12-11 19:33 UTC: 50% of each membership goes into the makers' pool; Ruken keeps 30% of each extras sale (makers keep 70%).
