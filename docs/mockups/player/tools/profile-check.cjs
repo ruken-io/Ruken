@@ -78,6 +78,19 @@ const E2E = [
 ];
 if (true) { for (const h of ['maker.lbig.mine', 'maker.lbig.mine.tgames']) E2E.push([h, T(`if (side) { ${wideJs('.mknum')} }`)]); for (const h of ['player.creator.tstreams', 'player.creator.onair.tstreams']) E2E.push([h, T(`if (side) { ${wideJs('.strv')} }`)]); }
 E2E.push(['maker.lbig.mine', T(`if (side) document.querySelectorAll('.acts button .icon').forEach((i) => { if (seen(i) && R(i).width < 16) out.push('a button picture is squashed (' + Math.round(R(i).width) + 'px)'); });`)]);
+// 5. The switch's visual fixes (reviews/profile-switch/visual, 12-11): no empty band or bare right side on a sideways phone, counts
+//    on one line there, the picked type is the strong one (pale blue) at every size with one plain ring, stream names in one column,
+//    Watch centred, one gap under the tabs, a new maker's counts alike, your own tabs start above the menu bar on a phone.
+const V5 = [
+  ...['maker.lbig', 'maker.lbig.vmem', 'player.creator', 'maker.lgrid', 'maker.lbig.mine.vmem', 'player'].map((h) => [h, T(`if (side) { const g = document.querySelector('.seg'), w = document.querySelector('.who'); if (seen(g) && !seen(document.querySelector('.feat')) && R(g).top > innerHeight) out.push('tabs start under the first screen (' + Math.round(R(g).top) + ')'); if (seen(g) && R(g).left < R(w).right) out.push('tabs run under the person column'); if (seen(g) && seen(document.querySelector('.feat')) && R(g).top - R(document.querySelector('.chips')).bottom > 40) out.push('an empty band above the tabs'); const f = [...document.querySelectorAll('.facts .fcount')].filter(seen); if (new Set(f.map((e) => Math.round(R(e).top))).size > 1) out.push('counts on two lines'); }`)]),
+  ...['maker.lbig', 'maker.lbig.vmem', 'player.creator', 'maker.lbig.creator.les'].map((h) => [h, T(`const v = document.body.dataset.view, e = document.querySelector('.vsw .vw-' + v); if (getComputedStyle(e).backgroundColor !== 'rgb(167, 212, 228)') out.push('picked type is not the strong one'); const w = document.querySelector('.who'), s = document.querySelector('.vsw'); if (R(s).right > R(w).right + 1) out.push('switch sticks out of the person column');`)]),
+  ['maker.lbig.creator.pad.swpad', T(`const f = document.querySelector('.vsw .vw.pf'); if (f && (getComputedStyle(f).transform !== 'none' || /167, 212, 228/.test(getComputedStyle(f).boxShadow))) out.push('the switch ring has a halo or grows');`)],
+  ['player.creator.tstreams', T(`const n = [...document.querySelectorAll('.strv .sch')].filter(seen).map((e) => Math.round(R(e.querySelector('.stx') || e).left)); if (new Set(n).size > 1) out.push('stream names start at ' + n.join(', '));`)],
+  ['player.creator.onair', T(`const a = document.querySelector('.lvbar a'), i = a.querySelector('.icon'), t = a.querySelector('span'); const mid = (R(i).left + R(t).right) / 2, am = (R(a).left + R(a).right) / 2; if (Math.abs(mid - am) > 4) out.push('Watch is not centred');`)],
+  ['player.creator.tstreams.tfail', T(`const g = R(document.querySelector('.seg')).bottom, c = R(document.querySelector('.tfailb')).top; if (c - g > 26) out.push('the failed card sits ' + Math.round(c - g) + 'px under the tabs');`)],
+  ['maker.lbig.newmk', T(`const z = [...document.querySelectorAll('.facts .fcount b')].filter(seen).map((b) => getComputedStyle(b).fontSize); if (new Set(z).size > 1) out.push('counts in different sizes ' + z.join(', '));`)],
+  ['maker.lbig.mine.tsaved', T(`if (innerWidth < 400) { scrollTo(0, 0); const g = document.querySelector('.seg'), n = document.querySelector('.nav'); if (R(g).top + scrollY > R(n).top + scrollY - 0) out.push('your own tabs start under the menu bar'); }`)],
+];
 // [from, what to tap, where it must land]
 const TAPS = [
   ['maker.lbig.vmem', '.facts .f-mk:nth-child(3)', 'maker.lbig.vmak.tgames'], ['maker.lbig.mine.vmem', '.facts .f-mk:nth-child(3)', 'maker.lbig.mine.vmak.tgames'],
@@ -150,7 +163,7 @@ const file = `file://${join(__dirname, '..', 'profile.html')}`;
           const R = (e) => e.getBoundingClientRect(), hit = (a, c) => a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1;
           const s = R(sw), cover = document.querySelector('.cover');
           for (const [n, e] of [['song', document.querySelector('.cover .song')], ['picture', document.querySelector('.who > .face')], ['name', document.querySelector('.who h1')]]) if (seen(e) && hit(s, R(e))) out.push(`switch covers the ${n}`);
-          if (s.top < R(document.querySelector('.who .handle')).bottom - 1 || s.bottom > R(document.querySelector('.who .acts')).top + 1) out.push('switch is not between the name and the buttons');
+          const hd = document.querySelector('.who .handle'), above = seen(hd) ? hd : document.querySelector('.who h1'); if (s.top < R(above).bottom - 1 || s.bottom > R(document.querySelector('.who .acts')).top + 1) out.push('switch is not between the name and the buttons');
           if (hit(s, R(cover))) out.push('switch sits on the banner');
           const who = R(document.querySelector('.who')); if (s.right > who.right + 1 || s.left < who.left - 1) out.push('switch sticks out of the person column');
           shown.forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push(`switch segment ${words(e)} is cut`); });
@@ -172,7 +185,7 @@ const file = `file://${join(__dirname, '..', 'profile.html')}`;
       }, [segs, pick, tabs, tpick]);
       found.forEach((f) => faults.push(`${w}x${h} #${hash}: ${f}`));
     }
-    for (const [hash, test] of E2E) {
+    for (const [hash, test] of [...E2E, ...V5]) {
       await open(hash);
       const found = await p.evaluate(test);
       found.forEach((f) => faults.push(`${w}x${h} #${hash}: ${f}`));
