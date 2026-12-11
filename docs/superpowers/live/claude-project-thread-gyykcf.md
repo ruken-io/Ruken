@@ -1,4 +1,0 @@
-- Current task: draw the Studio (Studio home behind +, Maker studio to today's rules, Creator studio, creators on feed/game/profile); brief /mnt/project-files/reviews/studio-draw/brief.md
-- Last commit: 1bdee65 (2026-12-11 09:56 UTC)
-- Next step: commit plan.md, delete this file, open the pull request and merge on green
-- Open decisions: what turning fan clips off does to clips already up (drawn: hidden, back when turned on again; card to owner)
