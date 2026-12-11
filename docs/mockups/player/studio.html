@@ -407,7 +407,7 @@
   #s-helpans .a1 { display: none; } body.sent #s-helpans .a1 { display: flex; } body.sent #s-helpans .a0 { display: none; }
   #s-shares .s1 { display: none; } body.asked #s-shares .s1 { display: grid; } body.asked #s-shares .s0 { display: none; }
   .ok100 { color: #a8eab3; } .acts.tr { display: flex; gap: 10px; } .acts.tr .plain { min-height: 48px; }
-  .vnonote { display: none; } body.vno .vnonote { display: grid; } body.vno #s-verify :is(.sticky, .choices, .steps) { display: none; }
+  .vnonote { display: none; } body.vno .vnonote { display: grid; } body.vno #s-verify .sticky { display: none; }
   .toosoonnote { display: none !important; } body.toosoon .toosoonnote { display: flex !important; }
   /* Fable pass 17:50 UTC */
   .pl1 { display: none !important; } body.prelaunch .pl1 { display: inline !important; } body.prelaunch .state.pl1 { display: inline-flex !important; } body.prelaunch .pl0 { display: none !important; }
@@ -561,12 +561,12 @@
   .plat { min-width: 76px; padding: 8px 12px; border-radius: 14px; background: var(--felt); text-align: center; font: 700 .95rem/1 var(--font-text); color: var(--chalk); }
   .sw2 { display: grid; gap: 4px; } .sw2 b { font: 600 1.08rem/1.2 var(--font-text); } .sw2 small { color: var(--sage); font: 400 .95rem/1.3 var(--font-text); }
   .strm .plain { min-height: 48px; background: var(--felt); }
-  .ln0, body:is(.cnone, .cunl) .ln1 { display: none !important; } body:is(.cnone, .cunl) .ln0 { display: revert !important; } body:is(.cnone, .cunl) .plain.ln0 { display: flex !important; }
+  .ln0, body:is(.nolink, .cunl) .ln1 { display: none !important; } body:is(.nolink, .cunl) .ln0 { display: revert !important; } body:is(.nolink, .cunl) .plain.ln0 { display: flex !important; }
   .clist { display: grid; gap: 10px; } .clist h2 { margin-top: 6px; }
   .fc { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px; border-radius: 24px; background: var(--felt-raised); color: var(--chalk); text-decoration: none; }
   .fc .clipbox { aspect-ratio: 3 / 4; } .fc b { display: block; font: 400 1.5rem/1.1 var(--font-display); margin-bottom: 6px; } .fc small { display: block; margin-top: 6px; font: 400 .98rem/1.3 var(--font-text); color: var(--sage); }
   .fc > .icon { width: 26px; height: 26px; color: var(--sage); }
-  .toast .t-del, .toast .t-lk, .toast .t-ul { display: none; } body:is(.cdel, .clinked, .cunl) #s-c-home .toast { display: flex; }
+  .toast .t-del, .toast .t-lk, .toast .t-ul { display: none; } body:is(.cdel, .clinked, .cunl, .klinked) #s-c-home .toast { display: flex; } body.cdel #s-c-home .fc0 { display: none; }
   body.cdel .t-del, body.clinked .t-lk, body.cunl .t-ul { display: inline; }
   body.unlinkq .tdim, body.coff .tdim { display: block; } body.unlinkq #unlinkq, body.coff #coffp { display: flex; }
   .sbox { gap: 12px; color: var(--chalk); } .sbox .icon { width: 26px; height: 26px; color: var(--sage); } .sbox .s0 { color: var(--sage); } .sbox .s1, .sbox .caret { display: none; }
@@ -884,6 +884,14 @@
   #s-notify .lede .link { display: inline; min-height: 0; color: var(--pay-light); font-weight: 600; }
   body.idp .tdim { display: block; } body.idp #idp { display: flex; } body:is(.vyes, .vturned) #s-verify :is(.sticky, .choices, .steps) { display: none; }
   body.has #s-verify :is(.choices, .notyet) { display: none; } .vsentnote .link { display: inline; min-height: 0; margin-left: 6px; color: var(--pay-light); font-weight: 600; }
+  body.vsitep .tdim { display: block; } body.vsitep #vsitep { display: flex; }
+  .badrow b, .badrow span span { color: #ffb4ae; } .badrow > .icon { color: #ffb4ae; }
+  .pct .nowp { display: block; margin-top: 4px; font: 400 .95rem/1.2 var(--font-text); color: var(--sage); }
+  .pct .box.edit { box-shadow: inset 0 0 0 3px #a7d4e4; } .pct .box .caret { display: none; } .pct .box.edit .caret { display: inline-block; }
+  body.asked #s-shares .pct .box { background: none; box-shadow: none; } body.asked #s-shares .pct .nowp { display: none; }
+  .wait1 { display: flex; align-items: center; gap: 10px; color: var(--chalk); font: 600 1rem/1.3 var(--font-text); }
+  .livem { color: #ffb4ae; font-weight: 600; } .onairbar .plain { margin-left: auto; flex: none; text-decoration: none; }
+  #s-c-link .note .spin { flex: none; }
 </style>
 </head>
 <body class="games">
@@ -933,12 +941,12 @@
 <section class="scr" id="s-c-home">
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home'"><i data-icon="back"></i></button><span class="where">Studio</span></header>
   <div class="col">
-    <div class="head"><h1>Creator studio</h1><a class="main solid pf" href="#c-pick"><i data-icon="camera"></i>Post a fan clip</a></div>
-    <div class="onairbar"><span class="livedot"></span><span><b>You're live on Twitch</b><small>Playing Moss Runner. Members see your stream in the feed.</small></span></div>
+    <div class="head"><h1>Creator studio</h1><a class="main solid pf" href="#c-pick" data-cl="pad:ring"><i data-icon="camera"></i>Post a fan clip</a></div>
+    <div class="onairbar"><span class="livedot"></span><span data-off="offair"><b>You're live on Twitch</b><small>Playing Moss Runner. Members see your stream in the feed and on the game's page.</small></span><span data-on="offair"><b>You're live on Twitch</b><small>You're not playing a Ruken game that allows streams, so it doesn't show on Ruken.</small></span><a class="plain" data-off="offair" href="feed-a-reels.html#live">See it</a></div>
     <div class="cempty"><span class="big"><i data-icon="camera"></i></span><h2>No fan clips yet</h2><p class="lede">Post a clip of a game you love. It shows in the feed with your name on it.</p></div>
     <div class="clist">
       <h2>Your fan clips</h2>
-      <a class="fc" href="#c-clip"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><span class="state live">In the feed</span><small>2,310 people watched it</small></span><i data-icon="next"></i></a>
+      <a class="fc fc0" href="#c-clip"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><span class="state live">In the feed</span><small>2,310 people watched it</small></span><i data-icon="next"></i></a>
       <a class="fc" href="#c-clip.cwait"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>We'll tell you in your inbox.</small></span><i data-icon="next"></i></a>
       <a class="fc" href="#c-clip.cback"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><span class="state back">Sent back</span><small>It has music we can't use.</small></span><i data-icon="next"></i></a>
       <a class="fc" href="#c-clip.chid"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash</b><span class="state">Hidden</span><small>Its maker turned fan clips off.</small></span><i data-icon="next"></i></a>
@@ -946,11 +954,11 @@
     <div class="card strm">
       <div class="ctop"><h2>Your streams</h2></div>
       <p class="quiet">Go live on Twitch or Kick playing a Ruken game, and members see your stream in the feed.</p>
-      <div class="srow"><span class="plat">Twitch</span><span class="sw2"><b class="ln1">rosaplays</b><small class="ln1">Linked</small><b class="ln0">Not linked</b></span><button class="plain ln0" onclick="location.hash='c-link'">Link</button><button class="plain ln1" onclick="location.hash='c-home.unlinkq'">Unlink</button></div>
-      <div class="srow"><span class="plat">Kick</span><span class="sw2"><b>Not linked</b></span><button class="plain" onclick="location.hash='c-link'">Link</button></div>
+      <div class="srow"><span class="plat">Twitch</span><span class="sw2"><b class="ln1">rosaplays</b><small class="ln1"><span data-off="onair">Linked</span><span data-on="onair" class="livem">Live now</span></small><b class="ln0">Not linked</b></span><button class="plain ln0" onclick="location.hash='c-link'">Link</button><button class="plain ln1" onclick="location.hash='c-home.unlinkq'">Unlink</button></div>
+      <div class="srow"><span class="plat">Kick</span><span class="sw2"><b data-off="klinked">Not linked</b><b data-on="klinked">rosaplays</b><small data-on="klinked">Linked</small></span><button class="plain" data-off="klinked" onclick="location.hash='c-link.tlinked'">Link</button><button class="plain" data-on="klinked" onclick="location.hash='c-home'">Unlink</button></div>
     </div>
   </div>
-  <div class="toast" role="status"><i data-icon="check"></i><span class="t-del">Clip deleted</span><span class="t-lk">Twitch linked</span><span class="t-ul">Twitch unlinked</span></div>
+  <div class="toast" role="status"><i data-icon="check"></i><span class="t-del">Clip deleted</span><span class="t-lk">Twitch linked</span><span data-on="klinked">Kick linked</span><span class="t-ul">Twitch unlinked</span></div>
 </section>
 
 <!-- Post a fan clip: 1 which game, 2 the clip, 3 a line, then sent for a check. -->
@@ -1024,6 +1032,7 @@
       <p class="lede k3">Marsh Co. turned fan clips off for Bog Bash, so nobody sees it now. If they turn them on again, it's back in the feed.</p>
       <div class="cnums k0"><span><b>2,310</b><small>watched it</small></span><span><b>184</b><small>tapped Play</small></span><span><b>96</b><small>likes</small></span></div>
       <div class="cbtns"><a class="main solid k2 pf" href="#c-up.cdone"><i data-icon="film"></i>Pick a new video</a><button class="plain k0 pf"><i data-icon="share"></i>Share</button><button class="plain del" onclick="location.hash='c-home.cdel'"><i data-icon="bin"></i>Delete clip</button></div>
+      <p class="bad1" data-on="delfail">It didn't delete. Check your Wi-Fi or data, then try again.</p>
     </div>
   </div>
 </section>
@@ -1035,8 +1044,11 @@
     <h1>Link where you stream</h1>
     <p class="lede">When you go live playing a Ruken game, members see your stream in the feed and on the game's page. We only see that you're live and what you're playing.</p>
     <div class="lfail note bad"><i data-icon="info"></i><span>Twitch didn't link. Try again, and say yes on Twitch.</span></div>
-    <button class="plat2 pf" onclick="location.hash='c-home.clinked'"><span class="plat">Twitch</span><span><b>Link Twitch</b><small>Opens Twitch to say yes</small></span><i data-icon="next"></i></button>
-    <button class="plat2" onclick="location.hash='c-home.clinked'"><span class="plat">Kick</span><span><b>Link Kick</b><small>Opens Kick to say yes</small></span><i data-icon="next"></i></button>
+    <div class="note bad" data-on="lktaken"><i data-icon="info"></i><span>That Twitch is linked to another member. Sign in to Twitch as you, then try again.</span></div>
+    <div class="note" data-on="lkwait"><span class="spin"></span><span>Say yes on Twitch. We're waiting for you here. <button class="link" onclick="location.hash='c-link'">Cancel</button></span></div>
+    <button class="plat2 pf" data-off="tlinked lkwait" data-cl="pad:ring" onclick="location.hash='c-link.lkwait'"><span class="plat">Twitch</span><span><b>Link Twitch</b><small>Opens Twitch to say yes</small></span><i data-icon="next"></i></button>
+    <div class="plat2" data-on="tlinked"><span class="plat">Twitch</span><span><b>Twitch · rosaplays</b><small>Linked</small></span></div>
+    <button class="plat2" data-off="lkwait" data-cl="pad.tlinked:ring" onclick="location.hash='c-home.klinked'"><span class="plat">Kick</span><span><b>Link Kick</b><small>Opens Kick to say yes</small></span><i data-icon="next"></i></button>
   </div>
 </section>
 
@@ -1782,7 +1794,7 @@
       <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
       <p><i data-icon="you"></i><span><b>A photo ID for every Owner</b>A person checks it, then we delete it.</span><button class="plain" onclick="location.hash='verify.idp'">Show it</button></p>
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
-      <p><i data-icon="link"></i><span><b>Show it's you</b>Put ruken.io/cloudhop on your own website, itch.io or YouTube page.</span><button class="plain">Check my link</button></p>
+      <p data-cl="vno.!biz:badrow"><i data-icon="link"></i><span><b>Show it's you</b><span data-off="vno">Put ruken.io/cloudhop on your own website, itch.io or YouTube page.</span><span data-on="vno">We couldn't find ruken.io/cloudhop on cloudhop.games.</span></span><button class="plain" data-off="vno" onclick="location.hash='verify.vsitep'">Check my link</button></p>
     </div>
     <div class="card steps bz">
       <div class="ctop"><h2>What we need</h2></div>
@@ -1791,14 +1803,18 @@
       <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
       <p><i data-icon="edit"></i><span><b>Your company's legal name and number</b>As it's registered where you are.</span><button class="plain">Add it</button></p>
       <p><i data-icon="home"></i><span><b>Your company's address</b>Where it really is. A PO box doesn't count.</span><button class="plain">Add it</button></p>
-      <p><i data-icon="link"></i><span><b>An email at your company's website</b>Like mia@cloudhop.games. We send it a code.</span><button class="plain">Add it</button></p>
+      <p data-cl="vno.biz:badrow"><i data-icon="link"></i><span><b>An email at your company's website</b><span data-off="vno">Like mia@cloudhop.games. We send it a code.</span><span data-on="vno">The code to mia@cloudhop.games didn't arrive.</span></span><button class="plain" data-off="vno">Add it</button></p>
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
     </div>
     <button class="main solid notyet sticky" data-off="ready"><span class="sm">Finish 3 things first</span><span class="bz">Finish 4 things first</span></button><button class="main solid sticky" data-on="ready" onclick="location.hash='verify.vsent'">Ask for the maker tick</button>
     <div class="note vsentnote"><i data-icon="check"></i><span>You asked for the maker tick. A person at Ruken is looking. We'll tell you in your studio inbox. <button class="link" onclick="location.hash='verify'">Take it back</button></span></div>
     <div class="card" data-on="vyes"><div class="ctop"><span class="vb big"><i data-icon="verified"></i></span><h2>You got the maker tick</h2></div><p class="quiet">Players see it beside Cloud Hop Games everywhere.</p></div>
-    <div class="card vnonote2" data-on="vturned"><div class="ctop"><h2>Not this time</h2></div><p class="quiet" style="color:var(--chalk)">Cloud Hop Games isn't well known enough yet: most players found it through one link. You can ask again in 3 months.</p><div class="cbot"><button class="link" onclick="location.hash='help'">Ask a person at Ruken</button></div></div>
-    <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div><p class="quiet" style="color:var(--chalk)">We looked on cloudhop.games and couldn't find ruken.io/cloudhop. Put that link on your website, then check again.</p><div class="cbot"><button class="main solid">Check again</button><button class="plain">Use another website</button><button class="link" style="justify-self:center">Ask a person at Ruken</button></div></div>
+    <div class="card vnonote2" data-on="vturned"><div class="ctop"><h2>Not this time</h2></div><p class="quiet" style="color:var(--chalk)">Cloud Hop Games isn't well known enough yet: most players found it through one link. You can ask again on 11 March.</p><div class="note" data-on="vappealed"><i data-icon="check"></i><span>Sent. A different person looks. We'll tell you in your studio inbox.</span></div><div class="cbot" data-off="vappealed"><button class="plain" style="justify-self:start" onclick="location.hash='verify.vturned.vappealed'">Ask us to look again</button></div></div>
+    <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div>
+      <p class="quiet" style="color:var(--chalk)" data-off="biz">We looked on cloudhop.games and couldn't find ruken.io/cloudhop. Put that link on your website, then check again.</p>
+      <p class="quiet" style="color:var(--chalk)" data-on="biz">We sent a code to mia@cloudhop.games, but it didn't arrive. Look in spam, or check the address.</p>
+      <p class="bad1" data-on="nosend">That didn't work. Check your Wi-Fi or data, then try again.</p>
+      <div class="cbot"><button class="main solid" data-cl="pad:ring; checking:dim" onclick="location.hash='verify.vno.checking'"><span data-off="checking nosend"><span data-off="biz">Check again</span><span data-on="biz">Send it again</span></span><span data-on="checking">Checking…</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button><button class="plain" onclick="location.hash='verify.vsitep'"><span data-off="biz">Use another website</span><span data-on="biz">Use another email</span></button><button class="link" style="justify-self:center" onclick="location.hash='help'">Ask a person at Ruken</button></div></div>
     </div>
     <p class="quiet" data-off="has">We can take a tick away if a maker or studio pretends to be someone else or breaks the rules.</p>
   </div>
@@ -1811,7 +1827,7 @@
     <div class="rhd"><h1><span data-off="solo">Pixel Fern <span class="vb vst"><i data-icon="verified"></i></span></span><span data-on="solo">Cloud Hop Games</span></h1><p class="lede"><span data-off="solo">Your studio · 3 people · 3 games</span><span data-on="solo">Your studio · just you · 1 game</span></p></div>
     <div class="rooms">
       <button class="room" data-cl="pad:ring" onclick="location.hash='team'"><span class="ri"><i data-icon="you"></i></span><span><b>Team</b><small><span data-off="solo">Mia, Leo, Sam · 1 invite waiting</span><span data-on="solo">Just you · invite someone</span></small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='help'"><span class="ri"><i data-icon="help"></i></span><span><b>Help from Ruken</b><small>Ask us, or ask us to look again</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='help'"><span class="ri"><i data-icon="help"></i></span><span><b>Help from Ruken</b><small>Ask us anything</small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='verify'"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small><span data-off="solo">Verified studio since 2 December</span><span data-on="solo">Not yet · see how to get it</span></small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='money'"><span class="ri"><i data-icon="coin"></i></span><span><b>Money</b><small><span data-off="solo">$214.60 on 1 January</span><span data-on="solo">Nothing yet</span></small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='agent'"><span class="ri"><i data-icon="code"></i></span><span><b>AI helpers and keys</b><small>2 keys · new versions come from GitHub</small></span><i data-icon="next"></i></button>
@@ -1875,12 +1891,16 @@
   </div>
 </section>
 <section class="scr" id="s-sharesyes">
-  <header class="top"><button class="round" aria-label="Back to the studio inbox"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
+  <header class="top"><button class="round" aria-label="Back to the studio inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
   <div class="col">
-    <div class="rhd"><h1>Mia wants to change shares</h1><p class="lede">Pixel Fern's money, from next month. Nothing changes until everyone says yes.</p></div>
-    <div class="card"><div class="ans"><small>Mia</small><b>60% → 50%</b></div><div class="ans"><small>You (Leo)</small><b>40% → 40%</b></div><div class="ans"><small>Sam</small><b>new · 10%</b></div></div>
-    <button class="main solid">Yes, that's fine</button>
-    <button class="plain">No, keep it as it is</button>
+    <div class="rhd"><h1>Mia wants to change shares</h1><p class="lede" data-off="gone">Pixel Fern's money, from next month. Nothing changes until everyone says yes.</p><p class="lede" data-on="gone">Mia took this ask back. The shares stay as they are.</p></div>
+    <div class="card" data-off="gone"><div class="ans"><small>Mia</small><b>60% → 50%</b></div><div class="ans"><small>You (Leo)</small><b>40%, the same</b></div><div class="ans"><small>Sam</small><b>0% → 10%</b></div></div>
+    <div class="note" data-on="yes"><i data-icon="check"></i><span>You said yes. Waiting for Sam. <button class="link" onclick="location.hash='sharesyes'">Change my answer</button></span></div>
+    <div class="note" data-on="no"><i data-icon="check"></i><span>You said no. The old shares stay, and Mia sees your answer. <button class="link" onclick="location.hash='sharesyes'">Change my answer</button></span></div>
+    <p class="bad1" data-on="nosend">It didn't send. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid" data-off="yes no gone" data-cl="pad:ring" onclick="location.hash='sharesyes.yes'"><span data-off="nosend">Yes, that's fine</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button>
+    <button class="plain" data-off="yes no gone" onclick="location.hash='sharesyes.no'">No, keep it as it is</button>
+    <button class="main solid" data-on="yes no gone" onclick="location.hash='inbox'">Back to Studio inbox</button>
   </div>
 </section>
 <section class="scr" id="s-bundle">
@@ -1895,12 +1915,16 @@
   </div>
 </section>
 <section class="scr" id="s-shares">
-  <header class="top"><button class="round" aria-label="Back to Money"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='money'"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
   <div class="col">
     <div class="rhd"><h1>Change shares</h1><p class="lede">Who gets what from Pixel Fern's money. Starts next month, after everyone says yes.</p></div>
-    <div class="card"><div class="pct"><span>Mia</span><span class="box">50<small>%</small></span></div><div class="pct"><span>Leo</span><span class="box">40<small>%</small></span></div><div class="pct"><span>Sam</span><span class="box">10<small>%</small></span></div><p class="ok100"><i data-icon="check"></i><span>Adds up to 100%</span></p></div>
-    <button class="main solid s0">Ask everyone</button>
-    <div class="card s1"><div class="ctop"><h2>Waiting for yeses</h2></div><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b>Waiting</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div><p class="quiet">Until everyone says yes, the old shares stay.</p><div class="cbot"><button class="link" style="justify-self:start">Take it back</button></div></div>
+    <div class="card"><div class="pct"><span>Mia<small class="nowp">now 60%</small></span><span class="box">50<small>%</small></span></div><div class="pct"><span>Leo<small class="nowp">now 40%</small></span><span class="box">40<small>%</small></span></div><div class="pct"><span>Sam<small class="nowp">now 0%</small></span><span class="box" data-cl="typing:edit; keys:edit" data-scrollto="typing keys"><span data-off="over">10</span><span data-on="over">20</span><small>%</small><span class="caret"></span></span></div>
+      <p class="ok100" data-off="over"><i data-icon="check"></i><span>Adds up to 100%</span></p><p class="bad1" data-on="over">That's 110%. Take 10 off.</p></div>
+    <p class="bad1" data-on="nosend">It didn't send. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid s0 sendbar" data-cl="over:dim; pad:ring" onclick="location.hash='shares.asked'"><span data-off="nosend">Ask everyone</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button>
+    <div class="card s1"><div class="ctop"><h2>Waiting for everyone</h2></div><div class="ans"><small>Mia</small><b>Yes</b></div><div class="ans"><small>Leo</small><b data-off="no">Waiting</b><b data-on="no" style="color:#ffb4ae">Said no</b></div><div class="ans"><small>Sam</small><b>Waiting</b></div>
+      <p class="quiet" data-off="no">Until everyone says yes, the old shares stay.</p><p class="quiet" data-on="no" style="color:var(--chalk)">Leo said no, so the old shares stay. Talk to Leo, then ask again.</p>
+      <div class="cbot"><button class="link" style="justify-self:start" data-off="no" onclick="location.hash='money.tookback'">Take it back</button><button class="plain" style="justify-self:start" data-on="no" onclick="location.hash='shares'">Ask again</button></div></div>
   </div>
 </section>
 <section class="scr" id="s-langcheck">
@@ -2116,17 +2140,30 @@
 
 <!-- S8 Getting paid -->
 <section class="scr" id="s-money">
-  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <div class="toast" role="status" data-on="reminded tookback"><i data-icon="check"></i><span data-on="reminded">We reminded Leo by text.</span><span data-on="tookback">You took the ask back. The old shares stay.</span></div>
+  <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>Money</h1><p class="lede">What Pixel Fern has earned and when it arrives.</p></div>
-    <div class="stats"><div class="stat"><small>Coming on 1 January</small><b>$214.60</b><span class="flat">December so far</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>Paid out at</small><b>$25</b><span class="flat">Less than that waits a month</span></div></div>
-    <div class="card"><div class="ctop"><h2>Who gets a share</h2></div><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><p class="quiet">Both said yes to these shares. A change needs everyone's yes again.</p><div class="cbot"><button class="plain" style="justify-self:start">Change shares</button></div></div>
-    <div class="card steps">
+    <div class="rhd"><h1>Money</h1><p class="lede">What Pixel Fern has earned and when it arrives. Only Owners and the people who get a share see this page.</p></div>
+    <div class="empty" data-on="nothing"><span class="big"><i data-icon="coin"></i></span><h2>Nothing yet</h2><p class="lede">When players buy your extras or play your games, the money shows up here. We pay on the 1st of each month.</p></div>
+    <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 1 January</small><b>$214.60</b><span class="flat">Extras $163.30 · play time $51.30</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>We pay from</small><b>$25</b><span class="flat">Less than that rolls into next month</span></div></div>
+    <div class="card"><div class="ctop"><h2>Who gets a share</h2></div>
+      <div data-off="newshares" style="display:contents"><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div></div>
+      <div data-on="newshares" style="display:contents"><div class="ans"><small>Mia</small><b>50%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><div class="ans"><small>Sam</small><b>10%</b></div></div>
+      <p class="quiet" data-off="asked newshares nothing">Both said yes to these shares. A change needs everyone's yes again.</p>
+      <p class="quiet" data-on="newshares">Everyone said yes. These shares start on 1 January.</p>
+      <p class="quiet" data-on="nothing">Just you, 100%. Add people in Team first.</p>
+      <p class="wait1" data-on="asked"><span class="spin"></span>Waiting for Leo and Sam to say yes</p>
+      <div class="cbot"><button class="plain" style="justify-self:start" data-off="asked" data-cl="pad:ring" onclick="location.hash='shares'">Change shares</button><button class="plain" style="justify-self:start" data-on="asked" onclick="location.hash='shares.asked'">See the ask</button></div></div>
+    <div class="card steps" data-off="nothing leo">
       <p class="ok"><i data-icon="check"></i><span><b>Bank: ending 4410</b>Mia's share goes here. Paid safely by Coinflow.</span><button class="plain">Change</button></p>
-      <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>W-9, 3 November.</span><button class="plain">See it</button></p>
-      <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain">Remind Leo</button></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>3 November.</span><button class="plain">See it</button></p>
+      <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain" data-off="reminded" onclick="location.hash='money.reminded'">Remind Leo</button><button class="plain dim" data-on="reminded" aria-disabled="true">Reminded</button></p>
     </div>
-    <div class="card"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
+    <div class="card steps" data-on="leo">
+      <p class=""><i data-icon="lock"></i><span><b>You haven't added a bank yet</b>Your share waits until you do. A bank or a crypto wallet both work.</span><button class="plain">Add a bank</button></p>
+      <p class=""><i data-icon="edit"></i><span><b>Tax form</b>We need it before we can pay you.</span><button class="plain">Fill it in</button></p>
+    </div>
+    <div class="card" data-off="nothing"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
   </div>
 </section>
 
@@ -2167,11 +2204,16 @@
 
 <!-- S12 Help from Ruken, and asking us to look again -->
 <section class="scr" id="s-help">
-  <header class="top"><button class="round" aria-label="Back to the studio"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
+  <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
     <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in your studio inbox.</p></div>
-    <label class="field"><div class="area"><span class="ph">What do you need help with?</span></div></label>
-    <button class="main solid">Send</button>
+    <div class="note" data-on="sent"><i data-icon="check"></i><span>Sent. A person answers in your studio inbox.</span></div>
+    <label class="field" data-off="sent"><div class="area tbox" data-cl="!typing.!keys:rest" data-scrollto="typing keys"><span class="ph" data-off="typing keys">What do you need help with?</span><span data-on="typing keys">Players can't buy Hat Pack on iPhone. It says "try again later".</span><span class="caret"></span></div></label>
+    <p class="bad1" data-on="nosend">It didn't send. Check your Wi-Fi or data, then try again.</p>
+    <button class="main solid sendbar" data-off="sent" data-cl="!typing.!keys.!nosend:dim" onclick="location.hash='help.sent'"><span data-off="nosend">Send</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button>
+    <div class="card"><div class="ctop"><h2>Asked before</h2></div>
+      <button class="ib" data-cl="pad.!typing.!keys:ring" onclick="location.hash='helpthread'"><span class="ri"><i data-icon="help"></i></span><b>My game shows a black screen</b><small>Answered · 2 hours ago</small><i data-icon="next"></i></button>
+      <div class="ib" data-on="sent"><span class="ri"><i data-icon="clock"></i></span><b>Players can't buy Hat Pack on iPhone</b><small>Waiting for an answer · just now</small></div></div>
     <div class="card"><div class="ctop"><h2>Quick answers</h2></div>
       <div class="ans"><small>Files</small><b>My game shows a black screen</b><button class="chg">Read</button></div>
       <div class="ans"><small>Money</small><b>When do I get paid?</b><button class="chg">Read</button></div>
@@ -2334,6 +2376,12 @@
   <div class="rmid"><p>A passport, driving licence or ID card. One person at Ruken looks at it, then we delete it.</p>
     <div class="drops"><button class="drop"><span class="big"><i data-icon="camera"></i></span><b>Take a photo</b></button><button class="drop"><span class="big"><i data-icon="image"></i></span><b>Pick a photo</b></button></div></div>
   <div class="rbot"><button class="go dim">Send</button></div>
+</section>
+<section id="vsitep" class="rpanel done" role="dialog" aria-labelledby="vsh">
+  <div class="rtop"><h2 id="vsh">Where did you put the link?</h2><button class="x" aria-label="Close" onclick="location.hash='verify'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Your own website, itch.io page or YouTube page. We look for ruken.io/cloudhop there.</p>
+    <div class="area one tbox" data-scrollto="typing keys" style="padding:14px;border-radius:18px;background:var(--felt-raised)">cloudhop.itch.io<span class="caret"></span></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash='verify.vno.checking'">Check it</button></div>
 </section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
