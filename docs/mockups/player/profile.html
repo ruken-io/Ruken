@@ -1362,7 +1362,7 @@
   /* Work viewer: one picture at a time in a centred column, its bar and caption right under it, the arrows beside the caption. */
   body.wview .wviewer { --ww: min(100vw - 24px, (100vh - 290px) * 16 / 9); display: grid !important; grid-template-columns: 52px minmax(0, calc(var(--ww) - 128px)) 52px; justify-content: center; align-content: center; align-items: center; gap: 12px; padding: 84px 12px 20px; background: #0b2421 !important; }
   body.wview .wviewer > .clip { position: relative !important; inset: auto !important; left: auto !important; top: auto !important; transform: none !important; grid-column: 1 / -1; width: 100% !important; display: none !important; }
-  body.wview:not(.w2, .w4, .wvid, .wfail) .wviewer > .clip.wp1, body.w2:not(.wvid, .wfail) .wviewer > .clip.wp2, body.w4:not(.wvid, .wfail) .wviewer > .clip.wp4, body.wvid:not(.wfail) .wviewer > .clip.wv1 { display: block !important; }
+  body.wview:not(.w2, .w3, .w4, .wvid, .wfail) .wviewer > .clip.wp1, body.w2:not(.wvid, .wfail) .wviewer > .clip.wp2, body.w4:not(.wvid, .wfail) .wviewer > .clip.wp4, body.wvid:not(.wfail) .wviewer > .clip.wv1 { display: block !important; }
   body.wload .wviewer > .clip { opacity: 1 !important; background: var(--felt-raised); } body.wload .wviewer > .clip > * { visibility: hidden; }
   body.wfail .wviewer::before { content: ""; grid-column: 1 / -1; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--felt-raised); }
   .wvload .spin { width: 40px; height: 40px; }
@@ -1371,7 +1371,7 @@
   .wviewer .wvp { grid-column: 1; grid-row: 3; } .wviewer .wvq { grid-column: 3; grid-row: 3; } body.wvid .wviewer .wvcap { grid-column: 1 / -1; }
   .wvbar .wvb { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .14); flex: none; color: #fff; }
   .wvn { top: 26px !important; } body.wvid .wviewer .wvn { display: none !important; }
-  body.wview:not(.w2, .w4) .wvp, body.w4 .wvq { visibility: hidden; display: grid !important; }
+  body.wview:not(.w2, .w3, .w4) .wvp, body.w4 .wvq { visibility: hidden; display: grid !important; }
   body.wfail:not(.w4) .wviewer .wvq, body.wload:not(.w4) .wviewer .wvq { display: grid !important; visibility: visible; }
   body.wfail .wviewer .wvfail { inset: 0 0 auto 0 !important; top: 50% !important; transform: translateY(-70%); }
   @media (min-width: 1100px) { body.wview .wviewer .wvcap { width: auto !important; } }
@@ -1476,7 +1476,7 @@ body.awfail #addworkp .awup .awre .icon { width: 22px; height: 22px; } body.awfa
   #addworkp .rmid { align-items: start; row-gap: 10px; }
   #addworkp .rmid > :is(.awp, .awv, .awl) { grid-column: 1; grid-row: 2 / span 4; }
   #addworkp .rmid > :is(.awn, .awn ~ *) { grid-column: 2; }
-  #addworkp .awth { gap: 6px !important; } #addworkp .awp .th { width: 86px !important; height: 86px !important; }
+  #addworkp .awth { gap: 6px !important; } #addworkp .awp .th { width: 84px !important; height: 84px !important; }
 }
 /* Add a link */
 #addlinkp .lk.l4 { background: none !important; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .12); }
@@ -1888,6 +1888,101 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
 /* Computer: the side card is raised felt, so the switch is flat felt across the card, its picked segment raised. */
 @media (min-width: 1100px) and (min-height: 600px) { .who > .vsw { justify-self: stretch; background: var(--felt); } .vsw .vw { flex: 1; justify-content: center; } body[data-view="mem"] .vsw .vw-mem, body[data-view="mak"] .vsw .vw-mak, body[data-view="cre"] .vsw .vw-cre { background: var(--felt-raised); } }
 @media (max-height: 500px) and (orientation: landscape) { .who > .vsw { justify-self: stretch; gap: 2px; padding: 3px; } .vsw .vw { flex: 1; justify-content: center; min-height: 40px; padding: 0 6px; gap: 4px; font-size: .88rem; } .vsw .vw .icon { width: 14px; height: 14px; } body[data-view] .vsw .vw { padding-left: 6px; } }
+/* ===== Switch end-to-end fixes (reviews/profile-switch/e2e, 12-11): taps land where they say, each view's tabs have
+   loading, failed and empty, a creator's own page, Kick live, gamepad rings, sideways and Spanish fits. ===== */
+/* A view with one tab shows no tab row (a new maker, Open to work off, a creator with no streams). */
+.seg.one { display: none !important; }
+/* A new maker has no Work tab. */
+body.newmk[data-view="mak"] .seg .s7 { display: none !important; }
+/* Sideways phone: the person column grows with what it holds (no box that scrolls inside itself); the rows under the tabs use the whole width. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .who { position: static !important; max-height: none !important; overflow: visible !important; }
+  .page > :is(.strv, .mknum, .crow) { grid-column: 1 / -1; }
+  .vsw .vw { min-height: 44px !important; }
+  .acts button .icon { flex: none; } .acts button { padding-inline: 10px !important; }
+  #editp .shwpick { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important; }
+}
+/* Spanish: the switch and the tab row fit a 360 phone. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body.les .who > .vsw { justify-self: stretch; } body.les .vsw .vw { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 0 7px; gap: 4px; font-size: .86rem; }
+  body.les[data-view="mem"] .vsw .vw, body.les[data-view="mak"] .vsw .vw, body.les[data-view="cre"] .vsw .vw { padding-left: 7px; }
+  body.les .vsw .vw .icon { width: 14px; height: 14px; }
+  body.les[data-view] .seg button { padding: 0 2px !important; font-size: .76rem; }
+  body.les[data-view] .seg .s8 .icon { display: none; }
+  body.team.mine .seg { grid-auto-columns: minmax(max-content, 1fr); overflow: visible; mask-image: none !important; -webkit-mask-image: none !important; }
+  body.team.mine .seg button { padding: 0 5px !important; font-size: .88rem; }
+  body.team.mine .seg .s8 .icon { margin-right: 4px; width: 14px; height: 14px; }
+}
+@media (max-height: 500px) and (orientation: landscape) { body.les .vsw .vw { font-size: .8rem; padding: 0 4px !important; } body.les .vsw .vw .icon { display: none !important; } }
+/* Streams and Library: loading and failed, like the other tabs. */
+body.tstreams:is(.tload, .tfail) .strv { display: none !important; }
+body.tstreams.tload .tskel { display: grid !important; grid-template-columns: 1fr !important; gap: 10px; } body.tstreams.tload .tskel i { aspect-ratio: auto; height: 76px; border-radius: 24px; } body.tstreams.tload .tskel i:nth-child(n+3) { display: none; }
+body.tstreams.tfail .tfailb { display: grid !important; }
+body.tlib.tload .tskel { display: grid !important; } body.tlib.tfail .tfailb { display: grid !important; } body.tlib:is(.tload, .tfail) .yours { display: none !important; }
+/* Fan clips: empty, and your own (Post a fan clip, Creator studio). */
+.tabnone :is(.e-fc, .e-st) { display: none; }
+body.fcnone[data-tab="s9"]:not(.tload, .tfail) .tabnone { display: grid !important; } body.fcnone[data-tab="s9"] .tabnone .e-fc { display: block !important; } body.fcnone[data-tab="s9"] .grid { display: none !important; }
+body.fcnone.mine[data-tab="s9"] .tabnone .e-postfc { display: inline-flex; }
+body.stnone.mine.tstreams:not(.tload, .tfail) .tabnone { display: grid !important; } body.stnone.mine.tstreams .tabnone .e-st { display: block !important; } body.stnone.mine.tstreams .tabnone .e-lnk { display: inline-flex; } body.stnone.tstreams .strv { display: none !important; }
+body.stnone:not(.mine) .seg .s10 { display: none !important; }
+.grid .addfc { display: none; } body.mine[data-tab="s9"]:not(.fcnone) .grid .addfc { display: grid; }
+.grid .addfc { place-content: center; justify-items: center; gap: 12px; background: var(--felt-raised); color: var(--chalk); text-decoration: none; }
+.grid .addfc .afi { width: 56px; height: 56px; border-radius: 22px; background: var(--pay); color: #fff; display: grid; place-items: center; } .grid .addfc .afi .icon { width: 26px; height: 26px; }
+.grid .addfc b { position: static !important; text-align: center; font: 600 1.05rem/1.2 var(--font-text); text-shadow: none !important; }
+.crow { display: none !important; } body.mine[data-tab="s9"] .crow { display: grid !important; } body.mine[data-tab="s9"]:is(.tload, .tfail) .crow { display: none !important; }
+.crow .rw > .icon:first-child { width: 18px; height: 18px; color: var(--sage); }
+/* Streams rows: one linked, Kick live, the live row watches here, the others carry a leave-Ruken mark. */
+.strv .stmine { display: none; } body.mine .strv .stmine { display: flex; } .strv .stmine .pl2 { display: grid; place-items: center; width: 52px; } .strv .stmine .pl2 .icon { width: 20px; height: 20px; }
+body.stone .strv .st-kk { display: none; }
+.sch .go1, .sch .go0 { display: grid; place-items: center; flex: none; color: var(--sage); } .sch .go0 .icon { width: 22px; height: 22px; }
+.sch.lit .go0, .sch:not(.lit) .go1 { display: none; } .sch.stmine .go1 { display: grid; }
+.sch .lv1 { display: none !important; } .sch.lit .lv1 { display: block !important; color: #ffb4a8; }
+body.onair .strv .sch:first-child { box-shadow: none; } body.onair .strv .sch.lit { box-shadow: inset 0 0 0 2px #e2625e; }
+.lvbar .lk1, body.kick .lvbar .lk0 { display: none; } body.kick .lvbar .lk1 { display: inline; }
+@media (max-width: 600px) and (orientation: portrait) { .lvbar { flex-wrap: wrap; } .lvbar > span { flex: 1 1 calc(100% - 40px); } .lvbar a { flex: 1 1 100%; justify-content: center; } }
+/* Gamepad: one ring at a time; Watch, a stream row, Try again and Show my page as get theirs. */
+body.pad:is(.swpad, .lvpad, .stpad, .tfail) .acts :is(.follow, .editme) { outline: none !important; }
+body.pad:is(.tfail, .swpad, .lvpad, .stpad) .seg button { outline: none !important; }
+body.pad.tfail:not(.cardon) .tfailb button { outline: 3px solid #fff; outline-offset: 3px; }
+body.pad.lvpad .lvbar a { outline: 3px solid #fff; outline-offset: 3px; }
+body.pad.stpad .strv .sch:first-child { outline: 3px solid #fff; outline-offset: 2px; }
+body.pad.eshow #editp .pf:not(.fr) { outline: none !important; box-shadow: none !important; }
+/* The maker's own colours: the marks on game tiles read. */
+body.custom .grid .badge { color: #34454c !important; }
+/* Work viewer: picture 3; on a sideways phone the caption sits in the top row. */
+body.pad .wviewer .wpadq { width: 52px !important; height: 52px !important; border-radius: 50% !important; background: var(--felt-raised) !important; place-items: center; position: absolute !important; grid-area: auto !important; top: 12px !important; right: 72px !important; left: auto !important; bottom: auto !important; margin: 0 !important; transform: none !important; }
+body.w3:not(.wvid, .wfail) .wviewer > .clip.wp3 { display: block !important; } .wvn .wp3 { display: none; } body.w3 .wvn .wp1 { display: none; } body.w3 .wvn .wp3 { display: inline; }
+/* Add work: Pictures, Video and Link start empty; a video goes up, fails or is too long; a link can be wrong; the button adds. */
+body.awnoname #addworkp .awup .spin { display: none; } body.awnoname #addworkp .awup > .clip { opacity: 1 !important; }
+body.awnone #addworkp .awth { display: none !important; } #addworkp .av1 { display: none; } body.awnone #addworkp .av1 { display: inline; } body.awnone #addworkp .av0 { display: none; }
+#addworkp .awl :is(.al1, .al2) { display: none; } body.awnone #addworkp .awl .al0, body.awbad #addworkp .awl .al0 { display: none; } body.awnone #addworkp .awl .al2, body.awbad #addworkp .awl .al1 { display: inline; }
+#addworkp .e-alink, #addworkp .e-vfail, #addworkp .e-vlong { display: none; } body.awbad #addworkp .e-alink, body.vidfail #addworkp .e-vfail, body.vidlong #addworkp .e-vlong { display: block; }
+body.awbad #addworkp .awl .fld, body:is(.vidfail, .vidlong) #addworkp .awv .th { box-shadow: inset 0 0 0 3px #ffb4a8; }
+#addworkp .awv .th { position: relative; } #addworkp .awv .th .spin, #addworkp .awv .th .awre { display: none !important; }
+body.vidup #addworkp .awv .th > .clip { opacity: .35; } body.vidup #addworkp .awv .th .spin { display: block !important; position: absolute; left: 50%; top: 50%; margin: -12px; width: 24px; height: 24px; }
+body.vidfail #addworkp .awv .th > .clip { opacity: .45; } body.vidfail #addworkp .awv .th .awre { display: grid !important; position: absolute; left: 50%; top: 50%; width: 44px !important; height: 44px !important; margin: -22px 0 0 -22px; border-radius: 50% !important; background: var(--pay) !important; color: #fff; place-items: center; }
+#addworkp .awv .vlen { position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; border-radius: 10px; background: rgb(0 0 0 / .55); color: #fff; font: 600 .85rem/1 var(--font-text); }
+body:is(.vidup, .vidfail) #addworkp .awv .vlen { display: none; }
+body.addwork:is(.busy, .vidup) #addworkp .rbot .go, body.addwork.awnone:not(.awlink) #addworkp .rbot .go { opacity: .55; pointer-events: none; }
+body.addwork.busy #addworkp .rbot .go { opacity: 1; background: #045e95 !important; }
+#addworkp .rbot .go > :is(.g5, .g1) { display: none; } #addworkp .rbot .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+body.addwork.busy #addworkp .rbot .go > .g0, body.addwork.nosave #addworkp .rbot .go > .g0 { display: none; } body.addwork.busy #addworkp .rbot .go > .g5, body.addwork.nosave #addworkp .rbot .go > .g1 { display: inline-flex; align-items: center; gap: 10px; }
+body.named #addworkp .w0 { display: none; } body.named #addworkp .w1 { display: inline; } body.named #addworkp .w1 .caret { display: none; }
+#editp .wknew { display: none !important; } body.newwork #editp .wknew { display: flex !important; } #editp .wknew .chk { color: var(--pay-light); }
+@media (max-height: 500px) and (orientation: landscape) {
+  #addworkp .rmid { gap: 10px !important; row-gap: 10px !important; } #addworkp .awp .th { width: 84px !important; height: 84px !important; }
+  #addworkp .awth { display: flex !important; flex-wrap: nowrap; gap: 8px !important; } #addworkp :is(.awp, .awv) { gap: 8px !important; }
+  #addworkp .addl { min-height: 52px !important; padding: 0 14px !important; font-size: 1rem !important; }
+  #addworkp .awv .awth .th.wide { width: 150px !important; height: 84px !important; aspect-ratio: auto !important; flex: none; }
+  #addworkp .fl .fld { min-height: 44px !important; height: 44px !important; } #addworkp .fl { gap: 4px !important; line-height: 1.15 !important; } #addworkp .three button { min-height: 44px !important; height: 44px !important; } #addworkp .rmid { row-gap: 8px !important; padding-bottom: 0 !important; }
+  body.awvid #addworkp .awv { display: grid !important; grid-template-columns: auto 1fr; align-items: center; } #addworkp .awv > .ferr { grid-column: 1 / -1; }
+  body.keys.addwork #addworkp .rbot { display: none !important; } body.keys.addwork #addworkp :is(.three, .awp, .awv, .awl, .awn ~ .fl) { display: none !important; }
+  .wviewer .wvcap { grid-area: auto !important; }
+}
+/* Pick the part: a title on one line on a 360 phone; with a gamepad the pad slides the part; the song's row stays for everyone. */
+@media (max-width: 400px) { #partph { font-size: 22px !important; } }
+.padbar .mv1 { display: none; } body.pad.songpart #partp .padbar .mv0 { display: none; } body.pad.songpart #partp .padbar .mv1 { display: inline; }
+@media (max-height: 500px) and (orientation: landscape) { body.pad #partp .rmid > :first-child { display: flex !important; } body.pad #partp .rmid > .fine { display: none; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -1915,7 +2010,7 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
       <span class="face" role="img" aria-label="Their picture"></span>
       <h1><span class="pname"><span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button class="vb n-mk" aria-label="Verified maker" onclick="go('vinfo')"><i data-icon="verified"></i></button><button class="vb studio n-st" aria-label="Verified studio" onclick="go('vinfo')"><i data-icon="business"></i></button></h1>
       <span class="handle"><span class="n-mk"><span class="ha0">ruken.io/@pixelfern</span><span class="ha1">ruken.io/@fern.games</span></span><span class="n-pl">ruken.io/@rosa</span><span class="n-st">ruken.io/fernandfrog</span></span>
-      <div class="vsw" role="tablist" aria-label="Show this page as"><button class="vw vw-mem" role="tab" onclick="view('vmem')"><i data-icon="check"></i><span data-es="Miembro">Member</span></button><button class="vw vw-mak" role="tab" onclick="view('vmak')"><i data-icon="check"></i><span data-es="Creador de juegos">Maker</span></button><button class="vw vw-cre" role="tab" onclick="view('vcre')"><i data-icon="check"></i><span>Creator</span><span class="vdot" aria-label="Live now"></span></button></div>
+      <div class="vsw" role="tablist" aria-label="Show this page as"><button class="vw vw-mem" role="tab" onclick="view('vmem')"><i data-icon="check"></i><span data-es="Miembro">Member</span></button><button class="vw vw-mak" role="tab" onclick="view('vmak')"><i data-icon="check"></i><span data-es="Desarrollador">Maker</span></button><button class="vw vw-cre" role="tab" onclick="view('vcre')"><i data-icon="check"></i><span data-es="Creador">Creator</span><span class="vdot" aria-label="Live now"></span></button></div>
       <div class="acts">
         <button class="follow solid" onclick="fol()"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button>
         <button class="contact" onclick="go('work')">Contact</button>
@@ -1923,7 +2018,7 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
         <button class="editme layb" onclick="go('look')"><i data-icon="games"></i><span data-es="Diseño">Layout</span></button>
       </div>
       <p class="bio"><span class="b-mk bnew0">Small bright games about moss, coins and frogs. New one every month.</span><span class="b-mk bnew1">My first game is on the way.</span><span class="b-pl">Cozy games after work. I review everything I finish.</span><span class="b-st">Three friends making short, happy games.</span></p>
-      <div class="facts"><a class="f-mk fcount" href="javascript:go('fol')"><b><span class="nw0">12.4K</span><span class="nw1">0</span></b><span data-es="seguidores">followers</span></a><a class="f-mk fcount" href="javascript:go('folg')"><b><span class="nw0">180</span><span class="nw1">3</span></b><span data-es="siguiendo">following</span></a><a class="f-mk fcount" href="javascript:tab('')"><b><span class="nw0">4</span><span class="nw1">0</span></b><span data-es="juegos">games</span></a><a class="f-pl fcount" href="javascript:go('fol')"><b><span class="nw0">210</span><span class="nw1">0</span></b>followers</a><a class="f-pl fcount" href="javascript:go('folg')"><b><span class="nw0">96</span><span class="nw1">0</span></b>following</a><a class="f-pl fcount" href="javascript:tab('treviews')"><b><span class="c1">38</span><span class="c0">0</span></b>reviews</a><a class="f-st fcount" href="javascript:go('fol')"><b><span class="nw0">31K</span><span class="nw1">0</span></b>followers</a><a class="f-st fcount" href="javascript:go('folg')"><b><span class="nw0">40</span><span class="nw1">2</span></b>following</a><a class="f-st fcount" href="javascript:tab('tpeople')"><b>3</b>people</a><a class="f-st fcount" href="javascript:tab('')"><b><span class="nw0">4</span><span class="nw1">0</span></b>games</a></div>
+      <div class="facts"><a class="f-mk fcount" href="javascript:go('fol')"><b><span class="nw0">12.4K</span><span class="nw1">0</span></b><span data-es="seguidores">followers</span></a><a class="f-mk fcount" href="javascript:go('folg')"><b><span class="nw0">180</span><span class="nw1">3</span></b><span data-es="siguiendo">following</span></a><a class="f-mk fcount" href="javascript:gamesTab()"><b><span class="nw0">4</span><span class="nw1">0</span></b><span data-es="juegos">games</span></a><a class="f-pl fcount" href="javascript:go('fol')"><b><span class="nw0">210</span><span class="nw1">0</span></b>followers</a><a class="f-pl fcount" href="javascript:go('folg')"><b><span class="nw0">96</span><span class="nw1">0</span></b>following</a><a class="f-pl fcount" href="javascript:tab('treviews')"><b><span class="c1">38</span><span class="c0">0</span></b>reviews</a><a class="f-st fcount" href="javascript:go('fol')"><b><span class="nw0">31K</span><span class="nw1">0</span></b>followers</a><a class="f-st fcount" href="javascript:go('folg')"><b><span class="nw0">40</span><span class="nw1">2</span></b>following</a><a class="f-st fcount" href="javascript:tab('tpeople')"><b>3</b>people</a><a class="f-st fcount" href="javascript:tab('')"><b><span class="nw0">4</span><span class="nw1">0</span></b>games</a></div>
       <div class="strms"><a href="https://www.twitch.tv" target="_blank" rel="noopener"><span class="pl2">Twitch</span>rosaplays</a><a href="https://kick.com" target="_blank" rel="noopener"><span class="pl2">Kick</span>rosaplays</a></div>
       <div class="marks">
         <button class="owork" onclick="go(document.body.classList.contains('mine') ? 'editp.eow' : 'work')"><span class="dot"></span><span data-es="Disponible para trabajar">Open to work</span></button>
@@ -1949,9 +2044,10 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
       <a href="#"><span class="mark" style="background:#fa5c5c">i</span><span>itch.io</span><i data-icon="next"></i></a>
       <a href="#"><span class="mark" style="background:#ff0033">▶</span><span>YouTube</span><i data-icon="next"></i></a>
     </nav>
-    <div class="lvbar"><span class="ldot"></span><span><b>Live now on Twitch</b><small>Playing Moss Runner · 1.2K watching</small></span><a href="feed-a-reels.html#fresh.live.watch"><i data-icon="live"></i>Watch</a></div>
-    <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button><button class="s9" onclick="tab('tclips')">Clips</button><button class="s10" onclick="tab('tstreams')">Streams<span class="vdot" aria-label="Live now"></span></button></div>
-    <div class="rows mknum"><button class="rw" onclick="go('nump')"><i data-icon="lock"></i><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0">1,240 visits<span class="l7">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button></div>
+    <div class="lvbar"><span class="ldot"></span><span><b><span class="lk0" data-es="En directo en Twitch">Live now on Twitch</span><span class="lk1" data-es="En directo en Kick">Live now on Kick</span></b><small data-es="Jugando a Moss Runner · 1.2K mirando">Playing Moss Runner · 1.2K watching</small></span><a href="feed-a-reels.html#fresh.live.watch"><i data-icon="live"></i><span data-es="Ver">Watch</span></a></div>
+    <div class="seg" role="tablist"><button class="s8" onclick="tab('')"><i data-icon="lock"></i><span data-es="Biblioteca">Library</span></button><button class="s0" onclick="tab(C('mine') ? 'tgames' : '')" data-es="Juegos">Games</button><button class="s1" onclick="tab('tposts')" data-es="Compartidos">Reposts</button><button class="s2" onclick="tab('treviews')" data-es="Reseñas">Reviews</button><button class="s4" onclick="tab('tpeople')">People</button><button class="s7" onclick="tab('tworks')" data-es="Trabajo">Work</button><button class="s5" onclick="tab('tsaved')" data-es="Guardado">Saved</button><button class="s6" onclick="tab('tliked')" data-es="Me gusta">Liked</button><button class="s9" onclick="tab('tclips')" data-es="Clips de fans">Fan clips</button><button class="s10" onclick="tab('tstreams')"><span data-es="Directos">Streams</span><span class="vdot" aria-label="Live now"></span></button></div>
+    <div class="rows mknum"><button class="rw" onclick="go('nump')"><i data-icon="lock"></i><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0"><span data-es="1.240 visitas">1,240 visits</span><span class="l7" data-es=", últimos 7 días">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button></div>
+    <div class="rows crow"><button class="rw" onclick="location.href='studio.html#c-home'"><i data-icon="lock"></i><b data-es="Estudio de creador">Creator studio</b><span class="val" data-es="Tus clips de fans">Your fan clips</span><i data-icon="next"></i></button></div>
     <p class="onlyyou"><i data-icon="lock"></i>Only you see this.</p>
     <section class="yours" aria-label="Only you see this">
       <p class="lockline"><i data-icon="lock"></i><span class="lk-me" data-es="Solo tú ves esto.">Only you see this.</span><span class="lk-tm">Only your team sees this.</span></p>
@@ -1966,14 +2062,15 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
         <button class="rw rp1" onclick="go('owned')"><b data-es="Lo que tienes">What you own</b><span class="val"><span class="nw0">2 extras</span><span class="nw1">None yet</span></span><i data-icon="next"></i></button>
         <button class="rw rp1" onclick="go('feedme')"><b data-es="Tu feed">Your feed</b><i data-icon="next"></i></button>
         <button class="rw rtm" onclick="location.href='studio.html#team'"><b>Your people</b><span class="val">3 people</span><i data-icon="next"></i></button>
-        <button class="rw rnum" onclick="go('nump')"><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0">1,240 visits<span class="l7">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button>
+        <button class="rw rnum" onclick="go('nump')"><b data-es="Números de la página">Page numbers</b><span class="val"><span class="nw0"><span data-es="1.240 visitas">1,240 visits</span><span class="l7" data-es=", últimos 7 días">, last 7 days</span></span><span class="nw1">Nothing yet</span></span><i data-icon="next"></i></button>
       </div>
     </section>
-    <p class="tabnone"><span class="e-gm"><b>No games yet</b><small>New games show up here.</small></span><span class="e-rp"><b>No reposts yet</b><small>Reposts show up here.</small></span><span class="e-rv"><b>No reviews yet</b><small>Reviews show up here.</small></span><span class="e-sv"><b>Nothing saved yet</b><small>Games you save show up here.</small></span><span class="e-lv"><b>Nothing liked yet</b><small>Clips you like show up here.</small></span><span class="e-wk"><b>No work yet</b><small>Work shows up here.</small></span>
-      <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add your work</button><button class="alt2 e-find" onclick="location.href='feed-a-reels.html'"><i data-icon="search"></i>Find games</button></p>
+    <p class="tabnone"><span class="e-gm"><b>No games yet</b><small>New games show up here.</small></span><span class="e-rp"><b>No reposts yet</b><small>Reposts show up here.</small></span><span class="e-rv"><b>No reviews yet</b><small>Reviews show up here.</small></span><span class="e-sv"><b>Nothing saved yet</b><small>Games you save show up here.</small></span><span class="e-lv"><b>Nothing liked yet</b><small>Clips you like show up here.</small></span><span class="e-wk"><b>No work yet</b><small>Work shows up here.</small></span><span class="e-fc"><b data-es="Aún no hay clips de fans">No fan clips yet</b><small data-es="Los clips de fans salen aquí.">Fan clips show up here.</small></span><span class="e-st"><b data-es="No hay directos conectados">No streams linked</b><small data-es="Conecta Twitch o Kick para que salgan aquí.">Link Twitch or Kick to show them here.</small></span>
+      <button class="solid e-add" onclick="location.href='studio.html#games'"><i data-icon="plus"></i>Add a game</button><button class="solid e-addw" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add your work</button><button class="alt2 e-find" onclick="location.href='feed-a-reels.html'"><i data-icon="search"></i>Find games</button><button class="solid e-postfc" onclick="location.href='studio.html#c-pick'"><i data-icon="plus"></i><span data-es="Subir un clip de fan">Post a fan clip</span></button><button class="solid e-lnk" onclick="location.href='studio.html#c-home'"><i data-icon="link"></i><span data-es="Conectar Twitch o Kick">Link Twitch or Kick</span></button></p>
     <div class="tskel"><i></i><i></i><i></i><i></i></div>
-    <div class="tfailb"><b>That didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid" onclick="tab(curtab() + '.tload')"><i data-icon="restart"></i>Try again</button></div>
+    <div class="tfailb"><b>That didn't load</b><span>Check your Wi&#8209;Fi or data, then try again.</span><button class="solid" onclick="tab((curtab() ? curtab() + '.' : '') + 'tload')"><i data-icon="restart"></i>Try again</button></div>
     <div class="grid">
+      <a class="tile addfc" href="studio.html#c-pick"><span class="afi"><i data-icon="plus"></i></span><b data-es="Subir un clip de fan">Post a fan clip</b></a>
       <a class="tile fcl" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="moss"></div><small>2.3K watched</small><b>Moss Runner</b></a>
       <a class="tile fcl" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="tavern"></div><small>840 watched</small><b>Frog Inn</b></a>
       <a class="tile fcl" href="feed-a-reels.html#fresh.fanclip"><div class="clip" data-scene="neon"></div><small>1.1K watched</small><b>Neon Drift</b></a>
@@ -1992,9 +2089,10 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
       <a class="tile lv" href="feed-a-reels.html#fresh"><div class="clip" data-scene="tavern"></div><b>Tiny Tavern</b></a>
     </div>
     <div class="strv">
-      <a class="sch" href="https://www.twitch.tv" target="_blank" rel="noopener"><span class="pl2">Twitch</span><span class="stx"><b><span class="n-mk">pixelfern</span><span class="n-pl">rosaplays</span></b><small class="lv1">Live now · Playing Moss Runner</small><small class="lv0">Not live right now</small></span><i data-icon="next"></i></a>
-      <a class="sch" href="https://kick.com" target="_blank" rel="noopener"><span class="pl2">Kick</span><span class="stx"><b><span class="n-mk">pixelfern</span><span class="n-pl">rosaplays</span></b><small>Not live right now</small></span><i data-icon="next"></i></a>
-      <p class="fine">Streams of Ruken games show in the feed while they're live.</p>
+      <a class="sch st-tw" href="https://www.twitch.tv" data-out="https://www.twitch.tv" target="_blank" rel="noopener"><span class="pl2">Twitch</span><span class="stx"><b><span class="n-mk">pixelfern</span><span class="n-pl">rosaplays</span></b><small class="lv1" data-es="En directo · Jugando a Moss Runner">Live now · Playing Moss Runner</small></span><span class="go1"><i data-icon="next"></i></span><span class="go0" aria-label="Opens Twitch"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>
+      <a class="sch st-kk" href="https://kick.com" data-out="https://kick.com" target="_blank" rel="noopener"><span class="pl2">Kick</span><span class="stx"><b><span class="n-mk">pixelfern</span><span class="n-pl">rosaplays</span></b><small class="lv1" data-es="En directo · Jugando a Moss Runner">Live now · Playing Moss Runner</small></span><span class="go1"><i data-icon="next"></i></span><span class="go0" aria-label="Opens Kick"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>
+      <a class="sch stmine" href="studio.html#c-home"><span class="pl2"><i data-icon="link"></i></span><span class="stx"><b data-es="Conectar o quitar">Link or unlink</b></span><span class="go1"><i data-icon="next"></i></span></a>
+      <p class="fine" data-es="Los directos de juegos de Ruken salen en el feed mientras están en directo.">Streams of Ruken games show in the feed while they're live.</p>
     </div>
     <div class="works">
       <button class="wk" onclick="tab('tworks.wview')"><span class="wth"><span class="clip" data-scene="mossWide"></span><span class="kind glass"><i data-icon="image"></i>Pictures</span></span><b>Pixel art for Leaf Jump</b><small>Characters and tiles</small></button>
@@ -2030,11 +2128,11 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
   </nav>
   <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved. Players see it now</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before players see it</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Racing taken off</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
   <div class="wviewer" role="dialog" aria-label="Their work">
-    <div class="clip wv0 wp1" data-scene="mossWide"></div><div class="clip wv0 wp2" data-scene="tavern"></div><div class="clip wv0 wp4" data-scene="moss"></div><div class="clip wv1" data-scene="neon"></div>
+    <div class="clip wv0 wp1" data-scene="mossWide"></div><div class="clip wv0 wp2" data-scene="tavern"></div><div class="clip wv0 wp3" data-scene="neon"></div><div class="clip wv0 wp4" data-scene="moss"></div><div class="clip wv1" data-scene="neon"></div>
     <button class="round glass wvx" aria-label="Close" onclick="tab('tworks')"><i data-icon="close"></i></button>
     <button class="round glass padq wpadq" aria-label="Gamepad buttons"><i data-icon="pad"></i><b>?</b></button>
-    <span class="wvn glass"><span class="wp1">1 of 4</span><span class="wp2">2 of 4</span><span class="wp4">4 of 4</span></span>
-    <button class="round glass wvp" aria-label="Before" onclick="tab(document.body.classList.contains('w4') ? 'tworks.wview.w2' : 'tworks.wview')"><i data-icon="back"></i></button><button class="round glass wvq pf" aria-label="Next" onclick="tab(document.body.classList.contains('w2') ? 'tworks.wview.w4' : 'tworks.wview.w2')"><i data-icon="next"></i></button>
+    <span class="wvn glass"><span class="wp1">1 of 4</span><span class="wp2">2 of 4</span><span class="wp3">3 of 4</span><span class="wp4">4 of 4</span></span>
+    <button class="round glass wvp" aria-label="Before" onclick="tab(C('w4') ? 'tworks.wview.w3' : C('w3') ? 'tworks.wview.w2' : 'tworks.wview')"><i data-icon="back"></i></button><button class="round glass wvq pf" aria-label="Next" onclick="tab(C('w3') ? 'tworks.wview.w4' : C('w2') ? 'tworks.wview.w3' : 'tworks.wview.w2')"><i data-icon="next"></i></button>
     <div class="wvload"><span class="spin"></span></div>
     <div class="wvfail"><b><span class="wv0">This picture didn't load</span><span class="wv1">This video won't play</span></b><button class="solid" onclick="tab('tworks.wview' + (document.body.classList.contains('wvid') ? '.wvid' : '') + '.wload')"><i data-icon="restart"></i>Try again</button></div>
     <div class="wvbar"><button class="wvb" aria-label="Pause" onclick="tab('tworks.wview.wvid' + (document.body.classList.contains('wpause') ? '' : '.wpause'))"><span class="pz0"><i data-icon="pause"></i></span><span class="pz1"><i data-icon="play"></i></span></button><span>0:12</span><i><b></b></i><span>0:34</span><button class="wvb" aria-label="Sound" onclick="tab('tworks.wview.wvid' + (document.body.classList.contains('wmute') ? '' : '.wmute'))"><span class="mu0"><i data-icon="sound"></i></span><span class="mu1"><i data-icon="muted"></i></span></button></div>
@@ -2239,9 +2337,9 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
   <div class="rmid"><div class="ecol ec1">
     <div class="epic"><span class="face"></span><button class="pf" onclick="go('editp.picp')"><i data-icon="image"></i>New picture</button></div>
     <label class="fl fbio"><span><span class="n-mk">One line about you</span><span class="n-pl">One line about you</span><span class="n-st">One line about the studio</span></span><span class="fld bio2"><span class="n-mk">Small bright games about moss, coins and frogs. New one every month.<span class="ll"> Every month there is a new one, with new frogs and new coins to find.</span><span class="caret"></span></span><span class="n-pl">Cozy games after work. I review everything I finish.<span class="caret"></span></span><span class="n-st">Three friends making short, happy games.<span class="caret"></span></span></span><span class="ferr e-long">That's too long. Keep it to 100 letters.</span></label>
-    <h3 class="shwrow">Show my page as</h3>
-    <div class="fonts shwrow shwpick"><button class="fr sw-mem" onclick="go('editp.eshow.mainmem')"><span data-es="Miembro">Member</span><i data-icon="check"></i></button><button class="fr sw-mak" onclick="go('editp.eshow.mainmak')"><span>Maker</span><i data-icon="check"></i></button><button class="fr sw-cre" onclick="go('editp.eshow.maincre')"><span>Creator</span><i data-icon="check"></i></button></div>
-    <p class="fine shwrow">People see this first. They can switch.</p>
+    <h3 class="shwrow" data-es="Mostrar mi página como">Show my page as</h3>
+    <div class="fonts shwrow shwpick"><button class="fr sw-mem" onclick="go('editp.eshow.mainmem')"><span data-es="Miembro">Member</span><i data-icon="check"></i></button><button class="fr sw-mak" onclick="go('editp.eshow.mainmak')"><span data-es="Desarrollador">Maker</span><i data-icon="check"></i></button><button class="fr sw-cre" onclick="go('editp.eshow.maincre')"><span data-es="Creador">Creator</span><i data-icon="check"></i></button></div>
+    <p class="fine shwrow" data-es="Tu página abre así, para ti y para todos. Cualquiera puede cambiar.">Your page opens on this, for you and for everyone. Anyone can switch.</p>
     <h3>Banner</h3>
     <div class="ebanner"><span class="clip e-mk" data-scene="mossWide"></span><span class="clip e-pl" data-scene="tavern"></span><span class="clip e-st" data-scene="neon"></span><b class="enob">No banner</b></div>
     <div class="two2"><button onclick="go('editp.picp.bpic')"><i data-icon="image"></i>Picture</button><button class="on bvo" onclick="go('editp.picp.bvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button></div>
@@ -2273,6 +2371,7 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
         <div class="wkrow"><span class="th"><span class="clip" data-scene="mossWide"></span></span><span>Pixel art for Leaf Jump<small>Pictures</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
         <div class="wkrow"><span class="th"><span class="clip" data-scene="neon"></span></span><span>Trailer for Night Lap<small>Video</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
         <div class="wkrow"><span class="th"><span class="clip" data-scene="tavern"></span></span><span>Frog Pond, a jam game<small>Link</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
+        <div class="wkrow wknew"><span class="th"><span class="clip" data-scene="moss"></span></span><span>Leaf Jump art<small class="chk">Being checked</small></span><button aria-label="Take it off"><i data-icon="close"></i></button></div>
         <p class="fine wkn">Nothing here yet.</p>
         <button class="addl" onclick="go('editp.eow.addwork')"><i data-icon="plus"></i>Add work</button></div>
     </div>
@@ -2298,16 +2397,16 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
   <footer class="rbot"><button class="go pf" onclick="go('editp.newlink')">Add a link</button></footer>
 </section>
 <section id="addworkp" class="rpanel" role="dialog" aria-labelledby="addworkph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="addworkph">Add work</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go(C('awnone') ? 'editp.eow' : 'editp.leaveq')"><i data-icon="back"></i></button><h2 id="addworkph">Add work</h2><button class="x" aria-label="Close" onclick="go(C('awnone') ? '' : 'editp.leaveq')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <div class="three"><button class="aw0 pf" onclick="go('editp.eow.addwork')"><i data-icon="image"></i>Pictures<i data-icon="check"></i></button><button class="aw1" onclick="go('editp.eow.addwork.awvid')"><i data-icon="play"></i>Video<i data-icon="check"></i></button><button class="aw2" onclick="go('editp.eow.addwork.awlink')"><i data-icon="link"></i>Link<i data-icon="check"></i></button></div>
-    <div class="awp"><div class="awth"><span class="th"><span class="clip" data-scene="mossWide"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th"><span class="clip" data-scene="moss"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th awup"><span class="clip" data-scene="tavern"></span><span class="spin"></span><button class="awre" aria-label="Try again"><i data-icon="restart"></i></button><button class="awx" aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl"><i data-icon="image"></i>Add pictures</button></div>
-    <div class="awv"><div class="awth"><span class="th wide"><span class="clip" data-scene="neon"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl"><i data-icon="film"></i>Pick another video</button></div>
-    <label class="fl awl">Paste the link<span class="fld">fernandfrog.itch.io/frog-pond</span></label>
-    <label class="fl awn">What is it?<span class="fld"><span class="w0 empty">For example: Art for Leaf Jump</span><span class="w1">Art for Leaf Jump<span class="caret"></span></span></span><span class="ferr e-noname">Type what it is.</span></label>
-    <label class="fl">One more line, if you like<span class="fld empty">For example: Characters and tiles</span></label>
+    <div class="awp"><div class="awth"><span class="th"><span class="clip" data-scene="mossWide"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th"><span class="clip" data-scene="moss"></span><button aria-label="Take it off"><i data-icon="close"></i></button></span><span class="th awup"><span class="clip" data-scene="tavern"></span><span class="spin"></span><button class="awre" aria-label="Try again"><i data-icon="restart"></i></button><button class="awx" aria-label="Take it off"><i data-icon="close"></i></button></span></div><button class="addl" onclick="go('editp.eow.addwork')"><i data-icon="image"></i>Add pictures</button></div>
+    <div class="awv"><div class="awth"><span class="th wide"><span class="clip" data-scene="neon"></span><span class="spin"></span><span class="vlen">0:24</span><button class="awre" aria-label="Try again" onclick="go('editp.eow.addwork.awvid.vidup')"><i data-icon="restart"></i></button><button aria-label="Take it off" onclick="go('editp.eow.addwork.awvid.awnone')"><i data-icon="close"></i></button></span></div><button class="addl" onclick="go('editp.eow.addwork.awvid')"><i data-icon="film"></i><span class="av0">Pick another video</span><span class="av1">Pick a video</span></button><p class="ferr e-vfail">That video didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
+    <label class="fl awl">Paste the link<span class="fld"><span class="al0">fernandfrog.itch.io/frog-pond</span><span class="al1">fernandfrog frog pond</span><span class="al2 empty">For example: you.itch.io/game</span></span><span class="ferr e-alink">That link doesn't look right. Check it and try again.</span></label>
+    <label class="fl awn">What is it?<span class="fld"><span class="w0 empty">For example: Leaf Jump art</span><span class="w1">Art for Leaf Jump<span class="caret"></span></span></span><span class="ferr e-noname">Type what it is.</span></label>
+    <label class="fl">One more line, if you like<span class="fld empty">For example: The tiles</span></label>
 </div>
-  <footer class="rbot"><p class="ferr e-awfail">That picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('editp.eow')">Add work</button></footer>
+  <footer class="rbot"><p class="ferr e-awfail">That picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="sbad">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go(awnext())"><span class="g0">Add work</span><span class="g5"><span class="spin"></span>Adding</span><span class="g1"><i data-icon="restart"></i>Try again</span></button></footer>
 </section>
 <section id="skillp" class="rpanel" role="dialog" aria-labelledby="skillph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="skillph">Add a skill</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2457,7 +2556,7 @@ body:not([data-types="2"], [data-types="3"]) #editp .shwrow { display: none !imp
 /* Every tap keeps the page you are on (E2E pass 12-06): go('x') = this page's type, layout and mine/signed out/gamepad, then x. */
 const base = keepTab => { const c = document.body.classList; const t = c.contains('player') ? 'player' : c.contains('team') ? 'team' : 'maker'; let h = t;
   if (t === 'maker') h += '.' + (['llinks', 'lgrid'].find(x => c.contains(x)) || 'lbig');
-  for (const k of ['vmem', 'vmak', 'vcre', 'mainmem', 'mainmak', 'maincre', 'creator', 'onair', 'mine', 'signedout', 'pad', 'custom', 'notopen', 'les', 'nobanner', 'newmk', 'newpl', 'rpnone', 'rvnone', 'svnone', 'lvnone', 'wnone', 'viewer', 'nomemb', 'solo']) if (c.contains(k)) h += '.' + k;
+  for (const k of ['vmem', 'vmak', 'vcre', 'mainmem', 'mainmak', 'maincre', 'creator', 'onair', 'kick', 'fcnone', 'stnone', 'stone', 'swpad', 'mine', 'signedout', 'pad', 'custom', 'notopen', 'les', 'nobanner', 'newmk', 'newpl', 'rpnone', 'rvnone', 'svnone', 'lvnone', 'wnone', 'viewer', 'nomemb', 'solo']) if (c.contains(k)) h += '.' + k;
   for (const k of c) if (/^p-/.test(k)) h += '.' + k;
   if (keepTab !== false) { const t = curtab(); if (t) h += '.' + t; } return h; };
 const go = s => { location.hash = base() + (s ? '.' + s : ''); };
@@ -2478,6 +2577,11 @@ const pickView = () => { const b = document.body, t = types(); if (!t.length) { 
   b.dataset.view = w; b.dataset.types = t.length; b.dataset.has = t.join(' '); b.dataset.main = mainView(); return w; };
 const view = x => { location.hash = base(false).replace(/\.v(mem|mak|cre)\b/g, '') + '.' + x; };
 const tab = t => { const w = document.body.dataset.view, x = base(false).replace(/\.v(mem|mak|cre)\b/g, '') + (w && w !== mainView() ? '.v' + w : ''); location.hash = x + (t ? '.' + t : ''); };
+/* "4 games" opens the Maker view on Games from any view (switch E2E 12-11). */
+const gamesTab = () => { const w = document.body.dataset.view; if (w && w !== 'mak') view('vmak.tgames'); else tab(C('mine') ? 'tgames' : ''); };
+/* Add work's button: video or link with no name asks for one; typed in, it adds the work (switch E2E 12-11). */
+const awnext = () => { const k = C('awvid') ? 'awvid' : C('awlink') ? 'awlink' : ''; if (C('awfail') || C('vidfail') || C('awnoname') && !C('keys')) return 'editp.eow.addwork' + (k ? '.' + k : '') + [...document.body.classList].filter(x => ['awfail', 'vidfail', 'awnoname'].includes(x)).map(x => '.' + x).join('');
+  if (C('keys') || C('named') && !C('busy')) return C('named') && !C('nosave') ? 'editp.eow.addwork' + (k ? '.' + k : '') + '.named.busy' : 'editp.eow.newwork'; return 'editp.eow.addwork' + (k ? '.' + k : '') + '.awnoname'; };
 const curlist = () => C('folg') ? 'folg' : 'fol';
 const curglib = () => 'glib' + (C('gwish') ? '.gwish' : C('gtest') ? '.gtest' : '');
 const play = () => { if (signed()) location.href = 'loading.html#game'; else go('needsign'); };
@@ -2499,9 +2603,17 @@ const fol2 = () => signed() ? go((document.body.classList.contains('folg') ? 'fo
 /* A state lower on the page scrolls there, so its shot shows it. */
 const AT = [['tgames', '.seg'], ['tposts', '.seg'], ['treviews', '.seg'], ['tpeople', '.seg'], ['tsaved', '.seg'], ['tliked', '.seg'], ['tworks', '.seg'], ['tload', '.seg'], ['tfail', '.seg'], ['soundon', '.feat'], ['clipfail', '.feat']];
 const v = () => {
-  const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' '); const vw = pickView(); if (C('mine') && !curtab() && (C('team') || vw === 'mem')) b.classList.add('tlib'); implied = null; if (!curtab() && !C('team')) { implied = vw === 'cre' ? 'tclips' : vw === 'mem' && C('maker') && !C('mine') ? 'tposts' : null; if (implied) b.classList.add(implied); } if (vw) b.dataset.tab = C('tlib') ? 's8' : { tgames: 's0', tposts: 's1', treviews: 's2', tworks: 's7', tsaved: 's5', tliked: 's6', tclips: 's9', tstreams: 's10' }[curtab()] || (vw === 'mak' ? 's0' : vw === 'cre' ? 's9' : 's1'); else delete b.dataset.tab;
+  const b = document.body; b.className = (location.hash || '#maker.lbig').slice(1).split('.').join(' ');
+  /* Work shows only while Open to work is on; a new maker has none. No streams linked: visitors get no Streams tab (switch E2E 12-11). */
+  if (C('notopen') || C('newmk')) b.classList.remove('tworks', 'wview', 'wvid', 'w2', 'w3', 'w4', 'wload', 'wfail', 'wpause', 'wmute');
+  if (C('stnone') && !C('mine')) b.classList.remove('tstreams');
+  const vw = pickView(); if (C('mine') && !curtab() && (C('team') || vw === 'mem')) b.classList.add('tlib'); implied = null; if (!curtab() && !C('team')) { implied = vw === 'cre' ? 'tclips' : vw === 'mem' && C('maker') && !C('mine') ? 'tposts' : null; if (implied) b.classList.add(implied); } if (vw) b.dataset.tab = C('tlib') ? 's8' : { tgames: 's0', tposts: 's1', treviews: 's2', tworks: 's7', tsaved: 's5', tliked: 's6', tclips: 's9', tstreams: 's10' }[curtab()] || (vw === 'mak' ? 's0' : vw === 'cre' ? 's9' : 's1'); else delete b.dataset.tab;
   document.querySelectorAll('#editp .shwpick .fr').forEach(e => { e.classList.toggle('on', e.classList.contains('sw-' + mainView())); e.style.display = types().includes(e.className.match(/sw-(\w+)/)[1]) ? '' : 'none'; });
-  document.querySelectorAll('.vsw .vw').forEach(e => e.classList.remove('pf')); if (C('swpad')) { const f = [...document.querySelectorAll('.vsw .vw')].find(e => e.offsetParent && !e.classList.contains('vw-' + vw)); if (f) f.classList.add('pf'); } persona(); lang(); toastHome();
+  document.querySelectorAll('.vsw .vw').forEach(e => e.classList.remove('pf')); if (C('swpad')) { const picked = ['vmem', 'vmak', 'vcre'].some(C); const f = [...document.querySelectorAll('.vsw .vw')].find(e => e.offsetParent && (picked ? e.classList.contains('vw-' + vw) : !e.classList.contains('vw-' + vw))); if (f) f.classList.add('pf'); }
+  /* While they stream, the live row watches here, like Watch; other rows leave Ruken and say so with their mark. */
+  const lit = C('onair') ? (C('kick') ? 'st-kk' : 'st-tw') : '';
+  document.querySelectorAll('.strv .sch[data-out]').forEach(e => { const on = e.classList.contains(lit); e.classList.toggle('lit', on); e.href = on ? 'feed-a-reels.html#fresh.live.watch' : e.dataset.out; if (on) e.removeAttribute('target'); else e.target = '_blank'; });
+  document.querySelectorAll('#editp .shwpick .fr').forEach(e => e.classList.toggle('pf', C('pad') && C('eshow') && e.classList.contains('on'))); persona(); lang(); toastHome();
   requestAnimationFrame(() => {
     b.classList.toggle('cardon', [...document.querySelectorAll('.rpanel')].some(p => getComputedStyle(p).display !== 'none'));
     b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px');
@@ -2512,6 +2624,7 @@ const v = () => {
     const ow = document.querySelector('#editp .owsec'), m = document.querySelector('#editp .rmid');
     if (m) m.scrollTop = b.classList.contains('eow') && ow ? ow.offsetTop - m.offsetTop - 8 : 0;
     const sp = document.querySelector('#setp .rmid'); if (sp) sp.scrollTop = 0;
+    const sg0 = document.querySelector('.seg'); if (sg0) { sg0.classList.remove('one'); sg0.classList.toggle('one', !!b.dataset.view && [...sg0.querySelectorAll('button')].filter(e => getComputedStyle(e).display !== 'none').length < 2); }
     const sg = document.querySelector('.seg'), on = { tposts: '.s1', treviews: '.s2', tpeople: '.s4', tworks: '.s7', tsaved: '.s5', tliked: '.s6' }; if (sg) { sg.classList.toggle('over', sg.scrollWidth > sg.clientWidth + 2); sg.scrollLeft = 0; for (const k in on) if (b.classList.contains(k)) { const e = sg.querySelector(on[k]); if (e) sg.scrollLeft = e.offsetLeft - sg.offsetLeft - (sg.clientWidth - e.offsetWidth) / 2; } }
     const into = (sel, box) => { const e = document.querySelector(sel), r = e && e.closest('.rmid'); if (e && r) r.scrollTop = Math.max(0, e.getBoundingClientRect().top - r.getBoundingClientRect().top + r.scrollTop - (box || 12)); };
     if (b.classList.contains('rother')) into('#report .otherbox');
@@ -2528,6 +2641,7 @@ const v = () => {
     if (b.classList.contains('badsite')) into('#editp .site', 80);
     if (b.classList.contains('noreach')) into('#editp .e-reach', 40);
     if (b.classList.contains('newlink')) into('#editp .lnew', 120);
+    if (b.classList.contains('newwork')) into('#editp .wknew', innerHeight < 500 ? 60 : 160);
     if (b.classList.contains('eshow')) into('#editp h3.shwrow', 40);
     if (b.classList.contains('nobanner')) into('#editp .ebanner', innerHeight < 500 ? 56 : 40);
     if (b.classList.contains('nosong')) into('#editp .es0', 60);
@@ -2548,7 +2662,7 @@ v(); addEventListener('hashchange', v); addEventListener('load', () => setTimeou
 /* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
 document.querySelectorAll('.rpanel .rbot').forEach(host => {
   const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span>';
+  d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd><span class="mv0">Move</span><span class="mv1">Slide</span></span>';
   host.appendChild(d);
 });
 document.querySelectorAll('.rpanel .rmid').forEach(r => r.addEventListener('scroll', () => { r.classList.toggle('scrolls', r.scrollHeight > r.clientHeight + 2 && r.scrollTop + r.clientHeight < r.scrollHeight - 2); r.classList.toggle('scrolled', r.scrollTop > 2); }));
