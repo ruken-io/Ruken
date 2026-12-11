@@ -6,6 +6,7 @@
 <title>Maker studio</title>
 <link rel="stylesheet" href="shared.css">
 <style>
+  :root { --tk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a7d4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; --tkw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
   /* The maker studio (owner, 16:32 UTC 12-05: "we need to create that page next"). Ported from Ruken V1's maker
      screens (2026-11-14 maker screens redesign: one question per screen, a live game's home is a list of rooms,
      changes are held for a quick check), redrawn in V2's look: solid green panels, solid blue main button, squircles.
@@ -67,7 +68,7 @@
   .choice b { font: 400 1.4rem/1.1 var(--font-display); }
   .choice span { font: 400 1rem/1.35 var(--font-text); color: var(--sage); }
   .choice.on { box-shadow: inset 0 0 0 3px var(--pay-light); }
-  .choice.on b::after { content: " ✓"; color: var(--pay-light); font-family: var(--font-text); }
+  .choice.on b::after { content: ""; display: inline-block; width: 20px; height: 20px; margin-left: 8px; vertical-align: -2px; line-height: 0; background: var(--tk); }
   .tags { display: flex; flex-wrap: wrap; gap: 10px; }
   .tags button { min-height: 52px; padding: 0 18px; border-radius: 18px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); }
   .tags .on { background: var(--chalk); color: var(--felt); }
@@ -273,7 +274,7 @@
   .copying { align-items: center; gap: 12px; font: 600 1.05rem/1.2 var(--font-text); }
   .spin { width: 24px; height: 24px; border-radius: 50%; corner-shape: round !important; border: 3px solid rgb(255 255 255 / .2); border-top-color: var(--pay-light); }
   body.copy .copying { display: flex; }
-  body.nostart .failed { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: rgb(226 98 94 / .14); } .failed b { font: 600 1.1rem/1.2 var(--font-text); color: #ffb4ae; } .failed span { font: 400 1rem/1.4 var(--font-text); }
+  body.nostart .failed:not(.cf) { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: rgb(226 98 94 / .14); } .failed b { font: 600 1.1rem/1.2 var(--font-text); color: #ffb4ae; } .failed span { font: 400 1rem/1.4 var(--font-text); }
   body.nostart .okhint { display: none; }
   body.copy #s-q-files .qbtns .main { background: var(--felt-raised) !important; color: var(--sage); }
   body.throwq .rdim { display: block; } body.throwq #throwq { display: flex; } body.throwq.fromq #s-games { display: none !important; }
@@ -331,7 +332,7 @@
   .steps { gap: 14px; } .steps p { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
   .steps p b { display: block; font: 600 1.05rem/1.25 var(--font-text); color: var(--chalk); } .steps p > .icon { width: 22px; height: 22px; color: var(--sage); } .steps p.ok > .icon { color: #a8eab3; }
   .steps .plain { min-height: 48px; padding: 0 16px; background: var(--felt); }
-  .bz { display: none; } body.biz .bz { display: grid; } body.biz .sm { display: none; } body.biz .vmaker { box-shadow: none; } body.biz .vmaker b::after { content: none; } body.biz .vbiz { box-shadow: inset 0 0 0 3px var(--pay-light); } body.biz .vbiz b::after { content: " ✓"; color: var(--pay-light); }
+  .bz { display: none; } body.biz .bz { display: grid; } body.biz .sm { display: none; } body.biz .vmaker { box-shadow: none; } body.biz .vmaker b::after { content: none; } body.biz .vbiz { box-shadow: inset 0 0 0 3px var(--pay-light); } body.biz .vbiz b::after { content: ""; display: inline-block; width: 20px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--tk); } body.biz .vmaker b { color: var(--chalk); } body.biz .vbiz b { color: var(--pay-light); }
   .vsentnote { display: none !important; } body.vsent .vsentnote { display: flex !important; } body.vsent .sticky, body.vsent .choices, body.vsent .steps { display: none; }
   .choice b .vb { font-size: 1.1em; display: inline-block; } .choice b { display: block; }
   @media (max-width: 600px) and (orientation: portrait) { .askrow { grid-template-columns: 44px minmax(0, 1fr); } .askrow .plain { grid-column: 1 / -1; } .steps p { grid-template-columns: 26px minmax(0, 1fr); } .steps p .plain { grid-column: 2; justify-self: start; } .vcard { grid-template-columns: auto minmax(0, 1fr); } .vcard .link { grid-column: 2; } }
@@ -480,13 +481,13 @@
 
   /* Picked: pale blue words with a tick (rows, chips, choices); white is only the gamepad ring. */
   .tags .on, .range .on, .ibchips .on { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); }
-  .tags .on::before, .range .on::before, .ibchips .on::before { content: "✓ "; }
+  .tags .on::after, .range .on::after, .ibchips .on::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -4px; background: var(--tk); }
   .choice.on { box-shadow: inset 0 0 0 2px var(--pay-light); } .choice.on b { color: var(--pay-light); }
   .enter { display: none !important; }
 
   /* Plays with (owner 2026-12-06 05:00 UTC): every game plays with touch and a controller, so those two can't be unticked. */
   .tags .lockd { cursor: default; } .tags .lockd .icon { width: 16px; height: 16px; margin: 0 0 0 6px; vertical-align: -2px; opacity: .8; }
-  .tags .lockd::before { content: "✓ "; }
+  .tags .lockd::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; background: var(--tk); }
   .fgroup .must { font: 400 .98rem/1.35 var(--font-text); color: var(--sage); }
 
   /* In the feed: the fan clips switch and the playing-now switch on a live game's home. */
@@ -640,8 +641,8 @@
   .htile .hgos { display: none; flex-wrap: wrap; gap: 10px; margin: 0 6px; } body.newmem .htile .hgos.h1 { display: flex; } .htile .hgos .hgo { margin: 0; }
   .htile .hgo.plain { background: var(--felt); color: var(--chalk); }
   .note.engine.eng, .note.engine.enu { display: none; } body.godot .note.engine.en3, body.unreal .note.engine.en3 { display: none; } body.godot .note.engine.eng, body.unreal .note.engine.enu { display: flex; }
-  body.godot .ech .e3, body.unreal .ech .e3 { background: var(--felt-raised); color: var(--chalk); box-shadow: none; } body.godot .ech .e3::before, body.unreal .ech .e3::before { content: none; }
-  body.godot .ech .eg, body.unreal .ech .eu { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); } body.godot .ech .eg::before, body.unreal .ech .eu::before { content: "✓ "; }
+  body.godot .ech .e3, body.unreal .ech .e3 { background: var(--felt-raised); color: var(--chalk); box-shadow: none; } body.godot .ech .e3::after, body.unreal .ech .e3::after { content: none; }
+  body.godot .ech .eg, body.unreal .ech .eu { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); } body.godot .ech .eg::after, body.unreal .ech .eu::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -4px; background: var(--tk); }
   .notyet .bz { display: none; } body.biz .notyet .bz { display: inline; } body.biz .notyet .sm { display: none; }
   @media (max-width: 600px) and (orientation: portrait) { .htile .hgos { grid-column: 1 / -1; } }
 
@@ -701,7 +702,7 @@
   .switcher { min-width: 0; white-space: nowrap; } .switcher .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   body:is(.thrown, .saved, .joined, .gone, .oksent, .sentbk) #s-games .toast { display: flex; }
   body:is(.oksent, .sentbk) #s-games .askrow { display: none !important; }
-  body:is(.editor, .viewer, .solo) .askrow, body:is(.editor, .viewer, .solo) .studio .vb { display: none !important; }
+  body:is(.editor, .viewer, .solo, .joined) .askrow, body:is(.editor, .viewer, .solo) .studio .vb { display: none !important; }
   body.pad.editor .head .main, body.pad.viewer .head .main { outline: none !important; }
   @media (max-width: 600px) and (orientation: portrait) { .switcher .avatar { flex: none; } #s-games .top { gap: 8px; } }
 
@@ -730,9 +731,9 @@
   .repos { display: grid; gap: 8px; } .repos button { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 18px; border-radius: 16px; background: var(--felt); font: 600 1.05rem/1.2 var(--font-text); text-align: left; } .repos button.on { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--pay-light); }
   .note.engine.enx { display: none; } body:is(.unity,.gm,.bevy,.other) .note.engine.en3 { display: none; }
   body.unity .note.engine.e-u, body.gm .note.engine.e-g, body.bevy .note.engine.e-b, body.other .note.engine.e-o { display: flex; }
-  body:is(.unity,.gm,.bevy,.other) .ech .e3 { background: var(--felt-raised); color: var(--chalk); box-shadow: none; } body:is(.unity,.gm,.bevy,.other) .ech .e3::before { content: none; }
+  body:is(.unity,.gm,.bevy,.other) .ech .e3 { background: var(--felt-raised); color: var(--chalk); box-shadow: none; } body:is(.unity,.gm,.bevy,.other) .ech .e3::after { content: none; }
   body.unity .ech .x-u, body.gm .ech .x-g, body.bevy .ech .x-b, body.other .ech .x-o { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); }
-  body.unity .ech .x-u::before, body.gm .ech .x-g::before, body.bevy .ech .x-b::before, body.other .ech .x-o::before { content: "✓ "; }
+  body.unity .ech .x-u::after, body.gm .ech .x-g::after, body.bevy .ech .x-b::after, body.other .ech .x-o::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -4px; background: var(--tk); }
   #s-q-files .drop, #s-q-clips .drop { width: 100%; }
   .clipbox .rm { position: absolute; right: 6px; top: 6px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: rgb(17 19 20 / .78); color: var(--chalk); } .clipbox .rm .icon { width: 18px; height: 18px; }
   .clipbox .lead { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 4px 8px; border-radius: 8px; background: var(--pay-light); color: #10222c; font: 600 .8rem/1 var(--font-text); }
@@ -763,7 +764,7 @@
   .agecard.a18 { box-shadow: inset 0 0 0 2px #ffd59a; } .agecard.a0 { box-shadow: inset 0 0 0 2px #e2625e; } .agecard.a0 .agebig { color: #ffb4ae; }
   .fgroup .bad1 { margin-top: 8px; font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
   .cal .days span.ring { outline: 3px solid #fff; outline-offset: 2px; }
-  .cal .days .on::after { content: " ✓"; font-size: .8em; }
+  .cal .days .on { position: relative; } .cal .days .on::after { content: ""; position: absolute; right: 4px; top: 4px; width: 12px; height: 12px; background: var(--tkw); }
   @media (max-width: 600px) and (orientation: portrait) { .cal { padding-left: 8px; padding-right: 8px; } .cal .days { gap: 4px; } }
   .hint.rule { display: flex; gap: 8px; align-items: center; color: var(--chalk); font-weight: 600; } .hint.rule .icon { width: 20px; height: 20px; flex: none; color: var(--pay-light); }
   body.sitesp #s-check { display: block; } body.check.throwq .rdim { display: block; } body.check.throwq #throwq { display: flex; } body.check.throwq #s-games { display: none !important; }
@@ -921,6 +922,338 @@
   body.cback .cbtns .plain.k0, body.cback a.plain.k0 { display: none !important; }
   @media (max-width: 600px) and (orientation: portrait) { #s-c-clip .bigclip { width: 44%; } }
   @media (max-height: 500px) and (orientation: landscape) { #s-c-clip .bigclip { max-height: calc(100vh - 100px); width: auto; } #s-c-clip .cclip { grid-template-columns: auto minmax(0, 1fr); } }
+  /*VFX-START*/
+  /* ---- Visual review fixes (2026-12-11, studio-visual batches 1-36). ---- */
+  /* Shared: no glass ink on solid felt; one top-row height; one edge for the top row and the column; toasts stand off the
+     page; an icon and words in a button sit on one line; side-by-side choices share their lines; a hard edge on bars. */
+  .count { text-shadow: none; }
+  .top .lnc, .top .tdq { height: 52px; min-width: 52px; border-radius: 26px; } .top .tdq { width: 52px; }
+  .switcher > span:not(.sn) { display: flex; flex: none; } .switcher .avatar { display: block; flex: none; }
+  @media (max-width: 600px) { .top .lnc { width: 52px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .top .lnc, .top .tdq { height: 44px; min-width: 44px; width: 44px; padding: 0; } .top .lnc span { display: none; } .switcher { min-height: 44px; } .top .inboxbtn { width: 44px; height: 44px; } }
+  @media (max-width: 600px) and (orientation: portrait) { .top { padding-left: 12px; padding-right: 12px; } }
+  @media (orientation: portrait) and (min-width: 601px) { .top { padding-left: max(16px, calc((100% - 680px) / 2)); padding-right: max(16px, calc((100% - 680px) / 2)); } }
+  .toast { background: var(--felt-raised); box-shadow: inset 0 0 0 2px var(--pay-light); } .toast .icon { flex: none; } .toast .b1 { background: var(--felt); }
+  :is(.main, .plain, .go, .alt2, .link) > span:has(> .icon) { display: inline-flex; align-items: center; gap: 10px; }
+  :is(.main, .plain, .go, .alt2) > span > .icon { width: 22px; height: 22px; flex: none; }
+  .choice { align-content: start; }
+  .qbtns { box-shadow: none !important; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .qbtns { box-shadow: 0 -1px 0 rgb(255 255 255 / .1) !important; } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .q .qbtns { box-shadow: 0 -1px 0 rgb(255 255 255 / .1) !important; } }
+  body.keys .qbtns { box-shadow: 0 -1px 0 rgb(255 255 255 / .1) !important; }
+  /* One "not yet" look for a main button: the dark blue with soft words. */
+  .main.dim, .go.dim, .rpanel .go.dim { opacity: 1 !important; background: #0b4a72 !important; color: rgb(255 255 255 / .6) !important; pointer-events: none; }
+  body.nostart #s-q-files .qbtns .main, body.copyfail #s-q-files .qbtns .main, body.copy #s-q-files .qbtns .main { background: #0b4a72 !important; color: rgb(255 255 255 / .6); }
+
+  /* Batch 1: Studio home and Your games. */
+  #padhelp .rtop { border-bottom: 0; }
+  .game .state { margin-top: 8px; } .game small { margin-top: 8px; }
+  .gwrap { gap: 0; padding-bottom: 6px; border-radius: 24px; background: var(--felt-raised); } .gwrap .game { background: none; }
+  .gwrap .tdraft { justify-self: stretch; justify-content: flex-start; margin: 0 12px; padding: 0 4px; min-height: 48px; border-top: 1px solid rgb(255 255 255 / .1); color: var(--sage); font-size: 1rem; }
+  .htile { align-items: start; }
+  .aibox .cmd { justify-self: center; }
+  .empty .big { corner-shape: squircle !important; }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .htile { grid-template-columns: 1fr; } .hart { grid-row: auto; } }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.newmem, .nocreator) .tcr .hgos.h1 { display: grid; } .htile .hgos .hgo, .htile .hgo { width: 100%; justify-self: stretch; } .empty .main { width: 100%; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body:is(.newmem, .nocreator) .tcr .hgos.h1 { display: grid; } .htile .hgos .hgo { width: 100%; }
+    .hcol { padding-left: 0; width: min(820px, 100% - 24px); }
+    body.home .nav { grid-template-columns: repeat(4, auto); } body.home .top { padding-left: 252px; min-height: 60px; }
+    #s-home .top { justify-content: space-between; } #s-home .top .where.hm { display: block; margin-right: auto; color: var(--chalk); font: 400 1.7rem/1 var(--font-display); } #s-home .hh1 { display: none; }
+    .hart.cr .clip { inset: -18% 0 0 0; }
+  }
+  @media (max-width: 600px) and (orientation: portrait) { body.pad #s-games .switcher { flex: 1 1 auto; } #s-games .top { gap: 6px; } #s-games .switcher { padding: 0 10px 0 6px; } }
+  @media (orientation: portrait) and (min-width: 601px) { #s-games .col, #s-gamesempty .col { width: calc(100% - 2 * max(16px, calc((100% - 680px) / 2))); } }
+
+  /* Batch 2 */
+  @media (max-width: 600px) and (orientation: portrait) { .game { align-items: start; } .game small { grid-column: 1 / -1; } .game > span:nth-child(2) { display: contents; } .game > span:nth-child(2) > b { grid-column: 2; } .game .state { grid-column: 2; justify-self: start; margin-top: 0; } .game > .icon { grid-column: 3; grid-row: 1; align-self: center; } .game .clipbox { grid-row: 1 / span 2; } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { #s-games .game { grid-template-columns: 200px minmax(0, 1fr) auto; padding: 14px; } #s-games .game b { font-size: 1.8rem; } }
+  @media (max-width: 600px) and (orientation: portrait) { .ibchips { gap: 6px; flex-wrap: nowrap; } .ibchips button { flex: 1 1 auto; padding: 0 10px; } .ib .plain { grid-column: 2; justify-self: stretch; } }
+  .ib .ri { border-radius: 50%; corner-shape: round !important; background: var(--felt-deep, #0b2421); display: grid; place-items: center; align-self: center; color: var(--pay-light); } .ib .ri .icon { width: 22px; height: 22px; }
+  .ib .plain { min-width: 124px; }
+
+  /* Batch 3: answering a player. */
+  #s-helpans .ans { padding: 0; }
+  body.sending #s-helpans .caret { display: none !important; } body.sending #s-helpans .passl { opacity: .5; pointer-events: none; }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { #s-helpans .area, #s-helpthread .area { min-height: 240px; } #s-helpans .col, #s-helpthread .col { min-height: calc(100vh - 76px); } }
+
+  /* Batch 4: questions. */
+  @media (max-width: 600px) { .addr .free { display: block; margin: 4px 0 0; } }
+  @media (max-width: 600px) and (orientation: portrait) { body.keys .q .count, body.keys .q .col > h1 { display: none; } body.keys .q .col { padding-bottom: 360px; } }
+  @media (min-width: 1000px) { body.keys .qbtns { position: static; padding: 0; justify-content: flex-start; box-shadow: none !important; background: none; } }
+  body.keys .qbtns { padding-left: 32px; padding-right: 32px; }
+  @media (max-width: 600px) { body.keys .qbtns { padding-left: 12px; padding-right: 12px; } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { body.q-name .q .qbtns, body.q-maker .q .qbtns, body.q-line .q .qbtns { position: static; padding: 0; background: none; box-shadow: none !important; } body:is(.q-name, .q-maker, .q-line):not(.keys) .q .col { min-height: calc(100vh - 76px); align-content: center; padding-bottom: 76px; } }
+  .copying > span:not(.spin) { flex: 1 1 0; min-width: 0; } .copying small { display: block; margin-top: 4px; }
+  @media (min-width: 601px) { .ech button { padding: 0 14px; } }
+
+  /* Batches 5-6: the files question. The .zip states are drawn (the card shows for every zip state). */
+  body:is(.zgoing, .zfail, .zbig, .znoidx, .zdone) #s-q-files .upl { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  @media (max-width: 600px) and (orientation: portrait) { #s-q-files .upl { grid-template-columns: minmax(0, 1fr) !important; } #s-q-files .upl > :is(.plain, .main) { grid-column: 1; justify-self: start; } }
+  body:is(.zfail, .zbig, .znoidx) #s-q-files .ub b { color: #ffb4ae; } body:is(.zfail, .zbig, .znoidx) #s-q-files .upl { box-shadow: inset 0 0 0 2px rgb(226 98 94 / .5); }
+  .zok { display: inline-flex; align-items: center; gap: 8px; color: #a8eab3; } .zok .icon { width: 22px; height: 22px; }
+  body.nostart .failed:not(.cf), body.copyfail .failed.cf { background: rgb(226 98 94 / .24) !important; box-shadow: inset 0 0 0 2px rgb(255 180 174 / .5); }
+  .failed .fretry { justify-self: start; min-height: 56px; padding: 0 24px; }
+  .note.engine .link.sg { white-space: nowrap; margin-left: 0; }
+  @media (max-width: 600px) { #s-q-clips .strip:first-of-type { grid-template-columns: repeat(3, minmax(0, 1fr)); } #s-q-clips .strip .clipbox.up, #s-q-clips .strip .add.up { width: 100%; } }
+  .strip .clipbox .lead { top: auto; bottom: 6px; } .strip .clipbox:has(.lead) b { left: auto; right: 6px; }
+
+  /* Batch 7 */
+  .cwarn { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #ffb4ae; } .cwarn .icon { width: 30px; height: 30px; }
+  .clipnote { display: grid; gap: 10px; justify-items: start; margin-bottom: 16px; } .clipnote .plain { min-height: 48px; background: var(--felt); }
+  @media (max-width: 600px) { .clips h3 { display: block; } .clips h3 small { display: block; margin-top: 4px; } }
+  .tags .lockd { box-shadow: inset 0 0 0 2px rgb(167 212 228 / .55); color: rgb(167 212 228 / .85); }
+  .tags button { line-height: 1.2; padding-top: 8px; padding-bottom: 8px; text-align: left; }
+  #s-q-age .field > span { color: var(--sage); font-weight: 600; }
+  .agecard { box-shadow: none; } #s-q-age .area.one.tbox { box-shadow: inset 0 0 0 2px var(--pay-light); }
+  @media (max-height: 500px) and (orientation: landscape) { #langp .srch { display: none; } #langp .lrows { max-height: none; } #langp .lrow { min-height: 44px; } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { .q .tags button { min-height: 64px; padding: 10px 22px; font-size: 1.15rem; } #s-q-about .area { min-height: 38vh; } .q .choice { padding: 26px 24px; } }
+
+  /* Batch 8 */
+  body.refused .tags .nope.on { color: #ffb4ae; box-shadow: inset 0 0 0 2px #e2625e; }
+  body.refused .tags .nope.on::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb4ae' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .agecard.a0 .agebig { background: #e2625e; color: #fff; } .agecard .agebig .icon { width: 34px; height: 34px; }
+  .agecard.a18 { box-shadow: none; }
+  .tampm .on { background: var(--felt-raised); color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  .fgroup + .fgroup { margin-top: 12px; }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { body:is(.agree, .q-when) .q .qbtns { position: static; padding: 0; background: none; box-shadow: none !important; } .deal p { font-size: 1.25rem; } .deal { gap: 22px; } }
+  .sheet { background: none; padding: 0; } .ans .chg, .post .chg { background: var(--felt-raised); }
+  .mcheck .rep { padding-left: 0; margin-left: 34px; }
+  .mbad { box-shadow: inset 0 0 0 2px rgb(226 98 94 / .5); }
+  .clipbox.plus4 { width: 44px; aspect-ratio: 9 / 16; display: grid; place-items: center; background: var(--felt-raised); color: var(--sage); font: 600 .9rem/1 var(--font-text); }
+  @media (max-height: 500px) and (orientation: landscape) { #s-check .lede.ck0 { display: block !important; } }
+
+  /* Batch 9 */
+  @media (orientation: landscape) and (min-height: 501px), (max-height: 500px) and (orientation: landscape) { #s-sentback .left .quiet { order: 0; } #s-sentback .left .note { order: 0; } }
+  .ans .why { display: block; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  .ans.fix + .ans, .ans.fix + .ans.xh + .ans { border-top: 0 !important; }
+  .steps p.bad .plain { background: var(--pay); color: #fff; }
+  @media (orientation: portrait) and (min-width: 601px) { .col { width: min(680px, 100% - 32px); } }
+  @media (max-height: 500px) and (orientation: landscape) { #s-preview .two { grid-template-columns: 1fr; } }
+  .cmd { background: var(--felt-deep, #0b2421); font-family: var(--font-text); }
+  .cp { min-width: 104px; } .cp .c1 { align-items: center; gap: 6px; } body.copied .cp.cpx .c1 { display: inline-flex; } .cp .c1 .icon { width: 16px; height: 16px; }
+  .qrbox { display: block; background: #fff; padding: 10px; box-shadow: none; } .qrbox svg { display: block; width: 100%; height: 100%; }
+
+  /* Dividers: the first row you can see never carries a line, whatever hidden rows come before it. */
+  :is(.ver, .hist, .ans, .xtra, .post, .person, .ib, .rev, .ach, .mem, .achw):not(.xh):not(:is(.ver, .hist, .ans, .xtra, .post, .person, .ib, .rev, .ach, .mem, .achw):not(.xh) ~ *) { border-top: 0 !important; }
+  .cp2 { border-top: 1px solid rgb(255 255 255 / .08); } .cp2:not(.xh):not(.cp2:not(.xh) ~ *) { border-top: 0; }
+
+  /* Batch 10 */
+  .sheet > .ans.fix + .ans, .sheet > .ans.fix + .ans.xh + .ans, .sheet > .ans.fix + .ans.xh + .ans.xh + .ans { border-top: 0 !important; }
+  .sheet > .ans:has(+ .ans.fix:not(.xh)) { padding-bottom: 14px; }
+  @media (max-height: 500px) and (orientation: landscape) { #appealp .area, #cappealp .area { min-height: 84px; } #appealp .rmid, #cappealp .rmid { padding-bottom: 16px; }
+    #s-notin .col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; } #s-notin .col > .rhd, #s-notin .col > .why { grid-column: 1; } #s-notin .col > :not(.rhd):not(.why) { grid-column: 2; } #s-notin .col > .card { grid-row: 1 / span 2; align-self: start; }
+    .accepted { min-height: 100dvh; box-sizing: border-box; padding-top: 68px; padding-bottom: 12px; } .glb { grid-template-columns: 1fr; } .glb > * { white-space: nowrap; font-size: 1rem; } }
+  #s-notin .rhd { gap: 14px; }
+  .glb { width: min(520px, 100%); } @media (max-width: 600px) and (orientation: portrait) { .accepted .clipbox.gl { width: 100% !important; } }
+  .glurl { padding: 14px 16px; border-radius: 16px; background: var(--felt); font: 600 1.05rem/1.2 var(--font-text); color: var(--chalk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cpl .cl1 { display: none !important; } body.copied .cpl .cl0 { display: none !important; } body.copied .cpl .cl1 { display: inline-flex !important; color: #a8eab3; } .shrow button { border-radius: 16px; }
+
+  /* Batch 11: a live game's home. */
+  @media (orientation: portrait) { .gamehead .clipbox { width: 100%; max-height: none; aspect-ratio: 16 / 9; } }
+  @media (max-width: 600px) and (orientation: portrait) { .gamehead .clipbox { max-height: 30vh; width: auto; justify-self: start; height: 30vh; } }
+  @media (max-height: 500px) and (orientation: landscape) { .gamehead { grid-template-columns: auto minmax(0, 1fr); } .gamehead .clipbox { width: auto; height: 34vh; } }
+  #s-live .col > .note { background: var(--felt-raised); }
+  body.prelaunch .gamehead .seeit { background: var(--felt-raised) !important; color: var(--chalk); }
+  .launch .main { line-height: 1.25; padding-top: 12px; padding-bottom: 12px; text-align: center; }
+  @media (max-width: 600px) and (orientation: portrait) { .launch .lrow2 { grid-template-columns: 24px minmax(0, 1fr); } .launch .lrow2 .plain { grid-column: 2; justify-self: start; } }
+  body.editions .gamehead .txt > .state.live { display: none !important; }
+  .rpanel .rtop h2 { text-wrap: balance; } @media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop h2 { font-size: 1.5rem; } }
+
+  /* Batch 12 */
+  .main { text-wrap: balance; line-height: 1.2; }
+  #s-r-version .sw .wnew, #s-r-version .sw small, #s-r-version .sw .link { grid-column: 1 / -1; }
+  #s-r-version .card > .ans:first-child { padding-top: 0; } #s-r-version .card > .ans:last-of-type { padding-bottom: 0; }
+  @media (max-width: 600px) and (orientation: portrait) { #s-versions .tags.one { flex-wrap: nowrap; } #s-versions .tags.one button { padding: 0 12px; font-size: .98rem; flex: 1 1 auto; } }
+
+  /* Batch 13: languages and the kit. */
+  .srch, .lrow { border-radius: 16px; corner-shape: squircle; }
+  .lrow.on { box-shadow: inset 0 0 0 2px var(--pay-light); } .lrow .tk .icon { width: 22px; height: 22px; }
+  .rpanel .lrows { max-height: none; overflow: visible; } #laddp .rmid > p { order: -1; }
+  .rpanel .rmid:has(> .lrows) { mask-image: linear-gradient(#000 calc(100% - 32px), transparent); padding-bottom: 28px; }
+  #ctryp .rmid, #reportp .rmid { mask-image: none; }
+  .ans .area { grid-column: 1 / -1; }
+  #s-langcheck .card { scroll-margin-top: 88px; }
+  .cmd.big { border-radius: 26px; padding: 12px 12px 12px 20px; } .cmd .cp { min-height: 48px; background: var(--felt-raised); }
+  .steps p > .icon { align-self: start; margin-top: 2px; }
+
+  /* Batch 14: the game page room. */
+  @media (min-width: 1000px) { .sticky { position: static; box-shadow: none; } }
+  .tip { background: rgb(167 212 228 / .14); color: var(--pay-light); align-items: center; } .tip .icon { flex: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .tip { align-items: flex-start; } .cp2 > span:nth-child(3) .state { white-space: normal; } #s-clips .strip { display: grid; grid-template-columns: 1fr 1fr; } #s-clips .strip .clipbox { width: auto !important; } }
+  .addcard .ctop h2 { font: 400 1.6rem/1.15 var(--font-display); } .addcard .ctop .x { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--felt); }
+  #s-r-page .fact:not(.plainf)::after { content: none; } #s-r-page .fact .farr { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; color: var(--sage); }
+  .qbtns { align-items: stretch; } .qbtns .plain { min-height: 64px; }
+  @media (max-width: 600px) and (orientation: portrait) { .qbtns .plain { min-height: 64px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .qbtns .plain { min-height: 52px; } }
+  .post small { line-height: 1.3; }
+
+  /* Batch 15 */
+  .heldnote > span { display: block; } .heldnote .link { display: inline-flex; margin-left: 0; }
+  @media (max-width: 600px) { .top .wpre { display: none; } .top .later { padding: 0 10px; } }
+  .area.one { padding-left: 20px; padding-right: 20px; }
+  .achw .cpgap { display: block; width: 104px; } @media (max-width: 600px) and (orientation: portrait) { .achw .cpgap { display: none; } }
+  @media (max-width: 600px) and (orientation: portrait) { .ach .nm small { display: block; } .ach .nm small code { display: table; margin-top: 6px; }
+    button.ach { grid-template-columns: 64px minmax(0, 1fr) 22px; } button.ach > .icon { grid-row: 1 / span 2; align-self: center; }
+    .achw { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .achw .cp { margin: 0 0 12px; justify-self: end; } }
+  .ans .cp { grid-column: 2; grid-row: 1 / span 2; margin: 0; background: var(--felt-raised); }
+  .ans b code { display: inline; line-height: 1.3; }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { body.a-new .q .qbtns { position: static; padding: 0; background: none; box-shadow: none !important; } body.a-new .q .col { padding-bottom: 120px; } }
+  .ncards { align-items: stretch; } .ncards > .card { align-content: start; }
+  @media (max-width: 600px) and (orientation: portrait) { .hb { grid-template-columns: minmax(0, 1fr) auto; } .hb i { grid-column: 1 / -1; grid-row: 2; } .hb small { grid-column: 1 / -1; } .stat span { line-height: 1.3; } }
+
+  /* Batch 16: numbers, reviews, talks. */
+  .answr { display: grid; gap: 10px; }
+  .rev.flag { margin: 0 0 8px; padding: 14px; background: none; box-shadow: inset 0 0 0 2px rgb(226 98 94 / .55); } .rev.flag .tag { background: rgb(226 98 94 / .2) !important; color: #ffb4ae !important; }
+  .rev.flag + .rev { border-top: 0; }
+  .rev .ttl { min-height: 0; padding: 4px 0; }
+  @media (max-width: 600px) and (orientation: portrait) { .rev .acts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; } .rev .acts button, .rev .acts .abtn { padding: 0 12px; } }
+  .cliprow .clipbox { justify-self: center; }
+  .marks { display: flex; gap: 6px; } .marks .pinned.cl { margin-left: 0; }
+
+  /* Batch 17: the store. */
+  @media (max-width: 600px) and (orientation: portrait) { .xtra .side { flex-wrap: wrap; display: flex; min-width: 0; } .xtra .side .state { white-space: normal; } .row2b { display: grid; grid-template-columns: 1fr; } .row2b .plain { width: 100%; } }
+  .xtra small { text-wrap: balance; } .xtra .price { white-space: nowrap; }
+  .note > span:has(> .link) { display: block; } .note > span > .link { display: inline-flex; margin-left: 0; }
+  .rmlink.plain { color: #ffb4ae !important; background: var(--felt-raised); justify-self: start; }
+  .card .ans .chg, .card .ans .cp { background: var(--felt); }
+  .sheet.card { padding: 8px 20px; }
+  @media (orientation: portrait) and (min-width: 601px) { #s-x-one .col { min-height: calc(100vh - 76px); } }
+
+  /* Batch 18: an extra, a sale. */
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { body:is(.x-more, .x-price, .x-kind) .q .qbtns { position: static; padding: 0; background: none; box-shadow: none !important; } .prices { grid-template-columns: repeat(3, minmax(0, 1fr)); } .prices button { min-height: 96px; } }
+  @media (min-width: 1000px) { .q .qbtns { justify-content: flex-end; } }
+  .tags button:has(.ts0) { display: inline-flex; align-items: center; text-align: left; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; }
+  @media (max-width: 600px) and (orientation: portrait) { #s-sale .tags.one:not(:has(.ts0)) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } #s-sale .tags.one:not(:has(.ts0)) button { padding: 0; text-align: center; justify-content: center; } #s-sale .tags.one .on::after { display: none; } #s-sale .tags:not(.one) { display: grid; grid-template-columns: 1fr 1fr; } }
+  .card > .ans:first-child { padding-top: 0; } .card > .ans:last-child { padding-bottom: 0; }
+  .field > span { color: var(--sage); font-size: 1.1rem; }
+  @media (max-width: 600px) and (orientation: portrait) { #daysp .cal .days span { min-height: 38px; } #daysp .rmid { padding-bottom: 6px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #daysp .cal .days { gap: 2px; } #daysp .cal .days span { min-height: 28px; font-size: .9rem; } #daysp .cal .days .h { min-height: 16px; } #daysp .cal .mo button { width: 36px; height: 36px; } #daysp .rmid { gap: 6px; } #daysp .rmid > p { font-size: .9rem; } }
+  #daysp .days .rng { background: color-mix(in srgb, var(--pay) 35%, transparent); } #daysp .days .rng.on { background: var(--pay); }
+  .sheet.card { background: var(--felt-raised); }
+  @media (max-height: 500px) and (orientation: landscape) { #laddp .srch, #laddp .rmid > p { display: none; } }
+
+  /* Batch 19: playtesters, empty rooms. */
+  @media (max-width: 600px) and (orientation: portrait) { .toast .tl2 { display: block; } }
+  .face { align-content: start; }
+  @media (max-width: 600px) and (orientation: portrait) { #invitepl .faces { gap: 8px; flex-wrap: nowrap; } #invitepl .face { min-width: 0; flex: 1 1 0; } #invitepl .face > span:first-child { width: 52px; height: 52px; } }
+  @media (max-height: 500px) and (orientation: landscape) { #invitepl .rmid { gap: 6px; } #invitepl .face > span:first-child { width: 44px; height: 44px; border-radius: 14px; } #invitepl .face { gap: 3px; font-size: .85rem; } #invitepl .nlk { min-height: 32px; } #invitepl .fh { font-size: .95rem; } }
+  #invitepl .rbot { gap: 14px; }
+  @media (min-width: 1000px) { .rpanel { width: min(600px, 100% - 64px); } }
+  body.nothing #s-r-page .card .cbot { border-top: 0; } #s-r-page .card > p.none1 { font-size: 1.05rem; }
+  .empty .lede { max-width: 46ch; text-wrap: balance; } .empty .main { margin-top: 10px; }
+  @media (max-height: 500px) and (orientation: landscape) { .empty { grid-template-columns: auto minmax(0, 1fr); text-align: left; justify-items: start; column-gap: 16px; } .empty .big { display: grid !important; width: 48px; height: 48px; grid-row: 1 / span 2; } .empty .big .icon { width: 26px; height: 26px; } .empty > :not(.big) { grid-column: 2; } }
+
+  /* Batch 20-21: the team, roles, Studio home rooms, joining, an OK. */
+  .roles3 { grid-template-columns: 1fr !important; gap: 8px; } .roles3 .choice { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; gap: 2px; } .roles3 .choice b { font-size: 1.2rem; }
+  .roles3 .choice.on { box-shadow: none; }
+  @media (max-height: 500px) and (orientation: landscape) { .roles3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .roles3 .choice span { display: block !important; font-size: .85rem; line-height: 1.25; } .roles3 .choice { padding: 8px 12px; } }
+  .mem.pick b { color: var(--pay-light); }
+  .room small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 600px) and (orientation: portrait) { .room small { white-space: normal; } .mem:has(.swl) { grid-template-columns: 48px minmax(0, 1fr); } .mem .swl { grid-column: 2; justify-content: flex-start; text-align: left; } .swl span:first-child { display: inline !important; } }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { #s-studio .room { min-height: 104px; } #s-studio .rooms { grid-template-columns: 1fr; } }
+  @media (min-width: 601px) and (min-height: 700px) { .jcol { min-height: calc(100vh - 76px); align-content: center; padding-bottom: 76px; } }
+  .jcol { padding-bottom: 24px; } @media (max-height: 500px) and (orientation: landscape) { .jcol { padding-bottom: 16px; gap: 10px; } .jcol .faces.big3 .avatar { width: 52px; height: 52px; } }
+  @media (orientation: portrait) and (min-width: 601px) { #s-okchange .two .left { display: contents; } #s-okchange .two > * { order: 1; } #s-okchange .sheet { order: 2; } #s-okchange .okbtns { order: 3; } }
+  .was0 { color: var(--sage); font-weight: 400; }
+  .picbtn { width: min(280px, 100%); } @media (max-width: 600px) and (orientation: portrait) { .picbtn { width: 100%; } }
+  #s-okchange .ans .mini.picbtn { grid-column: 1 / -1; } #s-okchange .ans .mini .clipbox.wd { width: 100%; }
+  mark { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  body.nothing #s-r-numbers .col.wide { width: min(760px, 100% - 32px); }
+  @media (orientation: portrait) and (min-width: 601px) { body.nothing #s-r-numbers .col.wide { width: min(680px, 100% - 32px); } }
+  @media (max-width: 600px) and (orientation: portrait) { body.nothing #s-r-numbers .col.wide { width: calc(100% - 24px); } }
+/* batches 22-24 */
+.vb.vst .vfill { fill: #b984af; stroke: #b984af; }
+#idp .drop { box-shadow: none; }
+.has1v { display: grid; gap: 18px; }
+@media (max-height: 500px) and (orientation: landscape) { .has1v { gap: 12px; } }
+body.vno #s-verify .col, body.vno #s-verify .left { display: flex; flex-direction: column; }
+body.vno #s-verify .rhd { order: -2; } body.vno #s-verify .vnonote { order: -1; }
+.keynew { background: var(--felt-raised); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .22); }
+.keynew .cmd, #s-agent .cmd { font-family: var(--font-text); letter-spacing: .02em; }
+@media (max-width: 600px) and (orientation: portrait) {
+  #s-agent .mem:has(> .link) { grid-template-columns: 44px minmax(0, 1fr); }
+  #s-agent .mem > .link { grid-column: 2; justify-self: start; }
+  .hist .undpill { margin-left: 0; margin-top: 6px; }
+}
+#s-agent .quiet .link { display: inline-flex; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+#s-agent .rhd, #s-history .rhd { gap: 14px; }
+.note .link { margin-left: 0; }
+.note > .icon, .toast > .icon { aspect-ratio: 1; }
+.nowrap { white-space: nowrap; }
+.roles3 .choice { align-content: start; }
+.roles3 .choice b { line-height: 1.15; }
+/* batches 25-27 */
+body:is(.reminded, .tookback) #s-money .toast { display: flex; }
+.plain.dim { opacity: 1; background: transparent; color: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .12); }
+.bad1 { color: #ffb4ae; font: 600 1rem/1.4 var(--font-text); }
+body.over #s-shares .pct:nth-child(3) .box { box-shadow: inset 0 0 0 3px #e2625e; }
+.stat { align-content: start; } .stat small, .stat span { line-height: 1.3; }
+.steps .main.pri { width: auto; min-height: 48px; padding: 0 22px; justify-self: start; }
+@media (max-width: 600px) and (orientation: portrait) { .steps { gap: 22px; } .steps p { row-gap: 8px; } }
+@media (max-height: 500px) and (orientation: landscape) {
+  #s-shares .pct { padding: 3px 0; } #s-shares .pct .box { min-height: 44px; } #s-shares .rhd .lede, #s-sharesyes .rhd .lede { font-size: .95rem; }
+  #s-sharesyes .card .ans { padding-top: 6px; padding-bottom: 6px; }
+  #s-sharesyes .col > .main, #s-sharesyes .col > .plain { margin-top: 0; }
+}
+body.asked #s-shares .col { display: flex; flex-direction: column; }
+body.asked #s-shares .rhd { order: -2; } body.asked #s-shares .s1 { order: -1; }
+body.asked #s-shares .pct { padding: 8px 0; } body.asked #s-shares .pct + .pct { border-top: 1px solid rgb(255 255 255 / .1); } body.asked #s-shares .pct .box { min-height: 0; padding: 0; }
+/* the button sits right under what is being typed, never floating over the page */
+body.typing:not(.keys) .sendbar, body.keys .sendbar, body:is(.typing, .keys) .sendbar.sticky { position: static !important; left: auto; right: auto; bottom: auto; box-shadow: none; }
+.main span:has(> .icon), .plain span:has(> .icon) { display: inline-flex; align-items: center; gap: 10px; }
+.plat { background: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .2); font-weight: 600; color: var(--sage); }
+@media (max-width: 600px) and (orientation: portrait) { .steps .main.pri { grid-column: 2; white-space: nowrap; } }
+/* batches 28-30 */
+.onairbar .plain { background: var(--felt); }
+.onairbar small { text-wrap: pretty; } .onairbar .livedot { flex: none; }
+@media (max-width: 600px) and (orientation: portrait) { .onairbar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; } body.onair .onairbar { display: grid; } .onairbar .livedot { margin-top: 6px; } .onairbar .plain { grid-column: 2; justify-self: start; margin-left: 0; } }
+body.offair .onairbar { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18); } body.offair .onairbar .livedot { animation: none; background: var(--sage); box-shadow: none; }
+.plat { width: 76px; min-width: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.note.bad { font-weight: 600; } .note.bad .icon { color: #ffb4ae; }
+.lkcancel { justify-self: start; }
+.plat2.pdone { background: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .14); } .plat2 .pok { width: 24px; height: 24px; color: #a8eab3; }
+@media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) { #s-c-link .col { gap: 16px; } .plat2 { min-height: 110px; } .plat2 b { font-size: 1.4rem; } }
+@media (max-width: 600px) and (orientation: portrait) { body:is(.keys, .typing) #s-c-pick h1 { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) { body:is(.keys, .typing) #s-c-pick .gp { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; } }
+@media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) { body:is(.typing, .keys) .qbtns { padding-left: max(16px, calc((100vw - 680px) / 2)); padding-right: max(16px, calc((100vw - 680px) / 2)); } }
+.q .count { text-shadow: none; }
+.qbtns { box-shadow: 0 -1px 0 rgb(255 255 255 / .08) !important; }
+.gp.on { box-shadow: inset 0 0 0 2px var(--pay-light); }
+.gp.offg { opacity: 1; } .gp.offg > :not(.offtag) { opacity: .62; }
+.alt2.retry { color: var(--chalk) !important; } .alt2 span:has(> .icon) { display: inline-flex; align-items: center; gap: 10px; }
+@media (min-width: 601px) { body.cfail #s-c-up .upl { grid-template-columns: 96px minmax(0, 1fr) auto auto; } #s-c-up .upl > :is(.plain, .main) { white-space: nowrap; } }
+#s-c-up .drop { align-content: center; }
+@media (max-width: 400px) { .pk-hints { flex-wrap: nowrap; gap: 10px; font-size: .85rem; } }
+/* batches 31-32 */
+body:is(.cshort, .cnovid, .cbig) #s-c-up .ub b { color: #ffb4ae; }
+body:is(.cfail, .clong, .cshort, .cnovid, .cbig) #s-c-up .upl { box-shadow: inset 0 0 0 2px rgb(226 98 94 / .5); }
+@media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) { #s-c-up .upl { grid-template-columns: 160px minmax(0, 1fr) auto; padding: 16px; } body.cfail #s-c-up .upl { grid-template-columns: 160px minmax(0, 1fr) auto auto; } }
+body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up .upl .clipbox { background: var(--felt); }
+.pvtxt { gap: 8px; } .pvwho { gap: 12px; }
+@media (max-height: 500px) and (orientation: landscape) {
+  #s-c-say .col { grid-template-columns: minmax(0, 1fr) 170px; } #s-c-say .fcprev { width: 170px; }
+  #s-c-say .pvg { font-size: 1rem; } #s-c-say .pvtxt small { font-size: .72rem; } #s-c-say .pvtxt { padding: 24px 10px 10px; gap: 6px; } #s-c-say .pvwho b { font-size: .8rem; } #s-c-say .pvwho .avatar { width: 22px; height: 22px; }
+  body:is(.typing, .keys) #s-c-say .tbox { margin-bottom: 12px; }
+  #s-c-clip .bigclip { height: calc(100vh - 100px); width: auto; max-height: none; aspect-ratio: 9 / 16; }
+}
+@media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) {
+  #s-c-say .col { grid-template-columns: minmax(0, 1fr) 260px; column-gap: 28px; } #s-c-say .col > :not(.fcprev) { grid-column: 1; } #s-c-say .fcprev { grid-column: 2; grid-row: 1 / span 6; width: 260px; }
+  .sentcol { min-height: calc(100vh - 120px); align-content: center; padding-top: 0; }
+}
+@media (max-width: 1099px) { body:is(.typing, .keys) #s-c-say h1 { visibility: hidden; } body:is(.typing, .keys) #s-c-say .fcprev { display: none; } }
+@media (max-width: 600px) and (orientation: portrait) {
+  #s-c-clip .bplay { width: 52px; height: 52px; } #s-c-clip .bplay .icon { width: 24px; height: 24px; }
+  #s-c-clip .bsnd { width: 36px; height: 36px; border-radius: 12px; right: 8px; bottom: 8px; } #s-c-clip .bsnd .icon { width: 18px; height: 18px; }
+  .cbtns { display: grid; grid-template-columns: minmax(0, 1fr); } .cbtns > * { width: 100%; }
+}
+/* batch 33 */
+#s-c-clip .bplay, #s-c-clip .bsnd { background: var(--glass-bg); box-shadow: var(--glass-edge); backdrop-filter: var(--glass-filter); }
+.ctxt .state.hidn { background: rgb(255 255 255 / .08); color: var(--sage); }
+@media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) { .cclip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.qbtns .plain { align-self: stretch; }
+
+  /*VFX-END*/
 </style>
 </head>
 <body class="games">
@@ -945,7 +1278,7 @@
       <a class="htile tcr" href="#c-home" onclick="if (document.body.classList.contains('nocreator')) { event.preventDefault(); location.hash = 'c-home.cnone.nolink'; }">
         <span class="hart cr" aria-hidden="true"><span class="clip" data-scene="moss"></span><span class="hcam"><i data-icon="camera"></i></span></span>
         <span class="htxt"><b>Creator studio</b><small class="h0">4 fan clips · Twitch linked</small><small class="h1">Post clips of games you love, and show your Twitch or Kick streams.</small></span>
-        <span class="hmeta h0"><span class="state wait">1 waiting for a check</span></span>
+        <span class="hmeta h0"><span class="hdot">1</span>waiting for a check</span>
         <span class="hgos h1"><span class="hgo main solid" onclick="event.preventDefault(); event.stopPropagation(); location.hash = 'c-pick'"><i data-icon="camera"></i>Post a fan clip</span><span class="hgo plain" onclick="event.preventDefault(); event.stopPropagation(); location.hash = 'c-link'"><i data-icon="live"></i>Link your stream</span></span>
         <i data-icon="next" class="harr"></i>
       </a>
@@ -971,7 +1304,7 @@
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home'"><i data-icon="back"></i></button><span class="where">Studio</span></header>
   <div class="col">
     <div class="head"><h1>Creator studio</h1><a class="main solid pf" href="#c-pick" data-cl="pad:ring"><i data-icon="camera"></i>Post a fan clip</a></div>
-    <div class="onairbar"><span class="livedot"></span><span data-off="offair"><b>You're live on Twitch</b><small>Playing Moss Runner. Members see your stream in the feed and on the game's page.</small></span><span data-on="offair"><b>You're live on Twitch</b><small>You're not playing a Ruken game that allows streams, so it doesn't show on Ruken.</small></span><a class="plain" data-off="offair" href="feed-a-reels.html#live">See it</a></div>
+    <div class="onairbar"><span class="livedot"></span><span data-off="offair"><b>You're live on Twitch</b><small>Playing Moss Runner. Members see your stream in the feed and on the game's page.</small></span><span data-on="offair"><b>Live on Twitch, but not on Ruken</b><small>You're not playing a Ruken game that allows streams, so it doesn't show on Ruken.</small></span><a class="plain" data-off="offair" href="feed-a-reels.html#live">See it</a></div>
     <div class="cempty"><span class="big"><i data-icon="camera"></i></span><h2>No fan clips yet</h2><p class="lede">Post a clip of a game you love. It shows in the feed with your name on it.</p></div>
     <div class="clist">
       <h2>Your fan clips</h2>
@@ -984,7 +1317,7 @@
     <div class="card strm" data-scrollto="clinked cunl klinked">
       <div class="ctop"><h2>Your streams</h2></div>
       <p class="quiet">Go live on Twitch or Kick playing a Ruken game, and members see your stream in the feed.</p>
-      <div class="srow"><span class="plat">Twitch</span><span class="sw2"><b class="ln1">rosaplays</b><small class="ln1"><span data-off="onair">Linked</span><span data-on="onair" class="livem">Live now</span></small><b class="ln0">Not linked</b></span><button class="plain ln0" onclick="location.hash='c-link'">Link</button><button class="plain ln1" onclick="location.hash='c-home.unlinkq'">Unlink</button></div>
+      <div class="srow"><span class="plat">Twitch</span><span class="sw2"><b class="ln1">rosaplays</b><small class="ln1"><span data-off="onair">Linked</span><span data-on="onair.!offair" class="livem">Live now</span><span data-on="offair">Live, not on Ruken</span></small><b class="ln0">Not linked</b></span><button class="plain ln0" onclick="location.hash='c-link'">Link</button><button class="plain ln1" onclick="location.hash='c-home.unlinkq'">Unlink</button></div>
       <div class="srow"><span class="plat">Kick</span><span class="sw2"><b data-off="klinked">Not linked</b><b data-on="klinked">rosaplays</b><small data-on="klinked">Linked</small></span><button class="plain" data-off="klinked" onclick="location.hash='c-link.tlinked'">Link</button><button class="plain" data-on="klinked" onclick="location.hash='c-home'">Unlink</button></div>
     </div>
   </div>
@@ -1026,7 +1359,7 @@
         <small class="ug">We make it small so it starts fast.</small><small class="uf">Check your Wi-Fi or data, then try again.</small><small class="ul"><span data-on="clong">Fan clips are 15 to 60 seconds. Cut it shorter, then pick it again.</span><span data-on="cshort">Fan clips are 15 to 60 seconds. Pick a longer one.</span><span data-on="cnovid">Save it again as a video from your phone or editor, then pick it.</span><span data-on="cbig">Fan clips can be up to 1 GB. Save it smaller, then pick it again.</span></small><small class="uo">Upright · 0:42</small>
         <span class="bar ug"><i style="width:64%"></i></span></span>
       <button class="plain ug" onclick="location.hash='c-up'">Stop</button><a class="main solid uf pf" href="#c-up.cgoing"><i data-icon="restart"></i>Try again</a><button class="plain uf" onclick="location.hash='c-up'">Pick another</button><button class="plain ul" onclick="location.hash='c-up'">Pick another</button><button class="plain uo" onclick="location.hash='c-up'">Change</button></div>
-    <div class="qbtns"><button class="plain" onclick="if (document.body.classList.contains('fromgame')) location.href='game.html#ruken.fans'; else location.hash='c-pick'">Back</button><button class="main solid nx" data-cl="pad.cdone:ring" onclick="if (document.body.classList.contains('cdone')) location.hash='c-say'">Next</button></div>
+    <div class="qbtns"><button class="plain" onclick="if (document.body.classList.contains('fromgame')) location.href='game.html#ruken.fans'; else location.hash='c-pick'">Back</button><button class="main solid nx" data-cl="pad.cdone:ring; !cdone:dim" onclick="if (document.body.classList.contains('cdone')) location.hash='c-say'">Next</button></div>
   </div>
 </section>
 <section class="scr q" id="s-c-say">
@@ -1069,7 +1402,7 @@
       <p class="lede k3">Marsh Co. turned fan clips off for Bog Bash, so nobody sees it now. If they turn them on again, it's back in the feed.</p>
       <div class="cnums k0"><span><b>2,310</b><small>watched it</small></span><span><b>184</b><small>tapped Play</small></span><span><b>1.2k</b><small>likes</small></span></div>
       <p class="bad1" data-on="delfail">It didn't delete. Check your Wi-Fi or data, then try again.</p>
-      <div class="cbtns"><a class="main solid k2 pf" data-cl="pad:ring" href="#c-up.nlap"><i data-icon="film"></i>Pick a new video</a><a class="plain k0 pf" data-cl="pad:ring" href="feed-a-reels.html#fresh.fanclip"><i data-icon="play"></i>See it in the feed</a><a class="plain k0" href="feed-a-reels.html#fresh.fanclip.share"><i data-icon="share"></i>Share</a><button class="plain del" onclick="location.hash='c-home.cdel'"><i data-icon="bin"></i><span data-off="delfail">Delete clip</span><span data-on="delfail">Try again</span></button></div>
+      <div class="cbtns"><a class="main solid k2 pf" data-cl="pad:ring" href="#c-up.nlap"><i data-icon="film"></i>Pick a new video</a><a class="plain k0 pf" data-cl="pad:ring" href="feed-a-reels.html#fresh.fanclip"><i data-icon="play"></i>See it in the feed</a><a class="plain k0" href="feed-a-reels.html#fresh.fanclip.share"><i data-icon="share"></i>Share</a><button class="plain del" onclick="location.hash='c-home.cdel'"><i data-icon="bin"></i><span data-off="delfail">Delete clip</span><span data-on="delfail">Delete clip</span></button></div>
       <button class="link cappl" data-on="cback" data-off="cappealed" onclick="location.hash='c-clip.cback.cappealp'">Don't agree? Ask us to look again</button>
     </div>
   </div>
@@ -1083,9 +1416,10 @@
     <p class="lede">When you go live playing a Ruken game, members see your stream in the feed and on the game's page. We only see that you're live and what you're playing.</p>
     <div class="lfail note bad"><i data-icon="info"></i><span>Twitch didn't link. Try again, and say yes on Twitch.</span></div>
     <div class="note bad" data-on="lktaken"><i data-icon="info"></i><span>That Twitch is linked to another member. Sign in to Twitch as you, then try again.</span></div>
-    <div class="note" data-on="lkwait"><span class="spin"></span><span>Say yes on Twitch. We're waiting for you here. <button class="link" onclick="location.hash='c-link'">Cancel</button></span></div>
+    <div class="note" data-on="lkwait"><span class="spin"></span><span>Say yes on Twitch. We're waiting for you here.</span></div>
+    <button class="plain lkcancel" data-on="lkwait" onclick="location.hash='c-link'">Cancel</button>
     <button class="plat2 pf" data-off="tlinked lkwait" data-cl="pad:ring" onclick="location.hash='c-link.lkwait'"><span class="plat">Twitch</span><span><b>Link Twitch</b><small>Opens Twitch to say yes</small></span><i data-icon="next"></i></button>
-    <div class="plat2" data-on="tlinked"><span class="plat">Twitch</span><span><b>Twitch · rosaplays</b><small>Linked</small></span></div>
+    <div class="plat2 pdone" data-on="tlinked"><span class="plat">Twitch</span><span><b>rosaplays</b><small>Linked</small></span><i data-icon="check" class="pok"></i></div>
     <button class="plat2" data-off="lkwait" data-cl="pad.tlinked:ring" onclick="location.hash='c-home.klinked'"><span class="plat">Kick</span><span><b>Link Kick</b><small>Opens Kick to say yes</small></span><i data-icon="next"></i></button>
   </div>
 </section>
@@ -1093,17 +1427,17 @@
 <section class="scr" id="s-games">
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home'"><i data-icon="back"></i></button><button class="switcher" onclick="location.hash='games.switchp'"><span data-off="editor viewer solo"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span></span><span data-on="editor viewer"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span></span><span data-on="solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span class="sn"><span data-off="editor viewer solo">Pixel Fern</span><span data-on="editor viewer">Frog Friends</span><span data-on="solo">Mia</span></span><i data-icon="down"></i></button><button class="round padq" aria-label="Gamepad help" onclick="location.hash=location.hash.slice(1)+'.padhelp'"><i data-icon="pad"></i><b>?</b></button><button class="round inboxbtn" aria-label="Studio inbox, 3 new" onclick="location.hash='inbox'"><i data-icon="bell"></i><span class="dot">3</span></button></header>
   <div class="col">
-    <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid pf" data-off="editor viewer" onclick="location.hash='q-name'"><i data-icon="plus"></i>Add a game</button></div>
-    <p class="quiet" data-on="editor">You're <b>Can edit</b> here: you change game pages, clips, updates, achievements and talks, and an Owner OKs each change. Only an Owner adds a game.</p>
+    <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid pf" data-off="editor viewer joined" onclick="location.hash='q-name'"><i data-icon="plus"></i>Add a game</button></div>
+    <p class="quiet" data-on="editor joined">You're <b>Can edit</b> here: you change game pages, clips, updates, achievements and talks, and an Owner OKs each change. Only an Owner adds a game.</p>
     <p class="quiet" data-on="viewer">You're <b>Can see numbers</b> here: tap a game to see its numbers and reviews. You can't change anything.</p>
-    <button class="studio" onclick="location.hash='studiohome'" data-cl="pad.viewer:ring; pad.editor:ring"><span class="faces" data-off="editor viewer solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span class="faces" data-on="editor viewer"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span class="faces" data-on="solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span><b><span data-off="editor viewer solo">Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></span><span data-on="editor viewer">Frog Friends</span><span data-on="solo">Mia</span></b><small data-off="editor viewer solo">Your studio · 3 people</small><small data-on="editor">Can edit · 4 people</small><small data-on="viewer">Can see numbers · 4 people</small><small data-on="solo">Just you</small></span><span class="plain">Team and settings</span></button>
+    <button class="studio" onclick="location.hash='studiohome'" data-cl="pad.viewer:ring; pad.editor:ring"><span class="faces" data-off="editor viewer solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span class="faces" data-on="editor viewer"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span class="faces" data-on="solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span><b><span data-off="editor viewer solo">Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></span><span data-on="editor viewer">Frog Friends</span><span data-on="solo">Mia</span></b><small data-off="editor viewer solo joined">Your studio · 3 people</small><small data-on="editor joined">Can edit · 4 people</small><small data-on="viewer">Can see numbers · 4 people</small><small data-on="solo">Just you</small></span><span class="plain">Team and settings</span></button>
     <button class="askrow" onclick="location.hash='okchange'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's page</b><small>It needs your OK before we check it.</small></span><span class="plain">Look at it</span></button>
     <div class="glist2" data-off="editor viewer solo">
     <button class="game" onclick="location.hash='live'" data-on="!allrows"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
     <button class="game" onclick="location.hash='live.prelaunch'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state wait">Comes out 30 January</span><small>312 people wishlisted it</small></span><i data-icon="next"></i></button>
     <button class="game" onclick="location.hash='waiting'" data-on="!allrows"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you in your studio inbox.</small></span><i data-icon="next"></i></button>
     <button class="game" onclick="location.hash='sentback'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state back">Sent back</span><small>2 small fixes</small></span><i data-icon="next"></i></button>
-    <div class="gwrap" data-on="!thrown"><button class="game" onclick="location.hash='q-about'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button><button class="throw tdraft" onclick="location.hash='throwq'"><i data-icon="bin"></i>Throw Night Lap away</button></div>
+    <div class="gwrap" data-on="!thrown"><button class="game" onclick="location.hash='q-about'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button><button class="throw tdraft" data-off="joined" onclick="location.hash='throwq'"><i data-icon="bin"></i>Throw Night Lap away</button></div>
     <button class="game" onclick="location.hash='offhome'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Bog Run</b><span class="state back">Off Ruken</span><small>You took it off on 2 December. Players' saves are kept.</small></span><i data-icon="next"></i></button>
     </div>
     <div class="glist2" data-on="editor viewer">
@@ -1148,9 +1482,9 @@
     <p class="lede">These play in the feed. Show the game being played, 15 to 60 seconds each. Add at least one.</p>
     <div class="clips card">
       <h3>Upright, for phones <small><span data-off="blank full">2 added, up to 5</span><span data-on="blank">None yet, up to 5</span><span data-on="full">5 added, that's the most</span></small></h3>
-      <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><i class="lead">First</i><b>0:32</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:45</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span data-on="full" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:21</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:38</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:50</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span class="clipbox up cgo" data-on="going"><div class="clip" data-scene="moss"></div><span class="cbar"><i></i></span></span><span class="clipbox up cbad" data-on="fail long"><div class="clip" data-scene="moss"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><button class="add up" data-off="full"><i data-icon="plus"></i>Add an upright clip</button></div>
+      <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><i class="lead">First</i><b>0:32</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:45</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span data-on="full" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:21</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:38</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:50</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span class="clipbox up cgo" data-on="going"><div class="clip" data-scene="moss"></div><span class="cbar"><i></i></span></span><span class="clipbox up cbad" data-on="fail long"><div class="clip" data-scene="moss"></div><span class="cwarn"><i data-icon="info"></i></span><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><button class="add up" data-off="full"><i data-icon="plus"></i>Add an upright clip</button></div>
       <p class="quiet" data-on="going">Sending your clip… <button class="link">Stop</button></p>
-      <p class="clipnote" data-on="fail">It didn't send. Check your Wi-Fi or data. <button class="link" onclick="location.hash='q-clips.going'">Try again</button></p>
+      <div class="clipnote" data-on="fail"><p>It didn't send. Check your Wi-Fi or data.</p><button class="plain" onclick="location.hash='q-clips.going'"><i data-icon="restart"></i>Try again</button></div>
       <p class="clipnote" data-on="long">That one is 1 minute 40 seconds. Clips are 15 to 60 seconds. Cut it shorter, then add it again.</p>
       <h3>Wide, for computers <small><span data-off="blank">1 added, up to 5</span><span data-on="blank">None yet, up to 5</span></small></h3>
       <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><i class="lead">First</i><b>0:48</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><button class="add wd"><i data-icon="plus"></i>Add a wide clip</button></div>
@@ -1188,12 +1522,12 @@
     <div class="fgroup"><h3>Scary bits</h3><div class="tags one"><button class="on">None</button><button>A little</button><button>Very scary</button></div></div>
     <div class="fgroup"><h3>Rude words</h3><div class="tags one"><button>None</button><button class="on">A few mild ones</button><button>Strong or lots</button></div></div>
     <div class="fgroup"><h3>Drinking, smoking or drugs</h3><div class="tags one"><button class="on">None</button><button>Drinking or smoking</button><button>Drugs</button></div></div>
-    <div class="fgroup"><h3>Nudity or sex</h3><div class="tags one"><button data-cl="!age18.!refused:on">None</button><button>A little nudity</button><button data-cl="age18:on">Nudity or sex scenes, nothing shown in detail</button><button data-cl="refused:on">Sex shown in detail</button></div><p class="bad1" data-on="refused">We can't take games that show sex in detail. Pick another answer to go on.</p></div>
+    <div class="fgroup"><h3>Nudity or sex</h3><div class="tags one"><button data-cl="!age18.!refused:on">None</button><button>A little nudity</button><button data-cl="age18:on">Nudity or sex scenes, nothing shown in detail</button><button class="nope" data-cl="refused:on">Sex shown in detail</button></div><p class="bad1" data-on="refused">We can't take games that show sex in detail. Pick another answer to go on.</p></div>
     <div class="fgroup"><h3>Gambling</h3><div class="tags one"><button class="on">None</button><button>With play money</button><button>With real money</button></div></div>
     <label class="field"><span>Tell players more (you don't have to)</span><div class="area one tbox">One rude word in a song on level 3.<span class="caret"></span></div></label>
     <div class="card agecard" data-off="age18 refused"><span class="agebig">12+</span><span><b>Moss Runner is for 12 and up</b><small>Players see: "12 and up · A few mild rude words · One rude word in a song on level 3."</small></span></div>
     <div class="card agecard a18" data-on="age18"><span class="agebig">18+</span><span><b>Moss Runner is for 18 and up</b><small>Only grown-ups who have shown their age can find it or buy its extras. Our team looks at 18+ games before they go live. Players see: "18 and up · Nudity or sex scenes · A few mild rude words."</small></span></div>
-    <div class="card agecard a0" data-on="refused"><span class="agebig">✕</span><span><b>We can't take Moss Runner like this</b><small>Change the red answer to go on.</small></span></div>
+    <div class="card agecard a0" data-on="refused"><span class="agebig"><i data-icon="close"></i></span><span><b>We can't take Moss Runner like this</b><small>Change the red answer to go on.</small></span></div>
     <p class="hint">Change an answer and the age changes with it. We check it too.</p>
     <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
     <div class="qbtns" data-off="fixing"><a class="plain" href="#q-facts">Back</a><a class="main solid" data-cl="refused:dim" href="#q-when">Next</a><span class="enter">or press Enter ↵</span></div>
@@ -1304,7 +1638,7 @@
       <div class="ans"><small>Name</small><b>Moss Runner</b><button class="chg" onclick="location.hash='q-name'">Change</button></div>
       <div class="ans"><small>In one line</small><b>Jump, grab the coins, don't touch the purple things.</b><button class="chg" onclick="location.hash='q-line'">Change</button></div>
       <div class="ans"><small>Game files</small><b>From GitHub: pixelfern/moss-runner</b><button class="chg" onclick="location.hash='q-files'">Change</button></div>
-      <div class="ans"><small>Clips and pictures</small><b>3 clips, 3 pictures</b><span class="mini"><span class="clipbox up" style="aspect-ratio:9/16"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></span><button class="chg" onclick="location.hash='q-clips'">Change</button></div>
+      <div class="ans"><small>Clips and pictures</small><b>3 clips, 3 pictures</b><span class="mini"><span class="clipbox up" style="aspect-ratio:9/16"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox plus4">+4</span></span><button class="chg" onclick="location.hash='q-clips'">Change</button></div>
       <div class="ans"><small>About it</small><b>Run through a mossy hill country, grab every coin…</b><button class="chg" onclick="location.hash='q-about'">Change</button></div>
       <div class="ans"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><button class="chg" onclick="location.hash='q-kind'">Change</button></div>
       <div class="ans"><small>Good to know</small><b>Touch, keyboard, controller · Just you · English, Spanish</b><button class="chg" onclick="location.hash='q-facts'">Change</button></div>
@@ -1320,9 +1654,9 @@
   <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Frog Inn</span></header>
   <div class="two">
     <div class="left">
-      <h1><span data-off="onefix fixed">Frog Inn needs 2 small fixes</span><span data-on="onefix">1 fix left</span><span data-on="fixed">All fixed</span></h1>
+      <h1><span data-off="onefix fixed apyes">Frog Inn needs 2 small fixes</span><span data-on="onefix apyes">1 fix left</span><span data-on="fixed">All fixed</span></h1>
       <p class="lede"><span data-off="fixed">Fix what's marked in red, then send it again. Everything else is fine.</span><span data-on="fixed">Send Frog Inn again. A person looks at the fixes.</span></p>
-      <p class="quiet" data-off="fixed"><span data-off="onefix">Fix 2 things, then send it again.</span><span data-on="onefix">Fix 1 more thing, then send it again.</span></p>
+      <p class="quiet" data-off="fixed"><span data-off="onefix apyes">Fix 2 things, then send it again.</span><span data-on="onefix apyes">Fix 1 more thing, then send it again.</span></p>
       <button class="main solid" data-cl="!fixed:dim; pad.fixed:ring" onclick="location.hash='games.oksent'">Send it again</button>
       <a class="link"><i data-icon="info"></i>Why we check games</a>
       <button class="link" data-off="appealed apyes apno" onclick="location.hash='sentback.appealp'">Don't agree? Ask us to look again</button>
@@ -1344,14 +1678,14 @@
 
 <!-- A live game's home: the list of rooms -->
 <section class="scr" id="s-a-one">
-  <header class="top"><button class="round" aria-label="Back to Achievements" onclick="location.hash='r-ach'"><i data-icon="back"></i></button><span class="where">Moss Runner · Achievements</span></header>
+  <header class="top"><button class="round" aria-label="Back to Achievements" onclick="location.hash='r-ach'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>Achievements</span></header>
   <div class="col">
     <div class="rhd"><h1>Coin Keeper</h1><p class="lede">64% of players have it.</p></div>
-    <div class="sheet">
+    <div class="sheet card">
       <div class="ans"><small>Name</small><b>Coin Keeper</b><button class="chg" onclick="location.hash='a-new.aname'">Change</button></div>
       <div class="ans"><small>How to earn it</small><b>Grab 100 coins</b><button class="chg" onclick="location.hash='a-new.ahow'">Change</button></div>
       <div class="ans"><small>Secret</small><b>No, players see it</b><button class="chg" onclick="location.hash='a-new'">Change</button></div>
-      <div class="ans"><small>Code</small><b><code>coin-keeper</code></b><button class="cp cpx">Copy</button></div>
+      <div class="ans"><small>Code</small><b><code>coin-keeper</code></b><button class="chg cp cpx">Copy</button></div>
     </div>
     <p class="quiet">Changes are checked before players see them.</p>
     <button class="link rmlink" onclick="location.hash='a-one.retireq'">Retire this achievement</button>
@@ -1376,7 +1710,7 @@
       <span class="clipbox"><div class="clip" data-scene="mossWide"></div></span>
       <div class="txt"><span class="state live on1 pl0">Live</span><span class="state wait pl1"><span data-off="held">Coming soon · out 30 January</span><span data-on="held">Waiting for a check</span></span><span class="state back off1">Off Ruken</span><h1>Moss Runner</h1><p class="lede"><span class="on1 pl0">Players can find it on Ruken.</span><span class="pl1"><span data-off="held">Players can find it and wishlist it.</span><span data-on="held">Players see "Coming soon" and can still wishlist it.</span></span><span class="off1">Players can't find it. Their saves and what they bought are kept.</span></p>
       <div class="eds" data-on="editions"><span><b>For everyone</b><span class="state live">Live</span></span><span><b>For grown-ups (18+)</b><span class="state wait">Our team is looking</span></span></div>
-      <button class="main solid on1"><span class="pl0"><i data-icon="play"></i>See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1" onclick="location.hash='live.backon'">Put it back on Ruken</button></div>
+      <button class="main solid on1 seeit"><span class="pl0"><i data-icon="play"></i>See it on Ruken</span><span class="pl1">See its page</span></button><button class="main solid off1" onclick="location.hash='live.backon'">Put it back on Ruken</button></div>
     </div>
     <div class="note" data-on="passlater"><i data-icon="check"></i><span>Moss Runner is out. Moss Pass joins the store once we've checked it.</span></div>
     <div class="card launch"><div class="ctop"><h2 class="lh1"><span data-off="held">Needed before 30 January</span><span data-on="held">Still needed</span></h2></div>
@@ -1421,18 +1755,18 @@
       <div class="post has1"><b>Level 6: the frog pond</b><small>3 days ago · on the page</small><button class="chg" onclick="location.hash='r-post.edit'">Change</button></div>
       <div class="post has1" data-off="postdel"><b>Saves your spot now</b><small>2 weeks ago · on the page</small><button class="chg" onclick="location.hash='r-post.edit'">Change</button></div>
       <div class="cbot"><button class="plain" onclick="location.hash='r-post'"><i data-icon="plus"></i>Post an update</button></div></div>
-    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area tbox" data-cl="!typing.!keys.!changed:rest">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span data-on="typing keys changed"> New: a secret level!</span><span class="caret"></span></div><span class="quiet"><span data-off="typing keys changed">212 of 1,000 letters</span><span data-on="typing keys changed">233 of 1,000 letters</span></span></div>
+    <div class="card"><div class="ctop"><h2>About this game</h2></div><div class="area tbox" data-cl="!typing.!keys:rest; changed:rest" data-scrollto="typing keys">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span data-on="typing keys changed"> New: a secret level!</span><span class="caret"></span></div><span class="quiet"><span data-off="typing keys changed">212 of 1,000 letters</span><span data-on="typing keys changed">233 of 1,000 letters</span></span></div>
     <div class="card"><div class="ctop"><h2>Clips and pictures</h2></div>
       <div class="strip"><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox up" style="width:72px"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span><span class="clipbox wd" style="width:150px"><div class="clip" data-scene="mossWide"></div></span></div>
       <div class="cbot"><button class="plain" onclick="location.hash='clips'">Change</button></div></div>
-    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Plays with</small><b>Touch, keyboard, controller</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Players</small><b>Just you</b></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Languages in the game</small><b>English, Spanish</b></button><button class="fact" onclick="location.hash='q-age'"><small>Who it's for</small><b>12 and up · A few mild rude words</b></button><button class="fact" onclick="location.hash='q-kind'"><small>Kind of game</small><b>Jumping, Cute, Short levels</b></button><div class="fact plainf"><small>Out since</small><b><span data-off="nothing">November 2026</span><span data-on="nothing">Today</span></b></div></div></div>
+    <div class="card"><div class="ctop"><h2>Good to know</h2></div><div class="facts"><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Plays with</small><b>Touch, keyboard, controller</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Players</small><b>Just you</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-facts.onechange'"><small>Languages in the game</small><b>English, Spanish</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-age'"><small>Who it's for</small><b>12 and up · A few mild rude words</b><i data-icon="next" class="farr"></i></button><button class="fact" onclick="location.hash='q-kind'"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><i data-icon="next" class="farr"></i></button><div class="fact plainf"><small>Out since</small><b><span data-off="nothing">November 2026</span><span data-on="nothing">Today</span></b></div></div></div>
     <p class="quiet" data-off="typing keys changed">Change something to send it for a check.</p>
     <button class="main solid sticky" data-cl="!typing.!keys:dim" onclick="location.hash='r-page.changed'"><span data-off="changed">Send changes for a check</span><span data-on="changed">Sent for a check</span></button>
   </div>
 </section>
 <!-- Post an update -->
 <section class="scr" id="s-r-post">
-  <header class="top"><button class="round" aria-label="Back to Game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where">Moss Runner · What's new</span></header>
+  <header class="top"><button class="round" aria-label="Back to Game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>What's new</span></header>
   <div class="col">
     <h1><span data-off="edit">Post an update</span><span data-on="edit">Change this update</span></h1>
     <label class="field"><span>Title</span><div class="area one tbox" data-cl="!typing.!keys:rest"><span data-off="edit">Level 7: the windy cliffs</span><span data-on="edit">Level 6: the frog pond</span><span class="caret"></span></div></label><small class="quiet cnt"><span data-off="edit">25 of 60 letters</span><span data-on="edit">22 of 60 letters</span></small>
@@ -1457,11 +1791,11 @@
     <div class="note" data-on="onsale"><i data-icon="clock"></i><span>Sale: 40% off Frog Island and Night Mode until Mon 15 December, noon Central Time. <button class="link" onclick="location.hash='r-store.ended'">End the sale</button></span></div>
     <div class="card has1">
       <button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Moss Pass</b><small>Season pass · until 31 March · 31 sold</small></span><span class="side"><span class="price">$4.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button>
-      <span data-off="onsale" style="display:contents"><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price">$2.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price">$1.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button></span>
-      <span data-on="onsale" style="display:contents"><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price"><s>$2.99</s> $1.79</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price"><s>$1.99</s> $1.19</span><span class="state live">In the store</span></span><i data-icon="next"></i></button></span>
+      <button class="xtra" data-off="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price">$2.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" data-off="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price">$1.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button>
+      <button class="xtra" data-on="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price"><s>$2.99</s> $1.79</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" data-on="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price"><s>$1.99</s> $1.19</span><span class="state live">In the store</span></span><i data-icon="next"></i></button>
       <button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Hat Pack</b><small>Something to keep · new</small></span><span class="side"><span class="price">$0.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
-      <span data-on="bundled" style="display:contents"><button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner Extras</b><small>Bundle of 3</small></span><span class="side"><span class="price">$3.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button></span>
-      <span data-on="draft" style="display:contents"><button class="xtra" onclick="location.hash='x-more.xwhat'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cave Levels</b><small>Not finished · go on from question 3</small></span><span class="side"><span class="price"></span><span class="state">Not finished</span></span><i data-icon="next"></i></button></span>
+      <button class="xtra" data-on="bundled" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner Extras</b><small>Bundle of 3</small></span><span class="side"><span class="price">$3.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
+      <button class="xtra" data-on="draft" onclick="location.hash='x-more.xwhat'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cave Levels</b><small>Not finished · go on from question 3</small></span><span class="side"><span class="price"></span><span class="state">Not finished</span></span><i data-icon="next"></i></button>
     </div>
     <div class="row2b has1"><button class="plain" onclick="location.hash='sale'"><i data-icon="coin"></i>Put things on sale</button><button class="plain" onclick="location.hash='bundle'"><i data-icon="bag"></i>Make a bundle</button></div>
     <div class="card sw has1"><b>Fair prices in other countries</b><small>We set each country's price from yours, so players in Mexico or Brazil pay what feels fair there. <button class="link" onclick="location.hash='r-store.ctryp'">See each country's price</button></small><i></i></div>
@@ -1497,21 +1831,21 @@
 <!-- Room: Achievements -->
 <section class="scr" id="s-clips">
   <div class="toast" role="status" data-on="removed"><i data-icon="check"></i><span>Clip removed. <button class="link" onclick="location.hash='clips'">Undo</button></span></div>
-  <header class="top"><button class="round" aria-label="Back to the game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where">Moss Runner · Game page</span></header>
+  <header class="top"><button class="round" aria-label="Back to the game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>Game page</span></header>
   <div class="col">
     <div class="head"><h1>Clips and pictures</h1><button class="main solid" data-cl="full:dim; pad:ring" onclick="location.hash='clips.addp'"><i data-icon="plus"></i>Add a clip</button></div>
     <p class="lede">The feed takes turns with your clips and shows each one to new players. Each clip comes in two shapes: upright for phones, wide for computers. You can have up to 5.</p>
     <p class="hint" data-on="full">You have 5. Remove one to add another.</p>
-    <div class="card addcard" data-on="addp"><div class="ctop"><h3>Add a clip</h3><button class="round" aria-label="Close" onclick="location.hash='clips'"><i data-icon="close"></i></button></div>
+    <div class="card addcard" data-on="addp"><div class="ctop"><h2>Add a clip</h2><button class="x round" aria-label="Close" onclick="location.hash='clips'"><i data-icon="close"></i></button></div>
       <div class="drops"><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Upright video</b><small class="quiet">For phones</small></button><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Wide video</b><small class="quiet">For computers</small></button></div>
       <p class="quiet">15 to 60 seconds. Only have one shape? We make the other for you. No nudity, sex or gore. Blood is fine.</p></div>
     <div class="card">
       <div data-off="onecl" style="display:contents">
       <div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="moss"></span></span><span><b>Clip 1: Coin jumps</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
       <div class="cp2"><span class="t9"><span class="clip" data-scene="tavern"></span></span><span class="t16"><span class="clip" data-scene="tavern"></span></span><span><b>Clip 2: The frog pond</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
-      <span data-off="removed" style="display:contents"><div class="cp2"><span class="t9"><span class="clip" data-scene="neon"></span></span><span class="t16"><span class="clip" data-scene="neon"></span></span><span><b>Clip 3: Level 1 run</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span><p class="tip"><i data-icon="info"></i>Lots of people watch this clip but few tap Play. Try another one.</p></div></span>
+      <div class="cp2" data-off="removed"><span class="t9"><span class="clip" data-scene="neon"></span></span><span class="t16"><span class="clip" data-scene="neon"></span></span><span><b>Clip 3: Level 1 run</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span><p class="tip"><i data-icon="info"></i>Lots of people watch this clip but few tap Play. Try another one.</p></div>
       <div class="cp2"><span class="t9"><span class="clip" data-scene="mossWide"></span></span><span class="t16"><span class="clip" data-scene="mossWide"></span></span><span><b>Clip 4: Night level</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
-      <span data-on="full" style="display:contents"><div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="moss"></span></span><span><b>Clip 5: Windy cliffs</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div></span>
+      <div class="cp2" data-on="full"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="moss"></span></span><span><b>Clip 5: Windy cliffs</b><span class="state wait">Waiting for a check</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
       </div>
       <div data-on="onecl" class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="mossWide"></span></span><span><b>Clip 1: Coin jumps</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button class="off" aria-disabled="true">Remove</button></span><p class="tip">Your game always keeps at least one clip.</p></div>
     </div>
@@ -1532,9 +1866,9 @@
       <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>2%</b><small>have it</small></span><span class="nm"><b>Secret: Moon Jump</b><small>Hidden until a player earns it · <code>moon-jump</code></small></span><span class="state live">Live</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
       <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>New</b></span><span class="nm"><b>Windy Cliffs</b><small>Finish level 7 · <code>windy-cliffs</code></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
       <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>New</b></span><span class="nm"><b>No Hat Run</b><small>Finish any level with no hat · <code>no-hat-run</code></small></span><span class="state wait">Waiting for a check</span><i data-icon="next"></i></button><button class="cp cpx">Copy</button></div>
-      <div class="achw"><button class="ach" onclick="location.hash='a-new.aname'"><span class="rare"><b>…</b></span><span class="nm"><b>Golden Leaf</b><small>Not finished · go on from question 2</small></span><span class="state">Not finished</span><i data-icon="next"></i></button></div>
-      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>9%</b><small>have it</small></span><span class="nm"><b>Old Bridge</b><small>Players who have it keep it</small></span><span class="state">Retired</span><i data-icon="next"></i></button></div>
-      <p class="quiet">6 more below. Scroll to see all 12.</p>
+      <div class="achw"><button class="ach" onclick="location.hash='a-new.aname'"><span class="rare"><b>…</b></span><span class="nm"><b>Golden Leaf</b><small>Not finished · go on from question 2</small></span><span class="state">Not finished</span><i data-icon="next"></i></button><span class="cpgap"></span></div>
+      <div class="achw"><button class="ach" onclick="location.hash='a-one'"><span class="rare"><b>9%</b><small>have it</small></span><span class="nm"><b>Old Bridge</b><small>Players who have it keep it</small></span><span class="state">Retired</span><i data-icon="next"></i></button><span class="cpgap"></span></div>
+      <p class="quiet">7 of 12</p>
     </div>
     <a class="link"><i data-icon="info"></i>How your game tells Ruken</a>
   </div>
@@ -1589,7 +1923,7 @@
       <div class="bars7"><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:84%"></i></div>
       <div class="bars7lab"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <p class="quiet">Saturday was your best day: 251 people.</p></div>
-    <div class="ncards has1">
+    <div class="ncards has1" data-scrollto="ncards">
     <div class="card"><div class="ctop"><h2>From the feed to playing</h2><p class="quiet">How many people got to each step.</p></div>
       <div class="hbars"><div class="hb"><span>Saw a clip</span><i style="--w:100%"></i><b>18,400</b></div><div class="hb"><span>Watched 3 seconds</span><i style="--w:54%"></i><b>9,900</b></div><div class="hb"><span>Tapped Play</span><i style="--w:9%"></i><b>1,610</b><small>16% of watchers</small></div><div class="hb"><span>Played 5 minutes</span><i style="--w:6%"></i><b>1,050</b><small>65% of those who tapped</small></div></div></div>
     <div class="card"><div class="ctop"><h2>Your clips</h2><p class="quiet">Which clip gets people to tap Play.</p></div>
@@ -1601,7 +1935,7 @@
       <p class="quiet">Games like Moss Runner: about 30% come back the next day.</p></div>
     <div class="card"><div class="ctop"><h2>Where they came from</h2></div>
       <div class="hbars"><div class="hb"><span>The feed</span><i style="--w:71%"></i><b>71%</b></div><div class="hb"><span>Your page</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>Sent by a friend</span><i style="--w:11%"></i><b>11%</b></div><div class="hb"><span>Search</span><i style="--w:4%"></i><b>4%</b></div></div></div>
-    <div class="card"><div class="ctop"><h2>What they played on</h2></div>
+    <div class="card" data-scrollto="nmore"><div class="ctop"><h2>What they played on</h2></div>
       <div class="hbars"><div class="hb"><span>Phone</span><i style="--w:64%"></i><b>64%</b></div><div class="hb"><span>Computer</span><i style="--w:27%"></i><b>27%</b></div><div class="hb"><span>Tablet</span><i style="--w:9%"></i><b>9%</b></div></div></div>
     <div class="card"><div class="ctop"><h2>Where they live</h2></div>
       <div class="hbars"><div class="hb"><span>United States</span><i style="--w:41%"></i><b>41%</b></div><div class="hb"><span>Mexico</span><i style="--w:14%"></i><b>14%</b></div><div class="hb"><span>United Kingdom</span><i style="--w:9%"></i><b>9%</b></div><div class="hb"><span>Brazil</span><i style="--w:7%"></i><b>7%</b></div><div class="hb"><span>Other places</span><i style="--w:29%"></i><b>29%</b></div></div></div>
@@ -1625,7 +1959,7 @@
     <div class="card has1">
       <div class="rev"><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span>Sam<span class="st">★★☆☆☆</span><span class="newm">New</span></div><small class="quiet">Version 1.4 · 2 hours ago</small><p>Too hard for me on level 3. Maybe an easier way?</p>
         <div class="reply" data-on="anssent"><b>You answered · just now</b>Thanks Sam! Version 1.5 adds an easy mode. It's coming soon.</div>
-        <div data-on="answering ansfail"><div class="area tbox" data-scrollto="typing keys answering">Thanks Sam! Version 1.5 adds an easy mode. It's coming soon.<span class="caret"></span></div><small class="quiet">57 of 500 letters · Sam sees it in their inbox</small><p class="bad1" data-on="ansfail">It didn't send. Check your Wi-Fi or data, then try again.</p><div class="acts"><button onclick="location.hash='r-reviews'">Cancel</button><button class="sendr" onclick="location.hash='r-reviews.anssent'"><span data-off="ansfail">Send</span><span data-on="ansfail">Try again</span></button></div></div>
+        <div class="answr" data-on="answering ansfail"><div class="area tbox" data-scrollto="typing keys answering">Thanks Sam! Version 1.5 adds an easy mode. It's coming soon.<span class="caret"></span></div><small class="quiet">57 of 500 letters · Sam sees it in their inbox</small><p class="bad1" data-on="ansfail">It didn't send. Check your Wi-Fi or data, then try again.</p><div class="acts"><button onclick="location.hash='r-reviews'">Cancel</button><button class="sendr" onclick="location.hash='r-reviews.anssent'"><span data-off="ansfail">Send</span><span data-on="ansfail">Try again</span></button></div></div>
         <div class="tag rpd" data-on="reported">You reported this · Ruken is looking</div>
         <div class="acts" data-off="answering ansfail anssent reported"><button data-cl="pad:ring" onclick="location.hash='r-reviews.answering'"><i data-icon="reply"></i>Answer</button><button onclick="location.hash='r-reviews.report'"><i data-icon="flag"></i>Report</button></div>
         <div class="acts" data-on="anssent"><button onclick="location.hash='r-reviews.answering'"><i data-icon="edit"></i>Change my answer</button></div></div>
@@ -1645,7 +1979,7 @@
     <div class="empty none1"><span class="big"><i data-icon="chat"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><a class="main solid" href="game.html#talks.newtalk"><i data-icon="plus"></i>Start a talk</a></div>
     <div class="card has1">
       <div class="rev flag"><span class="tag">Reported by 3 players · Ruken is looking</span><small class="quiet">A reply in "Is the last boss fair?"</small><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button data-off="reported" onclick="location.hash='r-talks.report'"><i data-icon="flag"></i>Report it too</button><span class="tag rpd" data-on="reported">You reported this too</span></div></div>
-      <div class="rev" data-off="pinmoved"><span class="pinned">Pinned</span><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><span class="pinned cl" data-on="closed">Closed</span><div class="acts"><button>Unpin</button><button data-off="closed" data-cl="pad:ring" onclick="location.hash='r-talks.closeq'"><i data-icon="lock"></i>Close it</button><button data-on="closed" onclick="location.hash='r-talks'">Open it again</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
+      <div class="rev" data-off="pinmoved"><span class="marks"><span class="pinned">Pinned</span><span class="pinned cl" data-on="closed">Closed</span></span><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button data-off="closed" data-cl="pad:ring" onclick="location.hash='r-talks.closeq'"><i data-icon="lock"></i>Close it</button><button data-on="closed" onclick="location.hash='r-talks'">Open it again</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
       <div class="rev" data-on="pinmoved"><span class="pinned">Pinned</span><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks'">Unpin</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
       <div class="rev" data-off="pinmoved"><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks.pinmoved'">Pin it</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
       <div class="rev" data-on="pinmoved"><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Pin it</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
@@ -1684,29 +2018,29 @@
     <div class="card filecard" data-off="zip nogh chooserepo">
       <div class="ctop"><span><b style="font:600 1.1rem/1.2 var(--font-text)">pixelfern/moss-runner</b><br><small class="quiet">Connected as pixelfern</small></span></div>
       <div class="cpok" data-off="copy nostart copyfail"><i data-icon="check"></i>Copied. It starts.</div>
-      <div class="copying"><span class="spin"></span>Copying your game… <small class="quiet">12 of 34 MB</small></div>
-      <div class="failed"><b>Moss Runner didn't start</b><span>We opened it and saw a blank screen. Check that index.html is in the top folder, then try again.</span><button class="plain">Try again</button></div>
-      <div class="failed cf"><b>We couldn't copy it</b><span>GitHub stopped answering. Check your Wi-Fi or data, then try again.</span><button class="plain" onclick="location.hash='q-files.copy'">Try again</button></div>
+      <div class="copying"><span class="spin"></span>Copying your game… <small class="quiet">12 of 34&nbsp;MB</small></div>
+      <div class="failed"><b>Moss Runner didn't start</b><span>We opened it and saw a blank screen. Check that index.html is in the top folder, then try again.</span><button class="main solid fretry"><i data-icon="restart"></i>Try again</button></div>
+      <div class="failed cf"><b>We couldn't copy it</b><span>GitHub stopped answering. Check your Wi-Fi or data, then try again.</span><button class="main solid fretry" onclick="location.hash='q-files.copy'"><i data-icon="restart"></i>Try again</button></div>
       <div class="cbot"><button class="plain" onclick="location.hash='q-files.chooserepo'">Change</button></div>
     </div>
-    <div class="card filecard" data-on="nogh"><div class="ctop"><h3>Connect GitHub</h3></div><p class="quiet">We only read the project you pick. You can disconnect any time.</p><div class="cbot"><button class="main solid" onclick="location.hash='q-files.chooserepo'">Connect GitHub</button></div></div>
+    <div class="card filecard" data-on="nogh"><div class="ctop"><h3>GitHub isn't linked yet</h3></div><p class="quiet">We only read the project you pick. You can disconnect any time.</p><div class="cbot"><button class="main solid" onclick="location.hash='q-files.chooserepo'">Connect GitHub</button></div></div>
     <div class="card filecard" data-on="chooserepo"><div class="ctop"><h3>Which project?</h3></div><small class="quiet">Connected as pixelfern</small>
-      <div class="repos"><button class="on" onclick="location.hash='q-files'">pixelfern/moss-runner<span>✓</span></button><button onclick="location.hash='q-files'">pixelfern/night-lap</button><button onclick="location.hash='q-files'">pixelfern/frog-inn</button></div>
+      <div class="repos"><button class="on" onclick="location.hash='q-files'">pixelfern/moss-runner<i data-icon="check"></i></button><button onclick="location.hash='q-files'">pixelfern/night-lap</button><button onclick="location.hash='q-files'">pixelfern/frog-inn</button></div>
       <p class="quiet">Not there? <button class="link">Let Ruken see more projects</button></p></div>
     <div data-on="zip">
       <button class="drop" data-off="zgoing zfail zbig znoidx zdone"><span class="big"><i data-icon="up"></i></span><b>Pick a .zip</b><small class="quiet">or drop it here</small></button>
-      <div class="upl card" data-on="zgoing zfail zbig znoidx zdone"><span class="ub"><b><span data-on="zgoing">Sending moss-runner.zip</span><span data-on="zfail">It didn't send</span><span data-on="zbig">It's 612 MB</span><span data-on="znoidx">There's no index.html in it</span><span data-on="zdone">✓ Sent. It starts.</span></b>
-        <small class="quiet" data-on="zgoing">12 of 34 MB</small><small data-on="zfail">Check your Wi-Fi or data, then try again.</small><small data-on="zbig">Games are up to 500 MB. Make it smaller, then pick it again.</small><small data-on="znoidx">Put index.html in the top folder of the .zip, then pick it again.</small><small class="quiet" data-on="zdone">moss-runner.zip · 34 MB</small>
+      <div class="upl card" data-on="zgoing zfail zbig znoidx zdone"><span class="ub"><b><span data-on="zgoing">Sending moss-runner.zip</span><span data-on="zfail">It didn't send</span><span data-on="zbig">It's 612&nbsp;MB</span><span data-on="znoidx">There's no index.html in it</span><span data-on="zdone" class="zok"><i data-icon="check"></i>Sent. It starts.</span></b>
+        <small class="quiet" data-on="zgoing">12 of 34&nbsp;MB</small><small data-on="zfail">Check your Wi-Fi or data, then try again.</small><small data-on="zbig">Games are up to 500 MB. Make it smaller, then pick it again.</small><small data-on="znoidx">Put index.html in the top folder of the .zip, then pick it again.</small><small class="quiet" data-on="zdone">moss-runner.zip · 34&nbsp;MB</small>
         <span class="bar" data-on="zgoing"><i style="width:35%"></i></span></span>
         <button class="plain" data-on="zgoing" onclick="location.hash='q-files.zip'">Stop</button><button class="main solid" data-on="zfail" onclick="location.hash='q-files.zip.zgoing'"><i data-icon="restart"></i>Try again</button><button class="plain" data-on="zbig znoidx zdone" onclick="location.hash='q-files.zip'"><span data-on="zdone">Change</span><span data-off="zdone">Pick another</span></button></div>
     </div>
     <div class="fgroup"><h3>Made with</h3><div class="tags one ech"><button class="on e3" onclick="location.hash='q-files'">Custom web</button><button class="eg" onclick="location.hash='q-files.godot'">Godot</button><button class="x-u" onclick="location.hash='q-files.unity'">Unity</button><button class="eu" onclick="location.hash='q-files.unreal'">Unreal</button><button class="x-g" onclick="location.hash='q-files.gm'">GameMaker</button><button class="x-b" onclick="location.hash='q-files.bevy'">Bevy</button><button class="x-o" onclick="location.hash='q-files.other'">Something else</button></div></div>
-    <div class="note engine en3"><i data-icon="info"></i><span>Custom web, like Three.js or PixiJS: your game is already a web page. Send the folder your build makes, with index.html in it. <a class="link">Short guide</a></span></div>
-    <div class="note engine eng"><i data-icon="info"></i><span>Godot: pick <b>Export</b>, then <b>Web</b>, and leave thread support off so it plays in every browser. Games written in C# can't make a web version yet. <a class="link">Short guide</a></span></div>
-    <div class="note engine enu"><i data-icon="info"></i><span>Unreal: when you package, pick the <b>Web</b> platform, then send us the folder it makes. <a class="link">Short guide</a></span></div>
-    <div class="note engine enx e-u"><i data-icon="info"></i><span>Unity: in <b>Build Settings</b> pick <b>Web</b>, build, then send us the folder it makes. <a class="link">Short guide</a></span></div>
-    <div class="note engine enx e-g"><i data-icon="info"></i><span>GameMaker: pick the <b>HTML5</b> target, build, then send us the folder it makes. <a class="link">Short guide</a></span></div>
-    <div class="note engine enx e-b"><i data-icon="info"></i><span>Bevy: build it for the web, then send us the folder with index.html in it. The guide has the one command. <a class="link">Short guide</a></span></div>
+    <div class="note engine en3"><i data-icon="info"></i><span>Custom web, like Three.js or PixiJS: your game is already a web page. Send the folder your build makes, with index.html in it. <a class="link sg">Short guide</a></span></div>
+    <div class="note engine eng"><i data-icon="info"></i><span>Godot: pick <b>Export</b>, then <b>Web</b>, and leave thread support off so it plays in every browser. Games written in C# can't make a web version yet. <a class="link sg">Short guide</a></span></div>
+    <div class="note engine enu"><i data-icon="info"></i><span>Unreal: when you package, pick the <b>Web</b> platform, then send us the folder it makes. <a class="link sg">Short guide</a></span></div>
+    <div class="note engine enx e-u"><i data-icon="info"></i><span>Unity: in <b>Build Settings</b> pick <b>Web</b>, build, then send us the folder it makes. <a class="link sg">Short guide</a></span></div>
+    <div class="note engine enx e-g"><i data-icon="info"></i><span>GameMaker: pick the <b>HTML5</b> target, build, then send us the folder it makes. <a class="link sg">Short guide</a></span></div>
+    <div class="note engine enx e-b"><i data-icon="info"></i><span>Bevy: build it for the web, then send us the folder with index.html in it. The guide has the one command. <a class="link sg">Short guide</a></span></div>
     <div class="note engine enx e-o"><i data-icon="info"></i><span>Something else: if it opens in a web browser from an index.html, it works here. Send that folder. Not sure? <a class="link">Ask us</a></span></div>
     <div class="card edcard" data-off="zip nogh chooserepo"><div class="ctop"><h3>Editions</h3></div>
       <div class="edr"><span><b>For everyone</b><small class="quiet">These files · branch main</small></span></div>
@@ -1742,7 +2076,7 @@
       <div data-on="nogh"><small class="quiet">No GitHub linked. Drop in a .zip with an index.html inside. It becomes 1.6.</small><button class="drop"><span class="big"><i data-icon="up"></i></span><b>Pick a .zip</b><small class="quiet">or drop it here</small></button></div></div>
     <div class="sw card"><b>Post it in What's new</b><small>When it goes out, your game page says:</small><span class="wnew">"Faster loading and a new boss in the last world."</span><button class="link" onclick="location.hash='r-post'">Change the words</button><i></i></div>
     <p class="bad1" data-on="rfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
-    <button class="main solid" data-cl="going:dim" onclick="location.hash='versions.vwait'"><span data-off="going rfail">Send the newest version for a check</span><span data-on="going">Sending…</span><span data-on="rfail"><i data-icon="restart"></i>Try again</span></button>
+    <button class="main solid" data-cl="going:dim" onclick="location.hash='versions.vwait'"><span data-off="going rfail">Send it for a check</span><span data-on="going">Sending…</span><span data-on="rfail"><i data-icon="restart"></i>Try again</span></button>
   </div>
 </section>
 
@@ -1763,7 +2097,7 @@
       <p><b>Can edit</b>Game pages, clips, updates, achievements and talks. An Owner says yes to each change before we check it. Not the team, prices or taking a game off.</p>
       <p><b>Can see numbers</b>Numbers and reviews only. Can't change anything.</p>
     </div>
-    <div class="card vcard"><div class="ctop"><span class="vb vst big"><i data-icon="verified"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The studio tick shows players it's really you.</p><div class="cbot"><button class="link" onclick="location.hash='verify.has'">How it works</button></div></div>
+    <div class="card vcard"><div class="ctop"><span class="vb vst big"><i data-icon="business"></i></span><h2>Pixel Fern is verified</h2></div><p class="quiet">Since 2 December. The studio tick shows players it's really you.</p><div class="cbot"><button class="link" onclick="location.hash='verify.has'">How it works</button></div></div>
     <p class="quiet">Who gets a share of the money is set on its own screen, so changing someone's role never changes their pay. <button class="link" onclick="location.hash='shares'">Money shares</button></p>
     <button class="offbtn" onclick="location.hash='team.leavep'">Leave Pixel Fern</button>
   </div>
@@ -1771,7 +2105,7 @@
 <!-- Seen by the person invited -->
 <section class="scr" id="s-joinstudio">
   <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.href='inbox.html'"><i data-icon="back"></i></button><span class="where">Inbox</span></header>
-  <div class="col" style="text-align:center;justify-items:center">
+  <div class="col jcol" style="text-align:center;justify-items:center">
     <span class="faces big3"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span>
     <h1 data-off="jgone">Mia asked you to join Pixel Fern</h1><h1 data-on="jgone">This invite was taken back</h1>
     <p class="lede" data-off="jgone jnos jown">You'd be Can edit: you change game pages, clips, updates, achievements and talks, and an Owner says yes to each change before Ruken checks it.</p>
@@ -1821,7 +2155,7 @@
       <button class="plain" onclick="location.hash='okchange.backp'">Send it back to Leo</button></div>
     </div>
     <div class="sheet">
-      <div class="ans"><small>About this game · before</small><b class="was">Run through a mossy hill country, grab every coin and keep away from the purple things.</b></div>
+      <div class="ans"><small>About this game · before (nothing was taken out)</small><b class="was0">Run through a mossy hill country, grab every coin and keep away from the purple things.</b></div>
       <div class="ans"><small>About this game · Leo's change</small><b>Run through a mossy hill country, grab every coin and keep away from the purple things. <mark>Now with level 7: the windy cliffs.</mark></b></div>
       <div class="ans"><small>Pictures · Leo's change</small><b>1 new picture</b><a class="mini picbtn" href="game.html#ruken.viewer" aria-label="See the picture big"><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></a></div>
     </div>
@@ -1832,8 +2166,8 @@
 <section class="scr" id="s-verify">
   <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where"><span data-off="has">Cloud Hop Games</span><span data-on="has">Pixel Fern</span></span></header>
   <div class="col">
-    <div class="has1v" data-on="has"><div class="rhd"><h1>Pixel Fern is verified <span class="vb vst"><i data-icon="verified"></i></span></h1><p class="lede">You have the studio tick since 2 December. Players see it beside Pixel Fern everywhere.</p></div><div class="card steps"><div class="ctop"><h2>What keeps it</h2></div><p class="ok"><i data-icon="check"></i><span><b>No broken rules</b>We can take a tick away if a studio pretends to be someone else or breaks the rules.</span></p><p class="ok"><i data-icon="check"></i><span><b>Two-step sign-in for every Owner</b>Mia and Leo have it on.</span></p><p class="ok"><i data-icon="check"></i><span><b>Your company details stay true</b>Tell us if your address or name changes.</span></p></div></div>
-    <div data-off="has" style="display:contents"><div class="rhd"><h1>Get a verified tick</h1><p class="lede">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, nobody can buy one, and only a few get one. A person at Ruken looks at every ask.</p></div>
+    <div class="has1v" data-on="has"><div class="rhd"><h1>Pixel Fern is verified <span class="vb vst"><i data-icon="business"></i></span></h1><p class="lede">You have the studio tick since 2 December. Players see it beside Pixel Fern everywhere.</p></div><div class="card steps"><div class="ctop"><h2>What keeps it</h2></div><p class="ok"><i data-icon="check"></i><span><b>No broken rules</b>We can take a tick away if a studio pretends to be someone else or breaks the rules.</span></p><p class="ok"><i data-icon="check"></i><span><b>Two-step sign-in for every Owner</b>Mia and Leo have it on.</span></p><p class="ok"><i data-icon="check"></i><span><b>Your company details stay true</b>Tell us if your address or name changes.</span></p></div></div>
+    <div data-off="has" style="display:contents"><div class="rhd"><h1 data-off="vyes">Get a verified tick</h1><h1 data-on="vyes">Cloud Hop Games is verified</h1><p class="lede" data-off="vyes">The tick tells players a maker or studio is really who it says. Makers get a blue tick, studios a lilac one. It's free, nobody can buy one, and only a few get one. A person at Ruken looks at every ask.</p></div>
     <div class="choices">
       <button class="choice on vmaker"><b><span class="vb"><i data-icon="verified"></i></span> Verified maker</b><span>For a person or a small team making games.</span></button>
       <button class="choice vbiz"><b><span class="vb vst"><i data-icon="business"></i></span> Verified studio</b><span>For a registered company that makes games.</span></button>
@@ -1844,9 +2178,9 @@
       <p class="ok"><i data-icon="check"></i><span><b>5,000 people have played your games</b>8,412 so far.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>Your page shows your face or logo, and a line about you</b>Done.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>No broken rules in the last 6 months</b>None.</span></p>
-      <p><i data-icon="you"></i><span><b>A photo ID for every Owner</b>A person checks it, then we delete it.</span><button class="plain" onclick="location.hash='verify.idp'">Show it</button></p>
-      <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
-      <p data-cl="vno.!biz:badrow"><i data-icon="link"></i><span><b>Show it's you</b><span data-off="vno">Put ruken.io/cloudhop on your own website, itch.io or YouTube page.</span><span data-on="vno">We couldn't find ruken.io/cloudhop on cloudhop.games.</span></span><button class="plain" data-off="vno" onclick="location.hash='verify.vsitep'">Check my link</button></p>
+      <p data-cl="ready:ok"><i data-icon="you" data-off="ready"></i><i data-icon="check" data-on="ready"></i><span><b>A photo ID for every Owner</b><span data-off="ready">A person checks it, then we delete it.</span><span data-on="ready">Checked, and deleted.</span></span><button class="plain" data-off="ready" onclick="location.hash='verify.idp'">Show it</button></p>
+      <p data-cl="ready:ok"><i data-icon="lock" data-off="ready"></i><i data-icon="check" data-on="ready"></i><span><b>Two-step sign-in for every Owner</b><span data-off="ready">Mia still needs to turn it on.</span><span data-on="ready">Mia has it on.</span></span><button class="plain" data-off="ready">Turn it on</button></p>
+      <p data-cl="vno.!biz:badrow; ready:ok"><i data-icon="link" data-off="ready"></i><i data-icon="check" data-on="ready"></i><span><b>Show it's you</b><span data-on="ready">Found on cloudhop.games.</span><span data-off="vno ready">Put ruken.io/cloudhop on your own website, itch.io or YouTube page.</span><span data-on="vno">We couldn't find ruken.io/cloudhop on cloudhop.games.</span></span><button class="plain" data-off="vno ready" onclick="location.hash='verify.vsitep'">Check my link</button></p>
     </div>
     <div class="card steps bz">
       <div class="ctop"><h2>What we need</h2></div>
@@ -1876,13 +2210,13 @@
 <section class="scr" id="s-studio">
   <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span><button class="round bellb" aria-label="Studio inbox, 3 new" onclick="location.hash='inbox'"><i data-icon="bell"></i><span class="dot">3</span></button></header>
   <div class="col">
-    <div class="rhd"><h1><span data-off="solo">Pixel Fern <span class="vb vst"><i data-icon="verified"></i></span></span><span data-on="solo">Cloud Hop Games</span></h1><p class="lede"><span data-off="solo">Your studio · 3 people · 3 games</span><span data-on="solo">Your studio · just you · 1 game</span></p></div>
+    <div class="rhd"><h1><span data-off="solo">Pixel Fern <span class="vb vst"><i data-icon="business"></i></span></span><span data-on="solo">Cloud Hop Games</span></h1><p class="lede"><span data-off="solo">Your studio · 3 people · 3 games</span><span data-on="solo">Your studio · just you · 1 game</span></p></div>
     <div class="rooms">
-      <button class="room" data-cl="pad:ring" onclick="location.hash='team'"><span class="ri"><i data-icon="you"></i></span><span><b>Team</b><small><span data-off="solo">Mia, Leo, Sam · 1 invite waiting</span><span data-on="solo">Just you · invite someone</span></small></span><i data-icon="next"></i></button>
+      <button class="room" data-cl="pad:ring" onclick="location.hash='team'"><span class="ri"><i data-icon="you"></i></span><span><b>Team</b><small><span data-off="solo">Mia, Leo, Sam · 1&nbsp;invite waiting</span><span data-on="solo">Just you · invite someone</span></small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='help'"><span class="ri"><i data-icon="help"></i></span><span><b>Help from Ruken</b><small>Ask us anything</small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='verify'"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small><span data-off="solo">Verified studio since 2 December</span><span data-on="solo">Not yet · see how to get it</span></small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='money'"><span class="ri"><i data-icon="coin"></i></span><span><b>Money</b><small><span data-off="solo">$214.60 on 1 January</span><span data-on="solo">Nothing yet</span></small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='agent'"><span class="ri"><i data-icon="code"></i></span><span><b>AI helpers and keys</b><small>2 keys · new versions come from GitHub</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='verify'"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small><span data-off="solo">Verified since 2&nbsp;December</span><span data-on="solo">Not yet · see how to get it</span></small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='money'"><span class="ri"><i data-icon="coin"></i></span><span><b>Money</b><small><span data-off="solo">$214.60 on 1&nbsp;January</span><span data-on="solo">Nothing yet</span></small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='agent'"><span class="ri"><i data-icon="code"></i></span><span><b>AI helpers and keys</b><small>2 keys · versions from GitHub</small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='notify'"><span class="ri"><i data-icon="bell"></i></span><span><b>What we tell you about</b><small>Reviews, reports, sales</small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Every change, by who</small></span><i data-icon="next"></i></button>
     </div>
@@ -1929,7 +2263,7 @@
 <section class="scr" id="s-helpans">
   <header class="top"><button class="round" aria-label="Back to the studio inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
   <div class="col">
-    <div class="rhd"><h1>Ava needs help</h1><p class="lede">Only Ava and your team see this. Your answer goes to Ava's inbox.</p></div>
+    <div class="rhd"><h1>Ava needs help</h1><p class="lede">Only Ava and your team see this.<span data-off="passed"> Your answer goes to Ava's inbox.</span></p></div>
     <div class="card"><div class="ans"><small>Moss Runner · Something I bought · 1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
     <div class="msgb" data-on="sent"><small>Pixel Fern · just now</small><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
     <div class="note" data-on="sent"><i data-icon="check"></i><span>It's in Ava's inbox. <button class="link" onclick="location.hash='helpans'">Undo</button></span></div>
@@ -1939,7 +2273,7 @@
     <p class="bad1" data-on="sendfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
     <button class="main solid sendbar" data-off="sent passed" data-cl="blank:dim; sending:dim" onclick="location.hash='helpans.sent'"><span data-off="sending sendfail">Send to Ava</span><span data-on="sending">Sending…</span><span data-on="sendfail"><i data-icon="restart"></i>Try again</span></button>
     <button class="main solid" data-on="sent passed" onclick="location.hash='inbox'">Back to Studio inbox</button>
-    <p class="quiet" data-off="sent passed">Something you can't fix? <button class="link" onclick="location.hash='helpans.passq'">Pass it to Ruken</button></p>
+    <p class="quiet passl" data-off="sent passed">Something you can't fix? <button class="link" onclick="location.hash='helpans.passq'">Pass it to Ruken</button></p>
   </div>
 </section>
 <section class="scr" id="s-sharesyes">
@@ -1956,7 +2290,7 @@
   </div>
 </section>
 <section class="scr" id="s-bundle">
-  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>Store</span></header>
   <div class="col">
     <div class="rhd"><h1>Make a bundle</h1><p class="lede">Put extras together for one lower price. People who own some of them pay less.</p></div>
     <div class="fgroup"><h3>What's in it</h3><div class="tags"><button class="on" data-cl="pad:ring">Frog Island</button><button class="on">Night Mode</button><button class="on">Moss Pass</button><button class="off" aria-disabled="true">Hat Pack · after its check</button></div></div>
@@ -1980,17 +2314,17 @@
   </div>
 </section>
 <section class="scr" id="s-langcheck">
-  <header class="top"><button class="round" aria-label="Back to Languages" onclick="location.hash='langs'"><i data-icon="back"></i></button><span class="where">Moss Runner · Languages</span></header>
+  <header class="top"><button class="round" aria-label="Back to Languages" onclick="location.hash='langs'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>Languages</span></header>
   <div class="col">
     <div data-off="esdone" style="display:contents">
     <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. <span data-off="alldone">1 of 12 looked at.</span><span data-on="alldone">12 of 12 looked at.</span></p></div>
     <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
-    <div class="card" data-off="alldone"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small>
-      <b data-off="edit">Pack de chapeaux</b><div class="area tbox" data-on="edit" data-scrollto="edit">Pack de chapeaux<span class="caret"></span></div></div>
+    <div class="card" data-off="alldone" data-scrollto="edit"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small>
+      <b data-off="edit">Pack de chapeaux</b><div class="area tbox" data-on="edit">Pack de chapeaux<span class="caret"></span></div></div>
       <div class="cbot acts tr" data-off="edit"><button class="chip2" data-cl="pad:ring"><i data-icon="check"></i>Looks right</button><button class="chip2" onclick="location.hash='langcheck.edit'"><i data-icon="edit"></i>Change it</button></div>
       <div class="cbot acts tr" data-on="edit"><button class="chip2" onclick="location.hash='langcheck'">Cancel</button><button class="chip2 savec" onclick="location.hash='langcheck'"><i data-icon="check"></i>Save</button></div></div>
     <div class="card lk" data-on="alldone"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Chapeaux en plus</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Changed by you<button class="link">Change it</button></p></div></div>
-    <button class="main solid sticky" data-cl="!alldone:dim" onclick="location.hash='langs.lsent'"><span data-off="alldone">Put it on the page · 11 not looked at</span><span data-on="alldone">Put it on the page</span></button>
+    <button class="main solid sticky" data-cl="!alldone:dim" onclick="location.hash='langs.lsent'"><span data-off="alldone">Put it on the page · 11 left</span><span data-on="alldone">Put it on the page</span></button>
     </div>
     <div data-on="esdone" style="display:contents">
     <div class="rhd"><h1>Español</h1><p class="lede">On your page. All 12 lines looked at by you.</p></div>
@@ -2034,7 +2368,7 @@
       <button class="plain" data-on="old" onclick="location.hash='preview'"><i data-icon="restart"></i>Make a new link</button>
       <button class="main solid"><i data-icon="play"></i>Play it here</button>
     </div>
-    <div class="card qr" data-off="old"><span class="qrbox" aria-label="QR code"></span><b>Point your phone's camera here</b><small>It opens the game on your phone.</small></div>
+    <div class="card qr" data-off="old"><span class="qrbox"><svg class="qq" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM14 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM15 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z" fill="#0b2421"/></svg></span><b>Point your phone's camera here</b><small>It opens the game on your phone.</small></div>
   </div>
 </section>
 
@@ -2045,7 +2379,7 @@
     <div class="rhd"><h1>Our machine checked it</h1><p class="lede">Our machine looks before a person does. Fix anything red, then send it.</p></div>
     <div class="card steps">
       <p class="ok"><i data-icon="check"></i><span><b>Starts in 2.1 seconds on a phone</b>Under 5 seconds is great.</span></p>
-      <p class="ok"><i data-icon="check"></i><span><b>34 MB</b>Up to 500 MB. Smaller starts faster.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>34&nbsp;MB</b>Up to 500 MB. Smaller starts faster.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>Runs smoothly on a cheap phone</b>No stutter most of the time.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>Works with touch, keyboard and controller</b>As you said in Good to know.</span></p>
       <p class="warn"><i data-icon="info"></i><span><b>No sound until the first tap</b>That's normal in browsers. Nothing to do.</span></p>
@@ -2069,15 +2403,15 @@
       <div class="ver" data-on="vwait"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent today · waiting for a check</small></span><span class="state wait">Waiting for a check</span></div>
       <div class="ver vbad" data-on="vback"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent back today</small><span class="why1">The new boss level doesn't start on phones. Fix it, then send it again.</span></span><button class="plain" onclick="location.hash='r-version'">Send again</button></div>
       <div class="ver"><span><b>1.5 · "Faster loading"</b><small>Only playtesters have this</small></span><span class="vbtns"><button class="plain" data-cl="pad:ring" onclick="location.hash='preview'">Try it</button><button class="plain" onclick="location.hash='r-version'">Send to everyone</button></span></div>
-      <div class="ver live" data-off="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Players have this · since 3 days ago · 34 MB</small></span><span class="state live">Live</span></div>
-      <div class="ver" data-on="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>3 days ago · 34 MB</small></span><button class="plain" onclick="location.hash='versions'">Go forward to this</button></div>
-      <div class="ver live" data-on="rollback"><span><b>1.3 · "Saves your spot"</b><small>Players have this · since just now · 33 MB</small></span><span class="state live">Live</span></div>
-      <div class="ver" data-off="rollback"><span><b>1.3 · "Saves your spot"</b><small>2 weeks ago · 33 MB</small></span><button class="plain" onclick="location.hash='versions.rollq'">Go back to this</button></div>
-      <div class="ver"><span><b>1.2 · "Level 6: the frog pond"</b><small>1 month ago · 31 MB</small></span><button class="plain">Go back to this</button></div>
-      <div class="ver"><span><b>1.0 · First version</b><small>November · 28 MB</small></span><button class="plain">Go back to this</button></div>
+      <div class="ver live" data-off="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Players have this · since 3 days ago · 34&nbsp;MB</small></span><span class="state live">Live</span></div>
+      <div class="ver" data-on="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>3 days ago · 34&nbsp;MB</small></span><button class="plain" onclick="location.hash='versions'">Go forward to this</button></div>
+      <div class="ver live" data-on="rollback"><span><b>1.3 · "Saves your spot"</b><small>Players have this · since just now · 33&nbsp;MB</small></span><span class="state live">Live</span></div>
+      <div class="ver" data-off="rollback"><span><b>1.3 · "Saves your spot"</b><small>2 weeks ago · 33&nbsp;MB</small></span><button class="plain" onclick="location.hash='versions.rollq'">Go back to this</button></div>
+      <div class="ver"><span><b>1.2 · "Level 6: the frog pond"</b><small>1 month ago · 31&nbsp;MB</small></span><button class="plain">Go back to this</button></div>
+      <div class="ver"><span><b>1.0 · First version</b><small>November · 28&nbsp;MB</small></span><button class="plain">Go back to this</button></div>
     </div>
-    <div class="card" data-on="adult"><div class="ver"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Sent today · from the branch "adult" · 36 MB</small></span><span class="state wait">Our team is looking</span></div><p class="quiet">Our team looks at every 18+ version before it goes live. Only grown-ups who have shown their age get this one.</p></div>
-    <div class="card" data-on="onev"><div class="ver live"><span><b>1.0 · First version</b><small>Players have this · since today · 28 MB</small></span><span class="state live">Live</span></div><p class="quiet">Once you send a new version, the old one shows here so you can go back to it.</p></div>
+    <div class="card" data-on="adult"><div class="ver"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Sent today · from the branch "adult" · 36&nbsp;MB</small></span><span class="state wait">Our team is looking</span></div><p class="quiet">Our team looks at every 18+ version before it goes live. Only grown-ups who have shown their age get this one.</p></div>
+    <div class="card" data-on="onev"><div class="ver live"><span><b>1.0 · First version</b><small>Players have this · since today · 28&nbsp;MB</small></span><span class="state live">Live</span></div><p class="quiet">Once you send a new version, the old one shows here so you can go back to it.</p></div>
     <p class="quiet">Saves keep working when you go back. Each version stays for a year.</p>
   </div>
 </section>
@@ -2102,7 +2436,7 @@
   <div class="rmid">
   <p>Players get 1.3 right away. It was checked before, so it doesn't wait for us. You can go forward to 1.4 again any time.</p>
   </div>
-  <div class="rbot"><button class="go" onclick="location.hash='versions.rollback'">Go back to 1.3</button><button class="alt2" onclick="location.hash='versions'">Keep 1.4</button></div>
+  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='versions.rollback'">Go back to 1.3</button><button class="alt2" onclick="location.hash='versions'">Keep 1.4</button></div>
 </section>
 
 <!-- S6 The Ruken kit -->
@@ -2138,7 +2472,7 @@
       <div class="qbtns"><a class="plain" href="#x-more.xname">Back</a><a class="main solid" href="#x-price">Next</a><span class="enter">or press Enter ↵</span></div></div>
     <div data-off="xname xwhat" style="display:contents">
       <span class="count">Question 5 of 5</span><h1><span data-off="xsent">Check it, then send</span><span data-on="xsent">Cave Levels is waiting for a check</span></h1>
-      <div class="sheet"><div class="ans"><small>Kind</small><b>Something to keep</b><button class="chg" onclick="location.hash='x-kind'">Change</button></div><div class="ans"><small>Name</small><b>Cave Levels</b><button class="chg" onclick="location.hash='x-more.xname'">Change</button></div><div class="ans"><small>What players get</small><b>Three new levels deep under the moss…</b><button class="chg" onclick="location.hash='x-more.xwhat'">Change</button></div><div class="ans"><small>Price</small><b>$1.99 · you get about $1.14</b><button class="chg" onclick="location.hash='x-price'">Change</button></div></div>
+      <div class="sheet card"><div class="ans"><small>Kind</small><b>Something to keep</b><button class="chg" onclick="location.hash='x-kind'">Change</button></div><div class="ans"><small>Name</small><b>Cave Levels</b><button class="chg" onclick="location.hash='x-more.xname'">Change</button></div><div class="ans"><small>What players get</small><b>Three new levels deep under the moss…</b><button class="chg" onclick="location.hash='x-more.xwhat'">Change</button></div><div class="ans"><small>Price</small><b>$1.99 · you get about $1.14</b><button class="chg" onclick="location.hash='x-price'">Change</button></div></div>
       <p class="quiet" data-off="xsent">Players can't get refunds on extras, so a person checks it works before it goes in the store.</p>
       <div class="note" data-on="xsent"><i data-icon="clock"></i><span>We'll tell you in your studio inbox when it's checked.</span></div>
       <div class="qbtns" data-off="xsent"><a class="plain" href="#x-price">Back</a><a class="main solid" href="#x-more.xsent">Send for a check</a></div>
@@ -2147,18 +2481,18 @@
 </section>
 <section class="scr" id="s-x-one">
   <div class="toast" role="status" data-on="xout"><i data-icon="check"></i><span>Frog Island is out of the store. <button class="link" onclick="location.hash='x-one'">Undo</button></span></div>
-  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>Store</span></header>
   <div class="col">
     <div class="rhd"><h1>Frog Island</h1><p class="lede"><span data-off="xout">In the store · 214 sold · $389.26 to you</span><span data-on="xout">Out of the store · the 214 people who bought it keep it</span></p></div>
-    <div class="sheet"><div class="ans"><small>Price</small><b>$2.99 · you get about $1.82</b><button class="chg" onclick="location.hash='x-price'">Change</button></div><div class="ans"><small>What players get</small><b>A whole island of frog levels.</b><button class="chg" onclick="location.hash='x-more.xwhat'">Change</button></div></div>
+    <div class="sheet card"><div class="ans"><small>Price</small><b>$2.99 · you get about $1.82</b><button class="chg" onclick="location.hash='x-price'">Change</button></div><div class="ans"><small>What players get</small><b>A whole island of frog levels.</b><button class="chg" onclick="location.hash='x-more.xwhat'">Change</button></div></div>
     <p class="quiet">Changes are checked before players see them.</p>
-    <button class="link rmlink" data-off="xout" onclick="location.hash='x-one.xoutq'">Take it out of the store</button>
+    <button class="plain rmlink" data-off="xout" onclick="location.hash='x-one.xoutq'">Take it out of the store</button>
     <button class="plain" data-on="xout" onclick="location.hash='x-one'">Put it back in the store</button>
   </div>
 </section>
 <!-- Playtesters (moved here from playtesters.html so it has the studio look; that file now opens this screen) -->
 <section class="scr" id="s-testers">
-  <div class="toast" role="status" data-on="let saidno stopped"><i data-icon="check"></i><span data-on="let">Sam can play 1.5 now. We told Sam.</span><span data-on="saidno">Jo's ask is gone. Jo isn't told.</span><span data-on="stopped">Ava stopped playtesting. Ava isn't told.</span></div>
+  <div class="toast" role="status" data-on="let saidno stopped"><i data-icon="check"></i><span data-on="let">Sam can play 1.5 now. We told Sam.</span><span data-on="saidno">Jo's ask is gone. Jo isn't told.</span><span data-on="stopped">Ava stopped playtesting. <span class="tl2">Ava isn't told.</span></span></div>
   <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
     <div class="head"><div class="rhd"><h1>Playtesters</h1><p class="lede">Playtesters play version 1.5 free, before everyone else.</p></div><button class="main solid" data-cl="pad:ring" onclick="location.hash='testers.tinvite'"><i data-icon="plus"></i>Invite playtesters</button></div>
@@ -2171,6 +2505,7 @@
     <div class="card" data-off="nobody"><div class="ctop"><h2>Playing</h2></div>
       <div class="person" data-on="let"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span><span><b>Sam</b><small>Since just now</small></span><span class="pbtns"><button class="plain">Stop</button></span></div>
       <div class="person" data-off="stopped"><span class="avatar" style="background:linear-gradient(135deg,#ff9fb3,#ff6b8b)"></span><span><b>Ava</b><small>Since 26 November</small></span><span class="pbtns"><button class="plain" onclick="location.hash='testers.stopq'">Stop</button></span></div>
+      <p class="quiet" data-on="stopped.!let">Nobody is playing yet.</p>
     </div>
     <div class="card" data-off="nobody"><div class="ctop"><h2>Invited</h2></div>
       <div class="person"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Mia</b><small>Invited 27 November · hasn't opened it yet</small></span><span class="pbtns"><button class="plain">Take back</button></span></div>
@@ -2178,7 +2513,7 @@
   </div>
 </section>
 <section class="scr" id="s-sale">
-  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where">Moss Runner · Store</span></header>
+  <header class="top"><button class="round" aria-label="Back to Store" onclick="location.hash='r-store'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>Store</span></header>
   <div class="col">
     <div class="rhd"><h1>Put things on sale</h1><p class="lede">Pick what, how much off and for how long. People who wishlisted Moss Runner get a notice. One sale a month for each game.</p></div>
     <div class="note toosoonnote"><i data-icon="info"></i><span>Moss Runner had a sale this month. Your next one can start on 12 January, and you can set it up now.</span></div>
@@ -2197,7 +2532,7 @@
   <div class="col">
     <div class="rhd"><h1>Money</h1><p class="lede">What Pixel Fern has earned and when it arrives. Only Owners and the people who get a share see this page.</p></div>
     <div class="empty" data-on="nothing"><span class="big"><i data-icon="coin"></i></span><h2>Nothing yet</h2><p class="lede">When players buy your extras or play your games, the money shows up here. We pay on the 1st of each month.</p></div>
-    <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 1 January</small><b>$214.60</b><span class="flat">Extras $163.30 · play time $51.30</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>We pay from</small><b>$25</b><span class="flat">Less than that rolls into next month</span></div></div>
+    <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 1&nbsp;January</small><b>$214.60</b><span class="flat">Extras $163.30 ·&nbsp;play time $51.30</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>We pay from</small><b>$25</b><span class="flat">Less than that rolls into next month</span></div></div>
     <div class="card"><div class="ctop"><h2>Who gets a share</h2></div>
       <div data-off="newshares nothing" style="display:contents"><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div></div><div data-on="nothing" style="display:contents"><div class="ans"><small>You</small><b>100%</b></div></div>
       <div data-on="newshares" style="display:contents"><div class="ans"><small>Mia</small><b>50%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><div class="ans"><small>Sam</small><b>10%</b></div></div>
@@ -2206,13 +2541,13 @@
       <p class="quiet" data-on="nothing">Just you for now. To share the money, add people in Team first.</p>
       <p class="wait1" data-on="asked"><span class="spin"></span>Waiting for Leo and Sam to say yes</p>
       <div class="cbot"><button class="plain" style="justify-self:start" data-off="asked" data-cl="pad:ring" onclick="location.hash='shares'">Change shares</button><button class="plain" style="justify-self:start" data-on="asked" onclick="location.hash='shares.asked'">See the ask</button></div></div>
-    <div class="card steps" data-off="nothing leo">
+    <div class="card steps" data-off="nothing leo"><div class="ctop"><h2>Bank and tax</h2></div>
       <p class="ok"><i data-icon="check"></i><span><b>Bank: ending 4410</b>Mia's share goes here. Paid safely by Coinflow.</span><button class="plain">Change</button></p>
       <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>3 November.</span><button class="plain">See it</button></p>
       <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain" data-off="reminded" onclick="location.hash='money.reminded'">Remind Leo</button><button class="plain dim" data-on="reminded" aria-disabled="true">Reminded</button></p>
     </div>
-    <div class="card steps" data-on="leo">
-      <p class=""><i data-icon="lock"></i><span><b>You haven't added a bank yet</b>Your share waits until you do. A bank or a crypto wallet both work.</span><button class="plain">Add a bank</button></p>
+    <div class="card steps" data-on="leo"><div class="ctop"><h2>Bank and tax</h2></div>
+      <p class=""><i data-icon="lock"></i><span><b>You haven't added a bank yet</b>Your share waits until you do. A bank or a crypto wallet both work.</span><button class="main solid pri">Add a bank</button></p>
       <p class=""><i data-icon="edit"></i><span><b>Tax form</b>We need it before we can pay you.</span><button class="plain">Fill it in</button></p>
     </div>
     <div class="card" data-off="nothing"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
@@ -2260,7 +2595,7 @@
   <div class="col">
     <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in your studio inbox.</p></div>
     <div class="note" data-on="sent"><i data-icon="check"></i><span>Sent. A person answers in your studio inbox.</span></div>
-    <label class="field" data-off="sent"><div class="area tbox" data-cl="!typing.!keys:rest" data-scrollto="typing keys"><span class="ph" data-off="typing keys">What do you need help with?</span><span data-on="typing keys">Players can't buy Hat Pack on iPhone. It says "try again later".</span><span class="caret"></span></div></label>
+    <label class="field" data-off="sent"><div class="area tbox" data-cl="!typing.!keys.!nosend:rest" data-scrollto="typing keys"><span class="ph" data-off="typing keys nosend">What do you need help with?</span><span data-on="typing keys nosend">Players can't buy Hat Pack on iPhone. It says "try again later".</span><span class="caret"></span></div></label>
     <p class="bad1" data-on="nosend">It didn't send. Check your Wi-Fi or data, then try again.</p>
     <button class="main solid sendbar" data-off="sent" data-cl="!typing.!keys.!nosend:dim" onclick="location.hash='help.sent'"><span data-off="nosend">Send</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button>
     <div class="card"><div class="ctop"><h2>Asked before</h2></div>
@@ -2287,7 +2622,7 @@
 <section class="scr" id="s-notify">
   <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or as a text. Just for you: texts go to the number ending 42, emails to m…@pixelfern.com. <button class="link" onclick="location.hash='studiohome'">Change</button></p></div>
+    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or as a text. Just for you: texts go to the number ending 42, emails to <span class="nowrap">m…@pixelfern.com</span>. <button class="link" onclick="location.hash='studiohome'">Change</button></p></div>
     <div class="card sw" data-cl="pad:ring"><b>A player needs help</b><small>Text, right away</small><i></i></div>
     <div class="card sw"><b>Reports on your games</b><small>Text, right away</small><i></i></div>
     <div class="card sw"><b>Ruken checked a game or a change</b><small>Text, right away</small><i></i></div>
@@ -2312,7 +2647,7 @@
 </section>
 <section id="langp" class="rpanel done" role="dialog" aria-labelledby="lph">
   <div class="rtop"><h2 id="lph">Languages in Moss Runner</h2><button class="x" aria-label="Close" onclick="location.hash='q-facts'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><div class="sbox srch"><i data-icon="search"></i><span>Search languages</span></div><div class="lrows"><button class="lrow" data-cl="!never:on">English<span class="tk">✓</span></button><button class="lrow" data-cl="!never:on">Spanish<span class="tk">✓</span></button><button class="lrow" data-cl="langp.fr:on">French<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">German<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Portuguese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Japanese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Korean<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Chinese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Hindi<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Arabic<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Indonesian<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Turkish<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Russian<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Italian<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Polish<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Vietnamese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Thai<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Filipino<span class="tk">✓</span></button></div></div>
+  <div class="rmid"><div class="sbox srch"><i data-icon="search"></i><span>Search languages</span></div><div class="lrows"><button class="lrow" data-cl="!never:on">English<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="!never:on">Spanish<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="langp.fr:on">French<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">German<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Portuguese<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Japanese<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Korean<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Chinese<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Hindi<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Arabic<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Indonesian<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Turkish<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Russian<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Italian<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Polish<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Vietnamese<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Thai<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Filipino<span class="tk"><i data-icon="check"></i></span></button></div></div>
   <div class="rbot"><button class="go" onclick="location.hash=document.body.classList.contains('fr')?'q-facts.langpicked':'q-facts'">Done</button></div>
 </section>
 <section id="timep" class="rpanel done" role="dialog" aria-labelledby="tph">
@@ -2328,14 +2663,14 @@
 </section>
 <section id="glshare" class="rpanel done" role="dialog" aria-labelledby="gsh">
   <div class="rtop"><h2 id="gsh">Share Moss Runner</h2><button class="x" aria-label="Close" onclick="location.hash='golive'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><code class="cmd">ruken.io/g/moss-runner<span class="cp cpx">Copy</span></code>
+  <div class="rmid"><p class="glurl">ruken.io/g/moss-runner</p><button class="plain cpl" onclick="location.hash='golive.share.copied'"><span class="cl0"><i data-icon="link"></i>Copy link</span><span class="cl1"><i data-icon="check"></i>Copied</span></button>
     <div class="shrow"><button><i data-icon="share"></i>More ways to share</button></div>
     <p class="bad1" data-on="shfail">That didn't work. Try again.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='golive'">Done</button></div>
 </section>
 <section id="laddp" class="rpanel done" role="dialog" aria-labelledby="lah">
   <div class="rtop"><h2 id="lah">Add a language</h2><button class="x" aria-label="Close" onclick="location.hash='langs'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><div class="srch"><i data-icon="search"></i><span>Search languages</span></div><div class="lrows"><button class="lrow" data-cl="addp:on">Deutsch<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Português<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">日本語<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">한국어<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">中文<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">हिन्दी<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">العربية<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Bahasa Indonesia<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Türkçe<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Italiano<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Polski<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Tiếng Việt<span class="tk">✓</span></button></div><p class="quiet">Our AI translates your page. You look it over before players see it.</p></div>
+  <div class="rmid"><div class="srch"><i data-icon="search"></i><span>Search languages</span></div><div class="lrows"><button class="lrow" data-cl="addp:on">Deutsch<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Português<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">日本語<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">한국어<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">中文<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">हिन्दी<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">العربية<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Bahasa Indonesia<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Türkçe<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Italiano<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Polski<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Tiếng Việt<span class="tk"><i data-icon="check"></i></span></button></div><p class="quiet">Our AI translates your page. You look it over before players see it.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='langs.adding'">Add Deutsch</button></div>
 </section>
 <section id="lrmq" class="rpanel done" role="dialog" aria-labelledby="lrh">
@@ -2360,13 +2695,13 @@
 </section>
 <section id="daysp" class="rpanel done" role="dialog" aria-labelledby="dph">
   <div class="rtop"><h2 id="dph">Pick the sale days</h2><button class="x" aria-label="Close" onclick="location.hash='sale'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><div class="cal"><div class="mo"><button aria-label="Last month"><i data-icon="back"></i></button>December 2026<button aria-label="Next month"><i data-icon="next"></i></button></div><div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span data-cl="never:on" class="">1</span><span data-cl="never:on" class="">2</span><span data-cl="never:on" class="">3</span><span data-cl="never:on" class="">4</span><span data-cl="never:on" class="">5</span><span data-cl="never:on" class="">6</span><span data-cl="never:on" class="">7</span><span data-cl="never:on" class="">8</span><span data-cl="never:on" class="">9</span><span data-cl="never:on" class="">10</span><span data-cl="never:on" class="">11</span><span data-cl="never:on" class="rng">12</span><span data-cl="never:on" class="rng">13</span><span data-cl="never:on" class="rng">14</span><span data-cl="never:on" class="rng">15</span><span data-cl="never:on" class="">16</span><span data-cl="never:on" class="">17</span><span data-cl="never:on" class="">18</span><span data-cl="never:on" class="">19</span><span data-cl="never:on" class="">20</span><span data-cl="never:on" class="">21</span><span data-cl="never:on" class="">22</span><span data-cl="never:on" class="">23</span><span data-cl="never:on" class="">24</span><span data-cl="never:on" class="">25</span><span data-cl="never:on" class="">26</span><span data-cl="never:on" class="">27</span><span data-cl="never:on" class="">28</span><span data-cl="never:on" class="">29</span><span data-cl="never:on" class="">30</span><span data-cl="never:on" class="">31</span></div></div><p class="quiet">From Fri 12 December, noon, to Mon 15 December, noon, Central Time. Up to 14 days.</p></div>
+  <div class="rmid"><div class="cal"><div class="mo"><button aria-label="Last month"><i data-icon="back"></i></button>December 2026<button aria-label="Next month"><i data-icon="next"></i></button></div><div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span data-cl="never:on" class="">1</span><span data-cl="never:on" class="">2</span><span data-cl="never:on" class="">3</span><span data-cl="never:on" class="">4</span><span data-cl="never:on" class="">5</span><span data-cl="never:on" class="">6</span><span data-cl="never:on" class="">7</span><span data-cl="never:on" class="">8</span><span data-cl="never:on" class="">9</span><span data-cl="never:on" class="">10</span><span data-cl="never:on" class="">11</span><span data-cl="never:on" class="rng on">12</span><span data-cl="never:on" class="rng">13</span><span data-cl="never:on" class="rng">14</span><span data-cl="never:on" class="rng on">15</span><span data-cl="never:on" class="">16</span><span data-cl="never:on" class="">17</span><span data-cl="never:on" class="">18</span><span data-cl="never:on" class="">19</span><span data-cl="never:on" class="">20</span><span data-cl="never:on" class="">21</span><span data-cl="never:on" class="">22</span><span data-cl="never:on" class="">23</span><span data-cl="never:on" class="">24</span><span data-cl="never:on" class="">25</span><span data-cl="never:on" class="">26</span><span data-cl="never:on" class="">27</span><span data-cl="never:on" class="">28</span><span data-cl="never:on" class="">29</span><span data-cl="never:on" class="">30</span><span data-cl="never:on" class="">31</span></div></div><p class="quiet">From Fri 12 December, noon, to Mon 15 December, noon, Central Time. Up to 14 days.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='sale'">Done</button></div>
 </section>
 <section id="reportp" class="rpanel done" role="dialog" aria-labelledby="rph">
   <div class="rtop"><h2 id="rph">Report this?</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).split('.')[0]"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Ruken's team looks at every report. They won't know it was you.</p>
-    <div class="lrows"><button class="lrow on">Spam or a scam<span class="tk">✓</span></button><button class="lrow">Rude or hateful<span class="tk">✓</span></button><button class="lrow">Not about the game<span class="tk">✓</span></button><button class="lrow">Something else<span class="tk">✓</span></button></div></div>
+    <div class="lrows"><button class="lrow on">Spam or a scam<span class="tk"><i data-icon="check"></i></span></button><button class="lrow">Rude or hateful<span class="tk"><i data-icon="check"></i></span></button><button class="lrow">Not about the game<span class="tk"><i data-icon="check"></i></span></button><button class="lrow">Something else<span class="tk"><i data-icon="check"></i></span></button></div></div>
   <div class="rbot"><button class="go" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.reported'">Send report</button></div>
 </section>
 <section id="invitepl" class="rpanel done" role="dialog" aria-labelledby="iph">
@@ -2398,12 +2733,12 @@
 <section id="backp" class="rpanel done" role="dialog" aria-labelledby="bph">
   <div class="rtop"><h2 id="bph">Send it back to Leo?</h2><button class="x" aria-label="Close" onclick="location.hash='okchange'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Tell Leo what to change. Leo sees it in the studio inbox.</p>
-    <div class="area tbox" data-scrollto="typing keys" style="min-height:96px;padding:14px;border-radius:18px;background:var(--felt-raised)">Love it! Can you say "windy cliffs" with a capital W?<span class="caret"></span></div><small class="quiet">52 of 300 letters</small></div>
+    <div class="box tbox tb2" data-scrollto="typing keys">Love it! Can you say "windy cliffs" with a capital W?<span class="caret"></span></div><small class="quiet">53 of 300 letters</small></div>
   <div class="rbot"><button class="go" onclick="location.hash='okchange.okbacksent'">Send it back</button></div>
 </section>
 <section id="makep" class="rpanel done" role="dialog" aria-labelledby="mkh">
   <div class="rtop"><h2 id="mkh">Make a key</h2><button class="x" aria-label="Close" onclick="location.hash='agent'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><small class="quiet">What's it for?</small><div class="box tbox" style="min-height:56px;font-size:1.15rem" data-scrollto="typing keys">Build computer<span class="caret"></span></div>
+  <div class="rmid"><small class="quiet">What's it for?</small><div class="box tbox sm" data-scrollto="typing keys">Build computer<span class="caret"></span></div>
     <div class="choices roles3"><button class="choice on"><b>Can edit</b><span>Changes wait for an Owner's yes.</span></button><button class="choice"><b>Can see numbers</b><span>Reads only.</span></button><button class="choice"><b>Owner</b><span>Everything.</span></button></div></div>
   <div class="rbot"><button class="go" onclick="location.hash='agent.newkey'">Make the key</button></div>
 </section>
@@ -2426,7 +2761,7 @@
 <section id="idp" class="rpanel done" role="dialog" aria-labelledby="idh">
   <div class="rtop"><h2 id="idh">Show your photo ID</h2><button class="x" aria-label="Close" onclick="location.hash='verify'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>A passport, driving licence or ID card. One person at Ruken looks at it, then we delete it.</p>
-    <div class="drops"><button class="drop"><span class="big"><i data-icon="camera"></i></span><b>Take a photo</b></button><button class="drop"><span class="big"><i data-icon="image"></i></span><b>Pick a photo</b></button></div></div>
+    <div class="drops"><button class="drop"><span class="big"><i data-icon="photo"></i></span><b>Take a photo</b></button><button class="drop"><span class="big"><i data-icon="image"></i></span><b>Pick a photo</b></button></div></div>
   <div class="rbot"><button class="go dim">Send</button></div>
 </section>
 <section id="vsitep" class="rpanel done" role="dialog" aria-labelledby="vsh">
@@ -2496,7 +2831,7 @@
 <section id="unlinkq" class="rpanel done" role="dialog" aria-labelledby="ulh">
   <div class="rtop"><h2 id="ulh">Unlink Twitch?</h2><button class="x" aria-label="Close" onclick="location.hash='c-home'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Your streams stop showing on Ruken. You can link it again any time.</p><p class="bad1" data-on="nosend">Twitch didn't unlink. Check your Wi-Fi or data, then try again.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='c-home'">Keep it linked</button><button class="alt2 red2" onclick="location.hash='c-home.cunl'"><span data-off="nosend">Unlink</span><span data-on="nosend">Try again</span></button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='c-home'">Keep it linked</button><button class="alt2 red2" data-cl="nosend:retry" onclick="location.hash='c-home.cunl'"><span data-off="nosend">Unlink</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button></div>
 </section>
 <section id="fanq" class="rpanel done" role="dialog" aria-labelledby="fqh">
   <div class="rtop"><h2 id="fqh">Turn fan clips and streams off?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
@@ -2535,11 +2870,13 @@ const v = () => {
   const b = document.body; b.className = (location.hash || '#home').slice(1).split('.').join(' '); const c = b.classList;
   if (c.contains('pad') && c.contains('typing')) c.add('keys');
   if (c.contains('newmem') || c.contains('signedout')) c.add('nomaker', 'nocreator');
+  if (c.contains('gone') && c.contains('games')) c.add('solo');
   document.querySelectorAll('[data-on],[data-off]').forEach((e) => e.classList.toggle('xh', !((!e.dataset.on || M(c, e.dataset.on)) && !(e.dataset.off && M(c, e.dataset.off)))));
-  document.querySelectorAll('[data-cl]').forEach((e) => e.dataset.cl.split(';').forEach((pr) => { const [x, k] = pr.split(':'); if (k) e.classList.toggle(k.trim(), M(c, x)); }));
+  // Several pairs may name the same class: it is on when any of their states holds (so a later pair can't undo an earlier one).
+  document.querySelectorAll('[data-cl]').forEach((e) => { const on = {}; e.dataset.cl.split(';').forEach((pr) => { const [x, k] = pr.split(':'); if (k) on[k.trim()] = on[k.trim()] || M(c, x); }); Object.entries(on).forEach(([k, y]) => e.classList.toggle(k, y)); });
   requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
   scrollTo(0, 0);
-  setTimeout(() => { const t = [...document.querySelectorAll('[data-scrollto]')].find((e) => e.offsetParent && M(c, e.dataset.scrollto)); scrollTo(0, t ? t.getBoundingClientRect().top + scrollY - (innerHeight < 500 ? 44 : 96) : 0); }, 40);
+  setTimeout(() => { const t = [...document.querySelectorAll('[data-scrollto]')].find((e) => e.offsetParent && M(c, e.dataset.scrollto)); scrollTo(0, t && !(innerHeight < 500 && t.closest('.q')) ? Math.max(0, t.getBoundingClientRect().top + scrollY - (innerHeight < 500 ? 44 : innerWidth >= 1000 ? innerHeight * .4 : 96)) : 0); }, 40);
 };
 </script>
 <script>
@@ -2550,10 +2887,10 @@ document.querySelectorAll('.scr > header.top').forEach((t) => {
   t.insertAdjacentHTML('beforeend', '<button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button>');
   t.insertAdjacentHTML('afterend', '<div class="col stl"><div class="skl" aria-label="Loading"><i class="k1"></i><i class="k2"></i><i class="k2"></i><i class="k3"></i></div><div class="card failc"><div class="ctop"><h2>This didn\'t load</h2></div><p class="lede">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div></div>');
 });
-document.querySelectorAll('.cp').forEach((e) => { if (e.textContent.trim() === 'Copy') e.innerHTML = '<span class="c0">Copy</span><span class="c1">✓ Copied</span>'; });
+document.querySelectorAll('.cp').forEach((e) => { if (e.textContent.trim() === 'Copy') e.innerHTML = '<span class="c0">Copy</span><span class="c1"><i data-icon="check"></i>Copied</span>'; });
 document.querySelectorAll('.rpanel .rbot').forEach(host => { const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
   d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span>'; host.appendChild(d); });
-document.querySelectorAll('.rpanel:not(#padhelp) .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x) return;
+document.querySelectorAll('.rpanel .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x) return;
   const l = document.createElement('button'); l.className = 'lnc'; l.setAttribute('aria-label', 'Language'); l.innerHTML = '<i data-icon="globe"></i><span>English</span>'; t.insertBefore(l, x); });
 v(); addEventListener('hashchange', v); addEventListener('load', () => v());
 </script>
