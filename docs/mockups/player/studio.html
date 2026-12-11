@@ -749,6 +749,37 @@
     body:is(.typing, .keys) .q .col > :not(.tbox):not(.qbtns):not(h1) { display: none; }
     body:is(.typing, .keys) .q h1 { font-size: 1.3rem; } body:is(.typing, .keys) .rhd .lede { display: none; }
     body:is(.typing, .keys) .area.tbox { min-height: 0; max-height: 76px; overflow: hidden; } }
+  body.langp .rdim, body.timep .rdim, body.sitesp .rdim { display: block; } body.langp #langp, body.timep #timep, body.sitesp #sitesp { display: flex; }
+  .lrows { display: grid; gap: 6px; max-height: 44vh; overflow: auto; } .lrow { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); text-align: left; }
+  .lrow .tk { display: none; color: var(--pay-light); } .lrow.on { color: var(--pay-light); } .lrow.on .tk { display: inline; }
+  .srch { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 14px; background: var(--felt-raised); color: var(--sage); } .srch .icon { width: 22px; height: 22px; }
+  .tpick { display: flex; align-items: center; justify-content: center; gap: 14px; } .tcol { display: grid; justify-items: center; gap: 6px; } .tcol b { font: 600 2.4rem/1 var(--font-text); min-width: 64px; text-align: center; } .tcol button { width: 52px; height: 52px; border-radius: 16px; background: var(--felt-raised); display: grid; place-items: center; } .tsep { font: 600 2.2rem/1 var(--font-text); }
+  .tampm { display: grid; gap: 8px; margin-left: 10px; } .tampm button { min-width: 72px; min-height: 48px; border-radius: 14px; background: var(--felt-raised); font: 600 1.05rem/1 var(--font-text); } .tampm .on { background: var(--pay); color: #fff; }
+  .sites { display: grid; gap: 10px; } .site { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 14px; background: var(--felt-raised); } .site .plain { min-height: 44px; background: var(--felt); }
+  .sites .sbox { min-height: 52px; padding: 0 16px; border-radius: 14px; display: flex; align-items: center; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18); color: var(--sage); }
+  .tags .dim2 { opacity: .45; } .ring { outline: 3px solid #fff; outline-offset: 3px; }
+  .nosv { font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
+  .area.one { display: block; min-height: 60px; padding: 14px 16px; line-height: 1.4; }
+  .agecard.a18 { box-shadow: inset 0 0 0 2px #ffd59a; } .agecard.a0 { box-shadow: inset 0 0 0 2px #e2625e; } .agecard.a0 .agebig { color: #ffb4ae; }
+  .fgroup .bad1 { margin-top: 8px; font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
+  .cal .days span.ring { outline: 3px solid #fff; outline-offset: 2px; }
+  .cal .days .on::after { content: " ✓"; font-size: .8em; }
+  @media (max-width: 600px) and (orientation: portrait) { .cal { padding-left: 8px; padding-right: 8px; } .cal .days { gap: 4px; } }
+  .hint.rule { display: flex; gap: 8px; align-items: center; color: var(--chalk); font-weight: 600; } .hint.rule .icon { width: 20px; height: 20px; flex: none; color: var(--pay-light); }
+  body.sitesp #s-check { display: block; } body.check.throwq .rdim { display: block; } body.check.throwq #throwq { display: flex; } body.check.throwq #s-games { display: none !important; }
+  .mcheck { flex-wrap: wrap; } .mcheck .rep { display: inline-flex; align-items: center; min-height: 44px; flex-basis: 100%; padding-left: 34px; color: var(--pay-light); font-weight: 600; }
+  .mbad { background: rgb(226 98 94 / .14); } .mbad > .icon { color: #ffb4ae; }
+  #s-check .bad1, #s-sentback .bad1, #s-notin .bad1 { font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
+  @media (max-height: 500px) and (orientation: landscape) { #s-check .lede.ck0 { display: none; } #s-check h1 { font-size: 1.7rem; } #s-check .mcheck { padding: 8px 12px; } }
+  .okfix { grid-column: 1 / -1; font: 600 1rem/1.3 var(--font-text); color: #a8eab3; }
+  body.notin #s-notin { display: block; } body.notin.appealp .tdim { display: block; } body.notin.appealp #appealp { display: flex; }
+  #appealp .bad1 { font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; } .rpanel .go.dim { opacity: .5; }
+  body.keys .rpanel { bottom: var(--kb); max-height: calc(100vh - var(--kb) - 12px); overflow: auto; }
+  @media (max-width: 600px), (max-height: 500px) and (orientation: landscape) { #s-preview .qr { display: none; } }
+  body.autocheck.sitesp .rdim { display: block; }
+  .steps p.bad { margin: 0 -10px; padding: 12px 10px; border-radius: 16px; background: rgb(226 98 94 / .14); box-shadow: inset 0 0 0 2px rgb(226 98 94 / .5); } .steps p.bad b { color: #ffb4ae; }
+  .mcheck > span:not(.spin) { flex: 1 1 0; min-width: 0; }
+  #s-sentback .left .quiet { order: 4; } #s-sentback .left .note { order: 6; }
 </style>
 </head>
 <body class="games">
@@ -973,6 +1004,7 @@
       <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd"><div class="clip" data-scene="moss"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><button class="add wd"><i data-icon="image"></i>Add a picture</button></div>
     </div>
     <p class="hint">Only have upright clips, or only wide ones? That's fine. We make the other shape for you. The clip marked First plays first.</p>
+    <p class="hint rule"><i data-icon="info"></i>No nudity, sex or gore in clips or pictures. Blood is fine.</p>
     <div class="qbtns"><a class="plain" href="#q-files">Back</a><a class="main solid" data-cl="blank going:dim" href="#q-about">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
@@ -983,25 +1015,35 @@
     <span class="count">Question 6 of 9</span>
     <h1>What kind of game is it?</h1>
     <p class="lede">Pick up to 3. Players find games this way.</p>
-    <div class="tags"><button class="on">Jumping</button><button class="on">Cute</button><button class="on">Short levels</button><button>Puzzle</button><button>Racing</button><button>Scary</button><button>Story</button><button>Shooting</button><button>Cozy</button><button>Fighting</button><button>Cards</button><button>Sports</button><button>With friends</button><button>Funny</button><button>Hard</button></div>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="tags"><button data-cl="!nopick:on; pad:ring">Jumping</button><button data-cl="!nopick:on">Cute</button><button data-cl="!nopick:on">Short levels</button><button data-cl="full:dim2">Puzzle</button><button data-cl="full:dim2">Racing</button><button data-cl="full:dim2">Scary</button><button data-cl="full:dim2">Story</button><button data-cl="full:dim2">Shooting</button><button data-cl="full:dim2">Cozy</button><button data-cl="full:dim2">Fighting</button><button data-cl="full:dim2">Cards</button><button data-cl="full:dim2">Sports</button><button data-cl="full:dim2">With friends</button><button data-cl="full:dim2">Funny</button><button data-cl="full:dim2">Hard</button></div>
+    <p class="hint" data-on="full">That's 3. Tap one of yours to swap it.</p>
+    <p class="hint" data-on="nopick">Pick at least 1.</p>
+    <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
+    <div class="qbtns"><a class="plain" href="#q-about">Back</a><a class="main solid" data-cl="nopick:dim" href="#q-facts">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-q-age">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
   <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
-    <span class="count">Question 8 of 9</span>
+    <div class="why" data-on="fixing"><b>Fix this: Who it's for</b><p>There's a bar fight in level 2. Change Fighting to Cartoon.</p></div>
+    <span class="count" data-off="fixing">Question 8 of 9</span>
     <h1>What's in Moss Runner?</h1>
     <p class="lede">Tap what fits. We work out the age from your answers.</p>
-    <div class="fgroup"><h3>Fighting</h3><div class="tags one"><button class="on">None</button><button>Cartoon</button><button>Real-looking</button><button>With blood</button></div></div>
+    <div class="fgroup"><h3>Fighting</h3><div class="tags one"><button data-cl="!fixing:on; pad:ring">None</button><button data-cl="fixing:on">Cartoon</button><button>Real-looking</button><button>With blood</button></div></div>
     <div class="fgroup"><h3>Scary bits</h3><div class="tags one"><button class="on">None</button><button>A little</button><button>Very scary</button></div></div>
     <div class="fgroup"><h3>Rude words</h3><div class="tags one"><button>None</button><button class="on">A few mild ones</button><button>Strong or lots</button></div></div>
-    <div class="fgroup"><h3>Grown-up things</h3><div class="tags"><button class="on">None</button><button>Drinking or smoking</button><button>Drugs</button><button>Sex or nudity</button></div></div>
-    <label class="field"><span>Tell players more (you don't have to)</span><div class="area one">One rude word in a song on level 3.<span class="caret"></span></div></label>
-    <div class="card agecard"><span class="agebig">12+</span><span><b>Moss Runner is for 12 and up</b><small>Players see: "12 and up · A few mild rude words · One rude word in a song on level 3."</small></span></div>
+    <div class="fgroup"><h3>Drinking, smoking or drugs</h3><div class="tags one"><button class="on">None</button><button>Drinking or smoking</button><button>Drugs</button></div></div>
+    <div class="fgroup"><h3>Nudity or sex</h3><div class="tags one"><button data-cl="!age18.!refused:on">None</button><button>A little nudity</button><button data-cl="age18:on">Nudity or sex scenes, nothing shown in detail</button><button data-cl="refused:on">Sex shown in detail</button></div><p class="bad1" data-on="refused">We can't take games that show sex in detail. Pick another answer to go on.</p></div>
+    <div class="fgroup"><h3>Gambling</h3><div class="tags one"><button class="on">None</button><button>With play money</button><button>With real money</button></div></div>
+    <label class="field"><span>Tell players more (you don't have to)</span><div class="area one tbox">One rude word in a song on level 3.<span class="caret"></span></div></label>
+    <div class="card agecard" data-off="age18 refused"><span class="agebig">12+</span><span><b>Moss Runner is for 12 and up</b><small>Players see: "12 and up · A few mild rude words · One rude word in a song on level 3."</small></span></div>
+    <div class="card agecard a18" data-on="age18"><span class="agebig">18+</span><span><b>Moss Runner is for 18 and up</b><small>Only grown-ups who have shown their age can find it or buy its extras. Our team looks at 18+ games before they go live. Players see: "18 and up · Nudity or sex scenes · A few mild rude words."</small></span></div>
+    <div class="card agecard a0" data-on="refused"><span class="agebig">✕</span><span><b>We can't take Moss Runner like this</b><small>Change the red answer to go on.</small></span></div>
     <p class="hint">Change an answer and the age changes with it. We check it too.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
+    <div class="qbtns" data-off="fixing"><a class="plain" href="#q-facts">Back</a><a class="main solid" data-cl="refused:dim" href="#q-when">Next</a><span class="enter">or press Enter ↵</span></div>
+    <div class="qbtns" data-on="fixing"><a class="main solid" href="#sentback.onefix">Done</a></div>
   </div>
 </section>
 <section class="scr q" id="s-q-when">
@@ -1011,32 +1053,19 @@
     <span class="count">Question 9 of 9</span>
     <h1>When can people play it?</h1>
     <div class="choices">
-      <button class="choice"><b>Right away</b><span>As soon as we've checked it.</span></button>
-      <button class="choice on"><b>On a day I pick</b><span>Until then, players can add it to their wishlist.</span></button>
+      <button class="choice" data-cl="now:on" onclick="location.hash='q-when.now'"><b>Right away</b><span>As soon as we've checked it.</span></button>
+      <button class="choice" data-cl="!now:on" onclick="location.hash='q-when'"><b>On a day I pick</b><span>Until then, players can add it to their wishlist.</span></button>
     </div>
-    <div class="card cal">
+    <div class="card cal" data-off="now">
       <div class="mo"><button aria-label="Last month"><i data-icon="back"></i></button>January 2027<button aria-label="Next month"><i data-icon="next"></i></button></div>
-      <div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="on">30</span><span>31</span></div>
+      <div class="days"><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span><span class="h">Sat</span><span class="h">Sun</span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span data-cl="!now.!timeset:on; timeset:on; pad:ring">30</span><span>31</span></div>
     </div>
-    <div class="fgroup"><h3>At what time? (Central Time, CST)</h3><div class="tags"><button>9 AM</button><button class="on">12 PM</button><button>5 PM</button><button>8 PM</button><button>Another time</button></div></div>
-    <p class="hint">Comes out 30 January at 12 PM CST, the same moment for everyone. You can move it later.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
-  </div>
-</section>
-
-
-<!-- The V1 questions, redrawn (owner 16:45 UTC 12-05) -->
-<section class="scr q" id="s-q-line">
-  <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
-  <div class="col">
-    <span class="count">Question 2 of 9</span>
-    <h1>What's Moss Runner about, in one line?</h1>
-    <div class="box tbox tb2" data-cl="blank:rest" data-scrollto="typing keys"><span class="ph" data-on="blank">One line about your game</span><span data-off="blank full">Jump, grab the coins, don't touch the purple things.</span><span data-on="full">Jump, grab the coins, dodge the purple things, save the frogs.</span><span class="caret"></span></div>
-    <p class="hint" data-off="full blank">It shows under the name in the feed. 51 of 60 letters.</p>
-    <p class="hint" data-on="blank">It shows under the name in the feed. Up to 60 letters.</p>
-    <p class="hint warn" data-on="full">60 of 60 letters. That's the most it can hold.</p>
-    <div class="qbtns"><a class="plain" href="#q-name">Back</a><a class="main solid" data-cl="blank:dim" href="#q-files">Next</a><span class="enter">or press Enter ↵</span></div>
+    <div class="fgroup" data-off="now"><h3>At what time? (Central Time)</h3><div class="tags"><button>9 AM</button><button data-cl="!timeset:on">Noon</button><button>5 PM</button><button>8 PM</button><button data-on="timeset" class="on">3:30 PM</button><button onclick="location.hash='q-when.timep'" data-off="timeset">Another time</button><button onclick="location.hash='q-when.timep'" data-on="timeset">Change time</button></div></div>
+    <p class="hint" data-off="now timeset">Comes out 30 January at noon Central Time, the same moment for everyone. You can move it later.</p>
+    <p class="hint" data-on="timeset">Comes out 30 January at 3:30 PM Central Time, the same moment for everyone. You can move it later.</p>
+    <p class="hint" data-on="now">It comes out once we've checked it. We tell you in your studio inbox.</p>
+    <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
+    <div class="qbtns"><a class="plain" href="#q-age">Back</a><a class="main solid" href="#agree">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-q-about">
@@ -1045,9 +1074,12 @@
   <div class="col">
     <span class="count">Question 5 of 9</span>
     <h1>Tell players about Moss Runner</h1>
-    <label class="field"><div class="area">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.<span class="caret"></span></div></label>
-    <p class="hint">It goes on your game page. 212 of 1,000 letters. You can change it later.</p>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <label class="field"><div class="area tbox" data-cl="blank:rest"><span class="ph" data-on="blank">What's it like to play? What makes it fun?</span><span data-off="blank full">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help.</span><span data-on="full">Run through a mossy hill country, grab every coin and keep away from the purple things. Each level is short, so it fits in a coffee break, and the last one hides a frog who needs your help. Twelve levels, three worlds, and a secret one if you find every golden leaf. Play with touch, a controller or a keyboard. Your best times stay on your page so friends can try to beat them. New levels come with every season, free for everyone who has the game. Made by two friends in a small town, with music by a cousin who plays the banjo. If you get stuck, the frog gives hints. If you get really stuck, the frog gives better hints. Moss Runner saves on its own, so you can stop any time and go on later from the same spot, on any phone or computer…</span><span class="caret"></span></div></label>
+    <p class="hint" data-off="full blank">It goes on your game page. 212 of 1,000 letters. You can change it later.</p>
+    <p class="hint" data-on="blank">It goes on your game page. Up to 1,000 letters. You can change it later.</p>
+    <p class="hint warn" data-on="full">1,000 of 1,000 letters. That's the most it can hold.</p>
+    <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
+    <div class="qbtns"><a class="plain" href="#q-clips">Back</a><a class="main solid" data-cl="blank:dim" href="#q-kind">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-q-facts">
@@ -1057,10 +1089,11 @@
     <span class="count">Question 7 of 9</span>
     <h1>Good to know about Moss Runner</h1>
     <p class="lede">Tap everything that's true. Players see this on the game page.</p>
-    <div class="fgroup"><h3>Plays with</h3><div class="tags"><button class="lockd" aria-disabled="true">Touch<i data-icon="lock"></i></button><button class="lockd" aria-disabled="true">Controller<i data-icon="lock"></i></button><button class="on">Keyboard</button><button>Mouse</button></div><p class="must">Every game on Ruken plays with touch and a controller.</p></div>
+    <div class="fgroup"><h3>Plays with</h3><div class="tags"><button class="lockd" aria-disabled="true">Touch<i data-icon="lock"></i></button><button class="lockd" aria-disabled="true">Controller<i data-icon="lock"></i></button><button class="on" data-cl="pad:ring">Keyboard</button><button>Mouse</button></div><p class="must">Every game on Ruken plays with touch and a controller.</p></div>
     <div class="fgroup"><h3>How many can play</h3><div class="tags"><button class="on">Just you</button><button>Two on one screen</button><button>Online with others</button></div></div>
-    <div class="fgroup"><h3>Words in</h3><div class="tags"><button class="on">English</button><button class="on">Spanish</button><button><i data-icon="plus"></i>Add a language</button></div></div>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">Next</button><span class="enter">or press Enter ↵</span></div>
+    <div class="fgroup"><h3>Languages in the game</h3><div class="tags"><button class="on">English</button><button class="on">Spanish</button><button class="on" data-on="langpicked">French</button><button onclick="location.hash='q-facts.langp'"><i data-icon="plus"></i>Add a language</button></div></div>
+    <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
+    <div class="qbtns"><a class="plain" href="#q-kind">Back</a><a class="main solid" href="#q-age">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
 <section class="scr q" id="s-agree">
@@ -1077,60 +1110,81 @@
       <p><i data-icon="check"></i><span><b>We can take a game off</b> if it breaks the rules. We always tell you why.</span></p>
     </div>
     <a class="link"><i data-icon="info"></i>Read the whole deal</a>
-    <div class="qbtns"><button class="plain">Back</button><button class="main solid">I agree</button></div>
+    <div class="qbtns"><a class="plain" href="#q-when">Back</a><a class="main solid" href="#check">I agree</a></div>
   </div>
 </section>
 
 <!-- Check and send (and Waiting, after the press) -->
 <section class="scr" id="s-check">
-  <header class="top"><button class="round" aria-label="Back"><i data-icon="back"></i></button><span class="where"><span class="ck0">Last step</span><span class="ck1">Your games</span></span><button class="later ck0">Finish later</button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='q-when'"><i data-icon="back"></i></button><span class="where"><span class="ck0">Last step</span><span class="ck1">Your games</span></span><button class="later ck0" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="two">
     <div class="left">
       <h1><span class="ck0">Check it, then send</span><span class="ck1">Moss Runner is waiting for a check</span></h1>
       <p class="lede ck0">A person looks at every game before players see it. 12% of games get in.</p>
-      <div class="waitline"><p class="lede">We'll tell you in your studio inbox as soon as it's done.</p><button class="plain">Back to your games</button></div>
-      <button class="plain trybtn"><i data-icon="play"></i>Try it first</button>
-      <div class="note mcheck ck0"><i data-icon="check"></i><span>Our machine checked it: starts in 2.1 seconds, 34 MB. <a class="link">See the report</a></span></div>
-      <button class="main solid sendbtn">Send for a check</button>
-      <button class="throw">Throw this game away</button>
+      <div class="waitline"><p class="lede">We'll tell you in your studio inbox as soon as it's done. You can change things after the check.</p></div>
+      <button class="plain trybtn" data-cl="pad:ring" onclick="location.hash='preview'"><i data-icon="play"></i><span class="ck0">Try it first</span><span class="ck1">Play it</span></button>
+      <div class="note mcheck ck0" data-off="mfail mrun"><i data-icon="check"></i><span>Our machine checked it: starts in 2.1 seconds, 34 MB.</span><button class="link rep" onclick="location.hash='autocheck.clean'">See the report</button></div>
+      <div class="note mcheck mbad ck0" data-on="mfail"><i data-icon="close"></i><span>Our machine found 1 thing to fix.</span><button class="link rep" onclick="location.hash='autocheck'">See the report</button></div>
+      <div class="note mcheck ck0" data-on="mrun"><span class="spin"></span><span>Our machine is trying Moss Runner…</span></div>
+      <p class="bad1" data-on="sendfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
+      <div class="note mbad" data-on="under18"><i data-icon="info"></i><span>You need to be 18 or older to send an 18+ game. Change the answers in Who it's for, or ask an Owner of Pixel Fern who is 18 or older to send it.</span></div>
+      <button class="main solid sendbtn" data-off="under18" data-cl="mfail:dim; mrun:dim; sending:dim" onclick="location.hash='check.waiting'"><span data-off="sending sendfail">Send for a check</span><span data-on="sending">Sending…</span><span data-on="sendfail"><i data-icon="restart"></i>Try again</span></button>
+      <button class="throw" onclick="location.hash='check.throwq'">Throw this game away</button>
       </div>
     <div class="sheet">
-      <div class="ans"><small>Name</small><b>Moss Runner</b><button class="chg">Change</button></div>
-      <div class="ans"><small>In one line</small><b>Jump, grab the coins, don't touch the purple things.</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Game files</small><b>From GitHub: pixelfern/moss-runner</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Clips and pictures</small><b>3 clips, 3 pictures</b><span class="mini"><span class="clipbox up" style="aspect-ratio:9/16"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></span><button class="chg">Change</button></div>
-      <div class="ans"><small>About it</small><b>Run through a mossy hill country, grab every coin…</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Good to know</small><b>Touch, keyboard, controller · Just you · English, Spanish</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Who it's for</small><b>12 and up · A few mild rude words</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Comes out</small><b>30 January 2027, 12 PM CST</b><button class="chg">Change</button></div>
-      <div class="ans"><small>Uses other websites</small><b>None</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Name</small><b>Moss Runner</b><button class="chg" onclick="location.hash='q-name'">Change</button></div>
+      <div class="ans"><small>In one line</small><b>Jump, grab the coins, don't touch the purple things.</b><button class="chg" onclick="location.hash='q-line'">Change</button></div>
+      <div class="ans"><small>Game files</small><b>From GitHub: pixelfern/moss-runner</b><button class="chg" onclick="location.hash='q-files'">Change</button></div>
+      <div class="ans"><small>Clips and pictures</small><b>3 clips, 3 pictures</b><span class="mini"><span class="clipbox up" style="aspect-ratio:9/16"><div class="clip" data-scene="moss"></div></span><span class="clipbox wd" style="aspect-ratio:16/9"><div class="clip" data-scene="mossWide"></div></span></span><button class="chg" onclick="location.hash='q-clips'">Change</button></div>
+      <div class="ans"><small>About it</small><b>Run through a mossy hill country, grab every coin…</b><button class="chg" onclick="location.hash='q-about'">Change</button></div>
+      <div class="ans"><small>Kind of game</small><b>Jumping, Cute, Short levels</b><button class="chg" onclick="location.hash='q-kind'">Change</button></div>
+      <div class="ans"><small>Good to know</small><b>Touch, keyboard, controller · Just you · English, Spanish</b><button class="chg" onclick="location.hash='q-facts'">Change</button></div>
+      <div class="ans"><small>Who it's for</small><b><span data-off="under18">12 and up · A few mild rude words</span><span data-on="under18">18 and up · Nudity or sex scenes</span></b><button class="chg" onclick="location.hash='q-age'">Change</button></div>
+      <div class="ans"><small>Comes out</small><b>30 January 2027, noon Central Time</b><button class="chg" onclick="location.hash='q-when'">Change</button></div>
+      <div class="ans"><small>Uses other websites</small><b><span data-off="siteset">None</span><span data-on="siteset">api.mossrunner.dev</span></b><button class="chg" onclick="location.hash='check.sitesp'">Change</button></div>
     </div>
   </div>
 </section>
 
 <!-- Sent back with reasons -->
 <section class="scr" id="s-sentback">
-  <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Frog Inn</span></header>
+  <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Frog Inn</span></header>
   <div class="two">
     <div class="left">
-      <h1>Frog Inn needs 2 small fixes</h1>
-      <p class="lede">Fix what's marked in red, then send it again. Everything else is fine.</p>
-      <button class="main solid notyet">Fix 2 things first</button>
+      <h1><span data-off="onefix fixed">Frog Inn needs 2 small fixes</span><span data-on="onefix">1 fix left</span><span data-on="fixed">All fixed</span></h1>
+      <p class="lede"><span data-off="fixed">Fix what's marked in red, then send it again. Everything else is fine.</span><span data-on="fixed">Send Frog Inn again. A person looks at the fixes.</span></p>
+      <p class="quiet" data-off="fixed"><span data-off="onefix">Fix 2 things, then send it again.</span><span data-on="onefix">Fix 1 more thing, then send it again.</span></p>
+      <button class="main solid" data-cl="!fixed:dim; pad.fixed:ring" onclick="location.hash='games.oksent'">Send it again</button>
       <a class="link"><i data-icon="info"></i>Why we check games</a>
-      <button class="link">Don't agree? Ask us to look again</button>
+      <button class="link" data-off="appealed apyes apno" onclick="location.hash='sentback.appealp'">Don't agree? Ask us to look again</button>
+      <div class="note" data-on="appealed"><i data-icon="clock"></i><span>We're looking again. A different person looks. We'll tell you in your studio inbox.</span></div>
+      <div class="note" data-on="apyes"><i data-icon="check"></i><span>We looked again and you were right. The fighting answer stays as you had it.</span></div>
+      <div class="note" data-on="apno"><i data-icon="info"></i><span>We looked again. A different person agreed with the fixes, so they stand.</span></div>
     </div>
     <div class="sheet">
-      <div class="ans"><small>Name</small><b>Frog Inn</b><button class="chg">Change</button></div>
-      <div class="ans fix"><small>Clips</small><b>1 upright clip</b><span class="why">The clip shows a title screen for 20 seconds. Show the game being played.</span><button class="chg">Fix it</button></div>
-      <div class="ans"><small>In one line</small><b>Run a tiny inn for frogs.</b><button class="chg">Change</button></div>
-      <div class="ans fix"><small>Who it's for</small><b>Everyone</b><span class="why">There's a bar fight in level 2. Change Fighting to Cartoon.</span><button class="chg">Fix it</button></div>
-      <div class="ans"><small>Kind of game</small><b>Cozy, Funny</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Name</small><b>Frog Inn</b><button class="chg" onclick="location.hash='q-name'">Change</button></div>
+      <div class="ans fix" data-off="onefix fixed"><small>Clips</small><b>1 upright clip</b><span class="why">The clip shows a title screen for 20 seconds. Show the game being played.</span><button class="chg" data-cl="pad:ring" onclick="location.hash='q-clips'">Fix it</button></div>
+      <div class="ans" data-on="onefix fixed"><small>Clips</small><b>2 upright clips</b><span class="okfix">✓ Fixed</span><button class="chg" onclick="location.hash='q-clips'">Change</button></div>
+      <div class="ans"><small>In one line</small><b>Run a tiny inn for frogs.</b><button class="chg" onclick="location.hash='q-line'">Change</button></div>
+      <div class="ans fix" data-off="fixed apyes"><small>Who it's for</small><b>Everyone</b><span class="why">There's a bar fight in level 2. Change Fighting to Cartoon.</span><button class="chg" onclick="location.hash='q-age.fixing'">Fix it</button></div>
+      <div class="ans" data-on="fixed apyes"><small>Who it's for</small><b><span data-on="fixed">10 and up · Cartoon fighting</span><span data-on="apyes">Everyone</span></b><span class="okfix" data-on="fixed">✓ Fixed</span><button class="chg" onclick="location.hash='q-age'">Change</button></div>
+      <div class="ans"><small>Kind of game</small><b>Cozy, Funny</b><button class="chg" onclick="location.hash='q-kind'">Change</button></div>
     </div>
   </div>
 </section>
 
 <!-- A live game's home: the list of rooms -->
+<section class="scr" id="s-notin">
+  <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Puddle Kart didn't get in</h1><p class="lede">A person looked at it on 9 December.</p></div>
+    <div class="why"><b>Why</b><p>Puddle Kart is the same as a game already on Ruken: the same levels, pictures and name as Pond Kart. Games on Ruken must be your own work.</p></div>
+    <div class="card"><div class="ctop"><h3>What you can do</h3></div><p class="quiet">Make it your own, with your own levels and pictures, then add it as a new game. Your clips and answers are kept as a draft.</p><div class="cbot"><button class="main solid" onclick="location.hash='games'">Back to your games</button></div></div>
+    <button class="link" data-off="appealed apno" onclick="location.hash='notin.appealp'">Don't agree? Ask us to look again</button>
+    <div class="note" data-on="appealed"><i data-icon="clock"></i><span>We're looking again. A different person looks. We'll tell you in your studio inbox.</span></div>
+    <div class="note" data-on="apno"><i data-icon="info"></i><span>We looked again. A different person agreed, so Puddle Kart stays off Ruken.</span></div>
+  </div>
+</section>
 <section class="scr" id="s-live">
   <div class="livebg" aria-hidden="true"><div class="clip" data-scene="mossWide"></div></div>
   <header class="top"><button class="round" aria-label="Back to your games"><i data-icon="back"></i></button><span class="where">Your games</span></header>
@@ -1688,32 +1742,36 @@
 
 <!-- S2 Try it before you send it -->
 <section class="scr" id="s-preview">
-  <header class="top"><button class="round" aria-label="Back to Check and send"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <header class="top"><button class="round" aria-label="Back to Check and send" onclick="location.hash='check'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="two">
     <div class="left">
       <h1>Try it first</h1>
       <p class="lede">Play Moss Runner exactly as players will, on any phone or computer. Only your team and your playtesters can open this link. It works for 7 days.</p>
-      <code class="cmd">ruken.io/try/m7Kq2<span class="cp">Copy</span></code>
+      <code class="cmd" data-off="old">ruken.io/try/m7Kq2<span class="cp cpx">Copy</span></code>
+      <div class="why" data-on="old"><b>This link stopped working</b><p>Try links work for 7 days. Make a new one to share.</p></div>
+      <button class="plain" data-on="old" onclick="location.hash='preview'"><i data-icon="restart"></i>Make a new link</button>
       <button class="main solid"><i data-icon="play"></i>Play it here</button>
     </div>
-    <div class="card qr"><span class="qrbox" aria-label="QR code"></span><b>Point your phone's camera here</b><small>It opens the game on your phone.</small></div>
+    <div class="card qr" data-off="old"><span class="qrbox" aria-label="QR code"></span><b>Point your phone's camera here</b><small>It opens the game on your phone.</small></div>
   </div>
 </section>
 
 <!-- S3 The automatic check's report -->
 <section class="scr" id="s-autocheck">
-  <header class="top"><button class="round" aria-label="Back to Check and send"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <header class="top"><button class="round" aria-label="Back to Check and send" onclick="location.hash='check'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="rhd"><h1>Our machine checked it</h1><p class="lede">This ran in a minute, before a person looks. Fix anything red and send again.</p></div>
+    <div class="rhd"><h1>Our machine checked it</h1><p class="lede">Our machine looks before a person does. Fix anything red, then send it.</p></div>
     <div class="card steps">
       <p class="ok"><i data-icon="check"></i><span><b>Starts in 2.1 seconds on a phone</b>Under 5 seconds is great.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>34 MB</b>Up to 500 MB. Smaller starts faster.</span></p>
-      <p class="ok"><i data-icon="check"></i><span><b>Runs smoothly on a cheap phone</b>60 frames a second most of the time.</span></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Runs smoothly on a cheap phone</b>No stutter most of the time.</span></p>
       <p class="ok"><i data-icon="check"></i><span><b>Works with touch, keyboard and controller</b>As you said in Good to know.</span></p>
       <p class="warn"><i data-icon="info"></i><span><b>No sound until the first tap</b>That's normal in browsers. Nothing to do.</span></p>
-      <p class=""><i data-icon="close"></i><span><b>It talks to a website you didn't list</b>api.mossrunner.dev. Add it, or remove it from the game.</span><button class="plain">Add it</button></p>
+      <p class="bad" data-off="clean"><i data-icon="close"></i><span><b>It talks to a website you didn't list</b>api.mossrunner.dev. Add it to your list, or take it out of the game.</span><button class="plain" onclick="location.hash='autocheck.sitesp'">Add it</button></p>
+      <p class="ok" data-on="clean"><i data-icon="check"></i><span><b>Talks only to websites you listed</b>api.mossrunner.dev</span></p>
     </div>
-    <button class="main solid notyet sticky">Fix 1 thing first</button>
+    <button class="main solid notyet sticky" data-off="clean">Fix 1 thing first</button>
+    <button class="main solid sticky" data-on="clean" onclick="location.hash='check.siteset'">Back to Check and send</button>
   </div>
 </section>
 
@@ -1847,12 +1905,14 @@
   </div>
 </section>
 <section id="appealp" class="rpanel done" role="dialog" aria-labelledby="aph">
-  <div class="rtop"><h2 id="aph">Ask us to look again</h2><button class="x" aria-label="Close" onclick="location.hash='sentback'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="aph">Ask us to look again</h2><button class="x" aria-label="Close" onclick="location.hash=document.body.classList.contains('notin')?'notin':'sentback'"><i data-icon="close"></i></button></div>
   <div class="rmid">
   <p>Tell us why you think we got it wrong. A different person looks. You can ask once for each decision.</p>
-  <div class="area" style="min-height:120px;padding:14px;border-radius:18px;background:var(--felt-raised)">The bar fight is a cartoon pie fight. Nobody gets hurt.</div>
+  <div class="area tbox" data-cl="blank:rest" data-scrollto="typing keys" style="min-height:120px;padding:14px;border-radius:18px;background:var(--felt-raised)"><span class="ph" data-on="blank">Why do you think we got it wrong?</span><span data-off="blank"><span data-off="notin">The bar fight is a cartoon pie fight. Nobody gets hurt.</span><span data-on="notin">I made Pond Kart too. It's my own game under another name.</span></span><span class="caret"></span></div>
+  <p class="hint" data-off="blank">56 of 500 letters</p><p class="hint" data-on="blank">Up to 500 letters</p>
+  <p class="bad1" data-on="apfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
   </div>
-  <div class="rbot"><button class="go">Send</button></div>
+  <div class="rbot"><button class="go" data-cl="blank:dim" onclick="location.hash=(document.body.classList.contains('notin')?'notin':'sentback')+'.appealed'"><span data-off="apfail">Send</span><span data-on="apfail">Try again</span></button></div>
 </section>
 
 <!-- S13 What pings you -->
@@ -1877,6 +1937,22 @@
   <div class="rtop"><h2 id="pqh">Pass this to Ruken?</h2><button class="x" aria-label="Close" onclick="location.hash='helpans'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>A person from Ruken answers Ava. We tell Ava: "Ruken is looking at this for Pixel Fern." You still see every message here.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='helpans.passed'">Pass it to Ruken</button><button class="alt2" onclick="location.hash='helpans'">Keep it</button></div>
+</section>
+<section id="langp" class="rpanel done" role="dialog" aria-labelledby="lph">
+  <div class="rtop"><h2 id="lph">Languages in Moss Runner</h2><button class="x" aria-label="Close" onclick="location.hash='q-facts'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="sbox srch"><i data-icon="search"></i><span>Search languages</span></div><div class="lrows"><button class="lrow" data-cl="!never:on">English<span class="tk">✓</span></button><button class="lrow" data-cl="!never:on">Spanish<span class="tk">✓</span></button><button class="lrow" data-cl="langp.fr:on">French<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">German<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Portuguese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Japanese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Korean<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Chinese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Hindi<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Arabic<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Indonesian<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Turkish<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Russian<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Italian<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Polish<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Vietnamese<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Thai<span class="tk">✓</span></button><button class="lrow" data-cl="never:on">Filipino<span class="tk">✓</span></button></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash=document.body.classList.contains('fr')?'q-facts.langpicked':'q-facts'">Done</button></div>
+</section>
+<section id="timep" class="rpanel done" role="dialog" aria-labelledby="tph">
+  <div class="rtop"><h2 id="tph">Pick a time</h2><button class="x" aria-label="Close" onclick="location.hash='q-when'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="tpick"><div class="tcol"><button aria-label="Later hour"><i data-icon="up"></i></button><b>3</b><button aria-label="Earlier hour"><i data-icon="down"></i></button></div><span class="tsep">:</span><div class="tcol"><button aria-label="Later minute"><i data-icon="up"></i></button><b>30</b><button aria-label="Earlier minute"><i data-icon="down"></i></button></div><div class="tampm"><button>AM</button><button class="on">PM</button></div></div><p class="quiet">Central Time. The same moment for everyone.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='q-when.timeset'">Done</button></div>
+</section>
+<section id="sitesp" class="rpanel done" role="dialog" aria-labelledby="sph">
+  <div class="rtop"><h2 id="sph">Websites Moss Runner uses</h2><button class="x" aria-label="Close" onclick="location.hash=document.body.classList.contains('autocheck')?'autocheck':'check'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Games talk to websites for things like high scores. List each one so our check knows it's yours.</p>
+    <div class="sites"><div class="site"><b>api.mossrunner.dev</b><button class="plain">Remove</button></div><div class="sbox tbox"><span>Add a website, like scores.mygame.com</span></div></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash=document.body.classList.contains('autocheck')?'autocheck.clean':'check.siteset'">Done</button></div>
 </section>
 <div class="tdim"></div>
 <section id="invitep" class="rpanel done" role="dialog" aria-labelledby="ivh">
@@ -1905,7 +1981,7 @@
 </section>
 <div class="dim2"></div>
 <section id="throwq" class="rpanel done" role="dialog" aria-labelledby="thh">
-  <div class="rtop"><h2 id="thh"><span data-off="fromq">Throw Night Lap away?</span><span data-on="fromq">Throw Moss Runner away?</span></h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).split('.')[0]"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="thh"><span data-off="fromq check">Throw Night Lap away?</span><span data-on="fromq check">Throw Moss Runner away?</span></h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).split('.')[0]"><i data-icon="close"></i></button></div>
   <div class="rmid">
   <p>Your answers and clips are deleted. This can't be undone.</p>
   <p class="bad1" data-on="thfail">That didn't work. Check your Wi-Fi or data, then try again.</p>
