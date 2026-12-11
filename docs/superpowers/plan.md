@@ -485,7 +485,7 @@ The owner's names (2026-12-06 20:50 UTC): makers make games, members play them, 
 | A maker turns fan clips off for their game; posting one is then refused plainly (owner's card, 20:52 UTC) | 10a | Drawn: studio `#live.fanq` `#live.fanoff`, `#c-pick.coff` |
 | Fan clips in the feed: the creator leads, the maker under it, Play opens the game | 10a | Drawn: feed `#fresh.fanclip` |
 | Live streams from Twitch and Kick in the feed: muted, Watch here, Open on Twitch or Kick, Play (owner, 20:48 UTC) | 10a | Drawn: feed `#fresh.live` `#fresh.live.watch` |
-| A creator's profile: fan clips, linked Twitch or Kick, a live-now mark | 10a | Drawn: profile `#player.creator` `#player.creator.tclips` `#player.creator.onair.tclips` |
+| A creator's profile: fan clips, linked Twitch or Kick, a live-now mark | 10a | Drawn: profile `#player.creator` (Fan clips) `#player.creator.tstreams` `#player.creator.onair` `#player.creator.mine` (Post a fan clip, Creator studio) |
 | Fan clips and live streams of a game on its game page | 10a | Drawn: game `#ruken.fans` |
 | Report a fan clip or a stream | 10a | Drawn: feed `#fresh.fanclip.report` `#fresh.live.report` `#fresh.fanclip.reported` (the feed's report card) |
 | Creator pay from the maker's cut: the maker sets the share and the clips-to-streams split (an engagement pool); the studio room and its numbers; the creator's earnings; payouts on slice 10's rails (owner, 20:54 UTC) | 10a | Needs (mockup step 7, with the money) |
