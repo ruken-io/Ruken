@@ -1557,6 +1557,40 @@ body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !impor
 @media (min-width: 1100px), (max-height: 500px) and (orientation: landscape) { #langp .langs button:nth-child(2) { background-image: none !important; } }
 .gtoast > span:not(:has(button)) { justify-content: flex-start !important; gap: 10px; }
 @media (max-width: 600px) and (orientation: portrait) { .rpanel .rtop.sm { gap: 6px !important; } .rpanel .rtop.sm h2 { font-size: 1.2rem !important; } }
+/* Settings cards, part 2 */
+.d3 .i1, .t-dev2 .i1 { display: none; }
+@media (min-width: 601px) and (max-width: 1099px) and (min-height: 501px) { .d3 .i1, .t-dev2 .i1 { display: inline; } .d3 .i0, .t-dev2 .i0 { display: none; } }
+body.busy.sdev #devp .dev button, body.busy .rpanel .rtop .lnc { opacity: .45; pointer-events: none; }
+@media (max-height: 500px) and (orientation: landscape) { #devp .dev { padding-block: 6px !important; } }
+#devp .dload i { height: 64px !important; } #devp .dload i:last-child { border-bottom: 0 !important; }
+#devp .dload i b { width: 28px !important; height: 28px !important; border-radius: 8px !important; flex: none; }
+#devp .dload i:first-child::after { display: none !important; }
+body.resent #codep .boxes span { color: transparent !important; } body.resent #codep .boxes i { visibility: hidden !important; }
+body:is(.resent, .cmany) #codep .resend { opacity: .5; pointer-events: none; }
+body.cold #codep .resend { background: var(--pay) !important; color: #fff !important; }
+body:is(.keys, .typing).scode #codep .b5 { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
+body.keys.sphone #phonep .phf { box-shadow: inset 0 0 0 3px var(--pay-light) !important; }
+body.blank #phonep .rbot .go { opacity: .5; pointer-events: none; }
+#phonep .phf .cc .p4c { display: none; } body.p4 #phonep .phf .cc .p1c { display: none; } body.p4 #phonep .phf .cc .p4c { display: inline; }
+#ccp .ccl { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; } #ccp .rbot { display: none !important; }
+#ccp .ccl .icon { margin-left: 10px !important; visibility: hidden; display: block !important; width: 24px; } #ccp .ccl .on .icon { visibility: visible; } #ccp .ccl small { margin-left: auto !important; }
+#langp .lg-en .spin { margin-left: auto !important; }
+@media (min-width: 601px) and (max-width: 1099px) and (min-height: 900px) { #langp .langs { max-height: calc(56px * 9.5) !important; } }
+#delp .rbot > :is(.go, .alt2) { min-height: 60px !important; font-size: 1.1rem !important; }
+@media (max-height: 500px) and (orientation: landscape) {
+  body.locked #passp .pwl { grid-column: 1 / -1; } body.pwnew #passp .rmid > .pw2f { grid-column: 1 / -1; }
+  body.nosave #langp .langs { max-height: calc(56px * 2.5) !important; overflow-y: auto !important; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+  body.keys.sphone #phonep .rmid > .fine { display: none !important; } body.keys.sphone #phonep .rmid { -webkit-mask-image: none !important; mask-image: none !important; }
+  body.keys.scode #codep .rmid > .lede { display: none !important; } body.keys.scode #codep .boxes span { height: 52px !important; aspect-ratio: auto !important; } body.keys.scode #codep .rmid { -webkit-mask-image: none !important; mask-image: none !important; }
+  body.keys.slang #langp .rmid { -webkit-mask-image: none !important; mask-image: none !important; } body.keys.slang #langp .lfld { flex: none; }
+  body:is(.noname, .picked).sname #namep .fine.nd0 { grid-column: 2; }
+}
+@media (max-width: 600px) and (orientation: portrait) { body.keys .top { visibility: hidden !important; } }
+@media (min-width: 1100px) { body.les .facts { gap: 6px 14px !important; font-size: .92rem; } }
+/* Page leftovers */
+.who h1 .vb { margin-left: 0 !important; } @media (max-width: 600px), (max-height: 500px) { .who h1 .vb { margin-left: -4px !important; } }
+body.newmk .who > .marks, .who > .marks:not(:has(> :not([hidden]):not(.owork))) { display: none !important; }
+@media (min-width: 601px) { .rpanel .rbot > :is(.go, .alt2) { min-height: 64px; } }
   /* ==== end Fable visual rerun fixes ==== */
 </style>
 </head>
@@ -1602,7 +1636,7 @@ body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !impor
     <section class="feat" aria-label="Their game, playing">
       <div class="clip" data-scene="mossWide"></div>
       <button class="snd glass" aria-label="Sound" onclick="go(document.body.classList.contains('soundon') ? '' : 'soundon')"><span class="sd0"><i data-icon="muted"></i></span><span class="sd1"><i data-icon="sound"></i></span></button>
-      <div class="fbar glass"><span><b>Moss Runner</b></span><button class="play solid" onclick="play()"><i data-icon="play"></i>Play</button></div>
+      <div class="fbar glass"><span><b>Moss Runner</b></span><button class="play solid" onclick="play()"><i data-icon="play"></i><span class="la-en">Play</span><span class="la-es">Jugar</span></button></div>
       <div class="hfail"><b>This video won't play</b><button class="solid" onclick="go('')"><i data-icon="restart"></i>Try again</button></div>
     </section>
     <nav class="chips" aria-label="Their links">
@@ -1685,7 +1719,7 @@ body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !impor
   <nav class="nav glass" aria-label="Main">
     <button aria-label="Feed" onclick="location.href='feed-a-reels.html'"><i data-icon="home"></i></button><button aria-label="Studio" onclick="navto('studio.html#games')"><i data-icon="plus"></i></button><button class="ibell" aria-label="Inbox, 3 new" onclick="navto('inbox.html')"><i data-icon="bell"></i><span class="dot"></span></button><button class="me" aria-label="You" onclick="navto('me')"><i data-icon="you"></i></button>
   </nav>
-  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before others see it.</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Took off Racing</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i>Signed out of the iPad</span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
+  <div class="gtoast" role="status"><span class="t-unf"><span class="tx">Stopped following <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><button onclick="go('followed')">Undo</button></span><span class="t-unfp"><span class="tx">Stopped following <span class="uname">Nora</span></span><button onclick="go(curlist())">Undo</button></span><span class="t-saved"><i data-icon="check"></i>Saved</span><span class="t-held"><i data-icon="check"></i>Saved. We'll check your new picture before others see it.</span><span class="t-wrm"><span class="tx">Taken off your wishlist</span><button onclick="go('glib.gwish')">Undo</button></span><span class="t-chipx"><span class="tx">Took off Racing</span><button onclick="go('feedme')">Undo</button></span><span class="t-dev2"><i data-icon="check"></i><span class="i0">Signed out of the iPad</span><span class="i1">Signed out of the Android tablet</span></span><span class="t-kept"><i data-icon="check"></i>Your account stays</span><span class="t-dev"><i data-icon="check"></i><span class="d-ph d-tb">Signed out of the Windows computer</span><span class="d-pc">Signed out of the iPhone</span></span><span class="t-ffail bad">That didn't save<button onclick="retryfol()"><i data-icon="restart"></i>Try again</button></span></div>
   <div class="wviewer" role="dialog" aria-label="Their work">
     <div class="clip wv0 wp1" data-scene="mossWide"></div><div class="clip wv0 wp2" data-scene="tavern"></div><div class="clip wv0 wp4" data-scene="moss"></div><div class="clip wv1" data-scene="neon"></div>
     <button class="round glass wvx" aria-label="Close" onclick="tab('tworks')"><i data-icon="close"></i></button>
@@ -1754,14 +1788,14 @@ body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !impor
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('sphone.sppw')"><i data-icon="back"></i></button><span class="big nd1"><i data-icon="check"></i></span><h2 id="phoneph"><span class="nd0">New phone number</span><span class="nd1">Phone number changed</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
     <p class="fine nd0">Your number ends in 0142 right now. Type the new one.</p>
-    <label class="fl nd0"><span class="sro">New phone number</span><span class="fld phf"><button class="cc ccd" onclick="go('sphone.ccpick')">+1<i data-icon="down"></i></button><span class="p0">(555) 388-2914<span class="caret"></span></span><span class="p1">(555) 388<span class="caret"></span></span><span class="p2 empty">Your new number<span class="caret"></span></span><span class="p3">(555) 38<span class="caret"></span></span><span class="p4">+44 7700 900123<span class="caret"></span></span></span>
+    <label class="fl nd0"><span class="sro">New phone number</span><span class="fld phf"><button class="cc ccd" onclick="go('sphone.ccpick')"><span class="p1c">+1</span><span class="p4c">+44</span><i data-icon="down"></i></button><span class="p0">(555) 388-2914<span class="caret"></span></span><span class="p1">(555) 388<span class="caret"></span></span><span class="p2 empty">Your new number<span class="caret"></span></span><span class="p3">(555) 38<span class="caret"></span></span><span class="p4">7700 900123<span class="caret"></span></span></span>
       <span class="ferr e-short">That phone number looks too short. Check it and try again.</span><span class="ferr e-used">Someone already uses this number on Ruken. Type a different one.</span><span class="ferr e-shut">Ruken isn't open in that country yet.</span></label>
     <p class="fine nd0">We text a code to check it's yours.</p>
     <p class="lede nd1">From now on, sign in with (555) 388-2914. We also texted your old number to say it changed.</p></div>
   <footer class="rbot"><p class="sbad e-many">You asked for a lot of codes. Wait a little, then try again.</p><p class="sbad nc">No connection. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go(document.body.classList.contains('phonedone') ? 'settings' : 'scode')"><span class="g0">Text me the code</span><span class="g5"><span class="spin"></span>Texting you</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g9">Done</span></button></footer>
 </section>
 <section id="sppwp" class="rpanel" role="dialog" aria-labelledby="sppwph">
-  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="sppwph">Type your password first</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
+  <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="sppwph">Your password first</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid"><p class="lede">So nobody else can change your number.</p>
     <label class="fl">Your password<span class="fld"><span class="q1">••••••••••</span><span class="caret"></span></span><span class="ferr e-wrong">That password doesn't match. Try again.</span></label></div>
   <footer class="rbot"><button class="go pf" onclick="go('sphone')">Next</button><button class="linkish" onclick="go('spass.forgot')">Forgot your password?</button></footer>
@@ -1798,7 +1832,7 @@ body.lq1 #langp .lg-es { background-image: none !important; border-top: 0 !impor
   <div class="rmid">
     <div class="devs"><div class="dev"><span class="d-ph"><i data-icon="phone"></i></span><span class="d-tb"><i data-icon="tablet"></i></span><span class="d-pc"><i data-icon="laptop"></i></span><span><b><span class="d-ph">This phone</span><span class="d-tb">This tablet</span><span class="d-pc">This computer</span></b><small><span class="d-ph">iPhone</span><span class="d-tb">iPad</span><span class="d-pc">Mac</span></small></span><span class="here">You're here</span></div>
     <div class="dev d2"><span class="d-ph d-tb"><i data-icon="laptop"></i></span><span class="d-pc"><i data-icon="phone"></i></span><span><b><span class="d-ph d-tb">Windows computer</span><span class="d-pc">iPhone</span></b><small>2 days ago · Texas</small></span><button class="pf" onclick="go('sdev.devout')">Sign out</button></div>
-    <div class="dev d3"><i data-icon="tablet"></i><span><b>iPad</b><small>3 weeks ago · Texas</small></span><button onclick="go(document.body.classList.contains('devout') ? 'sdev.devall' : 'sdev.devipad')">Sign out</button></div></div>
+    <div class="dev d3"><i data-icon="tablet"></i><span><b><span class="i0">iPad</span><span class="i1">Android tablet</span></b><small>3 weeks ago · Texas</small></span><button onclick="go(document.body.classList.contains('devout') ? 'sdev.devall' : 'sdev.devipad')">Sign out</button></div></div>
     <div class="pl fload dload"><i><b></b></i><i><b></b></i><i><b></b></i></div>
     <p class="lede donly">You're only signed in here.</p>
     <p class="sbad dfail">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p>
