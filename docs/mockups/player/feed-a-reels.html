@@ -786,7 +786,7 @@
   .pnow i { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #a8eab3; box-shadow: 0 0 0 2px rgb(0 0 0 / .2); }
   .pnow i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #a8eab3; opacity: .7; }
   @media (max-width: 600px) and (orientation: portrait) { .pnow { margin-left: 10px; font-size: .95rem; } .pnow i { width: 10px; height: 10px; } }
-  body.fanclip #report .rfc, body.live #report .rlv, body.fanclip #reported .rfc, body.live #reported .rlv { display: inline; }
+  body.fanclip #report b.rfc, body.live #report b.rlv { display: block; } body.fanclip #report .rfc, body.live #report .rlv, body.fanclip #reported .rfc, body.live #reported .rlv { display: inline; }
   body:is(.fanclip, .live) #report .rgm, body:is(.fanclip, .live) #reported .rgm { display: none; }
   body.fanclip #report .what .thumb .clip, body.live #report .what .thumb .clip { display: none !important; } #report .what .thumb .clip.cfc { display: none !important; }
   body:is(.fanclip, .live) #report .what .thumb .clip.cfc { display: block !important; }
@@ -986,7 +986,7 @@
   <section id="report" class="rpanel" role="dialog" aria-labelledby="rph">
     <header class="ptop"><h2 id="rph"><span class="rgm">Report this game</span><span class="rfc">Report this fan clip</span><span class="rlv">Report this stream</span></h2><button class="x" aria-label="Close"><i data-icon="close"></i></button></header>
     <div class="pbody">
-    <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span><span class="clip cfc" data-scene="moss"></span></span><b><span class="rgm">Moss Runner</span><span class="rfc">Rosa's fan clip</span><span class="rlv">Rosa, live on Twitch</span></b><span><span class="rgm">by Pixel Fern</span><span class="rfc">of Moss Runner</span><span class="rlv">playing Moss Runner</span></span></div>
+    <div class="what"><span class="thumb"><span class="clip" data-scene="mossWide"></span><span class="clip cfc" data-scene="moss"></span></span><b class="rgm">Moss Runner</b><b class="rfc">Rosa's fan clip</b><b class="rlv">Rosa, live on Twitch</b><span><span class="rgm">by Pixel Fern</span><span class="rfc">of Moss Runner</span><span class="rlv">playing Moss Runner</span></span></div>
     <p class="q">What's wrong with it?</p>
     <div class="why"><button>It doesn't work</button><button class="on k pf">It's not OK for kids</button><button>It's mean or hateful</button><button>It's a scam or asks for passwords</button><button>It's someone else's game</button><button class="oth">Something else</button></div>
     <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">It asks for my address</span></label>
