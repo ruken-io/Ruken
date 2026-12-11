@@ -1139,7 +1139,6 @@
   @media (max-width: 600px) and (orientation: portrait) { #invitepl .faces { gap: 8px; flex-wrap: nowrap; } #invitepl .face { min-width: 0; flex: 1 1 0; } #invitepl .face > span:first-child { width: 52px; height: 52px; } }
   @media (max-height: 500px) and (orientation: landscape) { #invitepl .rmid { gap: 6px; } #invitepl .face > span:first-child { width: 44px; height: 44px; border-radius: 14px; } #invitepl .face { gap: 3px; font-size: .85rem; } #invitepl .nlk { min-height: 32px; } #invitepl .fh { font-size: .95rem; } }
   #invitepl .rbot { gap: 14px; }
-  @media (min-width: 1000px) { .rpanel { width: min(600px, 100% - 64px); } }
   body.nothing #s-r-page .card .cbot { border-top: 0; } #s-r-page .card > p.none1 { font-size: 1.05rem; }
   .empty .lede { max-width: 46ch; text-wrap: balance; } .empty .main { margin-top: 10px; }
   @media (max-height: 500px) and (orientation: landscape) { .empty { grid-template-columns: auto minmax(0, 1fr); text-align: left; justify-items: start; column-gap: 16px; } .empty .big { display: grid !important; width: 48px; height: 48px; grid-row: 1 / span 2; } .empty .big .icon { width: 26px; height: 26px; } .empty > :not(.big) { grid-column: 2; } }
@@ -1254,6 +1253,150 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 .qbtns .plain { align-self: stretch; }
 
   /*VFX-END*/
+  /*CFX-START*/
+  /* ---- Consistency pass fixes (2026-12-11, studio-consistency batches 1-24). One look each, the approved pages' look. ---- */
+  /* Cards: 560 on a computer (the 600 rule above it is gone), 600 on an upright tablet, 640 sideways, sheets on a phone.
+     The language button in a card is the globe alone, as on the game page and Join. */
+  .rpanel .rtop .lnc { width: 52px; height: 52px; padding: 0; border-radius: 50%; corner-shape: squircle; justify-content: center; }
+  .rpanel .rtop .lnc span { display: none !important; } .rpanel .rtop .lnc .icon { width: 24px; height: 24px; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .rpanel .rtop .lnc { width: 44px; height: 44px; } }
+  /* Confirm cards follow the game page: the blue button does what the card asks, the felt button under it keeps things as they
+     are (and holds the gamepad ring). Buttons stack; sideways they sit side by side. */
+  .rpanel .rbot { grid-template-columns: 1fr !important; }
+  .rpanel .alt2 { min-height: 58px; border-radius: 26px; corner-shape: squircle; background: var(--felt-raised); color: var(--chalk); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .rpanel .alt2.red2, .rpanel .alt2[style*="ffb4ae"] { color: #ffb4ae !important; }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .rpanel .alt2 { min-height: 48px; } }
+
+  /* One failed look, the approved pages' one: coral words (600, 1rem), no box, no tint, no ring; the button that did the
+     job turns into Try again with the round arrow, at its usual size. A one-tap change that didn't save stays a toast. */
+  body.nostart .failed:not(.cf), body.copyfail .failed.cf { background: none !important; box-shadow: none !important; padding: 0 !important; gap: 6px !important; }
+  .failed b { font: 600 1rem/1.4 var(--font-text) !important; color: #ffb4ae; } .failed span { font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; }
+  .failed .fretry { min-height: 52px; padding: 0 20px; font-size: 1.05rem; margin-top: 4px; }
+  body:is(.zfail, .zbig, .znoidx) #s-q-files .upl, body:is(.cfail, .clong, .cshort, .cnovid, .cbig) #s-c-up .upl { box-shadow: none !important; }
+  body:is(.zfail, .zbig, .znoidx) #s-q-files .ub :is(b, small), body:is(.cfail, .clong, .cshort, .cnovid, .cbig) #s-c-up .ub :is(b, small) { color: #ffb4ae !important; font-weight: 600; }
+  .clipnote p { font: 600 1rem/1.4 var(--font-text); color: #ffb4ae; } .clipnote .main { min-height: 52px; padding: 0 20px; font-size: 1.05rem; }
+  body.lkfail p.lfail { display: block !important; margin: 0; }
+
+  /* Row buttons, one look each (game page: Change and Delete are buttons, Delete in pink words; Copy link turns to Copied):
+     Change, Copy, Take back and Remove are the same small button, one step lighter or darker than what they sit on. */
+  :is(.chg, .cp, .rmlink.plain, .mem > .plain, .pbtns .plain) { min-height: 44px; padding: 0 16px; border-radius: 14px; font: 600 .95rem/1 var(--font-text); color: var(--chalk); }
+  .cp { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 104px; } .cp .c0 { display: inline-flex; align-items: center; gap: 6px; } .cp .icon { width: 16px; height: 16px; }
+  body.copied .cp.cpx { color: #a8eab3; } body.copied .cp.cpx .c0 { display: none; }
+  .card :is(.chg, .cp, .mem > .plain, .pbtns .plain) { background: var(--felt); }
+  :is(.sheet.card, .scr > .col, .left) > .ans :is(.chg, .cp), .sheet.card .ans :is(.chg, .cp), .rmlink.plain { background: var(--felt-raised); }
+  .rmlink.plain { color: #ffb4ae !important; justify-self: start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 20px; }
+  .card .rmlink.plain { background: var(--felt); }
+  /* Code and link boxes: the field look (felt with a raised edge), Copy inside it; no near-black. */
+  .cmd { background: var(--felt) !important; box-shadow: inset 0 0 0 2px var(--felt-raised); }
+  .cmd .cp { background: var(--felt-raised) !important; margin-left: 0; }
+
+  /* The page's add button sits on the title line at the right on every list page (Store, Clips, Achievements, Team, and now
+     Languages, Talks, Playtesters); on an upright phone it drops under the words, full width. */
+  .head:has(> .rhd) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; row-gap: 6px; align-items: center; }
+  .head > .rhd { display: contents; } .head > .rhd > h1 { grid-column: 1; grid-row: 1; } .head > .rhd > .lede { grid-column: 1 / -1; grid-row: 2; }
+  .head:has(> .rhd) > :is(.main, a.main) { grid-column: 2; grid-row: 1; }
+  @media (max-width: 600px) and (orientation: portrait) { .head:has(> .rhd) > :is(.main, a.main) { grid-column: 1 / -1; grid-row: 3; width: 100%; margin-top: 6px; } }
+  body.sent #s-helpans .hatoast { display: flex; }
+
+  /* Questions: on an upright tablet Back and Next sit in the bottom bar on every step, as on a phone and sideways (the short
+     steps no longer keep them under the words), so Next is always in the same place. */
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) {
+    body:not(.keys):not(.typing) .q .qbtns { position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 4; padding: 14px max(32px, calc((100vw - 760px) / 2)) 22px !important; background: var(--felt) !important; justify-content: flex-end; box-shadow: 0 -1px 0 rgb(255 255 255 / .08) !important; }
+    body:not(.keys):not(.typing) .q .col { padding-bottom: 140px; min-height: 0 !important; }
+  }
+
+  /* One gap under a page title: 6px to its line, as on the room pages. */
+  #s-check .left > h1 + .lede, #s-sentback .left > h1 + .lede { margin-top: -10px; } #s-notin .rhd { gap: 6px; }
+  @media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) { #s-sentback .left > h1 + .lede { margin-top: -22px; } }
+  .notyet { background: #0b4a72 !important; color: rgb(255 255 255 / .6) !important; }
+
+  /* A page's one main button runs the full width of its column or card, as on Check, Sent back and Your games. */
+  #s-notin .card .cbot .main, #s-live .main[data-on~="prelaunch.!held"] { width: 100%; justify-content: center; }
+  #s-notin .card .cbot { display: grid; }
+
+  /* Wide pages (a live game's home, Numbers, OK a change, one fan clip) are one width, 1000 on a computer, and on an upright
+     tablet they use the same 680 column as every other page, so the top row and the content share their edges. */
+  .col.wide { width: min(1000px, 100% - 32px); }
+  @media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { #s-live .col, #s-c-clip .col, #s-r-numbers .col.wide, #s-okchange .col { width: min(680px, 100% - 32px) !important; } }
+  /* Add a clip is a card like Add a language: the page dims behind it. */
+  body.clips.addp .rdim { display: block; } body.clips.addp #caddp { display: flex; }
+  #caddp .drop { min-height: 150px; }
+  /* A line already looked at: the green done words, then the same Change it button as a line still to look at. */
+  .lk .cbot .okd { color: #a8eab3; display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+  /* Picked price: the pale ring and the drawn tick, like every other pick. */
+  .prices button.on { position: relative; } .prices button.on::after { content: ""; position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; background: var(--tk); }
+  @media (max-width: 600px) and (orientation: portrait) { .prices button.on::after { top: 6px; right: 6px; width: 14px; height: 14px; } }
+  /* Locked chips (Touch, Controller): the tick goes after the word like every picked chip, the lock after it. */
+  .tags .lockd::before { display: none !important; }
+  .tags .lockd::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -4px; background: var(--tk); order: 3; }
+  .tags .lockd { display: inline-flex; align-items: center; } .tags .lockd .icon { order: 4; margin: 0 0 0 6px; }
+  #s-agent .quiet .link { text-decoration: none; color: var(--pay-light); }
+  .rbot .said { display: flex; align-items: center; gap: 6px; margin: 0; } .rbot .said .icon { width: 18px; height: 18px; }
+  
+/* batch 5 */
+.onairbar { box-shadow: inset 0 0 0 2px rgb(167 212 228 / .45); }
+.onairbar .livedot { align-self: flex-start; margin-top: 6px; }
+.cempty .big { background: var(--felt); color: var(--pay-light); corner-shape: squircle !important; }
+.cempty { gap: 12px; } .empty { gap: 12px; }
+.gp.on { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .14); } .gp.on b { color: var(--pay-light); }
+.plat2.pdone b { color: var(--pay-light); }
+.card .cbot .link, .heldnote .link, .vsentnote .link { color: var(--pay-light); }
+
+/* batch 8 */
+#s-preview .cmd { display: flex; justify-self: stretch; width: 100%; }
+#s-golive .top > .round[aria-label="Close"] { order: 3; margin-left: auto; } #s-golive .top .where { order: 2; } #s-golive .top .lnc { order: 1; margin-left: 0; }
+
+/* batch 9 */
+@media (max-width: 600px) and (orientation: portrait) { .achw { grid-template-columns: minmax(0, 1fr) !important; } .achw .cp { justify-self: start; margin: -6px 0 12px 78px !important; } :is(#s-r-page, #s-r-numbers) .top .where { visibility: hidden; } }
+
+/* batch 10 */
+.rpanel .rmid { padding-bottom: 14px; }
+p.bad1, .quiet.bad1 { color: #ffb4a8 !important; font-weight: 600; }
+body.nofind #s-invitep .tbox, body.nofind .rpanel .tbox { box-shadow: inset 0 0 0 3px #ffb4a8 !important; }
+
+/* batch 11 */
+.card p .plain { min-height: 44px; }
+@media (max-width: 600px) and (orientation: portrait) { .stats .stat:nth-child(-n+2) small { min-height: 40px; } .stats .stat { align-content: start; } }
+.card .plain.dim { box-shadow: none !important; background: var(--felt) !important; opacity: .55; }
+
+/* batch 12 */
+@media (max-width: 600px) and (orientation: portrait) { #s-c-clip .cbtns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; justify-self: stretch; } #s-c-clip .cbtns > * { width: 100%; justify-content: center; } }
+
+/* batch 13-14 */
+@media (max-height: 500px) and (orientation: landscape) { .scr > .two { margin-left: 12px; margin-right: 12px; } }
+body.passed #s-helpans .hatoast2 { display: flex; }
+
+@media (max-height: 500px) and (orientation: landscape) { body.keys .q .qbtns { position: static !important; padding: 8px 0 0; background: none; } }
+#s-home .hgo.main { width: 100%; justify-content: center; }
+
+@media (max-width: 600px) and (orientation: portrait) { body:is(.keys, .typing) .q .col > .hint { display: none; } }
+
+/* batch 16 */
+@media (max-height: 500px) and (orientation: landscape) { .col.wide { width: calc(100% - 24px) !important; max-width: none !important; margin-left: 12px !important; margin-right: 12px !important; } .rpanel .choices .choice > span { display: none; } }
+body.bundled #s-r-store .toast { display: flex; }
+
+@media (max-height: 500px) and (orientation: landscape) { #invitep .rmid > small.quiet { display: none; } #invitep .tbox { min-height: 48px !important; } #invitep .choice > :not(b) { display: none !important; } #leavep .rmid > p { font-size: .92rem; } }
+
+/* batch 17-18 */
+@media (max-height: 500px) and (orientation: landscape) { body.cfail #s-c-up .upl { grid-template-columns: 72px minmax(0, 1fr) auto auto; }
+  .cempty { grid-template-columns: auto minmax(0, 1fr); text-align: left; justify-items: start; column-gap: 16px; padding: 16px 20px; } .cempty .big { width: 48px; height: 48px; grid-row: 1 / span 2; } .cempty .big .icon { width: 26px; height: 26px; } .cempty > :not(.big) { grid-column: 2; } }
+
+/* batch 19-20 */
+@media (min-width: 1000px) { body.keys .q .qbtns { justify-content: flex-end; padding-left: 0; padding-right: 0; } }
+
+/* batch 21 */
+.sheet.card { padding-left: 0 !important; padding-right: 0 !important; background: none !important; }
+#s-r-post .hint, #s-r-post .col > p.quiet:last-child { text-align: left; }
+
+/* batch 22 */
+:is(.mem, .faces, .switcher, .askrow, .hist, .ib, .rev .who) .avatar { corner-shape: squircle !important; }
+.rpanel .fh { font: 400 .95rem/1.3 var(--font-text); color: var(--sage); }
+
+/* batch 23-24 */
+body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !important; opacity: .7; } body.busy #s-c-say .tbox .caret { display: none !important; }
+
+#s-agent b { overflow-wrap: anywhere; }
+/*CFX-END*/
 </style>
 </head>
 <body class="games">
@@ -1271,7 +1414,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <a class="htile tmk pf" href="#games" data-cl="nomaker:noring" onclick="if (document.body.classList.contains('nomaker')) { event.preventDefault(); location.hash = 'gamesempty'; }">
         <span class="hart mk" aria-hidden="true"><span class="clip" data-scene="mossWide"></span></span>
         <span class="htxt"><b>Maker studio</b><small class="h0">Pixel Fern · 3 games</small><small class="h1">Make games? Put yours on Ruken.</small></span>
-        <span class="hmeta h0" onclick="event.preventDefault(); location.hash = 'inbox'"><span class="hdot">3</span>new in your studio inbox</span>
+        <span class="hmeta h0" onclick="event.preventDefault(); location.hash = 'inbox'"><span class="hdot">3</span>new in your Studio inbox</span>
         <span class="hgo h1 main solid" data-cl="pad.nomaker:ring" onclick="event.preventDefault(); event.stopPropagation(); location.hash = 'q-maker'"><i data-icon="plus"></i>Add a game</span>
         <i data-icon="next" class="harr"></i>
       </a>
@@ -1358,7 +1501,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <span class="ub"><b><span class="ug">Sending your clip</span><span class="uf">It didn't send</span><span class="ul"><span data-on="clong">It's 1 minute 40 seconds</span><span data-on="cshort">It's 8 seconds</span><span data-on="cnovid">We can't open this video</span><span data-on="cbig">This video is too big</span></span><span class="uo">Ready</span></b>
         <small class="ug">We make it small so it starts fast.</small><small class="uf">Check your Wi-Fi or data, then try again.</small><small class="ul"><span data-on="clong">Fan clips are 15 to 60 seconds. Cut it shorter, then pick it again.</span><span data-on="cshort">Fan clips are 15 to 60 seconds. Pick a longer one.</span><span data-on="cnovid">Save it again as a video from your phone or editor, then pick it.</span><span data-on="cbig">Fan clips can be up to 1 GB. Save it smaller, then pick it again.</span></small><small class="uo">Upright · 0:42</small>
         <span class="bar ug"><i style="width:64%"></i></span></span>
-      <button class="plain ug" onclick="location.hash='c-up'">Stop</button><a class="main solid uf pf" href="#c-up.cgoing"><i data-icon="restart"></i>Try again</a><button class="plain uf" onclick="location.hash='c-up'">Pick another</button><button class="plain ul" onclick="location.hash='c-up'">Pick another</button><button class="plain uo" onclick="location.hash='c-up'">Change</button></div>
+      <button class="plain ug" onclick="location.hash='c-up'">Stop</button><a class="main solid uf pf" href="#c-up.cgoing"><i data-icon="restart"></i>Try again</a><button class="plain uf" onclick="location.hash='c-up'">Pick another video</button><button class="plain ul" onclick="location.hash='c-up'">Pick another video</button><button class="plain uo" onclick="location.hash='c-up'">Pick another video</button></div>
     <div class="qbtns"><button class="plain" onclick="if (document.body.classList.contains('fromgame')) location.href='game.html#ruken.fans'; else location.hash='c-pick'">Back</button><button class="main solid nx" data-cl="pad.cdone:ring; !cdone:dim" onclick="if (document.body.classList.contains('cdone')) location.hash='c-say'">Next</button></div>
   </div>
 </section>
@@ -1402,7 +1545,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <p class="lede k3">Marsh Co. turned fan clips off for Bog Bash, so nobody sees it now. If they turn them on again, it's back in the feed.</p>
       <div class="cnums k0"><span><b>2,310</b><small>watched it</small></span><span><b>184</b><small>tapped Play</small></span><span><b>1.2k</b><small>likes</small></span></div>
       <p class="bad1" data-on="delfail">It didn't delete. Check your Wi-Fi or data, then try again.</p>
-      <div class="cbtns"><a class="main solid k2 pf" data-cl="pad:ring" href="#c-up.nlap"><i data-icon="film"></i>Pick a new video</a><a class="plain k0 pf" data-cl="pad:ring" href="feed-a-reels.html#fresh.fanclip"><i data-icon="play"></i>See it in the feed</a><a class="plain k0" href="feed-a-reels.html#fresh.fanclip.share"><i data-icon="share"></i>Share</a><button class="plain del" onclick="location.hash='c-home.cdel'"><i data-icon="bin"></i><span data-off="delfail">Delete clip</span><span data-on="delfail">Delete clip</span></button></div>
+      <div class="cbtns"><a class="main solid k2 pf" data-cl="pad:ring" href="#c-up.nlap"><i data-icon="film"></i>Pick another video</a><a class="plain k0 pf" data-cl="pad:ring" href="feed-a-reels.html#fresh.fanclip"><i data-icon="play"></i>See it in the feed</a><a class="plain k0" href="feed-a-reels.html#fresh.fanclip.share"><i data-icon="share"></i>Share</a><button class="plain del" onclick="location.hash='c-home.cdel'"><i data-icon="bin"></i><span data-off="delfail">Delete clip</span><span data-on="delfail">Delete clip</span></button></div>
       <button class="link cappl" data-on="cback" data-off="cappealed" onclick="location.hash='c-clip.cback.cappealp'">Don't agree? Ask us to look again</button>
     </div>
   </div>
@@ -1414,7 +1557,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="col">
     <h1>Link where you stream</h1>
     <p class="lede">When you go live playing a Ruken game, members see your stream in the feed and on the game's page. We only see that you're live and what you're playing.</p>
-    <div class="lfail note bad"><i data-icon="info"></i><span>Twitch didn't link. Try again, and say yes on Twitch.</span></div>
+    <p class="lfail bad1">Twitch didn't link. Check your Wi-Fi or data, then try again, and say yes on Twitch.</p>
     <div class="note bad" data-on="lktaken"><i data-icon="info"></i><span>That Twitch is linked to another member. Sign in to Twitch as you, then try again.</span></div>
     <div class="note" data-on="lkwait"><span class="spin"></span><span>Say yes on Twitch. We're waiting for you here.</span></div>
     <button class="plain lkcancel" data-on="lkwait" onclick="location.hash='c-link'">Cancel</button>
@@ -1428,14 +1571,14 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home'"><i data-icon="back"></i></button><button class="switcher" onclick="location.hash='games.switchp'"><span data-off="editor viewer solo"><span class="avatar" style="background:linear-gradient(135deg,#9b6bff,#ff6b8b)"></span></span><span data-on="editor viewer"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span></span><span data-on="solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span class="sn"><span data-off="editor viewer solo">Pixel Fern</span><span data-on="editor viewer">Frog Friends</span><span data-on="solo">Mia</span></span><i data-icon="down"></i></button><button class="round padq" aria-label="Gamepad help" onclick="location.hash=location.hash.slice(1)+'.padhelp'"><i data-icon="pad"></i><b>?</b></button><button class="round inboxbtn" aria-label="Studio inbox, 3 new" onclick="location.hash='inbox'"><i data-icon="bell"></i><span class="dot">3</span></button></header>
   <div class="col">
     <div class="head"><span class="hgrp"><span class="rate"><i data-icon="star"></i>12% of games get in</span><h1>Your games</h1></span><button class="main solid pf" data-off="editor viewer joined" onclick="location.hash='q-name'"><i data-icon="plus"></i>Add a game</button></div>
-    <p class="quiet" data-on="editor joined">You're <b>Can edit</b> here: you change game pages, clips, updates, achievements and talks, and an Owner OKs each change. Only an Owner adds a game.</p>
-    <p class="quiet" data-on="viewer">You're <b>Can see numbers</b> here: tap a game to see its numbers and reviews. You can't change anything.</p>
+    <p class="quiet" data-on="editor joined">You can edit here: you change game pages, clips, updates, achievements and talks, and an Owner OKs each change. Only an Owner adds a game.</p>
+    <p class="quiet" data-on="viewer">You can see numbers here: tap a game to see its numbers and reviews. You can't change anything.</p>
     <button class="studio" onclick="location.hash='studiohome'" data-cl="pad.viewer:ring; pad.editor:ring"><span class="faces" data-off="editor viewer solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span><span class="faces" data-on="editor viewer"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span class="faces" data-on="solo"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span></span><span><b><span data-off="editor viewer solo">Pixel Fern <span class="vb" title="Verified maker"><i data-icon="verified"></i></span></span><span data-on="editor viewer">Frog Friends</span><span data-on="solo">Mia</span></b><small data-off="editor viewer solo joined">Your studio · 3 people</small><small data-on="editor joined">Can edit · 4 people</small><small data-on="viewer">Can see numbers · 4 people</small><small data-on="solo">Just you</small></span><span class="plain">Team and settings</span></button>
     <button class="askrow" onclick="location.hash='okchange'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's page</b><small>It needs your OK before we check it.</small></span><span class="plain">Look at it</span></button>
     <div class="glist2" data-off="editor viewer solo">
     <button class="game" onclick="location.hash='live'" data-on="!allrows"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state live">Live</span><small>1,240 people played this week</small></span><i data-icon="next"></i></button>
     <button class="game" onclick="location.hash='live.prelaunch'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner</b><span class="state wait">Comes out 30 January</span><small>312 people wishlisted it</small></span><i data-icon="next"></i></button>
-    <button class="game" onclick="location.hash='waiting'" data-on="!allrows"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you in your studio inbox.</small></span><i data-icon="next"></i></button>
+    <button class="game" onclick="location.hash='waiting'" data-on="!allrows"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state wait">Waiting for a check</span><small>Sent 2 hours ago. We'll tell you in your Studio inbox.</small></span><i data-icon="next"></i></button>
     <button class="game" onclick="location.hash='sentback'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="tavern"></div></span><span><b>Frog Inn</b><span class="state back">Sent back</span><small>2 small fixes</small></span><i data-icon="next"></i></button>
     <div class="gwrap" data-on="!thrown"><button class="game" onclick="location.hash='q-about'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Night Lap</b><span class="state">Not finished</span><small>Go on from question 5.</small></span><i data-icon="next"></i></button><button class="throw tdraft" data-off="joined" onclick="location.hash='throwq'"><i data-icon="bin"></i>Throw Night Lap away</button></div>
     <button class="game" onclick="location.hash='offhome'" data-on="allrows"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Bog Run</b><span class="state back">Off Ruken</span><small>You took it off on 2 December. Players' saves are kept.</small></span><i data-icon="next"></i></button>
@@ -1448,7 +1591,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <button class="game" onclick="location.hash='live'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cloud Hop</b><span class="state live">Live</span><small>96 people played this week</small></span><i data-icon="next"></i></button>
     </div>
   </div>
-  <div class="toast" role="status"><i data-icon="check"></i><span data-on="thrown">Night Lap thrown away</span><span data-on="saved">Saved. Go on any time from here.</span><span data-on="joined">You're in Pixel Fern</span><span data-on="gone">You left Pixel Fern. Leo is its Owner now, and we told Leo.</span><span data-on="oksent">Sent for a check. We'll tell you in your studio inbox.</span><span data-on="sentbk">Sent back to Leo</span></div>
+  <div class="toast" role="status"><i data-icon="check"></i><span data-on="thrown">Night Lap thrown away</span><span data-on="saved">Saved. Go on any time from here.</span><span data-on="joined">You're in Pixel Fern</span><span data-on="gone">You left Pixel Fern. Leo is its Owner now, and we told Leo.</span><span data-on="oksent">Sent for a check. We'll tell you in your Studio inbox.</span><span data-on="sentbk">Sent back to Leo</span></div>
 </section>
 <section class="scr" id="s-gamesempty">
   <header class="top"><button class="round" aria-label="Back to Studio" onclick="location.hash='home.newmem'"><i data-icon="back"></i></button><span class="where">Studio</span></header>
@@ -1484,7 +1627,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <h3>Upright, for phones <small><span data-off="blank full">2 added, up to 5</span><span data-on="blank">None yet, up to 5</span><span data-on="full">5 added, that's the most</span></small></h3>
       <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><i class="lead">First</i><b>0:32</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:45</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span data-on="full" style="display:contents"><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:21</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:38</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox up"><div class="clip" data-scene="moss"></div><b>0:50</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><span class="clipbox up cgo" data-on="going"><div class="clip" data-scene="moss"></div><span class="cbar"><i></i></span></span><span class="clipbox up cbad" data-on="fail long"><div class="clip" data-scene="moss"></div><span class="cwarn"><i data-icon="info"></i></span><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><button class="add up" data-off="full"><i data-icon="plus"></i>Add an upright clip</button></div>
       <p class="quiet" data-on="going">Sending your clip… <button class="link">Stop</button></p>
-      <div class="clipnote" data-on="fail"><p>It didn't send. Check your Wi-Fi or data.</p><button class="plain" onclick="location.hash='q-clips.going'"><i data-icon="restart"></i>Try again</button></div>
+      <div class="clipnote" data-on="fail"><p>It didn't send. Check your Wi-Fi or data, then try again.</p><button class="main solid" onclick="location.hash='q-clips.going'"><i data-icon="restart"></i>Try again</button></div>
       <p class="clipnote" data-on="long">That one is 1 minute 40 seconds. Clips are 15 to 60 seconds. Cut it shorter, then add it again.</p>
       <h3>Wide, for computers <small><span data-off="blank">1 added, up to 5</span><span data-on="blank">None yet, up to 5</span></small></h3>
       <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><i class="lead">First</i><b>0:48</b><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><button class="add wd"><i data-icon="plus"></i>Add a wide clip</button></div>
@@ -1492,7 +1635,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <div class="strip"><span data-off="blank" style="display:contents"><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd"><div class="clip" data-scene="moss"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span><span class="clipbox wd"><div class="clip" data-scene="mossWide"></div><button class="rm" aria-label="Remove"><i data-icon="close"></i></button></span></span><button class="add wd"><i data-icon="image"></i>Add a picture</button></div>
     </div>
     <p class="hint">Only have upright clips, or only wide ones? That's fine. We make the other shape for you. The clip marked First plays first.</p>
-    <p class="hint rule"><i data-icon="info"></i>No nudity, sex or gore in clips or pictures. Blood is fine.</p>
+    <p class="note rule"><i data-icon="info"></i><span>No nudity, sex or gore in clips or pictures. Blood is fine.</span></p>
     <div class="qbtns"><a class="plain" href="#q-files">Back</a><a class="main solid" data-cl="blank going:dim" href="#q-about">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
 </section>
@@ -1551,7 +1694,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="fgroup" data-off="now"><h3>At what time? (Central Time)</h3><div class="tags"><button>9 AM</button><button data-cl="!timeset:on">Noon</button><button>5 PM</button><button>8 PM</button><button data-on="timeset" class="on">3:30 PM</button><button onclick="location.hash='q-when.timep'" data-off="timeset">Another time</button><button onclick="location.hash='q-when.timep'" data-on="timeset">Change time</button></div></div>
     <p class="hint" data-off="now timeset">Comes out 30 January at noon Central Time, the same moment for everyone. You can move it later.</p>
     <p class="hint" data-on="timeset">Comes out 30 January at 3:30 PM Central Time, the same moment for everyone. You can move it later.</p>
-    <p class="hint" data-on="now">It comes out once we've checked it. We tell you in your studio inbox.</p>
+    <p class="hint" data-on="now">It comes out once we've checked it. We tell you in your Studio inbox.</p>
     <p class="bad1 nosv" data-on="nosave">That didn't save. Check your Wi-Fi or data, then try again.</p>
     <div class="qbtns"><a class="plain" href="#q-age">Back</a><a class="main solid" href="#agree">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
@@ -1586,7 +1729,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 </section>
 <section class="scr q" id="s-q-facts">
   <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-  <header class="top"><span class="where"></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
+  <header class="top"><button class="round onex" data-on="onechange" aria-label="Back to Game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where"><span data-on="onechange">Game page</span></span><button class="round tdq" aria-label="Throw this draft away" onclick="location.hash=location.hash.slice(1).split('.')[0]+'.throwq.fromq'"><i data-icon="bin"></i></button><button class="later" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="col">
     <span class="count" data-off="onechange">Question 7 of 9</span>
     <h1>Good to know about Moss Runner</h1>
@@ -1619,20 +1762,20 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 
 <!-- Check and send (and Waiting, after the press) -->
 <section class="scr" id="s-check">
-  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='q-when'"><i data-icon="back"></i></button><span class="where"><span class="ck0">Last step</span><span class="ck1">Your games</span></span><button class="later ck0" onclick="location.hash='games.saved'">Finish later</button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='q-when'"><i data-icon="back"></i></button><span class="where"><span class="ck1">Your games</span></span><button class="round tdq ck0" aria-label="Throw this game away" onclick="location.hash='check.throwq'"><i data-icon="bin"></i></button><button class="later ck0" onclick="location.hash='games.saved'">Finish later</button></header>
   <div class="two">
     <div class="left">
+      <p class="count ck0">Last step</p>
       <h1><span class="ck0">Check it, then send</span><span class="ck1">Moss Runner is waiting for a check</span></h1>
       <p class="lede ck0">A person looks at every game before players see it. 12% of games get in.</p>
-      <div class="waitline"><p class="lede">We'll tell you in your studio inbox as soon as it's done. You can change things after the check.</p></div>
+      <div class="waitline"><p class="lede">We'll tell you in your Studio inbox as soon as it's done. You can change things after the check.</p></div>
       <button class="plain trybtn" data-cl="pad:ring" onclick="location.hash='preview'"><i data-icon="play"></i><span class="ck0">Try it first</span><span class="ck1">Play it</span></button>
       <div class="note mcheck ck0" data-off="mfail mrun"><i data-icon="check"></i><span>Our machine checked it: starts in 2.1 seconds, 34 MB.</span><button class="link rep" onclick="location.hash='autocheck.clean'">See the report</button></div>
       <div class="note mcheck mbad ck0" data-on="mfail"><i data-icon="close"></i><span>Our machine found 1 thing to fix.</span><button class="link rep" onclick="location.hash='autocheck'">See the report</button></div>
       <div class="note mcheck ck0" data-on="mrun"><span class="spin"></span><span>Our machine is trying Moss Runner…</span></div>
       <p class="bad1" data-on="sendfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
-      <div class="note mbad" data-on="under18"><i data-icon="info"></i><span>You need to be 18 or older to send an 18+ game. Change the answers in Who it's for, or ask an Owner of Pixel Fern who is 18 or older to send it.</span></div>
-      <button class="main solid sendbtn" data-off="under18" data-cl="mfail:dim; mrun:dim; sending:dim" onclick="location.hash='check.waiting'"><span data-off="sending sendfail">Send for a check</span><span data-on="sending">Sending…</span><span data-on="sendfail"><i data-icon="restart"></i>Try again</span></button>
-      <button class="throw" onclick="location.hash='check.throwq'">Throw this game away</button>
+      <div class="note mbad" data-on="under18"><i data-icon="close"></i><span>You need to be 18 or older to send an 18+ game. Change the answers in Who it's for, or ask an Owner of Pixel Fern who is 18 or older to send it.</span></div>
+      <button class="main solid sendbtn" data-cl="mfail:dim; mrun:dim; sending:dim; under18:dim" onclick="location.hash='check.waiting'"><span data-off="sending sendfail">Send for a check</span><span data-on="sending">Sending…</span><span data-on="sendfail"><i data-icon="restart"></i>Try again</span></button>
       </div>
     <div class="sheet">
       <div class="ans"><small>Name</small><b>Moss Runner</b><button class="chg" onclick="location.hash='q-name'">Change</button></div>
@@ -1660,7 +1803,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <button class="main solid" data-cl="!fixed:dim; pad.fixed:ring" onclick="location.hash='games.oksent'">Send it again</button>
       <a class="link"><i data-icon="info"></i>Why we check games</a>
       <button class="link" data-off="appealed apyes apno" onclick="location.hash='sentback.appealp'">Don't agree? Ask us to look again</button>
-      <div class="note" data-on="appealed"><i data-icon="clock"></i><span>We're looking again. A different person looks. We'll tell you in your studio inbox.</span></div>
+      <div class="note" data-on="appealed"><i data-icon="clock"></i><span>We're looking again. A different person looks. We'll tell you in your Studio inbox.</span></div>
       <div class="note" data-on="apyes"><i data-icon="check"></i><span>We looked again and you were right. The fighting answer stays as you had it.</span></div>
       <div class="note" data-on="apno"><i data-icon="info"></i><span>We looked again. A different person agreed with the fixes, so they stand.</span></div>
     </div>
@@ -1688,7 +1831,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <div class="ans"><small>Code</small><b><code>coin-keeper</code></b><button class="chg cp cpx">Copy</button></div>
     </div>
     <p class="quiet">Changes are checked before players see them.</p>
-    <button class="link rmlink" onclick="location.hash='a-one.retireq'">Retire this achievement</button>
+    <button class="plain rmlink" onclick="location.hash='a-one.retireq'">Retire this achievement</button>
   </div>
 </section>
 <section class="scr" id="s-notin">
@@ -1698,7 +1841,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="why"><b>Why</b><p>Puddle Kart is the same as a game already on Ruken: the same levels, pictures and name as Pond Kart. Games on Ruken must be your own work.</p></div>
     <div class="card"><div class="ctop"><h3>What you can do</h3></div><p class="quiet">Make it your own, with your own levels and pictures, then add it as a new game. Your clips and answers are kept as a draft.</p><div class="cbot"><button class="main solid" onclick="location.hash='games'">Back to your games</button></div></div>
     <button class="link" data-off="appealed apno" onclick="location.hash='notin.appealp'">Don't agree? Ask us to look again</button>
-    <div class="note" data-on="appealed"><i data-icon="clock"></i><span>We're looking again. A different person looks. We'll tell you in your studio inbox.</span></div>
+    <div class="note" data-on="appealed"><i data-icon="clock"></i><span>We're looking again. A different person looks. We'll tell you in your Studio inbox.</span></div>
     <div class="note" data-on="apno"><i data-icon="info"></i><span>We looked again. A different person agreed, so Puddle Kart stays off Ruken.</span></div>
   </div>
 </section>
@@ -1766,7 +1909,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 </section>
 <!-- Post an update -->
 <section class="scr" id="s-r-post">
-  <header class="top"><button class="round" aria-label="Back to Game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>What's new</span></header>
+  <header class="top"><button class="round" aria-label="Back to Game page" onclick="location.hash='r-page'"><i data-icon="back"></i></button><span class="where"><span class="wpre">Moss Runner · </span>Game page</span></header>
   <div class="col">
     <h1><span data-off="edit">Post an update</span><span data-on="edit">Change this update</span></h1>
     <label class="field"><span>Title</span><div class="area one tbox" data-cl="!typing.!keys:rest"><span data-off="edit">Level 7: the windy cliffs</span><span data-on="edit">Level 6: the frog pond</span><span class="caret"></span></div></label><small class="quiet cnt"><span data-off="edit">25 of 60 letters</span><span data-on="edit">22 of 60 letters</span></small>
@@ -1775,7 +1918,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="picrow" data-on="pic picfail"><span class="clipbox wd" style="width:150px;aspect-ratio:16/9" data-cl="picfail:cbad"><div class="clip" data-scene="mossWide"></div></span><span><b data-on="pic">Picture added</b><b data-on="picfail" class="redt">The picture didn't go up</b><small class="quiet" data-on="picfail">Check your Wi-Fi or data, then try again.</small></span><button class="plain" data-on="pic" onclick="location.hash='r-post'">Remove</button><button class="plain" data-on="picfail" onclick="location.hash='r-post.pic'">Try again</button></div>
     <div class="sw card"><b>Tell my followers</b><small>It shows up in the feed of people who follow Pixel Fern.</small><i></i></div>
     <p class="bad1" data-on="fail">It didn't send. Check your Wi-Fi or data, then try again. What you wrote is kept.</p>
-    <button class="main solid" data-cl="!edit.!typing.!keys.!fail.!pic:dim" onclick="location.hash='r-page.posted'"><span data-off="fail edit">Send for a check</span><span data-on="edit">Send the change for a check</span><span data-on="fail"><i data-icon="restart"></i>Try again</span></button><p class="hint" style="text-align:center">Players see it once we've checked it.</p>
+    <button class="main solid" data-cl="!edit.!typing.!keys.!fail.!pic:dim" onclick="location.hash='r-page.posted'"><span data-off="fail edit">Send for a check</span><span data-on="edit">Send the change for a check</span><span data-on="fail"><i data-icon="restart"></i>Try again</span></button><p class="hint">Players see it once we've checked it.</p>
     <button class="link rmlink" data-on="edit" onclick="location.hash='r-page.postdel'">Delete this update</button>
   </div>
 </section>
@@ -1784,6 +1927,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 <section class="scr" id="s-r-store">
   <div class="toast" role="status" data-on="ended"><i data-icon="check"></i><span>The sale ended. Prices are back to normal.</span></div>
   <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
+  <div class="toast" role="status" data-on="bundled"><i data-icon="check"></i><span>Bundle added. We check it first.</span></div>
   <div class="col">
     <div class="head"><h1>Store</h1><button class="main solid has1" data-cl="pad:ring" onclick="location.hash='x-kind'"><i data-icon="plus"></i>Add an extra</button></div>
     <p class="lede has1">Things players can buy for Moss Runner. You can take one out of the store any time; everyone who bought it keeps it.</p>
@@ -1794,7 +1938,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <button class="xtra" data-off="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price">$2.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" data-off="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price">$1.99</span><span class="state live">In the store</span></span><i data-icon="next"></i></button>
       <button class="xtra" data-on="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Frog Island</b><small>Something to keep · 214 sold</small></span><span class="side"><span class="price"><s>$2.99</s> $1.79</span><span class="state live">In the store</span></span><i data-icon="next"></i></button><button class="xtra" data-on="onsale" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="moss"></div></span><span><b>Night Mode</b><small>Something to keep · 96 sold</small></span><span class="side"><span class="price"><s>$1.99</s> $1.19</span><span class="state live">In the store</span></span><i data-icon="next"></i></button>
       <button class="xtra" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Hat Pack</b><small>Something to keep · new</small></span><span class="side"><span class="price">$0.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
-      <button class="xtra" data-on="bundled" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner Extras</b><small>Bundle of 3</small></span><span class="side"><span class="price">$3.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
+      <button class="xtra" data-on="bundled" onclick="location.hash='x-one'"><span class="clipbox"><div class="clip" data-scene="mossWide"></div></span><span><b>Moss Runner Extras</b><small>Bundle of 3</small></span><span class="side"><span class="price">$6.99</span><span class="state wait">Waiting for a check</span></span><i data-icon="next"></i></button>
       <button class="xtra" data-on="draft" onclick="location.hash='x-more.xwhat'"><span class="clipbox"><div class="clip" data-scene="neon"></div></span><span><b>Cave Levels</b><small>Not finished · go on from question 3</small></span><span class="side"><span class="price"></span><span class="state">Not finished</span></span><i data-icon="next"></i></button>
     </div>
     <div class="row2b has1"><button class="plain" onclick="location.hash='sale'"><i data-icon="coin"></i>Put things on sale</button><button class="plain" onclick="location.hash='bundle'"><i data-icon="bag"></i>Make a bundle</button></div>
@@ -1822,7 +1966,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="col">
     <span class="count">Question 4 of 5</span>
     <h1>How much is Cave Levels?</h1>
-    <div class="prices"><button>$0.99<small>You get $0.46</small></button><button class="on" data-cl="pad:ring">$1.99<small>You get $1.14</small></button><button>$2.99<small>You get $1.82</small></button><button>$3.99<small>You get $2.50</small></button><button>$4.99<small>You get $3.18</small></button><button>$6.99<small>You get $4.54</small></button><button>$9.99<small>You get $6.58</small></button><button>$14.99<small>You get $9.98</small></button><button>$19.99<small>You get $13.38</small></button><button>$24.99<small>You get $16.78</small></button><button>$29.99<small>You get $20.18</small></button><button>$39.99<small>You get $26.98</small></button></div>
+    <div class="prices"><button>$0.99<small>You get about $0.46</small></button><button class="on" data-cl="pad:ring">$1.99<small>You get about $1.14</small></button><button>$2.99<small>You get about $1.82</small></button><button>$3.99<small>You get about $2.50</small></button><button>$4.99<small>You get about $3.18</small></button><button>$6.99<small>You get about $4.54</small></button><button>$9.99<small>You get about $6.58</small></button><button>$14.99<small>You get about $9.98</small></button><button>$19.99<small>You get about $13.38</small></button><button>$24.99<small>You get about $16.78</small></button><button>$29.99<small>You get about $20.18</small></button><button>$39.99<small>You get about $26.98</small></button></div>
     <p class="hint">You get about $1.14 from each $1.99 sale. Card fees and tax come off first, then you keep 70%. You can change the price later.</p>
     <div class="qbtns"><a class="plain" href="#x-more.xwhat">Back</a><a class="main solid" href="#x-more">Next</a><span class="enter">or press Enter ↵</span></div>
   </div>
@@ -1836,9 +1980,6 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="head"><h1>Clips and pictures</h1><button class="main solid" data-cl="full:dim; pad:ring" onclick="location.hash='clips.addp'"><i data-icon="plus"></i>Add a clip</button></div>
     <p class="lede">The feed takes turns with your clips and shows each one to new players. Each clip comes in two shapes: upright for phones, wide for computers. You can have up to 5.</p>
     <p class="hint" data-on="full">You have 5. Remove one to add another.</p>
-    <div class="card addcard" data-on="addp"><div class="ctop"><h2>Add a clip</h2><button class="x round" aria-label="Close" onclick="location.hash='clips'"><i data-icon="close"></i></button></div>
-      <div class="drops"><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Upright video</b><small class="quiet">For phones</small></button><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Wide video</b><small class="quiet">For computers</small></button></div>
-      <p class="quiet">15 to 60 seconds. Only have one shape? We make the other for you. No nudity, sex or gore. Blood is fine.</p></div>
     <div class="card">
       <div data-off="onecl" style="display:contents">
       <div class="cp2"><span class="t9"><span class="clip" data-scene="moss"></span></span><span class="t16"><span class="clip" data-scene="moss"></span></span><span><b>Clip 1: Coin jumps</b><span class="state live">In the feed</span></span><span class="acts"><button onclick="location.hash='clips.addp'">Change</button><button onclick="location.hash='clips.removed'">Remove</button></span></div>
@@ -1875,7 +2016,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 </section>
 <section class="scr q" id="s-a-new">
   <div class="track" aria-hidden="true"><i class="on"></i><i data-cl="!aname:on"></i><i data-cl="!aname.!ahow:on"></i></div>
-  <header class="top"><span class="where">Add an achievement</span><button class="later" onclick="location.hash='r-ach'">Finish later</button></header>
+  <header class="top"><span class="where">New achievement</span><button class="later" onclick="location.hash='r-ach'">Finish later</button></header>
   <div class="col">
     <div data-on="aname" style="display:contents">
       <span class="count">Question 1 of 3</span>
@@ -1979,10 +2120,10 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="empty none1"><span class="big"><i data-icon="chat"></i></span><h2>No talks yet</h2><p class="lede">Start the first one. Ask players what they'd like next, or share a tip.</p><a class="main solid" href="game.html#talks.newtalk"><i data-icon="plus"></i>Start a talk</a></div>
     <div class="card has1">
       <div class="rev flag"><span class="tag">Reported by 3 players · Ruken is looking</span><small class="quiet">A reply in "Is the last boss fair?"</small><div class="who"><span class="avatar" style="background:linear-gradient(135deg,#f8ed43,#cb2f43)"></span>freecoinz88</div><p>FREE COINS for every game!!! Go to coinz-4-u dot com and type your password</p><div class="acts"><button data-off="reported" onclick="location.hash='r-talks.report'"><i data-icon="flag"></i>Report it too</button><span class="tag rpd" data-on="reported">You reported this too</span></div></div>
-      <div class="rev" data-off="pinmoved"><span class="marks"><span class="pinned">Pinned</span><span class="pinned cl" data-on="closed">Closed</span></span><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button data-off="closed" data-cl="pad:ring" onclick="location.hash='r-talks.closeq'"><i data-icon="lock"></i>Close it</button><button data-on="closed" onclick="location.hash='r-talks'">Open it again</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
-      <div class="rev" data-on="pinmoved"><span class="pinned">Pinned</span><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks'">Unpin</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
-      <div class="rev" data-off="pinmoved"><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks.pinmoved'">Pin it</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
-      <div class="rev" data-on="pinmoved"><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Pin it</button><button><i data-icon="lock"></i>Close it</button><a class="abtn" href="game.html#thread.replying"><i data-icon="reply"></i>Answer</a></div></div>
+      <div class="rev" data-off="pinmoved"><span class="marks"><span class="pinned">Pinned</span><span class="pinned cl" data-on="closed">Closed</span></span><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Unpin</button><button data-off="closed" data-cl="pad:ring" onclick="location.hash='r-talks.closeq'">Close it</button><button data-on="closed" onclick="location.hash='r-talks'">Open it again</button><a class="abtn" data-off="closed" href="game.html#thread.replying">Answer</a></div></div>
+      <div class="rev" data-on="pinmoved"><span class="pinned">Pinned</span><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks'">Unpin</button><button>Close it</button><a class="abtn" href="game.html#thread.replying">Answer</a></div></div>
+      <div class="rev" data-off="pinmoved"><a class="ttl" href="game.html#thread">How do I get past the purple things?</a><small class="quiet">Ava · 12 replies · last 20 minutes ago</small><div class="acts"><button onclick="location.hash='r-talks.pinmoved'">Pin it</button><button>Close it</button><a class="abtn" href="game.html#thread.replying">Answer</a></div></div>
+      <div class="rev" data-on="pinmoved"><a class="ttl" href="game.html#thread">Ideas for level 7</a><small class="quiet">You · 31 replies · last 1 hour ago</small><div class="acts"><button>Pin it</button><button>Close it</button><a class="abtn" href="game.html#thread.replying">Answer</a></div></div>
       <div class="rev"><span class="pinned">Closed</span><a class="ttl" href="game.html#thread">Version 1.3 bugs</a><small class="quiet">You · 58 replies · closed 2 days ago. Players can still read it.</small><div class="acts"><button>Open it again</button></div></div>
       <button class="more">Show more talks</button>
     </div>
@@ -2042,7 +2183,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="note engine enx e-g"><i data-icon="info"></i><span>GameMaker: pick the <b>HTML5</b> target, build, then send us the folder it makes. <a class="link sg">Short guide</a></span></div>
     <div class="note engine enx e-b"><i data-icon="info"></i><span>Bevy: build it for the web, then send us the folder with index.html in it. The guide has the one command. <a class="link sg">Short guide</a></span></div>
     <div class="note engine enx e-o"><i data-icon="info"></i><span>Something else: if it opens in a web browser from an index.html, it works here. Send that folder. Not sure? <a class="link">Ask us</a></span></div>
-    <div class="card edcard" data-off="zip nogh chooserepo"><div class="ctop"><h3>Editions</h3></div>
+    <div class="card edcard" data-off="zip nogh chooserepo copyfail nostart"><div class="ctop"><h3>Editions</h3></div>
       <div class="edr"><span><b>For everyone</b><small class="quiet">These files · branch main</small></span></div>
       <button class="plain" data-off="edition" onclick="location.hash='q-files.edition'"><i data-icon="plus"></i>Add an 18+ edition</button>
       <div class="ed18" data-on="edition"><div class="edr"><span><b>For grown-ups (18+)</b><small class="quiet">Its own files · branch adult</small></span><button class="plain">Change</button></div>
@@ -2060,7 +2201,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <span class="rate big"><i data-icon="star"></i>Only 12% of games get in</span>
     <h1>You're in.</h1>
     <p class="lede" data-off="soon">Moss Runner is live on Ruken. It's one of 8 games that got in this week.</p>
-    <p class="lede" data-on="soon">Moss Runner comes out 30 January at noon Central Time. Until then, players can find it and wishlist it. We tell you in your studio inbox the moment it's out.</p>
+    <p class="lede" data-on="soon">Moss Runner comes out 30 January at noon Central Time. Until then, players can find it and wishlist it. We tell you in your Studio inbox the moment it's out.</p>
     <span class="clipbox gl"><div class="clip" data-scene="mossWide"></div></span>
     <div class="glb"><button class="main solid" onclick="location.hash='live'">Go to your game's home</button>
     <button class="plain" onclick="location.hash='golive.share'"><i data-icon="share"></i>Share the news</button></div>
@@ -2090,7 +2231,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <div class="mem"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Mia (you)</b><small>Owner · <span data-off="hideme">shown on Pixel Fern's page</span><span data-on="hideme">hidden from Pixel Fern's page</span></small></span><button class="swl" onclick="location.hash='team.hideme'"><span>Show me on the page</span><span class="minisw" data-cl="hideme:swoff" aria-hidden="true"></span></button></div>
       <button class="mem" data-off="removed" onclick="location.hash='team.rolep'"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo</b><small><span data-off="rolesaved">Can edit</span><span data-on="rolesaved">Can see numbers</span> · shown on the page</small></span><i data-icon="next"></i></button>
       <button class="mem"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Sam</b><small>Can see numbers · hidden from the page</small></span><i data-icon="next"></i></button>
-      <div class="mem waitmem" data-on="sent"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>Can edit · waiting for a yes</small></span><button class="link" onclick="location.hash='team.tookback'">Take back</button></div>
+      <div class="mem waitmem" data-on="sent"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>Can edit · waiting for a yes</small></span><button class="plain" onclick="location.hash='team.tookback'">Take back</button></div>
     </div>
     <div class="card roles"><div class="ctop"><h2>Who can do what</h2></div>
       <p><b>Owner</b>Everything, including the team, prices and taking a game off Ruken.</p>
@@ -2108,7 +2249,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="col jcol" style="text-align:center;justify-items:center">
     <span class="faces big3"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span></span>
     <h1 data-off="jgone">Mia asked you to join Pixel Fern</h1><h1 data-on="jgone">This invite was taken back</h1>
-    <p class="lede" data-off="jgone jnos jown">You'd be Can edit: you change game pages, clips, updates, achievements and talks, and an Owner says yes to each change before Ruken checks it.</p>
+    <p class="lede" data-off="jgone jnos jown">You'd be able to edit: you change game pages, clips, updates, achievements and talks, and an Owner says yes to each change before Ruken checks it.</p>
     <p class="lede" data-on="jnos">You'd be Can see numbers: you see Pixel Fern's numbers and reviews, and can't change anything.</p>
     <p class="lede" data-on="jown">You'd be an Owner: you can change everything, including the team, prices and taking a game off Ruken.</p>
     <p class="lede" data-on="jgone">Mia took this invite back. Ask Mia if you think that's a mistake.</p>
@@ -2140,12 +2281,12 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <button class="choice"><b>Take the games off Ruken</b><span>Players can't find or play them any more.</span></button>
   </div>
   </div>
-  <div class="rbot"><button class="go" onclick="location.hash='games.gone'">Make Leo Owner and leave</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='games.gone'">Make Leo an Owner and leave</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='team'">Stay on the team</button></div>
 </section>
 
 <!-- An Owner's OK on a Can edit change (owner card 16:55 UTC) -->
 <section class="scr" id="s-okchange">
-  <div class="toast" role="status" data-on="okbacksent"><i data-icon="check"></i><span>Sent back to Leo. Leo sees why in the studio inbox.</span></div>
+  <div class="toast" role="status" data-on="okbacksent"><i data-icon="check"></i><span>Sent back to Leo. Leo sees why in the Studio inbox.</span></div>
   <header class="top"><button class="round" aria-label="Back to your games" onclick="location.hash='games'"><i data-icon="back"></i></button><span class="where">Your games</span></header>
   <div class="two">
     <div class="left">
@@ -2193,9 +2334,9 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <p><i data-icon="lock"></i><span><b>Two-step sign-in for every Owner</b>Mia still needs to turn it on.</span><button class="plain">Turn it on</button></p>
     </div>
     <button class="main solid notyet sticky" data-off="ready"><span class="sm">Finish 3 things first</span><span class="bz">Finish 4 things first</span></button><button class="main solid sticky" data-on="ready" onclick="location.hash='verify.vsent'">Ask for the maker tick</button>
-    <div class="note vsentnote"><i data-icon="check"></i><span>You asked for the maker tick. A person at Ruken is looking. We'll tell you in your studio inbox. <button class="link" onclick="location.hash='verify'">Take it back</button></span></div>
+    <div class="note vsentnote"><i data-icon="check"></i><span>You asked for the maker tick. A person at Ruken is looking. We'll tell you in your Studio inbox. <button class="link" onclick="location.hash='verify'">Take it back</button></span></div>
     <div class="card" data-on="vyes"><div class="ctop"><span class="vb big"><i data-icon="verified"></i></span><h2>You got the maker tick</h2></div><p class="quiet">Players see it beside Cloud Hop Games everywhere.</p></div>
-    <div class="card vnonote2" data-on="vturned"><div class="ctop"><h2>Not this time</h2></div><p class="quiet" style="color:var(--chalk)">Cloud Hop Games isn't well known enough yet: most players found it through one link. You can ask again on 11 March.</p><div class="note" data-on="vappealed"><i data-icon="check"></i><span>Sent. A different person looks. We'll tell you in your studio inbox.</span></div><div class="cbot" data-off="vappealed"><button class="plain" style="justify-self:start" onclick="location.hash='verify.vturned.vappealed'">Ask us to look again</button></div></div>
+    <div class="card vnonote2" data-on="vturned"><div class="ctop"><h2>Not this time</h2></div><p class="quiet" style="color:var(--chalk)">Cloud Hop Games isn't well known enough yet: most players found it through one link. You can ask again on 11 March.</p><div class="note" data-on="vappealed"><i data-icon="check"></i><span>Sent. A different person looks. We'll tell you in your Studio inbox.</span></div><div class="cbot" data-off="vappealed"><button class="link" style="justify-self:start" onclick="location.hash='verify.vturned.vappealed'">Don't agree? Ask us to look again</button></div></div>
     <div class="card vnonote"><div class="ctop"><h2>Not yet</h2></div>
       <p class="quiet" style="color:var(--chalk)" data-off="biz">We looked on cloudhop.games and couldn't find ruken.io/cloudhop. Put that link on your website, then check again.</p>
       <p class="quiet" style="color:var(--chalk)" data-on="biz">We sent a code to mia@cloudhop.games, but it didn't arrive. Look in spam, or check the address.</p>
@@ -2253,22 +2394,22 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="rhd"><h1>My game shows a black screen</h1><p class="lede">You asked Help from Ruken · Moss Runner</p></div>
     <div class="msgb mine2"><small>You · yesterday</small><p>Moss Runner shows a black screen on my phone after the last version. It works on my computer.</p></div>
     <div class="msgb rk"><small>Ruken · 2 hours ago</small><p>Thanks for the clear words! Version 1.4 asks for a phone feature some phones don't have. Turn off "WebGL 2 only" in your build, then send a new version. We'll look again then.</p></div>
-    <div class="note" data-on="hsent"><i data-icon="check"></i><span>Sent. A person answers in your studio inbox.</span></div>
-    <label class="field" data-off="hsent"><div class="area rest tbox" data-scrollto="typing keys"><span class="ph" data-off="typing keys">Write back</span><span data-on="typing keys">Thank you, that fixed it!</span><span class="caret"></span></div></label>
-    <button class="main solid sendbar" data-off="hsent" data-cl="!typing.!keys:dim" onclick="location.hash='helpthread.hsent'">Send</button>
+    <div class="note" data-on="hsent"><i data-icon="check"></i><span>Sent. A person answers in your Studio inbox.</span></div>
+    <label class="field" data-off="hsent"><div class="area rest tbox" data-scrollto="typing keys"><span class="ph" data-off="typing keys">Write to Ruken</span><span data-on="typing keys">Thank you, that fixed it!</span><span class="caret"></span></div></label>
+    <button class="main solid sendbar" data-off="hsent" data-cl="!typing.!keys:dim" onclick="location.hash='helpthread.hsent'">Send to Ruken</button>
   </div>
 </section>
 
 <!-- Audit 17:45 UTC: the missing ends of new actions --><!-- Audit 17:45 UTC: the missing ends of new actions -->
 <section class="scr" id="s-helpans">
+  <div class="toast hatoast" role="status"><i data-icon="check"></i><span>It's in Ava's inbox. <button class="link" onclick="location.hash='helpans'">Undo</button></span></div>
   <header class="top"><button class="round" aria-label="Back to the studio inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><span class="where">Studio inbox</span></header>
   <div class="col">
     <div class="rhd"><h1>Ava needs help</h1><p class="lede">Only Ava and your team see this.<span data-off="passed"> Your answer goes to Ava's inbox.</span></p></div>
     <div class="card"><div class="ans"><small>Moss Runner · Something I bought · 1 hour ago</small><b>"My Hat Pack isn't showing in the game."</b></div><p class="quiet">Ava bought Hat Pack on 3 December. Version 1.4, on a phone.</p></div>
     <div class="msgb" data-on="sent"><small>Pixel Fern · just now</small><p>Sorry! It's fixed now. Start the game again and it'll be there.</p></div>
-    <div class="note" data-on="sent"><i data-icon="check"></i><span>It's in Ava's inbox. <button class="link" onclick="location.hash='helpans'">Undo</button></span></div>
     <p class="quiet" data-on="sent">If Ava writes back, it shows in your Studio inbox.</p>
-    <div class="note" data-on="passed"><i data-icon="check"></i><span>Passed to Ruken. A person from Ruken answers Ava, and you see it here.</span></div>
+    <div class="toast hatoast2" role="status" data-on="passed"><i data-icon="check"></i><span>Passed to Ruken. Ruken answers Ava.</span></div>
     <label class="field" data-off="sent passed"><div class="area tbox" data-cl="blank:rest" data-scrollto="typing keys"><span class="ph" data-on="blank">Write to Ava</span><span data-off="blank">Sorry! It's fixed now. Start the game again and it'll be there.</span><span class="caret"></span></div></label>
     <p class="bad1" data-on="sendfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
     <button class="main solid sendbar" data-off="sent passed" data-cl="blank:dim; sending:dim" onclick="location.hash='helpans.sent'"><span data-off="sending sendfail">Send to Ava</span><span data-on="sending">Sending…</span><span data-on="sendfail"><i data-icon="restart"></i>Try again</span></button>
@@ -2294,7 +2435,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="col">
     <div class="rhd"><h1>Make a bundle</h1><p class="lede">Put extras together for one lower price. People who own some of them pay less.</p></div>
     <div class="fgroup"><h3>What's in it</h3><div class="tags"><button class="on" data-cl="pad:ring">Frog Island</button><button class="on">Night Mode</button><button class="on">Moss Pass</button><button class="off" aria-disabled="true">Hat Pack · after its check</button></div></div>
-    <div class="fgroup"><h3>Bundle price</h3><div class="prices sm3"><button>$4.99<small>You get $3.18</small></button><button class="on">$6.99<small>You get $4.54</small></button><button>$7.99<small>You get $5.22</small></button></div></div>
+    <div class="fgroup"><h3>Bundle price</h3><div class="prices sm3"><button>$4.99<small>You get about $3.18</small></button><button class="on">$6.99<small>You get about $4.54</small></button><button>$7.99<small>You get about $5.22</small></button></div></div>
     <div class="card"><div class="ans"><small>On their own</small><b>$9.97</b></div><div class="ans"><small>Bundle price</small><b>$6.99 · you get about $4.54</b></div><div class="ans"><small>Someone who owns Night Mode pays</small><b>$5.00</b></div></div>
     <label class="field"><span>Name</span><div class="area one tbox" data-cl="!typing.!keys:rest" data-scrollto="typing keys">Moss Runner Extras<span class="caret"></span></div></label>
     <button class="main solid sticky sendbar" onclick="location.hash='r-store.bundled'">Add the bundle</button>
@@ -2318,19 +2459,19 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="col">
     <div data-off="esdone" style="display:contents">
     <div class="rhd"><h1>Look over Français</h1><p class="lede">Our AI wrote these. Fix anything that sounds wrong. <span data-off="alldone">1 of 12 looked at.</span><span data-on="alldone">12 of 12 looked at.</span></p></div>
-    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
+    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Français</small><b>Saute, attrape les pièces, ne touche pas les trucs violets.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right</p><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
     <div class="card" data-off="alldone" data-scrollto="edit"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small>
       <b data-off="edit">Pack de chapeaux</b><div class="area tbox" data-on="edit">Pack de chapeaux<span class="caret"></span></div></div>
       <div class="cbot acts tr" data-off="edit"><button class="chip2" data-cl="pad:ring"><i data-icon="check"></i>Looks right</button><button class="chip2" onclick="location.hash='langcheck.edit'"><i data-icon="edit"></i>Change it</button></div>
       <div class="cbot acts tr" data-on="edit"><button class="chip2" onclick="location.hash='langcheck'">Cancel</button><button class="chip2 savec" onclick="location.hash='langcheck'"><i data-icon="check"></i>Save</button></div></div>
     <div class="card lk" data-on="alldone"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Français</small><b>Chapeaux en plus</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Changed by you<button class="link">Change it</button></p></div></div>
-    <button class="main solid sticky" data-cl="!alldone:dim" onclick="location.hash='langs.lsent'"><span data-off="alldone">Put it on the page · 11 left</span><span data-on="alldone">Put it on the page</span></button>
+    <button class="main solid sticky" data-cl="!alldone:dim" onclick="location.hash='langs.lsent'"><span data-off="alldone">11 lines left to look at</span><span data-on="alldone">Send for a check</span></button>
     </div>
     <div data-on="esdone" style="display:contents">
     <div class="rhd"><h1>Español</h1><p class="lede">On your page. All 12 lines looked at by you.</p></div>
-    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Español</small><b>Salta, agarra las monedas, no toques las cosas moradas.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
-    <div class="card lk"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Español</small><b>Pack de sombreros</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right<button class="link">Change it</button></p></div></div>
-    <button class="link rmlink" onclick="location.hash='langcheck.esdone.lrmq'">Take Español off your page</button>
+    <div class="card lk"><div class="ans"><small>English</small><b>Jump, grab the coins, don't touch the purple things.</b></div><div class="ans"><small>Español</small><b>Salta, agarra las monedas, no toques las cosas moradas.</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right</p><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
+    <div class="card lk"><div class="ans"><small>English</small><b>Hat Pack</b></div><div class="ans"><small>Español</small><b>Pack de sombreros</b></div><div class="cbot"><p class="okd"><i data-icon="check"></i>Looks right</p><button class="chip2"><i data-icon="edit"></i>Change it</button></div></div>
+    <button class="plain rmlink" onclick="location.hash='langcheck.esdone.lrmq'">Take Español off your page</button>
     </div>
   </div>
 </section>
@@ -2348,8 +2489,8 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="card"><div class="ctop"><h2>Keys</h2></div>
       <p class="quiet">A key lets a helper or GitHub act for you.</p>
       <div class="keynew" data-on="newkey"><div class="mem"><span class="ri sm"><i data-icon="code"></i></span><span><b>Build computer</b><small>Can edit · new</small></span></div><code class="cmd wrapk">ruken-key-7Hq2-mXc9-Lp4T-zR8v<span class="cp cpx">Copy</span></code></div>
-      <div class="mem"><span class="ri sm"><i data-icon="code"></i></span><span><b>Claude on Mia's laptop</b><small>Can edit · used 2 minutes ago</small></span><button class="link" style="color:#ffb4ae">Remove</button></div>
-      <div class="mem" data-off="removed2"><span class="ri sm"><i data-icon="code"></i></span><span><b>GitHub: pixelfern/moss-runner</b><small><span data-off="pushoff">New files on GitHub are sent for a check</span><span data-on="pushoff">Only sends when you say so</span> · used yesterday</small></span><button class="link" style="color:#ffb4ae" onclick="location.hash='agent.removeq2'">Remove</button></div>
+      <div class="mem"><span class="ri sm"><i data-icon="code"></i></span><span><b>Claude on Mia's laptop</b><small>Can edit · used 2 minutes ago</small></span><button class="plain rmlink">Remove</button></div>
+      <div class="mem" data-off="removed2"><span class="ri sm"><i data-icon="code"></i></span><span><b>GitHub: pixelfern/moss-runner</b><small><span data-off="pushoff">New files on GitHub are sent for a check</span><span data-on="pushoff">Only sends when you say so</span> · used yesterday</small></span><button class="plain rmlink" onclick="location.hash='agent.removeq2'">Remove</button></div>
       <div class="cbot"><button class="plain" onclick="location.hash='agent.makep'"><i data-icon="plus"></i>Make a key</button></div></div>
     <div class="card sw" data-cl="pushoff:swoff"><b>Send new versions from GitHub</b><small><span data-off="pushoff">When you put new files on GitHub, we send them for a check. Playtesters get the files marked for playtesting.</span><span data-on="pushoff">Off. New files on GitHub wait until you send them from Versions.</span></small><i></i></div>
     <p class="quiet">Big team? The same commands work in your own scripts, with a key. <a class="link" href="#kit">How</a></p>
@@ -2387,7 +2528,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <p class="ok" data-on="clean"><i data-icon="check"></i><span><b>Talks only to websites you listed</b>api.mossrunner.dev</span></p>
     </div>
     <button class="main solid notyet sticky" data-off="clean">Fix 1 thing first</button>
-    <button class="main solid sticky" data-on="clean" onclick="location.hash='check.siteset'">Back to Check and send</button>
+    <button class="main solid sticky" data-on="clean" onclick="location.hash='check.siteset'">Back to Check it, then send</button>
   </div>
 </section>
 
@@ -2403,9 +2544,9 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <div class="ver" data-on="vwait"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent today · waiting for a check</small></span><span class="state wait">Waiting for a check</span></div>
       <div class="ver vbad" data-on="vback"><span><b>1.6 · "Faster loading and a new boss"</b><small>Sent back today</small><span class="why1">The new boss level doesn't start on phones. Fix it, then send it again.</span></span><button class="plain" onclick="location.hash='r-version'">Send again</button></div>
       <div class="ver"><span><b>1.5 · "Faster loading"</b><small>Only playtesters have this</small></span><span class="vbtns"><button class="plain" data-cl="pad:ring" onclick="location.hash='preview'">Try it</button><button class="plain" onclick="location.hash='r-version'">Send to everyone</button></span></div>
-      <div class="ver live" data-off="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Players have this · since 3 days ago · 34&nbsp;MB</small></span><span class="state live">Live</span></div>
+      <div class="ver live" data-off="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>Players have had this for 3 days · 34&nbsp;MB</small></span><span class="state live">Live</span></div>
       <div class="ver" data-on="rollback"><span><b>1.4 · "Level 7: windy cliffs"</b><small>3 days ago · 34&nbsp;MB</small></span><button class="plain" onclick="location.hash='versions'">Go forward to this</button></div>
-      <div class="ver live" data-on="rollback"><span><b>1.3 · "Saves your spot"</b><small>Players have this · since just now · 33&nbsp;MB</small></span><span class="state live">Live</span></div>
+      <div class="ver live" data-on="rollback"><span><b>1.3 · "Saves your spot"</b><small>Players have this now · 33&nbsp;MB</small></span><span class="state live">Live</span></div>
       <div class="ver" data-off="rollback"><span><b>1.3 · "Saves your spot"</b><small>2 weeks ago · 33&nbsp;MB</small></span><button class="plain" onclick="location.hash='versions.rollq'">Go back to this</button></div>
       <div class="ver"><span><b>1.2 · "Level 6: the frog pond"</b><small>1 month ago · 31&nbsp;MB</small></span><button class="plain">Go back to this</button></div>
       <div class="ver"><span><b>1.0 · First version</b><small>November · 28&nbsp;MB</small></span><button class="plain">Go back to this</button></div>
@@ -2422,21 +2563,21 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <p data-on="about">The old About shows on the game page right away. Going back needs no check. Leo sees it in History.</p>
   <p class="bad1" data-on="ufail">That didn't undo. Check your Wi-Fi or data, then try again.</p>
   </div>
-  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='history.undone'"><span data-off="ufail">Undo it</span><span data-on="ufail">Try again</span></button><button class="alt2" onclick="location.hash='history'"><span data-off="about">Keep $1.99</span><span data-on="about">Keep it</span></button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='history.undone'"><span data-off="ufail">Undo it</span><span data-on="ufail"><i data-icon="restart"></i>Try again</span></button><button class="alt2" data-cl="pad:ring" onclick="location.hash='history'"><span data-off="about">Keep $1.99</span><span data-on="about">Keep it</span></button></div>
 </section>
 <section id="closeq" class="rpanel done" role="dialog" aria-labelledby="clh">
   <div class="rtop"><h2 id="clh">Close "Ideas for level 7"?</h2><button class="x" aria-label="Close" onclick="location.hash='r-talks'"><i data-icon="close"></i></button></div>
   <div class="rmid">
   <p>Nobody can add replies. Players can still read it, and you can open it again any time.</p>
   </div>
-  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='r-talks.closed'">Close it</button><button class="alt2" onclick="location.hash='r-talks'">Keep it open</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='r-talks.closed'">Close it</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='r-talks'">Keep it open</button></div>
 </section>
 <section id="rollq" class="rpanel done" role="dialog" aria-labelledby="rbh">
   <div class="rtop"><h2 id="rbh">Go back to 1.3?</h2><button class="x" aria-label="Close" onclick="location.hash='versions'"><i data-icon="close"></i></button></div>
   <div class="rmid">
   <p>Players get 1.3 right away. It was checked before, so it doesn't wait for us. You can go forward to 1.4 again any time.</p>
   </div>
-  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='versions.rollback'">Go back to 1.3</button><button class="alt2" onclick="location.hash='versions'">Keep 1.4</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='versions.rollback'">Go back to 1.3</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='versions'">Keep 1.4</button></div>
 </section>
 
 <!-- S6 The Ruken kit -->
@@ -2474,7 +2615,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
       <span class="count">Question 5 of 5</span><h1><span data-off="xsent">Check it, then send</span><span data-on="xsent">Cave Levels is waiting for a check</span></h1>
       <div class="sheet card"><div class="ans"><small>Kind</small><b>Something to keep</b><button class="chg" onclick="location.hash='x-kind'">Change</button></div><div class="ans"><small>Name</small><b>Cave Levels</b><button class="chg" onclick="location.hash='x-more.xname'">Change</button></div><div class="ans"><small>What players get</small><b>Three new levels deep under the moss…</b><button class="chg" onclick="location.hash='x-more.xwhat'">Change</button></div><div class="ans"><small>Price</small><b>$1.99 · you get about $1.14</b><button class="chg" onclick="location.hash='x-price'">Change</button></div></div>
       <p class="quiet" data-off="xsent">Players can't get refunds on extras, so a person checks it works before it goes in the store.</p>
-      <div class="note" data-on="xsent"><i data-icon="clock"></i><span>We'll tell you in your studio inbox when it's checked.</span></div>
+      <div class="note" data-on="xsent"><i data-icon="clock"></i><span>We'll tell you in your Studio inbox when it's checked.</span></div>
       <div class="qbtns" data-off="xsent"><a class="plain" href="#x-price">Back</a><a class="main solid" href="#x-more.xsent">Send for a check</a></div>
       <div class="qbtns" data-on="xsent"><a class="main solid" href="#r-store">Back to Store</a></div></div>
   </div>
@@ -2495,13 +2636,13 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="toast" role="status" data-on="let saidno stopped"><i data-icon="check"></i><span data-on="let">Sam can play 1.5 now. We told Sam.</span><span data-on="saidno">Jo's ask is gone. Jo isn't told.</span><span data-on="stopped">Ava stopped playtesting. <span class="tl2">Ava isn't told.</span></span></div>
   <header class="top"><button class="round" aria-label="Back to Moss Runner" onclick="location.hash='live'"><i data-icon="back"></i></button><span class="where">Moss Runner</span></header>
   <div class="col">
-    <div class="head"><div class="rhd"><h1>Playtesters</h1><p class="lede">Playtesters play version 1.5 free, before everyone else.</p></div><button class="main solid" data-cl="pad:ring" onclick="location.hash='testers.tinvite'"><i data-icon="plus"></i>Invite playtesters</button></div>
+    <div class="head"><div class="rhd"><h1>Playtesters</h1><p class="lede">Playtesters play version 1.5 free, before everyone else.</p></div><button class="main solid" data-off="nobody" data-cl="pad:ring" onclick="location.hash='testers.tinvite'"><i data-icon="plus"></i>Invite playtesters</button></div>
     <div class="card sw" data-cl="askoff:swoff"><b>Let players ask to playtest</b><small><span data-off="askoff">On. Players see a Playtest badge on Moss Runner and can ask.</span><span data-on="askoff">Off. Only people you invite can playtest. Asks already here stay until you answer them.</span></small><i></i></div>
-    <div class="empty" data-on="nobody"><span class="big"><i data-icon="pad"></i></span><h2>Nobody is playtesting yet</h2><p class="lede">Invite a friend, or let players ask.</p></div>
+    <div class="empty" data-on="nobody"><span class="big"><i data-icon="pad"></i></span><h2>Nobody is playtesting yet</h2><p class="lede">Invite a friend, or let players ask.</p><button class="main solid" onclick="location.hash='testers.tinvite'"><i data-icon="plus"></i>Invite playtesters</button></div>
     <div class="card" data-off="nobody"><div class="ctop"><h2>Asking</h2></div>
       <div class="person" data-off="let"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span><span><b>Sam wants to playtest</b><small>10 minutes ago</small></span><span class="pbtns"><button class="plain" onclick="location.hash='testers.let'">Let Sam play</button><button class="plain" onclick="location.hash='testers.saidno'">No</button></span></div>
       <div class="person" data-off="saidno"><span class="avatar" style="background:linear-gradient(135deg,#ff6b8b,#9b6bff)"></span><span><b>Jo wants to playtest</b><small>Yesterday</small></span><span class="pbtns"><button class="plain">Let Jo play</button><button class="plain" onclick="location.hash='testers.saidno'">No</button></span></div>
-      <p class="quiet">Saying no goes at once. They aren't told.</p></div>
+      <p class="quiet">Saying no goes at once. They won't be told.</p></div>
     <div class="card" data-off="nobody"><div class="ctop"><h2>Playing</h2></div>
       <div class="person" data-on="let"><span class="avatar" style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span><span><b>Sam</b><small>Since just now</small></span><span class="pbtns"><button class="plain">Stop</button></span></div>
       <div class="person" data-off="stopped"><span class="avatar" style="background:linear-gradient(135deg,#ff9fb3,#ff6b8b)"></span><span><b>Ava</b><small>Since 26 November</small></span><span class="pbtns"><button class="plain" onclick="location.hash='testers.stopq'">Stop</button></span></div>
@@ -2527,12 +2668,12 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 
 <!-- S8 Getting paid -->
 <section class="scr" id="s-money">
-  <div class="toast" role="status" data-on="reminded tookback"><i data-icon="check"></i><span data-on="reminded">We reminded Leo by text.</span><span data-on="tookback">You took the ask back. The old shares stay.</span></div>
+  <div class="toast" role="status" data-on="reminded tookback"><i data-icon="check"></i><span data-on="reminded">We reminded Leo by text.</span><span data-on="tookback">Ask taken back. Old shares stay.</span></div>
   <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
     <div class="rhd"><h1>Money</h1><p class="lede">What Pixel Fern has earned and when it arrives. Only Owners and the people who get a share see this page.</p></div>
-    <div class="empty" data-on="nothing"><span class="big"><i data-icon="coin"></i></span><h2>Nothing yet</h2><p class="lede">When players buy your extras or play your games, the money shows up here. We pay on the 1st of each month.</p></div>
-    <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 1&nbsp;January</small><b>$214.60</b><span class="flat">Extras $163.30 ·&nbsp;play time $51.30</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>We pay from</small><b>$25</b><span class="flat">Less than that rolls into next month</span></div></div>
+    <div class="empty" data-on="nothing"><span class="big"><i data-icon="coin"></i></span><h2>No money yet</h2><p class="lede">When players buy your extras or play your games, the money shows up here. We pay on the 1st of each month.</p></div>
+    <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 1&nbsp;January</small><b>$214.60</b><span class="flat">Extras $163.30&nbsp;· play time&nbsp;$51.30</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>We pay from</small><b>$25</b><span class="flat">Less than that rolls into next month</span></div></div>
     <div class="card"><div class="ctop"><h2>Who gets a share</h2></div>
       <div data-off="newshares nothing" style="display:contents"><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div></div><div data-on="nothing" style="display:contents"><div class="ans"><small>You</small><b>100%</b></div></div>
       <div data-on="newshares" style="display:contents"><div class="ans"><small>Mia</small><b>50%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><div class="ans"><small>Sam</small><b>10%</b></div></div>
@@ -2577,7 +2718,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
     <div class="rhd"><h1>History</h1><p class="lede">Every change anyone made, newest first. An Owner can undo most of them.</p></div>
-    <div class="empty" data-on="nothing"><span class="big"><i data-icon="clock"></i></span><h2>Nothing yet</h2><p class="lede">Every change you or your team make shows up here.</p></div>
+    <div class="empty" data-on="nothing"><span class="big"><i data-icon="clock"></i></span><h2>No changes yet</h2><p class="lede">Every change you or your team make shows up here.</p></div>
     <div class="card" data-off="nothing">
       <div class="hist" data-on="undone"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>You undid Leo's price change</b><small>Hat Pack $1.99 → $0.99 · just now</small></span><span class="hbtns"><button class="plain hundo" onclick="location.hash='history.seep'">See it</button></span></div>
       <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Leo changed Moss Runner's About</b><small>You said yes · checked by Ruken · 2 hours ago</small></span><span class="hbtns"><button class="plain hundo" onclick="location.hash='history.seep'">See it</button><button class="plain hundo" onclick="location.hash='history.undoq.about'">Undo</button></span></div>
@@ -2593,8 +2734,8 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 <section class="scr" id="s-help">
   <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in your studio inbox.</p></div>
-    <div class="note" data-on="sent"><i data-icon="check"></i><span>Sent. A person answers in your studio inbox.</span></div>
+    <div class="rhd"><h1>Help from Ruken</h1><p class="lede">Ask anything. A person answers in your Studio inbox.</p></div>
+    <div class="note" data-on="sent"><i data-icon="check"></i><span>Sent. A person answers in your Studio inbox.</span></div>
     <label class="field" data-off="sent"><div class="area tbox" data-cl="!typing.!keys.!nosend:rest" data-scrollto="typing keys"><span class="ph" data-off="typing keys nosend">What do you need help with?</span><span data-on="typing keys nosend">Players can't buy Hat Pack on iPhone. It says "try again later".</span><span class="caret"></span></div></label>
     <p class="bad1" data-on="nosend">It didn't send. Check your Wi-Fi or data, then try again.</p>
     <button class="main solid sendbar" data-off="sent" data-cl="!typing.!keys.!nosend:dim" onclick="location.hash='help.sent'"><span data-off="nosend">Send</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button>
@@ -2622,7 +2763,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 <section class="scr" id="s-notify">
   <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your studio inbox. Pick what also comes by email or as a text. Just for you: texts go to the number ending 42, emails to <span class="nowrap">m…@pixelfern.com</span>. <button class="link" onclick="location.hash='studiohome'">Change</button></p></div>
+    <div class="rhd"><h1>What we tell you about</h1><p class="lede">Everything shows in your Studio inbox. Pick what also comes by email or as a text. Just for you: texts go to the number ending 42, emails to <span class="nowrap">m…@pixelfern.com</span>. <button class="link" onclick="location.hash='studiohome'">Change</button></p></div>
     <div class="card sw" data-cl="pad:ring"><b>A player needs help</b><small>Text, right away</small><i></i></div>
     <div class="card sw"><b>Reports on your games</b><small>Text, right away</small><i></i></div>
     <div class="card sw"><b>Ruken checked a game or a change</b><small>Text, right away</small><i></i></div>
@@ -2631,7 +2772,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <div class="card sw"><b>Sales and money</b><small>Email, once a day</small><i></i></div>
     <div class="card sw"><b>Team news: someone joined or left</b><small>Email, once a day</small><i></i></div>
     <div class="card sw"><b>Your verified tick</b><small>Email, right away</small><i></i></div>
-    <div class="card sw off"><b>Every new talk</b><small>Only in the studio inbox</small><i></i></div>
+    <div class="card sw off"><b>Every new talk</b><small>Only in the Studio inbox</small><i></i></div>
   </div>
 </section>
 <!-- Signed out: the + opens Studio with the one sign-in card on top (owner 2026-12-05 23:16 UTC: every signed-out tap gets it). -->
@@ -2641,9 +2782,9 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="rbot"><button class="go" onclick="location.href='sheets.html#signin'">Sign in</button><button class="alt2" onclick="location.href='sheets.html#signup'">Make an account</button></div>
 </section>
 <section id="passq" class="rpanel done" role="dialog" aria-labelledby="pqh">
-  <div class="rtop"><h2 id="pqh">Pass this to Ruken?</h2><button class="x" aria-label="Close" onclick="location.hash='helpans'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="pqh">Pass it to Ruken?</h2><button class="x" aria-label="Close" onclick="location.hash='helpans'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>A person from Ruken answers Ava. We tell Ava: "Ruken is looking at this for Pixel Fern." You still see every message here.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='helpans.passed'">Pass it to Ruken</button><button class="alt2" onclick="location.hash='helpans'">Keep it</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='helpans.passed'">Pass it to Ruken</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='helpans'">I'll answer it</button></div>
 </section>
 <section id="langp" class="rpanel done" role="dialog" aria-labelledby="lph">
   <div class="rtop"><h2 id="lph">Languages in Moss Runner</h2><button class="x" aria-label="Close" onclick="location.hash='q-facts'"><i data-icon="close"></i></button></div>
@@ -2668,6 +2809,11 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <p class="bad1" data-on="shfail">That didn't work. Try again.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='golive'">Done</button></div>
 </section>
+<section id="caddp" class="rpanel done" role="dialog" aria-labelledby="cah">
+  <div class="rtop"><h2 id="cah">Add a clip</h2><button class="x" aria-label="Close" onclick="location.hash='clips'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="drops"><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Upright video</b><small class="quiet">For phones</small></button><button class="drop"><span class="big"><i data-icon="film"></i></span><b>Wide video</b><small class="quiet">For computers</small></button></div>
+  <p>15 to 60 seconds. Only have one shape? We make the other for you. No nudity, sex or gore. Blood is fine.</p></div>
+</section>
 <section id="laddp" class="rpanel done" role="dialog" aria-labelledby="lah">
   <div class="rtop"><h2 id="lah">Add a language</h2><button class="x" aria-label="Close" onclick="location.hash='langs'"><i data-icon="close"></i></button></div>
   <div class="rmid"><div class="srch"><i data-icon="search"></i><span>Search languages</span></div><div class="lrows"><button class="lrow" data-cl="addp:on">Deutsch<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Português<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">日本語<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">한국어<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">中文<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">हिन्दी<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">العربية<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Bahasa Indonesia<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Türkçe<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Italiano<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Polski<span class="tk"><i data-icon="check"></i></span></button><button class="lrow" data-cl="never:on">Tiếng Việt<span class="tk"><i data-icon="check"></i></span></button></div><p class="quiet">Our AI translates your page. You look it over before players see it.</p></div>
@@ -2676,12 +2822,12 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 <section id="lrmq" class="rpanel done" role="dialog" aria-labelledby="lrh">
   <div class="rtop"><h2 id="lrh">Take Español off your page?</h2><button class="x" aria-label="Close" onclick="location.hash='langcheck.esdone'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Players who use Spanish see your page in English. You can add it again any time.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='langcheck.esdone'">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='langs.rmdone'">Take it off</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='langs.rmdone'">Take it off</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='langcheck.esdone'">Keep it</button></div>
 </section>
 <section id="retireq" class="rpanel done" role="dialog" aria-labelledby="reh">
   <div class="rtop"><h2 id="reh">Retire Coin Keeper?</h2><button class="x" aria-label="Close" onclick="location.hash='a-one'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Players who have it keep it. Nobody new can earn it. You can't bring it back.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='a-one'">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='r-ach'">Retire it</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='r-ach'">Retire it</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='a-one'">Keep it</button></div>
 </section>
 <section id="ctryp" class="rpanel done" role="dialog" aria-labelledby="cth">
   <div class="rtop"><h2 id="cth">Frog Island around the world</h2><button class="x" aria-label="Close" onclick="location.hash='r-store'"><i data-icon="close"></i></button></div>
@@ -2691,7 +2837,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 <section id="xoutq" class="rpanel done" role="dialog" aria-labelledby="xoh">
   <div class="rtop"><h2 id="xoh">Take Frog Island out of the store?</h2><button class="x" aria-label="Close" onclick="location.hash='x-one'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Nobody new can buy it. The 214 people who bought it keep it. You can put it back any time.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='x-one'">Keep it in</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='x-one.xout'">Take it out</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='x-one.xout'">Take it out</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='x-one'">Keep it in</button></div>
 </section>
 <section id="daysp" class="rpanel done" role="dialog" aria-labelledby="dph">
   <div class="rtop"><h2 id="dph">Pick the sale days</h2><button class="x" aria-label="Close" onclick="location.hash='sale'"><i data-icon="close"></i></button></div>
@@ -2713,45 +2859,45 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
     <h3 class="fh">Your friends</h3>
     <div class="faces"><button class="face off"><span style="background:linear-gradient(135deg,#ff9fb3,#ff6b8b)"></span>Ava<small>Playing</small></button><button class="face off"><span style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span>Mia<small>Invited</small></button><button class="face on"><span style="background:linear-gradient(135deg,#3df5ff,#2a7de1)"></span>Leo</button><button class="face "><span style="background:linear-gradient(135deg,#c08a5b,#6b4423)"></span>Noah</button><button class="face allf"><span><i data-icon="search"></i></span>All friends</button></div>
   </div>
-  <div class="rbot"><span class="said">Invited Leo.</span><button class="go" onclick="location.hash='testers'">Done</button></div>
+  <div class="rbot"><span class="said"><i data-icon="check"></i>Invite sent to Leo.</span><button class="go" onclick="location.hash='testers'">Done</button></div>
 </section>
 <section id="stopq" class="rpanel done" role="dialog" aria-labelledby="sth">
   <div class="rtop"><h2 id="sth">Stop Ava playtesting?</h2><button class="x" aria-label="Close" onclick="location.hash='testers'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Ava goes back to the version everyone has. They won't be told.</p></div>
-  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='testers'">Keep Ava</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='testers.stopped'">Stop</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='testers.stopped'">Stop</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='testers'">Keep Ava</button></div>
 </section>
 <section id="ownerq" class="rpanel done" role="dialog" aria-labelledby="owh">
   <div class="rtop"><h2 id="owh">Make Leo an Owner?</h2><button class="x" aria-label="Close" onclick="location.hash='team.rolep.rown'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Leo can then change prices and the team, and take games off Ruken. You can change it back any time.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='team.rolep'">Keep Leo as Can edit</button><button class="alt2" onclick="location.hash='team'">Make Leo an Owner</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='team'">Make Leo an Owner</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='team.rolep'">Keep Leo as Can edit</button></div>
 </section>
 <section id="removeq" class="rpanel done" role="dialog" aria-labelledby="rmh">
   <div class="rtop"><h2 id="rmh">Remove Leo from the team?</h2><button class="x" aria-label="Close" onclick="location.hash='team.rolep'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Leo can't change Pixel Fern's games any more. What Leo made stays. Leo's share of the money stops at the end of this month.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='team.rolep'">Keep Leo</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='team.removed'">Remove Leo</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='team.removed'">Remove Leo</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='team.rolep'">Keep Leo</button></div>
 </section>
 <section id="backp" class="rpanel done" role="dialog" aria-labelledby="bph">
   <div class="rtop"><h2 id="bph">Send it back to Leo?</h2><button class="x" aria-label="Close" onclick="location.hash='okchange'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><p>Tell Leo what to change. Leo sees it in the studio inbox.</p>
+  <div class="rmid"><p>Tell Leo what to change. Leo sees it in the Studio inbox.</p>
     <div class="box tbox tb2" data-scrollto="typing keys">Love it! Can you say "windy cliffs" with a capital W?<span class="caret"></span></div><small class="quiet">53 of 300 letters</small></div>
   <div class="rbot"><button class="go" onclick="location.hash='okchange.okbacksent'">Send it back</button></div>
 </section>
 <section id="makep" class="rpanel done" role="dialog" aria-labelledby="mkh">
   <div class="rtop"><h2 id="mkh">Make a key</h2><button class="x" aria-label="Close" onclick="location.hash='agent'"><i data-icon="close"></i></button></div>
   <div class="rmid"><small class="quiet">What's it for?</small><div class="box tbox sm" data-scrollto="typing keys">Build computer<span class="caret"></span></div>
-    <div class="choices roles3"><button class="choice on"><b>Can edit</b><span>Changes wait for an Owner's yes.</span></button><button class="choice"><b>Can see numbers</b><span>Reads only.</span></button><button class="choice"><b>Owner</b><span>Everything.</span></button></div></div>
+    <div class="choices roles3"><button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button><button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button><button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button></div></div>
   <div class="rbot"><button class="go" onclick="location.hash='agent.newkey'">Make the key</button></div>
 </section>
 <section id="askp" class="rpanel done" role="dialog" aria-labelledby="akh">
   <div class="rtop"><h2 id="akh">Let Claude on Mia's laptop act for you?</h2><button class="x" aria-label="Close" onclick="location.hash='agent'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>It can do what the role allows, for Pixel Fern. You can remove it any time in Keys.</p>
-    <div class="choices roles3"><button class="choice on"><b>Can edit</b><span>Changes wait for an Owner's yes.</span></button><button class="choice"><b>Can see numbers</b><span>Reads only.</span></button><button class="choice"><b>Owner</b><span>Everything.</span></button></div></div>
-  <div class="rbot"><button class="go" onclick="location.hash='agent'">Yes</button><button class="alt2" onclick="location.hash='agent'">No</button></div>
+    <div class="choices roles3"><button class="choice on"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button><button class="choice"><b>Can see numbers</b><span>Numbers and reviews only.</span></button><button class="choice"><b>Owner</b><span>Everything, including the team and prices.</span></button></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash='agent'">Let it act for you</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='agent'">Don't let it</button></div>
 </section>
 <section id="removeq2" class="rpanel done" role="dialog" aria-labelledby="r2h">
   <div class="rtop"><h2 id="r2h">Remove the GitHub key?</h2><button class="x" aria-label="Close" onclick="location.hash='agent'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>GitHub can't send new versions any more. You can make a new key any time.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='agent'">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='agent.removed2'">Remove</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='agent.removed2'">Remove</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='agent'">Keep it</button></div>
 </section>
 <section id="seep" class="rpanel done" role="dialog" aria-labelledby="seh">
   <div class="rtop"><h2 id="seh">Leo's price change</h2><button class="x" aria-label="Close" onclick="location.hash='history'"><i data-icon="close"></i></button></div>
@@ -2783,7 +2929,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <small class="quiet">Their name, or their ruken.io link</small>
   <div class="box tbox" style="min-height:60px;font-size:1.2rem" data-cl="blank:rest"><span data-off="blank nofind dupe">jo</span><span data-on="nofind">jojo the great</span><span data-on="dupe">leo</span><span class="caret"></span></div>
   <button class="mem pick" data-off="blank nofind dupe"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Jo</b><small>ruken.io/jomakes</small></span><i data-icon="check"></i></button>
-  <p class="quiet" data-on="nofind">Nobody on Ruken has that name. Check the spelling, or ask them for their ruken.io link.</p>
+  <p class="quiet bad1" data-on="nofind">Nobody on Ruken has that name. Check the spelling, or ask them for their ruken.io link.</p>
   <p class="quiet" data-on="dupe">Leo is already on Pixel Fern's team.</p>
   <div class="choices roles3">
     <button class="choice" data-cl="!inos.!iown:on" onclick="location.hash='team.invitep'"><b>Can edit</b><span>Game pages, clips, updates, achievements and talks.</span></button>
@@ -2812,7 +2958,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <p>Your answers and clips are deleted. This can't be undone.</p>
   <p class="bad1" data-on="thfail">That didn't work. Check your Wi-Fi or data, then try again.</p>
   </div>
-  <div class="rbot"><button class="go" onclick="location.hash=location.hash.slice(1).split('.')[0]">Keep it</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash=document.body.classList.contains('fromq')?'games.saved':'games.thrown'"><span data-off="thfail">Throw it away</span><span data-on="thfail">Try again</span></button></div>
+  <div class="rbot"><button class="go" onclick="location.hash=document.body.classList.contains('fromq')?'games.saved':'games.thrown'"><span data-off="thfail">Throw it away</span><span data-on="thfail"><i data-icon="restart"></i>Try again</span></button><button class="alt2" data-cl="pad:ring" onclick="location.hash=location.hash.slice(1).split('.')[0]">Keep it</button></div>
 </section>
 <div class="rdim"></div>
 <section id="takeoffp" class="rpanel done" role="dialog" aria-labelledby="toh">
@@ -2820,7 +2966,7 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
   <div class="rmid">
   <p>Players can't find it or play it until you put it back. Their saves and what they bought are kept. Anyone playing right now can finish. You can put it back any time.</p>
   </div>
-  <div class="rbot"><button class="go" data-cl="pad:ring" onclick="location.hash='live'">Keep it on Ruken</button><button class="alt2" style="color:#ffb4ae" onclick="location.hash='offhome'">Take it off</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='offhome'">Take it off</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='live'">Keep it on Ruken</button></div>
 </section>
 <!-- Creator studio and fan clip cards. -->
 <section id="coffp" class="rpanel done" role="dialog" aria-labelledby="cofh">
@@ -2831,12 +2977,12 @@ body.cnovid #s-c-up .upl .clip { display: none !important; } body.cnovid #s-c-up
 <section id="unlinkq" class="rpanel done" role="dialog" aria-labelledby="ulh">
   <div class="rtop"><h2 id="ulh">Unlink Twitch?</h2><button class="x" aria-label="Close" onclick="location.hash='c-home'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Your streams stop showing on Ruken. You can link it again any time.</p><p class="bad1" data-on="nosend">Twitch didn't unlink. Check your Wi-Fi or data, then try again.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='c-home'">Keep it linked</button><button class="alt2 red2" data-cl="nosend:retry" onclick="location.hash='c-home.cunl'"><span data-off="nosend">Unlink</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='c-home.cunl'"><span data-off="nosend">Unlink</span><span data-on="nosend"><i data-icon="restart"></i>Try again</span></button><button class="alt2" data-cl="pad:ring" onclick="location.hash='c-home'">Keep it linked</button></div>
 </section>
 <section id="fanq" class="rpanel done" role="dialog" aria-labelledby="fqh">
   <div class="rtop"><h2 id="fqh">Turn fan clips and streams off?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
   <div class="rmid"><p>Members can't post new clips of Moss Runner, the 12 already up are hidden, and streams of Moss Runner stop showing in the feed. Turn it back on any time and they show again.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='live'">Keep them on</button><button class="alt2 red2" onclick="location.hash='live.fanoff'">Turn off</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='live.fanoff'">Turn them off</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='live'">Keep them on</button></div>
 </section>
 <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
   <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.padhelp','')"><i data-icon="close"></i></button></div>
@@ -2887,7 +3033,7 @@ document.querySelectorAll('.scr > header.top').forEach((t) => {
   t.insertAdjacentHTML('beforeend', '<button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button>');
   t.insertAdjacentHTML('afterend', '<div class="col stl"><div class="skl" aria-label="Loading"><i class="k1"></i><i class="k2"></i><i class="k2"></i><i class="k3"></i></div><div class="card failc"><div class="ctop"><h2>This didn\'t load</h2></div><p class="lede">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div></div>');
 });
-document.querySelectorAll('.cp').forEach((e) => { if (e.textContent.trim() === 'Copy') e.innerHTML = '<span class="c0">Copy</span><span class="c1"><i data-icon="check"></i>Copied</span>'; });
+document.querySelectorAll('.cp').forEach((e) => { if (e.textContent.trim() === 'Copy') e.innerHTML = '<span class="c0"><i data-icon="link"></i>Copy</span><span class="c1"><i data-icon="check"></i>Copied</span>'; });
 document.querySelectorAll('.rpanel .rbot').forEach(host => { const d = document.createElement('div'); d.className = 'padbar inl'; d.setAttribute('aria-hidden', 'true');
   d.innerHTML = '<span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span>'; host.appendChild(d); });
 document.querySelectorAll('.rpanel .rtop').forEach(t => { const x = [...t.querySelectorAll('.x')].pop(); if (!x) return;

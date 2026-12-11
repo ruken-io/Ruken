@@ -1,0 +1,4 @@
+- Current task: fix the Studio consistency findings (reviews/studio-consistency, 24 reports) in docs/mockups/player.
+- Last commit: 8c06c5c (18:38 UTC); fixes committed next on this branch.
+- Next step: merge main, push, draft PR, merge on green, upload shots to R2, write fixed.md.
+- Open decisions: none; owner's-call items decided by nearest owner rule (listed in fixed.md).
