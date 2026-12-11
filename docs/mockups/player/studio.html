@@ -892,6 +892,20 @@
   .wait1 { display: flex; align-items: center; gap: 10px; color: var(--chalk); font: 600 1rem/1.3 var(--font-text); }
   .livem { color: #ffb4ae; font-weight: 600; } .onairbar .plain { margin-left: auto; flex: none; text-decoration: none; }
   #s-c-link .note .spin { flex: none; }
+  .offg { opacity: .62; } .offtag { padding: 6px 10px; margin-right: 6px; border-radius: 12px; background: var(--felt); color: var(--sage); font: 600 .85rem/1 var(--font-text); white-space: nowrap; }
+  body:is(.typing, .nomatch, .sfail) .gp.g0, body:is(.typing, .nomatch, .sfail, .noplayed) h3.g0, body.noplayed .gp.g0 { display: none; } body.typing .gp.g1, body.found .gp.g1 { display: grid; } body:is(.nomatch, .sfail) .gp.g1 { display: none !important; }
+  body:is(.typing, .nomatch, .sfail) .sbox .s0 { display: none; } body:is(.typing, .nomatch, .sfail) .sbox .s1 { display: inline-block; } body.found .gp.g0, body.found h3.g0 { display: none; } body.found .sbox .s0 { display: none; } body.found .sbox .s1 { display: inline-block; }
+  #s-c-pick .nx.dim { background: #0b4a72 !important; color: rgb(255 255 255 / .6); pointer-events: none; }
+  button.nx { border: 0; }
+  body:is(.clong, .cshort, .cnovid, .cbig) .drop { display: none; } body:is(.clong, .cshort, .cnovid, .cbig) .upl { display: grid; }
+  body:is(.cshort, .cnovid, .cbig) .upl .ul { display: revert !important; } body:is(.cshort, .cnovid, .cbig) .upl .plain.ul { display: flex !important; } body.cfail .upl .plain.uf { display: flex !important; }
+  .pvwho .avatar { position: relative; } .cmk { position: absolute; right: -6px; bottom: -6px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--felt); box-shadow: 0 0 0 2px #fff; } .cmk .icon { width: 11px; height: 11px; }
+  @media (max-width: 600px) and (orientation: portrait) { body:is(.keys, .typing) #s-c-pick :is(.count, .track) { display: none; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body:is(.keys, .typing) #s-c-pick :is(h1, .count) { display: none; } body:is(.keys, .typing) #s-c-pick .col > .glist { display: grid !important; } body:is(.keys, .typing) #s-c-pick .gp { min-height: 52px; padding: 4px 8px; } body:is(.keys, .typing) #s-c-pick .gp .clipbox { width: 64px; }
+    body:is(.cgoing, .cfail, .clong, .cdone, .cshort, .cnovid, .cbig) #s-c-up .lede { display: none; } #s-c-up .upl { grid-template-columns: 72px minmax(0, 1fr) auto; }
+  }
+  @media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) { #s-c-say .fcprev { width: 300px; } #s-c-up .drop { min-height: 360px; } #s-c-pick .gp { min-height: 96px; } #s-c-pick .gp .clipbox { width: 140px; } #s-c-pick .gp { grid-template-columns: 140px minmax(0, 1fr) auto; } }
 </style>
 </head>
 <body class="games">
@@ -951,7 +965,7 @@
       <a class="fc" href="#c-clip.cback"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><span class="state back">Sent back</span><small>It has music we can't use.</small></span><i data-icon="next"></i></a>
       <a class="fc" href="#c-clip.chid"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash</b><span class="state">Hidden</span><small>Its maker turned fan clips off.</small></span><i data-icon="next"></i></a>
     </div>
-    <div class="card strm">
+    <div class="card strm" data-scrollto="clinked cunl klinked">
       <div class="ctop"><h2>Your streams</h2></div>
       <p class="quiet">Go live on Twitch or Kick playing a Ruken game, and members see your stream in the feed.</p>
       <div class="srow"><span class="plat">Twitch</span><span class="sw2"><b class="ln1">rosaplays</b><small class="ln1"><span data-off="onair">Linked</span><span data-on="onair" class="livem">Live now</span></small><b class="ln0">Not linked</b></span><button class="plain ln0" onclick="location.hash='c-link'">Link</button><button class="plain ln1" onclick="location.hash='c-home.unlinkq'">Unlink</button></div>
@@ -968,15 +982,18 @@
   <div class="col">
     <span class="count">1 of 3</span>
     <h1>Which game is it?</h1>
-    <div class="box sbox"><i data-icon="search"></i><span class="s0">Search games</span><span class="s1">bog</span><span class="caret"></span></div>
+    <div class="box sbox tbox" data-cl="!typing.!keys:rest" data-scrollto="typing keys"><i data-icon="search"></i><span class="s0">Search games</span><span class="s1"><span data-off="nomatch">bog</span><span data-on="nomatch">bogg bashh</span></span><span class="caret"></span></div>
+    <p class="quiet" data-on="noplayed">Search for the game in your clip.</p>
+    <p class="quiet" data-on="nomatch">No game called "bogg bashh". Check how it's spelled.</p>
+    <p class="bad1" data-on="sfail">Search didn't work. Check your Wi-Fi or data. <button class="link" onclick="location.hash='c-pick.typing'">Try again</button></p>
     <div class="glist">
       <h3 class="g0">Games you played</h3>
-      <button class="gp on g0"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><small>Pixel Fern</small></span><i data-icon="check"></i></button>
-      <button class="gp g0"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><small>Frog Friends</small></span></button>
-      <button class="gp g0"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small>Mia</small></span></button>
-      <button class="gp g1 offg" onclick="location.hash='c-pick.coff'"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash</b><small>Marsh Co.</small></span></button>
+      <button class="gp g0" data-cl="picked:on" onclick="location.hash='c-pick.picked'"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><small>Pixel Fern</small></span><i data-icon="check" data-on="picked"></i></button>
+      <button class="gp g0" onclick="location.hash='c-pick.picked'"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><small>Frog Friends</small></span></button>
+      <button class="gp g0" onclick="location.hash='c-pick.picked'"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Night Lap</b><small>Mia</small></span></button>
+      <button class="gp g1 offg" data-cl="pad.found:ring" onclick="location.hash='c-pick.coff'"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash</b><small>Marsh Co.</small></span><span class="offtag">Fan clips off</span></button>
     </div>
-    <div class="qbtns"><a class="plain" href="#c-home">Back</a><a class="main solid pf" href="#c-up">Next</a></div>
+    <div class="qbtns"><a class="plain" href="#c-home">Back</a><a class="main solid pf nx" data-cl="!picked:dim; found:noring" href="#c-up">Next</a></div>
   </div>
 </section>
 <section class="scr q" id="s-c-up">
@@ -985,14 +1002,14 @@
   <div class="col">
     <span class="count">2 of 3</span>
     <h1>Add your clip of Moss Runner</h1>
-    <p class="lede">An edited video from your phone or computer, 15 to 60 seconds. Upright or wide.</p>
-    <button class="drop u0"><span class="big"><i data-icon="film"></i></span><b>Pick a video</b></button>
+    <p class="lede">An edited video from your phone or computer, 15 to 60 seconds. Upright or wide. No songs you didn't make.</p>
+    <button class="drop u0" data-cl="pad:ring" onclick="location.hash='c-up.cgoing'"><span class="big"><i data-icon="film"></i></span><b>Pick a video</b></button>
     <div class="upl u1"><span class="clipbox"><span class="clip" data-scene="moss"></span></span>
-      <span class="ub"><b><span class="ug">Sending your clip</span><span class="uf">It didn't send</span><span class="ul">It's 1 minute 40 seconds</span><span class="uo">Ready</span></b>
-        <small class="ug">We make it small so it starts fast.</small><small class="uf">Check your Wi-Fi or data, then try again.</small><small class="ul">Fan clips are 15 to 60 seconds. Cut it shorter, then pick it again.</small><small class="uo">Upright · 0:42</small>
+      <span class="ub"><b><span class="ug">Sending your clip</span><span class="uf">It didn't send</span><span class="ul"><span data-on="clong">It's 1 minute 40 seconds</span><span data-on="cshort">It's 8 seconds</span><span data-on="cnovid">We can't open this video</span><span data-on="cbig">This video is too big</span></span><span class="uo">Ready</span></b>
+        <small class="ug">We make it small so it starts fast.</small><small class="uf">Check your Wi-Fi or data, then try again.</small><small class="ul"><span data-on="clong">Fan clips are 15 to 60 seconds. Cut it shorter, then pick it again.</span><span data-on="cshort">Fan clips are 15 to 60 seconds. Pick a longer one.</span><span data-on="cnovid">Save it again as a video from your phone or editor, then pick it.</span><span data-on="cbig">Fan clips can be up to 1 GB. Save it smaller, then pick it again.</span></small><small class="uo">Upright · 0:42</small>
         <span class="bar ug"><i style="width:64%"></i></span></span>
-      <button class="plain ug">Stop</button><a class="main solid uf pf" href="#c-up.cgoing"><i data-icon="restart"></i>Try again</a><button class="plain ul">Pick another</button><button class="plain uo">Change</button></div>
-    <div class="qbtns"><a class="plain" href="#c-pick">Back</a><a class="main solid nx" href="#c-say">Next</a></div>
+      <button class="plain ug" onclick="location.hash='c-up'">Stop</button><a class="main solid uf pf" href="#c-up.cgoing"><i data-icon="restart"></i>Try again</a><button class="plain uf" onclick="location.hash='c-up'">Pick another</button><button class="plain ul" onclick="location.hash='c-up'">Pick another</button><button class="plain uo" onclick="location.hash='c-up'">Change</button></div>
+    <div class="qbtns"><a class="plain" href="#c-pick">Back</a><button class="main solid nx" data-cl="pad.cdone:ring" onclick="if (document.body.classList.contains('cdone')) location.hash='c-say'">Next</button></div>
   </div>
 </section>
 <section class="scr q" id="s-c-say">
@@ -1000,11 +1017,12 @@
   <header class="top"><button class="round" aria-label="Back to your clip" onclick="location.hash='c-up.cdone'"><i data-icon="back"></i></button><span class="where">Post a fan clip</span></header>
   <div class="col">
     <span class="count">3 of 3</span>
-    <h1>Say something</h1>
-    <div class="area">Level 4 without one hit. Took me all night.<span class="caret"></span></div>
-    <p class="hint">It shows under the clip. 42 of 100 letters.</p>
-    <div class="fcprev" aria-label="How it looks in the feed"><span class="clip" data-scene="moss"></span><span class="pvtxt"><span class="pvwho"><span class="avatar" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"></span><b>Rosa</b></span><b class="pvg">Moss Runner</b><small>by Pixel Fern</small><small>Level 4 without one hit. Took me all night.</small></span></div>
-    <div class="qbtns"><a class="plain" href="#c-up.cdone">Back</a><a class="main solid pf" href="#c-sent">Send for a check</a></div>
+    <h1>Say something, if you like</h1>
+    <div class="area tbox" data-cl="blank:rest" data-scrollto="typing keys"><span class="ph" data-on="blank">Like what you did, or a tip</span><span data-off="blank full">Level 4 without one hit. Took me all night.</span><span data-on="full">Level 4 without one hit. Took me all night, three snacks and one very patient cat to get it.</span><span class="caret"></span></div>
+    <p class="hint">People see this with your clip. <span data-off="blank full">43 of 100 letters.</span><span data-on="blank">Up to 100 letters.</span><span data-on="full">100 of 100 letters.</span></p>
+    <p class="bad1" data-on="sendfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
+    <div class="fcprev" aria-label="How it looks in the feed"><span class="clip" data-scene="moss"></span><span class="pvtxt"><span class="pvwho"><span class="avatar" style="background:linear-gradient(135deg,#ffb37a,#e8455f)"><span class="cmk"><i data-icon="camera"></i></span></span><b>Rosa</b></span><b class="pvg">Moss Runner</b><small>by Pixel Fern</small><small data-off="blank">Level 4 without one hit. Took me all night.</small></span></div>
+    <div class="qbtns"><a class="plain" href="#c-up.cdone">Back</a><a class="main solid pf" data-cl="busy:dim; pad:ring" href="#c-sent"><span data-off="busy sendfail">Send for a check</span><span data-on="busy">Sending…</span><span data-on="sendfail"><i data-icon="restart"></i>Try again</span></a></div>
   </div>
 </section>
 <section class="scr" id="s-c-sent">
@@ -2432,13 +2450,13 @@
 <!-- Creator studio and fan clip cards. -->
 <section id="coffp" class="rpanel done" role="dialog" aria-labelledby="cofh">
   <div class="rtop"><h2 id="cofh">Bog Bash doesn't take fan clips</h2><button class="x" aria-label="Close" onclick="location.hash='c-pick'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><p>Its maker turned fan clips off. Pick another game.</p></div>
+  <div class="rmid"><p>Marsh Co. turned fan clips off for this game.</p></div>
   <div class="rbot"><button class="go" onclick="location.hash='c-pick'">Pick another game</button></div>
 </section>
 <section id="unlinkq" class="rpanel done" role="dialog" aria-labelledby="ulh">
   <div class="rtop"><h2 id="ulh">Unlink Twitch?</h2><button class="x" aria-label="Close" onclick="location.hash='c-home'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><p>Your streams stop showing on Ruken. You can link it again any time.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='c-home'">Keep it linked</button><button class="alt2 red2" onclick="location.hash='c-home.cunl'">Unlink</button></div>
+  <div class="rmid"><p>Your streams stop showing on Ruken. You can link it again any time.</p><p class="bad1" data-on="nosend">Twitch didn't unlink. Check your Wi-Fi or data, then try again.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='c-home'">Keep it linked</button><button class="alt2 red2" onclick="location.hash='c-home.cunl'"><span data-off="nosend">Unlink</span><span data-on="nosend">Try again</span></button></div>
 </section>
 <section id="fanq" class="rpanel done" role="dialog" aria-labelledby="fqh">
   <div class="rtop"><h2 id="fqh">Turn fan clips and streams off?</h2><button class="x" aria-label="Close" onclick="location.hash='live'"><i data-icon="close"></i></button></div>
