@@ -161,7 +161,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Ruken's own money on the staff side: how the business is doing (money in, Ruken's share, what's owed to makers and creators, payouts, Ruken's cash-out) (owner, 2026-12-06 21:28 UTC)
 - [ ] The money screens still to draw: add a bank or a crypto wallet through Coinflow, the tax form, one month's statement, the public split page, a question about a line, the cash-out choice
 
-**Slice 10a: Creators** (owner, 2026-12-06 20:50 to 21:09 UTC; drawn too early in commit `fb90f54` and taken out again, so nothing of it is drawn now)
+**Slice 10a: Creators** (owner, 2026-12-06 20:50 to 21:09 UTC; drawn too early in commit `fb90f54` and taken out again; drawn again on 2026-12-11 except creator pay, see topic 14)
 - [ ] Names used everywhere: game makers are **makers**, players are **members**, people who post fan clips or stream Ruken games live are **creators** (owner, 20:50 UTC)
 - [ ] The + button in the menu bar opens Studio, which holds both the Maker studio (games) and the Creator studio (fan clips, linked streams, what you earned) (owner, 2026-12-06 21:24 UTC)
 - [ ] Fan clips: any member can post a clip of any game (owner's card, 20:52 UTC). Uploads only: the creator uploads a clip they edited, and Ruken makes it small and fast to load; no in-game "save the last 30 seconds" (owner, 20:54 UTC)
@@ -238,14 +238,14 @@ Mockup order from here (owner, 2026-12-06 21:25 UTC, "move that up": the Creator
 | 4 | Sign-in and accounts | Drawn (`sheets.html`: cookies, sign-in, sign-up, code, name, about you, parent, under 13, country, password reset, language; `profile.html` Settings: name, phone, password, where you're signed in, delete my account) |
 | 5 | You, library and settings | Part (`profile.html`, which replaced `you.html` on 2026-12-06 18:30 UTC: Keep playing, your lists, Saved and Liked, Settings, Your feed); text notices, People, Video quality and Membership in Settings still to draw (section 3a) |
 | 6 | Maker page and its editor | Drawn (`profile.html`, the one page for members, makers and studios, which replaced `maker.html` on 2026-12-06 18:30 UTC: three top layouts, Edit page, colours, banner, song, Open to work, numbers, followers, Share with QR; a new maker's steps are in `studio.html#q-maker`) |
-| 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`) |
+| 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`); brought to today's card, toast, picked-row and gamepad rules on 2026-12-11; its three passes wait for the owner (2026-12-11 05:39 UTC) |
 | 8 | Social (follow, friends, sends, block, report) | Part (share, friends list, follower lists, report panels); block, mute, restrict and what friends are playing still to draw |
 | 9 | Store: membership, DLC and season passes | Part (`join.html`; the game page store in `game.html#store`); cancel, join again and the membership refund still to draw |
 | 10 | Maker money (sales, splits, statements, payouts) | Needs |
 | 11 | Staff (review, reports, admin) | Needs |
 | 12 | Texts, help and Ruken's own pages | Needs |
 | 13 | Apps (phone and computer) | Needs |
-| 14 | Creators: fan clips, live streams, creator pay, the playing-now pulse (owner, 2026-12-06 20:50 to 21:09 UTC) | Needs. Drawn too early in `fb90f54` and taken out; drawn again only when this topic comes up |
+| 14 | Creators: fan clips, live streams, creator pay, the playing-now pulse (owner, 2026-12-06 20:50 to 21:09 UTC) | Part (2026-12-11, mockup step 2: Studio home and the Creator studio in `studio.html`; fan clips, live streams and the playing-now pulse in the feed, game page and profile). Creator pay is drawn with the money at step 7; no review passes yet (owner, 2026-12-11 05:39 UTC) |
 
 ## 3a. Screens the drawn pages open that aren't drawn yet
 
@@ -276,7 +276,7 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Studio, Money | (no link yet) | The public split page; cash out as cash, Bitcoin or Solana | 10 | 10 |
 | Studio, the check | (staff side) | Staff review, AI verdicts, appeals, reports queue, take-downs, held pictures and links, the record of staff actions | 11 | 8 |
 | Apps | (no screen yet) | Download page, App Store and Google Play pages, buying through a store, restore purchases, links that open the app | 13 | 11 |
-| Feed, profile, game page, studio, inbox | (taken out, see topic 14) | Fan clips, live streams, Post a clip, a creator's page, creator pay, the playing-now pulse | 14 | 10a |
+| Creator studio, Sent for a check; one fan clip | (inbox) | The creator's inbox notices: a fan clip passed, was sent back, or was hidden because the maker turned fan clips off | 14 | 10a |
 
 ## 4. Every feature, by topic
 
@@ -394,6 +394,8 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Make store extras (DLC and season passes) and achievements (owner, 2026-12-05 16:32 UTC; makers' sales 5.5) | 9 | Drawn: `studio.html` (2026-12-05) |
 | Achievements and stats a game reports; anonymous player analytics (apps spec, Ruken hooks) | 9 | Needs |
 | Everything from the terminal or an AI agent: `npx ruken`, `npx ruken mcp`, full parity (Ruken from your computer) | 4 | No screen beyond the sign-in Yes; needs drawing |
+| Plays with: touch and a controller are always ticked and can't be unticked, because every game on Ruken plays with both (owner, 2026-12-06 05:00 UTC) | 4 | Drawn: studio `#q-facts` (2026-12-11) |
+| A live game's "In the feed" card: the Fan clips switch (on to start; turning it off asks first) and the Playing now switch (off to start) | 10a | Drawn: studio `#live` `#live.fanq` `#live.fanoff` `#live.pulseon` (2026-12-11) |
 | Beta builds | replaced | V1 owner, 2026-11-28 07:10 UTC: "Or playtesting instead of beta"; playtests are the beta |
 
 ### Topic 8: Social
@@ -470,21 +472,23 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 
 ### Topic 14: Creators
 
-The owner's names (2026-12-06 20:50 UTC): makers make games, members play them, creators post fan clips or stream Ruken games live. All of it was drawn too early in `fb90f54` and taken out (owner, 21:09 UTC), so every row is **Needs**.
+The owner's names (2026-12-06 20:50 UTC): makers make games, members play them, creators post fan clips or stream Ruken games live. Drawn too early in `fb90f54` and taken out (owner, 21:09 UTC); drawn again on 2026-12-11 as mockup step 2, except creator pay, which waits for the money at step 7. No review passes on it yet (owner, 2026-12-11 05:39 UTC).
 
 | Feature | Slice | Mockup |
 |---|---|---|
-| The + button opens Studio, with the Maker studio and the Creator studio side by side (owner, 21:24 UTC) | 10a | Needs (today + opens the Maker studio) |
-| Post a fan clip: any member, any game; an edited upload only, no in-game recording; Ruken makes it small and fast (owner, 20:52 and 20:54 UTC) | 10a | Needs |
-| Each fan clip checked before others see it; the creator hears in their inbox (owner's card, 20:52 UTC) | 10a (staff tools from 8) | Needs |
-| A maker turns fan clips off for their game; posting one is then refused plainly (owner's card, 20:52 UTC) | 10a | Needs |
-| Fan clips in the feed: the creator leads, the maker under it, Play opens the game | 10a | Needs |
-| Live streams from Twitch and Kick in the feed: muted, Watch here, Open on Twitch or Kick, Play (owner, 20:48 UTC) | 10a | Needs |
-| A creator's profile: fan clips, linked Twitch or Kick, a live-now mark | 10a | Needs |
-| Fan clips and live streams of a game on its game page | 10a | Needs |
-| Report a fan clip or a stream | 10a | Needs |
-| Creator pay from the maker's cut: the maker sets the share and the clips-to-streams split (an engagement pool); the studio room and its numbers; the creator's earnings; payouts on slice 10's rails (owner, 20:54 UTC) | 10a | Needs |
-| The playing-now pulse beside the game's name in the feed, with how many are playing now; the maker turns it on (owner, 20:54 UTC) | 10a | Needs |
+| The + button opens Studio, with the Maker studio and the Creator studio side by side (owner, 21:24 UTC) | 10a | Drawn: studio `#home` `#home.newmem` `#home.pad` `#home.pad.padhelp`; + on the feed, game page, profile and inbox opens it |
+| Post a fan clip: any member, any game; an edited upload only, no in-game recording; Ruken makes it small and fast (owner, 20:52 and 20:54 UTC) | 10a | Drawn: studio `#c-pick` `#c-pick.pad.keys` `#c-up` `#c-up.cgoing` `#c-up.cfail` `#c-up.clong` `#c-up.cdone` `#c-say` |
+| Each fan clip checked before others see it; the creator hears in their inbox (owner's card, 20:52 UTC) | 10a (staff tools from 8) | Part: studio `#c-sent`, `#c-clip.cwait`, `#c-clip.cback` (sent back with the reason); the inbox notices are in section 3a |
+| The creator's own clips: in the feed with numbers, waiting, sent back, hidden; delete one | 10a | Drawn: studio `#c-home` `#c-home.cnone` `#c-home.cdel` `#c-clip` `#c-clip.chid` |
+| Link or unlink Twitch or Kick | 10a | Drawn: studio `#c-link` `#c-link.lkfail` `#c-home.clinked` `#c-home.unlinkq` `#c-home.cunl` `#c-home.onair` |
+| A maker turns fan clips off for their game; posting one is then refused plainly (owner's card, 20:52 UTC) | 10a | Drawn: studio `#live.fanq` `#live.fanoff`, `#c-pick.coff` |
+| Fan clips in the feed: the creator leads, the maker under it, Play opens the game | 10a | Drawn: feed `#fresh.fanclip` |
+| Live streams from Twitch and Kick in the feed: muted, Watch here, Open on Twitch or Kick, Play (owner, 20:48 UTC) | 10a | Drawn: feed `#fresh.live` `#fresh.live.watch` |
+| A creator's profile: fan clips, linked Twitch or Kick, a live-now mark | 10a | Drawn: profile `#player.creator` `#player.creator.tclips` `#player.creator.onair.tclips` |
+| Fan clips and live streams of a game on its game page | 10a | Drawn: game `#ruken.fans` |
+| Report a fan clip or a stream | 10a | Drawn: feed `#fresh.fanclip.report` `#fresh.live.report` `#fresh.fanclip.reported` (the feed's report card) |
+| Creator pay from the maker's cut: the maker sets the share and the clips-to-streams split (an engagement pool); the studio room and its numbers; the creator's earnings; payouts on slice 10's rails (owner, 20:54 UTC) | 10a | Needs (mockup step 7, with the money) |
+| The playing-now pulse beside the game's name in the feed, with how many are playing now; the maker turns it on (owner, 20:54 UTC) | 10a | Drawn: feed `#fresh.playing`; the switch in studio `#live.pulseon` |
 
 ## 5. Game page data V1's database lacks
 
@@ -547,6 +551,8 @@ Owner, 2026-12-05 16:58 UTC: everything in the Maker studio works from `npx ruke
 | Verified tick: what's still needed, ask for it | `verify`, `verify ask maker`, `verify ask business` | 7 |
 | Achievements, and the code a game sends | `achievements`, `achievements add` | 3, 9 |
 | Store extras, with the "you get" share shown beside each price | `extras`, `extras add`, `extras take-off` | 9 |
+| A game's Fan clips and Playing now switches | `set fan-clips on`/`off`, `set playing-now on`/`off` | 10a |
+| The Creator studio: post a fan clip, your clips, delete one, link or unlink Twitch or Kick | `fan-clips`, `fan-clips post`, `fan-clips delete`, `streams`, `streams link`, `streams unlink` | 10a |
 
 Every command keeps V1's rules: it answers in the same words as the screen, and a parity test fails when a screen action has no command. That test is how the gap stays closed.
 
