@@ -2982,7 +2982,6 @@ body.wview .screen { height: 100vh; overflow: hidden; }
       <button class="tgl"><span>Answers from Ruken<small>When a person at Ruken answers you</small></span><i class="sw"></i></button>
       <button class="tgl"><span>New extras<small>In games you own</small></span><i class="sw"></i></button>
       <button class="tgl"><span>Wishlist games coming out</span><i class="sw"></i></button>
-      <button class="tgl"><span>Membership renews<small>From launch, a text before each month</small></span><i class="sw off"></i></button>
     </div>
     <p class="fine">One link at most in each text, always ruken.io. Reply STOP to any text to stop them all.</p><p class="nsb">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p></div>
   <footer class="rbot"><a class="linkish" href="site.html#texts.notes">See what our texts look like</a></footer>
@@ -3021,7 +3020,7 @@ body.wview .screen { height: 100vh; overflow: hidden; }
 <section id="smemp" class="rpanel" role="dialog" aria-labelledby="smemh">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="smemh">Membership</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid">
-    <div class="mcard m-free"><span class="mk">You're a member</span><b>Free in the public beta</b><span>After launch it's $9.99 a month. We'll text you before anything is charged.</span></div>
+    <div class="mcard m-free"><span class="mk">You're a member</span><b>Free in the public beta</b><span>After launch it's $9.99 a month. Nothing is charged unless you say yes.</span></div>
     <div class="mcard m-paid mweb"><span class="mk">You're a member</span><b>$9.99 a month</b><span>Next payment: 11 January, from your card ending 4242.</span></div>
     <div class="mcard m-pfail"><span class="mk">Payment</span><b>Your card didn't go through</b><span>You're still a member. Try again, or change your card.</span><button class="solid pf" onclick="go('smem.mpaid')"><i data-icon="restart"></i>Try again</button></div>
     <div class="mcard m-app"><span class="mk">You're a member</span><b>$10.99 a month, through <span class="a-ios">the App Store</span><span class="a-gp">Google Play</span></b><span>You joined in the <span class="a-ios">iPhone</span><span class="a-gp">Android</span> app, so <span class="a-ios">the App Store</span><span class="a-gp">Google Play</span> charges you. Cancel or ask for money back there.</span></div>
@@ -3052,12 +3051,12 @@ body.wview .screen { height: 100vh; overflow: hidden; }
     <p class="lede q">What's wrong with it?</p>
     <div class="why"><button onclick="go('report')">It's not OK for kids</button><button onclick="go('report')">It's mean or hateful</button><button class="on k pf" onclick="go('report')">It's pretending to be someone else</button><button class="rlink" onclick="go('report')">A link goes somewhere bad</button><button class="oth" onclick="go('report.rother')">Something else</button></div>
     <label class="otherbox"><span>Tell us what's wrong (you can leave it empty)</span><span class="field">Their links go to a fake shop<span class="caret"></span></span></label></div>
-  <footer class="rbot"><button class="also" onclick="go('report' + (document.body.classList.contains('rother') ? '.rother' : '') + (document.body.classList.contains('nohide') ? '' : '.nohide'))"><span><span>Hide everything from&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span></span><small>You won't see their posts any more.</small></span><i class="sw"></i></button><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('reported')"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick a reason</span></button></footer>
+  <footer class="rbot"><button class="also" onclick="go('report' + (document.body.classList.contains('rother') ? '.rother' : '') + (document.body.classList.contains('nohide') ? '' : '.nohide'))"><span><span>Mute&nbsp;<span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> too</span><small><span class="k-pl">Hide their reposts and reviews.</span><span class="k-mk">Hide their clips from your feed.</span><span class="k-cr">Hide their fan clips and streams.</span></small></span><i class="sw"></i></button><p class="sbad">That didn't send. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('reported')"><span class="g0">Send report</span><span class="g5"><span class="spin"></span>Sending</span><span class="g1"><i data-icon="restart"></i>Try again</span><span class="g2">Pick a reason</span></button></footer>
 </section>
 <section id="reported" class="rpanel" role="dialog" aria-labelledby="reportedh">
   <header class="rtop"><span class="big"><i data-icon="check"></i></span><h2 id="reportedh">Thanks for telling us</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
-  <div class="rmid"><p class="lede">We'll look at it soon.<span class="hid"> You won't see anything from <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> again.</span></p></div>
-  <footer class="rbot"><button class="go pf" onclick="go(document.body.classList.contains('nohide') ? '' : 'hidden')">Done</button></footer>
+  <div class="rmid"><p class="lede">We'll look at it soon.<span class="hid"> <span class="n-mk">Pixel Fern</span><span class="n-pl">Rosa</span><span class="n-st">Fern &amp; Frog</span> is muted too. Unmute them any time in Settings, People.</span></p></div>
+  <footer class="rbot"><button class="go pf" onclick="go(document.body.classList.contains('nohide') ? '' : 'muteon')">Done</button></footer>
 </section>
 <section id="askp" class="rpanel" role="dialog" aria-labelledby="askph">
   <header class="rtop"><h2 id="askph">Sign in first</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
