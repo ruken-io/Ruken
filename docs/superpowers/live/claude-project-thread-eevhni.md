@@ -1,0 +1,4 @@
+- Current task: fix the Join page's 33 Fable visual findings (join-visual-fable), lane 1. (2026-12-11 04:09 UTC)
+- Last commit: 8350c4f (main, before this branch's first commit)
+- Next step: open the draft PR, reshoot the R2 Join gallery, write fixed.md, merge on green.
+- Open decisions: none.

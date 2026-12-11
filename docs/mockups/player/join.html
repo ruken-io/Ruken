@@ -398,6 +398,88 @@
     body.typing.exp #s-pay .two label:first-child .f0 { display: none; } body.typing.exp #s-pay .two label:first-child .field::after { content: "08 / 2"; } body.typing.exp #s-pay .two label:first-child .field::before { content: ""; order: 2; width: 2px; height: 1.2em; margin-left: 1px; background: var(--pay); }
   }
   @media (max-width: 600px) and (orientation: portrait) { #s-pay .ctprice { max-width: 9em; } }
+  /* Join visual Fable rerun (12-11). */
+  /* Sign in first is the game page's card: the same button sizes and the same space under the gamepad row. */
+  .rpanel .rbot .alt2 { min-height: 64px; }
+  @media (min-width: 1200px) and (min-height: 700px) { .rpanel .rbot .alt2 { min-height: 68px; font-size: 1.35rem; } }
+  @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot .alt2 { min-height: 48px; } }
+  .rpanel .rbot { padding-bottom: 16px; } @media (max-height: 500px) and (orientation: landscape) { .rpanel .rbot { padding-bottom: 6px; } }
+  /* Every card's top row carries the language button beside Close (owner 21:17 UTC 12-05), the globe alone as on the game page. */
+  .rpanel .rtop .lnc { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; corner-shape: squircle; background: var(--felt-raised); color: var(--chalk); }
+  .rpanel .rtop .lnc span { display: none; } .rpanel .rtop .lnc .icon { width: 24px; height: 24px; filter: none; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .rpanel .rtop .lnc { width: 44px; height: 44px; } }
+  /* Upright phone: Sign in is as tall as Back and the gamepad button. */
+  @media (max-width: 600px) and (orientation: portrait) { .top .signbtn { min-height: 52px; border-radius: 26px; } }
+  /* Upright tablet: the tiles' small lines share one line, whatever the heading wraps to. */
+  @media (orientation: portrait) and (min-width: 601px) { .get { grid-template-rows: auto 1fr auto; } }
+  /* Already a member: title, line and button together; the pictures beside them on wide screens, bigger on the tablet. */
+  @media (orientation: portrait) and (min-width: 601px) { body.member #s-join { min-height: calc(100vh - 124px); align-content: center; } body.member #s-join .wall { aspect-ratio: 4 / 3; } }
+  @media (orientation: landscape) {
+    body.member #s-join .col { display: contents; } body.member #s-join { grid-template-rows: auto auto 1fr; row-gap: 18px; }
+    body.member #s-join .wall { grid-column: 1; grid-row: 1 / span 3; } body.member #s-join :is(.kick, h1, .memcard) { grid-column: 2; }
+    body.member #s-join .kick { grid-row: 1; align-self: end; } body.member #s-join h1 { grid-row: 2; } body.member #s-join .memcard { grid-row: 3; align-self: start; }
+  }
+  @media (min-width: 1000px) and (orientation: landscape) { body.member #s-join { min-height: calc(100vh - 124px); align-content: center; } }
+  @media (max-height: 500px) and (orientation: landscape) { body.member #s-join { row-gap: 10px; } body.member #s-join .wall { align-self: start; } }
+  /* Sideways phone: the Later tiles keep their two lines in the middle; no slivers of the moss bushes in the short picture. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .plan.off { align-content: center; }
+    #s-join .wall [data-scene=mossWide] svg g[fill="#1f5e3c"] { display: none; }
+  }
+  /* Pay on the upright tablet: the three ways to pay on one row, so the step fits; after a failure the two buttons share a row too. */
+  @media (orientation: portrait) and (min-width: 601px) {
+    #s-pay .wallets { grid-template-columns: 1fr 1fr 1.4fr; } #s-pay .wallet.crypto { grid-column: auto; }
+    body:is(.failed, .offbuy) #s-pay .gos { grid-template-columns: 1fr 1fr; } body:is(.failed, .offbuy) #s-pay .by { display: none; } body:is(.failed, .offbuy) #s-pay .card { gap: 12px; }
+    /* Paying didn't load: the game wall under the cards fills the screen. */
+    body.loadfail #s-pay .sumcol { display: contents; } body.loadfail #s-pay .pwall { display: grid; order: 9; aspect-ratio: 16 / 7; }
+  }
+  /* Anything scrolled under the top row fades out, never cut flat. */
+  html.scrolled .top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: linear-gradient(var(--felt), transparent); pointer-events: none; }
+  body.done.pad .top::after { display: none; }
+  /* Computer: Pay fits the window, and the game wall takes the left column's spare height so both columns end on one line. */
+  @media (min-width: 1000px) and (orientation: landscape) {
+    body.pay .wrap { padding-bottom: 40px; }
+    body:is(.failed, .offbuy, .bad) #s-pay .by { display: none; } body:is(.failed, .offbuy, .bad) #s-pay .card { gap: 12px; } body:is(.failed, .offbuy, .bad) .wrap { padding-bottom: 20px; }
+    #s-pay .sumcol { display: flex; flex-direction: column; align-self: stretch; } #s-pay .sumcol .pwall { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  }
+  /* Phones: the pinned bar's fade ends solid, so a row above it is either readable or gone. */
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+    :is(#s-join .plancard, #s-join .memcard, #s-pay .card) > .cbot::before { height: 40px; background: linear-gradient(to top, var(--felt) 40%, transparent); }
+  }
+  /* Sideways phone: card number, expiry and code on one row, the name under them, so all four boxes fit above the bar. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    #s-pay .cfw { grid-template-columns: 2fr 1fr 1fr; column-gap: 10px; } #s-pay .cfw > * { grid-column: 1 / -1; }
+    #s-pay .cfw > .two { display: contents; } #s-pay .cfw > .two > label, #s-pay .cfw > label:has(.cn) { grid-column: auto; }
+    #s-pay .cfw > .two > label { white-space: nowrap; }
+    /* Crypto: one clean card over the page; while the wallet answers, only the sentence, the spinner and Stop. */
+    body.crypto #s-pay .card > .cbot { visibility: hidden; }
+    body.cwait #cryp .rows { display: none; }
+    /* Gamepad help clears the top row. */
+    #padhelp .pfig { max-width: 340px; } #padhelp { transform: translate(-50%, calc(-50% + 18px)); }
+  }
+  /* Coinflow loading: our line stays, and the shapes sit where the boxes and their names will be. */
+  body.loading #s-pay .shapes { row-gap: 16px; column-gap: 10px; } body.loading #s-pay .shapes .sh:nth-child(n+5):not(.s) { margin-top: 25px; } #s-pay .shapes > .sh.s { margin: 0 auto; } #s-pay .shapes > .sh:nth-child(3) { margin-top: -6px; }
+  @media (orientation: portrait) and (min-width: 601px), (max-height: 500px) and (orientation: landscape) { #s-pay .shapes > .sh:nth-child(3) { margin-top: 0; } }
+  #s-pay .card > .nocharge { margin: 0; } body.loadfail #s-pay .card > .nocharge { display: none; }
+  @media (max-height: 500px) and (orientation: landscape) { body.loading #s-pay .shapes { row-gap: 10px; } body.loading #s-pay .shapes .sh:nth-child(n+5):not(.s) { margin-top: 32px; } }
+  #s-pay .shapes { grid-template-columns: repeat(24, minmax(0, 1fr)); } #s-pay .shapes > .sh { grid-column: 1 / -1; height: 54px; } #s-pay .shapes > .sh:nth-child(-n+3) { height: 56px; } #s-pay .shapes > .sh.s { height: 15px; }
+  #s-pay .shapes > .sh:nth-child(-n+2), #s-pay .shapes > .sh:nth-child(6), #s-pay .shapes > .sh:nth-child(7) { grid-column: span 12; }
+  @media (orientation: portrait) and (min-width: 601px), (max-height: 500px) and (orientation: landscape) { #s-pay .shapes > .sh:nth-child(-n+2) { grid-column: span 7; } #s-pay .shapes > .sh:nth-child(3) { grid-column: span 10; } }
+  @media (max-height: 500px) and (orientation: landscape) { #s-pay .shapes > .sh { height: 48px; } #s-pay .shapes > .sh:nth-child(-n+3) { height: 50px; } #s-pay .shapes > .sh.s { height: 14px; } #s-pay .shapes > .sh:nth-child(5) { grid-column: span 12; } #s-pay .shapes > .sh:nth-child(6), #s-pay .shapes > .sh:nth-child(7) { grid-column: span 6; } }
+  @media (max-width: 600px) and (orientation: portrait) { #s-pay .shapes > .sh:not(.s, :nth-child(-n+3)) { height: 54px; } }
+  .lfail p { text-wrap: balance; } .nw { white-space: nowrap; }
+  /* Crypto loading keeps the sentence, so the card doesn't grow when the rows arrive. */
+  body.cloading #cryp .c0 { display: block; }
+  /* Typing bar on an upright phone: Expires and Code sit on one line whatever their names wrap to. */
+  .kbar .two { align-items: end; } .kbar .two label { align-content: end; }
+  /* Computer, gamepad keyboard: the page beside the keyboard is dimmed more, so no half words show. */
+  @media (min-width: 1000px) and (orientation: landscape) { body.keys .rdim { background: rgb(8 20 18 / .88); } }
+  /* One Move picture with four arrows wherever moving goes four ways. */
+  body.pad .pk-hints kbd.dp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z' fill='%23fff'/%3E%3Cpath d='M16 5.5l2.6 3.6h-5.2zM16 26.5l2.6-3.6h-5.2zM5.5 16l3.6-2.6v5.2zM26.5 16l-3.6-2.6v5.2z' fill='%230b2421'/%3E%3C/svg%3E"); }
+  /* You're in, gamepad help: the Play button behind the card is hidden so no blue strip shows under it. */
+  body.done.padhelp #s-done .main { visibility: hidden; }
+  /* Join has no tabs or menu bar, so the bumpers and triggers are faded, as the game page fades the parts with no job. */
+  #padhelp .pdraw .nojob { fill: rgb(255 255 255 / .04); stroke: rgb(255 255 255 / .3); }
 </style>
 </head>
 <body class="join">
@@ -449,8 +531,8 @@
       <div class="col">
         <div class="card">
           <div class="ctop"><h2>How you pay</h2><span class="ctprice">$0 a month in the beta</span></div>
-          <div class="cfw">
           <p class="nocharge">Nothing is taken today.</p>
+          <div class="cfw">
           <div class="wallets"><button class="wallet w1st"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto" onclick="location.hash='pay.crypto'">Pay with crypto</button></div>
           <span class="or">or a card</span>
           <label>Card number<span class="field cn"><span class="f0 ph">1234 1234 1234 1234</span><span class="f1">4242 4242 4242 4242</span><span class="f2">4242 4242 42</span><span class="f3">4242 4242</span><span class="caret"></span></span><small class="why">That number is too short. Check your card.</small></label>
@@ -487,8 +569,8 @@
     <!-- Coinflow's crypto checkout, shown inside our card in our colours. A wallet on this device opens the wallet app (#pay.crypto.cwait);
          a wallet on another phone shows a code to scan (#pay.crypto.scan). Paid goes to #s-done; a wallet that says no shows .cfail. -->
     <div class="rtop"><button class="x bk" aria-label="Back" onclick="location.hash='pay.crypto'"><i data-icon="back"></i></button><h2 id="cyh">Pay with crypto</h2><button class="x" aria-label="Close" onclick="location.hash='pay'"><i data-icon="close"></i></button></div>
-    <p class="c0">Pick where your wallet is. Nothing is taken today.</p>
-    <p class="c1">Scan this with the phone your wallet is on. Nothing is taken today.</p>
+    <p class="c0">Pick where your wallet is. <span class="nw">Nothing is taken today.</span></p>
+    <p class="c1">Scan this with the phone your wallet is on. <span class="nw">Nothing is taken today.</span></p>
     <p class="c2"><span class="spin"></span>Say yes in your wallet app.</p>
     <div class="rows"><button class="orow pf" onclick="location.hash='pay.crypto.cwait'"><span class="dph">A wallet on this phone</span><span class="dtb">A wallet on this tablet</span><span class="dpc">A wallet on this computer</span><i data-icon="next"></i></button><button class="orow" onclick="location.hash='pay.crypto.scan'"><span class="dph">A wallet on another phone</span><span class="dtb dpc">A wallet on my phone</span><i data-icon="next"></i></button></div>
     <div class="qr" role="img" aria-label="Code to scan"></div>
@@ -501,9 +583,9 @@
     <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="padHelp(false)"><i data-icon="close"></i></button></div>
     <div class="pfig">
     <svg class="pdraw" viewBox="0 0 520 330" aria-hidden="true">
-    <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M150 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/><path d="M308 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/></g>
+    <g class="nojob" fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M150 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/><path d="M308 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/></g>
     <path d="M170 78h180c42 0 62 26 70 70l14 74c6 34-26 52-48 30l-40-42H176l-40 42c-22 22-54 4-48-30l14-74c8-44 28-70 68-70z" fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-    <g fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="132" y="64" width="92" height="22" rx="11"/><rect x="296" y="64" width="92" height="22" rx="11"/></g>
+    <g class="nojob" fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="132" y="64" width="92" height="22" rx="11"/><rect x="296" y="64" width="92" height="22" rx="11"/></g>
     <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="2.5"><circle cx="166" cy="140" r="17"/><circle cx="308" cy="190" r="15"/></g>
     <circle cx="166" cy="140" r="6" fill="rgb(255 255 255 / .55)"/><circle cx="308" cy="190" r="6" fill="rgb(255 255 255 / .55)"/>
     <path d="M206 172h12v14h14v12h-14v14h-12v-14h-14v-12h14z" fill="rgb(255 255 255 / .22)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
@@ -565,13 +647,20 @@ const v = () => {
     const bottom = fixedBar ? bar.getBoundingClientRect().top : innerHeight, top = document.querySelector('.top').getBoundingClientRect().bottom;
     if (r.top < top || r.bottom > bottom) {
       if (card && !fixedBar) t.scrollIntoView({ block: 'start' });
+      /* Filled and joining start the view at the "or a card" line, so the cut under the top row falls in a gap (Fable visual rerun 12-11). */
+      else if (fields) scrollTo(0, Math.max(0, document.querySelector('#s-pay .or').getBoundingClientRect().top + scrollY - top - 12));
       else if (r.height > bottom - top - 12) scrollTo(0, Math.max(0, r.top + scrollY - top - 8));
       else scrollTo(0, Math.max(0, r.top + scrollY - (top + (bottom - top - r.height) / 2)));
     }
   }
-  requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
+  requestAnimationFrame(() => { b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px');
+    /* The gamepad keyboard's bar lands on a clean break: the "or a card" line ends just above it (Fable visual rerun 12-11). */
+    if (c.contains('keys')) requestAnimationFrame(() => { const kt = document.querySelector('.kbar').getBoundingClientRect().top, o = document.querySelector('#s-pay .or').getBoundingClientRect();
+      if (o.bottom > kt - 8 || o.bottom < kt - 60) scrollTo(0, Math.max(0, o.bottom + scrollY - kt + 12)); }); });
 };
-v(); addEventListener('hashchange', v); addEventListener('load', () => { scrollTo(0, 0); v(); });
+/* The top row's fade shows only once the page has moved under it. */
+const sc = () => document.documentElement.classList.toggle('scrolled', scrollY > 2); addEventListener('scroll', sc, { passive: true });
+v(); sc(); addEventListener('hashchange', v); addEventListener('load', () => { scrollTo(0, 0); v(); });
 /* The code to scan: a fixed made-up pattern, 25 by 25, with the three corner squares. */
 (() => { const n = 25; let seed = 7, d = ''; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const fin = (x, y) => [[0, 0], [n - 7, 0], [0, n - 7]].some(([a, b]) => x >= a - 1 && x <= a + 7 && y >= b - 1 && y <= b + 7);
@@ -587,6 +676,14 @@ document.querySelectorAll('.rpanel').forEach(c => {
 });
 </script>
 <script src="shared.js"></script>
-<script>/* The night-racer picture keeps its tent whole in the wide tiles (visual pass 12-06). */ document.querySelectorAll('.wall [data-scene=neon] svg').forEach(g => g.setAttribute('preserveAspectRatio', 'xMidYMax slice'));</script>
+<script>
+/* The night racer in the short tiles: framed on the road and the car. shared.js draws the pictures on DOMContentLoaded, so this runs after it
+   (the 12-06 line ran before the pictures existed and changed nothing; Fable visual rerun 12-11). */
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.wall [data-scene=neon] svg').forEach(g => g.setAttribute('viewBox', '0 560 820 500')));
+/* Every card's top row carries the language button, beside Close (owner 21:17 UTC 12-05), as on the game page. */
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.rpanel .rtop').forEach(r => { const b = document.createElement('button'); b.className = 'lnc'; b.setAttribute('aria-label', 'Language: English');
+  b.setAttribute('onclick', "location.href='sheets.html#lang'"); b.innerHTML = icon('globe') + '<span>English</span>';
+  const x = [...r.children].reverse().find(e => e.matches('.x:not(.bk)')); x ? r.insertBefore(b, x) : r.appendChild(b); }));
+</script>
 </body>
 </html>
