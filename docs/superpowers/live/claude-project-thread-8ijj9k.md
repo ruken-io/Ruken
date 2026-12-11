@@ -1,4 +1,0 @@
-- Current task: fix the 28 Join end-to-end Fable rerun gaps (join.html, feed Play route).
-- Last commit: f378871 (2026-12-11 03:47 UTC)
-- Next step: commit the fixes, open the PR, merge on green.
-- Open decisions: none.
