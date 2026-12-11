@@ -1508,7 +1508,7 @@ body.lload.feedme #feedp .gload i > *, body.lload.feedme #feedp .gload i::before
 @media (min-width: 1100px) and (min-height: 600px) { .picno { background: var(--felt) !important; } .picno button { background: var(--felt-raised) !important; } }
 @media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lede.ld0 { display: none !important; } }
 body.teen.pasked #feedp .tgt .pa0 { display: none !important; }
-@media (max-height: 500px) and (orientation: landscape) { #feedp .rmid > .lockline { display: none !important; } #feedp .pab { grid-template-columns: 1fr 1fr; } body.chipx #feedp .tgl small { display: none !important; } }
+@media (max-height: 500px) and (orientation: landscape) { #feedp .pab { grid-template-columns: 1fr 1fr; } body.chipx #feedp .tgl small { display: none !important; } }
 #vinfop .vt1 { display: none; } body.mine.newmk #vinfop .vt1 { display: inline; } body.mine.newmk #vinfop .vt0 { display: none; }
 body.s2 #songp .sr.hear .pkw .icon { display: block !important; } body.s2 #songp .sr.hear b { color: var(--pay-light); } body.s2 #songp .sr.on b { color: inherit !important; }
 /* Settings cards */
@@ -1705,6 +1705,20 @@ body.lnone #nump .lempty.emsg { display: grid !important; grid-column: 1 / -1; m
 #nump .nm { align-content: start; } #nump .nm small { line-height: 24px; white-space: nowrap; } #nump .nm b { line-height: 1.1; }
 .rpanel .emsg h3, #nump .emsg h3 { font: 400 1.7rem/1.1 var(--font-display) !important; color: #fff !important; margin: 0 !important; }
 @media (max-height: 500px) and (orientation: landscape) { .rpanel .emsg .ebig { width: 56px; height: 56px; } .rpanel .emsg .ebig .icon { width: 28px; height: 28px; } .rpanel .emsg h3 { font-size: 1.4rem; } .rpanel .emsg { gap: 6px; } }
+/* library, What you own, Your feed (12-11 rerun) */
+body.lload :is(#glibp, #ownedp) .gload i { height: 74px !important; border: 0 !important; border-radius: 20px !important; background: var(--felt-raised) !important; padding: 0 10px !important; gap: 14px; }
+body.lload :is(#glibp, #ownedp) .gload i b { width: 104px; height: 58px; border-radius: 12px; background: rgb(255 255 255 / .08); }
+body.lload :is(#glibp, #ownedp) .gload i::before { width: 34%; height: 14px; border-radius: 7px; background: rgb(255 255 255 / .08); box-shadow: 0 22px 0 -2px rgb(255 255 255 / .08); margin-top: -22px; }
+body.lload :is(#glibp, #ownedp) .gload i::after { width: 84px; height: 48px; border-radius: 24px; background: rgb(255 255 255 / .08); }
+@media (max-width: 600px) and (orientation: portrait) { body.lload :is(#glibp, #ownedp) .gload i b { width: 72px; height: 48px; } body.lload :is(#glibp, #ownedp) .gload i::after { width: 52px; } }
+#glibp .gll .gl, #ownedp .gl { min-height: 64px; min-width: 0; box-sizing: border-box; max-width: 100%; } #ownedp .gll { min-width: 0; }
+.gl .wsh, .gl .pbtn, .gl .solid { border-radius: 24px !important; }
+#feedp .emsg { gap: 12px !important; } body.lnone #feedp .emsg { display: grid !important; } #feedp .emsg h3 { margin: 0 !important; }
+body.nosave #feedp .ffr { background: var(--pay) !important; color: #fff !important; box-shadow: none !important; }
+#feedp .pab { grid-template-columns: 1fr 1fr !important; }
+@media (max-height: 500px) and (orientation: landscape) { body.fresh #feedp .rbot .fd1 { grid-template-columns: 1fr 1fr !important; } }
+.rpanel .fld .ccd, #phonep .phf .cc { align-self: stretch; min-height: 0 !important; margin: 0 4px 0 -18px !important; padding: 0 12px 0 18px !important; border-radius: 0 !important; background: none !important; border-right: 1px solid #c9d3cf; color: var(--felt-deep) !important; font: 600 1.1rem/1 var(--font-text) !important; display: inline-flex; align-items: center; gap: 4px; min-width: 64px; box-sizing: border-box; }
+.rpanel .fld .ccd .icon, #phonep .phf .cc .icon { width: 16px; height: 16px; color: #4d5f5a; }
 </style>
 </head>
 <body class="maker lbig">
@@ -1951,7 +1965,7 @@ body.lnone #nump .lempty.emsg { display: grid !important; grid-column: 1 / -1; m
     <p class="lede donly">You're only signed in here.</p>
     <p class="sbad dfail">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p>
     <p class="fine dv0">Don't know one? Sign it out, then change your password.</p></div>
-  <footer class="rbot"><p class="sbad">That didn't work. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 dv0 dall" onclick="go('sdev.devall')"><span class="g0">Sign out everywhere else</span><span class="g5"><span class="spin"></span>Signing out</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go dfail" onclick="go('sdev.lload')"><i data-icon="restart"></i>Try again</button><button class="go dv1 donly" onclick="go('settings')">Done</button></footer>
+  <footer class="rbot"><p class="sbad">That didn't go through. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 dv0 dall" onclick="go('sdev.devall')"><span class="g0">Sign out everywhere else</span><span class="g5"><span class="spin"></span>Signing out</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go dfail" onclick="go('sdev.lload')"><i data-icon="restart"></i>Try again</button><button class="go dv1 donly" onclick="go('settings')">Done</button></footer>
 </section>
 <section id="langp" class="rpanel" role="dialog" aria-labelledby="langph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('settings')"><i data-icon="back"></i></button><h2 id="langph"><span class="la-en">Language</span><span class="la-es">Idioma</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2014,7 +2028,7 @@ body.lnone #nump .lempty.emsg { display: grid !important; grid-column: 1 / -1; m
     <div class="pl fload gload"><i><b></b></i><i><b></b></i></div>
     <div class="lempty emsg"><span class="ebig"><i data-icon="bag"></i></span><h3>Nothing bought yet</h3><p class="lede">Extras you buy in a game show up here.</p></div>
     <p class="sbad glf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><p class="fine gfo">Yours on every phone and computer you sign in on.</p><button class="go glf" onclick="go('owned.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button></footer>
+  <footer class="rbot"><p class="fine gfo">Yours on every phone, tablet and computer you sign in on.</p><button class="go glf" onclick="go('owned.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button></footer>
 </section>
 <section id="feedp" class="rpanel" role="dialog" aria-labelledby="feedph">
   <header class="rtop"><span class="big fd1"><i data-icon="check"></i></span><h2 id="feedph"><span class="fd0">Your feed</span><span class="fd1">Started fresh</span></h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2032,7 +2046,7 @@ body.lnone #nump .lempty.emsg { display: grid !important; grid-column: 1 / -1; m
     <div class="pl fload gload"><i><b></b></i><i><b></b></i></div>
     <div class="lempty emsg"><span class="ebig"><i data-icon="taste"></i></span><h3>Nothing yet</h3><p class="lede">Watch a few clips and it learns.</p></div>
     <p class="sbad glf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><p class="sbad fsb">That didn't work. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 fd0 ffr" onclick="go('feedme.fresh')"><span class="g0">Start my feed fresh</span><span class="g5"><span class="spin"></span>Starting fresh</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go askpa" onclick="go('feedme.teen.paskc' + (document.body.classList.contains('pnope') ? '.pnope' : ''))"><span class="pa0">Ask a parent</span><span class="pa2">Ask again</span></button><div class="two pab"><button class="alt2" onclick="go('feedme.teen.pasked.resent')">Send it again</button><button class="alt2" onclick="go('feedme.teen.paskc')">Change number</button></div><button class="go glf" onclick="go('feedme.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button><div class="two fd1"><button class="go" onclick="go('')">Done</button><button class="alt2" onclick="go('feedme')">Undo</button></div></footer>
+  <footer class="rbot"><p class="sbad fsb">That didn't save. Check your Wi&#8209;Fi or data, then try again.</p><button class="alt2 fd0 ffr" onclick="go('feedme.fresh')"><span class="g0">Start my feed fresh</span><span class="g5"><span class="spin"></span>Starting fresh</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go askpa" onclick="go('feedme.teen.paskc' + (document.body.classList.contains('pnope') ? '.pnope' : ''))"><span class="pa0">Ask a parent</span><span class="pa2">Ask again</span></button><div class="two pab"><button class="alt2" onclick="go('feedme.teen.pasked.resent')">Send it again</button><button class="alt2" onclick="go('feedme.teen.paskc')">Change number</button></div><button class="go glf" onclick="go('feedme.lload')"><i data-icon="restart"></i>Try again</button><button class="go lnb" onclick="location.href='feed-a-reels.html'">Find games</button><div class="two fd1"><button class="go" onclick="go('')">Done</button><button class="alt2" onclick="go('feedme')">Undo</button></div></footer>
 </section>
 <section id="paskp" class="rpanel" role="dialog" aria-labelledby="paskph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('feedme.teen' + (document.body.classList.contains('pnope') ? '.pnope' : ''))"><i data-icon="back"></i></button><h2 id="paskph">Ask a parent</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
