@@ -1174,7 +1174,7 @@
   #vinfop .asktick { display: none; } body.mine.newmk #vinfop .asktick { display: inline-flex; align-self: center; }
   /* Page numbers. */
   #nump .x30, #nump .nskel { display: none; } body:is(.r30, .r365) #nump .x7 { display: none; } body:is(.r30, .r365) #nump .x30 { display: inline; }
-  #nump .rng3 button { background: var(--felt-raised); } body:not(.r30, .r365) #nump .r7, body.r30 #nump .r30, body.r365 #nump .r365 { color: var(--pay-light); box-shadow: inset 0 0 0 2px var(--pay-light); }
+  #nump .rng3 button { background: var(--felt-raised); } body:not(.r30, .r365) #nump .r7, body.r30 #nump .r30, body.r365 #nump .r365 { color: var(--pay-light); }
   #nump .rng3 .icon { display: none; } body:not(.r30, .r365) #nump .r7 .icon, body.r30 #nump .r30 .icon, body.r365 #nump .r365 .icon { display: inline; width: 18px; height: 18px; }
   body.lload.nump #nump :is(.nums, .nbars) { display: none !important; } body.lload.nump #nump .nskel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .nskel i { height: 96px; border-radius: 18px; background: var(--felt-raised); } .nskel b { grid-column: 1 / -1; height: 36px; border-radius: 12px; background: var(--felt-raised); }
   .nbars { display: grid; gap: 18px; } .nbars > div { display: grid; gap: 10px; }
@@ -1421,7 +1421,6 @@ body.colive #morecolp .pal.pr { box-shadow: none; } body.colive #morecolp .pal.p
 /* Page numbers */
 body.lfail #nump .lockline { display: flex !important; }
 #nump .nbars > * { align-self: start; } #nump .bars { align-content: start; }
-#nump .rng3 button.on, body:not(.r30):not(.r365) #nump .r7, body.r30 #nump .r30, body.r365 #nump .r365 { color: var(--chalk) !important; font-weight: 700; }
 #nump .nm em { text-wrap: balance; }
 @media (max-height: 500px) and (orientation: landscape) {
   body #nump .nums { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; align-self: start; align-items: stretch !important; }
@@ -1466,7 +1465,6 @@ body.busy.picp #picp .zoom { opacity: .5; pointer-events: none; } body.busy.picp
 /* Add work */
 #addworkp .three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 #addworkp .three button { min-width: 0; padding-inline: 8px !important; justify-content: center; }
-body:not(.awvid, .awlink) #addworkp .aw0, body.awvid #addworkp .aw1, body.awlink #addworkp .aw2 { box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--chalk) !important; }
 #addworkp .th > button { width: 32px !important; height: 32px !important; border-radius: 50% !important; corner-shape: round !important; background: var(--felt) !important; color: #fff; display: grid; place-items: center; }
 #addworkp .th > button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 #addworkp .awup .awre, #addworkp .awup .awx { display: none !important; } body.awfail #addworkp .awup .awx { display: grid !important; }
@@ -1687,6 +1685,26 @@ body.noreach #editp :is(.mail, .site) { box-shadow: inset 0 0 0 3px #ffb4a8 !imp
 .pinrow button { background: rgb(255 255 255 / .08) !important; min-height: 44px !important; height: 44px; border-radius: 22px !important; }
 .pinrow .th .clip.pn2 { display: none !important; } body.p2 .pinrow .th .clip.pn2 { display: block !important; } body.p2 .pinrow .th .clip.pn1 { display: none !important; }
 body.cswap #editp .cswb > .icon:first-child { display: none; }
+/* picture card and Add work (12-11 rerun) */
+#picp .uv1 { display: none; } body.bvid #picp .uv1 { display: inline; } body.bvid #picp .uv0 { display: none; }
+body.bvid #picp .alt2 .pc2 { display: inline-flex !important; align-items: center; gap: 10px; } body.bvid #picp .alt2 .pc2 .icon { width: 24px; height: 24px; }
+body.busy.picp #picp .rbot .go { opacity: 1 !important; } body.busy.picp #picp :is(.zoom, .pick2) { opacity: .6 !important; }
+body.picfail #picp .e-pfail { margin-bottom: 0 !important; } #picp .rmid { gap: 12px; }
+#addworkp .three button { min-width: 0; } #addworkp .three button .icon { flex: none; width: 22px; height: 22px; } #addworkp .three button .icon:last-child { width: 14px; height: 14px; }
+#addworkp .addl, #addworkp .awv .addl { background: var(--felt-raised); box-shadow: none; min-height: 64px; border-radius: 30px; font: 600 1.2rem/1 var(--font-text); }
+.awth .th button { width: 44px; height: 44px; top: 4px; right: 4px; background: rgb(255 255 255 / .16); backdrop-filter: blur(6px); }
+.awth .th button .icon { width: 20px; height: 20px; }
+#addworkp .fld { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; } #addworkp .fl { min-width: 0; gap: 10px !important; } #addworkp .rmid { gap: 24px; }
+#addworkp .rbot .e-awfail { margin: 0 0 4px; }
+.rpanel .rbot .alt2 { font-size: inherit; }
+/* Page numbers (12-11 rerun): loading shapes sit where the numbers do; empty block like the others; numbers on one line */
+body.lload.nump #nump .nskel { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-column: 1 / -1; } body.lload.nump.team #nump .nskel { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } body.lload.team #nump .nskel i:nth-child(4) { display: none; }
+.nskel i { height: 100px; }
+@media (max-width: 600px) { body.lload.nump #nump .nskel { grid-template-columns: 1fr 1fr !important; } }
+body.lnone #nump .lempty.emsg { display: grid !important; grid-column: 1 / -1; margin: auto 0; padding: 12px 0; }
+#nump .nm { align-content: start; } #nump .nm small { line-height: 24px; white-space: nowrap; } #nump .nm b { line-height: 1.1; }
+.rpanel .emsg h3, #nump .emsg h3 { font: 400 1.7rem/1.1 var(--font-display) !important; color: #fff !important; margin: 0 !important; }
+@media (max-height: 500px) and (orientation: landscape) { .rpanel .emsg .ebig { width: 56px; height: 56px; } .rpanel .emsg .ebig .icon { width: 28px; height: 28px; } .rpanel .emsg h3 { font-size: 1.4rem; } .rpanel .emsg { gap: 6px; } }
 </style>
 </head>
 <body class="maker lbig">
@@ -2070,8 +2088,8 @@ body.cswap #editp .cswb > .icon:first-child { display: none; }
     <div class="crop pf"><span class="clip" data-scene="mossWide"></span><span class="frame"></span><span class="cspin"><span class="spin"></span></span></div>
     <div class="zoom pc0 pc1z"><button aria-label="Smaller"><b class="mn1"></b></button><span class="zt"><i></i></span><button aria-label="Bigger"><i data-icon="plus"></i></button></div>
     <p class="fine pc2">It plays without sound, over and over.</p>
-    <p class="ferr e-pfail">That didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
-  <footer class="rbot"><button class="go" onclick="go(document.body.classList.contains('picfail') ? 'editp.picp.busy' : 'editp')"><span class="u0">Use this</span><span class="u1"><i data-icon="restart"></i>Try again</span><span class="u2"><span class="spin"></span>Going up</span></button><button class="alt2 pick2" onclick="go('editp.picp' + (document.body.classList.contains('bvid') ? '.bvid' : document.body.classList.contains('bpic') ? '.bpic' : '') + '.busy')"><span class="pc0"><i data-icon="image"></i>Pick another picture</span><span class="pc1"><i data-icon="image"></i>Pick another picture</span><span class="pc2"><i data-icon="film"></i>Pick another video</span></button></footer>
+    <p class="ferr e-pfail">That picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><p class="ferr e-vlong">That video is too long. Pick one under 30 seconds.</p></div>
+  <footer class="rbot"><button class="go" onclick="go(document.body.classList.contains('picfail') ? 'editp.picp.busy' : 'editp')"><span class="u0">Use this</span><span class="u1"><i data-icon="restart"></i>Try again</span><span class="u2"><span class="spin"></span><span class="uv0">Adding your picture</span><span class="uv1">Adding your video</span></span></button><button class="alt2 pick2" onclick="go('editp.picp' + (document.body.classList.contains('bvid') ? '.bvid' : document.body.classList.contains('bpic') ? '.bpic' : '') + '.busy')"><span class="pc0"><i data-icon="image"></i>Pick another picture</span><span class="pc1"><i data-icon="image"></i>Pick another picture</span><span class="pc2"><i data-icon="film"></i>Pick another video</span></button></footer>
 </section>
 <section id="addlinkp" class="rpanel" role="dialog" aria-labelledby="addlinkph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="addlinkph">Add a link</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2080,7 +2098,7 @@ body.cswap #editp .cswb > .icon:first-child { display: none; }
     <div class="lk l0"><span class="mark" style="background:#9146ff">T</span><span>Twitch<small>twitch.tv/pixelfern</small></span></div>
     <label class="fl l4">What to call it<span class="fld">My shop</span></label>
     <div class="lk l4"><span class="mark" style="background:var(--pay)"><i data-icon="link"></i></span><span>My shop<small>pixelfern.art/shop</small></span></div></div>
-  <footer class="rbot"><button class="go pf" onclick="go('editp.newlink')">Add it</button></footer>
+  <footer class="rbot"><button class="go pf" onclick="go('editp.newlink')">Add a link</button></footer>
 </section>
 <section id="addworkp" class="rpanel" role="dialog" aria-labelledby="addworkph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="addworkph">Add work</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2091,13 +2109,13 @@ body.cswap #editp .cswb > .icon:first-child { display: none; }
     <label class="fl awl">Paste the link<span class="fld">fernandfrog.itch.io/frog-pond</span></label>
     <label class="fl awn">What is it?<span class="fld"><span class="w0 empty">For example: Art for Leaf Jump</span><span class="w1">Art for Leaf Jump<span class="caret"></span></span></span><span class="ferr e-noname">Type what it is.</span></label>
     <label class="fl">One more line, if you like<span class="fld empty">For example: Characters and tiles</span></label>
-    <p class="ferr e-awfail">A picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p></div>
-  <footer class="rbot"><button class="go" onclick="go('editp.eow')">Add it</button></footer>
+</div>
+  <footer class="rbot"><p class="ferr e-awfail">That picture didn't go up. Check your Wi&#8209;Fi or data, then try again.</p><button class="go" onclick="go('editp.eow')">Add work</button></footer>
 </section>
 <section id="skillp" class="rpanel" role="dialog" aria-labelledby="skillph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp.eow')"><i data-icon="back"></i></button><h2 id="skillph">Add a skill</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
   <div class="rmid"><label class="fl">What can you help with?<span class="fld skf"><span class="k0 empty">For example: Music</span><span class="k1">Sound<span class="caret"></span></span></span></label></div>
-  <footer class="rbot"><button class="go pf" onclick="go('editp.eow')">Add it</button></footer>
+  <footer class="rbot"><button class="go pf" onclick="go('editp.eow')">Add a skill</button></footer>
 </section>
 <section id="morecolp" class="rpanel" role="dialog" aria-labelledby="morecolph">
   <header class="rtop"><button class="x" aria-label="Back" onclick="go('editp')"><i data-icon="back"></i></button><h2 id="morecolph">More colors</h2><button class="x" aria-label="Close" onclick="go('')"><i data-icon="close"></i></button></header>
@@ -2141,7 +2159,7 @@ body.cswap #editp .cswb > .icon:first-child { display: none; }
       <div class="bar2">YouTube<span><span class="x7">50</span><span class="x30">222</span></span><i><b style="width:30%"></b></i></div>
     </div></div></div>
     <div class="nskel"><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
-    <p class="lempty">Nothing yet. Share your page and visits show up here.</p>
+    <div class="lempty emsg"><span class="ebig"><i data-icon="share"></i></span><h3>Nothing yet</h3><p class="lede">Share your page and visits show up here.</p></div>
     <p class="sbad nf">That didn't load. Check your Wi&#8209;Fi or data, then try again.</p></div>
   <footer class="rbot"><button class="go nmd" onclick="go(document.body.classList.contains('lfail') ? 'nump.lload' : '')"><span class="g0">Done</span><span class="g1"><i data-icon="restart"></i>Try again</span></button><button class="go lshare" onclick="go('qr')"><i data-icon="share"></i>Share your page</button></footer>
 </section>
@@ -2295,7 +2313,6 @@ const v = () => {
     if (b.classList.contains('awnoname')) into('#addworkp .awn', 30);
     if (b.classList.contains('picfail')) into('#picp .e-pfail', 200);
     if (b.classList.contains('keys') && b.classList.contains('addwork')) into('#addworkp .awn', 40);
-    if (b.classList.contains('awfail') && innerHeight >= 500) into('#addworkp .e-awfail', 120);
     if (b.classList.contains('lmore')) into('#folp .fmore2', innerHeight < 500 ? 70 : 200); if (b.classList.contains('lmorefail')) into('#folp .fmf', innerHeight < 500 ? 90 : 200);
     if (b.classList.contains('badsite')) into('#editp .site', 80);
     if (b.classList.contains('noreach')) into('#editp .e-reach', 40);
