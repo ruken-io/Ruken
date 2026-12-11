@@ -314,7 +314,7 @@
   @media (min-width: 1000px) and (orientation: landscape) { .pwall { display: grid; aspect-ratio: 16 / 9; } }
   /* The untouched form has no typing ring on touch sizes; only a computer starts with the card number ready. */
   #s-pay .field.cn { outline: none; } #s-pay .cn .caret { display: none; }
-  @media (min-width: 1000px) and (orientation: landscape) { body.pay:not(.pad, .filled, .paying, .failed, .offbuy, .loading, .loadfail, .crypto, .signin, .padhelp, .keys) #s-pay .field.cn { outline: 3px solid var(--pay-light); outline-offset: 2px; } body.pay:not(.pad, .filled, .paying, .failed, .offbuy, .keys, .crypto) #s-pay .cn .caret { display: inline-block; } }
+  @media (min-width: 1000px) and (orientation: landscape) { body.pay:not(.pad, .filled, .paying, .failed, .offbuy, .bad, .loading, .loadfail, .crypto, .signin, .padhelp, .keys) #s-pay .field.cn { outline: 3px solid var(--pay-light); outline-offset: 2px; } body.pay:not(.pad, .filled, .paying, .failed, .offbuy, .keys, .crypto) #s-pay .cn .caret { display: inline-block; } }
   body.typing:not(.keys) #s-pay .cn .caret { display: inline-block; }
   body:is(.keys, .typing) #s-pay .cn .caret { display: none; } body.bad #s-pay .cn .caret { display: inline-block; }
   @media (min-width: 1000px) and (orientation: landscape) { body.typing #s-pay .field.cn { outline: 3px solid var(--pay-light); outline-offset: 2px; } body.typing #s-pay .cn .caret { display: inline-block; } }
@@ -349,11 +349,60 @@
     #s-join .wall { aspect-ratio: 16 / 6; } #s-join h1 { font-size: 1.6rem; } #s-pay .head { display: none; }
   }
   body.pad .padbar.inl kbd.dp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2.5h8v9.5h9.5v8H20v9.5h-8V20H2.5v-8H12z' fill='%23fff'/%3E%3Cpath d='M16 5.5l2.6 3.6h-5.2zM16 26.5l2.6-3.6h-5.2zM5.5 16l3.6-2.6v5.2zM26.5 16l-3.6-2.6v5.2z' fill='%230b2421'/%3E%3C/svg%3E"); }
+  /* Join E2E Fable rerun (12-11). */
+  body.paying .top .round { opacity: .55; pointer-events: none; }
+  body.member :is(.lede, .gets, .memcard .ctop) { display: none; }
+  .ctprice { display: none; flex: none; font: 600 1rem/1.2 var(--font-text); color: var(--chalk); text-align: right; }
+  @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+    #s-pay .ctprice { display: block; text-wrap: balance; font-size: .95rem; } #s-pay .ctop h2 { white-space: nowrap; } #s-pay .card .cbot .usecard { background: var(--felt-raised); }
+  }
+  /* Upright phone: the beta line right after Monthly, Quarterly and Yearly under it, so the catch shows before Continue. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    #s-join .plancard { grid-template-columns: 1fr 1fr; } #s-join .plancard > * { grid-column: 1 / -1; } #s-join .plancard .plans { display: contents; }
+    #s-join .plancard .plan.on { order: 1; } #s-join .plancard .beta { order: 2; } #s-join .plancard .plan.off { order: 3; grid-column: auto; } #s-join .plancard .cbot { order: 4; }
+  }
+  /* Computer: Try again and Use another card on one row, so the failed card fits. */
+  @media (min-width: 1000px) and (orientation: landscape) { body.failed #s-pay .gos { grid-template-columns: 1fr 1fr; } body.failed #s-pay .card { gap: 12px; } }
+  /* An empty card number on a computer: the typing line at the start of the box. */
+  @media (min-width: 1000px) and (orientation: landscape) { body.pay:not(.typing, .bad, .keys, .pad) #s-pay .cn .caret { order: -1; margin: 0 1px 0 0; } }
+  /* A gamepad after a failed payment: the ring on Try again. */
+  body.pad:is(.failed, .offbuy) #s-pay .w1st { outline: none; } body.pad:is(.failed, .offbuy):not(.padhelp) #s-pay .go { outline: 3px solid #fff; outline-offset: 2px; }
+  body.padhelp #s-done .pf { outline: none !important; }
+  /* Crypto card: one way out until the second step; words for the device in your hands. */
+  #cryp .bk, #cryp :is(.c1, .c2, .qr, .cshapes, .clf, .cstop, .cretry) { display: none; }
+  body.scan #cryp .bk { display: grid; } body:is(.scan, .cwait, .cloading, .cloadfail) #cryp .c0 { display: none; }
+  body.scan #cryp :is(.c1, .qr) { display: block; } body.scan #cryp .rows { display: none; }
+  #cryp .qr { width: min(220px, 60%); margin: 0 auto; border-radius: 18px; overflow: hidden; } #cryp .qr svg { display: block; width: 100%; height: auto; }
+  body.cwait #cryp .c2 { display: flex; align-items: center; gap: 12px; color: var(--chalk); } body.cwait #cryp .rows { opacity: .5; pointer-events: none; } body.cwait #cryp .cstop { display: flex; }
+  body.cwait #cryp .pf { outline: none !important; }
+  body.cloading #cryp .rows, body.cloadfail #cryp .rows { display: none; } body.cloading #cryp .cshapes { display: grid; gap: 10px; } #cryp .cshapes .sh { height: 60px; border-radius: 20px; }
+  body.cloadfail #cryp .clf { display: grid; gap: 6px; } #cryp .clf b { font: 600 1.1rem/1.3 var(--font-text); color: var(--chalk); } #cryp .clf p { font: 400 1.05rem/1.4 var(--font-text); color: var(--sage); }
+  body.cloadfail #cryp .cretry { display: flex; background: var(--pay); color: #fff; }
+  .dtb, .dpc { display: none; }
+  @media (orientation: portrait) and (min-width: 601px) { .dph { display: none; } .dtb { display: inline; } }
+  @media (orientation: landscape) and (min-height: 501px) { .dph, .dtb { display: none; } .dpc { display: inline; } }
+  @media (max-height: 500px) and (orientation: landscape) { #cryp .qr { width: 132px; } }
+  /* Typing: one field at a time in the bar; Expires and Code side by side; the letter keyboard for the name. */
+  .kbar :is(.ke, .knm) { display: none; } body.exp .kbar .kn, body.name .kbar .kn { display: none; } body.exp .kbar .ke { display: grid; } body.name .kbar .knm { display: grid; }
+  body.keys .kbar .field { outline: none; } body.keys .kbar .field.on { outline: 3px solid #fff; outline-offset: 2px; }
+  .kbar .ph { color: #6b7a76; } .kbar .two label { display: grid; gap: 6px; font: 600 1rem/1.2 var(--font-text); color: var(--chalk); }
+  .padkeys .pk-l { display: none; } body.name .padkeys .pk-n { display: none; } body.name .padkeys .pk-l { display: flex; }
+  .pk-abc .w2 { flex: 1.7; font-size: .9rem; } .pk-abc .sp { flex: 5; }
+  body:is(.exp, .name) #s-pay .cn .f3 { display: none !important; } body:is(.exp, .name) #s-pay .cn .f1 { display: inline !important; }
+  body.name #s-pay .two .field .f1 { display: inline; } body.name #s-pay .two .field .f0 { display: none; }
+  body.pad:is(.filled, .paying, .failed, .offbuy) #s-pay .cn .f0 { display: none !important; }
+  /* Typing on a computer, second field: the ring and the typing line move to Expires. */
+  @media (min-width: 1000px) and (orientation: landscape) {
+    body.typing.exp #s-pay .field.cn { outline: none; } body.typing.exp #s-pay .cn .caret { display: none; }
+    body.typing.exp #s-pay .two label:first-child .field { outline: 3px solid var(--pay-light); outline-offset: 2px; }
+    body.typing.exp #s-pay .two label:first-child .f0 { display: none; } body.typing.exp #s-pay .two label:first-child .field::after { content: "08 / 2"; } body.typing.exp #s-pay .two label:first-child .field::before { content: ""; order: 2; width: 2px; height: 1.2em; margin-left: 1px; background: var(--pay); }
+  }
+  @media (max-width: 600px) and (orientation: portrait) { #s-pay .ctprice { max-width: 9em; } }
 </style>
 </head>
 <body class="join">
 <main class="screen solidpage" data-state="ready">
-  <header class="top"><button class="round" aria-label="Back" onclick="location.href='game.html#ruken'"><!-- Back and Not now go back to the game you tapped Play on. --><i data-icon="back"></i></button><span class="mark">Ruken</span><button class="signbtn" onclick="location.hash='join.signedout.signin'">Sign in</button><button class="round padq" aria-label="Gamepad buttons" onclick="location.hash='join.pad.padhelp'"><i data-icon="pad"></i><b>?</b></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="jBack()"><!-- Back on Pay goes to step 1 with the plan still picked; Back and Not now on step 1 go back to where Play was tapped (the game page, or the feed). --><i data-icon="back"></i></button><span class="mark">Ruken</span><button class="signbtn" onclick="location.hash='join.signedout.signin'">Sign in</button><button class="round padq" aria-label="Gamepad buttons" onclick="padHelp(true)"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="wrap">
     <section id="s-join" class="step">
       <div class="col">
@@ -371,7 +420,7 @@
             <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small>When paid plans start</small></button>
           </div>
           <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b><span class="b2"> We'll text you before it ever costs money. You can stop any time.</span></span></p>
-          <div class="cbot"><button class="main solid pf go1" onclick="location.hash=document.body.classList.contains('signedout') ? 'join.signedout.signin' : 'pay'">Continue</button><button class="quiet" onclick="location.href='game.html#ruken'">Not now</button></div>
+          <div class="cbot"><button class="main solid pf go1" onclick="location.hash=document.body.classList.contains('signedout') ? 'join.signedout.signin' : 'pay'">Continue</button><button class="quiet" onclick="location.href=from">Not now</button></div>
         </div>
         <div class="card memcard">
           <div class="ctop"><span class="big"><i data-icon="check"></i></span><h2>Play any game</h2></div>
@@ -380,7 +429,7 @@
         </div>
       </div>
       <div class="gets">
-          <div class="get"><i data-icon="games"></i><b>Every game</b><small>Every game here, and every new one</small></div>
+          <div class="get"><i data-icon="games"></i><b>Every game</b><small>And every new one</small></div>
           <div class="get"><i data-icon="noads"></i><b>No ads</b><small>Not before, during or after</small></div>
           <div class="get"><i data-icon="devices"></i><b>Phone, tablet and computer</b><small>Pick up where you left off</small></div>
         </div>
@@ -391,7 +440,7 @@
       <div class="col sumcol">
         <div class="card">
           <div class="ctop"><h2>Your membership</h2></div>
-          <div class="mini"><span class="thumb"><div class="clip" data-scene="mossWide"></div></span><div><b>Ruken membership</b><small>Monthly · stop any time</small></div></div>
+          <div class="mini"><span class="thumb"><div class="clip" data-scene="mossWide"></div></span><div><b>Ruken membership</b><small>Monthly</small></div></div>
           <div class="sumrow total"><span>Total</span><span>$0</span></div>
         </div>
         <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b><span class="b2"> We'll text you before it ever costs money. You can stop any time.</span></span></p>
@@ -399,11 +448,11 @@
       </div>
       <div class="col">
         <div class="card">
-          <div class="ctop"><h2>How you pay</h2></div>
+          <div class="ctop"><h2>How you pay</h2><span class="ctprice">$0 a month in the beta</span></div>
           <div class="cfw">
+          <p class="nocharge">Nothing is taken today.</p>
           <div class="wallets"><button class="wallet w1st"><i data-icon="apple"></i>Pay</button><button class="wallet"><i data-icon="gpay"></i>Pay</button><button class="wallet crypto" onclick="location.hash='pay.crypto'">Pay with crypto</button></div>
           <span class="or">or a card</span>
-          <p class="nocharge">We won't charge this card.</p>
           <label>Card number<span class="field cn"><span class="f0 ph">1234 1234 1234 1234</span><span class="f1">4242 4242 4242 4242</span><span class="f2">4242 4242 42</span><span class="f3">4242 4242</span><span class="caret"></span></span><small class="why">That number is too short. Check your card.</small></label>
           <div class="two">
             <label>Expires<span class="field"><span class="f0 ph">MM / YY</span><span class="f1">08 / 29</span></span></label>
@@ -414,7 +463,7 @@
           <div class="shapes" aria-label="Loading"><span class="sh w"></span><span class="sh w"></span><span class="sh"></span><span class="sh s"></span><span class="sh"></span><span class="sh w"></span><span class="sh w"></span><span class="sh"></span></div>
           <div class="lfail"><b>Paying didn't load</b><p>Check your Wi&#8209;Fi or data, then try again.</p></div>
           <div class="cbot"><p class="warn w1">Your card didn't go through, so nothing was taken. Try again, or use another card.</p><p class="warn w2">No connection, so nothing was taken. Check your Wi&#8209;Fi or data, then try again.</p><p class="warn w4">That card number is too short. Check your card.</p>
-          <div class="gos"><button class="main solid go" onclick="location.hash='done'"><span class="j0">Join free</span><span class="j5"><span class="spin"></span>Joining</span><span class="j1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 usecard">Use another card</button></div>
+          <div class="gos"><button class="main solid go" onclick="joinTap()"><span class="j0">Join free</span><span class="j5"><span class="spin"></span>Joining</span><span class="j1"><i data-icon="restart"></i>Try again</span></button><button class="alt2 usecard" onclick="location.hash=document.body.classList.contains('pad') ? 'pay.pad' : 'pay'">Use another card</button></div>
           <p class="by">Coinflow keeps your card safe.</p></div>
         </div>
       </div>
@@ -435,15 +484,21 @@
     <div class="rbot"><button class="go pf" onclick="location.href='sheets.html#signin'">Sign in</button><button class="alt2" onclick="location.href='sheets.html#signup'">Make an account</button></div>
   </section>
   <section id="cryp" class="rpanel" role="dialog" aria-labelledby="cyh">
-    <!-- Coinflow's crypto checkout, shown inside our card in our colours. Paid goes to #s-done; a cancelled wallet comes back here. -->
-    <div class="rtop"><button class="x bk" aria-label="Back" onclick="location.hash='pay'"><i data-icon="back"></i></button><h2 id="cyh">Pay with crypto</h2><button class="x" aria-label="Close" onclick="location.hash='pay'"><i data-icon="close"></i></button></div>
-    <p>Pick where your wallet is. Nothing is taken today.</p>
-    <div class="rows"><button class="orow pf">A wallet on this phone<i data-icon="next"></i></button><button class="orow">A wallet on another phone<i data-icon="next"></i></button></div>
+    <!-- Coinflow's crypto checkout, shown inside our card in our colours. A wallet on this device opens the wallet app (#pay.crypto.cwait);
+         a wallet on another phone shows a code to scan (#pay.crypto.scan). Paid goes to #s-done; a wallet that says no shows .cfail. -->
+    <div class="rtop"><button class="x bk" aria-label="Back" onclick="location.hash='pay.crypto'"><i data-icon="back"></i></button><h2 id="cyh">Pay with crypto</h2><button class="x" aria-label="Close" onclick="location.hash='pay'"><i data-icon="close"></i></button></div>
+    <p class="c0">Pick where your wallet is. Nothing is taken today.</p>
+    <p class="c1">Scan this with the phone your wallet is on. Nothing is taken today.</p>
+    <p class="c2"><span class="spin"></span>Say yes in your wallet app.</p>
+    <div class="rows"><button class="orow pf" onclick="location.hash='pay.crypto.cwait'"><span class="dph">A wallet on this phone</span><span class="dtb">A wallet on this tablet</span><span class="dpc">A wallet on this computer</span><i data-icon="next"></i></button><button class="orow" onclick="location.hash='pay.crypto.scan'"><span class="dph">A wallet on another phone</span><span class="dtb dpc">A wallet on my phone</span><i data-icon="next"></i></button></div>
+    <div class="qr" role="img" aria-label="Code to scan"></div>
+    <div class="cshapes" aria-label="Loading"><span class="sh"></span><span class="sh"></span></div>
+    <div class="clf"><b>Paying with crypto didn't load</b><p>Check your Wi&#8209;Fi or data, then try again.</p></div>
     <p class="warn w3">Your wallet said no, so nothing was taken. Pick a wallet again, or pay another way.</p>
-    <div class="rbot"><p class="by">Coinflow keeps your wallet safe.</p></div>
+    <div class="rbot"><button class="alt2 cstop" onclick="location.hash='pay.crypto'">Stop</button><button class="go solid main cretry" onclick="location.hash='pay.crypto.cloading'"><i data-icon="restart"></i>Try again</button><p class="by">Coinflow keeps your wallet safe.</p></div>
   </section>
   <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
-    <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="location.hash='join.pad'"><i data-icon="close"></i></button></div>
+    <div class="rtop"><h2 id="phh">Gamepad</h2><button class="x" aria-label="Close" onclick="padHelp(false)"><i data-icon="close"></i></button></div>
     <div class="pfig">
     <svg class="pdraw" viewBox="0 0 520 330" aria-hidden="true">
     <g fill="rgb(255 255 255 / .1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M150 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/><path d="M308 72V44c0-12 9-20 22-20h18c13 0 22 8 22 20v28z"/></g>
@@ -463,19 +518,36 @@
     <span class="pl" style="left:59.2%;top:96.4%;transform:translate(-50%,-50%)">Scroll</span>
     </div>
   </section>
-  <div class="kbar"><label>Card number<span class="field"><span>4242 4242</span><span class="caret"></span></span></label><button class="main solid go kgo">Join free</button></div>
+  <div class="kbar"><label class="kn">Card number<span class="field on"><span>4242 4242</span><span class="caret"></span></span></label><div class="two ke"><label>Expires<span class="field on"><span>08 / 2</span><span class="caret"></span></span></label><label>Code on the back<span class="field"><span class="ph">123</span></span></label></div><label class="knm">Name on card<span class="field on"><span>Dana Re</span><span class="caret"></span></span></label><button class="main solid go kgo" aria-disabled="true">Join free</button></div>
   <div class="osk" aria-hidden="true"><span>Keyboard</span></div>
   <div class="padkeys" aria-label="Keyboard for a gamepad">
     <div class="pk-hints"><span><kbd class="fb s"></kbd>Type</span><span><kbd class="fb w"></kbd>Delete</span><span><kbd class="mn"></kbd>Done</span><span><kbd class="dp"></kbd>Move</span></div>
-    <div class="pk-abc">
+    <div class="pk-abc pk-n">
       <div class="r"><button>1</button><button>2</button><button>3</button></div>
       <div class="r"><button>4</button><button class="on">5</button><button>6</button></div>
       <div class="r"><button>7</button><button>8</button><button>9</button></div>
-      <div class="r"><button aria-label="Delete"><i data-icon="del"></i></button><button>0</button><button class="ok">Done</button></div>
+      <div class="r"><button aria-label="Delete"><i data-icon="del"></i></button><button>0</button><button class="ok" onclick="location.hash=document.body.classList.contains('exp') ? 'pay.pad.keys.name' : 'pay.pad.keys.exp'">Done</button></div>
+    </div>
+    <div class="pk-abc pk-l">
+      <div class="r"><button>q</button><button>w</button><button class="on">e</button><button>r</button><button>t</button><button>y</button><button>u</button><button>i</button><button>o</button><button>p</button></div>
+      <div class="r"><button>a</button><button>s</button><button>d</button><button>f</button><button>g</button><button>h</button><button>j</button><button>k</button><button>l</button><button>.</button></div>
+      <div class="r"><button class="w2">ABC</button><button>z</button><button>x</button><button>c</button><button>v</button><button>b</button><button>n</button><button>m</button><button class="w2"><i data-icon="del"></i>Delete</button></div>
+      <div class="r"><button class="w2">123</button><button class="sp">Space</button><button class="w2 ok" onclick="location.hash='pay.filled.pad'">Done</button></div>
     </div>
   </div>
 </main>
 <script>
+/* Back and Not now return to where Play was tapped: the feed opens join.html?from=feed, the game page join.html (Fable E2E rerun 12-11). */
+const from = new URLSearchParams(location.search).get('from') === 'feed' ? 'feed-a-reels.html' : 'game.html#ruken';
+const pad = () => document.body.classList.contains('pad') ? '.pad' : '';
+function jBack() { if (document.body.classList.contains('pay')) location.hash = 'join' + pad(); else location.href = from; }
+/* The gamepad help opens over the screen you're on and closes back to it. */
+function padHelp(on) { const h = (location.hash || '#join').slice(1).split('.').filter(x => x && x !== 'padhelp'); if (on) h.push('padhelp'); location.hash = h.join('.'); }
+/* Join free works only when ready; Try again after a failed payment pays again, after a form that didn't load loads it again. */
+function joinTap() { const c = document.body.classList;
+  if (c.contains('loadfail')) location.hash = 'pay.loading' + pad();
+  else if (c.contains('paying')) location.hash = 'done' + pad();
+  else if (c.contains('filled') || c.contains('failed') || c.contains('offbuy')) location.hash = 'pay.paying' + pad(); }
 /* Hash parts join with "." into body classes (join.pad.padhelp). Each state opens at the top, so Back shows (E2E 12-06). */
 const v = () => {
   const b = document.body; b.className = (location.hash || '#join').slice(1).split('.').join(' ');
@@ -483,18 +555,29 @@ const v = () => {
   /* A wrong field, and the bottom row after a failed payment, open in view (consistency pass 12-06). */
   /* Scroll only when the thing isn't already in view between the top row and the pinned bar (visual pass 12-06). */
   const c = b.classList, card = c.contains('failed') || c.contains('offbuy');
-  const t = c.contains('bad') ? document.querySelector('#s-pay .cn') : c.contains('pay') && c.contains('pad') && !c.contains('keys') && !c.contains('crypto') ? document.querySelector('#s-pay .w1st') : card ? document.querySelector('#s-pay .col:last-child .card') : null;
+  const ready = ['filled', 'paying', 'failed', 'offbuy', 'loadfail'].some(x => c.contains(x)); document.querySelector('#s-pay .go').setAttribute('aria-disabled', String(!ready));
+  /* Filled and joining open with the four fields in view (Fable E2E rerun 12-11). */
+  const fields = (c.contains('filled') || c.contains('paying')) && !c.contains('pad');
+  const t = c.contains('bad') ? document.querySelector('#s-pay .cn') : card ? document.querySelector('#s-pay .col:last-child .card') : fields ? document.querySelector('#s-pay .cfw') : c.contains('pay') && c.contains('pad') && !c.contains('keys') && !c.contains('crypto') ? document.querySelector('#s-pay .w1st') : null;
   if (t) {
-    const r = t.getBoundingClientRect(), bar = document.querySelector('#s-pay .card > .cbot'), fixedBar = bar && getComputedStyle(bar).position === 'fixed';
+    let r = t.getBoundingClientRect(); if (fields) { const a = t.querySelector('label').getBoundingClientRect(), z = [...t.querySelectorAll('label')].pop().getBoundingClientRect(); r = { top: a.top, bottom: z.bottom, height: z.bottom - a.top }; }
+    const bar = document.querySelector('#s-pay .card > .cbot'), fixedBar = bar && getComputedStyle(bar).position === 'fixed';
     const bottom = fixedBar ? bar.getBoundingClientRect().top : innerHeight, top = document.querySelector('.top').getBoundingClientRect().bottom;
     if (r.top < top || r.bottom > bottom) {
       if (card && !fixedBar) t.scrollIntoView({ block: 'start' });
+      else if (r.height > bottom - top - 12) scrollTo(0, Math.max(0, r.top + scrollY - top - 8));
       else scrollTo(0, Math.max(0, r.top + scrollY - (top + (bottom - top - r.height) / 2)));
     }
   }
   requestAnimationFrame(() => b.style.setProperty('--kb', (document.querySelector('.padkeys')?.offsetHeight || 0) + 'px'));
 };
 v(); addEventListener('hashchange', v); addEventListener('load', () => { scrollTo(0, 0); v(); });
+/* The code to scan: a fixed made-up pattern, 25 by 25, with the three corner squares. */
+(() => { const n = 25; let seed = 7, d = ''; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const fin = (x, y) => [[0, 0], [n - 7, 0], [0, n - 7]].some(([a, b]) => x >= a - 1 && x <= a + 7 && y >= b - 1 && y <= b + 7);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fin(x, y) && rnd() > .5) d += `M${x} ${y}h1v1h-1z`;
+  [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([a, b]) => d += `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`);
+  document.querySelector('#cryp .qr').innerHTML = `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" aria-hidden="true"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#0b2421" fill-rule="evenodd"/></svg>`; })();
 /* Gamepad on every card (owner 00:34 UTC 12-06): the card's last line is Choose / Close / Move. */
 document.querySelectorAll('.rpanel').forEach(c => {
   const host = c.querySelector('.rbot'); if (!host) return;
