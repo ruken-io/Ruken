@@ -1,0 +1,4 @@
+- Current task: Rooms button on phones and tablets in the staff portal (owner 05:15 UTC 12-12).
+- Last commit: 41b1623 (05:17 UTC).
+- Next step: open the PR and merge.
+- Open decisions: none.

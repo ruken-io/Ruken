@@ -1530,6 +1530,17 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   .kbrief { gap: 10px; }
   .kbrief > p b { color: var(--pay-light); }
   main > .scr > .toast[data-on]:not(.xh) { display: flex; }
+  /* Rooms on phones and tablets: a Rooms button in every top row slides the same list in from the left (owner 2026-12-12 05:15 UTC). */
+  .kmenub, .kclose, .kdim, .top .kmenub { display: none; }
+  @media (max-width: 999px) {
+    .top .kmenub { display: grid; }
+    .top .kmenub .icon { width: 24px; height: 24px; }
+    body.kmenu .kside { position: fixed; inset: 0 auto 0 0; z-index: 8; width: min(300px, 86vw); display: flex; flex-direction: column; gap: 2px; padding: 14px 12px; background: #0e2a26; overflow-y: auto; box-shadow: 16px 0 40px rgb(0 0 0 / .45); }
+    body.kmenu .kdim { display: block; position: fixed; inset: 0; z-index: 7; background: rgb(4 18 16 / .6); }
+    body.kmenu .kclose { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: 50%; background: var(--felt-raised); }
+    body.kmenu .kbrand { display: flex; align-items: center; padding: 4px 4px 10px 12px; }
+    body.kmenu .kside a { min-height: 50px; }
+  }
   body.owner #s-owner, body.onboard #s-onboard, body.practice #s-practice, body.howto #s-howto { display: block; }
   body.handq .rdim { display: block; } body.handq #handq { display: flex; }
   .card .ctop .stb, .stb.ai { display: inline-flex; }
@@ -1575,11 +1586,12 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
      #helpq(.mine) #chat1(.sentc .edited) #rmoney(.year .whymove) #payrun(.mine .approved .pfail .held) #rcash(.usdc .asked)
      #heldpay(.letgoq) #disputes(.dsent) #canpay #mclose(.closed) #odd #odd1(.held .cleared) #banned(.liftq) #agechk
      #law(.copy .police .keep .child) #tell(.draft2 .asked2) #nums(.whymove) #switches(.offq .offd) #countries #rulesr #ourai(.spot)
-     #upnow(.broken) #people #person1(.rights .outq .gone) #access(.done) #record(.bymoney .byai .exported). Ava is the staff member. -->
+     #upnow(.broken) #people #person1(.rights .outq .gone) #access(.done) #record(.bymoney .byai .exported). Ava is the owner. Any screen + .kmenu = the room list on a phone or tablet. -->
 
 <!-- The left-hand list of rooms (computer and tablet sideways). On a phone the Desk lists the rooms. -->
+<div class="kdim" onclick="location.hash=location.hash.slice(1).replace('.kmenu','')"></div>
 <nav class="kside" aria-label="Staff rooms">
-  <span class="kbrand">Ruken staff</span>
+  <span class="kbrand">Ruken staff<button class="x kclose" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.kmenu','')"><i data-icon="close"></i></button></span>
   <button class="kfind" onclick="location.hash='find'"><i data-icon="search"></i>Look up anyone</button>
   <a href="#desk" data-cl="desk:on"><i data-icon="home"></i>Desk</a>
   <a href="#owner" data-cl="owner:on"><i data-icon="star"></i>Owner<b>1</b></a>
@@ -2580,6 +2592,8 @@ const v = () => {
 // Every studio page: the gamepad help button (gamepad only) and the language button in the top row, and one shared
 // loading and didn't-load state (#<screen>.loadng, #<screen>.loadbad).
 document.querySelectorAll('.scr > header.top').forEach((t) => {
+  // Staff portal: on phones and tablets a Rooms button opens the same room list as the left side on a computer.
+  if (!t.closest('#s-login')) t.insertAdjacentHTML('beforeend', '<button class="round kmenub" aria-label="Rooms" onclick="location.hash=(location.hash.slice(1)||\'desk\')+\'.kmenu\'"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>');
   if (!t.querySelector('.padq')) t.insertAdjacentHTML('beforeend', '<button class="round padq" aria-label="Gamepad help" onclick="location.hash=location.hash.slice(1)+\'.padhelp\'"><i data-icon="pad"></i><b>?</b></button>');
   t.insertAdjacentHTML('beforeend', '<button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button>');
   t.insertAdjacentHTML('afterend', '<div class="col stl"><div class="skl" aria-label="Loading"><i class="k1"></i><i class="k2"></i><i class="k2"></i><i class="k3"></i></div><div class="card failc"><div class="ctop"><h2>This didn\'t load</h2></div><p class="lede">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid"><i data-icon="restart"></i>Try again</button></div></div></div>');

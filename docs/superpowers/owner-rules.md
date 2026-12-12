@@ -354,3 +354,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-12 04:54 UTC (card): staff re-check 5 random AI calls each week; the disagree rate shows on the Desk and in the members' numbers.
 - 2026-12-12 04:58 UTC (card): AI spending has a monthly limit only the owner can raise; near it a Lead asks the owner; at it the AI's work goes to people until it is raised.
 - 2026-12-12 04:59 UTC: payouts are bank or USDC only, for makers, creators and Ruken's own cash out; no Bitcoin or Solana (replaces 2026-12-06 20:20 UTC).
+- 2026-12-12 05:15 UTC: the staff portal's room list must be reachable on phones and tablets too, not only on computers.
