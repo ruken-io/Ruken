@@ -1,0 +1,4 @@
+- Current task: mockup step 4, draw the Staff console and all money screens (maker, creator, Ruken's own)
+- Last commit: e6f3000 (2026-12-12 04:08 UTC)
+- Next step: commit the drawings, open the PR, prep the three review passes
+- Open decisions: can creators under 18 earn (card posted)
