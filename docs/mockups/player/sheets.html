@@ -413,6 +413,25 @@
   .ckr .sw.off { background: rgb(255 255 255 / .22); } .ckr .sw.off::after { right: auto; left: 4px; }
   .ckr .c1 { display: none; } body.ckon .ckr .c0 { display: none; } body.ckon .ckr .c1 { display: block; }
   @media (max-height: 500px) and (orientation: landscape) { .cks { grid-template-columns: 1fr 1fr; } .ckr { min-height: 52px; padding: 8px 12px; } .ckr small { font-size: .85rem; } #consent { display: none; } body.consent #consent { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 10px; align-content: start; } #consent > * { grid-column: 1 / -1; } #consent > .main { grid-column: 1; } #consent > .linkish { grid-column: 2; } }
+  /* ===== ruken.io visual pass fixes (2026-12-12, reviews/ruken-io-visual) ===== */
+  #signup .tos a { padding: 12px 0 !important; }
+  #signup > .note:not(.tos) { text-wrap: balance; }
+  body.blank .field.ph .cc { color: var(--felt-deep); }
+  #signup .field.ph { position: relative; } #signup .field.ph .cc { position: static; }
+  .dl-cc { left: 0 !important; right: 0 !important; width: auto !important; }
+  .dl-cc button:not(.on)::after { content: ""; width: 18px; flex: none; }
+  body.yrpick #signup :is(.hd, .row2, .note, .main, .tos, .swap, .ferr), body.yrpick #signup .bd > .field:not(.yr),
+  body.ccpick #signup :is(.row2 > label:last-child, .bd, .note, .main, .tos, .swap) { opacity: .4; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    #signup .tos { font-size: .74rem; } #signup .hd { margin-bottom: 8px; }
+    body.pad #signup label { gap: 10px; } body.pad #signup .hd { margin-bottom: 4px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    body.pad #signup { gap: 6px; } body.pad #signup .padbar { margin-top: 0; }
+    .dl-cc { max-height: 132px; }
+  }
+  .ckr { background: var(--felt-raised); } .ckr small { color: var(--sage); }
+  @media (max-height: 500px) and (orientation: landscape) { .ckr { align-items: center; } .ckr > span { align-self: start; } }
 </style>
 </head>
 <body class="signin">

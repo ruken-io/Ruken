@@ -502,6 +502,106 @@
     .pickc .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pickc .rw { min-height: 52px; }
   }
   body.signedin .joinb { display: none !important; }
+  /* ===== ruken.io visual pass fixes (2026-12-12, reviews/ruken-io-visual, source c963399) ===== */
+  /* Cookies: the off switch keeps the 60x34 pill (the offline page's .off rule no longer reaches it). */
+  .ckrow .sw.off { padding: 0 !important; min-height: 0 !important; place-items: normal; text-align: left; }
+  /* Toasts: on a phone they sit at the bottom, clear of the title and the page list; elsewhere they sit in the top row, level with its buttons. */
+  .toast { top: 12px; min-height: 52px; padding: 0 20px; }
+  @media (max-width: 600px) { .toast { top: auto !important; bottom: 16px; } }
+  @media (max-height: 500px) and (orientation: landscape) { .toast { top: 8px; min-height: 44px; padding: 0 16px; } }
+  /* Top row buttons share one size; the top row lines up with the column under it. */
+  .top .round { width: 48px; height: 48px; } .top .sin { min-height: 48px; }
+  @media (max-height: 500px) and (orientation: landscape) { .top .round { width: 44px; height: 44px; } }
+  #s-help .top, #s-ans .top, #s-topic .top, #s-apps .top, #s-listing .top { padding-inline: max(16px, calc((100% - 760px) / 2)); }
+  #s-terms .top, #s-privacy .top, #s-cookiep .top { padding-inline: max(16px, calc((100% - 1028px) / 2)); }
+  #s-texts .top { padding-inline: max(16px, calc((100% - 1180px) / 2)); }
+  #s-apps .top .where { display: none; }
+  @media (max-width: 600px) { #s-listing .top .where { display: none; } }
+  /* Legal pages: one centred reading block; the list stops sticking on a phone on its side; the folded list is a full row with the shared arrow. */
+  .legal { width: min(1028px, 100% - 32px); }
+  @media (max-height: 500px) and (orientation: landscape) { .toc { position: static; } }
+  @media (max-width: 600px) {
+    .toc { min-height: 52px; padding: 0 14px; align-content: center; }
+    .toc b { display: flex; align-items: center; justify-content: space-between; padding: 0; font-size: 1rem; color: var(--chalk); }
+    .toc b::after { content: ""; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9c4b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  }
+  .doc p .link, .quiet .link.inl { display: inline; min-height: 0; padding: 12px 0; }
+  /* Still stuck: the title has room under it, even padding, and the text link looks like every other link. */
+  .card.ask > div { display: grid; gap: 8px; }
+  .txtask a { display: inline; min-height: 0; padding: 12px 0; text-decoration: none; }
+  .card.ask { padding: 24px; }
+  /* Landing */
+  .lplate { display: grid; gap: 14px; justify-items: start; padding: 22px 26px 24px; border-radius: 30px; background: var(--felt); max-width: 44rem; }
+  .lplate h1 > span > span, .lplate .say p { background: none !important; padding: 0 !important; border-radius: 0 !important; }
+  .lplate h1 { gap: 2px; } .lplate .say { gap: 4px; }
+  @media (max-width: 600px) { .lplate { padding: 18px 18px 20px; border-radius: 26px; } }
+  @media (max-height: 500px) { .lplate { padding: 14px 18px 16px; gap: 8px; } }
+  #s-home .top { padding-inline: max(16px, calc((100% - 1180px) / 2)); }
+  #s-home .top .lnc { margin-left: 0; }
+  .lcard { display: flex; flex-direction: column; } .lcard > * { margin: 0; } .lcard .links { margin-top: auto; padding-top: 4px; }
+  .lcard .rate { background: var(--felt); }
+  @media (min-width: 601px) and (max-width: 900px) {
+    .lshow { grid-template-columns: minmax(0, 1fr) auto; gap: 32px; } .lshow.flip { grid-template-columns: auto minmax(0, 1fr); } .lshow.flip > div:first-child { order: 2; }
+    .ldev { width: 240px; height: 496px; border-radius: 38px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ldev { width: 160px; height: 330px; border-radius: 30px; padding: 7px; } .ldev img { border-radius: 24px; }
+    .lclose { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 48px; } .lcl { aspect-ratio: 16 / 10; padding: 18px; } .lcl h2 { font-size: 1.6rem; } .lcl .main { min-height: 52px; }
+  }
+  .lcl { image-rendering: auto; }
+  .lcl::before { background: linear-gradient(to top, rgb(6 20 18 / .92), rgb(6 20 18 / 0) 62%); }
+  @media (max-width: 600px) { .lcl { aspect-ratio: 1 / 1; background-position: center top; } }
+  .storeb { justify-content: center; line-height: 1.2; text-align: center; } .lfoot nav a { line-height: 1.2; }
+  .lsplit .row > span { white-space: nowrap; } .lsplit .rk { flex-shrink: 0 !important; min-width: max-content; }
+  @media (max-width: 600px) { .lsplit { padding: 18px; } .lsplit .row > span { padding: 0 11px; font-size: .95rem; } }
+  /* Get the apps: two tiles fill the row, links on one line; the arrow matches the words. */
+  @media (min-width: 601px) { .others { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .oth { grid-template-rows: auto auto 1fr; } .oth .link { align-self: end; }
+  .link .icon { width: 18px; height: 18px; }
+  /* Help answers: one-line steps centre on their number; room under the title; the action is a real button. */
+  .steps li { padding-top: 7px; } .steps li::before { margin-top: -7px; }
+  #akick { margin-bottom: -10px; } #ah { margin-bottom: 8px; }
+  #alink { justify-self: start; gap: 10px; } #alink .icon { width: 20px; height: 20px; }
+  .ipq { position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -6px 2px; border-radius: 12px; background: var(--felt-raised); vertical-align: middle; }
+  .ipq .icon { width: 20px; height: 20px; } .ipq b { position: absolute; right: -5px; top: -5px; min-width: 16px; height: 16px; border-radius: 8px; background: #fff; color: #0b2421; font: 800 .7rem/16px var(--font-text); text-align: center; corner-shape: round !important; }
+  .did .plain.picked { background: rgb(167 212 228 / .16); box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--pay-light); }
+  @media (min-width: 601px) { .hn .askb { justify-self: start; width: auto; } }
+  .rows .rw { padding-block: 14px; }
+  @media (min-width: 601px) { #s-topic .rw { min-height: 76px; font-size: 1.12rem; } }
+  /* A ring on a row inside a list stays inside its card. */
+  body.pad .rows .rw.pf { transform: none !important; box-shadow: none !important; outline-offset: -4px !important; border-radius: 22px; }
+  /* Alerts: only the phone's own ask for this phone shows. */
+  body.os:not(.android) .osask.andr { display: none !important; } body.os.android .osask.ios { display: none !important; }
+  /* Our store page: the headline sits above the picture, five even frames in one row where there is room. */
+  .shots .ph { display: flex; flex-direction: column; background: var(--felt-raised); }
+  .shots .ph b { position: static; padding: 14px 12px 10px; text-shadow: none; font-size: 1.12rem; min-height: 62px; }
+  .shots .ph img { position: static !important; flex: 1; min-height: 0; width: 84%; height: auto !important; margin: 0 auto; border-radius: 14px 14px 0 0; object-fit: cover; object-position: top; }
+  @media (min-width: 601px) { .shots { flex-wrap: nowrap; } .shots figure { width: calc((100% - 48px) / 5); } }
+  /* Cards over a page hug what they hold; on an upright phone they rise from the bottom. */
+  @media (max-height: 500px) and (orientation: landscape) { .ac { top: 50%; bottom: auto; transform: translate(-50%, -50%); max-height: calc(100vh - 16px); } .ac .bot { margin-top: 4px; } }
+  @media (max-width: 600px) { .ac { top: auto; bottom: 12px; transform: translateX(-50%); max-height: calc(100vh - 24px); } }
+  .ac .lede { text-wrap: pretty; }
+  .ac.gotit .big { flex: none; width: 56px; height: 56px; border-radius: 20px; align-self: center; } .ac.gotit .big .icon { width: 30px; height: 30px; }
+  @media (max-width: 600px) { .ac.gotit .atop { flex-wrap: wrap; } .ac.gotit .atop h2 { order: 3; flex-basis: 100%; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .ac .what > .thumb .clip { display: block !important; }
+    .ac .what > span:last-child { display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  .storesh .sh1 { align-items: center; }
+  /* Open in the app: the bar has an edge and the page starts right under it. */
+  .appbar { background: var(--felt-raised); } .appbar .ic { background: var(--felt); }
+  #s-openapp .behind { top: 72px; height: calc(100% - 72px); }
+  @media (max-height: 500px) and (orientation: landscape) { #s-openapp .appbar { padding: 6px 8px 6px 10px; grid-template-columns: 40px minmax(0, 1fr) auto auto; } #s-openapp .appbar .ic { width: 40px; height: 40px; font-size: 1.3rem; } #s-openapp .appbar small { display: none; } #s-openapp .appbar .main { min-height: 44px; } #s-openapp .behind { top: 56px; height: calc(100% - 56px); } }
+  /* No connection: one button size, full width on a phone; the busy button dims. */
+  .off .in > .main, .off .in > .plain { width: min(320px, 100%); min-width: 0; min-height: 60px; border-radius: 30px; }
+  @media (max-width: 600px) { .off .in { width: 100%; } .off .in > .main, .off .in > .plain { width: 100%; } }
+  body.retry .off .in > .main, body.retry .off .in > .plain { opacity: .75; }
+  /* Our texts: the phone hugs what it shows; links stay whole; the rules read as facts and the one action is a real button. */
+  .phone { min-height: 0 !important; align-self: start; }
+  .sms a { white-space: nowrap; }
+  .rule { background: none; padding: 8px 0; } .rule .n { background: var(--felt-raised); }
+  .rules .outline { justify-self: start; margin-top: 8px; gap: 10px; } .rules .outline .icon { width: 20px; height: 20px; }
+  @media (max-width: 600px) { .txwrap { display: flex; flex-direction: column; gap: 10px; } .rules { display: contents; } .rules h1 { order: -1; } .txwrap .phone { margin: 6px 0 12px; } }
 </style>
 
 </head>
@@ -533,8 +633,8 @@
       <div class="lc"><span data-scene="tavern" style="filter:hue-rotate(200deg)"></span><span data-scene="neon"></span><span data-scene="moss" style="filter:hue-rotate(-30deg) saturate(1.2)"></span><span data-scene="tavern"></span></div>
     </div>
     <div class="lwords">
-      <h1 id="lh1"><span><span>Quick, fun games.</span></span><span><span>Play anywhere.</span></span></h1>
-      <div class="say"><p>Ruken is a feed of short game clips. Tap Play and you're in, right here in your browser.</p><p>Nothing to download. Free while Ruken is in public beta.</p></div>
+      <div class="lplate"><h1 id="lh1"><span><span>Quick, fun games.</span></span><span><span>Play anywhere.</span></span></h1>
+      <div class="say"><p>Ruken is a feed of short game clips. Tap Play and you're in, right here in your browser.</p><p>Nothing to download. Free while Ruken is in public beta.</p></div></div>
       <p class="lbtn"><button class="main solid pf startb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><button class="main solid pf feedb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Back to the feed</button></p>
       <p class="news"><a href="studio.html#home.signedout">New: send your game in from Studio, step by step <i data-icon="next"></i></a></p>
     </div>
@@ -791,7 +891,7 @@
       <li>You stay a member until the end of the month you paid for.</li>
     </ol>
     <p class="quiet" id="anote">Changed your mind? Join again from the same place. Everything you bought is still yours.</p>
-    <a class="link" id="alink" href="profile.html#player.mine.smem">Open Membership<i data-icon="next"></i></a>
+    <a class="outline" id="alink" href="profile.html#player.mine.smem">Open Membership<i data-icon="next"></i></a>
     <div class="card"><div class="did"><b>Did this help?</b><span class="yn"><button class="plain pf" onclick="location.hash=artH('helpyes')">Yes</button><button class="plain" onclick="location.hash=artH('helpno')">No</button></span></div>
       <div class="hy"><div class="did shown"><b>Did this help?</b><span class="yn"><button class="plain picked">Yes</button><button class="plain">No</button></span></div><p class="quiet">Thanks for telling us.</p></div>
       <div class="hn"><div class="did shown"><b>Did this help?</b><span class="yn"><button class="plain">Yes</button><button class="plain picked">No</button></span></div><p class="quiet">Sorry. Ask Ruken and we'll sort it out.</p><button class="main solid pf askb" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
@@ -924,10 +1024,10 @@
       <h1>Our texts</h1>
       <div class="rule"><span class="n"><i data-icon="phone"></i></span><span><b>Texts, never email</b><small>Everything comes to your phone.</small></span></div>
       <div class="rule"><span class="n"><i data-icon="link"></i></span><span><b>One link at most</b><small>Always ruken.io. Never a code in a link.</small></span></div>
-      <div class="rule"><span class="n"><i data-icon="close"></i></span><span><b>STOP works</b><small>Reply STOP to any text. Sign-in codes still come, because you asked for them.</small></span></div>
+      <div class="rule"><span class="n"><i data-icon="block"></i></span><span><b>STOP works</b><small>Reply STOP to any text. Sign-in codes still come, because you asked for them.</small></span></div>
       <div class="rule"><span class="n"><i data-icon="bell"></i></span><span><b>You pick what comes</b><small>Settings, then Texts we send.</small></span></div>
       <div class="rule"><span class="n"><i data-icon="chat"></i></span><span><b>Can't sign in? Text us</b><small>Text HELP to 78536. Our helper answers, and a person takes over if you need one.</small></span></div>
-      <a class="link pf" href="profile.html#player.mine.settings.snote">Open Texts we send<i data-icon="next"></i></a>
+      <a class="outline pf" href="profile.html#player.mine.settings.snote">Open Texts we send<i data-icon="next"></i></a>
     </div>
   </div>
 </section>
@@ -1035,7 +1135,7 @@ function fillHelp(c) {
   document.querySelectorAll('#s-ans .askb').forEach((bt) => bt.setAttribute('onclick', a.t === 'tmake' ? "location.href='studio.html#help'" : a.t === 'tsign' ? "location.hash='texts.thelp'" : "location.href='inbox.html#ruken.gen.first'"));
   document.getElementById('akick').textContent = TOPICS[a.t]; document.getElementById('akick').href = '#htopic.' + a.t;
   document.getElementById('ah').textContent = a.h;
-  document.getElementById('asteps').innerHTML = a.s.map((x) => `<li>${x}</li>`).join('');
+  document.getElementById('asteps').innerHTML = a.s.map((x) => `<li><span>${x.replace('small gamepad ? button', 'small <span class="ipq"><i data-icon="pad"></i><b>?</b></span> button')}</span></li>`).join('');
   document.getElementById('anote').textContent = a.n;
   const l = document.getElementById('alink'); l.firstChild.textContent = a.l[0]; l.href = a.l[1];
   const rel = Object.keys(ARTS).filter((x) => x !== k && ARTS[x].t === a.t).slice(0, 3);
