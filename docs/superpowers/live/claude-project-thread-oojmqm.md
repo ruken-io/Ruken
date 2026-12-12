@@ -1,4 +1,0 @@
-- Task: fix the staff portal end-to-end findings (17 batches, 667) in staff.html and site.html#decide
-- Last commit: a080022 (2026-12-12 06:27 UTC)
-- Next step: finish the 4-size reshoot, upload, rebuild the money-staff gallery, open the PR
-- Open decisions: none (owner answered calls 1-4; call 2 differs: money rights need no second yes)
