@@ -48,6 +48,8 @@ tests/stories/               Playwright over the built catalogue
 tests/architecture.test.ts   the layer rule (build): lib imports no feature; machines import no Svelte
 ```
 
+There is no `svelte.config.js`: SvelteKit 3 refuses one (`config_file_unsupported`, seen on 3.5.2) and takes its settings through the `sveltekit()` plugin in `vite.config.ts`, which Storybook's SvelteKit framework reads too (its build ran clean that way on 3.5.2 with Storybook 11.0.5).
+
 `src/lib/` is shared code with no feature logic, as `build` asks; the map's `shell` feature (slice 1) composes these blocks into the app frame.
 
 ## Names the page files use
@@ -74,7 +76,7 @@ The page files' "Shared:" lines name a few blocks that `components.md` names oth
 Each is observed by a program unless it says "the owner".
 
 1. **Tokens.** `src/lib/ui/tokens.css` holds every colour, size, radius, glass value, layout width and motion named in `components.md` section 1, with the values in `shared.css` and each page's fix blocks. A lint rule fails any `.svelte`, `.css` or `.ts` file under `src/` other than `tokens.css` that writes a hex colour, `rgb(`, `hsl(`, a `px` size, a `border-radius` or `corner-shape` value that is not a token, or a `backdrop-filter`. Tests and the rule's own fixtures are outside `src/`. Its own test feeds it one bad file and one good file.
-2. **Every block.** Every block, card and machine in `components.md` sections 2 to 9, and every name in the page files' "Shared:" lines (through the table below), exists by that name and is exported from `src/lib/ui/index.ts` or `src/lib/machines/`. A test reads the names and fails on any that is missing from the catalogue. How it reads them: each bold name in `components.md` sections 2 to 8 and each `### <Name>` in section 9, split on ", " and " and "; a bold name with a comma and a lower-case word after it is a variant of the name before the comma ("Card, done", "Card on glass" is a variant of Card); "Moves" in section 8 is a rule, not a block, and is skipped; in a "Shared:" line, words in brackets are dropped, and the names are split the same way; a name in the alias column maps to its library name. Until B3, the test checks only the sections its unit owns.
+2. **Every block.** Every block, card and machine in `components.md` sections 2 to 9, and every name in the page files' "Shared:" lines (through the table below), exists by that name and is exported from `src/lib/ui/index.ts` or `src/lib/machines/`. A test reads the names and fails on any that is missing from the catalogue. How it reads them: each bold name in `components.md` sections 2 to 8 and each `### <Name>` in section 9, split on ", " and " and "; a bold name with a comma and a lower-case word after it is a variant of the name before the comma ("Card, done"), and "Card on glass", which has no comma, is named here as a variant of Card too; "Moves" in section 8 is a rule, not a block, and is skipped; in a "Shared:" line, words in brackets are dropped, and the names are split the same way; a name in the alias column maps to its library name. Until B3, the test checks only the sections its unit owns.
 3. **Every state.** Each block has one story per state the map names for it (rest, pressed, focus, disabled, busy, failed where they apply, and each named state such as ShareCard's "picked several" or Payment's `declined`). Each story's root carries `data-state` with that state's name. The catalogue test opens every story and waits on `data-state`, never on a clock.
 4. **Every layout.** The catalogue test opens every story at 360x640, 820x1180, 844x390 and 1440x900 (the plan's four layouts plus the smallest phone) and fails when anything spills past the screen edge or two controls overlap, measured from element boxes.
 5. **Touch, keys and gamepad.** For every story with a control: Tab reaches it and a focus ring shows only for keyboard focus; Enter or Space presses it; with a stand-in gamepad (V1's `tests/browser/support/pad.ts` method), the D-pad and left stick move the ring, the bottom button presses, the right button closes a Card, the shoulders step Tabs, the back triggers step the MenuBar, the Menu button jumps the ring to the lit MenuBar item where a MenuBar shows (owner 2026-12-06 00:28 UTC), the right stick scrolls, the middle button opens GamepadHelpCard, and GamepadHelpButton shows only while a pad is in use. Touch taps press it under the phone profiles.
@@ -114,26 +116,7 @@ B1 to B3 are split for review size only: each is one lane, one input and one out
 3. The gamepad layer: port the three files, apply the listed differences, port the stand-in pad for Playwright.
 4. Machines, then blocks one section at a time, each with its stories; run the catalogue test on Chromium after each section.
 5. `verify`-style drive of the catalogue in a real browser at the five sizes with keys and a stand-in pad; screenshots stay in the scratchpad.
-6. Draft pull request with `## Lane`, `## Names the page files use
-
-The page files' "Shared:" lines name a few blocks that `components.md` names otherwise or not at all. Each is an alias of a library name or is added here, with the unit that builds it.
-
-| Page files say | Library builds | Unit |
-|---|---|---|
-| ShowMore | LoadMore (alias) | B3 |
-| CodeField | CodeBoxes (alias) | B2 |
-| CountryPicker | PickerList, country list (alias) | B2 |
-| DayPicker | Calendar (alias) | B2 |
-| PriceList | **PriceList**, added: a price picked from a list, "You get about" under it, and the prices around the world (studio `#x-price`, `.ctryp`) | B2 |
-| MessagePage | **MessagePage**, added: a whole page in place of a page that cannot show (game `#gone`, `#missing`; profile `.pgone`): a title, one line, one button | B3 |
-| ChatThread | **ChatThread**, added: a help thread's MessageBubble list, newest at the foot | B3 |
-| MessageBox | **MessageBox**, added: the box under a ChatThread with Send (TextArea with the Command machine) | B3 |
-| NoConnectionCard | **NoConnectionCard**, added: the solid card with Try again that every page shows when the connection is off (`getting-in.md`, `map/README.md`); the roadmap's "note (offline, error)" is it plus Note | B3 |
-| CookiesNotice | **CookiesNotice**, added: the roadmap's consent notice, two switches, Save and "What always stays" (`getting-in.md`) | B3 |
-
-`components.md` gains these names in B1's pull request so the map and the library stay one list. AddressField follows the owner's 2026-12-12 06:59 UTC rule and `sheets.html`: `ruken.io/@` then the name (the map line is stale and is fixed in the same pull request).
-
-## Acceptance criteria`, `## Reaches` (Graphify, `RukenApp/Ruken`), the preview link; then the one review (Fable 5.2, medium), fixes, auto-merge with a merge commit.
+6. Draft pull request with `## Lane`, `## Acceptance criteria`, `## Reaches` (Graphify, `RukenApp/Ruken`), the preview link; then the one review (Fable 5.2, medium), fixes, auto-merge with a merge commit.
 
 ## Open product questions
 
