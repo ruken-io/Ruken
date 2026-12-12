@@ -1,4 +1,0 @@
-- Current task: redraw staff.html as the owner's admin portal (owner 04:21-04:59 UTC 12-12), payouts bank or USDC only.
-- Last commit: ca2da47 (05:10 UTC).
-- Next step: merge PR 66, then hand over the money visual batches and the portal E2E batches.
-- Open decisions: none.
