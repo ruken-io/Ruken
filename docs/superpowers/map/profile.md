@@ -1,6 +1,6 @@
 # A person's page (member, maker, creator, studio)
 
-Part of the [component and architecture map](README.md). Mockup: `profile.html` (379 states in the gallery). One shared design for every kind of account; only the sections differ (owner, 2026-12-06 18:14 UTC). It replaced the old You page and Maker page, and the account settings live behind its gear (owner, 2026-12-06 18:30 and 18:32 UTC). Slices: `people` (roadmap slice 7), `accounts` and `membership` for the Settings rows (slice 3), `store` for What you own (slice 9), `creators` (slice 10a). Address: `/@<name>` as drawn here (see the open question at the bottom); Settings at `/settings/<row>`.
+Part of the [component and architecture map](README.md). Mockup: `profile.html` (379 states in the gallery). One shared design for every kind of account; only the sections differ (owner, 2026-12-06 18:14 UTC). It replaced the old You page and Maker page, and the account settings live behind its gear (owner, 2026-12-06 18:30 and 18:32 UTC). Slices: `people` (roadmap slice 7), `accounts` and `membership` for the Settings rows (slice 3), `store` for What you own (slice 9), `creators` (slice 10a). Address: `/@<name>` as drawn here (the owner's pick, 2026-12-12 06:59 UTC); Settings at `/settings/<row>`.
 
 A mix of a link page, a portfolio and a social page. The top is a layout the owner of the page picks. Under it sit tabs. Everything else (settings, lists, editing) opens as cards over the page.
 
@@ -155,6 +155,6 @@ One card with two tabs and a search box: Loader with ShowMore (`#fol`, `#folg`, 
 
 ## Not drawn or not settled
 
-- **The address of a page.** This mockup draws `ruken.io/@pixelfern`; Studio and the staff portal draw `ruken.io/cloudhop`, `ruken.io/jomakes` and `ruken.io/fastfrog` with no @. Game pages have their own short address (`ruken.io/g/moss-runner`), so this is only about people and studios. Open question for the owner.
+- **The address of a page.** This mockup draws `ruken.io/@pixelfern`; Studio and the staff portal draw `ruken.io/cloudhop`, `ruken.io/jomakes` and `ruken.io/fastfrog` with no @. Game pages have their own short address (`ruken.io/g/moss-runner`), so this is only about people and studios. Settled by the owner (card, 2026-12-12 06:59 UTC): the @ shape, `ruken.io/@pixelfern`, everywhere. The Studio and staff screens that show an address with no @ are to be redrawn.
 - The Spotify song needs Spotify's yes to play a preview on a web page; if it says no, the song chip is hidden. A builder's check, not an owner's choice.
 - The creator's page reads "Fan clips" and "Streams"; the rest of the creator work is in Studio (see `studio.md`).

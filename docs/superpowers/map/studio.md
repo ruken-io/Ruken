@@ -192,6 +192,6 @@ Streams: link Twitch or Kick by saying yes on their site (`#c-link.lkwait`), the
 
 ## Not drawn or not settled
 
-- Studio draws a studio's address as `ruken.io/cloudhop` with no @; the profile page draws `@`. See the open question in `profile.md`.
+- Studio draws a studio's address as `ruken.io/cloudhop` with no @; the owner picked the @ shape (card, 2026-12-12 06:59 UTC), so these screens are to be redrawn as `ruken.io/@cloudhop`.
 - The money in the middle is planned as USDC with payouts as cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC); the mockup draws Cash and USDC only. Revisit at slice 10, as the owner said.
 - The owner's Twilio registration for texts (slice 11) is outside this map.

@@ -167,7 +167,7 @@ Addresses a mockup shows are marked "drawn". The rest are proposals for the slic
 | `/join`, `/join/pay`, `/join/done` | Join Ruken |
 | `/join/<maker>` (drawn) | A maker's Bring a fan link |
 | `/inbox` (drawn), `/inbox/alerts`, `/inbox/help/<id>`, `/inbox/ask` | Inbox |
-| `/@<name>` (drawn on the profile page) | Profile page; see the open question on addresses in [`profile.md`](profile.md) |
+| `/@<name>` (drawn on the profile page) | Profile page for a member, maker, creator or studio (owner card, 2026-12-12 06:59 UTC) |
 | `/settings`, `/settings/<row>` | Settings, opened from the profile gear |
 | `/studio`, `/studio/games`, `/studio/g/<game>/…`, `/studio/team`, `/studio/money/…` | Maker studio |
 | `/studio/creator`, `/studio/creator/post`, `/studio/creator/clip/<id>`, `/studio/creator/earned` | Creator studio |
@@ -181,6 +181,6 @@ Addresses a mockup shows are marked "drawn". The rest are proposals for the slic
 
 Asked of the owner one card at a time; answers land in `owner-rules.md` and in the page file.
 
-1. **One address shape for a person's page.** The profile page draws `ruken.io/@pixelfern`; Studio and the staff portal draw `ruken.io/cloudhop`, `ruken.io/jomakes`, `ruken.io/fastfrog`. See [`profile.md`](profile.md).
+1. **One address shape for a person's page.** Settled by the owner (card, 2026-12-12 06:59 UTC): `ruken.io/@pixelfern`, with the @, for every member, maker, creator and studio. Studio and the staff portal still draw `ruken.io/cloudhop`, `ruken.io/jomakes` and `ruken.io/fastfrog`; those screens are to be redrawn with the @. See [`profile.md`](profile.md).
 
 Smaller gaps that are the builder's to settle are listed at the foot of each page file and gathered in [`components.md`](components.md) under "Drawn two ways".

@@ -164,6 +164,6 @@ Each ask is its own small case: a copy of someone's data (the AI gathers it, a p
 
 ## Not drawn or not settled
 
-- The staff portal's pages draw a person's address as `ruken.io/fastfrog` with no @. See the open question in `profile.md`.
+- The staff portal's pages draw a person's address as `ruken.io/fastfrog` with no @. The owner picked the @ shape (card, 2026-12-12 06:59 UTC), so these are to be redrawn as `ruken.io/@fastfrog`.
 - Which sign-in the staff host uses (the members' account with a staff job, or a separate staff account) is not said in the mockup. The drawn flow (password, then a code app, never a text) fits either; the builder should pick a separate staff session with a short life, and say so in the slice's spec.
 - The AI's "how sure" is drawn as words (sure, not sure). The numbers behind the words belong to the slice's spec.
