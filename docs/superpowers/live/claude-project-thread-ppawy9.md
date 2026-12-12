@@ -1,4 +1,0 @@
-- Current task: the component and architecture map of every page (owner rule 2026-12-11 18:05 UTC), docs only, in docs/superpowers/map/.
-- Last commit: b786af2 at 2026-12-12 06:57 UTC (main 66a786f merged in; all 13 map files written).
-- Next step: open the draft pull request, watch its checks, remove this file, merge on green.
-- Open decisions: one for the owner, the address shape of a person's page (map README, Open questions).
