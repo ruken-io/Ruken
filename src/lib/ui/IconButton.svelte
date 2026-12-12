@@ -10,6 +10,7 @@
     on = false,
     overClip = false,
     size = "normal",
+    shown,
     onclick,
     ...rest
   }: {
@@ -18,18 +19,22 @@
     on?: boolean;
     overClip?: boolean;
     size?: "normal" | "small";
+    /** For the catalogue: draws the focus ring without a key press. */
+    shown?: "focus";
     onclick?: (event: MouseEvent) => void;
     [key: string]: unknown;
   } = $props();
 </script>
 
-<button class="round {size}" class:rk-glass={overClip} class:on type="button" aria-label={label} aria-pressed={on || undefined} data-state={on ? "on" : "rest"} {onclick} {...rest}>
+<button class="round {size}" class:rk-glass={overClip} class:on class:ring={shown === "focus"} type="button" aria-label={label} aria-pressed={on || undefined} data-state={shown ?? (on ? "on" : "rest")} {onclick} {...rest}>
   <Icon name={icon} filled={on && (icon === "heart" || icon === "save" || icon === "star")} />
 </button>
 
 <style>
-  .round { display: grid; place-items: center; flex: none; width: var(--target); height: var(--target); border: 0; border-radius: var(--radius-round); background: var(--felt-raised); color: var(--chalk); cursor: pointer; transition: transform var(--move-press) var(--move-ease); }
+  .round { display: grid; place-items: center; flex: none; width: var(--target); height: var(--target); border: 0; border-radius: var(--radius-round); color: var(--chalk); cursor: pointer; transition: transform var(--move-press) var(--move-ease); }
+  .round:not(.rk-glass) { background: var(--felt-raised); }
   .round:active { transform: scale(var(--press-scale)); }
   .small { width: var(--target-small); height: var(--target-small); }
   .on { color: var(--pay-light); }
+  .ring { outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-gap); box-shadow: 0 0 0 calc(var(--ring-width) * 3) var(--ring-glow); }
 </style>

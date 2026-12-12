@@ -18,6 +18,9 @@
 <Story asChild name="Card, holds typed words">
   <Stage><Card open holdsWords title="Write a review"><p>Your words stay until you send them.</p>{#snippet actions()}<Button wide>Post</Button>{/snippet}</Card></Stage>
 </Story>
+<Story asChild name="Card, asking Leave without saving?">
+  <Stage><Card open holdsWords asking title="Write a review"><p>Your words stay until you send them.</p>{#snippet actions()}<Button wide>Post</Button>{/snippet}</Card></Stage>
+</Story>
 <Story asChild name="Card, long">
   <Stage><Card open title="What always stays">{#each Array.from({ length: 12 }, (_, at) => at) as at (at)}<p>Signing in, keeping you safe and remembering your language always stay on.</p>{/each}{#snippet actions()}<Button wide>Save</Button>{/snippet}</Card></Stage>
 </Story>

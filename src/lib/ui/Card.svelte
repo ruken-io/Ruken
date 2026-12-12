@@ -23,6 +23,7 @@
     title,
     look = "card",
     holdsWords = false,
+    asking = false,
     onback,
     onlanguage,
     onclose,
@@ -33,6 +34,8 @@
     title: string;
     look?: Look;
     holdsWords?: boolean;
+    /** For the catalogue: opens already asking Leave without saving?, as a close with typed words does. */
+    asking?: boolean;
     onback?: () => void;
     onlanguage?: () => void;
     onclose?: () => void;
@@ -72,6 +75,7 @@
       // The card itself takes the focus as it opens, so no ring shows until a key or the pad moves it.
       dialog.focus();
       go("open");
+      if (asking) go("closeWithWords");
     } else if (!open && dialog.open) shut();
   });
 
@@ -94,7 +98,12 @@
     else askToClose();
   }}
   onclick={(event) => {
-    if (event.target === dialog) askToClose();
+    // The dim is the dialog's backdrop, so a press on it reaches the dialog itself; so does one on the card's own
+    // padding. Only a press outside the card's box closes it.
+    if (event.target !== dialog || dialog === undefined) return;
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) askToClose();
   }}
 >
   <FocusRing>
@@ -121,7 +130,7 @@
         {#if children}{@render children()}{/if}
       </div>
       {#if actions}
-        <div class="actions">{@render actions()}<HintRow /></div>
+        <div class="actions" class:rk-glass-heavy={look === "glass"}>{@render actions()}<HintRow /></div>
       {/if}
     {/if}
   </FocusRing>
@@ -142,8 +151,9 @@
   .middle h2 { margin: 0; font: var(--weight-text) var(--title-md) / var(--line-tight) var(--font-display); }
   .big { display: grid; place-items: center; width: var(--done-mark); height: var(--done-mark); border-radius: var(--radius-round); background: var(--felt-raised); color: var(--pay-light); }
   .big :global(.icon) { width: var(--done-icon); height: var(--done-icon); }
-  .actions { position: sticky; bottom: calc(var(--space-6) * -1); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0 var(--space-6); margin-bottom: calc(var(--space-6) * -1); background: inherit; }
-  .glass .actions { background: none; }
+  .actions { position: sticky; bottom: calc(var(--space-6) * -1); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0 var(--space-6); margin-bottom: calc(var(--space-6) * -1); }
+  .actions:not(.rk-glass-heavy) { background: var(--felt); }
+  .glass .actions { box-shadow: none; }
   @media not ((max-width: 37.5rem) and (orientation: portrait)) {
     .card { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(var(--card-width-tablet), 100% - var(--space-6)); max-height: calc(100vh - var(--space-6)); border-radius: var(--radius-card); padding: var(--space-6) var(--space-7); animation-name: appear; }
     .card::before { display: none; }

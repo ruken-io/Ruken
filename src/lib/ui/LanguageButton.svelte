@@ -16,7 +16,8 @@
 </button>
 
 <style>
-  .lang { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); flex: none; min-width: var(--target); min-height: var(--target); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-button); background: var(--felt-raised); color: var(--chalk); font: var(--weight-strong) var(--text-md) / 1 var(--font-text); cursor: pointer; }
+  .lang { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); flex: none; min-width: var(--target); min-height: var(--target); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-button); color: var(--chalk); font: var(--weight-strong) var(--text-md) / 1 var(--font-text); cursor: pointer; }
+  .lang:not(.rk-glass) { background: var(--felt-raised); }
   .card { padding: 0; border-radius: var(--radius-round); }
   .card .word { display: none; }
   @media (max-width: 37.5rem) and (orientation: portrait) { .lang { padding: 0; border-radius: var(--radius-round); } .word { display: none; } }

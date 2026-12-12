@@ -23,15 +23,38 @@
     onlookup?: () => void;
   } = $props();
 
+  let opener: HTMLButtonElement | undefined = $state();
+  let list: HTMLElement | undefined = $state();
+
+  const close = () => {
+    if (!open) return;
+    open = false;
+    // Back to the Rooms button, where the person was, once it can take the focus again.
+    queueMicrotask(() => opener?.focus());
+  };
   const pick = (id: string) => {
     open = false;
     onpick?.(id);
   };
+
+  // Opening on a phone or tablet moves the focus into the list, so keys and the gamepad carry on from there.
+  $effect(() => {
+    if (open && list !== undefined && getComputedStyle(list).position === "fixed")
+      (list.querySelector<HTMLElement>(".room.on") ?? list.querySelector<HTMLElement>(".room"))?.focus();
+  });
 </script>
 
-<button class="opener" type="button" inert={open} aria-expanded={open} onclick={() => (open = true)}><Icon name="bars" size="small" />{words.rooms.open}</button>
-{#if open}<span class="phone-dim"><Dim onclick={() => (open = false)} /></span>{/if}
-<nav class="rooms" class:open aria-label={words.rooms.label} data-state={open ? "open" : "closed"} data-pad-scope={open ? "" : undefined}>
+<button bind:this={opener} class="opener" type="button" inert={open} aria-expanded={open} onclick={() => (open = true)}><Icon name="bars" size="small" />{words.rooms.open}</button>
+{#if open}<span class="phone-dim"><Dim onclick={close} /></span>{/if}
+<!-- Escape, and the gamepad's Back (which offers Escape inside a part that holds the focus), close the list. -->
+<svelte:window
+  onkeydown={(event) => {
+    if (event.key === "Escape") close();
+  }}
+/>
+<nav
+  bind:this={list}
+  class="rooms" class:open aria-label={words.rooms.label} data-state={open ? "open" : "closed"} data-pad-scope={open ? "" : undefined}>
   <button class="room look" type="button" onclick={onlookup}><Icon name="search" size="small" />{words.rooms.lookUp}</button>
   {#each rooms as room (room.id)}
     <button class="room" class:on={room.id === current} type="button" aria-current={room.id === current ? "page" : undefined} aria-label={room.count > 0 ? words.rooms.withCount(room.label, room.count) : room.label} onclick={() => pick(room.id)}>

@@ -51,7 +51,7 @@ export const words = {
   follow: { follow: "Follow", following: "Following", unfollowed: (name: string) => `You unfollowed ${name}` },
   rail: { like: "Like", save: "Save", repost: "Repost", share: "Share", more: "More" },
   copy: { copy: "Copy link", copied: "Copied" },
-  stars: { label: (count: number) => `${count} of 5 stars`, pick: (count: number) => `${count} stars` },
+  stars: { label: (count: number) => `${count} of 5 stars`, pick: (count: number) => (count === 1 ? "1 star" : `${count} stars`) },
   verified: { maker: "Verified maker", studio: "Verified studio" },
   pad: {
     help: "Gamepad help",

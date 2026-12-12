@@ -1,12 +1,12 @@
 <!-- The one button (components.md section 4). Main is solid blue on a page and glass blue over a clip; quiet is raised
-     felt; plain is words only; link is a link's look; danger is red. Busy shows the spinner and its "-ing" word, failed
-     says Try again. Reference: Game Pass (one big obvious main action). -->
+     felt; plain is words only; link is a link's look; danger is red; remove is pink words. Busy shows the spinner and
+     its "-ing" word, failed says Try again. Reference: Game Pass (one big obvious main action). -->
 <script lang="ts">
   import type { Snippet } from "svelte";
   import Spinner from "./Spinner.svelte";
   import { words } from "../words/en.ts";
 
-  type Variant = "main" | "quiet" | "plain" | "link" | "danger";
+  type Variant = "main" | "quiet" | "plain" | "link" | "danger" | "remove";
   type State = "rest" | "busy" | "failed" | "disabled";
 
   let {
@@ -15,6 +15,7 @@
     busyWord = words.common.sending,
     overClip = false,
     wide = false,
+    shown,
     onclick,
     children,
     ...rest
@@ -24,6 +25,8 @@
     busyWord?: string;
     overClip?: boolean;
     wide?: boolean;
+    /** For the catalogue: draws the pressed look or the focus ring without a press. */
+    shown?: "pressed" | "focus";
     onclick?: (event: MouseEvent) => void;
     children: Snippet;
     [key: string]: unknown;
@@ -34,10 +37,13 @@
 
   <button
     class="button {variant}"
-    class:glass={overClip}
+    class:rk-glass-pay={overClip && variant === "main"}
+    class:rk-glass={overClip && variant !== "main"}
+    class:pressed={shown === "pressed"}
+    class:ring={shown === "focus"}
     class:wide
     type="button"
-    data-state={state}
+    data-state={shown ?? state}
     disabled={state === "disabled"}
     aria-disabled={off}
     aria-busy={state === "busy"}
@@ -64,11 +70,14 @@
   }
   .button:active:not([aria-disabled="true"]) { transform: scale(var(--press-scale)); }
   .wide { width: 100%; }
-  .main { background: var(--pay); }
-  .quiet { background: var(--felt-raised); }
+  .main:not(.rk-glass-pay) { background: var(--pay); }
+  .quiet:not(.rk-glass) { background: var(--felt-raised); }
   .plain { background: none; padding: 0 var(--space-4); }
   .link { background: none; padding: 0 var(--space-2); color: var(--pay-light); text-decoration: underline; text-underline-offset: var(--space-1); min-height: var(--target-small); }
   .danger { background: var(--pip); }
+  .remove { background: none; padding: 0 var(--space-4); color: var(--coral); }
+  .button.pressed { transform: scale(var(--press-scale)); }
+  .button.ring { outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-gap); box-shadow: 0 0 0 calc(var(--ring-width) * 3) var(--ring-glow); }
   [data-state="disabled"] { opacity: 0.45; cursor: not-allowed; }
   [data-state="busy"] { cursor: progress; }
   [data-state="failed"] { box-shadow: inset 0 0 0 var(--line) var(--coral); }

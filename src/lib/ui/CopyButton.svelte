@@ -6,8 +6,8 @@
   let { text, copied = $bindable(false) }: { text: string; copied?: boolean } = $props();
 
   async function copy(): Promise<void> {
-    await navigator.clipboard?.writeText(text).catch(() => undefined);
-    copied = true;
+    // Copied shows only once the words are really on the clipboard; a refused copy leaves Copy to try again.
+    copied = await (navigator.clipboard?.writeText(text).then(() => true, () => false) ?? Promise.resolve(false));
   }
 </script>
 

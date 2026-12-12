@@ -44,4 +44,5 @@
 <Story asChild name="Toast, plain" tags={["display"]}><Stage><Toast stays message="Saved to your games" /></Stage></Story>
 <Story asChild name="Toast, with Undo"><Stage><Toast stays kind="undo" message="You unfollowed Pixel Fern" /></Stage></Story>
 <Story asChild name="Toast, failed"><Stage><Toast stays kind="failed" message="Didn't send" /></Stage></Story>
+<Story asChild name="Toast, at the top" tags={["display"]}><Stage><Toast stays place="top" message="Saved to your games" /></Stage></Story>
 <Story asChild name="Dim" tags={["display"]}><Stage><Dim /></Stage></Story>

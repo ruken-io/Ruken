@@ -104,6 +104,7 @@
   --menu-on: rgb(255 255 255 / 0.18);
   --help-lit: #bfe3ff;
   --hint-wash: rgb(0 0 0 / 0.22);
+  --switch-off: rgb(255 255 255 / 0.2);
 
   /* Layout: the four layouts plus 360 by 640. Card widths: 560 upright, 600 tablet, 640 sideways. */
   --card-width-upright: 560px;
@@ -113,6 +114,7 @@
   --rail-width: 96px;
   --edge: 16px;
   --toast-top: 86px;
+  --toast-bottom: 112px;
   --top-row-height: 76px;
   --menu-item: 64px;
   --menu-item-wide: 88px;
@@ -129,12 +131,15 @@
   --grab-width: 56px;
   --grab-height: 6px;
   --hint-key: 30px;
+  --dot-small: 8px;
   --spin-line: 3px;
   --corner-round: round;
   --help-halo-blur: 7px;
   /* Layouts are written in the blocks' media queries in rem, which tokens cannot carry: upright phone
      (max-width: 37.5rem) and (orientation: portrait); sideways phone (max-height: 31.25rem) and (orientation:
      landscape); computer (min-width: 68.75rem) and (min-height: 37.5rem). 1rem is 16px. */
+  --layer-top: 3;
+  --layer-menu: 4;
   --layer-dim: 40;
   --layer-card: 41;
   --layer-toast: 50;
@@ -166,10 +171,11 @@
 body { margin: 0; font-family: var(--font-text); color: var(--chalk); background: var(--felt); -webkit-font-smoothing: antialiased; }
 * { scrollbar-width: thin; scrollbar-color: rgb(180 205 194 / 0.55) transparent; }
 
-/* The glass looks, named once so no block writes a glass value (criterion 1). Only for controls over a clip or game. */
-.rk-glass { background: var(--glass); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
-.rk-glass-heavy { background: var(--glass-heavy); backdrop-filter: var(--glass-heavy-filter); -webkit-backdrop-filter: var(--glass-heavy-filter); box-shadow: var(--glass-edge); }
-.rk-glass-pay { background: var(--glass-pay); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
+/* The glass looks, named once so no block writes a glass value (criterion 1). Only for controls over a clip or game.
+   The unprefixed backdrop-filter comes last: the build keeps only the last of two lines it thinks are the same. */
+.rk-glass { background: var(--glass); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
+.rk-glass-heavy { background: var(--glass-heavy); -webkit-backdrop-filter: var(--glass-heavy-filter); backdrop-filter: var(--glass-heavy-filter); box-shadow: var(--glass-edge); }
+.rk-glass-pay { background: var(--glass-pay); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
 
 /* The focus ring (components.md section 8, FocusRing): one thick white ring with a pale blue glow, for keys and the
    gamepad only, never for a tap. On a solid card it is a plain white line that hugs the thing (owner, 2026-12-05). */

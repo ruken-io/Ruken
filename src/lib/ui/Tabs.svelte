@@ -30,7 +30,8 @@
 </Tabs.Root>
 
 <style>
-  :global(.rk-tabs) { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-button); background: var(--felt-raised); width: 100%; max-width: var(--card-width-upright); }
+  :global(.rk-tabs) { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-button); width: 100%; max-width: var(--card-width-upright); }
+  :global(.rk-tabs:not(.rk-glass)) { background: var(--felt-raised); }
   :global(.rk-tab) { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--target-small); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-small); background: none; color: var(--sage); font: var(--weight-strong) var(--text-md) / 1 var(--font-text); cursor: pointer; white-space: nowrap; }
   @media (max-width: 37.5rem) and (orientation: portrait) { :global(.rk-tab) { padding: 0 var(--space-1); font-size: var(--text-sm); } }
   :global(.rk-tab[data-state="active"]) { background: var(--felt-deep); color: var(--pay-light); }

@@ -41,7 +41,7 @@
 </header>
 
 <style>
-  .top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-3); min-height: var(--top-row-height); padding: var(--space-3) var(--edge); }
+  .top { position: sticky; top: 0; z-index: var(--layer-top); display: flex; align-items: center; gap: var(--space-3); min-height: var(--top-row-height); padding: var(--space-3) var(--edge); }
   .top > :global(*) { flex: none; }
   .where { flex: 1 1 0; min-width: 0; overflow: hidden; }
   .title { display: block; font: var(--weight-strong) var(--text-md) / 1 var(--font-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

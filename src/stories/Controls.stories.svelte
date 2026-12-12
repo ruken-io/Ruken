@@ -30,6 +30,7 @@
 </script>
 
 <Story asChild name="IconButton, rest"><Stage><IconButton icon="back" label="Back" /><IconButton icon="close" label="Close" /><IconButton icon="search" label="Search" /><IconButton icon="share" label="Share" /><IconButton icon="more" label="More" /><IconButton icon="gear" label="Settings" /></Stage></Story>
+<Story asChild name="IconButton, focus ring"><Stage><IconButton icon="share" label="Share" shown="focus" /></Stage></Story>
 <Story asChild name="IconButton, on"><Stage><IconButton icon="sound" label="Sound" on /></Stage></Story>
 <Story asChild name="IconButton, over a clip"><Stage clip><IconButton overClip icon="sound" label="Sound" /></Stage></Story>
 <Story asChild name="PlayButton, play over a clip"><Stage clip><PlayButton overClip /></Stage></Story>

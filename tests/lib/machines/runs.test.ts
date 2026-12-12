@@ -124,6 +124,28 @@ describe("startCommand", () => {
     expect(save.pendingId).toBe("kept");
   });
 
+  it("turns a save that never answers into failed after the one wait budget, keeps its id, and does not believe a late answer", async () => {
+    const clock = fakeClock();
+    const answers = [later<boolean>(), later<boolean>()];
+    const sent: string[] = [];
+    let call = 0;
+    const save = startCommand((id) => (sent.push(id), answers[call++]!.promise), { newId: () => "kept", clock });
+    save.tap();
+    clock.advance(WAIT_BUDGET_MS - 1);
+    expect(save.machine.state).toBe("sending");
+    clock.advance(1);
+    expect(save.machine.state).toBe("failed");
+    save.retry();
+    answers[0]!.settle(true);
+    await tick();
+    expect(save.machine.state).toBe("sending");
+    answers[1]!.settle(true);
+    await tick();
+    expect(save.machine.state).toBe("done");
+    expect(sent).toEqual(["kept", "kept"]);
+    expect(clock.waiting()).toBe(0);
+  });
+
   it("treats a send that throws as failed", async () => {
     const save = startCommand(() => Promise.reject(new Error("offline")));
     save.tap();

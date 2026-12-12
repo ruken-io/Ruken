@@ -27,4 +27,8 @@
 <Story asChild name="Button, danger, busy"><Stage><Button variant="danger" state="busy">Send</Button></Stage></Story>
 <Story asChild name="Button, danger, failed"><Stage><Button variant="danger" state="failed">Send</Button></Stage></Story>
 <Story asChild name="Button, danger, disabled" tags={["display"]}><Stage><Button variant="danger" state="disabled">Send</Button></Stage></Story>
+<Story asChild name="Button, main, pressed"><Stage><Button variant="main" shown="pressed">Send</Button></Stage></Story>
+<Story asChild name="Button, main, focus ring"><Stage><Button variant="main" shown="focus">Send</Button></Stage></Story>
+<Story asChild name="Button, remove"><Stage><Button variant="remove">Remove</Button></Stage></Story>
+<Story asChild name="Button, quiet over a clip"><Stage clip><Button variant="quiet" overClip>Not now</Button></Stage></Story>
 <Story asChild name="Button, main over a clip"><Stage clip><Button overClip>Play</Button></Stage></Story>

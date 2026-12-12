@@ -1,6 +1,7 @@
 <!-- One line that says what just happened (components.md section 2), with Undo when it can be undone, or Try again when
      it failed. Felt fill with a raised edge, never black or white (owner 2026-12-06 14:34 UTC). It leaves by itself
-     after the toast's stay unless `stays` is set (stories set it, so nothing waits on a clock). -->
+     after the toast's stay unless `stays` is set (stories set it, so nothing waits on a clock). It sits at the bottom,
+     or at the top when a card or a keyboard holds the bottom. -->
 <script lang="ts">
   import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
@@ -10,6 +11,7 @@
     message,
     kind = "plain",
     stays = false,
+    place = "bottom",
     onundo,
     onretry,
     ongone,
@@ -17,6 +19,8 @@
     message: string;
     kind?: "plain" | "undo" | "failed";
     stays?: boolean;
+    /** At the bottom, unless a card or a keyboard holds the bottom (components.md section 10). */
+    place?: "bottom" | "top";
     onundo?: () => void;
     onretry?: () => void;
     ongone?: () => void;
@@ -36,7 +40,7 @@
 </script>
 
 {#if shown}
-  <div class="toast" class:bad={kind === "failed"} role="status" aria-label={words.toast.label} data-state={kind}>
+  <div class="toast {place}" class:bad={kind === "failed"} role="status" aria-label={words.toast.label} data-state={kind}>
     {#if kind !== "failed"}<Icon name="check" size="small" />{/if}
     <span class="line">{message}</span>
     {#if kind === "undo"}
@@ -48,7 +52,8 @@
 {/if}
 
 <style>
-  .toast { position: fixed; z-index: var(--layer-toast); left: 50%; top: var(--toast-top); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-3); width: max-content; max-width: calc(100% - var(--space-6)); min-height: var(--target); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5); border-radius: var(--radius-small); background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 var(--line) var(--toast-edge); font: var(--weight-strong) var(--text-md) / var(--line-tight) var(--font-text); text-wrap: balance; }
+  .toast { position: fixed; z-index: var(--layer-toast); left: 50%; bottom: var(--toast-bottom); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-3); width: max-content; max-width: calc(100% - var(--space-6)); min-height: var(--target); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5); border-radius: var(--radius-small); background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 var(--line) var(--toast-edge); font: var(--weight-strong) var(--text-md) / var(--line-tight) var(--font-text); text-wrap: balance; }
+  .top { top: var(--toast-top); bottom: auto; }
   .toast > :global(.icon) { color: var(--pay-light); }
   .line { flex: 1 1 auto; }
   .bad .line { color: var(--coral); }

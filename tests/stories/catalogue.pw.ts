@@ -89,12 +89,112 @@ for (const story of stories) {
       const ring = await page.evaluate(() => {
         const focused = document.activeElement;
         if (!(focused instanceof HTMLElement) || focused === document.body) return null;
-        return { visible: focused.matches(":focus-visible"), outline: getComputedStyle(focused).outlineWidth };
+        return { visible: focused.matches(":focus-visible"), outline: getComputedStyle(focused).outlineStyle };
       });
       expect(ring, "Tab reached nothing").not.toBeNull();
       expect(ring?.visible).toBe(true);
-      expect(ring?.outline).not.toBe("0px");
+      expect(ring?.outline, "the ring is drawn").not.toBe("none");
       await padReachesEverything(page);
+    });
+
+    test("Enter and Space press the control Tab reaches", async ({ page }) => {
+      await page.setViewportSize(LAYOUTS[3]);
+      for (const key of ["Enter", " "]) {
+        await page.goto(storyPath(story.id));
+        await storyHasSettled(page);
+        await page.keyboard.press(tabKey(page));
+        // Tabs choose as the focus moves (the arrows, as a tab list works), so Enter and Space have nothing left to
+        // do there: an arrow must choose the next tab instead.
+        const onTab = await page.evaluate(() => document.activeElement?.getAttribute("role") === "tab");
+        await stepOffChosen(page);
+        await countPresses(page);
+        await page.keyboard.press(onTab ? "ArrowRight" : key === " " ? "Space" : key);
+        expect(await presses(page), `${key === " " ? "Space" : key} pressed nothing`).toBeGreaterThan(0);
+      }
+    });
+
+    test("a click shows no ring", async ({ page }) => {
+      await page.setViewportSize(LAYOUTS[3]);
+      await page.goto(storyPath(story.id));
+      await storyHasSettled(page);
+      test.skip((await firstControl(page).count()) === 0, "nothing here takes a press: it is busy");
+      await firstControl(page).click();
+      expect(await ringShows(page)).toBe(false);
+    });
+
+    test("a tap on a phone presses it, with no ring", async ({ browser }) => {
+      const phone = await browser.newContext({ hasTouch: true, viewport: LAYOUTS[0] });
+      const page = await phone.newPage();
+      await page.goto(storyPath(story.id));
+      await storyHasSettled(page);
+      const control = firstControl(page);
+      if ((await control.count()) === 0) {
+        await phone.close();
+        test.skip(true, "nothing here takes a press: it is busy");
+      }
+      await control.evaluate((el) => {
+        (window as unknown as { pressed: number }).pressed = 0;
+        el.addEventListener("click", () => (window as unknown as { pressed: number }).pressed++);
+      });
+      await control.tap();
+      expect(await presses(page), "the tap pressed nothing").toBeGreaterThan(0);
+      expect(await ringShows(page)).toBe(false);
+      await phone.close();
     });
   });
 }
+
+/** The first control a person sees in the story that takes a press now: not busy, not behind an open card. */
+function firstControl(page: Page) {
+  return page
+    .locator(`#storybook-root :is(${CONTROLS}):not([aria-disabled='true']):not([inert], [inert] *)`)
+    .filter({ visible: true })
+    .first();
+}
+
+/**
+ * Tab lands on the chosen choice of a group, where Enter and Space rightly change nothing; so the focus moves
+ * to the next one not chosen, and the keys must choose it.
+ */
+async function stepOffChosen(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const focused = document.activeElement;
+    if (!(focused instanceof HTMLElement)) return;
+    const role = focused.getAttribute("role");
+    if (role !== "radio") return;
+    if (focused.getAttribute("aria-selected") !== "true" && focused.getAttribute("aria-checked") !== "true") return;
+    const group = focused.closest("[role=tablist], [role=radiogroup]") ?? focused.parentElement;
+    const other = [...(group?.querySelectorAll<HTMLElement>(`[role=${role}]`) ?? [])].find(
+      (el) => el !== focused && el.getAttribute("aria-selected") !== "true" && el.getAttribute("aria-checked") !== "true",
+    );
+    other?.focus();
+  });
+}
+
+/**
+ * Counts presses on the focused control from now on: a click, as a key or a tap makes one, or a change to what it
+ * shows (pressed, checked, chosen or its state), for the controls that answer a key without a click.
+ */
+async function countPresses(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const where = window as unknown as { pressed: number };
+    where.pressed = 0;
+    const focused = document.activeElement;
+    focused?.addEventListener("click", () => where.pressed++);
+    const watched = focused?.getAttribute("role") === "tab" ? focused.closest("[role=tablist]") : focused;
+    if (watched)
+      new MutationObserver(() => where.pressed++).observe(watched, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ["aria-pressed", "aria-checked", "aria-selected", "aria-expanded", "data-state"],
+      });
+  });
+}
+
+const presses = (page: Page) => page.evaluate(() => (window as unknown as { pressed: number }).pressed);
+
+const ringShows = (page: Page) =>
+  page.evaluate(() => {
+    const focused = document.activeElement;
+    return focused instanceof HTMLElement && focused !== document.body && focused.matches(":focus-visible");
+  });

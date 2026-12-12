@@ -13,7 +13,8 @@
 </button>
 
 <style>
-  .padq { display: none; position: relative; place-items: center; flex: none; width: var(--target); height: var(--target); border: 0; border-radius: var(--radius-round); background: var(--felt-raised); color: var(--chalk); cursor: pointer; }
+  .padq { display: none; position: relative; place-items: center; flex: none; width: var(--target); height: var(--target); border: 0; border-radius: var(--radius-round); color: var(--chalk); cursor: pointer; }
+  .padq:not(.rk-glass) { background: var(--felt-raised); }
   :global(html[data-pad="on"]) .padq { display: grid; }
   b { position: absolute; right: calc(var(--space-1) * -1); top: calc(var(--space-1) * -1); min-width: var(--pad-badge); height: var(--pad-badge); border-radius: var(--radius-chip); background: var(--chalk); color: var(--felt-deep); font: var(--weight-strong) var(--text-xs) / var(--pad-badge) var(--font-text); text-align: center; }
 </style>
