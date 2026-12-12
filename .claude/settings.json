@@ -4,13 +4,13 @@
   "permissions": {
     "allow": [
       "Bash(gh pr merge *)",
-      "Bash(gh api repos/ruken-io/*)",
-      "Bash(gh api repos/ruken-io/*)",
+      "Bash(gh api repos/RukenApp/*)",
+      "Bash(gh api repos/rukenapp/*)",
       "Bash(gh secret set *)",
       "Bash(gh variable set *)",
       "Bash(gh repo edit *)",
-      "Bash(gh api \"repos/ruken-io/*)",
-      "Bash(gh api \"repos/ruken-io/*)",
+      "Bash(gh api \"repos/RukenApp/*)",
+      "Bash(gh api \"repos/rukenapp/*)",
       "Bash(gh api search/*)",
       "Bash(gh api -X GET *)"
     ],
