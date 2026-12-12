@@ -1,0 +1,4 @@
+- Task: fix the money E2E findings (studio and creator money, studio.html only)
+- Last commit: 9ac0208 (2026-12-12 04:42 UTC)
+- Next: open the PR, wait for CI, merge on green (lane 1)
+- Open decisions: none (owner calls 1-5 drawn on the reviewers' advice)
