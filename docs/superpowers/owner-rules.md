@@ -356,3 +356,9 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-12 04:59 UTC: payouts are bank or USDC only, for makers, creators and Ruken's own cash out; no Bitcoin or Solana (replaces 2026-12-06 20:20 UTC).
 - 2026-12-12 05:15 UTC: the staff portal's room list must be reachable on phones and tablets too, not only on computers.
 - 2026-12-12 05:17 UTC: once step 4 is signed off after its three reviews, its gallery groups move to their own pages (How we decide to ruken.io, the studio's and creator's money to Studio).
+- 2026-12-12 05:41 UTC (card): when Coinflow stops answering, Ruken turns buying off by itself (the Desk says so) and back on by itself when Coinflow answers; no second yes for that.
+- 2026-12-12 05:41 UTC (card): giving a staff member money rights needs no second yes; the owner or a Lead gives them alone, with a "Sure?" card and a line in the record.
+- 2026-12-12 05:42 UTC: there is no second person on staff yet (solo founder).
+- 2026-12-12 05:42 UTC (card): the owner, Leads and Read only see the whole record; everyone else sees only their own lines.
+- 2026-12-12 05:42 UTC (card): until the first hire, the owner's one yes is enough for every step that needs two people; each asks "Sure?" and the record marks it "done alone".
+- 2026-12-12 05:43 UTC (card): members' numbers go up first as a staff-only draft ("Draft, members can't see this yet"), then a second person's yes (the owner alone while solo), then live with a quiet "Take it down" and a record line; a quarter's numbers only after the quarter ends.

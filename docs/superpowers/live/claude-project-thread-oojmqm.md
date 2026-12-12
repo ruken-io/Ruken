@@ -1,4 +1,4 @@
 - Task: fix the staff portal end-to-end findings (17 batches, 667) in staff.html and site.html#decide
-- Last commit: 56d9618 (2026-12-12 06:05 UTC)
-- Next step: redraw Safety, Law, Tell people, Numbers, Set up, Owner, Staff and Record; then site.html#decide, owner-rules, shots, fixed.md, PR
+- Last commit: a080022 (2026-12-12 06:27 UTC)
+- Next step: finish the 4-size reshoot, upload, rebuild the money-staff gallery, open the PR
 - Open decisions: none (owner answered calls 1-4; call 2 differs: money rights need no second yes)
