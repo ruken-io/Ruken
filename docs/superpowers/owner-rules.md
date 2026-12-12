@@ -332,3 +332,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-12 03:08 UTC (card): the landing's For players band lists search by name, like/save/repost, and friends' faces on a clip they liked.
 - 2026-12-12 03:17 UTC: the landing says "No slop", not "No junk".
 - 2026-12-12 03:20 UTC: once the landing shows real acceptance-rate numbers, Ruken is no longer free; that state shows the price ($9.99 a month) instead of the public-beta free lines.
+- 2026-12-12 03:37 UTC: Ruken's Twilio numbers: account (sign-in, account texts, help) +1 717 527 7775; news +1 717 973 7117. "Text HELP" lines use the account number, (717) 527-7775.
