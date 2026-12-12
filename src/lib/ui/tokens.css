@@ -1,0 +1,184 @@
+/* The one tokens file (spec 2026-12-12-component-library-design.md, criterion 1). Every colour, size, radius, glass
+   value, layout width and move the library uses is named here and nowhere else; `scripts/library-lint.ts` fails any
+   other file that writes one. Values come from the approved mockups (docs/mockups/player/shared.css and the pages' fix
+   blocks). Colours are only from Wada's A Dictionary of Color Combinations Vol. 1 (owner, 2026-12-05 07:16 UTC). */
+
+@font-face { font-family: "Young Serif"; font-display: swap; src: url("./fonts/young-serif-latin-400-normal.woff2") format("woff2"); }
+/* Young Serif's digits dip and rise; digits in titles use the text face's instead (owner, 2026-12-05 00:44 UTC). */
+@font-face { font-family: "Ruken Digits"; font-weight: 400; font-display: swap; src: url("./fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); unicode-range: U+0030-0039, U+0024, U+0025, U+002B, U+002C, U+002E, U+002F, U+003A; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap; src: url("./fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 600; font-display: swap; src: url("./fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+
+  /* Colour: Deep Slate Green, Dusky Green, Black, White, Glaucous Green, Blue, Pale King's Blue, Scarlet, Lilac. */
+  --felt: #112f2c;
+  --felt-raised: #004f46;
+  --felt-deep: #111314;
+  --chalk: #ffffff;
+  --sage: #b4cdc2;
+  --pay: #006eb8;
+  --pay-light: #a7d4e4;
+  --pip: #cb2f43;
+  --lilac: #b984af;
+  --done: #1f6b4f;
+  --coral: #e88a7d;
+  --dim: rgb(0 0 0 / 0.55);
+  --quiet-line: rgb(255 255 255 / 0.35);
+  --wash: rgb(255 255 255 / 0.1);
+  --ring: #ffffff;
+  --ring-glow: rgb(167 212 228 / 0.45);
+
+  /* Maker colours: a maker's dressed page swaps this one set; components inside it read these, never the base. */
+  --pg-bg: var(--felt);
+  --pg-card: var(--felt-raised);
+  --pg-text: var(--chalk);
+  --pg-soft: var(--sage);
+  --pg-accent: var(--pay-light);
+  --pg-main: var(--pay);
+  --pg-font: var(--font-display);
+
+  /* Type */
+  --font-display: "Ruken Digits", "Young Serif", Georgia, serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --text-xs: 0.85rem;
+  --text-sm: 0.98rem;
+  --text-md: 1.05rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.6rem;
+  --title-sm: 1.4rem;
+  --title-md: 1.9rem;
+  --title-lg: 2.5rem;
+  --weight-text: 400;
+  --weight-strong: 600;
+  --line-tight: 1.15;
+  --line-text: 1.45;
+
+  /* Shape: squircle corners everywhere (owner, 2026-12-05 23:31 UTC). */
+  --radius-card: 44px;
+  --radius-card-phone: 48px;
+  --radius-tile: 26px;
+  --radius-button: 30px;
+  --radius-small: 24px;
+  --radius-field: 18px;
+  --radius-chip: 14px;
+  --radius-round: 50%;
+  --radius-none: 0;
+  --target: 56px;
+  --target-small: 48px;
+  --target-big: 72px;
+  --icon: 30px;
+  --icon-small: 22px;
+  --face: 48px;
+  --face-small: 40px;
+  --line: 2px;
+  --ring-width: 3px;
+  --ring-gap: 2px;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 28px;
+  --space-7: 36px;
+
+  /* Glass: only on controls floating over a playing clip or game. Pages, cards and their buttons are solid. */
+  --glass: linear-gradient(160deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04) 45%, rgb(17 19 20 / 0.18));
+  --glass-filter: blur(40px) saturate(2) brightness(0.9);
+  --glass-heavy: linear-gradient(165deg, rgb(255 255 255 / 0.16), rgb(17 19 20 / 0.3) 60%, rgb(17 19 20 / 0.42));
+  --glass-heavy-filter: blur(72px) saturate(1.8) brightness(0.78);
+  --glass-pay: linear-gradient(170deg, rgb(60 160 230 / 0.92), rgb(0 110 184 / 0.88));
+  --glass-edge:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 3px 0 0 rgb(255 64 96 / 0.45), inset -3px 0 0 rgb(64 200 255 / 0.45),
+    inset 0 3px 0 rgb(255 214 64 / 0.25), inset 0 -3px 0 rgb(120 96 255 / 0.25),
+    0 12px 40px rgb(0 0 0 / 0.35);
+  --glass-ink: 0 0 2px rgb(0 0 0 / 0.9), 0 1px 4px rgb(0 0 0 / 0.7);
+  --glass-icon: drop-shadow(0 0 1px rgb(0 0 0)) drop-shadow(0 0 4px rgb(0 0 0 / 0.8));
+  --card-shadow: 0 -12px 40px rgb(0 0 0 / 0.4);
+  --grab: rgb(255 255 255 / 0.35);
+  --toast-edge: rgb(167 212 228 / 0.45);
+  --menu-on: rgb(255 255 255 / 0.18);
+  --help-lit: #bfe3ff;
+  --hint-wash: rgb(0 0 0 / 0.22);
+  --switch-off: rgb(255 255 255 / 0.2);
+
+  /* Layout: the four layouts plus 360 by 640. Card widths: 560 upright, 600 tablet, 640 sideways. */
+  --card-width-upright: 560px;
+  --card-width-tablet: 600px;
+  --card-width-sideways: 640px;
+  --page-width: 1120px;
+  --rail-width: 96px;
+  --edge: 16px;
+  --toast-top: 86px;
+  --toast-bottom: 112px;
+  --top-row-height: 76px;
+  --menu-item: 64px;
+  --menu-item-wide: 88px;
+  --menu-item-narrow: 72px;
+  --menu-gap: 28px;
+  --menu-radius: 26px;
+  --menu-item-radius: 20px;
+  --rooms-width: 280px;
+  --pad-badge: 20px;
+  --pad-label-radius: 8px;
+  --help-width: 560px;
+  --done-mark: 84px;
+  --done-icon: 44px;
+  --grab-width: 56px;
+  --grab-height: 6px;
+  --hint-key: 30px;
+  --dot-small: 8px;
+  --spin-line: 3px;
+  --corner-round: round;
+  --help-halo-blur: 7px;
+  /* Layouts are written in the blocks' media queries in rem, which tokens cannot carry: upright phone
+     (max-width: 37.5rem) and (orientation: portrait); sideways phone (max-height: 31.25rem) and (orientation:
+     landscape); computer (min-width: 68.75rem) and (min-height: 37.5rem). 1rem is 16px. */
+  --layer-top: 3;
+  --layer-menu: 4;
+  --layer-dim: 40;
+  --layer-card: 41;
+  --layer-toast: 50;
+  --layer-keys: 60;
+
+  /* Motion (anime.js, owner 2026-12-05 00:05 UTC): each move is named once; reduced motion turns all but the bar and
+     the spinner off (criterion 10). */
+  --move-quick: 140ms;
+  --move-card: 260ms;
+  --move-toast: 220ms;
+  --move-press: 90ms;
+  --move-spin: 900ms;
+  --move-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --press-scale: 0.96;
+  --focus-scale: 1.04;
+  --toast-stay: 4000ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --move-quick: 0ms; --move-card: 0ms; --move-toast: 0ms; --move-press: 0ms; --press-scale: 1; --focus-scale: 1; }
+}
+
+/* Squircle corners where the browser draws them; elsewhere the plain round corner of the same radius. */
+@supports (corner-shape: squircle) {
+  :root { --corner: squircle; }
+}
+
+*, *::before, *::after { box-sizing: border-box; corner-shape: var(--corner, round); }
+body { margin: 0; font-family: var(--font-text); color: var(--chalk); background: var(--felt); -webkit-font-smoothing: antialiased; }
+* { scrollbar-width: thin; scrollbar-color: rgb(180 205 194 / 0.55) transparent; }
+
+/* The glass looks, named once so no block writes a glass value (criterion 1). Only for controls over a clip or game.
+   The unprefixed backdrop-filter comes last: the build keeps only the last of two lines it thinks are the same. */
+.rk-glass { background: var(--glass); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
+.rk-glass-heavy { background: var(--glass-heavy); -webkit-backdrop-filter: var(--glass-heavy-filter); backdrop-filter: var(--glass-heavy-filter); box-shadow: var(--glass-edge); }
+.rk-glass-pay { background: var(--glass-pay); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: var(--glass-edge); text-shadow: var(--glass-ink); }
+
+/* The focus ring (components.md section 8, FocusRing): one thick white ring with a pale blue glow, for keys and the
+   gamepad only, never for a tap. On a solid card it is a plain white line that hugs the thing (owner, 2026-12-05). */
+:focus { outline: none; }
+:focus-visible { outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-gap); box-shadow: 0 0 0 calc(var(--ring-width) * 3) var(--ring-glow); }
+.rk-solid :focus-visible { box-shadow: none; }

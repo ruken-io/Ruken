@@ -1,0 +1,77 @@
+<!-- The main menu (components.md section 2): Feed, Studio, Inbox (a dot, and its count read aloud) and You, as pictures.
+     A bar at the bottom when upright; at the top left on a sideways phone; a rail on the left on a computer (over a
+     clip a flat glass bar at the top left). The lit place carries `aria-current`; the back triggers move along it
+     (`data-pad-menubar`, owner 2026-12-06 00:34 UTC). Reference: Game Pass (the frame). -->
+<script lang="ts">
+  import Dot from "./Dot.svelte";
+  import Icon from "./Icon.svelte";
+  import Wordmark from "./Wordmark.svelte";
+  import type { IconName } from "./icons.ts";
+  import { words } from "../words/en.ts";
+
+  type Place = "feed" | "studio" | "inbox" | "you";
+
+  let {
+    current,
+    inboxNew = 0,
+    overClip = false,
+    onpick,
+    onsearch,
+  }: {
+    current?: Place;
+    inboxNew?: number;
+    overClip?: boolean;
+    onpick?: (place: Place) => void;
+    onsearch?: () => void;
+  } = $props();
+
+  const places: { place: Place; icon: IconName }[] = [
+    { place: "feed", icon: "home" },
+    { place: "studio", icon: "plus" },
+    { place: "inbox", icon: "bell" },
+    { place: "you", icon: "you" },
+  ];
+  const named = (place: Place) =>
+    place === "inbox" && inboxNew > 0 ? words.menu.inboxNew(inboxNew) : words.menu[place];
+</script>
+
+<nav class="menu" class:rk-glass={overClip} class:solid={!overClip} aria-label={words.menu.label} data-pad-menubar="" data-state={current ?? "none"}>
+  <span class="mark"><Wordmark short {overClip} /></span>
+  {#each places as { place, icon }, at (place)}
+    {#if at === 1}
+      <button class="item search" type="button" aria-label={words.common.search} onclick={onsearch}><Icon name="search" /></button>
+    {/if}
+    <button class="item" class:on={place === current} type="button" aria-label={named(place)} aria-current={place === current ? "page" : undefined} onclick={() => onpick?.(place)}>
+      <Icon name={icon} />
+      {#if place === "inbox" && inboxNew > 0}<span class="dot"><Dot kind="inbox" /></span>{/if}
+    </button>
+  {/each}
+</nav>
+
+<style>
+  .menu { position: fixed; z-index: var(--layer-menu); left: 50%; bottom: var(--menu-gap); transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); padding: var(--space-2); border-radius: var(--menu-radius); }
+  .solid { background: var(--felt-raised); }
+  .item { position: relative; display: grid; place-items: center; min-width: var(--menu-item-wide); min-height: var(--menu-item); border: 0; border-radius: var(--menu-item-radius); background: none; color: var(--chalk); cursor: pointer; }
+  .on { background: var(--menu-on); }
+  .dot { position: absolute; top: var(--space-3); right: calc(50% - var(--space-5)); }
+  .mark, .search { display: none; }
+  @media (max-width: 37.5rem) and (orientation: portrait) { .menu { bottom: var(--space-3); } .item { min-width: var(--menu-item-narrow); min-height: var(--target); } }
+  @media (max-height: 31.25rem) and (orientation: landscape) {
+    .menu { left: var(--space-3); top: var(--space-2); bottom: auto; transform: none; padding: var(--space-1); border-radius: var(--radius-field); }
+    .item { min-width: var(--target); min-height: var(--target-small); border-radius: var(--radius-chip); }
+  }
+  /* On a computer: over a clip, one glass bar lying flat at the top left, with Ruken first and Search left to the page
+     (feed); on a solid page, bare pictures down the left edge with Ruken on top and Search among them (profile). */
+  @media (min-width: 68.75rem) and (min-height: 37.5rem) {
+    .menu { left: var(--space-5); top: var(--space-5); bottom: auto; transform: none; display: flex; align-items: center; }
+    .mark { display: grid; place-items: center; }
+    .rk-glass { flex-direction: row; gap: var(--space-1); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); }
+    .rk-glass .mark { padding-right: var(--space-3); }
+    .rk-glass .item { min-width: var(--menu-item); min-height: var(--target); }
+    .solid { flex-direction: column; gap: var(--space-3); width: var(--rail-width); padding: 0; background: none; }
+    .solid .mark { padding: var(--space-2) 0 var(--space-5); }
+    .solid .search { display: grid; }
+    .solid .item { min-width: var(--menu-item); min-height: var(--menu-item); }
+    .solid .on { background: var(--felt-raised); }
+  }
+</style>
