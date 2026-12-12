@@ -65,6 +65,8 @@
   --radius-chip: 14px;
   --radius-round: 50%;
   --radius-none: 0;
+  --radius-box: 14px;
+  --radius-drop: 28px;
   --target: 56px;
   --target-small: 48px;
   --target-big: 72px;
@@ -105,6 +107,16 @@
   --help-lit: #bfe3ff;
   --hint-wash: rgb(0 0 0 / 0.22);
   --switch-off: rgb(255 255 255 / 0.2);
+  --field-bg: rgb(255 255 255 / 0.94);
+  --field-ink: var(--felt-deep);
+  --field-quiet: #55635f;
+  --field-line: #c9d3cf;
+  --wrong: #ff8a78;
+  --keys-bg: #0b2421;
+  --key: #17433d;
+  --key-on: #2a6b62;
+  --drop-edge: rgb(167 212 228 / 0.5);
+  --past: rgb(255 255 255 / 0.25);
 
   /* Layout: the four layouts plus 360 by 640. Card widths: 560 upright, 600 tablet, 640 sideways. */
   --card-width-upright: 560px;
@@ -132,6 +144,18 @@
   --grab-height: 6px;
   --hint-key: 30px;
   --dot-small: 8px;
+  --field-height: 60px;
+  --field-height-phone: 54px;
+  --code-box: 64px;
+  --code-box-phone: 48px;
+  --key-height: 46px;
+  --key-height-sideways: 32px;
+  --keyboard-width: 760px;
+  --day: 44px;
+  --list-height: 320px;
+  --crop-size: 240px;
+  --drop-mark: 80px;
+  --thin-line: 1px;
   --spin-line: 3px;
   --corner-round: round;
   --help-halo-blur: 7px;
