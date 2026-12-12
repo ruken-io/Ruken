@@ -1,6 +1,7 @@
 # A playable preview per pull request (kit v15: Default stack and release, Fast CI). Cloudflare's GitHub app is not
 # connected, so this workflow uploads the pull request's head to the `ruken-preview` Worker as a version with the alias
-# pr-<number>. Until slice 1 builds the app, the version is the placeholder page in cloudflare/preview/. It never
+# pr-<number>. Until slice 1 builds the app, the version serves the component catalogue (Storybook, built by
+# `pnpm build`) as static files once there is a package.json, and the placeholder page in cloudflare/preview/ before. It never
 # touches the real site, its database or its secrets. The link goes atop the pull request's text, as one comment updated
 # by each push, as a "View deployment" button (environment preview-pr-<number>) and in the run summary. CI does not
 # wait on it. A forked pull request gets no secrets, so it gets no preview and is told so.
@@ -54,6 +55,20 @@ jobs:
         if: steps.ready.outputs.make == 'true'
         with:
           node-version: 24
+      - name: Build what the preview shows
+        if: steps.ready.outputs.make == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p cloudflare/preview/site
+          if [ -f package.json ]; then
+            corepack enable
+            pnpm install --frozen-lockfile
+            pnpm build
+            cp -R storybook-static/. cloudflare/preview/site/
+            echo "Preview: the component catalogue."
+          else
+            echo "Preview: no package.json yet, the placeholder page."
+          fi
       - name: Upload the preview version
         id: upload
         if: steps.ready.outputs.make == 'true'

@@ -1,4 +1,5 @@
-// A placeholder until slice 1 builds the app: says which pull request and commit this preview is.
+// Answers what the catalogue in ./site does not have (or everything, before there is code): says which pull request
+// and commit this preview is.
 export default {
   fetch(request, env) {
     const html = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1">
