@@ -515,7 +515,6 @@
   #s-help .top, #s-ans .top, #s-topic .top, #s-apps .top, #s-listing .top { padding-inline: max(16px, calc((100% - 760px) / 2)); }
   #s-terms .top, #s-privacy .top, #s-cookiep .top { padding-inline: max(16px, calc((100% - 1028px) / 2)); }
   #s-texts .top { padding-inline: max(16px, calc((100% - 1180px) / 2)); }
-  #s-apps .top .where { display: none; }
   @media (max-width: 600px) { #s-listing .top .where { display: none; } }
   /* Legal pages: one centred reading block; the list stops sticking on a phone on its side; the folded list is a full row with the shared arrow. */
   .legal { width: min(1028px, 100% - 32px); }
@@ -602,6 +601,21 @@
   .rule { background: none; padding: 8px 0; } .rule .n { background: var(--felt-raised); }
   .rules .outline { justify-self: start; margin-top: 8px; gap: 10px; } .rules .outline .icon { width: 20px; height: 20px; }
   @media (max-width: 600px) { .txwrap { display: flex; flex-direction: column; gap: 10px; } .rules { display: contents; } .rules h1 { order: -1; } .txwrap .phone { margin: 6px 0 12px; } }
+  /* ruken.io consistency pass fixes (2026-12-12, reviews/ruken-io-consistency/): one toast (the app's look and place), one picked look
+     (dark fill + tick), card language button = the globe alone, tablet cards 600 wide, ? button after the language button. */
+  .toast { top: auto !important; bottom: 32px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; padding: 10px 20px 10px 16px; min-height: 52px; border-radius: 26px; background: var(--felt) !important; box-shadow: inset 0 0 0 2px var(--felt-raised) !important; color: var(--chalk); }
+  .toast .icon { color: #a8eab3 !important; }
+  @media (max-width: 600px) and (orientation: portrait) { .toast { bottom: 16px !important; left: 12px !important; right: 12px !important; transform: none !important; width: auto !important; } }
+  @media (max-height: 500px) and (orientation: landscape) { .toast { bottom: 16px !important; left: auto !important; right: 16px !important; transform: none !important; max-width: 60%; } }
+  .did .plain { background: var(--felt-raised) !important; color: var(--chalk) !important; box-shadow: none !important; }
+  .did .plain.picked { background: var(--felt-deep) !important; color: var(--pay-light) !important; box-shadow: none !important; }
+  .ac .lnc span, .ac .ln span { display: none !important; } .ac .lnc { width: 48px; min-width: 48px; padding: 0 !important; justify-content: center; }
+  @media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) { .ac { width: min(600px, 100% - 32px) !important; } }
+  .top .lnc { margin-left: auto !important; } .top .lnc + .padq { margin-left: 0 !important; } .top .where + .padq { margin-left: auto !important; }
+  #s-home .top .lnc { margin-left: auto !important; }
+  @media (max-height: 500px) and (orientation: landscape), (max-width: 600px) { .top .lnc span { display: none; } .top .lnc { width: 44px; padding: 0 !important; justify-content: center; } }
+  body.nofound .card.nof { text-align: center; justify-items: center; }
+  .links .main.solid, .lcl .main.solid { display: inline-flex; align-items: center; gap: 10px; } .lcl .main.solid .icon { width: 20px; height: 20px; }
 </style>
 
 </head>
@@ -618,9 +632,9 @@
   <header class="top">
     <span class="wm" aria-label="Ruken">Ruken</span>
     <nav class="ways" aria-label="On this page"><a href="#members">For players</a><a href="#makers">For makers</a></nav>
-    <button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button>
-    <button class="sin" onclick="location.href='sheets.html#signin'">Sign in</button>
     <button class="lnc" aria-label="Language" onclick="location.href='sheets.html#lang'"><i data-icon="globe"></i><span>English</span></button>
+    <button class="sin" onclick="location.href='sheets.html#signin'">Sign in</button>
+    <button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button>
   </header>
 
   <section class="lhero" aria-labelledby="lh1">
@@ -652,7 +666,7 @@
         <li>No ads. Not before a game, not during one.</li>
         <li>Got a controller? Every game works with one.</li>
       </ul>
-      <p class="links"><button class="outline" onclick="location.href='feed-a-reels.html'">Start playing</button><a class="more" href="#price">See the price</a></p>
+      <p class="links"><button class="main solid" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><a class="more" href="#price">See the price</a></p>
     </section>
     <section class="lcard" id="makers" aria-labelledby="lmak">
       <span class="kick">For makers</span>
@@ -666,7 +680,7 @@
         <li>Ship what you already make: Three.js, PixiJS, Godot, Unity, Unreal, GameMaker or Bevy.</li>
       </ul>
       <p class="rate" id="rate"><b class="r0">Not every game gets in. Getting in means something.</b><b class="r1"><span class="big">12%</span> of the games sent to Ruken this year got in.</b></p>
-      <p class="links"><button class="outline" onclick="location.href='studio.html#home.signedout'">Add your game</button><a class="more" href="#htopic.tmake">Help for makers</a></p>
+      <p class="links"><button class="main solid" onclick="location.href='studio.html#home.signedout'">Add your game</button><a class="more" href="#htopic.tmake">Help for makers</a></p>
     </section>
   </div>
 
@@ -702,7 +716,7 @@
         <li>See something wrong? Report the game, and we'll take a look.</li>
         <li>Send a game to a friend. It shows up in their Your turn.</li>
       </ul>
-      <p><a class="more" href="feed-a-reels.html">Start playing</a></p>
+      <p class="links"><button class="main solid" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button></p>
     </div>
     <div class="ldev" aria-hidden="true"><img src="img/landing/feed.jpg" alt=""></div>
   </section>
@@ -731,7 +745,7 @@
   </section>
 
   <div class="lclose">
-    <a class="lcl" href="feed-a-reels.html" style="--ph:url('img/landing/friends-playing.png')"><h2>Want to play?</h2><span class="main solid">Start playing</span></a>
+    <a class="lcl" href="feed-a-reels.html" style="--ph:url('img/landing/friends-playing.png')"><h2>Want to play?</h2><span class="main solid"><i data-icon="play"></i>Start playing</span></a>
     <a class="lcl" href="studio.html#home.signedout" style="--ph:url('img/landing/friends-making.png')"><h2>Made a game?</h2><span class="main solid">Add your game</span></a>
   </div>
 
@@ -759,7 +773,7 @@
 </section>
 
 <section class="scr" id="s-terms">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Terms</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Terms</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="legal">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#terms.go-tshort">The short version</a><a href="#terms.go-tacct">Your account</a><a href="#terms.go-tplay">Playing games</a><a href="#terms.go-tbuy">Buying</a><a href="#terms.go-tmem">Membership and money back</a><a href="#terms.go-tpost">What you post</a><a href="#terms.go-tmake">Makers</a><a href="#terms.go-twrong">If something goes wrong</a></nav>
     <article class="doc">
@@ -791,7 +805,7 @@
 
 <!-- Privacy -->
 <section class="scr" id="s-privacy">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Privacy</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Privacy</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="legal">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#privacy.go-pshort">The short version</a><a href="#privacy.go-pkeep">What we keep</a><a href="#privacy.go-page">Age checks</a><a href="#privacy.go-pshare">Who we share with</a><a href="#privacy.go-ptext">Texts</a><a href="#privacy.go-pchoice">Your choices</a><a href="#privacy.go-pdel">Deleting your account</a></nav>
     <article class="doc">
@@ -821,7 +835,7 @@
 
 <!-- Cookies: the page "Read the whole Cookies page" opens (cookie notice, sign-in, Settings, Cookies). -->
 <section class="scr" id="s-cookiep">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Cookies</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Cookies</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="legal">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#cookiep.go-cshort">The short version</a><a href="#cookiep.go-cchoice">Your choices</a><a href="#cookiep.go-cuse">The cookies we use</a><a href="#cookiep.go-clong">How long they last</a></nav>
     <article class="doc">
@@ -848,7 +862,7 @@
 
 <!-- Help: search and common questions; Ask Ruken opens the chat. -->
 <section class="scr" id="s-help">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Help</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="col">
     <h1>How can we help?</h1>
     <div class="hsearch start pf"><i data-icon="search"></i>Search help</div>
@@ -881,7 +895,7 @@
 
 <!-- One help answer -->
 <section class="scr" id="s-ans">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='help'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='help'"><i data-icon="back"></i></button><span class="where">Help</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="col">
     <a class="link akick pfa" id="akick" href="#htopic.tbuy">Buying and membership</a>
     <h1 id="ah">How do I cancel my membership?</h1>
@@ -905,7 +919,7 @@
 
 <!-- One help topic: its articles. -->
 <section class="scr" id="s-topic">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='help'"><i data-icon="back"></i></button><span class="where">Help</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='help'"><i data-icon="back"></i></button><span class="where">Help</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="col">
     <h1 id="th">Buying and membership</h1>
     <div class="rows" id="trows"></div>
@@ -915,7 +929,7 @@
 
 <!-- Ask Ruken: the help chat. -->
 <section class="scr" id="s-chat">
-  <header class="top"><button class="round" aria-label="Back to Help" onclick="location.hash='help'"><i data-icon="back"></i></button><span class="where">Ask Ruken</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back to Help" onclick="location.hash='help'"><i data-icon="back"></i></button><span class="where">Ask Ruken</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="col signc"><h1>Sign in to ask Ruken</h1><p class="lede">So we know which account it's about, and can text you the answer.</p><button class="main solid pf" onclick="location.href='sheets.html#signin'">Sign in</button><a class="link" href="#help">Back to Help</a></div>
   <div class="thread">
     <div class="msg me"><span class="who">You</span><p>I paid for membership this month but I don't want it any more. Can I get my money back?</p></div>
@@ -948,7 +962,7 @@
 
 <!-- Get the apps: Ruken's own download first, then the App Store and Google Play. -->
 <section class="scr" id="s-apps">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Get the apps</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Get the apps</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="col">
     <h1>Get the apps</h1>
     <p class="lede">The apps add alerts, and links open right in Ruken. Everything else is the same as in your browser.</p>
@@ -978,7 +992,7 @@
 
 <!-- What goes on our App Store and Google Play pages (the stores draw the page; this is what we give them). -->
 <section class="scr" id="s-listing">
-  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='apps'"><i data-icon="back"></i></button><span class="where">Our page on the App Store and Google Play</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash='apps'"><i data-icon="back"></i></button><span class="where">Our page on the App Store and Google Play</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="col">
     <span class="lkick">Our page on the App Store and Google Play</span>
     <div class="lst"><span class="appicon">R</span><span style="display:grid;gap:6px"><h1>Ruken</h1><span class="quiet">Swipe games. Tap Play.</span><span class="quiet">Free in the public beta · Extras for sale in some games</span></span></div>
@@ -996,7 +1010,7 @@
 
 <!-- Our texts, as they land on a phone (topic 12): texts, never email; one link at most; STOP works. -->
 <section class="scr" id="s-texts">
-  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Our texts</span><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">Our texts</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="round padq" aria-label="Gamepad help"><i data-icon="pad"></i><b>?</b></button></header>
   <div class="txwrap">
     <div class="phone">
       <div class="lockscr"><span class="clk">9:41</span><span class="dt">Friday 11 December</span>
@@ -1047,7 +1061,7 @@
   <div class="ac no" role="dialog" aria-labelledby="pushnoh">
     <div class="atop"><h2 id="pushnoh">Turn alerts on in settings</h2><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button><button class="x" aria-label="Close" onclick="location.href='inbox.html#pings.alertsoff'"><i data-icon="close"></i></button></div>
     <p class="lede">You said no to alerts before, so you can only turn them on in settings. Everything still shows in your inbox.</p>
-    <div class="bot"><button class="main solid pf" title="Leaves Ruken for the device's settings">Open settings</button><button class="alt2" onclick="location.href='inbox.html#pings.alertsoff'">OK</button></div>
+    <div class="bot"><button class="main solid pf" title="Leaves Ruken for the device's settings">Open settings</button><button class="alt2" onclick="location.href='inbox.html#pings.alertsoff'">Got it</button></div>
   </div>
 </section>
 
@@ -1113,13 +1127,13 @@ const ARTS = {
   arefund: { t: 'tbuy', h: 'Getting your money back for a membership', s: ['Open your page and tap the gear for Settings.', 'Tap Membership, then Get this month\'s money back.', 'This month\'s money goes back the way you paid, and your membership ends.'], n: 'Ruken is free in the public beta, so there is nothing to get back yet. Only membership can be refunded. Extras and season passes can\'t. Joined in the App Store or Google Play? Ask them for it instead.', l: ['Open Membership', 'profile.html#player.mine.smem.mpaid'] },
   anoref: { t: 'tbuy', plain: 1, h: 'Can I get my money back for an extra?', s: ['No. Extras and season passes can\'t be refunded. The store says so before you buy.', 'If an extra doesn\'t work, open the game, tap the R tab and Report a problem.'], n: 'We look at every report.', l: ['Report a problem', 'play.html#problem'] },
   aextras: { t: 'tbuy', h: 'Where are the extras I bought?', s: ['Open the game\'s page and tap Store. What you own says You have this.', 'On a new phone or computer, sign in with the same phone number.', 'In the phone apps, open Settings, Membership, then Restore purchases.'], n: 'What you buy is yours on every phone, tablet and computer you sign in on.', l: ['Open Membership', 'profile.html#player.mine.smem'] },
-  acode: { t: 'tsign', h: 'I didn\'t get my code', s: ['Check the phone number is right.', 'Tap Send it again.', 'Still nothing? Ask Ruken.'], n: 'Ruken never asks for your code. Don\'t share it with anyone.', l: ['Sign in', 'sheets.html#signin'] },
+  acode: { t: 'tsign', h: 'I didn\'t get my code', s: ['Check the phone number is right.', 'Tap Send it again.', 'Still nothing? Text HELP to 78536.'], n: 'Ruken never asks for your code. Don\'t share it with anyone.', l: ['Sign in', 'sheets.html#signin'] },
   aforgot: { t: 'tsign', h: 'I forgot my password', s: ['On Sign in, tap Forgot your password?', 'We text a code to your phone.', 'Type the code, then pick a new password.'], n: 'Ruken never asks for your code. Don\'t share it with anyone.', l: ['Sign in', 'sheets.html#forgot'] },
   atries: { t: 'tsign', h: 'It says too many tries', s: ['Wait a little, then try again.', 'Check the phone number is right before you send a code.'], n: 'This keeps your account safe from people guessing.', l: ['Sign in', 'sheets.html#signin'] },
   anewnum: { t: 'tsign', h: 'I have a new phone number', s: ['Sign in on a phone or computer where you still are.', 'Open Settings, then Phone number.', 'Type your password, then the code we text to the new number.'], n: 'We also text your old number to say it changed.', l: ['Open Settings', 'profile.html#player.mine.settings'] },
   astart: { t: 'tplay', h: 'A game won\'t start', s: ['Check your Wi‑Fi or data.', 'Tap Try again.', 'Still stuck? Tap Tell the maker about it.'], n: 'The maker sees what you send, so they can fix it.', l: ['Open a game', 'loading.html'] },
   apad: { t: 'tplay', h: 'How do I use a gamepad?', s: ['Connect it to your phone, tablet or computer.', 'Press any button. A ring shows what you\'ll pick.', 'Press the small gamepad ? button to see what each button does.'], n: 'Every game on Ruken works with a gamepad.', l: ['See the buttons', '#ans.apad.pad.padhelp'] },
-  mblack: { t: 'tmake', h: 'My game shows a black screen', s: ['Open Studio, then your game, then Preview, and tap Try it.', 'Check index.html sits at the top of your folder, not inside another folder.', 'Check the Ruken kit is loaded before your game starts.'], n: 'Still black? Ask Ruken and send the folder name.', l: ['Open Studio', 'studio.html#home'] },
+  mblack: { t: 'tmake', h: 'My game shows a black screen', s: ['Open Studio, then your game, and tap Try it first.', 'Check index.html sits at the top of your folder, not inside another folder.', 'Check the Ruken kit is loaded before your game starts.'], n: 'Still black? Ask Ruken and send the folder name.', l: ['Open Studio', 'studio.html#home'] },
   mpaid: { t: 'tmake', plain: 1, h: 'When do I get paid?', s: ['Once a month, for the month before.', 'Add where your money goes in Studio, Money.', 'Your statement shows each game, line by line.'], n: 'How makers are paid is written down for anyone to read.', l: ['Open Money', 'studio.html#money'] },
   msent: { t: 'tmake', h: 'Why was my game sent back?', s: ['Open your Studio inbox. The note says what to fix.', 'Fix it, then send it again from Check and send.', 'Not sure what it means? Ask Ruken.'], n: 'Every game is played by a person. Fix what the note says and send it again.', l: ['Open your Studio inbox', 'studio.html#inbox'] },
 };
@@ -1133,6 +1147,8 @@ function fillHelp(c) {
   c.toggle('agonep', c.contains('ans') && c.contains('gone'));
   c.toggle('aplain', !!a.plain); c.toggle('amake', a.t === 'tmake');
   document.querySelectorAll('#s-ans .askb').forEach((bt) => bt.setAttribute('onclick', a.t === 'tmake' ? "location.href='studio.html#help'" : a.t === 'tsign' ? "location.hash='texts.thelp'" : "location.href='inbox.html#ruken.gen.first'"));
+  document.querySelectorAll('#s-ans .askb').forEach((bt) => { if (!bt.dataset.l0) bt.dataset.l0 = bt.innerHTML; bt.innerHTML = a.t === 'tsign' ? bt.dataset.l0.replace('Ask Ruken', 'Text HELP to 78536') : bt.dataset.l0; });
+  document.querySelectorAll('#s-ans .hn .quiet').forEach((q) => { q.textContent = a.t === 'tsign' ? "Sorry. Text HELP to 78536 and we'll sort it out." : "Sorry. Ask Ruken and we'll sort it out."; });
   document.getElementById('akick').textContent = TOPICS[a.t]; document.getElementById('akick').href = '#htopic.' + a.t;
   document.getElementById('ah').textContent = a.h;
   document.getElementById('asteps').innerHTML = a.s.map((x) => `<li><span>${x.replace('small gamepad ? button', 'small <span class="ipq"><i data-icon="pad"></i><b>?</b></span> button')}</span></li>`).join('');

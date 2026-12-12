@@ -397,6 +397,15 @@
     body.ruken.writing.failed .rwb .sbad2 { padding: 6px 0 4px; }
   }
   @media (min-width: 1000px) { body.keys .padkeys { bottom: 12px; border-radius: 22px; } }
+  /* ruken.io consistency pass fixes (2026-12-12): the helper failure is the shared failed card; cards carry the language button
+     (globe, beside Close); writing cards use the felt Close; picked reason has the ring; Sorted note sits as one centred line. */
+  body.thinking.failed .thfail { display: grid !important; gap: 10px; justify-items: stretch !important; text-align: left !important; padding: 20px; border-radius: 24px; background: var(--felt-raised); }
+  .thfail h2 { margin: 0; font: 400 1.5rem/1.15 var(--font-display); } .thfail .lede { margin: 0; color: var(--sage); }
+  .ctop .lnc { flex: none; width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; margin-left: auto; background: var(--felt-raised); color: var(--sage); }
+  .ctop .lnc .icon { width: 20px; height: 20px; } .ctop .lnc + .x { margin-left: 0; } .ctop:has(.lnc) { justify-content: flex-start; } .ctop:has(.lnc) h2 { flex: 1; min-width: 0; }
+  .wbox .ctop .x, .rwb .ctop .x { background: var(--felt-raised) !important; color: var(--chalk) !important; }
+  .why2 button.on { box-shadow: inset 0 0 0 2px var(--pay-light); }
+  .fixd1 { justify-self: center !important; text-align: left; }
 </style>
 </head>
 <body class="inbox">
@@ -500,7 +509,7 @@
 
 <section class="askq" id="rptq" role="dialog" aria-labelledby="rqh">
   <div class="ctop"><h2 id="rqh">Report this answer</h2><button class="x" aria-label="Close" onclick="rptX()"><i data-icon="close"></i></button></div>
-  <div class="amid"><p class="q2">What's wrong with it?</p><div class="why2"><button>It's mean or rude</button><button class="on k">It asks for my password or money</button><button>It's spam</button><button class="so">Something else</button></div>
+  <div class="amid"><p class="q2">What's wrong with it?</p><div class="why2"><button>It's mean or hateful</button><button class="on k">It asks for my password or money</button><button>It's spam</button><button class="so">Something else</button></div>
   <label class="otherbox">Tell us what's wrong (you can leave it empty)<span class="field"></span></label></div>
   <div class="cbot"><button class="main solid" onclick="rptSend()">Send report</button><div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></div>
 </section>
@@ -511,13 +520,13 @@
 </section>
 
 <section class="scr" id="s-ruken">
-  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1><span class="g0">Your question</span><span class="g1">Ask Ruken</span></h1></header>
+  <header class="top"><button class="round" aria-label="Back to your inbox" onclick="location.hash='inbox'"><i data-icon="back"></i></button><h1><span class="g0">Ask Ruken</span><span class="g1">Ask Ruken</span></h1></header>
   <div class="col">
     <div class="rhd"><p class="lede"><span class="g0">Now with Ruken. Pixel Fern's team still sees it.</span><span class="g1">Ruken's helper, an AI, answers first. A person at Ruken takes over if you need one.</span></p></div>
     <button class="about" onclick="location.href='game.html'"><span class="thumb"><span class="clip" data-scene="mossWide"></span></span><span><b>Moss Runner</b><small>Something I bought</small></span><i data-icon="next"></i></button>
     <div class="msg me"><span class="mtop"><small>You · <span class="q0">2 days ago</span><span class="q1">Yesterday</span><span class="q2">Just now</span></small></span><p><span class="g0">My Hat Pack isn't showing in the game.</span><span class="g1">I paid for this month but I don't want it any more. Can I get my money back?</span></p></div>
     <div class="msg think"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span></span><span class="dots3"><span></span><span></span><span></span></span></div>
-    <div class="thfail"><p class="sbad2">The helper couldn't answer. Check your Wi-Fi or data, then try again.</p><button class="main solid" onclick="location.hash='ruken.gen.thinking.now'"><i data-icon="restart"></i>Try again</button></div>
+    <div class="thfail failc"><h2>The helper couldn't answer</h2><p class="lede fl">Check your Wi-Fi or data, then try again.</p><button class="main solid" onclick="location.hash='ruken.gen.thinking.now'"><i data-icon="restart"></i>Try again</button></div>
     <div class="msg aians"><span class="mtop"><span class="who rk"><span class="avatar">R</span>Ruken helper <span class="ai">AI</span></span><small><span class="d1">Yesterday</span><span class="d2">Just now</span></small></span><p><span class="g0">Your Hat Pack is on your account: you bought it on 2 November. The game just hasn't picked it up. In Moss Runner, tap the R on the edge, then Start over. Your progress is kept, and the hats should be there.</span><span class="g1">Yes, membership can be refunded. Open your page, tap the gear, then Membership, then Ask for your money back. Extras you bought stay yours, and can't be refunded.</span></p></div>
     <div class="msg me p1"><span class="mtop"><small>You · Yesterday</small></span><p>I still need help</p></div>
     <p class="wait p3"><i data-icon="info"></i>A person at Ruken has your question now. They'll answer here, and we'll tell you in your inbox.</p>
@@ -555,5 +564,9 @@
   const rptSend = () => { const c = [...document.body.classList]; if (!c.includes('ruken')) { location.hash = 'helpthread.reported'; return; } location.hash = c.filter(k => !['report', 'other', 'keys'].includes(k)).concat('reported').join('.'); };
 </script>
 <script src="shared.js"></script>
+<script>
+/* Language button on every card that has Close (not the list cards), the globe alone like the profile cards. */
+document.querySelectorAll('.ctop').forEach((t) => { const x = t.querySelector('.x[aria-label="Close"]'); if (!x || t.querySelector('.lnc')) return;   const l = document.createElement('button'); l.className = 'lnc'; l.setAttribute('aria-label', 'Language: English'); l.onclick = () => { location.href = 'sheets.html#lang'; }; l.innerHTML = icon('globe'); t.insertBefore(l, x); });
+</script>
 </body>
 </html>
