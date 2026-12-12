@@ -100,6 +100,7 @@
   .foot .wm { font: 400 1.9rem/1 var(--font-display); }
   .foot nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
   .foot nav a { min-height: 44px; display: inline-flex; align-items: center; font: 600 1rem/1 var(--font-text); color: var(--sage); }
+  .tel { white-space: nowrap; }
   .foot small { grid-column: 1 / -1; font: 400 .95rem/1.4 var(--font-text); color: var(--sage); }
   /* The rate shows only once there are real numbers (owner card 2026-12-11 20:43 UTC); #home.rateon draws it then. */
   .rate .r1 { display: none; } body.rateon .rate .r1 { display: block; } body.rateon .rate .r0 { display: none; }
@@ -902,7 +903,7 @@
       <button class="rw" onclick="location.hash='ans.acancel'"><span>How do I cancel my membership?<small>In Settings, under Membership.</small></span><i data-icon="next"></i></button>
     </div>
     <div class="card nof"><h2>Nothing found for that</h2><p class="quiet">Try other words.</p></div>
-    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to 78536</a></p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
+    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to <span class=tel>(717) 527-7775</span></a></p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
   </div>
 </section>
 
@@ -925,7 +926,7 @@
     </div>
     <h2 class="arel">More about this</h2>
     <div class="rows" id="arel"></div>
-    <div class="card ask aask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to 78536</a></p></div><button class="main solid askb" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
+    <div class="card ask aask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to <span class=tel>(717) 527-7775</span></a></p></div><button class="main solid askb" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
     <div class="card agone"><h2>We couldn't find that answer</h2><p class="quiet">It may have moved. Search Help or pick a topic.</p><button class="main solid pf" onclick="location.hash='help'">Go to Help</button></div>
   </div>
 </section>
@@ -936,7 +937,7 @@
   <div class="col">
     <h1 id="th">Buying and membership</h1>
     <div class="rows" id="trows"></div>
-    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to 78536</a></p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
+    <div class="card ask"><div><h2>Still stuck?</h2><p class="quiet">Ask Ruken. Our helper answers first, and a person takes over if you need one.</p><p class="txtask">Can't sign in? <a href="#texts.thelp">Text HELP to <span class=tel>(717) 527-7775</span></a></p></div><button class="main solid" onclick="location.href='inbox.html#ruken.gen.first'"><i data-icon="chat"></i>Ask Ruken</button></div>
   </div>
 </section>
 
@@ -1053,7 +1054,7 @@
       <div class="rule"><span class="n"><i data-icon="link"></i></span><span><b>One link at most</b><small>Always ruken.io. Never a code in a link.</small></span></div>
       <div class="rule"><span class="n"><i data-icon="block"></i></span><span><b>STOP works</b><small>Reply STOP to any text. Sign-in codes still come, because you asked for them.</small></span></div>
       <div class="rule"><span class="n"><i data-icon="bell"></i></span><span><b>You pick what comes</b><small>Settings, then Texts we send.</small></span></div>
-      <div class="rule"><span class="n"><i data-icon="chat"></i></span><span><b>Can't sign in? Text us</b><small>Text HELP to 78536. Our helper answers, and a person takes over if you need one.</small></span></div>
+      <div class="rule"><span class="n"><i data-icon="chat"></i></span><span><b>Can't sign in? Text us</b><small>Text HELP to <span class=tel>(717) 527-7775</span>. Our helper answers, and a person takes over if you need one.</small></span></div>
       <a class="outline pf" href="profile.html#player.mine.settings.snote">Open Texts we send<i data-icon="next"></i></a>
     </div>
   </div>
@@ -1140,7 +1141,7 @@ const ARTS = {
   arefund: { t: 'tbuy', h: 'Getting your money back for a membership', s: ['Open your page and tap the gear for Settings.', 'Tap Membership, then Get this month\'s money back.', 'This month\'s money goes back the way you paid, and your membership ends.'], n: 'Ruken is free in the public beta, so there is nothing to get back yet. Only membership can be refunded. Extras and season passes can\'t. Joined in the App Store or Google Play? Ask them for it instead.', l: ['Open Membership', 'profile.html#player.mine.smem.mpaid'] },
   anoref: { t: 'tbuy', plain: 1, h: 'Can I get my money back for an extra?', s: ['No. Extras and season passes can\'t be refunded. The store says so before you buy.', 'If an extra doesn\'t work, open the game, tap the R tab and Report a problem.'], n: 'We look at every report.', l: ['Report a problem', 'play.html#problem'] },
   aextras: { t: 'tbuy', h: 'Where are the extras I bought?', s: ['Open the game\'s page and tap Store. What you own says You have this.', 'On a new phone or computer, sign in with the same phone number.', 'In the phone apps, open Settings, Membership, then Restore purchases.'], n: 'What you buy is yours on every phone, tablet and computer you sign in on.', l: ['Open Membership', 'profile.html#player.mine.smem'] },
-  acode: { t: 'tsign', h: 'I didn\'t get my code', s: ['Check the phone number is right.', 'Tap Send it again.', 'Still nothing? Text HELP to 78536.'], n: 'Ruken never asks for your code. Don\'t share it with anyone.', l: ['Sign in', 'sheets.html#signin'] },
+  acode: { t: 'tsign', h: 'I didn\'t get my code', s: ['Check the phone number is right.', 'Tap Send it again.', 'Still nothing? Text HELP to <span class=tel>(717) 527-7775</span>.'], n: 'Ruken never asks for your code. Don\'t share it with anyone.', l: ['Sign in', 'sheets.html#signin'] },
   aforgot: { t: 'tsign', h: 'I forgot my password', s: ['On Sign in, tap Forgot your password?', 'We text a code to your phone.', 'Type the code, then pick a new password.'], n: 'Ruken never asks for your code. Don\'t share it with anyone.', l: ['Sign in', 'sheets.html#forgot'] },
   atries: { t: 'tsign', h: 'It says too many tries', s: ['Wait a little, then try again.', 'Check the phone number is right before you send a code.'], n: 'This keeps your account safe from people guessing.', l: ['Sign in', 'sheets.html#signin'] },
   anewnum: { t: 'tsign', h: 'I have a new phone number', s: ['Sign in on a phone or computer where you still are.', 'Open Settings, then Phone number.', 'Type your password, then the code we text to the new number.'], n: 'We also text your old number to say it changed.', l: ['Open Settings', 'profile.html#player.mine.settings'] },
@@ -1160,8 +1161,8 @@ function fillHelp(c) {
   c.toggle('agonep', c.contains('ans') && c.contains('gone'));
   c.toggle('aplain', !!a.plain); c.toggle('amake', a.t === 'tmake');
   document.querySelectorAll('#s-ans .askb').forEach((bt) => bt.setAttribute('onclick', a.t === 'tmake' ? "location.href='studio.html#help'" : a.t === 'tsign' ? "location.hash='texts.thelp'" : "location.href='inbox.html#ruken.gen.first'"));
-  document.querySelectorAll('#s-ans .askb').forEach((bt) => { if (!bt.dataset.l0) bt.dataset.l0 = bt.innerHTML; bt.innerHTML = a.t === 'tsign' ? bt.dataset.l0.replace('Ask Ruken', 'Text HELP to 78536') : bt.dataset.l0; });
-  document.querySelectorAll('#s-ans .hn .quiet').forEach((q) => { q.textContent = a.t === 'tsign' ? "Sorry. Text HELP to 78536 and we'll sort it out." : "Sorry. Ask Ruken and we'll sort it out."; });
+  document.querySelectorAll('#s-ans .askb').forEach((bt) => { if (!bt.dataset.l0) bt.dataset.l0 = bt.innerHTML; bt.innerHTML = a.t === 'tsign' ? bt.dataset.l0.replace('Ask Ruken', '<span>Text HELP to <span class=tel>(717) 527-7775</span></span>') : bt.dataset.l0; });
+  document.querySelectorAll('#s-ans .hn .quiet').forEach((q) => { q.innerHTML = a.t === 'tsign' ? "Sorry. Text HELP to <span class=tel>(717) 527-7775</span> and we'll sort it out." : "Sorry. Ask Ruken and we'll sort it out."; });
   document.getElementById('akick').textContent = TOPICS[a.t]; document.getElementById('akick').href = '#htopic.' + a.t;
   document.getElementById('ah').textContent = a.h;
   document.getElementById('asteps').innerHTML = a.s.map((x) => `<li><span>${x.replace('small gamepad ? button', 'small <span class="ipq"><i data-icon="pad"></i><b>?</b></span> button')}</span></li>`).join('');
