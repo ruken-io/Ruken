@@ -1,4 +1,0 @@
-- Task: fix the 155 money consistency findings in studio.html (money parts only).
-- Last commit: (this commit) at 2026-12-12 06:42 UTC
-- Next: open the PR, remove this file, queue auto-merge on green.
-- Open decisions: none.
