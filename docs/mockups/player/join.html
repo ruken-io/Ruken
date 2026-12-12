@@ -547,6 +547,24 @@
   @media (max-width: 600px) and (orientation: portrait) { #s-join .cbot .tos { font-size: .78rem; white-space: nowrap; } body.app #s-join .restp { min-height: 36px; } }
   @media (max-height: 500px) and (orientation: landscape) { #s-join .plancard .cbot { grid-template-columns: auto auto minmax(0, 1fr); } #s-join .cbot .tos { grid-column: auto; order: 3; text-align: left; font-size: .82rem; } body.app #s-join .restp { grid-column: auto; order: 4; } body.app #s-join .plancard .cbot { grid-template-columns: auto auto minmax(0, 1fr) auto; } }
   @media (max-width: 600px) and (orientation: portrait) { body.app #s-join .plancard > .ctop { order: -3; } body.app #s-join .plancard > .warn { order: -2; } body.app #s-join .plancard > .appl { order: -1; } }
+  /* ===== ruken.io visual pass fixes (2026-12-12, reviews/ruken-io-visual) ===== */
+  #s-join .cbot .tos a { padding: 12px 0; } .tos .nw { white-space: nowrap; }
+  #s-join .plancard .cbot { column-gap: 16px; }
+  .top .signbtn { white-space: nowrap; }
+  @media (max-width: 400px) { body.pad.signedout .top { gap: 6px; } body.pad.signedout .top .signbtn { padding: 0 12px; } }
+  .get { align-content: start; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    :is(#s-join .plancard, #s-join .memcard) > .cbot { padding-inline: 12px !important; }
+    #s-join .plancard .cbot .go1 { padding: 0 28px; min-width: 170px; }
+    #s-join .wall { aspect-ratio: 16 / 5; }
+    #s-join .beta .b2 { display: inline; } #s-join .beta { font-size: .9rem; }
+    body.app:is(.appfail, .appoffl, .appno) #s-join .plancard > .appl { display: none !important; }
+    #s-join .plancard > .warn { font-size: .92rem; }
+  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    body.app #s-join .plancard > .appl { font-size: .9rem; padding: 10px 12px; } body.app #s-join .plancard > .appl .b2 { display: none; }
+    body.app:is(.appfail, .appoffl, .appno) #s-join .plancard > .appl { display: none !important; }
+  }
 </style>
 </head>
 <body class="join">
@@ -573,7 +591,7 @@
             <button class="plan off" role="radio" aria-checked="false" aria-disabled="true" disabled><b>Yearly</b><span class="price">Later</span><small class="whenp">When paid plans start</small></button>
           </div>
           <p class="beta"><i data-icon="info"></i><span><b>Free only during the public beta.</b><span class="b2"> Nothing is ever charged unless you say yes.</span></span></p>
-          <div class="cbot"><button class="main solid pf go1" onclick="joinGo()"><span class="j0">Continue</span><span class="j1"><span class="spin"></span>Joining</span><span class="j2">Try again</span></button><button class="quiet" onclick="location.href=from">Not now</button><p class="fine tos">By joining you agree to the <a href="site.html#terms">Terms</a> and <a href="site.html#privacy">Privacy</a>.</p><a class="fine restp" href="profile.html#player.mine.smem.mpaid.inapp.restored">Already paid? Restore purchases</a></div>
+          <div class="cbot"><button class="main solid pf go1" onclick="joinGo()"><span class="j0">Continue</span><span class="j1"><span class="spin"></span>Joining</span><span class="j2">Try again</span></button><button class="quiet" onclick="location.href=from">Not now</button><p class="fine tos">By joining you agree to the <span class="nw"><a href="site.html#terms">Terms</a> and <a href="site.html#privacy">Privacy</a>.</span></p><a class="fine restp" href="profile.html#player.mine.smem.mpaid.inapp.restored">Already paid? Restore purchases</a></div>
         </div>
         <div class="card memcard">
           <div class="ctop"><span class="big"><i data-icon="check"></i></span><h2>Play any game</h2></div>

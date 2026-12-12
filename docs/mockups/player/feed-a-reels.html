@@ -862,6 +862,11 @@
   }
   /* Members in Search (step 3, 2026-12-11; plan topic 8, slice 7): #search.srmem adds a Members group after Makers. */
   #search .srm { display: none !important; } body.srmem #search h3.srm { display: block !important; } body.srmem #search .mk.srm { display: grid !important; }
+  /* ===== ruken.io visual pass fixes (2026-12-12) ===== */
+  #search { outline: none; }
+  #search > .bar { position: sticky; top: -14px; z-index: 3; background: var(--felt); padding-top: 14px; padding-bottom: 10px; margin-top: -14px; }
+  #search .mk .fw { min-width: 132px; justify-content: center; display: inline-flex; align-items: center; }
+  #search .mkl small { display: block; } #search .mkl small.fy { margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -1034,7 +1039,7 @@
       <div class="mk"><a class="mkl" href="profile.html#maker.lbig"><span class="avatar" style="background:linear-gradient(135deg,#ffd23f,#c98b5b)"></span><span><b>Mossy Mia</b><small>1 game</small></span></a><button class="fw">Follow</button></div>
       <h3 class="srm">Members</h3>
       <div class="mk srm mm1"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#f6a07a,#e8455f)"></span><span><b>Mossfan</b><small>@mossfan</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
-      <div class="mk srm mm2"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#006eb8)"></span><span><b>Rosa Moss</b><small>@rosamoss · Follows you</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
+      <div class="mk srm mm2"><a class="mkl" href="profile.html#player"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#006eb8)"></span><span><b>Rosa Moss</b><small>@rosamoss</small><small class="fy">Follows you</small></span></a><button class="fw"><span class="f0">Follow</span><span class="f1"><i data-icon="check"></i>Following</span></button></div>
     </div>
     <div class="s s2 msg"><span class="big"><i data-icon="search"></i></span><h2>Nothing found</h2><p>Check the spelling, or try a shorter word.</p></div>
     <div class="s s3 msg"><span class="swait" role="status" aria-label="Looking"></span><p>Looking</p></div>
