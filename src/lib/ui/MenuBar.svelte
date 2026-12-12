@@ -36,7 +36,7 @@
 </script>
 
 <nav class="menu" class:rk-glass={overClip} class:solid={!overClip} aria-label={words.menu.label} data-pad-menubar="" data-state={current ?? "none"}>
-  <span class="mark"><Wordmark short={!overClip} {overClip} /></span>
+  <span class="mark"><Wordmark short {overClip} /></span>
   {#each places as { place, icon }, at (place)}
     {#if at === 1}
       <button class="item search" type="button" aria-label={words.common.search} onclick={onsearch}><Icon name="search" /></button>

@@ -14,8 +14,10 @@
   }: { checked: boolean; title: string; line?: string; state?: "rest" | "saving" | "failed"; onchange?: (on: boolean) => void } = $props();
 </script>
 
-<!-- The whole row is the one control: its title and line press it too, as the mockups draw it. -->
-<Switch.Root bind:checked onCheckedChange={(on) => onchange?.(on)} disabled={state === "saving"} class="rk-switch-row" data-look={state === "rest" ? (checked ? "on" : "off") : state}>
+<!-- The block's root says on, off, saving or failed; inside it the whole row is the one control: its title and line
+     press it too, as the mockups draw it. -->
+<div class="rk-switch" data-state={state === "rest" ? (checked ? "on" : "off") : state}>
+<Switch.Root bind:checked onCheckedChange={(on) => onchange?.(on)} disabled={state === "saving"} class="rk-switch-row">
   <span class="words">
     <b>{title}</b>
     {#if state === "failed"}<small class="bad">{words.common.didntSave}</small>{:else if line}<small>{line}</small>{/if}
@@ -23,6 +25,7 @@
   {#if state === "saving"}<Spinner />{/if}
   <span class="track" aria-hidden="true"><Switch.Thumb class="rk-thumb" /></span>
 </Switch.Root>
+</div>
 
 <style>
   :global(.rk-switch-row) { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--target-big); padding: var(--space-2) 0; border: 0; background: none; color: var(--chalk); text-align: left; cursor: pointer; font: inherit; }

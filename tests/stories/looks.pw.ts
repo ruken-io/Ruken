@@ -79,3 +79,31 @@ test("the gamepad's Back closes the open room list", async ({ page }) => {
   await pressPad(page, PAD.b);
   await expect(rooms).toHaveAttribute("data-state", "closed");
 });
+
+for (const [name, want] of [
+  ["Switch, on", "on"],
+  ["Switch, off", "off"],
+  ["Switch, saving", "saving"],
+  ["Switch, didn't save", "failed"],
+] as const)
+  test(`the switch's root says ${want}, and the whole row is the control: ${name}`, async ({ page }) => {
+    await open(page, name);
+    await expect(page.locator("#storybook-root .rk-switch")).toHaveAttribute("data-state", want);
+    await expect(page.locator(".rk-switch > [role=switch]")).toContainText(/\S/);
+  });
+
+test("a glass card is one glass surface: its action row draws no panel of its own", async ({ page }) => {
+  await open(page, "Card on glass", { width: 844, height: 390 });
+  const row = await page.locator("dialog .actions").evaluate((el) => {
+    const look = getComputedStyle(el);
+    return { image: look.backgroundImage, colour: look.backgroundColor, blur: look.backdropFilter };
+  });
+  expect(row).toEqual({ image: "none", colour: "rgba(0, 0, 0, 0)", blur: "none" });
+});
+
+test("the menu bar on a computer shows the short mark R, over a clip and on a solid page", async ({ page }) => {
+  for (const name of ["MenuBar, over a clip", "MenuBar, feed lit"]) {
+    await open(page, name);
+    await expect(page.locator(".mark .wordmark"), name).toHaveText("R");
+  }
+});

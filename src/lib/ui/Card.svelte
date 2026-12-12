@@ -130,7 +130,7 @@
         {#if children}{@render children()}{/if}
       </div>
       {#if actions}
-        <div class="actions" class:rk-glass-heavy={look === "glass"}>{@render actions()}<HintRow /></div>
+        <div class="actions">{@render actions()}<HintRow /></div>
       {/if}
     {/if}
   </FocusRing>
@@ -152,7 +152,8 @@
   .big { display: grid; place-items: center; width: var(--done-mark); height: var(--done-mark); border-radius: var(--radius-round); background: var(--felt-raised); color: var(--pay-light); }
   .big :global(.icon) { width: var(--done-icon); height: var(--done-icon); }
   .actions { position: sticky; bottom: calc(var(--space-6) * -1); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0 var(--space-6); margin-bottom: calc(var(--space-6) * -1); }
-  .actions:not(.rk-glass-heavy) { background: var(--felt); }
+  /* A solid card's row hides what scrolls under it; a glass card is one glass surface, so its row adds none. */
+  .card:not(.glass) .actions { background: var(--felt); }
   .glass .actions { box-shadow: none; }
   @media not ((max-width: 37.5rem) and (orientation: portrait)) {
     .card { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(var(--card-width-tablet), 100% - var(--space-6)); max-height: calc(100vh - var(--space-6)); border-radius: var(--radius-card); padding: var(--space-6) var(--space-7); animation-name: appear; }
