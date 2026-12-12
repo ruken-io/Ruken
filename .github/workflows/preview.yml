@@ -30,7 +30,6 @@ jobs:
       url: ${{ steps.upload.outputs.url }}
     env:
       NUMBER: ${{ github.event.pull_request.number }}
-      GH_TOKEN: ${{ github.token }}
       MARKER: "<!-- preview-link -->"
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
@@ -89,6 +88,8 @@ jobs:
       - name: Put the link where people look
         if: always()
         env:
+          # Only this step talks to GitHub, so the build step (the pull request's own code) never holds the token.
+          GH_TOKEN: ${{ github.token }}
           URL: ${{ steps.upload.outputs.url }}
           WHY: ${{ steps.ready.outputs.why }}
           SHA: ${{ github.event.pull_request.head.sha }}
