@@ -2,7 +2,7 @@
 // `navigator.getGamepads` gives one pad in the standard layout, and a test holds and lets go of its buttons as a person
 // would (src/lib/pad/pad-focus.ts reads it on every frame).
 import { expect, type Page } from "@playwright/test";
-import { storyHasSettled as pageHasSettled } from "./story.ts";
+import { storyHasSettled as pageHasSettled, tabKey } from "./story.ts";
 
 /** The standard layout's buttons (w3c.github.io/gamepad/#remapping) that Ruken reads. */
 export const PAD = {
@@ -142,7 +142,7 @@ export async function padReachesEverything(page: Page): Promise<void> {
   });
   const tabbed: string[] = [];
   for (let step = 0; step < 80; step += 1) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tabKey(page));
     const id = await page.evaluate((n) => {
       const focused = document.activeElement;
       if (!(focused instanceof HTMLElement) || focused === document.body) return null;

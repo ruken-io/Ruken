@@ -5,7 +5,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { storyHasSettled, storyPath, type StoryEntry } from "./support/story.ts";
+import { storyHasSettled, storyPath, tabKey, type StoryEntry } from "./support/story.ts";
 import { padReachesEverything, plugInPad } from "./support/pad.ts";
 
 const LAYOUTS = [
@@ -85,7 +85,7 @@ for (const story of stories) {
       await page.setViewportSize(LAYOUTS[3]);
       await page.goto(storyPath(story.id));
       await storyHasSettled(page);
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(tabKey(page));
       const ring = await page.evaluate(() => {
         const focused = document.activeElement;
         if (!(focused instanceof HTMLElement) || focused === document.body) return null;

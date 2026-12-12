@@ -22,3 +22,11 @@ export async function storyHasSettled(page: Page): Promise<void> {
     await document.fonts.ready;
   });
 }
+
+/**
+ * The key that moves the focus to the next control. WebKit on a Mac follows Safari: Tab alone stops only at fields
+ * unless the person has turned on keyboard navigation, and Option-Tab reaches every control.
+ */
+export function tabKey(page: Page): string {
+  return page.context().browser()?.browserType().name() === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+}
