@@ -2,7 +2,7 @@
 
 Owner, 2026-12-11 18:05 UTC: after the mockups and before any building, first a component and architecture map of every page (the components it uses, its state machine and the page flow), made on Fable; then build the components; then build the app. This folder is that map. It is step 1 of 3 and builds nothing.
 
-- Read from the mockups in `docs/mockups/player/` at `main` 53f1998 (2026-12-12), from `docs/superpowers/plan.md`, `docs/superpowers/owner-rules.md` and the spec's section 11 (architecture and patterns).
+- Read from the mockups in `docs/mockups/player/` at `main` 66a786f (2026-12-12, after the gallery moves and money fixes of PRs 70 and 71), from `docs/superpowers/plan.md`, `docs/superpowers/owner-rules.md` and the spec's section 11 (architecture and patterns).
 - The screen lists come from each mockup's own hash list and its gallery at <https://pub-9d726fbed7bc4e8ba9d7fe4e5deae329.r2.dev/screens/index.html>.
 - The mockups stay the picture of record. Where this map and a mockup differ, the mockup wins and this map gets fixed.
 - Names of components, routes and state machines here are the builder's proposal. They are how we build it, so they are ours to change. What each screen does and says is the owner's, and is not changed here.
@@ -31,7 +31,7 @@ Owner, 2026-12-11 18:05 UTC: after the mockups and before any building, first a 
 2. **Components**: shared ones by name (defined in `components.md`), then the ones only this page has.
 3. **State machines**: each as a small diagram or table. Every state named there is drawn in the mockup; the mockup hash is given so a builder can open it.
 4. **Page flow**: where people come from and where each button goes.
-5. **What it needs from the server** (ports), as a short list for the slice's plan.
+5. **What it needs from the server** (ports), as a short list for the slice's plan. The names there group the ports by job; they are not always a slice folder of their own.
 6. **Not drawn or not settled**: gaps found while mapping.
 
 ## The whole app on one page
