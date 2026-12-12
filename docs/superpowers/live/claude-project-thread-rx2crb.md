@@ -1,4 +1,0 @@
-- Task: fix the money visual findings (140) in studio.html money parts; lane 1 mockups.
-- Last commit: 5cbf486 (main before this work), 2026-12-12 05:54 UTC.
-- Next: push, open the draft PR, watch CI, mark ready and queue auto-merge.
-- Open decisions: none.
