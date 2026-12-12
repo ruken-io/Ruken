@@ -13,7 +13,7 @@
      Solid felt pages, glass only over a clip, squircles, Wada colours, no gold, no shadows on solid panels.
      Hashes: #home (.pad .rateon; a signed-in member opening ruken.io lands on the feed, owner card 20:55 UTC) #terms #privacy #cookiep (.saved) #help (.found .nofound) #ans (.helpyes .helpno)
      (Ask Ruken lives in the inbox: inbox.html#ruken.gen...) #apps (.dl .android .iphone) #listing
-     #texts (.lock .stop .notes) #push (.os .pushno) #openapp #offapp (.retry) #storebuy (.storesheet .bought) */
+     #decide (.draft .dnone) #texts (.lock .stop .notes) #push (.os .pushno) #openapp #offapp (.retry) #storebuy (.storesheet .bought) */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
   .scr { display: none; }
@@ -623,6 +623,11 @@
   .links .main.solid, .lcl .main.solid { display: inline-flex; align-items: center; gap: 10px; } .lcl .main.solid .icon { width: 20px; height: 20px; }
   .dnums { gap: 0; padding: 8px 22px; } .dnums .ans { display: grid; gap: 4px; padding: 14px 0; } .dnums .ans + .ans { border-top: 1px solid rgb(255 255 255 / .1); }
   .dnums .ans small { color: var(--sage); font: 400 .95rem/1.3 var(--font-text); } .dnums .ans b { font: 600 1.15rem/1.3 var(--font-text); }
+  /* How we decide: .draft (staff preview before the second yes), .dnone (before the first quarter's numbers). */
+  .dband { display: none; align-items: center; gap: 10px; margin: 12px 0; padding: 12px 16px; border-radius: 16px; background: rgb(226 181 64 / .18); color: #f3dc9d; font: 600 1rem/1.3 var(--font-text); }
+  .dband .icon { width: 22px; height: 22px; flex: none; } body.draft .dband.dd-draft { display: flex; }
+  .dnone-box { display: none; } body.dnone .dnone-box { display: block; } body.dnone .dnums { display: none; }
+  .dinbox { display: inline-flex; align-items: center; min-height: 52px; margin-top: 8px; padding: 0 22px; border-radius: 18px; background: var(--pay); color: #fff; font: 600 1.05rem/1 var(--font-text); }
 </style>
 
 </head>
@@ -826,29 +831,32 @@
   <div class="legal">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#decide.go-dshort">The short version</a><a href="#decide.go-dwho">Who decides</a><a href="#decide.go-dnums">Our numbers</a><a href="#decide.go-dyou">If it's about you</a></nav>
     <article class="doc">
-      <h1>How Ruken decides</h1><span class="upd">Numbers for October to December 2026</span>
+      <h1>How Ruken decides</h1><span class="upd">Numbers for July to September 2026</span>
+      <div class="dband dd-draft"><i data-icon="info"></i><span>Draft, members can't see this yet</span></div>
       <div class="short" id="dshort"><h3>The short version</h3><ul>
         <li><i data-icon="check"></i><span>Our AI makes quick calls. A person looks whenever it isn't sure.</span></li>
         <li><i data-icon="check"></i><span>Only people ban anyone, move money or answer the police.</span></li>
         <li><i data-icon="check"></i><span>When we decide something about you, we say why and whether a person or the AI decided.</span></li>
-        <li><i data-icon="check"></i><span>Every 3 months we show our numbers here.</span></li>
+        <li><i data-icon="check"></i><span>Each quarter, after it ends, we show our numbers here.</span></li>
       </ul></div>
       <h2 id="dwho">Who decides</h2>
       <p>Our AI plays every game sent to us and looks at fan clips, pictures and links. It says yes, no or "not sure". A person looks at every "not sure", every 18+ version, every new creator's first clip and every ask to look again.</p>
       <p>Our staff look at reports. The AI can hide a clearly bad post until a person looks. It never bans anyone, gives strikes, deletes anything or touches money.</p>
       <h2 id="dnums">Our numbers</h2>
+      <div class="short dnone-box dd-dnone"><p>Our first numbers go up here after our first quarter ends.</p></div>
       <div class="short dnums">
-        <div class="ans"><small>Games sent to us</small><b>1,240 · 31% let in</b></div>
-        <div class="ans"><small>Decided by a person</small><b>212 games, 1 in 6</b></div>
-        <div class="ans"><small>Asks to look again</small><b>96 · 28 changed to yes</b></div>
-        <div class="ans"><small>Reports</small><b>3,410 · 412 things taken down</b></div>
-        <div class="ans"><small>Accounts paused</small><b>61 · 9 gone for good</b></div>
-        <div class="ans"><small>People disagreed with the AI</small><b>2% of the time</b></div>
+        <div class="ans"><small>Games sent to us</small><b>62 · 31% let in</b></div>
+        <div class="ans"><small>Decided by a person</small><b>12 games, 1 in 5</b></div>
+        <div class="ans"><small>Asks to look again</small><b>9 · 3 changed to yes</b></div>
+        <div class="ans"><small>Reports</small><b>74 · 9 things taken down</b></div>
+        <div class="ans"><small>Accounts paused</small><b>6 · 1 gone for good</b></div>
+        <div class="ans"><small>When we re-checked 60 of the AI's calls at random</small><b>People disagreed on 1</b></div>
         <div class="ans"><small>Asks from police or courts</small><b>2 · we gave data for 1</b></div>
         <div class="ans"><small>People asking for their data</small><b>14 · all answered</b></div>
       </div>
       <h2 id="dyou">If it's about you</h2>
       <p>We tell you in your inbox what we decided, why, and whether a person or the AI decided it. Think we got it wrong? Ask once to look again, and a different person looks.</p>
+      <a class="dinbox" href="inbox.html">Open your inbox</a>
     </article>
   </div>
 </section>
