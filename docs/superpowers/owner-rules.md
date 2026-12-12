@@ -363,3 +363,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-12 05:42 UTC (card): until the first hire, the owner's one yes is enough for every step that needs two people; each asks "Sure?" and the record marks it "done alone".
 - 2026-12-12 05:43 UTC (card): members' numbers go up first as a staff-only draft ("Draft, members can't see this yet"), then a second person's yes (the owner alone while solo), then live with a quiet "Take it down" and a record line; a quarter's numbers only after the quarter ends.
 - 2026-12-12 06:41 UTC: step 4 staff portal is gold; move the non-staff gallery groups to their own pages (How Ruken decides to ruken.io, the studio's money and what a creator earned to Studio).
+- 2026-12-12 06:59 UTC (card): one address shape for every person's and studio's page, with the @: `ruken.io/@pixelfern`. Studio and staff screens that draw an address with no @ are redrawn to match.
