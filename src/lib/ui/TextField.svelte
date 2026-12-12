@@ -18,6 +18,7 @@
     autocomplete,
     inputmode,
     disabled = false,
+    focusNow = false,
     oninput,
   }: {
     label: string;
@@ -29,13 +30,19 @@
     clear?: boolean;
     type?: "text" | "email" | "url";
     autocomplete?: HTMLInputElement["autocomplete"];
-    inputmode?: HTMLInputElement["inputMode"];
+    inputmode?: "none" | "search" | "text" | "email" | "tel" | "url" | "numeric" | "decimal";
     disabled?: boolean;
+    /** Puts the caret in the field as it shows: the first field of a card, and the catalogue's typing story. */
+    focusNow?: boolean;
     oninput?: (value: string) => void;
   } = $props();
 
   const id = $props.id();
   let focused = $state(false);
+  let input: HTMLInputElement | undefined = $state();
+  $effect(() => {
+    if (focusNow) input?.focus();
+  });
   const now = $derived(
     error ? "wrong" : most !== undefined && value.length >= most ? "full" : focused ? "typing" : value === "" ? "blank" : "filled",
   );
@@ -45,6 +52,7 @@
   <span class="label">{label}</span>
   <span class="box" class:wrong={error}>
     <input
+      bind:this={input}
       {id}
       {type}
       bind:value
@@ -74,7 +82,7 @@
   .label { font: var(--weight-strong) var(--text-md) / 1 var(--font-text); }
   .box { display: flex; align-items: center; gap: var(--space-2); min-height: var(--field-height); padding: 0 var(--space-2) 0 var(--space-4); border-radius: var(--radius-field); background: var(--field-bg); color: var(--field-ink); }
   .wrong { box-shadow: 0 0 0 var(--ring-width) var(--wrong); }
-  input { flex: 1; min-width: 0; min-height: var(--target-small); border: 0; background: none; color: inherit; font: var(--weight-text) var(--text-lg) / 1 var(--font-text); }
+  input { flex: 1; width: 0; min-width: 0; min-height: var(--target-small); border: 0; background: none; color: inherit; font: var(--weight-text) var(--text-lg) / 1 var(--font-text); }
   input::placeholder { color: var(--field-quiet); }
   input:focus-visible { outline: none; }
   .box:has(input:focus-visible) { outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-gap); }

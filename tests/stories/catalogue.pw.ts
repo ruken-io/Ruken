@@ -21,7 +21,7 @@ const index = JSON.parse(readFileSync(join(process.cwd(), "storybook-static/inde
 const stories = Object.values(index.entries).filter((entry) => entry.type === "story");
 
 /** What a person can press, shown on screen. */
-const CONTROLS = "button:not([disabled]), a[href], input:not([type=hidden]), textarea, select, [role=switch]:not([disabled]), [role=tab]:not([disabled]), [role=radio]:not([disabled]), [tabindex='0']";
+const CONTROLS = "button:not([disabled]), a[href], input:not([type=hidden]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [role=switch]:not([disabled]), [role=tab]:not([disabled]), [role=radio]:not([disabled]), [tabindex='0']";
 
 async function problems(page: Page): Promise<string[]> {
   return page.evaluate((selector) => {
@@ -89,7 +89,11 @@ for (const story of stories) {
       const ring = await page.evaluate(() => {
         const focused = document.activeElement;
         if (!(focused instanceof HTMLElement) || focused === document.body) return null;
-        return { visible: focused.matches(":focus-visible"), outline: getComputedStyle(focused).outlineStyle };
+        // A field draws its ring on the box around it (`.box:has(input:focus-visible)`), so the ring may sit on the
+        // control or on one of the two boxes that hold it.
+        const holders = [focused, focused.parentElement, focused.parentElement?.parentElement];
+        const drawn = holders.find((el) => el instanceof HTMLElement && getComputedStyle(el).outlineStyle !== "none");
+        return { visible: focused.matches(":focus-visible"), outline: drawn ? "drawn" : "none" };
       });
       expect(ring, "Tab reached nothing").not.toBeNull();
       expect(ring?.visible).toBe(true);
@@ -106,6 +110,14 @@ for (const story of stories) {
         // Tabs choose as the focus moves (the arrows, as a tab list works), so Enter and Space have nothing left to
         // do there: an arrow must choose the next tab instead.
         const onTab = await page.evaluate(() => document.activeElement?.getAttribute("role") === "tab");
+        // A field takes typing, not presses: there a letter must land in it.
+        if (await page.evaluate((typed) => document.activeElement?.matches(typed) ?? false, TYPED)) {
+          const before = await page.evaluate(() => (document.activeElement as HTMLInputElement).value);
+          const numeric = await page.evaluate(() => /numeric|tel|decimal/.test(document.activeElement?.getAttribute("inputmode") ?? ""));
+          await page.keyboard.type(numeric ? "1" : "a");
+          expect(await page.evaluate(() => (document.activeElement as HTMLInputElement).value), "typing put nothing in the field").not.toBe(before);
+          return;
+        }
         await stepOffChosen(page);
         await countPresses(page);
         await page.keyboard.press(onTab ? "ArrowRight" : key === " " ? "Space" : key);
@@ -118,6 +130,7 @@ for (const story of stories) {
       await page.goto(storyPath(story.id));
       await storyHasSettled(page);
       test.skip((await firstControl(page).count()) === 0, "nothing here takes a press: it is busy");
+      test.skip(await isField(firstControl(page)), "a field shows its ring while it holds the caret, as it should");
       await firstControl(page).click();
       expect(await ringShows(page)).toBe(false);
     });
@@ -128,9 +141,9 @@ for (const story of stories) {
       await page.goto(storyPath(story.id));
       await storyHasSettled(page);
       const control = firstControl(page);
-      if ((await control.count()) === 0) {
+      if ((await control.count()) === 0 || (await isField(control))) {
         await phone.close();
-        test.skip(true, "nothing here takes a press: it is busy");
+        test.skip(true, "nothing here takes a press (it is busy), or it is a field, which shows its ring while typed in");
       }
       await control.evaluate((el) => {
         (window as unknown as { pressed: number }).pressed = 0;
@@ -143,6 +156,11 @@ for (const story of stories) {
     });
   });
 }
+
+/** A control that takes typing: a text box of any kind, or several lines. */
+const TYPED = "textarea, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=file]):not([type=range])";
+
+const isField = (control: ReturnType<typeof firstControl>) => control.evaluate((el, typed) => el.matches(typed), TYPED);
 
 /** The first control a person sees in the story that takes a press now: not busy, not behind an open card. */
 function firstControl(page: Page) {

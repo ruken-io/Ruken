@@ -41,7 +41,7 @@
   .search { display: grid; gap: var(--space-2); width: 100%; }
   .box { display: flex; align-items: center; gap: var(--space-2); min-height: var(--field-height); padding: 0 var(--space-2) 0 var(--space-4); border-radius: var(--radius-field); background: var(--field-bg); color: var(--field-ink); }
   .box:has(input:focus-visible) { outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-gap); }
-  input { flex: 1; min-width: 0; min-height: var(--target-small); border: 0; background: none; color: inherit; font: var(--weight-text) var(--text-lg) / 1 var(--font-text); appearance: none; }
+  input { flex: 1; width: 0; min-width: 0; min-height: var(--target-small); border: 0; background: none; color: inherit; font: var(--weight-text) var(--text-lg) / 1 var(--font-text); appearance: none; }
   input::-webkit-search-cancel-button { display: none; }
   input::placeholder { color: var(--field-quiet); }
   input:focus-visible { outline: none; }

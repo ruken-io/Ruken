@@ -79,6 +79,23 @@
     } else if (!open && dialog.open) shut();
   });
 
+  // The typing shape (components.md section 5): with the phone's own keyboard up over a field in the card, the card
+  // sits just above the keyboard and shows only its field and button, so both stay in view.
+  let keyboardUp = $state(0);
+  let typingInside = $state(false);
+  $effect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    const measure = () => (keyboardUp = Math.max(0, innerHeight - view.height - view.offsetTop));
+    view.addEventListener("resize", measure);
+    view.addEventListener("scroll", measure);
+    return () => {
+      view.removeEventListener("resize", measure);
+      view.removeEventListener("scroll", measure);
+    };
+  });
+  const typing = $derived(typingInside && keyboardUp > innerHeight * 0.2);
+
   $effect(() => {
     if (onback !== undefined && now === "open") go("step");
     else if (onback === undefined && now === "stacked") go("back");
@@ -90,6 +107,10 @@
   tabindex="-1"
   class="card {look}"
   class:rk-glass-heavy={look === "glass"}
+  class:typing
+  style:--keyboard-up={typing ? `${keyboardUp / 16}rem` : undefined}
+  onfocusin={(event) => (typingInside = (event.target as Element).matches("input, textarea"))}
+  onfocusout={() => (typingInside = false)}
   aria-label={now === "asking" ? words.card.leaveTitle : title}
   data-state={now}
   oncancel={(event) => {
@@ -155,6 +176,8 @@
   /* A solid card's row hides what scrolls under it; a glass card is one glass surface, so its row adds none. */
   .card:not(.glass) .actions { background: var(--felt); }
   .glass .actions { box-shadow: none; }
+  .typing { bottom: var(--keyboard-up); max-height: calc(100dvh - var(--keyboard-up)); }
+  .typing .top, .typing :global(.hints) { display: none; }
   @media not ((max-width: 37.5rem) and (orientation: portrait)) {
     .card { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(var(--card-width-tablet), 100% - var(--space-6)); max-height: calc(100vh - var(--space-6)); border-radius: var(--radius-card); padding: var(--space-6) var(--space-7); animation-name: appear; }
     .card::before { display: none; }

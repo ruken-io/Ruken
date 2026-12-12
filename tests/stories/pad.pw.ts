@@ -113,3 +113,27 @@ test("the gamepad help button shows only while a pad is in use, and asks for hel
   await pressPad(page, PAD.a);
   await expect(page.locator("body")).toHaveAttribute("data-asked", "yes");
 });
+
+test("the gamepad keyboard types with A, deletes with X, and Menu puts it away", async ({ page }) => {
+  await open(page, "GamepadKeyboard, letters");
+  const field = page.getByRole("textbox", { name: "Name your game" });
+  const keys = page.getByRole("group", { name: "Keyboard" });
+  await expect(keys).toHaveAttribute("data-state", "letters");
+  // The ring starts on "e", in the middle of the top row, as the mockup lights it; right moves it to "r".
+  await expect.poll(() => focusedName(page)).toBe("e");
+  await pressPad(page, PAD.right);
+  await expect.poll(() => focusedName(page)).toBe("r");
+  await pressPad(page, PAD.a);
+  await expect(field).toHaveValue("Frogr");
+  await pressPad(page, PAD.x);
+  await expect(field).toHaveValue("Frog");
+  await pressPad(page, PAD.menu);
+  await expect(keys).toHaveCount(0);
+});
+
+test("the numbers keyboard has only numbers, Delete and Done", async ({ page }) => {
+  await open(page, "GamepadKeyboard, numbers");
+  const keys = page.getByRole("group", { name: "Keyboard" });
+  await expect(keys).toHaveAttribute("data-state", "numbers");
+  await expect(keys.getByRole("button")).toHaveText(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "Delete", "Done"]);
+});

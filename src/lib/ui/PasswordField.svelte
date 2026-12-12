@@ -1,7 +1,6 @@
 <!-- A password box with Show and Hide (components.md section 5). States: blank, typed, too short, wrong, and locked
      after too many tries; the page passes the words for short and wrong. -->
 <script lang="ts">
-  import Icon from "./Icon.svelte";
   import FieldError from "./FieldError.svelte";
   import Hint from "./Hint.svelte";
   import { words } from "../words/en.ts";
@@ -35,7 +34,7 @@
       aria-invalid={line ? true : undefined}
       aria-describedby={line || hint ? `${id}-line` : undefined}
     />
-    <button class="eye" type="button" aria-label={shown ? words.field.hidePassword : words.field.showPassword} aria-pressed={shown} disabled={locked} onclick={() => (shown = !shown)}><Icon name={shown ? "lock" : "info"} size="small" /></button>
+    <button class="eye" type="button" aria-label={shown ? words.field.hidePassword : words.field.showPassword} aria-pressed={shown} disabled={locked} onclick={() => (shown = !shown)}>{shown ? words.field.hide : words.field.show}</button>
   </span>
   {#if line}<FieldError id="{id}-line" text={line} />{:else if hint}<Hint id="{id}-line" text={hint} />{/if}
 </label>
@@ -47,9 +46,9 @@
   .box:has(input:focus-visible) { outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-gap); }
   .wrong { box-shadow: 0 0 0 var(--ring-width) var(--wrong); }
   [data-state="locked"] .box { opacity: 0.6; }
-  input { flex: 1; min-width: 0; min-height: var(--target-small); border: 0; background: none; color: inherit; font: var(--weight-text) var(--text-lg) / 1 var(--font-text); }
+  input { flex: 1; width: 0; min-width: 0; min-height: var(--target-small); border: 0; background: none; color: inherit; font: var(--weight-text) var(--text-lg) / 1 var(--font-text); }
   input::placeholder { color: var(--field-quiet); }
   input:focus-visible { outline: none; }
-  .eye { display: grid; place-items: center; flex: none; width: var(--target-small); height: var(--target-small); border: 0; border-radius: var(--radius-round); background: none; color: var(--field-quiet); cursor: pointer; }
+  .eye { flex: none; min-width: var(--target-small); min-height: var(--target-small); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-chip); background: none; color: var(--field-ink); font: var(--weight-strong) var(--text-sm) / 1 var(--font-text); cursor: pointer; }
   @media (max-width: 37.5rem) and (orientation: portrait) { .box { min-height: var(--field-height-phone); } input { font-size: var(--text-md); } }
 </style>

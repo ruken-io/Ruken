@@ -7,6 +7,7 @@
 //   the lit place there (owner, 2026-12-06 00:28 and 00:34 UTC);
 // - the right stick scrolls the box the ring is in, or the page (14:33 UTC);
 // - the middle button asks for the gamepad help card (`PAD_HELP`, 00:28 UTC);
+// - X and Menu delete a letter and say Done on the gamepad keyboard (`PAD_ERASE`, `PAD_DONE`);
 // - View held for a second asks for Ruken's menu over a game (the play screen listens for `PAD_MENU`).
 // While a pad is in use the page carries `data-pad="on"` on <html>, so the gamepad help button shows only then; a
 // touch, a click or a key takes it off.
@@ -22,6 +23,10 @@ export const PAD_MENU = "rk-pad-menu";
 
 /** Sent on the window when the gamepad asks for its help card. */
 export const PAD_HELP = "rk-pad-help";
+
+/** Sent on the window for X and Menu, which only the gamepad keyboard answers: delete a letter, and Done. */
+export const PAD_ERASE = "rk-pad-erase";
+export const PAD_DONE = "rk-pad-done";
 
 /** How far one push of the right stick scrolls, as a share of the box it scrolls. */
 const SCROLL_SHARE = 0.4;
@@ -443,6 +448,8 @@ export function startPad(options: PadOptions): () => void {
     else if (what === "scrollUp") scroll(-1);
     else if (what === "scrollDown") scroll(1);
     else if (what === "help") dispatchEvent(new CustomEvent(PAD_HELP));
+    else if (what === "erase") dispatchEvent(new CustomEvent(PAD_ERASE));
+    else if (what === "done") dispatchEvent(new CustomEvent(PAD_DONE));
     else move(what);
   }
 
