@@ -103,6 +103,10 @@
   .foot small { grid-column: 1 / -1; font: 400 .95rem/1.4 var(--font-text); color: var(--sage); }
   /* The rate shows only once there are real numbers (owner card 2026-12-11 20:43 UTC); #home.rateon draws it then. */
   .rate .r1 { display: none; } body.rateon .rate .r1 { display: block; } body.rateon .rate .r0 { display: none; }
+  /* By the time the rate shows, Ruken is no longer free (owner 2026-12-12 03:20 UTC): the hero and price band show the price. */
+  #s-home .say .r1, #price .r1 { display: none; } body.rateon #s-home .say .r0, body.rateon #price .r0 { display: none; }
+  body.rateon #s-home .say .r1 { display: inline; } body.rateon #price .r1 { display: block; }
+  body.rateon #price .amount.r1 { margin-bottom: 14px; }
   body.signedin #s-home .sin { display: none; }
   #s-home .feedb { display: none; } body.signedin #s-home .feedb { display: inline-flex; } body.signedin #s-home .startb { display: none; }
 
@@ -648,7 +652,7 @@
     </div>
     <div class="lwords">
       <div class="lplate"><h1 id="lh1"><span><span>Quick, fun games.</span></span><span><span>Play anywhere.</span></span></h1>
-      <div class="say"><p>Ruken is a feed of short game clips. Tap Play and you're in, right here in your browser.</p><p>Nothing to download. Free while Ruken is in public beta.</p></div></div>
+      <div class="say"><p>Ruken is a feed of short game clips. Tap Play and you're in, right here in your browser.</p><p>Nothing to download. <span class="r0">Free while Ruken is in public beta.</span><span class="r1">$9.99 a month for every game.</span></p></div></div>
       <p class="lbtn"><button class="main solid pf startb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Start playing</button><button class="main solid pf feedb" onclick="location.href='feed-a-reels.html'"><i data-icon="play"></i>Back to the feed</button></p>
       <p class="news"><a href="studio.html#home.signedout">New: send your game in from Studio, step by step <i data-icon="next"></i></a></p>
     </div>
@@ -691,8 +695,9 @@
     <h2 id="lprice">One price. Every game.</h2>
     <div class="lprice">
       <div>
-        <p class="amount"><span>Free</span> while Ruken is in public beta</p>
-        <p class="after">Then $9.99 a month, once Ruken launches.</p>
+        <p class="amount r0"><span>Free</span> while Ruken is in public beta</p>
+        <p class="after r0">Then $9.99 a month, once Ruken launches.</p>
+        <p class="amount r1"><span>$9.99</span> a month</p>
         <p><button class="outline joinb" onclick="location.href='join.html#join.signedout'">Join Ruken</button></p>
       </div>
       <ul class="perks"><li>Play every game on Ruken</li><li>Your money helps pay the makers whose games you play</li><li>Cancel any time in Settings</li></ul>

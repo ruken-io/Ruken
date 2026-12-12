@@ -331,3 +331,4 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-12 03:06 UTC: gore is allowed in 18+ games; the no-gore rule covers only clips and pictures.
 - 2026-12-12 03:08 UTC (card): the landing's For players band lists search by name, like/save/repost, and friends' faces on a clip they liked.
 - 2026-12-12 03:17 UTC: the landing says "No slop", not "No junk".
+- 2026-12-12 03:20 UTC: once the landing shows real acceptance-rate numbers, Ruken is no longer free; that state shows the price ($9.99 a month) instead of the public-beta free lines.
