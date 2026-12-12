@@ -1,0 +1,4 @@
+- Current task: the component and architecture map of every page (owner rule 2026-12-11 18:05 UTC), docs only, in docs/superpowers/map/.
+- Last commit: 53f1998 at 2026-12-12 06:45 UTC (the branch start, main).
+- Next step: write the shared components file and one file per page, then open the draft pull request.
+- Open decisions: none yet; open questions go to the owner one card at a time.
