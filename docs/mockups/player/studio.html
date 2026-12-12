@@ -13,7 +13,7 @@
      Each room edits one part of the game page (game.html), so the maker can change everything players see.
      Hashes: #home (Studio, what + opens) #c-home #c-pick #c-up #c-say #c-sent #c-clip #c-link (Creator studio) #games #gamesempty #q-name #q-clips #q-kind #q-age #q-when #check #waiting #sentback #live
      #r-page #r-post #r-store #x-kind #x-price #r-ach #a-new #r-numbers #r-reviews #r-talks #takeoff #changed #q-maker #q-files (.copy .nostart .godot .unreal) #golive #r-version #offhome #throwq
-     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty #helpans(.sent) #bundle #shares(.asked) #langcheck #verify.vno #sale.toosoon #sharesyes #undoq #closeq #live.prelaunch.held; add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
+     #q-line #q-about #q-facts #agree #team (.invitep .rolep .sent .leavep) #joinstudio #games.asks #games.switchp #okchange #verify (.biz = studio tick, .vsent) #studiohome #agent(.newkey) #preview #autocheck #versions(.rollq .rollback) #kit #sale #money #langs #history (.undone) #help #notify #live.prelaunch #sentback.appealp #inbox #inboxempty #helpans(.sent) #bundle #shares(.asked) #langcheck #verify.vno #sale.toosoon #sharesyes #undoq #closeq #live.prelaunch.held #statement(.lineqp .lasked) #cashout(.btc .sol .cr) #addpay(.wallet .nobank .payfail .paydone .cr) #tax(.nonus .taxdone .cr) #cpool(.cpoff .cpfoff .cpasked) #bringfan(.bfnone) #splitview #c-earn(.enone .cnew .cosaved) #c-stmt(.lineqp .lasked) #money(.cosaved); add .nothing to a room (#r-store.nothing #r-ach.nothing #r-numbers.nothing
      #r-reviews.nothing #r-talks.nothing #r-page.nothing) for its empty state. */
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
@@ -1397,6 +1397,27 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
 
 #s-agent b { overflow-wrap: anywhere; }
 /*CFX-END*/
+
+/*MONEY-START mockup step 4 (2026-12-12): maker money, creator pool, Bring a fan, the public split page, what a creator earned. */
+  body.statement #s-statement, body.cashout #s-cashout, body.addpay #s-addpay, body.tax #s-tax, body.cpool #s-cpool, body.bringfan #s-bringfan,
+  body.splitview #s-splitview, body.c-earn #s-c-earn, body.c-stmt #s-c-stmt { display: block; }
+  body.lineqp .rdim { display: block; } body.lineqp #lineqp { display: flex; }
+  .ans.tot b { font: 600 1.35rem/1.2 var(--font-text); } .ans.tot small { color: var(--chalk); font-weight: 600; }
+  .kchips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kchips button { min-height: 48px; padding: 0 16px; border-radius: 16px; background: var(--felt-raised); font: 600 1rem/1 var(--font-text); color: var(--chalk); }
+  .kchips button.on { background: var(--felt-deep, #0b2421); color: var(--pay-light); }
+  .kchips button.on::after { content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 8px; vertical-align: -2px; background: var(--tk); }
+  .cfw2 { display: grid; gap: 14px; } .cfw2 label { display: grid; gap: 6px; font: 600 1rem/1.2 var(--font-text); }
+  .cfld { min-height: 56px; display: flex; align-items: center; padding: 0 16px; border-radius: 14px; background: rgb(255 255 255 / .94); color: var(--felt-deep, #0b2421); font: 400 1.08rem/1.2 var(--font-text); }
+  .cfld .caret { display: inline-block; width: 2px; height: 1.2em; margin-left: 2px; background: var(--felt-deep, #0b2421); }
+  .cfcard .by { font: 400 .92rem/1.3 var(--font-text); color: var(--sage); text-align: center; }
+  .earnc { grid-template-columns: 48px minmax(0, 1fr) 22px; display: grid; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; }
+  .earnc b { display: block; font: 600 1.1rem/1.2 var(--font-text); } .earnc small { display: block; margin-top: 4px; color: var(--sage); font: 400 .95rem/1.3 var(--font-text); } .earnc > .icon { width: 22px; height: 22px; color: var(--sage); }
+  .earnc, .earnc:visited { color: var(--chalk); text-decoration: none; } body.cnone .earnc { display: none; }
+  #s-cpool .prices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body.cpoff #s-cpool .card.sw i { background: var(--felt); } body.cpoff #s-cpool .card.sw i::after { right: auto; left: 4px; background: var(--sage); }
+  @media (max-width: 600px) and (orientation: portrait) { #s-cashout .choices { grid-template-columns: 1fr; } }
+/*MONEY-END*/
 </style>
 </head>
 <body class="games">
@@ -1448,6 +1469,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   <div class="col">
     <div class="head"><h1>Creator studio</h1><a class="main solid pf" href="#c-pick" data-cl="pad:ring"><i data-icon="camera"></i>Post a fan clip</a></div>
     <div class="onairbar"><span class="livedot"></span><span data-off="offair"><b>You're live on Twitch</b><small>Playing Moss Runner. Members see your stream in the feed and on the game's page.</small></span><span data-on="offair"><b>Live on Twitch, but not on Ruken</b><small>You're not playing a Ruken game that allows streams, so it doesn't show on Ruken.</small></span><a class="plain" data-off="offair" href="feed-a-reels.html#live">See it</a></div>
+    <a class="card earnc" href="#c-earn"><span class="ri sm"><i data-icon="coin"></i></span><span><b>What you earned</b><small>$19.30 so far · paid once you're owed $25</small></span><i data-icon="next"></i></a>
     <div class="cempty"><span class="big"><i data-icon="camera"></i></span><h2>No fan clips yet</h2><p class="lede">Post a clip of a game you love. It shows in the feed with your name on it.</p></div>
     <div class="clist">
       <h2>Your fan clips</h2>
@@ -2359,7 +2381,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <button class="room" data-cl="pad:ring" onclick="location.hash='team'"><span class="ri"><i data-icon="you"></i></span><span><b>Team</b><small><span data-off="solo">Mia, Leo, Sam · 1&nbsp;invite waiting</span><span data-on="solo">Just you · invite someone</span></small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='help'"><span class="ri"><i data-icon="help"></i></span><span><b>Help from Ruken</b><small>Ask us anything</small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='verify'"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick</b><small><span data-off="solo">Verified since 2&nbsp;December</span><span data-on="solo">Not yet · see how to get it</span></small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='money'"><span class="ri"><i data-icon="coin"></i></span><span><b>Money</b><small><span data-off="solo">$214.60 on 1&nbsp;January</span><span data-on="solo">Nothing yet</span></small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='money'"><span class="ri"><i data-icon="coin"></i></span><span><b>Money</b><small><span data-off="solo">$588.40 on 15&nbsp;December</span><span data-on="solo">Nothing yet</span></small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='agent'"><span class="ri"><i data-icon="code"></i></span><span><b>AI helpers and keys</b><small>2 keys · versions from GitHub</small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='notify'"><span class="ri"><i data-icon="bell"></i></span><span><b>What we tell you about</b><small>Reviews, reports, sales</small></span><i data-icon="next"></i></button>
       <button class="room" onclick="location.hash='history'"><span class="ri"><i data-icon="clock"></i></span><span><b>History</b><small>Every change, by who</small></span><i data-icon="next"></i></button>
@@ -2670,14 +2692,16 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   </div>
 </section>
 
-<!-- S8 Getting paid -->
+<!-- S8 Getting paid (redrawn at mockup step 4, 2026-12-12): statements are final on the 10th, paid on the 15th once
+     owed $25 (owner card 2026-12-12 02:59 UTC); money waits as USDC and goes out as cash, Bitcoin or Solana (owner
+     2026-12-06 20:20 UTC); the creator pool comes off the top, beside the team shares (owner card 2026-12-11 20:31 UTC). -->
 <section class="scr" id="s-money">
-  <div class="toast" role="status" data-on="reminded tookback"><i data-icon="check"></i><span data-on="reminded">We reminded Leo by text.</span><span data-on="tookback">Ask taken back. Old shares stay.</span></div>
+  <div class="toast" role="status" data-on="reminded tookback cosaved"><i data-icon="check"></i><span data-on="reminded">We reminded Leo by text.</span><span data-on="tookback">Ask taken back. Old shares stay.</span><span data-on="cosaved">Saved. Your next pay comes as Bitcoin.</span></div>
   <header class="top"><button class="round" aria-label="Back to the studio" onclick="location.hash='studiohome'"><i data-icon="back"></i></button><span class="where">Pixel Fern</span></header>
   <div class="col">
-    <div class="rhd"><h1>Money</h1><p class="lede">What Pixel Fern has earned and when it arrives. Only Owners and the people who get a share see this page.</p></div>
-    <div class="empty" data-on="nothing"><span class="big"><i data-icon="coin"></i></span><h2>No money yet</h2><p class="lede">When players buy your extras or play your games, the money shows up here. We pay on the 1st of each month.</p></div>
-    <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 1&nbsp;January</small><b>$214.60</b><span class="flat">Extras $163.30&nbsp;· play time&nbsp;$51.30</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">11 payments</span></div><div class="stat"><small>We pay from</small><b>$25</b><span class="flat">Less than that rolls into next month</span></div></div>
+    <div class="rhd"><h1>Money</h1><p class="lede">Statements are final on the 10th. We pay on the 15th, once you're owed $25. Only Owners and people with a share see this.</p></div>
+    <div class="empty" data-on="nothing"><span class="big"><i data-icon="coin"></i></span><h2>No money yet</h2><p class="lede">When members buy your extras or play your games, the money shows up here.</p></div>
+    <div class="stats" data-off="nothing"><div class="stat"><small>Coming on 15&nbsp;December</small><b>$588.40</b><span class="flat">November, final</span></div><div class="stat"><small>December so far</small><b>$214.60</b><span class="flat">Final on 10&nbsp;January</span></div><div class="stat"><small>Paid this year</small><b>$1,980.15</b><span class="flat">10 payments</span></div></div>
     <div class="card"><div class="ctop"><h2>Who gets a share</h2></div>
       <div data-off="newshares nothing" style="display:contents"><div class="ans"><small>Mia</small><b>60%</b></div><div class="ans"><small>Leo</small><b>40%</b></div></div><div data-on="nothing" style="display:contents"><div class="ans"><small>You</small><b>100%</b></div></div>
       <div data-on="newshares" style="display:contents"><div class="ans"><small>Mia</small><b>50%</b></div><div class="ans"><small>Leo</small><b>40%</b></div><div class="ans"><small>Sam</small><b>10%</b></div></div>
@@ -2686,16 +2710,194 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
       <p class="quiet" data-on="nothing">Just you for now. To share the money, add people in Team first.</p>
       <p class="wait1" data-on="asked"><span class="spin"></span>Waiting for Leo and Sam to say yes</p>
       <div class="cbot"><button class="plain" style="justify-self:start" data-off="asked" data-cl="pad:ring" onclick="location.hash='shares'">Change shares</button><button class="plain" style="justify-self:start" data-on="asked" onclick="location.hash='shares.asked'">See the ask</button></div></div>
-    <div class="card steps" data-off="nothing leo"><div class="ctop"><h2>Bank and tax</h2></div>
-      <p class="ok"><i data-icon="check"></i><span><b>Bank: ending 4410</b>Mia's share goes here. Paid safely by Coinflow.</span><button class="plain">Change</button></p>
-      <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>3 November.</span><button class="plain">See it</button></p>
+    <div class="card" data-off="nothing"><div class="ctop"><h2>Creator pool</h2></div>
+      <div class="ans"><small>For creators who bring players</small><b>10% of Pixel Fern's money, before shares</b></div>
+      <div class="ans"><small>Split</small><b>Fan clips 70% · streams 30%</b></div>
+      <div class="ans"><small>November</small><b>$64.40 to 6 creators · 38 new players</b></div>
+      <div class="cbot"><button class="plain" onclick="location.hash='cpool'">Change</button></div></div>
+    <div class="card steps" data-off="nothing leo"><div class="ctop"><h2>How you're paid</h2></div>
+      <p class="ok"><i data-icon="check"></i><span><b>Cash to your bank, ending 4410</b>Your share goes here. Coinflow sends it.</span><button class="plain" onclick="location.hash='cashout'">Change</button></p>
+      <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b>3 November.</span><button class="plain" onclick="location.hash='tax.taxdone'">See it</button></p>
       <p class=""><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain" data-off="reminded" onclick="location.hash='money.reminded'">Remind Leo</button><button class="plain dim" data-on="reminded" aria-disabled="true">Reminded</button></p>
     </div>
-    <div class="card steps" data-on="leo"><div class="ctop"><h2>Bank and tax</h2></div>
-      <p class=""><i data-icon="lock"></i><span><b>You haven't added a bank yet</b>Your share waits until you do. A bank or a crypto wallet both work.</span><button class="main solid pri">Add a bank</button></p>
-      <p class=""><i data-icon="edit"></i><span><b>Tax form</b>We need it before we can pay you.</span><button class="plain">Fill it in</button></p>
+    <div class="card steps" data-on="leo"><div class="ctop"><h2>How you're paid</h2></div>
+      <p class=""><i data-icon="lock"></i><span><b>You haven't added a bank yet</b>Your share waits until you do. A bank or a crypto wallet both work.</span><button class="main solid pri" onclick="location.hash='addpay'">Add one</button></p>
+      <p class=""><i data-icon="edit"></i><span><b>Tax form</b>We need it before we can pay you.</span><button class="plain" onclick="location.hash='tax'">Fill it in</button></p>
     </div>
-    <div class="card" data-off="nothing"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026</small><b>$612.40</b><button class="chg">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg">Open</button></div></div>
+    <div class="card"><div class="ctop"><h2>Bring a fan</h2></div>
+      <p class="quiet">Share your link. When someone joins Ruken from it, Pixel Fern gets half their makers' share for a year, whatever they play.</p>
+      <div class="ans" data-off="nothing"><small>Fans you brought</small><b>3 · $8.80 in November</b></div>
+      <div class="cbot"><button class="plain" onclick="location.hash='bringfan'"><i data-icon="link"></i>Your link</button></div></div>
+    <div class="card" data-off="nothing"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026 · final</small><b>$588.40</b><button class="chg" onclick="location.hash='statement'">Open</button></div><div class="ans"><small>October 2026</small><b>$488.95</b><button class="chg" onclick="location.hash='statement'">Open</button></div></div>
+    <p class="quiet">Anyone can see how Pixel Fern's money is shared, but never how much. <button class="link" onclick="location.hash='splitview'">See that page</button></p>
+  </div>
+</section>
+
+<!-- One month's statement, each line open to a question. -->
+<section class="scr" id="s-statement">
+  <div class="toast" role="status" data-on="lasked"><i data-icon="check"></i><span>Sent. A person answers in your Studio inbox.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='money'"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>November 2026</h1><p class="lede">Final on 10 December. Paid on 15 December.</p></div>
+    <div class="card"><div class="ctop"><h2>What Pixel Fern made</h2></div>
+      <div class="ans"><small>Extras sold · 64 sales</small><b>$640.00</b><button class="chg" onclick="location.hash='statement.lineqp'">Ask</button></div>
+      <div class="ans"><small>Ruken keeps 30% of extras</small><b>−$192.00</b></div>
+      <div class="ans"><small>Members' pool · 1,240 hours played</small><b>$196.00</b><button class="chg" onclick="location.hash='statement.lineqp'">Ask</button></div>
+      <div class="ans"><small>Bring a fan · 3 fans</small><b>$8.80</b><button class="chg" onclick="location.hash='statement.lineqp'">Ask</button></div>
+      <div class="ans"><small>Creator pool · 10% of game money</small><b>−$64.40</b><button class="chg" onclick="location.hash='statement.lineqp'">Ask</button></div>
+      <div class="ans tot"><small>Pixel Fern's money</small><b>$588.40</b></div>
+    </div>
+    <div class="card"><div class="ctop"><h2>Shared out</h2></div>
+      <div class="ans"><small>Mia · 60%</small><b>$353.04 · cash to bank ending 4410</b></div>
+      <div class="ans"><small>Leo · 40%</small><b>$235.36 · waits until Leo adds a bank</b></div>
+    </div>
+    <button class="plain"><i data-icon="dl"></i>Save as a file</button>
+  </div>
+</section>
+
+<!-- How you want your money: cash, Bitcoin or Solana. Money waits as USDC until payday. -->
+<section class="scr" id="s-cashout">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash=document.body.classList.contains('cr')?'c-earn':'money'"><i data-icon="back"></i></button><span class="where"><span data-off="cr">Pixel Fern · Money</span><span data-on="cr">What you earned</span></span></header>
+  <div class="col">
+    <div class="rhd"><h1>How do you want your money?</h1><p class="lede">Pick a way for each payday. Change it any time before the 10th.</p></div>
+    <div class="choices">
+      <button class="choice" data-cl="!btc.!sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol)/g,'')"><b>Cash</b><span>To your bank, ending 4410</span></button>
+      <button class="choice" data-cl="btc:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol)/g,'')+'.btc'"><b>Bitcoin</b><span>To your Bitcoin wallet</span></button>
+      <button class="choice" data-cl="sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol)/g,'')+'.sol'"><b>Solana</b><span>To your Solana wallet</span></button>
+    </div>
+    <label class="field" data-on="btc sol"><span><span data-on="btc">Your Bitcoin wallet address</span><span data-on="sol">Your Solana wallet address</span></span><div class="area one tbox"><span data-on="btc">bc1q9h4u…7xk2</span><span data-on="sol">7Gm2Lp…Wq9T</span><span class="caret"></span></div></label>
+    <div class="card"><div class="ans"><small><span data-off="cr">On 15 December you'd get about</span><span data-on="cr">On 15 January you'd get about</span></small><b><span data-off="btc sol"><span data-off="cr">$353.04 in your bank</span><span data-on="cr">$34.10 in your bank</span></span><span data-on="btc"><span data-off="cr">0.0035 Bitcoin</span><span data-on="cr">0.0003 Bitcoin</span></span><span data-on="sol"><span data-off="cr">1.8 Solana</span><span data-on="cr">0.17 Solana</span></span></b></div></div>
+    <p class="note"><i data-icon="info"></i><span>Until payday we keep everyone's money as USDC, a digital dollar, so it doesn't change. Coinflow sends it the way you pick.</span></p>
+    <button class="main solid sendbar" onclick="location.hash=document.body.classList.contains('cr')?'c-earn.cosaved':'money.cosaved'">Save</button>
+  </div>
+</section>
+
+<!-- Add a bank or a crypto wallet: Coinflow's form inside our page, in our colours. -->
+<section class="scr" id="s-addpay">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash=document.body.classList.contains('cr')?'c-earn':'money.leo'"><i data-icon="back"></i></button><span class="where"><span data-off="cr">Pixel Fern · Money</span><span data-on="cr">What you earned</span></span></header>
+  <div class="col">
+    <div class="rhd"><h1>Where should we pay you?</h1><p class="lede">Coinflow does the paying, so Ruken never sees your bank details.</p></div>
+    <div class="kchips cfpick"><button data-cl="!wallet:on" onclick="location.hash=location.hash.slice(1).replace('.wallet','')">A bank</button><button data-cl="wallet:on" onclick="location.hash=location.hash.slice(1).replace('.wallet','')+'.wallet'">A crypto wallet</button></div>
+    <p class="note" data-on="nobank"><i data-icon="info"></i><span>Coinflow can't pay to banks in your country yet. A crypto wallet works everywhere.</span></p>
+    <div class="card cfcard" data-off="paydone">
+      <div class="cfw2" data-off="wallet nobank">
+        <label>Country<span class="cfld">United States</span></label>
+        <label>Name on the account<span class="cfld">Mia Torres</span></label>
+        <label>Routing number<span class="cfld">021 000 021</span></label>
+        <label>Account number<span class="cfld">•••• •••• 4410<span class="caret"></span></span></label>
+      </div>
+      <div class="cfw2" data-on="wallet nobank">
+        <label>Which money<span class="cfld">USDC, Bitcoin or Solana</span></label>
+        <label>Wallet address<span class="cfld">7Gm2Lp…Wq9T<span class="caret"></span></span></label>
+        <p class="quiet">Check it twice. Money sent to a wrong address can't come back.</p>
+      </div>
+      <p class="bad1" data-on="payfail">Coinflow couldn't check that account. Look at the numbers, then try again.</p>
+      <button class="main solid"><span data-off="payfail">Save</span><span data-on="payfail"><i data-icon="restart"></i>Try again</span></button>
+      <p class="by">Coinflow keeps your details safe.</p>
+    </div>
+    <div class="empty" data-on="paydone"><span class="big"><i data-icon="check"></i></span><h2>You're set</h2><p class="lede"><span data-off="wallet nobank">We pay to the bank ending 4410 on the 15th.</span><span data-on="wallet nobank">We pay to your wallet on the 15th.</span></p><button class="main solid" onclick="location.hash=document.body.classList.contains('cr')?'c-earn':'money'">Done</button></div>
+  </div>
+</section>
+
+<!-- The tax form. -->
+<section class="scr" id="s-tax">
+  <header class="top"><button class="round" aria-label="Back" onclick="location.hash=document.body.classList.contains('cr')?'c-earn':'money'"><i data-icon="back"></i></button><span class="where"><span data-off="cr">Pixel Fern · Money</span><span data-on="cr">What you earned</span></span></header>
+  <div class="col">
+    <div class="rhd"><h1>Tax form</h1><p class="lede"><span data-off="taxdone">The law says we need this before we pay you. It takes about two minutes.</span><span data-on="taxdone">Done on 3 November. Change it if anything moved.</span></p></div>
+    <div class="fgroup"><h3>Where do you pay tax?</h3><div class="tags"><button data-cl="!nonus:on" onclick="location.hash=location.hash.slice(1).replace('.nonus','')">The United States</button><button data-cl="nonus:on" onclick="location.hash=location.hash.slice(1).replace('.nonus','')+'.nonus'">Somewhere else</button></div></div>
+    <label class="field"><span>Your full legal name</span><div class="area one">Mia Torres</div></label>
+    <label class="field" data-off="nonus"><span>Social Security number</span><div class="area one">•••-••-4417</div></label>
+    <label class="field" data-on="nonus"><span>Country</span><div class="area one">Canada</div></label>
+    <label class="field" data-on="nonus"><span>Tax number from your country (if you have one)</span><div class="area one">•••••4417</div></label>
+    <label class="field"><span>Home address</span><div class="area one">12 Fern Road, Austin, TX 78701</div></label>
+    <p class="quiet">We only share it with the tax office when the law says so.</p>
+    <button class="main solid sendbar" data-off="taxdone" onclick="location.hash=location.hash.slice(1).replace('tax','money')">Sign and send</button>
+    <button class="plain" data-on="taxdone">Change it</button>
+  </div>
+</section>
+
+<!-- Creator pool: the maker sets how much goes to creators and the clips-to-streams split (owner 2026-12-06 20:54 UTC).
+     It comes off the top of the studio's money, so a change asks every person with a share, like Change shares. -->
+<section class="scr" id="s-cpool">
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='money'"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Creator pool</h1><p class="lede">Pay the creators whose fan clips and streams bring you new players.</p></div>
+    <div class="note" data-on="cpfoff"><i data-icon="info"></i><span>Fan clips and streams are off for all your games, so there's nobody to pay. Turn them on in a game's In the feed.</span></div>
+    <div class="card sw" data-off="cpfoff"><b>Pay creators</b><small>Starts next month, after everyone with a share says yes.</small><i></i></div>
+    <div data-off="cpoff cpfoff" style="display:contents">
+    <div class="fgroup"><h3>How much of Pixel Fern's money</h3><div class="prices sm3"><button>5%</button><button class="on">10%</button><button>15%</button><button>20%</button></div></div>
+    <div class="fgroup"><h3>How it splits</h3><div class="card"><div class="pct"><span>Fan clips</span><span class="box">70<small>%</small></span></div><div class="pct"><span>Streams</span><span class="box">30<small>%</small></span></div></div></div>
+    <p class="quiet">Each creator's part follows how many people tapped Play from their clip or stream and then played 15 minutes or more.</p>
+    <div class="card"><div class="ctop"><h2>Last month</h2></div><div class="ans"><small>Paid to creators</small><b>$64.40 to 6 creators</b></div><div class="ans"><small>New players they brought</small><b>38</b></div><div class="ans"><small>Most players brought</small><b>rosaplays · 11 · fan clips</b></div></div>
+    </div>
+    <p class="wait1" data-on="cpasked"><span class="spin"></span>Waiting for Leo to say yes. Until then, 10% stays.</p>
+    <button class="main solid sendbar" data-off="cpasked cpfoff" onclick="location.hash='cpool.cpasked'">Ask everyone</button>
+  </div>
+</section>
+
+<!-- Bring a fan (owner card 2026-12-12 02:54 UTC): half of a brought member's makers' share for their first 12 months. -->
+<section class="scr" id="s-bringfan">
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='money'"><i data-icon="back"></i></button><span class="where">Pixel Fern · Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Bring a fan</h1><p class="lede">When someone joins Ruken from your link, Pixel Fern gets half of their makers' share for 12 months, whatever they play.</p></div>
+    <div class="card"><div class="ctop"><h2>Your link</h2></div><div class="ans"><b>ruken.io/join/pixelfern</b><button class="cp cpx">Copy</button></div>
+      <div class="cbot"><button class="plain"><i data-icon="share"></i>Share</button><button class="plain"><i data-icon="games"></i>Show the QR code</button></div></div>
+    <div class="empty" data-on="bfnone"><span class="big"><i data-icon="you"></i></span><h2>No fans yet</h2><p class="lede">Put your link where your players are: your itch.io page, your videos, your posts.</p></div>
+    <div class="card" data-off="bfnone"><div class="ctop"><h2>Fans you brought</h2></div>
+      <div class="ans"><small>3 fans · joined from your link</small><b>$8.80 in November</b></div>
+      <div class="ans"><small>First one ends</small><b>4 August 2027</b></div></div>
+    <p class="quiet">It comes from the members' pool, never from the fan. Someone who was already a member doesn't count.</p>
+  </div>
+</section>
+
+<!-- The public split page: how a studio's money is shared, never how much. -->
+<section class="scr" id="s-splitview">
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='money'"><i data-icon="back"></i></button><span class="where">ruken.io/pixelfern/money</span></header>
+  <div class="col">
+    <div class="rhd"><small>What anyone can see</small><h1>How Pixel Fern's money is shared</h1><p class="lede">Every studio on Ruken has this page. It shows shares, never amounts.</p></div>
+    <div class="card"><div class="ctop"><h2>When you buy an extra</h2></div><div class="ans"><small>Pixel Fern</small><b>70%</b></div><div class="ans"><small>Ruken</small><b>30%</b></div></div>
+    <div class="card"><div class="ctop"><h2>When members play</h2></div><p class="quiet">Half of every membership goes into the members' pool. Each game gets the part of it that matches the hours members played.</p></div>
+    <div class="card"><div class="ctop"><h2>Inside Pixel Fern</h2></div><div class="ans"><small>Creators who bring players</small><b>10%, first</b></div><div class="ans"><small>Mia</small><b>60% of the rest</b></div><div class="ans"><small>Leo</small><b>40% of the rest</b></div></div>
+  </div>
+</section>
+
+<!-- What a creator earned (Creator studio). Paid on slice 10's rails: final on the 10th, paid on the 15th from $25. -->
+<section class="scr" id="s-c-earn">
+  <div class="toast" role="status" data-on="cosaved"><i data-icon="check"></i><span>Saved. Your next pay comes as Bitcoin.</span></div>
+  <header class="top"><button class="round" aria-label="Back to the Creator studio" onclick="location.hash='c-home'"><i data-icon="back"></i></button><span class="where">Creator studio</span></header>
+  <div class="col">
+    <div class="rhd"><h1>What you earned</h1><p class="lede">Makers who turn on a creator pool pay you when your clips and streams bring them players.</p></div>
+    <div class="empty" data-on="enone"><span class="big"><i data-icon="coin"></i></span><h2>Nothing yet</h2><p class="lede">When someone taps Play on your clip or stream and plays 15 minutes, you earn from that game's creator pool.</p></div>
+    <div data-off="enone" style="display:contents">
+    <div class="stats"><div class="stat"><small>You're owed</small><b>$19.30</b><span class="flat">Under $25, so it rolls on</span></div><div class="stat"><small>December so far</small><b>$14.80</b><span class="flat">Final on 10&nbsp;January</span></div><div class="stat"><small>Coming on 15&nbsp;January</small><b>$34.10</b><span class="flat">If December stays the same</span></div></div>
+    <div class="card"><div class="ctop"><h2>Where it came from</h2></div>
+      <div class="ans"><small>Moss Runner · Pixel Fern · fan clips</small><b>11 new players · $8.30</b></div>
+      <div class="ans"><small>Frog Inn · Frog Friends · streams</small><b>4 new players · $4.10</b></div>
+      <div class="ans"><small>Night Lap · Mia</small><b>No creator pool</b></div>
+    </div>
+    <div class="card steps"><div class="ctop"><h2>How you're paid</h2></div>
+      <p class="ok" data-off="cnew"><i data-icon="check"></i><span><b>Cash to your bank, ending 0912</b>Coinflow sends it.</span><button class="plain" onclick="location.hash='cashout.cr'">Change</button></p>
+      <p class="" data-on="cnew"><i data-icon="lock"></i><span><b>Add a bank or a crypto wallet</b>Your money waits until you do.</span><button class="main solid pri" onclick="location.hash='addpay.cr'">Add one</button></p>
+      <p class="ok" data-off="cnew"><i data-icon="check"></i><span><b>Tax form done</b>20 October.</span><button class="plain" onclick="location.hash='tax.cr.taxdone'">See it</button></p>
+      <p class="" data-on="cnew"><i data-icon="edit"></i><span><b>Tax form</b>We need it before we can pay you.</span><button class="plain" onclick="location.hash='tax.cr'">Fill it in</button></p>
+    </div>
+    <div class="card"><div class="ctop"><h2>Statements</h2></div><div class="ans"><small>November 2026 · final</small><b>$12.40</b><button class="chg" onclick="location.hash='c-stmt'">Open</button></div><div class="ans"><small>October 2026</small><b>$6.90</b><button class="chg" onclick="location.hash='c-stmt'">Open</button></div></div>
+    </div>
+  </div>
+</section>
+<section class="scr" id="s-c-stmt">
+  <div class="toast" role="status" data-on="lasked"><i data-icon="check"></i><span>Sent. A person answers in your inbox.</span></div>
+  <header class="top"><button class="round" aria-label="Back to What you earned" onclick="location.hash='c-earn'"><i data-icon="back"></i></button><span class="where">What you earned</span></header>
+  <div class="col">
+    <div class="rhd"><h1>November 2026</h1><p class="lede">Final on 10 December. Under $25, so it rolls on to January.</p></div>
+    <div class="card"><div class="ctop"><h2>What you made</h2></div>
+      <div class="ans"><small>Moss Runner · 11 new players from 3 fan clips</small><b>$8.30</b><button class="chg" onclick="location.hash='c-stmt.lineqp'">Ask</button></div>
+      <div class="ans"><small>Frog Inn · 4 new players from 2 streams</small><b>$4.10</b><button class="chg" onclick="location.hash='c-stmt.lineqp'">Ask</button></div>
+      <div class="ans tot"><small>November</small><b>$12.40</b></div>
+      <div class="ans"><small>Waiting from October</small><b>$6.90</b></div>
+      <div class="ans tot"><small>You're owed</small><b>$19.30 · we pay from $25</b></div>
+    </div>
+    <button class="plain"><i data-icon="dl"></i>Save as a file</button>
   </div>
 </section>
 
@@ -2970,6 +3172,13 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   <p>Players can't find it or play it until you put it back. Their saves and what they bought are kept. Anyone playing right now can finish. You can put it back any time.</p>
   </div>
   <div class="rbot"><button class="go" onclick="location.hash='offhome'">Take it off</button><button class="alt2" data-cl="pad:ring" onclick="location.hash='live'">Keep it on Ruken</button></div>
+</section>
+<section id="lineqp" class="rpanel done" role="dialog" aria-labelledby="lqh">
+  <div class="rtop"><h2 id="lqh">Ask about this line</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.lineqp','')"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="sheet"><div class="ans"><small><span data-on="statement">Members' pool · 1,240 hours played</span><span data-on="c-stmt">Moss Runner · 11 new players</span></small><b><span data-on="statement">$196.00</span><span data-on="c-stmt">$8.30</span></b></div></div>
+    <div class="area tbox" style="min-height:110px;padding:14px;border-radius:18px;background:var(--felt-raised)"><span data-on="statement">We had more players in November, so why is it lower?</span><span data-on="c-stmt">My clip had 2,000 views. Why only 11 players?</span><span class="caret"></span></div>
+    <p class="hint">A person at Ruken answers in your <span data-on="statement">Studio inbox</span><span data-on="c-stmt">inbox</span>.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash=location.hash.slice(1).replace('.lineqp','.lasked')">Send</button></div>
 </section>
 <!-- Creator studio and fan clip cards. -->
 <section id="coffp" class="rpanel done" role="dialog" aria-labelledby="cofh">

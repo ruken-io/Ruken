@@ -161,7 +161,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] Bring a fan: a maker who brings a new member gets half of that member's makers' share for the member's first 12 months, whatever they play (V1 promise, back by owner card 2026-12-12 02:54 UTC; on the landing's maker page band)
 - [ ] Money held as USDC in the middle; Ruken and each maker pick how they cash out: cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC). Crypto payments stay. How it works is looked into when this slice starts, not before (owner: "no research now")
 - [ ] Ruken's own money on the staff side: how the business is doing (money in, Ruken's share, what's owed to makers and creators, payouts, Ruken's cash-out) (owner, 2026-12-06 21:28 UTC)
-- [ ] The money screens still to draw: add a bank or a crypto wallet through Coinflow, the tax form, one month's statement, the public split page, a question about a line, the cash-out choice
+- [ ] The money screens (drawn 2026-12-12, mockup step 4): add a bank or a crypto wallet through Coinflow, the tax form, one month's statement, the public split page, a question about a line, the cash-out choice; statements final on the 10th, paid on the 15th from $25
 
 **Slice 10a: Creators** (owner, 2026-12-06 20:50 to 21:09 UTC; drawn too early in commit `fb90f54` and taken out again; drawn again on 2026-12-11 except creator pay, see topic 14)
 - [ ] Names used everywhere: game makers are **makers**, players are **members**, people who post fan clips or stream Ruken games live are **creators** (owner, 20:50 UTC)
@@ -243,8 +243,8 @@ Mockup order from here (owner, 2026-12-06 21:25 UTC, "move that up": the Creator
 | 7 | Maker studio: game submission (mostly solved in V1, restyled) combined with everything a maker does after the game is out: the live game, numbers, playtesters, editing the game page's text, store extras, achievements and what's new, and looking after talks (owner, 2026-12-05 16:42 UTC) | Drawn (`studio.html`, `playtesters.html`); brought to today's card, toast, picked-row and gamepad rules on 2026-12-11; its three passes wait for the owner (2026-12-11 05:39 UTC) |
 | 8 | Social (follow, friends, sends, block, report) | Part (share, friends list, follower lists, report panels); block, mute, restrict and what friends are playing still to draw |
 | 9 | Store: membership, DLC and season passes | Drawn (`join.html`, with joining in the apps; the game page store in `game.html#store`; Extras while playing and the achievement pop-up in `play.html`; cancel, join again and the membership refund in the profile's Settings) |
-| 10 | Maker money (sales, splits, statements, payouts) | Needs |
-| 11 | Staff (review, reports, admin) | Needs |
+| 10 | Maker money (sales, splits, statements, payouts) | Drawn 2026-12-12 (mockup step 4): studio `#money` `#statement` `#cashout` `#addpay` `#tax` `#cpool` `#bringfan` `#splitview`; Ruken's own money in `staff.html` `#rmoney` `#payrun` `#rcash` |
+| 11 | Staff (review, reports, admin) | Drawn 2026-12-12 (mockup step 4): `staff.html` (`#login` `#desk` `#toreview` `#review1` `#reports` `#report1` `#holds` `#fanclips` `#ticks` `#tick1` `#lineq` `#people` `#record`) |
 | 12 | Texts, help and Ruken's own pages | Drawn (`site.html`: landing, Terms, Privacy, Cookies, Help with its articles and topics, the texts Ruken sends; the help chat in the inbox) |
 | 13 | Apps (phone and computer) | Drawn (`site.html`: Get the apps, store pages, push, open in the app, offline, buying through a store; joining through a store in `join.html`) |
 | 14 | Creators: fan clips, live streams, creator pay, the playing-now pulse (owner, 2026-12-06 20:50 to 21:09 UTC) | Part (2026-12-11, mockup step 2: Studio home and the Creator studio in `studio.html`; fan clips, live streams and the playing-now pulse in the feed, game page and profile). Creator pay is drawn with the money at step 7; no review passes yet (owner, 2026-12-11 05:39 UTC) |
@@ -258,11 +258,11 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Studio, Files and Ruken kit | Custom web (Three.js, PixiJS), Godot, Unity, Unreal, GameMaker, Bevy; Guide; 2-minute guide; How your game tells Ruken | The engine guides and the kit guide | 7 | 4 |
 | Studio, Check and send | Why we check games; How it works | Why and how Ruken checks a game | 7 | 4 |
 | Studio, Agreement | Read the whole deal | The maker agreement in full | 7 | 4 |
-| Studio, Money | Change (bank); Leo can add a bank or a crypto wallet | Add a bank or a crypto wallet through Coinflow | 10 | 10 |
-| Studio, Money | See it (tax form) | The tax form and filling it in | 10 | 10 |
-| Studio, Money | Open (a month) | One month's statement, and asking about a line | 10 | 10 |
-| Studio, Money | (no link yet) | The public split page; cash out as cash, Bitcoin or Solana | 10 | 10 |
-| Studio, the check | (staff side) | Staff review, AI verdicts, appeals, reports queue, take-downs, held pictures and links, the record of staff actions | 11 | 8 |
+| Studio, Money | Change (bank); Leo can add a bank or a crypto wallet | Add a bank or a crypto wallet through Coinflow (drawn 2026-12-12, step 4) | 10 | 10 |
+| Studio, Money | See it (tax form) | The tax form and filling it in (drawn 2026-12-12, step 4) | 10 | 10 |
+| Studio, Money | Open (a month) | One month's statement, and asking about a line (drawn 2026-12-12, step 4) | 10 | 10 |
+| Studio, Money | (no link yet) | The public split page; cash out as cash, Bitcoin or Solana (drawn 2026-12-12, step 4) | 10 | 10 |
+| Studio, the check | (staff side) | Staff review, AI verdicts, appeals, reports queue, take-downs, held pictures and links, the record of staff actions (drawn 2026-12-12, step 4) | 11 | 8 |
 | Creator studio, Sent for a check; one fan clip | (inbox) | The creator's inbox notices: a fan clip passed, was sent back, or was hidden because the maker turned fan clips off | 14 | 10a |
 | Studio, Preview | Try it | A try mode for team and playtesters: the game runs without saving, with a "This is a try" bar | 7 | 4 |
 | Studio, Team and AI helpers | Turn it on (two-step sign-in) | Turning on two-step sign-in for an Owner | 4 | 4 |
@@ -271,7 +271,7 @@ Checked 2026-12-06 21:13 UTC by following every button and link on every page in
 | Studio, Files and Versions | Add a version | As many versions as the maker likes (owner 19:05 UTC 12-11; the Uncensored version is the example drawn); grown-ups-only versions show only to age-checked grown-ups (owner 15:26 UTC 12-11); the version card on the game page is drawn (`game.html#ruken.editions`) | 7 | 4 |
 | Studio, a live game | (inbox) | The release-day line in the Studio inbox ("Moss Runner is out") | 7 | 4 |
 | Studio, a hidden picture or link | (inbox) | The notice when a held picture or link is put back up | 7 | 8 |
-| Creator studio, one fan clip | (staff side) | The list of reasons a fan clip is sent back, each with its plain fix line (music we can't use, not this game, someone else's video, not OK for kids, too blurry) | 14 | 10a |
+| Creator studio, one fan clip | (staff side) | The list of reasons a fan clip is sent back, each with its plain fix line (music we can't use, not this game, someone else's video, not OK for kids, too blurry) (drawn 2026-12-12, step 4) | 14 | 10a |
 | Creator studio, Your fan clips | (inbox) | A hidden clip coming back when its maker turns fan clips on again ("Back in the feed") | 14 | 10a |
 | Game page, Fan clips and streams | (no button yet) | All fan clips of a game, live streams first | 14 | 10a |
 
@@ -428,24 +428,24 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Feature | Slice | Mockup |
 |---|---|---|
 | Making an extra on one short form; staff check it, playing to see it unlocks (makers' sales 5.5) | 9 | Needs |
-| Splits: who shares a game's money and in what shares (makers' sales 5.6) | 10 | Needs |
-| The ledger, the members' pool by play time, monthly statements (V1 slice 5, done in V1's code); 50% of each membership goes into the pool, Ruken keeps 30% of extras sales (owner, 2026-12-11 19:33 UTC) | 10 | Needs (the statement); the maker deal says "Half of every membership" |
-| Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Part: studio `#money` `#shares`; adding a bank or wallet, the tax form and a statement still to draw |
-| Money held as USDC in the middle; Ruken and makers cash out as cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC) | 10 | Needs; looked into when slice 10 starts |
-| The public split page and questions about a line (V1 slice 5) | 10 | Needs |
-| Bring a fan: half of a brought member's makers' share goes to the maker who brought them, for 12 months (owner card 2026-12-12 02:54 UTC) | 10 | Part: landing line only; the link and statement line still need drawing |
-| Ruken's own money for staff: how the business is doing (owner, 2026-12-06 21:28 UTC) | 10 | Needs |
+| Splits: who shares a game's money and in what shares (makers' sales 5.6) | 10 | Drawn 2026-12-12 (mockup step 4, studio money screens; was: Needs) |
+| The ledger, the members' pool by play time, monthly statements (V1 slice 5, done in V1's code); 50% of each membership goes into the pool, Ruken keeps 30% of extras sales (owner, 2026-12-11 19:33 UTC) | 10 | Drawn 2026-12-12 (mockup step 4, studio money screens; was: Needs (the statement); the maker deal says "Half of every membership") |
+| Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Drawn 2026-12-12 (mockup step 4, studio money screens; was: Part: studio `#money` `#shares`; adding a bank or wallet, the tax form and a statement still to draw) |
+| Money held as USDC in the middle; Ruken and makers cash out as cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC) | 10 | Drawn 2026-12-12 (mockup step 4, studio money screens; was: Needs; looked into when slice 10 starts) |
+| The public split page and questions about a line (V1 slice 5) | 10 | Drawn 2026-12-12 (mockup step 4, studio money screens; was: Needs) |
+| Bring a fan: half of a brought member's makers' share goes to the maker who brought them, for 12 months (owner card 2026-12-12 02:54 UTC) | 10 | Drawn 2026-12-12 (mockup step 4, studio money screens; was: Part: landing line only; the link and statement line still need drawing) |
+| Ruken's own money for staff: how the business is doing (owner, 2026-12-06 21:28 UTC) | 10 | Drawn 2026-12-12 (mockup step 4, `staff.html`; was: Needs) |
 
 ### Topic 11: Staff
 
 | Feature | Slice | Mockup |
 |---|---|---|
-| Staff review before a game goes live; decision day, Friday noon New York, with weekly seats (V2 22:16; decision day) | 4 | Needs (V1 used a command; the admin screens below replace it) |
-| The admin portal: staff sign-in with an authenticator app, staff roles, at least two superadmins (main design 5.5; V1 slice 4) | 8 | Needs |
-| AI review: an AI plays each game and says yes or no; staff see only appeals (RukenPrivate AI review) | 8 | Needs (the appeal screens) |
-| Reports queue; take down a game or page; suspend an account; remove a review, each with a reason (main design 5.5; apps spec) | 8 | Needs |
-| Photos and banners checked for nudity and violence; links checked against an unsafe-sites list (apps spec) | 8 | Needs (the held states) |
-| Every staff action recorded; money actions need a second person (main design 5.5) | 8 | Needs |
+| Staff review before a game goes live; decision day, Friday noon New York, with weekly seats (V2 22:16; decision day) | 4 | Drawn 2026-12-12 (mockup step 4, `staff.html`; was: Needs (V1 used a command; the admin screens below replace it)) |
+| The admin portal: staff sign-in with an authenticator app, staff roles, at least two superadmins (main design 5.5; V1 slice 4) | 8 | Drawn 2026-12-12 (mockup step 4, `staff.html`; was: Needs) |
+| AI review: an AI plays each game and says yes or no; staff see only appeals (RukenPrivate AI review) | 8 | Drawn 2026-12-12 (mockup step 4, `staff.html`; was: Needs (the appeal screens)) |
+| Reports queue; take down a game or page; suspend an account; remove a review, each with a reason (main design 5.5; apps spec) | 8 | Drawn 2026-12-12 (mockup step 4, `staff.html`; was: Needs) |
+| Photos and banners checked for nudity and violence; links checked against an unsafe-sites list (apps spec) | 8 | Drawn 2026-12-12 (mockup step 4, `staff.html`; was: Needs (the held states)) |
+| Every staff action recorded; money actions need a second person (main design 5.5) | 8 | Drawn 2026-12-12 (mockup step 4, `staff.html`; was: Needs) |
 | A deleted maker's games stay up, handed to their studio or to Ruken if nobody takes them (owner 19:29 UTC 12-06) | 3 | Drawn (profile Delete card) |
 
 ### Topic 12: Texts, help and Ruken's own pages
@@ -487,7 +487,7 @@ The owner's names (2026-12-06 20:50 UTC): makers make games, members play them, 
 | A creator's profile: fan clips, linked Twitch or Kick, a live-now mark | 10a | Drawn: profile `#player.creator` (Fan clips) `#player.creator.tstreams` `#player.creator.onair` `#player.creator.mine` (Post a fan clip, Creator studio) |
 | Fan clips and live streams of a game on its game page | 10a | Drawn: game `#ruken.fans` |
 | Report a fan clip or a stream | 10a | Drawn: feed `#fresh.fanclip.report` `#fresh.live.report` `#fresh.fanclip.reported` (the feed's report card) |
-| Creator pay from the maker's cut: the maker sets the share and the clips-to-streams split (an engagement pool); the studio room and its numbers; the creator's earnings; payouts on slice 10's rails (owner, 20:54 UTC) | 10a | Needs (mockup step 7, with the money) |
+| Creator pay from the maker's cut: the maker sets the share and the clips-to-streams split (an engagement pool); the studio room and its numbers; the creator's earnings; payouts on slice 10's rails (owner, 20:54 UTC); each creator's part follows the real players they bring: Play tapped from their clip or stream, then 15 minutes played (owner card, 2026-12-12 03:59 UTC) | 10a | Drawn 2026-12-12 (mockup step 4): studio `#cpool` `#c-earn` `#c-stmt`, `#cashout.cr` `#addpay.cr` `#tax.cr`; payday in `staff.html#payrun` |
 | The playing-now pulse beside the game's name in the feed, with how many are playing now; the maker turns it on (owner, 20:54 UTC) | 10a | Drawn: feed `#fresh.playing`; the switch in studio `#live.pulseon` |
 
 ## 5. Game page data V1's database lacks
