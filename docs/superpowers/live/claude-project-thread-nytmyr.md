@@ -1,4 +1,4 @@
-- Task: redraw staff.html as the owner's admin portal (Fable feature audit, owner 04:21-04:59 UTC 12-12), payouts bank or USDC only.
-- Last commit: 165d973 (05:00 UTC).
-- Next: shoot 125 staff + 107 money states, upload galleries, prep portal E2E batches and rebuilt money visual batches.
-- Open decisions: none (11 audit questions answered by card).
+- Current task: redraw staff.html as the owner's admin portal (owner 04:21-04:59 UTC 12-12), payouts bank or USDC only.
+- Last commit: ca2da47 (05:10 UTC).
+- Next step: merge PR 66, then hand over the money visual batches and the portal E2E batches.
+- Open decisions: none.
