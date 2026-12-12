@@ -132,6 +132,6 @@ stateDiagram-v2
 
 ## Not drawn or not settled
 
-- Can an invited playtester also wishlist the game? Asked of the owner on 2026-12-11 03:35 UTC and not answered in the rules file; the mockup shows both buttons.
+- An invited playtester can also wishlist the game (owner, 2026-12-12 07:06 UTC); the mockup already shows both buttons.
 - The reply box and the review form are whole pages on a phone and cards nowhere, while Get help and Report are cards. The builder should keep this as drawn.
 - The pass and extras show two prices in the markup (`$4.99` and `$5.49`): the second is the phone app store's price, shown only in the apps.
