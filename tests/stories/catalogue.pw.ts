@@ -21,7 +21,7 @@ const index = JSON.parse(readFileSync(join(process.cwd(), "storybook-static/inde
 const stories = Object.values(index.entries).filter((entry) => entry.type === "story");
 
 /** What a person can press, shown on screen. */
-const CONTROLS = "button:not([disabled]), a[href], input:not([type=hidden]), textarea, select, [role=switch]:not([disabled]), [role=tab]:not([disabled]), [role=radio]:not([disabled]), [tabindex='0']";
+const CONTROLS = "button:not([disabled]), a[href], input:not([type=hidden]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [role=switch]:not([disabled]), [role=tab]:not([disabled]), [role=radio]:not([disabled]), [tabindex='0']";
 
 async function problems(page: Page): Promise<string[]> {
   return page.evaluate((selector) => {
@@ -39,9 +39,29 @@ async function problems(page: Page): Promise<string[]> {
     const shown = [...document.querySelectorAll(selector)].filter(
       (el) => (el as HTMLElement).checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.closest("[inert]") === null,
     );
-    const boxes = shown.map((el) => ({ el, box: el.getBoundingClientRect() }));
+    // A box counts only for the part a scrolling or clipping parent lets show: a field scrolled under a card's footer
+    // is hidden by the card body, not overlapping the footer's button.
+    const seen = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      let { left, right, top, bottom } = r;
+      for (let at = el.parentElement; at; at = at.parentElement) {
+        const look = getComputedStyle(at);
+        if (look.overflowX === "visible" && look.overflowY === "visible") continue;
+        const clip = at.getBoundingClientRect();
+        if (look.overflowX !== "visible") {
+          left = Math.max(left, clip.left);
+          right = Math.min(right, clip.right);
+        }
+        if (look.overflowY !== "visible") {
+          top = Math.max(top, clip.top);
+          bottom = Math.min(bottom, clip.bottom);
+        }
+      }
+      return { left, right: Math.max(left, right), top, bottom: Math.max(top, bottom), whole: r };
+    };
+    const boxes = shown.map((el) => ({ el, box: seen(el) }));
     for (const { el, box } of boxes)
-      if (!scrollsAcross(el) && (box.left < -1 || box.right > innerWidth + 1)) found.push(`"${name(el)}" spills past the screen edge`);
+      if (!scrollsAcross(el) && (box.whole.left < -1 || box.whole.right > innerWidth + 1)) found.push(`"${name(el)}" spills past the screen edge`);
     for (let i = 0; i < boxes.length; i++)
       for (let j = i + 1; j < boxes.length; j++) {
         const a = boxes[i]!;
@@ -89,7 +109,11 @@ for (const story of stories) {
       const ring = await page.evaluate(() => {
         const focused = document.activeElement;
         if (!(focused instanceof HTMLElement) || focused === document.body) return null;
-        return { visible: focused.matches(":focus-visible"), outline: getComputedStyle(focused).outlineStyle };
+        // A field draws its ring on the box around it (`.box:has(input:focus-visible)`), so the ring may sit on the
+        // control or on one of the two boxes that hold it.
+        const holders = [focused, focused.parentElement, focused.parentElement?.parentElement];
+        const drawn = holders.find((el) => el instanceof HTMLElement && getComputedStyle(el).outlineStyle !== "none");
+        return { visible: focused.matches(":focus-visible"), outline: drawn ? "drawn" : "none" };
       });
       expect(ring, "Tab reached nothing").not.toBeNull();
       expect(ring?.visible).toBe(true);
@@ -106,6 +130,20 @@ for (const story of stories) {
         // Tabs choose as the focus moves (the arrows, as a tab list works), so Enter and Space have nothing left to
         // do there: an arrow must choose the next tab instead.
         const onTab = await page.evaluate(() => document.activeElement?.getAttribute("role") === "tab");
+        // A field takes typing, not presses: there a letter must land in it.
+        if (await page.evaluate((typed) => document.activeElement?.matches(typed) ?? false, TYPED)) {
+          const numeric = await page.evaluate(() => /numeric|tel|decimal/.test(document.activeElement?.getAttribute("inputmode") ?? ""));
+          // A full field takes no more, as it should: one letter comes out first, so typing has room to land.
+          const full = await page.evaluate(() => {
+            const field = document.activeElement as HTMLInputElement;
+            return field.maxLength > 0 && field.value.length >= field.maxLength;
+          });
+          if (full) await page.keyboard.press("Backspace");
+          const before = await page.evaluate(() => (document.activeElement as HTMLInputElement).value);
+          await page.keyboard.type(numeric ? "1" : "a");
+          expect(await page.evaluate(() => (document.activeElement as HTMLInputElement).value), "typing put nothing in the field").not.toBe(before);
+          return;
+        }
         await stepOffChosen(page);
         await countPresses(page);
         await page.keyboard.press(onTab ? "ArrowRight" : key === " " ? "Space" : key);
@@ -143,6 +181,9 @@ for (const story of stories) {
     });
   });
 }
+
+/** A control that takes typing: a text box of any kind, or several lines. */
+const TYPED = "textarea, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=file]):not([type=range])";
 
 /** The first control a person sees in the story that takes a press now: not busy, not behind an open card. */
 function firstControl(page: Page) {
@@ -196,11 +237,12 @@ const presses = (page: Page) => page.evaluate(() => (window as unknown as { pres
 /**
  * Whether a ring is drawn on what holds the focus. Safari leaves the focus where it was on a click (a card keeps it,
  * and a card never draws a ring on itself), so the test asks what a person sees: a focus-visible element with its
- * ring line drawn.
+ * ring line drawn. A field draws its ring on the box around it, so the two boxes that hold it count too.
  */
 const ringShows = (page: Page) =>
   page.evaluate(() => {
     const focused = document.activeElement;
     if (!(focused instanceof HTMLElement) || focused === document.body || !focused.matches(":focus-visible")) return false;
-    return getComputedStyle(focused).outlineStyle !== "none";
+    const holders = [focused, focused.parentElement, focused.parentElement?.parentElement];
+    return holders.some((el) => el instanceof HTMLElement && getComputedStyle(el).outlineStyle !== "none");
   });
