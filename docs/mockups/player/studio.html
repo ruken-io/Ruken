@@ -2722,8 +2722,8 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
 </section>
 
 <!-- S8 Getting paid (redrawn at mockup step 4, 2026-12-12; E2E fixes the same day): statements are final on the 10th,
-     paid on the 15th once owed $25 (owner card 2026-12-12 02:59 UTC); money waits as USDC and goes out as cash, Bitcoin,
-     Solana or USDC to a wallet (owner 2026-12-06 20:20 UTC; USDC as a fourth way drawn on the reviewers' advice); the
+     paid on the 15th once owed $25 (owner card 2026-12-12 02:59 UTC); money waits as USDC and goes out as cash to a bank or
+     USDC to a wallet (owner 2026-12-12 04:59 UTC: bank or USDC only; no Bitcoin or Solana); the
      creator pool comes off the top, beside the team shares (owner card 2026-12-11 20:31 UTC). One name for the pot: the
      makers' pool. Pixel Fern's only live game is Moss Runner (Frog Inn isn't out yet), so its creator pool is Moss Runner's.
      States: .nothing .leo .reminded .remfail .tookback .asked .newshares .cosaved(.btc .sol .usdc) .taxsent .banksaved
@@ -2755,12 +2755,12 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <div class="card steps" data-off="nothing leo"><div class="ctop"><h2>How you're paid</h2></div>
       <p class="ok"><i data-icon="check"></i><span><b><span data-off="cosaved.btc cosaved.sol cosaved.usdc">Cash to your bank, ending 4410</span><span data-on="cosaved.btc">Bitcoin to your wallet, ending 7xk2</span><span data-on="cosaved.sol">Solana to your wallet, ending Wq9T</span><span data-on="cosaved.usdc">USDC to your wallet, ending 3fA9</span></b><span data-off="cosaved.btc cosaved.sol cosaved.usdc">Your share goes here. Coinflow sends it.</span><span data-on="cosaved.btc cosaved.sol cosaved.usdc">From 15 January. 15 December stays cash.</span></span><button class="plain" onclick="location.hash='cashout'">Change</button></p>
       <p class="ok"><i data-icon="check"></i><span><b>Tax form done</b><span data-off="taxsent">3 November.</span><span data-on="taxsent">Today.</span></span><button class="plain" onclick="location.hash='tax.taxdone'">See it</button></p>
-      <p class="" data-off="newshares"><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a crypto wallet.</span><button class="plain" data-off="reminded remfail" onclick="location.hash='money.reminded'">Remind Leo</button><button class="plain dim" data-on="reminded" aria-disabled="true">Reminded</button><button class="plain" data-on="remfail" onclick="location.hash='money.reminded'"><i data-icon="restart"></i>Try again</button></p>
+      <p class="" data-off="newshares"><i data-icon="lock"></i><span><b>Leo hasn't added a bank yet</b>Leo's share waits. Leo can add a bank or a USDC wallet.</span><button class="plain" data-off="reminded remfail" onclick="location.hash='money.reminded'">Remind Leo</button><button class="plain dim" data-on="reminded" aria-disabled="true">Reminded</button><button class="plain" data-on="remfail" onclick="location.hash='money.reminded'"><i data-icon="restart"></i>Try again</button></p>
       <p class="bad1" data-on="remfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
       <p class="" data-on="newshares"><i data-icon="lock"></i><span><b>Leo and Sam haven't added a bank yet</b>Their shares wait until they do.</span><button class="plain" data-off="reminded" onclick="location.hash='money.newshares.reminded'">Remind them</button><button class="plain dim" data-on="reminded" aria-disabled="true">Reminded</button></p>
     </div>
     <div class="card steps" data-on="leo nothing"><div class="ctop"><h2>How you're paid</h2></div>
-      <p class="" data-off="banksaved"><i data-icon="lock"></i><span><b>You haven't added a bank yet</b><span data-off="nothing">Your share waits until you do. A bank or a crypto wallet both work.</span><span data-on="nothing">Add one now, so your first pay isn't held up.</span></span><button class="main solid pri" data-cl="pad.leo:ring" onclick="location.hash=document.body.classList.contains('leo')?'addpay.leo':'addpay.leo.solo1'">Add one</button></p>
+      <p class="" data-off="banksaved"><i data-icon="lock"></i><span><b>You haven't added a bank yet</b><span data-off="nothing">Your share waits until you do. A bank or a USDC wallet both work.</span><span data-on="nothing">Add one now, so your first pay isn't held up.</span></span><button class="main solid pri" data-cl="pad.leo:ring" onclick="location.hash=document.body.classList.contains('leo')?'addpay.leo':'addpay.leo.solo1'">Add one</button></p>
       <p class="ok" data-on="banksaved"><i data-icon="check"></i><span><b>Bank ending 2231</b>Coinflow sends your share here.</span><button class="plain" onclick="location.hash='cashout.leo'">Change</button></p>
       <p class="" data-off="taxsent"><i data-icon="edit"></i><span><b>Tax form</b>We need it before we can pay you.</span><button class="plain" onclick="location.hash=document.body.classList.contains('leo')?'tax.leo':'tax.leo.solo1'">Fill it in</button></p>
       <p class="ok" data-on="taxsent"><i data-icon="check"></i><span><b>Tax form done</b>Today.</span><button class="plain" onclick="location.hash='tax.leo.taxdone'">See it</button></p>
@@ -2807,7 +2807,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   </div>
 </section>
 
-<!-- How you want your money: cash, Bitcoin, Solana or USDC (one list, the same on #addpay). Wallets are added in one
+<!-- How you want your money: cash to a bank or USDC to a wallet (owner 2026-12-12 04:59 UTC) (one list, the same on #addpay). Wallets are added in one
      place (#addpay), so a way with no wallet yet sends you there. A pick made before the 10th counts for that month's
      payday; after the 10th the next payday is already set. States: .btc .sol .usdc .cr .leo .nobank .cofail .pad -->
 <section class="scr" id="s-cashout">
@@ -2817,8 +2817,6 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <p class="note"><i data-icon="info"></i><span><span data-off="nobank">15 December is already set: cash to your bank. A change now starts on 15 January.</span><span data-on="nobank">Coinflow can't pay to banks in your country yet, so we pay to a wallet. 15 December is set: USDC to your wallet.</span></span></p>
     <div class="choices four">
       <button class="choice" data-cl="!btc.!sol.!usdc.!nobank:on; nobank:dimc; pad:ring" onclick="if(!document.body.classList.contains('nobank'))location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')"><b>Cash</b><span><span data-off="nobank cr leo">To your bank, ending 4410</span><span data-on="cr.!nobank">To your bank, ending 0912</span><span data-on="leo.!nobank">To your bank, ending 2231</span><span data-on="nobank">Not in your country yet</span></span></button>
-      <button class="choice" data-cl="btc:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')+'.btc'"><b>Bitcoin</b><span><span data-off="cr leo nobank">To your wallet, ending 7xk2</span><span data-on="cr leo nobank">No wallet yet</span></span></button>
-      <button class="choice" data-cl="sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')+'.sol'"><b>Solana</b><span><span data-off="cr leo nobank">To your wallet, ending Wq9T</span><span data-on="cr leo nobank">No wallet yet</span></span></button>
       <button class="choice" data-cl="usdc:on; nobank.!btc.!sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')+'.usdc'"><b>USDC</b><span><span data-off="nobank">No wallet yet</span><span data-on="nobank">To your wallet, ending 3fA9</span></span></button>
     </div>
     <div class="card" data-on="usdc.!nobank cr.btc cr.sol leo.btc leo.sol nobank.btc nobank.sol"><p><b><span data-on="btc">No Bitcoin wallet yet</span><span data-on="sol">No Solana wallet yet</span><span data-on="usdc">No USDC wallet yet</span></b></p><p class="quiet">Add one first. It's kept in one place, with your bank.</p><div class="cbot"><button class="main solid pri" onclick="var c=document.body.classList;location.hash='addpay'+(c.contains('cr')?'.cr':'')+(c.contains('leo')?'.leo':'')+(c.contains('nobank')?'.nobank':'')+'.wallet.'+['btc','sol','usdc'].find(function(k){return c.contains(k)})">Add a wallet</button></div></div>
@@ -2831,15 +2829,15 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   </div>
 </section>
 
-<!-- Add a bank or a crypto wallet: Coinflow's form inside our page, in our colours. A new bank or wallet asks your
+<!-- Add a bank or a USDC wallet: Coinflow's form inside our page, in our colours. A new bank or wallet asks your
      password (or a text code) on Save, then tells you by text and in your inbox. States: .wallet(.btc .sol .usdc)
      .nobank .leo .cr .paywait .cfdown .payfail .pwp .pwbad .paydone .pad -->
 <section class="scr" id="s-addpay">
   <header class="top"><button class="round" aria-label="Back" onclick="var c=document.body.classList;location.hash=c.contains('cr')?'c-earn.cnew':c.contains('solo1')?'money.nothing':c.contains('leo')?'money.leo':'cashout'"><i data-icon="back"></i></button><span class="where"><span data-off="cr">Pixel Fern · Money</span><span data-on="cr">What you earned</span></span></header>
   <div class="col">
     <div class="rhd"><h1><span data-off="paydone">Where should we pay you?</span><span data-on="paydone">Where we pay you</span></h1><p class="lede">Coinflow does the paying, so Ruken never keeps your details.</p></div>
-    <div class="kchips cfpick" data-off="paydone"><button data-cl="!wallet.!nobank:on; nobank:dimc; pad:ring" onclick="if(!document.body.classList.contains('nobank'))location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')">A bank</button><button data-cl="wallet:on; nobank:on" onclick="location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')+'.wallet.usdc'">A crypto wallet</button></div>
-    <p class="note" data-on="nobank.!paydone"><i data-icon="info"></i><span>Coinflow can't pay to banks in your country yet. A crypto wallet works everywhere.</span></p>
+    <div class="kchips cfpick" data-off="paydone"><button data-cl="!wallet.!nobank:on; nobank:dimc; pad:ring" onclick="if(!document.body.classList.contains('nobank'))location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')">A bank</button><button data-cl="wallet:on; nobank:on" onclick="location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')+'.wallet.usdc'">A USDC wallet</button></div>
+    <p class="note" data-on="nobank.!paydone"><i data-icon="info"></i><span>Coinflow can't pay to banks in your country yet. A USDC wallet works everywhere.</span></p>
     <div class="card cfcard cfdownc" data-on="cfdown"><p class="bad1">Coinflow's form didn't load.</p><p class="quiet">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid" onclick="location.hash=location.hash.slice(1).replace('.cfdown','')"><i data-icon="restart"></i>Try again</button></div></div>
     <div class="card cfcard" data-off="paydone cfdown">
       <div class="cfw2" data-off="wallet nobank">
@@ -2849,7 +2847,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
         <label>Account number<span class="cfld">•••• •••• <span data-off="cr leo">4410</span><span data-on="leo">2231</span><span data-on="cr">0912</span><span class="caret"></span></span></label>
       </div>
       <div class="cfw2" data-on="wallet nobank">
-        <div class="fl"><span class="fll">Which money</span><div class="kchips"><button data-cl="usdc:on; !btc.!sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|payfail)/g,'')+'.usdc'">USDC</button><button data-cl="btc:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|payfail)/g,'')+'.btc'">Bitcoin</button><button data-cl="sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|payfail)/g,'')+'.sol'">Solana</button></div></div>
+        
         <label><span><span data-off="btc sol">Your USDC wallet address</span><span data-on="btc">Your Bitcoin wallet address</span><span data-on="sol">Your Solana wallet address</span></span><span class="cfld cfaddr"><span data-off="btc sol">0x3fA9c41e7B2d…</span><span data-on="btc">bc1q9h4uw7zt3m8</span><span data-on="sol">7Gm2LpQx4sV9Wq</span><span class="caret"></span></span></label>
         <p class="quiet">Check it twice. Money sent to a wrong address can't come back. You can add another wallet after.</p>
       </div>
@@ -2984,7 +2982,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     </div>
     <div class="card steps"><div class="ctop"><h2>How you're paid</h2></div>
       <p class="ok" data-off="cnew"><i data-icon="check"></i><span><b><span data-off="cosaved.btc cosaved.sol cosaved.usdc">Cash to your bank, ending 0912</span><span data-on="cosaved.btc">Bitcoin to your wallet, ending 7xk2</span><span data-on="cosaved.sol">Solana to your wallet, ending Wq9T</span><span data-on="cosaved.usdc">USDC to your wallet, ending 3fA9</span></b><span data-off="cosaved.btc cosaved.sol cosaved.usdc">Coinflow sends it.</span><span data-on="cosaved.btc cosaved.sol cosaved.usdc">From 15 January. 15 December stays cash.</span></span><button class="plain" onclick="location.hash='cashout.cr'">Change</button></p>
-      <p class="" data-on="cnew.!banksaved"><i data-icon="lock"></i><span><b>Add a bank or a crypto wallet</b>Your money waits until you do.</span><button class="main solid pri" data-cl="pad:ring" onclick="location.hash='addpay.cr'">Add one</button></p>
+      <p class="" data-on="cnew.!banksaved"><i data-icon="lock"></i><span><b>Add a bank or a USDC wallet</b>Your money waits until you do.</span><button class="main solid pri" data-cl="pad:ring" onclick="location.hash='addpay.cr'">Add one</button></p>
       <p class="ok" data-on="cnew.banksaved"><i data-icon="check"></i><span><b>Bank ending 0912</b>Coinflow sends it.</span><button class="plain" onclick="location.hash='cashout.cr'">Change</button></p>
       <p class="ok" data-off="cnew"><i data-icon="check"></i><span><b>Tax form done</b><span data-off="taxsent">20 October.</span><span data-on="taxsent">Today.</span></span><button class="plain" onclick="location.hash='tax.cr.taxdone'">See it</button></p>
       <p class="" data-on="cnew"><i data-icon="edit"></i><span><b>Tax form</b>We need it before we can pay you.</span><button class="plain" onclick="location.hash='tax.cr.taxnew'">Fill it in</button></p>

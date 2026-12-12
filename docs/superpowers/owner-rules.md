@@ -336,3 +336,21 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-12 03:47 UTC (card): ruken.io (mockup step 3) is done after all three review passes. Next: step 4, Staff and all money.
 - 2026-12-12 03:59 UTC (card): a game's creator pool is shared among its creators by the real players each brings: people who tapped Play from their fan clip or stream and then played 15 minutes or more.
 - 2026-12-12 04:14 UTC: creators under 18 can earn and are paid like anyone; teens can have their own bank accounts.
+- 2026-12-12 04:21 UTC: audit the staff console with Fable for features (not the three passes); more AI built in; "enterprise-lite", a real company admin portal.
+- 2026-12-12 04:30 UTC (card): fan clips: the AI passes the clear ones alone; a person sees the unsure ones, a new creator's first clip and every ask to look again.
+- 2026-12-12 04:41 UTC (card): on reports the staff AI acts alone only in the safe direction: it may hide a clearly bad post until a person looks, never ban, delete or give strikes.
+- 2026-12-12 04:42 UTC (card): one Help person may refund one membership payment alone; bigger or repeated refunds need a Money person.
+- 2026-12-12 04:42 UTC: the staff AI uses Google's Gemini Decisions API (quick yes/no calls) and the Claude API (writing and answers).
+- 2026-12-12 04:42 UTC (card): the staff AI is read only: it answers and drafts, people press every button, and every question is recorded.
+- 2026-12-12 04:44 UTC: the staff portal is the only thing the owner logs into for daily operations, and it is built so every job can be handed to hired staff and the owner barely has to do anything.
+- 2026-12-12 04:44 UTC (card): staff pick a reason each time before seeing a member's personal details; each look is recorded.
+- 2026-12-12 04:47 UTC: one superadmin only, the owner ("solo founder biz"); no rule may need two superadmins.
+- 2026-12-12 04:51 UTC (card): the owner or a Lead may turn buying, payouts or sign-ups off at once; turning them back on needs a second person.
+- 2026-12-12 04:52 UTC (card): staff rights are roles (Checker, Help, Money, Read only, Lead) plus extra ticks for one person, set by the owner or a Lead; every tick is recorded.
+- 2026-12-12 04:53 UTC (card): strikes are a warning, 7 days off, 30 days off, then gone for good (two people); they fade after 12 months; harming a child, fraud and threats go straight to gone.
+- 2026-12-12 04:53 UTC: audit matters too, and members get some transparency about how Ruken decides.
+- 2026-12-12 04:53 UTC (card): money from suspected fake play is held and the maker told plainly; if fake it goes back to the makers' pool next month, if not it is paid next payday.
+- 2026-12-12 04:54 UTC (card): a notice to every member or every maker needs a second person's yes; a notice to one game's players goes out at once.
+- 2026-12-12 04:54 UTC (card): staff re-check 5 random AI calls each week; the disagree rate shows on the Desk and in the members' numbers.
+- 2026-12-12 04:58 UTC (card): AI spending has a monthly limit only the owner can raise; near it a Lead asks the owner; at it the AI's work goes to people until it is raised.
+- 2026-12-12 04:59 UTC: payouts are bank or USDC only, for makers, creators and Ruken's own cash out; no Bitcoin or Solana (replaces 2026-12-06 20:20 UTC).
