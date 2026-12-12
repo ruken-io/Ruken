@@ -81,6 +81,7 @@ jobs:
         id: code
         run: |
           if [ -f package.json ]; then echo "has=true" >> "$GITHUB_OUTPUT"; echo "package.json found: running ${{ matrix.check }}."
+          elif [ -d src ]; then echo "::error::src/ exists but package.json does not; the code cannot pass empty."; exit 1
           else echo "has=false" >> "$GITHUB_OUTPUT"; echo "No package.json yet, nothing to run."; fi
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         if: steps.code.outputs.has == 'true'
@@ -119,6 +120,7 @@ jobs:
         id: code
         run: |
           if [ -f package.json ]; then echo "has=true" >> "$GITHUB_OUTPUT"; echo "package.json found: running piece ${{ matrix.piece }}."
+          elif [ -d src ]; then echo "::error::src/ exists but package.json does not; the code cannot pass empty."; exit 1
           else echo "has=false" >> "$GITHUB_OUTPUT"; echo "No package.json yet, nothing to run."; fi
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         if: steps.code.outputs.has == 'true'
@@ -156,6 +158,7 @@ jobs:
         id: code
         run: |
           if [ -f package.json ]; then echo "has=true" >> "$GITHUB_OUTPUT"; echo "package.json found: running WebKit."
+          elif [ -d src ]; then echo "::error::src/ exists but package.json does not; the code cannot pass empty."; exit 1
           else echo "has=false" >> "$GITHUB_OUTPUT"; echo "No package.json yet, nothing to run."; fi
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         if: steps.code.outputs.has == 'true'
