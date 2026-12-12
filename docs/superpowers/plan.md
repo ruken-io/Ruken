@@ -195,7 +195,7 @@ The work list, in roadmap order. The coordinator reads it on every wake and star
 
 | Item | Lane | Waits on | Status |
 |---|---|---|---|
-| Setup: kit, spec, CI gate, hooks, preview placeholder, scheduled tasks (task 1) | 2 | owner's repo commands | merged ([PR 1](https://github.com/ruken-io/Ruken/pull/1)) |
+| Setup: kit, spec, CI gate, hooks, preview placeholder, scheduled tasks (task 1) | 2 | owner's repo commands | merged ([PR 1](https://github.com/RukenApp/Ruken/pull/1)) |
 | Mockups of the player screens, tablet portrait first (task 2, section 1) | 1 | setup merged | building |
 | Component library on Bits UI + Storybook, with the gamepad layer (task 3) | 2 | owner's mockup picks | waiting |
 | Slice 1: Base (Worker, prisma copied, CI matrix, previews, deploy, PostHog, Sentry, test kit, seed, rollback) | 3 | component library approved | waiting |
@@ -282,7 +282,7 @@ Where each piece V1 promised, and each V2 addition, is built. **Slice** is its r
 
 `you.html` and `maker.html` were cut on 2026-12-06 18:30 UTC (owner); everything they held now lives in `profile.html`, so a row below naming `you` or `maker` means the matching part of the profile page.
 
-V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`docs/superpowers/archive/2026-12-04/roadmap.md`, approved 2026-11-15), its archived `this-repo` skill and its product specs in `docs/superpowers/specs/` (2026-11-13 to 2026-12-04); and from `ruken-io/RukenPrivate`: `strategy/money-model.md`, `strategy/2026-11-15-ai-game-review-design.md`, `strategy/launch.md`. V1's process specs are not product and are not listed; V2's kit replaces them. The longer V1 notes this list was shortened from (the dated list of V1 specs read, V1's review format, the name "Jev" for the person who checks the AI) stay in git: `docs/superpowers/specs/2026-12-05-v1-features-back.md` at `ed8e839`.
+V1 was read from `RukenApp/RukenAppV1` at `main` (archived): its last roadmap (`docs/superpowers/archive/2026-12-04/roadmap.md`, approved 2026-11-15), its archived `this-repo` skill and its product specs in `docs/superpowers/specs/` (2026-11-13 to 2026-12-04); and from `RukenApp/RukenPrivate`: `strategy/money-model.md`, `strategy/2026-11-15-ai-game-review-design.md`, `strategy/launch.md`. V1's process specs are not product and are not listed; V2's kit replaces them. The longer V1 notes this list was shortened from (the dated list of V1 specs read, V1's review format, the name "Jev" for the person who checks the AI) stay in git: `docs/superpowers/specs/2026-12-05-v1-features-back.md` at `ed8e839`.
 
 ### Topic 1: Feed
 
@@ -493,7 +493,7 @@ The owner's names (2026-12-06 20:50 UTC): makers make games, members play them, 
 
 ## 5. Game page data V1's database lacks
 
-Found 2026-12-05 by checking the approved game page mockup against V1's prisma schema (`ruken-io/RukenAppV1`, pinned commit). `prisma/` is copied unchanged in slice 1 and only added to, so each gap is a schema addition (lane 3) in the first slice that shows it. Makers edit them from slice 4 (Maker studio); until then the preview seed fills them.
+Found 2026-12-05 by checking the approved game page mockup against V1's prisma schema (`RukenApp/RukenAppV1`, pinned commit). `prisma/` is copied unchanged in slice 1 and only added to, so each gap is a schema addition (lane 3) in the first slice that shows it. Makers edit them from slice 4 (Maker studio); until then the preview seed fills them.
 
 | Missing from V1's database | Slice | Note |
 |---|---|---|
