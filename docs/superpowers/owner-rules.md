@@ -323,3 +323,10 @@ Every instruction the owner gives, one dated line each, written in the turn it i
 - 2026-12-11 23:07 UTC (card): Mute on a maker hides their clips from your feed; Block also hides their games in Search and stops following them; games and extras you own still play from your library. Creators and studio members follow the same rule.
 - 2026-12-11 23:14 UTC (card): nothing is charged without a yes: when paid plans start, every member taps to keep their membership; no tap means they drop to not a member and nothing is charged.
 - 2026-12-11 23:15 UTC (card): Report's "Hide everything from them" switch becomes "Mute them too" and does exactly what Mute does; they show in Settings, People, Muted.
+- 2026-12-12 02:54 UTC (card): the landing does not bring back V1's promise that public code becomes fully open source after two years; Built in the open keeps only "most code is on GitHub".
+- 2026-12-12 02:54 UTC (card): Bring a fan comes back: a maker who brings a fan gets half that fan's makers' share for their first 12 months; it goes in plan slice 10 and gets one line on the landing.
+- 2026-12-12 02:54 UTC (card): the landing tells makers Ruken is not exclusive: keep your game on itch.io or anywhere else too.
+- 2026-12-12 02:59 UTC (card): the landing's Makers' pay band shows when makers are paid (statements final on the 10th, paid on the 15th, once owed $25) and links the maker agreement, also in the footer.
+- 2026-12-12 03:06 UTC (card): the landing's safety band says "No game may have pornography, gambling or ads."
+- 2026-12-12 03:06 UTC: gore is allowed in 18+ games; the no-gore rule covers only clips and pictures.
+- 2026-12-12 03:08 UTC (card): the landing's For players band lists search by name, like/save/repost, and friends' faces on a clip they liked.

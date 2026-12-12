@@ -158,6 +158,7 @@ Ticked means done and checked. Work follows this list in order, and nothing gets
 - [ ] The ledger, the members' pool by play time, monthly statements: half of every membership goes into that pool; Ruken keeps 30% of each extras sale (owner, 2026-12-11 19:33 UTC)
 - [ ] Connect your bank, what you're owed, payouts through Coinflow ($25 minimum; to a bank where Coinflow pays out, else USDC to a wallet; owner card 2026-12-05 17:25 UTC), the staff money screens with a second person
 - [ ] The public split page and questions about a line
+- [ ] Bring a fan: a maker who brings a new member gets half of that member's makers' share for the member's first 12 months, whatever they play (V1 promise, back by owner card 2026-12-12 02:54 UTC; on the landing's maker page band)
 - [ ] Money held as USDC in the middle; Ruken and each maker pick how they cash out: cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC). Crypto payments stay. How it works is looked into when this slice starts, not before (owner: "no research now")
 - [ ] Ruken's own money on the staff side: how the business is doing (money in, Ruken's share, what's owed to makers and creators, payouts, Ruken's cash-out) (owner, 2026-12-06 21:28 UTC)
 - [ ] The money screens still to draw: add a bank or a crypto wallet through Coinflow, the tax form, one month's statement, the public split page, a question about a line, the cash-out choice
@@ -432,6 +433,7 @@ V1 was read from `ruken-io/RukenAppV1` at `main` (archived): its last roadmap (`
 | Connect your bank, what you're owed, payouts through Coinflow, $25 minimum (V1 slice 5 E to K; Coinflow, not Stripe Connect, owner card 2026-12-05) | 10 | Part: studio `#money` `#shares`; adding a bank or wallet, the tax form and a statement still to draw |
 | Money held as USDC in the middle; Ruken and makers cash out as cash, Bitcoin or Solana (owner, 2026-12-06 20:20 and 20:55 UTC) | 10 | Needs; looked into when slice 10 starts |
 | The public split page and questions about a line (V1 slice 5) | 10 | Needs |
+| Bring a fan: half of a brought member's makers' share goes to the maker who brought them, for 12 months (owner card 2026-12-12 02:54 UTC) | 10 | Part: landing line only; the link and statement line still need drawing |
 | Ruken's own money for staff: how the business is doing (owner, 2026-12-06 21:28 UTC) | 10 | Needs |
 
 ### Topic 11: Staff
