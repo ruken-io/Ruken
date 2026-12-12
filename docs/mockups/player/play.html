@@ -680,6 +680,15 @@
   @media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) { body.typing #xb { top: auto !important; bottom: calc(38vh + 12px) !important; transform: translateX(-50%) !important; } }
   #xb .bot .bad { margin: 0 0 6px; text-wrap: pretty; }
   body.xpaying #xb .xchg { display: inline-flex !important; visibility: hidden; }
+  /* ruken.io consistency pass fixes (2026-12-12): failed note = the shared failed card; store-cut note = Join's info box;
+     the buy row keeps its bold name; second buttons are the card size; pad row says Close. */
+  .xlf { justify-items: center !important; text-align: center !important; } .xlf b { font: 400 1.4rem/1.1 var(--font-display) !important; }
+  .xlf .xlt { background: var(--pay) !important; color: #fff !important; min-height: 52px; padding: 0 22px; border-radius: 22px; font: 600 1.05rem/1 var(--font-text); display: inline-flex; align-items: center; gap: 10px; }
+  .xapl { gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: var(--felt-raised); color: var(--chalk) !important; font: 400 .95rem/1.35 var(--font-text); }
+  body.app .xapl { display: flex !important; } .xapl::before { content: "i"; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--pay-light); color: var(--pay-light); font: 700 .8rem/1 var(--font-text); }
+  .xi .xt b { font-weight: 600 !important; color: var(--chalk) !important; }
+  #xb .later.kp, #xb .later { font: 600 1rem/1 var(--font-text) !important; }
+  .gnote .gi .an { font: 600 1.05rem/1.1 var(--font-text) !important; }
 </style>
 </head>
 <body class="closed">
@@ -789,11 +798,11 @@
         <div class="xi"><span class="xart"><span class="clip" data-scene="tavern"></span></span><span class="xt"><small>Extra</small><b>Night colours</b><span>The whole game at night</span></span><span class="xyours"><i data-icon="check"></i>You have this</span></div>
       </div>
       <div class="xsk" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="xlf"><b>Extras didn't load</b><p><span class="xl0">Something went wrong on our side.</span><span class="xl1">Check your Wi-Fi or data, then try again.</span></p><button class="plain xlt pf" onclick="go('extras')"><i data-icon="restart"></i>Try again</button></div>
+      <div class="xlf"><b>Extras didn't load</b><p><span class="xl0">Something went wrong on our side.</span><span class="xl1">Check your Wi-Fi or data, then try again.</span></p><button class="solid xlt pf" onclick="go('extras')"><i data-icon="restart"></i>Try again</button></div>
     </div>
     <footer class="bot"><p class="xapl">The App Store takes a cut, so prices here are a little higher than on ruken.io.</p><button class="post solid" onclick="go('closed')"><i data-icon="play"></i>Keep playing</button>
     <div class="links"><button class="later" onclick="location.href='game.html#store'">The whole store</button></div>
-    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Back</span><span><kbd class="dp"></kbd>Move</span></div></footer>
+    <div class="padbar inl" aria-hidden="true"><span><kbd class="fb s"></kbd>Choose</span><span><kbd class="fb e"></kbd>Close</span><span><kbd class="dp"></kbd>Move</span></div></footer>
   </section>
   <section class="wr small" id="xb" role="dialog" aria-labelledby="xbh">
     <header class="top"><button class="bk xbk" aria-label="Back" onclick="xBack()"><i data-icon="back"></i></button><h2 id="xbh"><span class="xc0">Buy <span class="pv0">Frog Island</span><span class="pv1">Moss Pass</span></span><span class="xc1">How to pay</span></h2><button class="x xgx" aria-label="Close" onclick="go('closed')"><i data-icon="close"></i></button></header>
