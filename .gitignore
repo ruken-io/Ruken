@@ -1,0 +1,5 @@
+node_modules/
+.svelte-kit/
+storybook-static/
+test-results/
+playwright-report/

@@ -1,0 +1,42 @@
+<!-- Like, Save, Repost, Share and More with their counts, down the right of a clip (components.md section 4). Each
+     is on or off; a tap that didn't save goes back. Reference: Reels. -->
+<script lang="ts">
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons.ts";
+  import { words } from "../words/en.ts";
+
+  type Action = "like" | "save" | "repost" | "share" | "more";
+  let {
+    on = {},
+    counts = {},
+    failed,
+    onaction,
+  }: { on?: Partial<Record<Action, boolean>>; counts?: Partial<Record<Action, string>>; failed?: Action; onaction?: (action: Action) => void } = $props();
+
+  const items: { action: Action; icon: IconName }[] = [
+    { action: "like", icon: "heart" },
+    { action: "save", icon: "save" },
+    { action: "repost", icon: "repost" },
+    { action: "share", icon: "share" },
+    { action: "more", icon: "more" },
+  ];
+</script>
+
+<div class="rail over-clip" data-state={failed ? `failed-${failed}` : "rest"}>
+  {#each items as item (item.action)}
+    <button type="button" class="item" class:on={on[item.action]} class:failed={failed === item.action} aria-pressed={item.action === "share" || item.action === "more" ? undefined : (on[item.action] ?? false)} aria-label={words.rail[item.action]} onclick={() => onaction?.(item.action)}>
+      <span class="round rk-glass"><Icon name={item.icon} filled={on[item.action] ?? false} /></span>
+      {#if counts[item.action]}<span class="count">{counts[item.action]}</span>{/if}
+    </button>
+  {/each}
+</div>
+
+<style>
+  .rail { display: flex; flex-direction: column; gap: var(--space-3); align-items: center; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: 0; border: 0; background: none; color: var(--chalk); cursor: pointer; }
+  .round { display: grid; place-items: center; width: var(--target); height: var(--target); border-radius: var(--radius-round); }
+  .on { color: var(--pip); }
+  .count { font: var(--weight-strong) var(--text-sm) / 1 var(--font-text); text-shadow: var(--glass-ink); }
+  .failed .round { box-shadow: inset 0 0 0 var(--line) var(--coral); }
+  @media (orientation: landscape) { .rail { flex-direction: row; align-items: flex-end; } }
+</style>

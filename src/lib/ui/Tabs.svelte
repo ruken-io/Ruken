@@ -1,0 +1,37 @@
+<!-- 2 to 5 equal parts, one picked (components.md section 4). The picked look: felt-deep fill, pale blue words and a
+     tick after the word. The gamepad's shoulders step through them (`data-pad-tabs`). Reference: Game Pass. -->
+<script lang="ts">
+  import { Tabs } from "bits-ui";
+  import Icon from "./Icon.svelte";
+
+  let {
+    tabs,
+    value = $bindable(),
+    label,
+    overClip = false,
+    onchange,
+  }: {
+    tabs: { value: string; label: string }[];
+    value: string;
+    label: string;
+    overClip?: boolean;
+    onchange?: (value: string) => void;
+  } = $props();
+</script>
+
+<Tabs.Root bind:value onValueChange={(next) => onchange?.(next)} activationMode="automatic">
+  <Tabs.List class="rk-tabs {overClip ? 'rk-glass' : ''}" aria-label={label} data-pad-tabs="" data-state={value} style="--count: {tabs.length}">
+    {#each tabs as tab (tab.value)}
+      <Tabs.Trigger value={tab.value} class="rk-tab">
+        {tab.label}{#if tab.value === value}<Icon name="check" size="small" />{/if}
+      </Tabs.Trigger>
+    {/each}
+  </Tabs.List>
+</Tabs.Root>
+
+<style>
+  :global(.rk-tabs) { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-button); background: var(--felt-raised); width: 100%; max-width: var(--card-width-upright); }
+  :global(.rk-tab) { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--target-small); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-small); background: none; color: var(--sage); font: var(--weight-strong) var(--text-md) / 1 var(--font-text); cursor: pointer; white-space: nowrap; }
+  @media (max-width: 37.5rem) and (orientation: portrait) { :global(.rk-tab) { padding: 0 var(--space-1); font-size: var(--text-sm); } }
+  :global(.rk-tab[data-state="active"]) { background: var(--felt-deep); color: var(--pay-light); }
+</style>

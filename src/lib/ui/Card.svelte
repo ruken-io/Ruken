@@ -1,0 +1,162 @@
+<!-- The one thing that opens over a page (components.md section 3): a top row (Back when it has a step before it, the
+     title, Language, Close), the content, then a bottom row of actions that stays in view however long the content is.
+     It rises from the bottom edge on an upright phone and sits in the middle everywhere else. Cards stack by Back,
+     never on top of each other; one that holds typed words asks Leave without saving? before it closes. Its state is
+     the Card machine's (src/lib/machines/card.ts). A native modal dialog, so the gamepad layer keeps the ring inside it
+     and its Back closes it, as Escape does. Reference: Game Pass (one card, one main action). -->
+<script lang="ts">
+  import type { Snippet } from "svelte";
+  import Button from "./Button.svelte";
+  import FocusRing from "./FocusRing.svelte";
+  import HintRow from "./HintRow.svelte";
+  import Icon from "./Icon.svelte";
+  import IconButton from "./IconButton.svelte";
+  import LanguageButton from "./LanguageButton.svelte";
+  import { card, type CardState } from "../machines/card.ts";
+  import { words } from "../words/en.ts";
+
+  type Look = "card" | "done" | "confirm" | "glass";
+  type CardEvent = keyof (typeof card.table)[CardState];
+
+  let {
+    open = $bindable(false),
+    title,
+    look = "card",
+    holdsWords = false,
+    onback,
+    onlanguage,
+    onclose,
+    children,
+    actions,
+  }: {
+    open?: boolean;
+    title: string;
+    look?: Look;
+    holdsWords?: boolean;
+    onback?: () => void;
+    onlanguage?: () => void;
+    onclose?: () => void;
+    children?: Snippet;
+    actions?: Snippet;
+  } = $props();
+
+  const machine = card.create();
+  let now = $state<CardState>(machine.state);
+  machine.subscribe((next) => (now = next));
+  let dialog: HTMLDialogElement | undefined = $state();
+
+  /** Takes an arrow only where the drawing has one, so a late or doubled press never throws on a screen. */
+  const go = (event: CardEvent) => {
+    if (machine.can(event as never)) machine.send(event as never);
+  };
+
+  function shut(): void {
+    go("close");
+    go("leave");
+    if (dialog?.open) dialog.close();
+    go("gone");
+    open = false;
+    onclose?.();
+  }
+
+  function askToClose(): void {
+    if (now === "asking") return;
+    if (holdsWords) go("closeWithWords");
+    else shut();
+  }
+
+  $effect(() => {
+    if (dialog === undefined) return;
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // The card itself takes the focus as it opens, so no ring shows until a key or the pad moves it.
+      dialog.focus();
+      go("open");
+    } else if (!open && dialog.open) shut();
+  });
+
+  $effect(() => {
+    if (onback !== undefined && now === "open") go("step");
+    else if (onback === undefined && now === "stacked") go("back");
+  });
+</script>
+
+<dialog
+  bind:this={dialog}
+  tabindex="-1"
+  class="card {look}"
+  class:rk-glass-heavy={look === "glass"}
+  aria-label={now === "asking" ? words.card.leaveTitle : title}
+  data-state={now}
+  oncancel={(event) => {
+    event.preventDefault();
+    if (now === "asking") go("stay");
+    else askToClose();
+  }}
+  onclick={(event) => {
+    if (event.target === dialog) askToClose();
+  }}
+>
+  <FocusRing>
+    {#if now === "asking"}
+      <div class="body middle">
+        <h2>{words.card.leaveTitle}</h2>
+        <p>{words.card.leaveLine}</p>
+      </div>
+      <div class="actions">
+        <Button wide onclick={shut}>{words.card.leave}</Button>
+        <Button wide variant="quiet" data-pad-first="" onclick={() => go("stay")}>{words.card.keepEditing}</Button>
+        <HintRow />
+      </div>
+    {:else}
+      <div class="top">
+        {#if onback}<IconButton icon="back" label={words.common.back} onclick={() => onback?.()} />{/if}
+        {#if look !== "done" && look !== "confirm"}<h2 class="title">{title}</h2>{:else}<span class="title"></span>{/if}
+        <LanguageButton onCard onclick={onlanguage} />
+        <IconButton icon="close" label={words.common.close} onclick={askToClose} />
+      </div>
+      <div class="body" class:middle={look === "done" || look === "confirm"}>
+        {#if look === "done"}<span class="big"><Icon name="check" size="big" /></span>{/if}
+        {#if look === "done" || look === "confirm"}<h2>{title}</h2>{/if}
+        {#if children}{@render children()}{/if}
+      </div>
+      {#if actions}
+        <div class="actions">{@render actions()}<HintRow /></div>
+      {/if}
+    {/if}
+  </FocusRing>
+</dialog>
+
+<style>
+  .card { position: fixed; inset: auto 0 0 0; z-index: var(--layer-card); display: none; flex-direction: column; gap: var(--space-3); width: 100%; max-width: 100%; max-height: 94vh; margin: 0; padding: var(--space-4) var(--space-6) var(--space-6); overflow: auto; border: 0; border-radius: var(--radius-card-phone); border-bottom-left-radius: var(--radius-none); border-bottom-right-radius: var(--radius-none); background: var(--felt); color: var(--chalk); box-shadow: var(--card-shadow); animation: rise var(--move-card) var(--move-ease); }
+  .card[open] { display: flex; }
+  .card:focus { outline: none; }
+  .card::backdrop { background: var(--dim); }
+  .card::before { content: ""; align-self: center; flex: none; width: var(--grab-width); height: var(--grab-height); border-radius: var(--grab-height); background: var(--grab); }
+  .glass { background: var(--glass-heavy); }
+  .top { display: flex; align-items: center; gap: var(--space-2); min-height: var(--target); }
+  .title { flex: 1; min-width: 0; margin: 0; font: var(--weight-text) var(--title-md) / var(--line-tight) var(--font-display); }
+  .body { display: flex; flex-direction: column; gap: var(--space-3); }
+  .body :global(p) { margin: 0; font: var(--weight-text) var(--text-md) / var(--line-text) var(--font-text); color: var(--sage); }
+  .middle { align-items: center; text-align: center; }
+  .middle h2 { margin: 0; font: var(--weight-text) var(--title-md) / var(--line-tight) var(--font-display); }
+  .big { display: grid; place-items: center; width: var(--done-mark); height: var(--done-mark); border-radius: var(--radius-round); background: var(--felt-raised); color: var(--pay-light); }
+  .big :global(.icon) { width: var(--done-icon); height: var(--done-icon); }
+  .actions { position: sticky; bottom: calc(var(--space-6) * -1); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0 var(--space-6); margin-bottom: calc(var(--space-6) * -1); background: inherit; }
+  .glass .actions { background: none; }
+  @media not ((max-width: 37.5rem) and (orientation: portrait)) {
+    .card { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(var(--card-width-tablet), 100% - var(--space-6)); max-height: calc(100vh - var(--space-6)); border-radius: var(--radius-card); padding: var(--space-6) var(--space-7); animation-name: appear; }
+    .card::before { display: none; }
+  }
+  @media (max-width: 37.5rem) and (orientation: portrait) {
+    .card { padding: var(--space-3) var(--space-5) var(--space-5); }
+    .title, .middle h2 { font-size: var(--text-xl); }
+  }
+  @media (max-height: 31.25rem) and (orientation: landscape) {
+    .card { width: min(var(--card-width-sideways), 100% - var(--space-5)); padding: var(--space-3) var(--space-5) var(--space-4); gap: var(--space-2); }
+    .title, .middle h2 { font-size: var(--title-sm); }
+    .big { width: var(--target); height: var(--target); }
+  }
+  @keyframes rise { from { translate: 0 100%; } }
+  @keyframes appear { from { opacity: 0; } }
+</style>

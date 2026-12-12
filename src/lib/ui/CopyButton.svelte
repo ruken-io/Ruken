@@ -1,0 +1,21 @@
+<!-- Copy, then Copied (components.md section 4). -->
+<script lang="ts">
+  import Icon from "./Icon.svelte";
+  import { words } from "../words/en.ts";
+
+  let { text, copied = $bindable(false) }: { text: string; copied?: boolean } = $props();
+
+  async function copy(): Promise<void> {
+    await navigator.clipboard?.writeText(text).catch(() => undefined);
+    copied = true;
+  }
+</script>
+
+<button type="button" class="copy" data-state={copied ? "copied" : "rest"} onclick={copy}>
+  <Icon name={copied ? "check" : "link"} size="small" />{copied ? words.copy.copied : words.copy.copy}
+</button>
+
+<style>
+  .copy { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-button); background: var(--felt-raised); color: var(--chalk); font: var(--weight-strong) var(--text-md) / 1 var(--font-text); cursor: pointer; }
+  [data-state="copied"] { color: var(--pay-light); }
+</style>

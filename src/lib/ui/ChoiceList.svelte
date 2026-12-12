@@ -1,0 +1,32 @@
+<!-- Rows where one is picked, each a title and a line under it (components.md section 4), with the same picked look
+     as Tabs: felt-deep fill, pale blue words and a tick. -->
+<script lang="ts">
+  import { RadioGroup } from "bits-ui";
+  import Icon from "./Icon.svelte";
+
+  let {
+    choices,
+    value = $bindable(),
+    label,
+  }: { choices: { value: string; title: string; line?: string }[]; value: string; label: string } = $props();
+</script>
+
+<RadioGroup.Root bind:value class="rk-choices" aria-label={label} data-state={value || "none"}>
+  {#each choices as choice (choice.value)}
+    <RadioGroup.Item value={choice.value} class="rk-choice">
+      {#snippet children({ checked })}
+        <span class="words"><b>{choice.title}</b>{#if choice.line}<small>{choice.line}</small>{/if}</span>
+        {#if checked}<Icon name="check" />{/if}
+      {/snippet}
+    </RadioGroup.Item>
+  {/each}
+</RadioGroup.Root>
+
+<style>
+  :global(.rk-choices) { display: grid; gap: var(--space-2); }
+  :global(.rk-choice) { display: flex; align-items: center; gap: var(--space-3); min-height: var(--target); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-field); background: var(--felt-raised); color: var(--chalk); text-align: left; cursor: pointer; font: var(--weight-text) var(--text-md) / var(--line-tight) var(--font-text); }
+  :global(.rk-choice[data-state="checked"]) { background: var(--felt-deep); color: var(--pay-light); }
+  .words { flex: 1; display: grid; gap: var(--space-1); }
+  b { font-weight: var(--weight-strong); }
+  small { color: var(--sage); font-size: var(--text-sm); }
+</style>

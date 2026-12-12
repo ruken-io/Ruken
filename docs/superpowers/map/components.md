@@ -89,11 +89,12 @@ Shared cards, each built once and opened from many pages:
 | **PasswordField** | | blank, typed, too short, wrong, locked after too many tries |
 | **CodeBoxes** | six boxes for a texted code | see the Code machine |
 | **BirthdayField** | three lists of our own (month, day, year) | none picked, picked |
-| **AddressField** | `ruken.io/` then the name, with three free suggestions | free, taken, letters numbers and dots only, picked a suggestion |
+| **AddressField** | `ruken.io/@` then the name (owner 2026-12-12 06:59 UTC, `sheets.html`), with three free suggestions | free, taken, letters numbers and dots only, picked a suggestion |
 | **PickerList** | our own scrolling list with a search on top; never the device's | country, state or province, language, year |
 | **CardForm** | Coinflow's card form inside our page in our colours: number, expires, code, name; Apple Pay, Google Pay and Pay with crypto above it | loading, didn't load, blank, filled, wrong number |
 | **FilePicker** | "Pick a file, or drop it here" for a .zip, a video or a picture | see the Upload machine |
 | **CropBox** | a picked picture with Smaller and Bigger | |
+| **PriceList** | a price picked from a list, "You get about" under it, and the prices around the world | studio `#x-price`, `.ctryp` |
 | **Calendar** and **TimePicker** | our own month grid; hour, minute, AM or PM (Central Time in Studio) | |
 | **FieldError**, **Hint**, **Note** | the line under a field: coral when wrong, sage when it only explains | `.ferr`, `.sbad`, `.bad1`, `.hint`, `.fine`, `.note` |
 
@@ -118,6 +119,10 @@ Typing has two extra shapes on every field: with the phone's own keyboard up, th
 | **FailedState** | a title that says what didn't load, and Try again | every list and page |
 | **Skeleton** | plain shapes where rows will be | Ib, Pf, Gm store |
 | **LoadMore** | Show more → Loading → Try again → the end | Gm reviews, talks, updates, replies; Pf followers |
+| **MessagePage** | a whole page in place of one that cannot show: a title, one line, one button | game `#gone`, `#missing`; profile `.pgone` |
+| **ChatThread** and **MessageBox** | a help thread's MessageBubble list, newest at the foot; the box under it with Send (TextArea with the Command machine) | Ib, St (help), Si |
+| **NoConnectionCard** | the solid card with Try again that every page shows when the connection is off | every page (`getting-in.md`, `README.md`) |
+| **CookiesNotice** | the consent notice: two switches, Save and "What always stays" | `getting-in.md` |
 | **QRBox** | a QR code with the face in the middle | Fd, Pf, St (Bring a fan, preview link), Jn (crypto) |
 
 ## 7. Clips and pictures
@@ -185,13 +190,15 @@ stateDiagram-v2
   done --> undoing: Undo (while the Toast shows)
   undoing --> idle
   undoing --> undoFailed
+  undoFailed --> undoing: Try again
+  undoFailed --> done: the Toast leaves
 ```
 
 Like, Save, Repost, Follow, Wishlist, the news bell, Helpful, Send, Remove, every Switch, every Save button. The button shows `sending` as a spinner and its "-ing" word; nothing else on the card can be tapped until it ends. Offline, a command waits in the queue (spec section 11).
 
 ### Form: a card or page with fields
 
-`blank` → `typing` → `ready` (the main button can be used) → `sending` → `saved`, or back to `ready` with a FieldError that names the field and the reason, or `noConnection`, or `locked` after too many tries. Leaving with unsaved words opens Leave without saving?.
+`blank` → `typing` → `ready` (the main button can be used) → `sending` → `saved` (clearing every field goes back from `typing` to `blank`; emptying a needed field goes back from `ready` to `typing`), or back to `ready` with a FieldError that names the field and the reason, or `noConnection`, or `locked` after too many tries. Leaving with unsaved words opens Leave without saving?.
 
 ### Code: a texted code
 
@@ -261,6 +268,8 @@ One machine for Join, the game page store, Extras while playing and buying in th
 ### Player: a clip, a video or a song
 
 `loading` → `playing` ⇄ `paused` → `ended` (Watch again); `stalled` → `failed` (Try again, or Next game in the feed); `muted` is a flag beside it, off until the first tap on Sound.
+
+Other names the page files use for these blocks (component library spec, 2026-12-12): ShowMore is LoadMore, CodeField is CodeBoxes, CountryPicker is PickerList's country list, DayPicker is Calendar.
 
 ## 10. Drawn two ways
 

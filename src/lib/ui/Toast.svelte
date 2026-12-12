@@ -1,0 +1,57 @@
+<!-- One line that says what just happened (components.md section 2), with Undo when it can be undone, or Try again when
+     it failed. Felt fill with a raised edge, never black or white (owner 2026-12-06 14:34 UTC). It leaves by itself
+     after the toast's stay unless `stays` is set (stories set it, so nothing waits on a clock). -->
+<script lang="ts">
+  import { onMount } from "svelte";
+  import Icon from "./Icon.svelte";
+  import { words } from "../words/en.ts";
+
+  let {
+    message,
+    kind = "plain",
+    stays = false,
+    onundo,
+    onretry,
+    ongone,
+  }: {
+    message: string;
+    kind?: "plain" | "undo" | "failed";
+    stays?: boolean;
+    onundo?: () => void;
+    onretry?: () => void;
+    ongone?: () => void;
+  } = $props();
+
+  let shown = $state(true);
+
+  onMount(() => {
+    if (stays) return;
+    const stay = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--toast-stay")) || 0;
+    const timer = setTimeout(() => {
+      shown = false;
+      ongone?.();
+    }, stay);
+    return () => clearTimeout(timer);
+  });
+</script>
+
+{#if shown}
+  <div class="toast" class:bad={kind === "failed"} role="status" aria-label={words.toast.label} data-state={kind}>
+    {#if kind !== "failed"}<Icon name="check" size="small" />{/if}
+    <span class="line">{message}</span>
+    {#if kind === "undo"}
+      <button type="button" onclick={onundo}><Icon name="restart" size="small" />{words.common.undo}</button>
+    {:else if kind === "failed"}
+      <button type="button" onclick={onretry}>{words.common.tryAgain}</button>
+    {/if}
+  </div>
+{/if}
+
+<style>
+  .toast { position: fixed; z-index: var(--layer-toast); left: 50%; top: var(--toast-top); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-3); width: max-content; max-width: calc(100% - var(--space-6)); min-height: var(--target); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5); border-radius: var(--radius-small); background: var(--felt); color: var(--chalk); box-shadow: inset 0 0 0 var(--line) var(--toast-edge); font: var(--weight-strong) var(--text-md) / var(--line-tight) var(--font-text); text-wrap: balance; }
+  .toast > :global(.icon) { color: var(--pay-light); }
+  .line { flex: 1 1 auto; }
+  .bad .line { color: var(--coral); }
+  button { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-small); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-small); background: none; color: var(--pay-light); box-shadow: inset 0 0 0 var(--line) var(--pay-light); font: inherit; white-space: nowrap; cursor: pointer; }
+  .toast:not(:has(button)) { padding-right: var(--space-5); }
+</style>

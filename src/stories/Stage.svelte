@@ -1,0 +1,19 @@
+<!-- Where a story stands: Ruken's felt page, or a bright stand-in clip for glass to read over. `pad` shows the story as
+     it is while a gamepad is in use. Not part of the library. -->
+<script lang="ts">
+  import type { Snippet } from "svelte";
+  let { clip = false, pad = false, children }: { clip?: boolean; pad?: boolean; children: Snippet } = $props();
+
+  $effect(() => {
+    if (!pad) return;
+    document.documentElement.dataset.pad = "on";
+    return () => delete document.documentElement.dataset.pad;
+  });
+</script>
+
+<main class="stage" class:clip>{@render children()}</main>
+
+<style>
+  .stage { min-height: 100vh; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-5); background: var(--felt); }
+  .clip { background: linear-gradient(180deg, var(--pay-light), var(--sage) 55%, var(--done)); }
+</style>

@@ -1,0 +1,3 @@
+# Unit tests live under tests/ (build: tests mirror src). The catalogue's browser tests are *.pw.ts, run by Playwright.
+[test]
+root = "tests"
