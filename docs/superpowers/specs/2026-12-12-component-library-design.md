@@ -96,6 +96,6 @@ B1 to B3 are split for review size only: each is one lane, one input and one out
 
 ## Open product questions
 
-- Unit A changes `cloudflare/preview/wrangler.jsonc` so the preview Worker serves the built catalogue as static files (Workers static assets, no binding, no new spend). The standing permission names CI workflow changes; the Worker's config is asked of the owner once by card before unit A merges.
+- Settled, owner (card, 2026-12-12 07:27 UTC): "Yes, serve the catalogue". Unit A changes `cloudflare/preview/wrangler.jsonc` so the preview Worker serves the built catalogue as static files (Workers static assets, no binding, no new spend).
 
 Nothing else waits on the owner before the build: every look and word is in the approved mockups.
