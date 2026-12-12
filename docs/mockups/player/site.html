@@ -17,7 +17,7 @@
   html, body { overflow: auto; height: auto; }
   .screen { height: auto; min-height: 100vh; overflow: visible; background: var(--felt); color: var(--chalk); }
   .scr { display: none; }
-  body.home #s-home, body.terms #s-terms, body.privacy #s-privacy, body.cookiep #s-cookiep, body.help #s-help, body.ans #s-ans,
+  body.decide #s-decide, body.home #s-home, body.terms #s-terms, body.privacy #s-privacy, body.cookiep #s-cookiep, body.help #s-help, body.ans #s-ans,
   body.chat #s-chat, body.apps #s-apps, body.listing #s-listing, body.texts #s-texts, body.push #s-push, body.openapp #s-openapp,
   body.offapp #s-offapp, body.storebuy #s-storebuy, body.htopic #s-topic { display: block; }
   .xh { display: none !important; }
@@ -518,7 +518,7 @@
   .top .round { width: 48px; height: 48px; } .top .sin { min-height: 48px; }
   @media (max-height: 500px) and (orientation: landscape) { .top .round { width: 44px; height: 44px; } }
   #s-help .top, #s-ans .top, #s-topic .top, #s-apps .top, #s-listing .top { padding-inline: max(16px, calc((100% - 760px) / 2)); }
-  #s-terms .top, #s-privacy .top, #s-cookiep .top { padding-inline: max(16px, calc((100% - 1028px) / 2)); }
+  #s-terms .top, #s-privacy .top, #s-cookiep .top, #s-decide .top { padding-inline: max(16px, calc((100% - 1028px) / 2)); }
   #s-texts .top { padding-inline: max(16px, calc((100% - 1180px) / 2)); }
   @media (max-width: 600px) { #s-listing .top .where { display: none; } }
   /* Legal pages: one centred reading block; the list stops sticking on a phone on its side; the folded list is a full row with the shared arrow. */
@@ -621,6 +621,8 @@
   @media (max-height: 500px) and (orientation: landscape), (max-width: 600px) { .top .lnc span { display: none; } .top .lnc { width: 44px; padding: 0 !important; justify-content: center; } }
   body.nofound .card.nof { text-align: center; justify-items: center; }
   .links .main.solid, .lcl .main.solid { display: inline-flex; align-items: center; gap: 10px; } .lcl .main.solid .icon { width: 20px; height: 20px; }
+  .dnums { gap: 0; padding: 8px 22px; } .dnums .ans { display: grid; gap: 4px; padding: 14px 0; } .dnums .ans + .ans { border-top: 1px solid rgb(255 255 255 / .1); }
+  .dnums .ans small { color: var(--sage); font: 400 .95rem/1.3 var(--font-text); } .dnums .ans b { font: 600 1.15rem/1.3 var(--font-text); }
 </style>
 
 </head>
@@ -780,7 +782,7 @@
     <span class="wm">Ruken</span>
     <nav aria-label="Players"><b>Players</b><a href="feed-a-reels.html">Start playing</a><a class="joinb" href="join.html#join.signedout">Join Ruken</a><a href="#help">Help</a><a href="#texts">Our texts</a></nav>
     <nav aria-label="Makers"><b>Makers</b><a href="studio.html#home.signedout">Add your game</a><a href="#htopic.tmake">Help for makers</a><a href="#pay">How makers are paid</a><a href="studio.html#agree">Maker agreement</a></nav>
-    <nav aria-label="The small print"><b>The small print</b><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#cookiep">Cookies</a></nav>
+    <nav aria-label="The small print"><b>The small print</b><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#cookiep">Cookies</a><a href="#decide">How we decide</a></nav>
     <button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button>
     <small>Ruken, 2026. Texts come from Ruken only. We never ask for your code.</small>
   </footer>
@@ -813,6 +815,40 @@
       <h2 id="twrong">If something goes wrong</h2>
       <p>Tell us with Report a problem or Ask Ruken. We can pause an account that breaks the rules, and we tell you why.</p>
       <!-- Full text from Ruken V1, restyled, goes here at slice 6. -->
+    </article>
+  </div>
+</section>
+
+<!-- How Ruken decides: what the AI does, what people do, and our numbers every 3 months (owner 2026-12-12 04:53 UTC: "some transparency
+     for general members"). Published by staff from the staff portal's Record (staff.html#record.audit). -->
+<section class="scr" id="s-decide">
+  <header class="top"><button class="round" aria-label="Back" onclick="history.length > 1 ? history.back() : location.hash='home'"><i data-icon="back"></i></button><span class="where">How we decide</span><button class="lnc" aria-label="Language"><i data-icon="globe"></i><span>English</span></button></header>
+  <div class="legal">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a class="on" href="#decide.go-dshort">The short version</a><a href="#decide.go-dwho">Who decides</a><a href="#decide.go-dnums">Our numbers</a><a href="#decide.go-dyou">If it's about you</a></nav>
+    <article class="doc">
+      <h1>How Ruken decides</h1><span class="upd">Numbers for October to December 2026</span>
+      <div class="short" id="dshort"><h3>The short version</h3><ul>
+        <li><i data-icon="check"></i><span>Our AI makes quick calls. A person looks whenever it isn't sure.</span></li>
+        <li><i data-icon="check"></i><span>Only people ban anyone, move money or answer the police.</span></li>
+        <li><i data-icon="check"></i><span>When we decide something about you, we say why and whether a person or the AI decided.</span></li>
+        <li><i data-icon="check"></i><span>Every 3 months we show our numbers here.</span></li>
+      </ul></div>
+      <h2 id="dwho">Who decides</h2>
+      <p>Our AI plays every game sent to us and looks at fan clips, pictures and links. It says yes, no or "not sure". A person looks at every "not sure", every 18+ version, every new creator's first clip and every ask to look again.</p>
+      <p>Our staff look at reports. The AI can hide a clearly bad post until a person looks. It never bans anyone, gives strikes, deletes anything or touches money.</p>
+      <h2 id="dnums">Our numbers</h2>
+      <div class="short dnums">
+        <div class="ans"><small>Games sent to us</small><b>1,240 · 31% let in</b></div>
+        <div class="ans"><small>Decided by a person</small><b>212 games, 1 in 6</b></div>
+        <div class="ans"><small>Asks to look again</small><b>96 · 28 changed to yes</b></div>
+        <div class="ans"><small>Reports</small><b>3,410 · 412 things taken down</b></div>
+        <div class="ans"><small>Accounts paused</small><b>61 · 9 gone for good</b></div>
+        <div class="ans"><small>People disagreed with the AI</small><b>2% of the time</b></div>
+        <div class="ans"><small>Asks from police or courts</small><b>2 · we gave data for 1</b></div>
+        <div class="ans"><small>People asking for their data</small><b>14 · all answered</b></div>
+      </div>
+      <h2 id="dyou">If it's about you</h2>
+      <p>We tell you in your inbox what we decided, why, and whether a person or the AI decided it. Think we got it wrong? Ask once to look again, and a different person looks.</p>
     </article>
   </div>
 </section>

@@ -2722,8 +2722,8 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
 </section>
 
 <!-- S8 Getting paid (redrawn at mockup step 4, 2026-12-12; E2E fixes the same day): statements are final on the 10th,
-     paid on the 15th once owed $25 (owner card 2026-12-12 02:59 UTC); money waits as USDC and goes out as cash, Bitcoin,
-     Solana or USDC to a wallet (owner 2026-12-06 20:20 UTC; USDC as a fourth way drawn on the reviewers' advice); the
+     paid on the 15th once owed $25 (owner card 2026-12-12 02:59 UTC); money waits as USDC and goes out as cash to a bank or
+     USDC to a wallet (owner 2026-12-12 04:59 UTC: bank or USDC only; no Bitcoin or Solana); the
      creator pool comes off the top, beside the team shares (owner card 2026-12-11 20:31 UTC). One name for the pot: the
      makers' pool. Pixel Fern's only live game is Moss Runner (Frog Inn isn't out yet), so its creator pool is Moss Runner's.
      States: .nothing .leo .reminded .remfail .tookback .asked .newshares .cosaved(.btc .sol .usdc) .taxsent .banksaved
@@ -2807,7 +2807,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   </div>
 </section>
 
-<!-- How you want your money: cash, Bitcoin, Solana or USDC (one list, the same on #addpay). Wallets are added in one
+<!-- How you want your money: cash to a bank or USDC to a wallet (owner 2026-12-12 04:59 UTC) (one list, the same on #addpay). Wallets are added in one
      place (#addpay), so a way with no wallet yet sends you there. A pick made before the 10th counts for that month's
      payday; after the 10th the next payday is already set. States: .btc .sol .usdc .cr .leo .nobank .cofail .pad -->
 <section class="scr" id="s-cashout">
@@ -2817,8 +2817,6 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <p class="note"><i data-icon="info"></i><span><span data-off="nobank">15 December is already set: cash to your bank. A change now starts on 15 January.</span><span data-on="nobank">Coinflow can't pay to banks in your country yet, so we pay to a wallet. 15 December is set: USDC to your wallet.</span></span></p>
     <div class="choices four">
       <button class="choice" data-cl="!btc.!sol.!usdc.!nobank:on; nobank:dimc; pad:ring" onclick="if(!document.body.classList.contains('nobank'))location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')"><b>Cash</b><span><span data-off="nobank cr leo">To your bank, ending 4410</span><span data-on="cr.!nobank">To your bank, ending 0912</span><span data-on="leo.!nobank">To your bank, ending 2231</span><span data-on="nobank">Not in your country yet</span></span></button>
-      <button class="choice" data-cl="btc:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')+'.btc'"><b>Bitcoin</b><span><span data-off="cr leo nobank">To your wallet, ending 7xk2</span><span data-on="cr leo nobank">No wallet yet</span></span></button>
-      <button class="choice" data-cl="sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')+'.sol'"><b>Solana</b><span><span data-off="cr leo nobank">To your wallet, ending Wq9T</span><span data-on="cr leo nobank">No wallet yet</span></span></button>
       <button class="choice" data-cl="usdc:on; nobank.!btc.!sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|cofail)/g,'')+'.usdc'"><b>USDC</b><span><span data-off="nobank">No wallet yet</span><span data-on="nobank">To your wallet, ending 3fA9</span></span></button>
     </div>
     <div class="card" data-on="usdc.!nobank cr.btc cr.sol leo.btc leo.sol nobank.btc nobank.sol"><p><b><span data-on="btc">No Bitcoin wallet yet</span><span data-on="sol">No Solana wallet yet</span><span data-on="usdc">No USDC wallet yet</span></b></p><p class="quiet">Add one first. It's kept in one place, with your bank.</p><div class="cbot"><button class="main solid pri" onclick="var c=document.body.classList;location.hash='addpay'+(c.contains('cr')?'.cr':'')+(c.contains('leo')?'.leo':'')+(c.contains('nobank')?'.nobank':'')+'.wallet.'+['btc','sol','usdc'].find(function(k){return c.contains(k)})">Add a wallet</button></div></div>
@@ -2838,7 +2836,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   <header class="top"><button class="round" aria-label="Back" onclick="var c=document.body.classList;location.hash=c.contains('cr')?'c-earn.cnew':c.contains('solo1')?'money.nothing':c.contains('leo')?'money.leo':'cashout'"><i data-icon="back"></i></button><span class="where"><span data-off="cr">Pixel Fern · Money</span><span data-on="cr">What you earned</span></span></header>
   <div class="col">
     <div class="rhd"><h1><span data-off="paydone">Where should we pay you?</span><span data-on="paydone">Where we pay you</span></h1><p class="lede">Coinflow does the paying, so Ruken never keeps your details.</p></div>
-    <div class="kchips cfpick" data-off="paydone"><button data-cl="!wallet.!nobank:on; nobank:dimc; pad:ring" onclick="if(!document.body.classList.contains('nobank'))location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')">A bank</button><button data-cl="wallet:on; nobank:on" onclick="location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')+'.wallet.usdc'">A crypto wallet</button></div>
+    <div class="kchips cfpick" data-off="paydone"><button data-cl="!wallet.!nobank:on; nobank:dimc; pad:ring" onclick="if(!document.body.classList.contains('nobank'))location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')">A bank</button><button data-cl="wallet:on; nobank:on" onclick="location.hash=location.hash.slice(1).replace(/\.(wallet|btc|sol|usdc|payfail)/g,'')+'.wallet.usdc'">A USDC wallet</button></div>
     <p class="note" data-on="nobank.!paydone"><i data-icon="info"></i><span>Coinflow can't pay to banks in your country yet. A crypto wallet works everywhere.</span></p>
     <div class="card cfcard cfdownc" data-on="cfdown"><p class="bad1">Coinflow's form didn't load.</p><p class="quiet">Check your Wi-Fi or data, then try again.</p><div class="cbot"><button class="main solid" onclick="location.hash=location.hash.slice(1).replace('.cfdown','')"><i data-icon="restart"></i>Try again</button></div></div>
     <div class="card cfcard" data-off="paydone cfdown">
@@ -2849,7 +2847,7 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
         <label>Account number<span class="cfld">•••• •••• <span data-off="cr leo">4410</span><span data-on="leo">2231</span><span data-on="cr">0912</span><span class="caret"></span></span></label>
       </div>
       <div class="cfw2" data-on="wallet nobank">
-        <div class="fl"><span class="fll">Which money</span><div class="kchips"><button data-cl="usdc:on; !btc.!sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|payfail)/g,'')+'.usdc'">USDC</button><button data-cl="btc:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|payfail)/g,'')+'.btc'">Bitcoin</button><button data-cl="sol:on" onclick="location.hash=location.hash.slice(1).replace(/\.(btc|sol|usdc|payfail)/g,'')+'.sol'">Solana</button></div></div>
+        
         <label><span><span data-off="btc sol">Your USDC wallet address</span><span data-on="btc">Your Bitcoin wallet address</span><span data-on="sol">Your Solana wallet address</span></span><span class="cfld cfaddr"><span data-off="btc sol">0x3fA9c41e7B2d…</span><span data-on="btc">bc1q9h4uw7zt3m8</span><span data-on="sol">7Gm2LpQx4sV9Wq</span><span class="caret"></span></span></label>
         <p class="quiet">Check it twice. Money sent to a wrong address can't come back. You can add another wallet after.</p>
       </div>

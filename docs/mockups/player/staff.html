@@ -1463,8 +1463,6 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   .who2 .avatar { width: 36px; height: 36px; box-shadow: none; flex: none; }
   .quote { padding: 14px 16px; border-radius: 16px; background: var(--felt); font: 400 1.05rem/1.45 var(--font-text); }
   .quote small { display: block; margin-top: 6px; color: var(--sage); font-size: .92rem; }
-  .ticks p { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; font: 400 1rem/1.35 var(--font-text); }
-  .ticks p .icon { width: 22px; height: 22px; color: #a8eab3; } .ticks p.no .icon { color: #ffb4ae; }
   .rpanel .why.k5 button { min-height: 56px; }
   @media (max-width: 900px) { .kgrid { grid-template-columns: 1fr; } .hgrid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) and (orientation: portrait) {
@@ -1491,18 +1489,115 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
   #s-rmoney .kchips { margin-top: -6px; }
   body:is(.backp, .takeq, .suspq, .tnoq, .addp, .lastsuper) .rdim { display: block; }
   body.backp #backp, body.takeq #takeq, body.suspq #suspq, body.tnoq #tnoq, body.addp #addp, body.lastsuper #lastsuper { display: flex; }
+  /* ===== Staff portal (redrawn 2026-12-12 after the Fable feature audit: rooms on the left, Ruken AI on every page). ===== */
+  body.find #s-find, body.acct #s-acct, body.game1 #s-game1, body.pay1 #s-pay1, body.holdp #s-holdp, body.helpq #s-helpq, body.chat1 #s-chat1,
+  body.heldpay #s-heldpay, body.disputes #s-disputes, body.canpay #s-canpay, body.mclose #s-mclose, body.odd #s-odd, body.odd1 #s-odd1,
+  body.banned #s-banned, body.agechk #s-agechk, body.law #s-law, body.tell #s-tell, body.nums #s-nums, body.switches #s-switches,
+  body.countries #s-countries, body.rulesr #s-rulesr, body.ourai #s-ourai, body.upnow #s-upnow, body.person1 #s-person1, body.access #s-access { display: block; }
+  body:is(.whyq, .refundq, .holdq, .letgoq, .liftq, .offq, .outq) .rdim { display: block; }
+  body.whyq #whyq, body.refundq #refundq, body.holdq #holdq, body.letgoq #letgoq, body.liftq #liftq, body.offq #offq, body.outq #outq { display: flex; }
+  /* The rooms list: fixed on the left from 1000px wide; on smaller screens the Desk lists the rooms instead. */
+  .kside { display: none; }
+  @media (min-width: 1000px) {
+    body:not(.login) .kside { position: fixed; inset: 0 auto 0 0; z-index: 4; width: 240px; display: flex; flex-direction: column; gap: 2px; padding: 18px 12px; background: #0e2a26; overflow-y: auto; }
+    body:not(.login) .screen { padding-left: 240px; }
+    body:not(.login) .toast { left: calc(50% + 120px); }
+    .kmore { display: none !important; }
+    body:not(.login) .scr > header.top { padding-left: 16px !important; padding-right: 16px !important; }
+    #s-desk .kfindr { display: none; }
+  }
+  .kbrand { padding: 4px 12px 12px; font: 700 1.2rem/1.2 var(--font-text); color: var(--chalk); }
+  .kfind { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 8px; padding: 0 14px; border-radius: 14px; background: var(--felt-raised); font: 400 1rem/1 var(--font-text); color: var(--sage); text-align: left; }
+  .kfind .icon { width: 20px; height: 20px; }
+  .kside a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 14px; font: 600 1rem/1.2 var(--font-text); color: var(--chalk); text-decoration: none; }
+  .kside a .icon { width: 22px; height: 22px; color: var(--sage); flex: none; }
+  .kside a b { margin-left: auto; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; display: grid; place-items: center; background: var(--pip); font: 600 .85rem/1 var(--font-text); }
+  .kside a.on { background: var(--felt-raised); box-shadow: inset 3px 0 0 var(--pay-light); }
+  .kside a.on .icon { color: var(--pay-light); }
+  .kme { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid rgb(255 255 255 / .1); }
+  .kme .avatar { width: 36px; height: 36px; box-shadow: none; flex: none; }
+  .kme b { display: block; font: 600 1rem/1.2 var(--font-text); } .kme small { display: block; color: var(--sage); font: 400 .88rem/1.2 var(--font-text); }
+  .top .kfindr { margin-left: auto; }
+  .kredline { display: grid; grid-template-columns: 26px minmax(0, 1fr) 22px; gap: 12px; align-items: center; width: 100%; padding: 14px 16px; border-radius: 18px; background: rgb(226 98 94 / .22); box-shadow: inset 0 0 0 2px #e2625e; text-align: left; font: 400 1rem/1.35 var(--font-text); color: var(--chalk); }
+  .kredline .icon { width: 22px; height: 22px; color: #ffb4ae; }
+  .kask { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 8px 8px 16px; border-radius: 22px; background: var(--felt-raised); box-shadow: inset 0 0 0 2px rgb(167 212 228 / .35); }
+  .kask > .icon { width: 22px; height: 22px; color: var(--pay-light); }
+  .kask .tbox { min-height: 0; padding: 0; background: none; box-shadow: none; font: 400 1.05rem/1.3 var(--font-text); color: var(--chalk); }
+  .kask .tbox [data-off] { color: var(--sage); }
+  .kask .main { min-height: 52px; padding: 0 22px; width: auto; }
+  .kai { box-shadow: inset 3px 0 0 #b984af; }
+  .kai > p, .kbrief > p { font: 400 1.05rem/1.45 var(--font-text); }
+  .kbrief { gap: 10px; }
+  .kbrief > p b { color: var(--pay-light); }
+  main > .scr > .toast[data-on]:not(.xh) { display: flex; }
+  body.owner #s-owner, body.onboard #s-onboard, body.practice #s-practice, body.howto #s-howto { display: block; }
+  body.handq .rdim { display: block; } body.handq #handq { display: flex; }
+  .card .ctop .stb, .stb.ai { display: inline-flex; }
+  .stb.ai { background: rgb(185 132 175 / .2); color: #e6c3de; font-size: .85rem; padding: 5px 10px; }
+  .ctop:has(.stb) { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .ctop:has(.stb) h2 { margin-right: auto; }
+  .khead { display: flex; align-items: center; gap: 16px; }
+  .khead .avatar { width: 72px; height: 72px; flex: none; box-shadow: none; }
+  .kchips.small button { min-height: 44px; padding: 0 14px; font-size: .95rem; background: var(--felt); }
+  .kchips.small button.on { background: var(--felt-raised); }
+  .kmini { margin-bottom: 4px; }
+  .krow.tick { grid-template-columns: 40px minmax(0, 1fr) auto 22px; }
+  .kbox { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--sage); justify-self: center; position: relative; }
+  .krow.on .kbox { background: var(--pay); box-shadow: none; }
+  .krow.on .kbox::after { content: ""; position: absolute; left: 9px; top: 4px; width: 8px; height: 15px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .krow.on { background: rgb(167 212 228 / .08); border-radius: 14px; }
+  .kbar { position: sticky; bottom: 12px; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 22px; background: #0e2a26; box-shadow: 0 10px 30px rgb(0 0 0 / .45); }
+  .kbar b { margin-right: auto; font: 600 1.05rem/1 var(--font-text); }
+  .kbar .main, .kbar .plain { width: auto; min-height: 52px; padding: 0 18px; flex: none; }
+  .stat .kwhy { display: block; margin-top: 6px; min-height: 0; padding: 0; text-align: left; color: var(--pay-light); font: 600 .95rem/1.3 var(--font-text); text-decoration: underline; text-underline-offset: 3px; }
+  .feedsw2 .sw { min-height: 72px; padding: 8px 0; } .feedsw2 .sw + .sw { border-top: 1px solid rgb(255 255 255 / .1); }
+  .kchk p { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; font: 400 1rem/1.35 var(--font-text); }
+  .kchk p .icon { width: 22px; height: 22px; color: #a8eab3; } .kchk p.no .icon { color: #ffb4ae; }
+  .hbtns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .hbtns .plain { min-height: 44px; padding: 0 14px; width: auto; }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .kask { grid-template-columns: 20px minmax(0, 1fr); } .kask .main { grid-column: 1 / -1; width: 100%; }
+    .khead .avatar { width: 56px; height: 56px; }
+    .kbar { flex-wrap: wrap; } .kbar b { flex: 1 1 100%; } .kbar .main, .kbar .plain { flex: 1 1 0; padding: 0 10px; }
+    .hist:has(.hbtns) { grid-template-columns: 36px minmax(0, 1fr); } .hist .hbtns { grid-column: 1 / -1; justify-content: stretch; } .hist .hbtns .plain { flex: 1; }
+  }
 </style>
 </head>
 <body class="desk">
 <main class="screen solidpage" data-state="ready">
 
-<!-- Staff console (mockup step 4, 2026-12-12; plan slice 8 Staff and slice 10's staff money). Only Ruken's own people
-     use it. Hashes: #login (.codebad) #desk (.calm) #toreview (.qnone .letin .sentbk) #review1 (.appeal .adult .backp .backfail)
-     #reports (.rnone .kept .taken) #report1 (.takeq .suspq .rfail) #holds (.hnone .shown .keptout) #fanclips (.fpass .backp .fnone)
-     #ticks #tick1 (.tgive .tnoq) #record (.bymoney) #people (.addp .lastsuper .added) #rmoney (.year) #payrun (.mine .approved .pfail)
-     #rcash (.btc .sol .asked .cashdone) #lineq (.answered). Ava is the staff member looking. -->
+<!-- Staff portal, redrawn 2026-12-12 after the Fable feature audit (owner 04:21 UTC: "more AI integration", "enterprise-lite",
+     "a real company admin portal"; audit /mnt/project-files/reviews/staff-features/audit.md). The rule everywhere: the AI reads,
+     sorts, drafts and warns; a person decides anything about money, a ban for good, or the law. The AI may hold, never release.
+     Rooms: Desk, Look up, To check, Help, Games, Money, Safety, Law, Tell people, Numbers, Set up, Staff, Record.
+     Hashes: #login(.codebad) #desk(.calm .broken .askai) #find(.fnone) #acct(.whyq .seen .refundq .refunded .noted .holdq .held)
+     #game1 #pay1 #toreview(.allg .handed .friday .letin .sentbk) #review1(.appeal .adult .backp) #reports(.picked .actmany .taken)
+     #report1(.takeq .suspq) #holdp(.picked .keptout) #fanclips(.backp .fpass) #ticks(.hastick) #tick1(.tgive .tnoq .tgone)
+     #helpq(.mine) #chat1(.sentc .edited) #rmoney(.year .whymove) #payrun(.mine .approved .pfail .held) #rcash(.usdc .asked)
+     #heldpay(.letgoq) #disputes(.dsent) #canpay #mclose(.closed) #odd #odd1(.held .cleared) #banned(.liftq) #agechk
+     #law(.copy .police .keep .child) #tell(.draft2 .asked2) #nums(.whymove) #switches(.offq .offd) #countries #rulesr #ourai(.spot)
+     #upnow(.broken) #people #person1(.rights .outq .gone) #access(.done) #record(.bymoney .byai .exported). Ava is the staff member. -->
 
-<!-- Staff sign-in: phone and password as everyone, then the six numbers from an authenticator app. -->
+<!-- The left-hand list of rooms (computer and tablet sideways). On a phone the Desk lists the rooms. -->
+<nav class="kside" aria-label="Staff rooms">
+  <span class="kbrand">Ruken staff</span>
+  <button class="kfind" onclick="location.hash='find'"><i data-icon="search"></i>Look up anyone</button>
+  <a href="#desk" data-cl="desk:on"><i data-icon="home"></i>Desk</a>
+  <a href="#owner" data-cl="owner:on"><i data-icon="star"></i>Owner<b>1</b></a>
+  <a href="#toreview" data-cl="toreview.!allg.!handed.!friday review1 reports report1 holdp fanclips ticks tick1:on"><i data-icon="check"></i>To check<b>14</b></a>
+  <a href="#helpq" data-cl="helpq chat1:on"><i data-icon="chat"></i>Help<b>6</b></a>
+  <a href="#toreview.allg" data-cl="game1 allg handed friday:on"><i data-icon="games"></i>Games</a>
+  <a href="#rmoney" data-cl="rmoney payrun rcash heldpay disputes canpay mclose pay1:on"><i data-icon="coin"></i>Money<b>1</b></a>
+  <a href="#odd" data-cl="odd odd1 banned agechk:on"><i data-icon="flag"></i>Safety<b>3</b></a>
+  <a href="#law" data-cl="law:on"><i data-icon="lock"></i>Law</a>
+  <a href="#tell" data-cl="tell:on"><i data-icon="mail"></i>Tell people</a>
+  <a href="#nums" data-cl="nums:on"><i data-icon="bars"></i>Numbers</a>
+  <a href="#switches" data-cl="switches countries rulesr ourai upnow:on"><i data-icon="taste"></i>Set up</a>
+  <a href="#people" data-cl="people person1 access onboard practice howto:on"><i data-icon="you"></i>Staff</a>
+  <a href="#record" data-cl="record:on"><i data-icon="clock"></i>Record</a>
+  <span class="kme"><span class="avatar" style="background:linear-gradient(135deg,#b984af,#1c4286)"></span><span><b>Ava</b><small>Owner</small></span></span>
+</nav>
+
+<!-- Sign in: phone and password as everyone, then the six numbers from an authenticator app. -->
 <section class="scr" id="s-login">
   <header class="top"><span class="where">Ruken staff</span></header>
   <div class="col">
@@ -1510,108 +1605,223 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <div class="who2"><span class="avatar" style="background:linear-gradient(135deg,#b984af,#1c4286)"></span><span><b>Ava</b> · signed in with your phone and password</span></div>
     <div class="code6" aria-label="Six numbers"><span>4</span><span>1</span><span>9</span><span>0</span><span>2</span><span class="cur">7</span></div>
     <p class="bad1" data-on="codebad">Those numbers didn't work. They change every 30 seconds, so type the new ones.</p>
-    <button class="main solid">Sign in</button>
-    <p class="quiet">Lost your phone? Ask another superadmin to reset your app. Nobody else can.</p>
+    <button class="main solid" onclick="location.hash='desk'">Sign in</button>
+    <p class="quiet">New phone or computer? We text the owner when someone signs in from one. <button class="link">Lost your phone?</button></p>
   </div>
 </section>
 
-<!-- The desk: what needs a person today. -->
+<!-- Desk: the morning brief, ask the staff AI, what needs a person, alerts. -->
 <section class="scr" id="s-desk">
-  <header class="top"><span class="where">Ruken staff</span><span class="stb"><i data-icon="lock"></i><span>Ava · Superadmin</span></span></header>
+  <header class="top"><span class="where">Ruken staff</span><button class="round kfindr" aria-label="Look up anyone" onclick="location.hash='find'"><i data-icon="search"></i></button></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Staff</h1><p class="lede"><span data-off="calm">9 things need a person today.</span><span data-on="calm">Nothing needs a person right now.</span></p></div>
+    <div class="rhd"><h1>Good morning, Ava</h1><p class="lede"><span data-off="calm">14 things need a person today.</span><span data-on="calm">Nothing needs a person right now.</span></p></div>
+    <button class="kredline" data-on="broken" onclick="location.hash='upnow.broken'"><i data-icon="info"></i><span><b>Buying is off</b> · Coinflow isn't answering. Members see "Buying is off for a bit."</span><i data-icon="next"></i></button>
+    <div class="kask"><i data-icon="search"></i><span class="tbox"><span data-off="askai">Ask anything: "How many refunds last week?"</span><span data-on="askai">Why did money in drop on Tuesday?</span><span class="caret" data-on="askai"></span></span><button class="main solid" onclick="location.hash='desk.askai'">Ask</button></div>
+    <div class="card kai" data-on="askai"><div class="ctop"><h2>Ruken AI</h2><span class="stb ai"><i data-icon="info"></i>Read only</span></div>
+      <p>Money in on Tuesday was $812, against $1,140 on a usual Tuesday. Coinflow was down from 2:10 to 4:40 PM, and 96 buys failed in that time. 61 of those people bought later the same day.</p>
+      <div class="kacts"><button class="plain">See the 96 failed buys</button><button class="plain" onclick="location.hash='upnow'">Coinflow's history</button></div>
+      <p class="quiet">Read from: payments, Coinflow status. This question is in the record.</p></div>
+    <div class="card kbrief" data-off="askai"><div class="ctop"><h2>This morning</h2><span class="stb ai"><i data-icon="info"></i>Written by Ruken AI</span></div>
+      <p><b>Members:</b> 2,031, up 18 since yesterday. 4 left.</p>
+      <p><b>Money:</b> $1,204 in yesterday. Payday is Monday and needs a second yes.</p>
+      <p><b>Watch:</b> 41 accounts played Night Lap all night with no taps. Looks like fake play.</p>
+      <p><b>AI:</b> let 3 games in, sent 1 back, passed 22 fan clips. People disagreed with it once this week.</p>
+      <p><b>Waiting longest:</b> a report from 2 days ago.</p></div>
     <div class="rooms">
-      <button class="room" onclick="location.hash='toreview'"><span class="ri"><i data-icon="games"></i></span><span><b>Games to check</b><small><span data-off="calm">2 asks to look again · 1 for grown-ups</span><span data-on="calm">All done</span></small></span><span class="dot" data-off="calm">3</span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='reports'"><span class="ri"><i data-icon="flag"></i></span><span><b>Reports</b><small><span data-off="calm">Games, pages, reviews, clips</span><span data-on="calm">All done</span></small></span><span class="dot" data-off="calm">4</span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='holds'"><span class="ri"><i data-icon="image"></i></span><span><b>Held pictures and links</b><small><span data-off="calm">Stopped by our checks</span><span data-on="calm">All done</span></small></span><span class="dot" data-off="calm">2</span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='fanclips'"><span class="ri"><i data-icon="camera"></i></span><span><b>Fan clips to check</b><small><span data-off="calm">Before anyone sees them</span><span data-on="calm">All done</span></small></span><span class="dot" data-off="calm">5</span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='ticks'"><span class="ri"><i data-icon="verified"></i></span><span><b>Verified tick asks</b><small>1 maker, 1 studio</small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='lineq'"><span class="ri"><i data-icon="chat"></i></span><span><b>Questions about money</b><small>A line on a statement</small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='rmoney'"><span class="ri"><i data-icon="coin"></i></span><span><b>Ruken's money</b><small>How we're doing · payday 15&nbsp;December</small></span><span class="dot" data-off="calm">1</span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='people'"><span class="ri"><i data-icon="you"></i></span><span><b>Staff</b><small>5 people · who can do what</small></span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='record'"><span class="ri"><i data-icon="clock"></i></span><span><b>Record</b><small>Everything staff did · can't be changed</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='owner'"><span class="ri"><i data-icon="star"></i></span><span><b>Only you</b><small>1 thing this week · everything else has a person</small></span><span class="dot" data-off="calm">1</span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='toreview'"><span class="ri"><i data-icon="check"></i></span><span><b>To check</b><small><span data-off="calm">Games, reports, pictures, clips · oldest 2 days</span><span data-on="calm">All done</span></small></span><span class="dot" data-off="calm">14</span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='helpq'"><span class="ri"><i data-icon="chat"></i></span><span><b>Help</b><small><span data-off="calm">Chats handed to a person · oldest 3 hours</span><span data-on="calm">All answered</span></small></span><span class="dot" data-off="calm">6</span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='odd'"><span class="ri"><i data-icon="flag"></i></span><span><b>Odd activity</b><small>Fake play on Night Lap · 2 more</small></span><span class="dot" data-off="calm">3</span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='payrun'"><span class="ri"><i data-icon="coin"></i></span><span><b>Payday, 15 December</b><small>$19,790 · needs a second yes</small></span><span class="dot" data-off="calm">1</span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='ourai.spot'"><span class="ri"><i data-icon="star"></i></span><span><b>Check the AI</b><small>5 of its answers to look at again this week</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='law'"><span class="ri"><i data-icon="lock"></i></span><span><b>Law</b><small>1 data ask · 1 copyright notice</small></span><i data-icon="next"></i></button>
+    </div>
+    <div class="rooms kmore">
+      <button class="room" onclick="location.hash='toreview.allg'"><span class="ri"><i data-icon="games"></i></span><span><b>Games</b><small>Every game, any state</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='rmoney'"><span class="ri"><i data-icon="coin"></i></span><span><b>Money</b><small>How we're doing, payday, refunds</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='tell'"><span class="ri"><i data-icon="mail"></i></span><span><b>Tell people</b><small>Notices and texts</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='nums'"><span class="ri"><i data-icon="bars"></i></span><span><b>Numbers</b><small>Members, games, checks</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='switches'"><span class="ri"><i data-icon="taste"></i></span><span><b>Set up</b><small>Switches, countries, rules, our AI</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='people'"><span class="ri"><i data-icon="you"></i></span><span><b>Staff</b><small>5 people · who can see and do what</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='record'"><span class="ri"><i data-icon="clock"></i></span><span><b>Record</b><small>Everything staff and the AI did</small></span><i data-icon="next"></i></button>
     </div>
   </div>
 </section>
 
-<!-- Games to check. The AI plays every game and says yes or no; a person sees asks to look again, games the AI wasn't sure
-     about, and every game for grown-ups before it goes live. -->
-<section class="scr" id="s-toreview">
-  <div class="toast" role="status" data-on="letin sentbk"><i data-icon="check"></i><span data-on="letin">Cat Pilot is in. We told the maker.</span><span data-on="sentbk">Sent back. The maker sees why.</span></div>
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+<!-- Look up: one box for any member, maker, studio, creator, game, clip, payment, phone or ruken.io name. -->
+<section class="scr" id="s-find">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Games to check</h1><p class="lede">Our AI played every game sent this week. A person looks at these.</p></div>
-    <div class="stats"><div class="stat"><small>AI said yes</small><b>41</b><span class="flat">Went in on their own</span></div><div class="stat"><small>AI said no</small><b>17</b><span class="flat">Sent back with the reason</span></div><div class="stat"><small>Let in this year</small><b>31%</b><span class="flat">Of every game sent</span></div></div>
-    <div class="empty" data-on="qnone"><span class="big"><i data-icon="check"></i></span><h2>All checked</h2><p class="lede">New asks show up here.</p></div>
-    <div class="card" data-off="qnone">
-      <div class="ctop"><h2>Asks to look again</h2><p class="quiet">Someone else said no the first time, so it's yours.</p></div>
-      <button class="krow" data-off="letin sentbk" onclick="location.hash='review1.appeal'"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Cat Pilot</b><small>Mia · AI said it crashes on level 2 · asked 2 days ago</small></span><span class="state wait">Look again</span><i data-icon="next"></i></button>
-      <button class="krow" onclick="location.hash='review1.appeal'"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Soup Day</b><small>Frog Friends · AI said it copies another game · asked yesterday</small></span><span class="state wait">Look again</span><i data-icon="next"></i></button>
+    <div class="rhd"><h1>Look up</h1></div>
+    <div class="box tbox"><i data-icon="search"></i>&nbsp;<span data-off="fnone">marsh</span><span data-on="fnone">marshh co</span><span class="caret"></span></div>
+    <p class="quiet">A name, a ruken.io link, a phone number, a game, or a payment number.</p>
+    <div class="empty" data-on="fnone"><span class="big"><i data-icon="search"></i></span><h2>Nothing called "marshh co"</h2><p class="lede">Check the spelling, or try a phone number or payment number.</p></div>
+    <div data-off="fnone" style="display:contents">
+    <div class="card"><div class="ctop"><h2>People and studios</h2></div>
+      <button class="krow" onclick="location.hash='acct'"><span class="ri"><i data-icon="you"></i></span><span><b>Marsh Co.</b><small>Studio · 3 people · 2 games · 1 report open</small></span><span class="state back">Report open</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='acct'"><span class="ri"><i data-icon="you"></i></span><span><b>Dana Marsh</b><small>Member since March · Marsh Co. owner</small></span><span class="state">Member</span><i data-icon="next"></i></button>
     </div>
-    <div class="card" data-off="qnone">
-      <div class="ctop"><h2>For grown-ups</h2><p class="quiet">A person checks every 18+ game, even when the AI said yes.</p></div>
-      <button class="krow" onclick="location.hash='review1.adult'"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash · Uncensored version</b><small>Marsh Co. · AI said yes · blood, very scary</small></span><span class="state wait">18+</span><i data-icon="next"></i></button>
+    <div class="card"><div class="ctop"><h2>Games</h2></div>
+      <button class="krow" onclick="location.hash='game1'"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash</b><small>Marsh Co. · live · 3,400 players</small></span><span class="state live">Live</span><i data-icon="next"></i></button>
+    </div>
+    <div class="card"><div class="ctop"><h2>Payments</h2></div>
+      <button class="krow" onclick="location.hash='pay1'"><span class="ri"><i data-icon="card"></i></span><span><b>$4.99 · Bog Bash · Swamp Pass</b><small>Bought by tomtom · 9 December · payment RK-88213</small></span><span class="state">Paid</span><i data-icon="next"></i></button>
+    </div>
     </div>
   </div>
 </section>
 
-<!-- One game. -->
-<section class="scr" id="s-review1">
-  <header class="top"><button class="round" aria-label="Back to Games to check" onclick="location.hash='toreview'"><i data-icon="back"></i></button><span class="where">Games to check</span></header>
+<!-- One account: who they are, what happened, actions on the page. Personal details need a reason first. -->
+<section class="scr" id="s-acct">
+  <div class="toast" role="status" data-on="refunded noted held"><i data-icon="check"></i><span data-on="refunded">Refunded $9.99. We told Dana.</span><span data-on="noted">Note added.</span><span data-on="held">Held. Their money waits safely; we told Dana why.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Look up" onclick="location.hash='find'"><i data-icon="back"></i></button><span class="where">Look up</span></header>
   <div class="col kwide">
-    <div class="rhd"><small data-on="appeal">Ask to look again</small><small data-on="adult">For grown-ups</small><h1><span data-off="adult">Cat Pilot</span><span data-on="adult">Bog Bash · Uncensored version</span></h1><p class="lede"><span data-off="adult">By Mia · version 1.0 · sent 5 December</span><span data-on="adult">By Marsh Co. · version 2.1 · sent yesterday</span></p></div>
+    <div class="khead"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><div class="rhd"><h1>Dana Marsh</h1><p class="lede">ruken.io/danamarsh · member since March · owner of Marsh Co.</p></div></div>
+    <div class="card kai"><div class="ctop"><h2>About this account</h2><span class="stb ai"><i data-icon="info"></i>Ruken AI</span></div>
+      <p>Pays for membership every month. Owner of Marsh Co., whose game Bog Bash was reported 14 times this week for video ads. No strikes yet. Asked Help once, in October, about a payout. Nothing odd about sign-ins.</p></div>
     <div class="kgrid">
       <div>
-        <div class="clipbox kclip" data-off="adult"><span class="clip" data-scene="neon"></span></div><div class="clipbox kclip" data-on="adult"><span class="clip" data-scene="mossWide"></span></div>
-        <div class="kacts"><button class="plain"><i data-icon="play"></i>Play it yourself</button><button class="plain"><i data-icon="film"></i>Watch the AI play</button></div>
-        <div class="card ai">
-          <div class="ctop"><h2>What our AI found</h2></div>
-          <p class="verdict no" data-off="adult"><i data-icon="close"></i>No: it stops working on level 2</p>
-          <p class="verdict yes" data-on="adult"><i data-icon="check"></i>Yes, and the age answers match</p>
-          <div class="moment" data-off="adult"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>12:40 · the screen goes black</b><small>Happened 3 times in 3 tries, on a phone and with a gamepad</small></span></div>
-          <div class="moment" data-off="adult"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Gamepad works · touch works</b><small>Plays offline · loads in 4 seconds</small></span></div>
-          <div class="moment" data-on="adult"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>21:05 · blood when a frog is hit</b><small>The maker said "With blood". Matches.</small></span></div>
-          <div class="moment" data-on="adult"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>No sex or nudity seen</b><small>Played 45 minutes, every level</small></span></div>
+        <div class="card"><div class="ctop"><h2>Membership</h2></div><div class="ans"><small>Plan</small><b>Member · $9.99 a month</b></div><div class="ans"><small>Last paid</small><b>1 December · $9.99</b></div>
+          <div class="cbot"><button class="plain" onclick="location.hash='acct.refundq'">Refund last payment</button><button class="plain">Give a free month</button><button class="plain">Cancel</button></div></div>
+        <div class="card"><div class="ctop"><h2>What happened</h2></div>
+          <div class="hist"><span class="ri sm"><i data-icon="flag"></i></span><span><b>Bog Bash reported 14 times</b><small>"It has ads" · this week</small></span><button class="plain" onclick="location.hash='report1'">Open</button></div>
+          <div class="hist"><span class="ri sm"><i data-icon="card"></i></span><span><b>Bought Frog Island</b><small>$2.99 · 2 December</small></span><button class="plain" onclick="location.hash='pay1'">Open</button></div>
+          <div class="hist"><span class="ri sm"><i data-icon="chat"></i></span><span><b>Asked Help about a payout</b><small>Answered by Kai · October</small></span><button class="plain" onclick="location.hash='chat1'">Open</button></div>
         </div>
       </div>
       <div>
-        <div class="card" data-on="appeal">
-          <div class="ctop"><h2>What the maker says</h2></div>
-          <div class="quote">"I fixed level 2 in version 1.0.1. It was the rain effect on older phones."<small>Mia · 2 days ago · first no by Jev on 5 December</small></div>
+        <div class="card"><div class="ctop"><h2>Personal details</h2></div>
+          <div data-off="seen" style="display:contents"><p class="quiet">Phone, birthday and payments stay hidden until you say why.</p><button class="plain" onclick="location.hash='acct.whyq'"><i data-icon="lock"></i>Show them</button></div>
+          <div data-on="seen" style="display:contents"><div class="ans"><small>Phone</small><b>+1 512 555 0142</b></div><div class="ans"><small>Age check</small><b>Passed (Didit) · over 18</b></div><div class="ans"><small>Signed in from</small><b>Austin, TX · iPhone · today</b></div><p class="quiet">You said: Report. This look is in the record.</p></div>
         </div>
-        <div class="card" data-on="adult">
-          <div class="ctop"><h2>The maker's age answers</h2></div>
-          <div class="ans"><small>Violence</small><b>With blood</b></div>
-          <div class="ans"><small>Scary</small><b>Very scary</b></div>
-          <div class="ans"><small>Sex or nudity</small><b>None</b></div>
-          <div class="ans"><small>Maker's age</small><b>Checked, over 18</b></div>
+        <div class="card"><div class="ctop"><h2>Staff notes</h2></div><div class="quote">"Answered fast last time we wrote. Probably didn't know the ad tool was in 2.3."<small>Theo · yesterday</small></div><button class="plain" onclick="location.hash='acct.noted'">Add a note</button></div>
+        <div class="card"><div class="ctop"><h2>Do something</h2></div>
+          <button class="plain" onclick="location.hash='acct.holdq'">Hold their money</button>
+          <button class="plain redw" onclick="location.hash='report1.suspq'">Suspend</button>
+          <p class="quiet">You can't act on your own account, studio or game.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- One game, staff view. -->
+<section class="scr" id="s-game1">
+  <header class="top"><button class="round" aria-label="Back to Games" onclick="location.hash='toreview.allg'"><i data-icon="back"></i></button><span class="where">Games</span></header>
+  <div class="col kwide">
+    <div class="rhd"><small>Game · live since October</small><h1>Bog Bash</h1><p class="lede">By Marsh Co. · 3,400 players · everyone version and Uncensored version</p></div>
+    <div class="kgrid">
+      <div>
+        <div class="clipbox kclip"><span class="clip" data-scene="mossWide"></span></div>
+        <div class="card"><div class="ctop"><h2>Versions</h2></div>
+          <div class="ver"><span><b>2.3 · live</b><small>Sent last week · AI found video ads after a report</small></span><span class="state back">Reported</span></div>
+          <div class="ver"><span><b>2.2</b><small>Let in by the AI · 2 November</small></span><button class="plain">Go back to this one</button></div>
+          <div class="ver"><span><b>Uncensored 2.1</b><small>Checked by Theo · 18+</small></span><span class="state live">Live</span></div></div>
+      </div>
+      <div>
+        <div class="card kai"><div class="ctop"><h2>Changed a lot</h2><span class="stb ai"><i data-icon="info"></i>Ruken AI</span></div><p>2.3 added an outside video player and a new network address. That's why it played again.</p></div>
+        <div class="card"><div class="ctop"><h2>Do something</h2></div>
+          <button class="plain" onclick="location.hash='report1.takeq'">Take this version down</button>
+          <button class="plain">Turn its store off</button>
+          <button class="plain" onclick="location.hash='acct'">Open Marsh Co.</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- One payment. -->
+<section class="scr" id="s-pay1">
+  <header class="top"><button class="round" aria-label="Back to Look up" onclick="location.hash='find'"><i data-icon="back"></i></button><span class="where">Look up</span></header>
+  <div class="col">
+    <div class="rhd"><small>Payment RK-88213</small><h1>$4.99 · Swamp Pass</h1><p class="lede">Bog Bash's season pass · bought by tomtom on 9 December</p></div>
+    <div class="card"><div class="ans"><small>Paid with</small><b>Card, through Coinflow</b></div><div class="ans"><small>Marsh Co. gets</small><b>$3.49 · on the January statement</b></div><div class="ans"><small>Ruken keeps</small><b>$1.50</b></div><div class="ans"><small>Coinflow's number</small><b>cf_7h2k…91</b></div></div>
+    <p class="note"><i data-icon="info"></i><span>Extras and season passes are never refunded. Only membership is.</span></p>
+    <div class="card"><div class="ctop"><h2>Dispute</h2></div><p class="quiet">tomtom's bank asked for this money back on 11 December.</p><button class="plain" onclick="location.hash='disputes'">Open the dispute</button></div>
+  </div>
+</section>
+
+<!-- To check: games tab first; All games, Handed to Ruken and Friday's list are the Games room. -->
+<section class="scr" id="s-toreview">
+  <div class="toast" role="status" data-on="letin sentbk"><i data-icon="check"></i><span data-on="letin">Cat Pilot is in. We told the maker.</span><span data-on="sentbk">Sent back. The maker sees why.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1><span data-off="allg handed friday">To check</span><span data-on="allg handed friday">Games</span></h1></div>
+    <div class="kchips" data-off="allg handed friday"><button class="on">Games<small>3</small></button><button onclick="location.hash='reports'">Reports<small>4</small></button><button onclick="location.hash='holdp'">Pictures and links<small>2</small></button><button onclick="location.hash='fanclips'">Fan clips<small>3</small></button><button onclick="location.hash='ticks'">Ticks<small>2</small></button></div>
+    <div class="kchips" data-on="allg handed friday"><button data-cl="allg:on" onclick="location.hash='toreview.allg'">All games</button><button data-cl="handed:on" onclick="location.hash='toreview.handed'">Handed to Ruken<small>2</small></button><button data-cl="friday:on" onclick="location.hash='toreview.friday'">Friday's list</button><button onclick="location.hash='toreview'">To check<small>3</small></button></div>
+    <div data-off="allg handed friday" style="display:contents">
+    <div class="stats"><div class="stat"><small>AI let in this week</small><b>41</b><span class="flat">People disagreed once</span></div><div class="stat"><small>AI sent back</small><b>17</b><span class="flat">With the reason</span></div><div class="stat"><small>Let in this year</small><b>31%</b><span class="flat">Of every game sent</span></div></div>
+    <div class="kchips small"><button class="on">Nobody's</button><button>Mine</button><button>Everything</button></div>
+    <div class="card">
+      <div class="ctop"><h2>Asks to look again</h2><p class="quiet">Someone else said no the first time, so it's yours.</p></div>
+      <button class="krow" data-off="letin sentbk" onclick="location.hash='review1.appeal'"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Cat Pilot</b><small>Mia · AI was fairly sure it crashes on level 2 · waiting 2 days</small></span><span class="state wait">Look again</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='review1.appeal'"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Soup Day</b><small>Frog Friends · AI wasn't sure it's not a copy · Theo is looking</small></span><span class="state">Theo</span><i data-icon="next"></i></button>
+    </div>
+    <div class="card"><div class="ctop"><h2>AI wasn't sure</h2></div>
+      <button class="krow" onclick="location.hash='review1'"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Hop Lab</b><small>jomakes · plays offline? The AI couldn't tell · waiting 5 hours</small></span><span class="state wait">Not sure</span><i data-icon="next"></i></button></div>
+    <div class="card"><div class="ctop"><h2>For grown-ups</h2><p class="quiet">A person checks every 18+ version, even when the AI said yes.</p></div>
+      <button class="krow" onclick="location.hash='review1.adult'"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash · Uncensored version</b><small>Marsh Co. · AI was sure: blood, very scary · waiting 1 day</small></span><span class="state wait">18+</span><i data-icon="next"></i></button></div>
+    </div>
+    <div class="card" data-on="allg"><div class="box tbox kmini"><i data-icon="search"></i>&nbsp;Search games</div>
+      <button class="krow" onclick="location.hash='game1'"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash</b><small>Marsh Co. · 3,400 players · reported</small></span><span class="state back">Reported</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='game1'"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Moss Runner</b><small>Pixel Fern · 12,800 players</small></span><span class="state live">Live</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='game1'"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Frog Inn</b><small>Frog Friends · 5,100 players</small></span><span class="state live">Live</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='game1'"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Cat Pilot</b><small>Mia · sent back, asked to look again</small></span><span class="state wait">Waiting</span><i data-icon="next"></i></button></div>
+    <div class="card" data-on="handed"><div class="ctop"><h2>Handed to Ruken</h2><p class="quiet">Their maker left and nobody took them. We keep them up.</p></div>
+      <button class="krow" onclick="location.hash='game1'"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>Star Dash</b><small>Was Leon's · handed over 3 November · looked after by Sam</small></span><span class="state live">Live</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='game1'"><span class="clipbox"><span class="clip" data-scene="tavern"></span></span><span><b>Tiny Farm</b><small>Was Yui's · handed over yesterday · nobody looks after it yet</small></span><span class="state wait">Needs someone</span><i data-icon="next"></i></button></div>
+    <div class="card" data-on="friday"><div class="ctop"><h2>Friday's list</h2><p class="quiet">Games let in this week come out together on Friday at noon, New York time. 8 seats this week.</p></div>
+      <div class="ans"><small>Seats taken</small><b>6 of 8</b></div><div class="ans"><small>Coming out</small><b>Hop Lab, Rain Cats, Snail Mail, Box Fort, Glow Pond, Kite Day</b></div></div>
+  </div>
+</section>
+
+<!-- One game to check. -->
+<section class="scr" id="s-review1">
+  <header class="top"><button class="round" aria-label="Back to To check" onclick="location.hash='toreview'"><i data-icon="back"></i></button><span class="where">To check</span></header>
+  <div class="col kwide">
+    <div class="rhd"><small data-on="appeal">Ask to look again</small><small data-on="adult">For grown-ups</small><small data-off="appeal adult">AI wasn't sure</small><h1><span data-on="appeal">Cat Pilot</span><span data-on="adult">Bog Bash · Uncensored version</span><span data-off="appeal adult">Hop Lab</span></h1><p class="lede"><span data-on="appeal">By Mia · version 1.0.1 · sent 5 December</span><span data-on="adult">By Marsh Co. · version 2.1 · sent yesterday</span><span data-off="appeal adult">By jomakes · version 1.0 · sent this morning</span></p></div>
+    <div class="kgrid">
+      <div>
+        <div class="clipbox kclip" data-on="appeal"><span class="clip" data-scene="neon"></span></div><div class="clipbox kclip" data-on="adult"><span class="clip" data-scene="mossWide"></span></div><div class="clipbox kclip" data-off="appeal adult"><span class="clip" data-scene="moss"></span></div>
+        <div class="kacts"><button class="plain"><i data-icon="play"></i>Play it yourself</button><button class="plain"><i data-icon="film"></i>Watch the AI play</button></div>
+        <div class="card ai">
+          <div class="ctop"><h2>What our AI found</h2><span class="stb ai"><span data-on="appeal">Fairly sure</span><span data-on="adult">Sure</span><span data-off="appeal adult">Not sure</span></span></div>
+          <p class="verdict no" data-on="appeal"><i data-icon="close"></i>No: it stops working on level 2</p>
+          <p class="verdict yes" data-on="adult"><i data-icon="check"></i>Yes, and the age answers match</p>
+          <p class="verdict maybe" data-off="appeal adult"><i data-icon="help"></i>Can't tell if it plays offline</p>
+          <div class="moment" data-on="appeal"><span class="clipbox"><span class="clip" data-scene="neon"></span></span><span><b>12:40 · the screen goes black</b><small>3 times in 3 tries on version 1.0. Version 1.0.1 not played yet.</small></span></div>
+          <div class="moment" data-on="adult"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>21:05 · blood when a frog is hit</b><small>The maker said "With blood". Matches.</small></span></div>
+          <div class="moment" data-off="appeal adult"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Offline, it showed a spinning circle for 40 seconds, then played</b><small>The maker said it plays offline</small></span></div>
+          <div class="kacts"><button class="plain"><i data-icon="restart"></i>Have the AI play the new version</button></div>
         </div>
-        <div class="card">
-          <div class="ctop"><h2>Your call</h2></div>
+      </div>
+      <div>
+        <div class="card" data-on="appeal"><div class="ctop"><h2>What the maker says</h2></div><div class="quote">"I fixed level 2 in version 1.0.1. It was the rain effect on older phones."<small>Mia · 2 days ago · first no by Theo on 5 December</small></div></div>
+        <div class="card" data-on="adult"><div class="ctop"><h2>The maker's age answers</h2></div><div class="ans"><small>Violence</small><b>With blood</b></div><div class="ans"><small>Scary</small><b>Very scary</b></div><div class="ans"><small>Sex or nudity</small><b>None</b></div><div class="ans"><small>Maker's age</small><b>Checked, over 18</b></div></div>
+        <div class="card"><div class="ctop"><h2>The maker</h2></div><div class="ans"><small>Games let in</small><b><span data-on="appeal">2 of 3</span><span data-on="adult">2 of 2</span><span data-off="appeal adult">First game</span></b></div><div class="ans"><small>Strikes</small><b>None</b></div><button class="plain" onclick="location.hash='acct'">Open their account</button></div>
+        <div class="card"><div class="ctop"><h2>Your call</h2></div>
           <p class="quiet" data-on="appeal">You're the second person, so your answer is the last one.</p>
           <p class="quiet" data-on="adult">Only age-checked grown-ups will see this version. Everyone else gets the everyone version.</p>
           <button class="main solid" onclick="location.hash='toreview.letin'">Let it in</button>
-          <button class="plain" onclick="location.hash='review1.backp'+(document.body.classList.contains('adult')?'.adult':'.appeal')">Send it back</button>
-        </div>
+          <button class="plain" onclick="location.hash='review1.backp'+(document.body.classList.contains('adult')?'.adult':document.body.classList.contains('appeal')?'.appeal':'')">Send it back</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Reports. -->
+<!-- Reports, sorted by how serious the AI thinks they are; tick many, act once. -->
 <section class="scr" id="s-reports">
-  <div class="toast" role="status" data-on="kept taken"><i data-icon="check"></i><span data-on="kept">Left up. We told the people who reported it.</span><span data-on="taken">Taken down. We told Marsh Co. why.</span></div>
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+  <div class="toast" role="status" data-on="taken actmany"><i data-icon="check"></i><span data-on="taken">Taken down. We told Marsh Co. why.</span><span data-on="actmany">2 reports closed as nothing. We told the people who sent them.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Reports</h1><p class="lede">What members reported, most reported first.</p></div>
-    <div class="kchips"><button class="on">Everything<small>4</small></button><button>Games<small>1</small></button><button>Pages<small>1</small></button><button>Reviews and talks<small>1</small></button><button>Fan clips and streams<small>1</small></button></div>
-    <div class="empty" data-on="rnone"><span class="big"><i data-icon="check"></i></span><h2>No reports</h2><p class="lede">New reports show up here.</p></div>
-    <div class="card" data-off="rnone">
-      <button class="krow" data-off="kept taken" onclick="location.hash='report1'"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>Bog Bash</b><small>Game · "It has ads" · 14 members</small></span><span class="state back">14</span><i data-icon="next"></i></button>
-      <button class="krow" onclick="location.hash='report1'"><span class="ri"><i data-icon="star"></i></span><span><b>A review of Moss Runner</b><small>Review by tomtom · "Rude words" · 3 members</small></span><span class="state back">3</span><i data-icon="next"></i></button>
-      <button class="krow" onclick="location.hash='report1'"><span class="clipbox"><span class="clip" data-scene="moss"></span></span><span><b>Fan clip of Night Lap</b><small>By rosaplays · "Someone else's video" · 2 members</small></span><span class="state back">2</span><i data-icon="next"></i></button>
-      <button class="krow" onclick="location.hash='report1'"><span class="ri"><i data-icon="you"></i></span><span><b>ruken.io/fastfrog</b><small>Page · "Pretends to be Pixel Fern" · 1 member</small></span><span class="state back">1</span><i data-icon="next"></i></button>
+    <div class="rhd"><h1>To check</h1></div>
+    <div class="kchips"><button onclick="location.hash='toreview'">Games<small>3</small></button><button class="on">Reports<small>4</small></button><button onclick="location.hash='holdp'">Pictures and links<small>2</small></button><button onclick="location.hash='fanclips'">Fan clips<small>3</small></button><button onclick="location.hash='ticks'">Ticks<small>2</small></button></div>
+    <p class="quiet">Most serious first. The AI looked at each one; you decide.</p>
+    <div class="card">
+      <button class="krow tick" data-off="taken" onclick="location.hash='report1'"><span class="kbox"></span><span><b>Bog Bash</b><small>Game · "It has ads" · 14 members · AI is sure: video ads in 2.3</small></span><span class="state back">Serious</span><i data-icon="next"></i></button>
+      <button class="krow tick" onclick="location.hash='report1'"><span class="kbox"></span><span><b>ruken.io/fastfrog</b><small>Page · "Pretends to be Pixel Fern" · AI is fairly sure: same picture and name</small></span><span class="state back">Serious</span><i data-icon="next"></i></button>
+      <button class="krow tick" data-off="actmany" data-cl="picked:on" onclick="location.hash='reports.picked'"><span class="kbox"></span><span><b>A review of Moss Runner</b><small>"Rude words" · 3 members · AI is sure it's fine: no rude words</small></span><span class="state">Looks fine</span><i data-icon="next"></i></button>
+      <button class="krow tick" data-off="actmany" data-cl="picked:on" onclick="location.hash='reports.picked'"><span class="kbox"></span><span><b>Fan clip of Moss Runner</b><small>"Someone else's video" · 9 new accounts, all made today · looks like a pile-on</small></span><span class="state">Pile-on</span><i data-icon="next"></i></button>
     </div>
+    <div class="kbar" data-on="picked"><b>2 picked</b><button class="plain" onclick="location.hash='reports'">Clear</button><button class="main solid" onclick="location.hash='reports.actmany'">Close as nothing</button></div>
   </div>
 </section>
 
@@ -1623,224 +1833,619 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
     <div class="kgrid">
       <div>
         <div class="clipbox kclip"><span class="clip" data-scene="mossWide"></span></div>
-        <div class="kacts"><button class="plain"><i data-icon="play"></i>Play it yourself</button><button class="plain"><i data-icon="film"></i>Watch the AI play</button></div>
-        <div class="card"><div class="ctop"><h2>What they said</h2></div>
-          <div class="ans"><small>It has ads</small><b>11 members</b></div>
-          <div class="ans"><small>Something else</small><b>3 members</b></div>
-          <div class="quote">"A video ad plays every time you lose."<small>A member · yesterday</small></div>
-        </div>
+        <div class="card"><div class="ctop"><h2>What they said</h2></div><div class="ans"><small>It has ads</small><b>11 members</b></div><div class="ans"><small>Something else</small><b>3 members</b></div><div class="quote">"A video ad plays every time you lose."<small>A member · yesterday</small></div><p class="quiet">All 14 have played Bog Bash. None are new accounts.</p></div>
       </div>
       <div>
-        <div class="card ai"><div class="ctop"><h2>Our AI played it again</h2></div>
-          <p class="verdict no"><i data-icon="close"></i>Ads found in version 2.3</p>
-          <div class="moment"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>03:12 · a 15-second video ad</b><small>Came in version 2.3, sent last week</small></span></div>
-        </div>
+        <div class="card ai"><div class="ctop"><h2>Our AI played it again</h2><span class="stb ai">Sure</span></div><p class="verdict no"><i data-icon="close"></i>Ads found in version 2.3</p><div class="moment"><span class="clipbox"><span class="clip" data-scene="mossWide"></span></span><span><b>03:12 · a 15-second video ad</b><small>Came in version 2.3, sent last week</small></span></div></div>
         <div class="card"><div class="ctop"><h2>What to do</h2></div>
-          <p class="quiet">Every choice tells Marsh Co. why. They can ask once for a different person to look.</p>
-          <button class="plain" onclick="location.hash='reports.kept'">Leave it up</button>
-          <button class="plain" onclick="location.hash='report1.takeq'">Take the game down</button>
+          <div class="ans"><small>Marsh Co.'s strikes</small><b>None · this would be a warning</b></div>
+          <button class="plain" onclick="location.hash='reports.taken'">Leave it up</button>
+          <button class="main solid" onclick="location.hash='report1.takeq'">Take 2.3 down, go back to 2.2</button>
           <button class="plain redw" onclick="location.hash='report1.suspq'">Suspend Marsh Co.</button>
-        </div>
+          <p class="quiet">Every choice tells Marsh Co. why. They can ask once for a different person to look.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Held pictures and links: stopped by the automatic checks (nudity, gore, unsafe links) before anyone saw them. -->
-<section class="scr" id="s-holds">
-  <div class="toast" role="status" data-on="shown keptout"><i data-icon="check"></i><span data-on="shown">It shows now.</span><span data-on="keptout">Kept out. We told Leo why.</span></div>
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+<!-- Held pictures and links. -->
+<section class="scr" id="s-holdp">
+  <div class="toast" role="status" data-on="keptout"><i data-icon="check"></i><span>2 kept out. We told the people who sent them why.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Held pictures and links</h1><p class="lede">Our checks stopped these before anyone saw them. Pictures stay blurred until you tap.</p></div>
-    <div class="empty" data-on="hnone"><span class="big"><i data-icon="check"></i></span><h2>Nothing held</h2><p class="lede">Anything our checks stop shows up here.</p></div>
-    <div class="hgrid" data-off="hnone">
-      <div class="card" data-off="shown keptout"><div class="heldpic"><span class="clip" data-scene="tavern"></span><span class="over">Might show nudity</span></div><b>Leo's banner</b><small class="quiet">Profile banner · 2 hours ago</small><div class="kacts"><button class="plain" onclick="location.hash='holds.shown'">Let it show</button><button class="main solid" onclick="location.hash='holds.keptout'">Keep it out</button></div></div>
-      <div class="card"><div class="heldpic"><span class="clip" data-scene="neon"></span><span class="over">Might show gore</span></div><b>Night Lap: a picture</b><small class="quiet">Game page picture · this morning</small><div class="kacts"><button class="plain">Let it show</button><button class="main solid">Keep it out</button></div></div>
-      <div class="card"><div class="heldpic" style="display:grid;place-items:center"><i data-icon="link" style="width:44px;height:44px;color:var(--pay-light)"></i><span class="over">On the unsafe sites list</span></div><b>free-gems.win</b><small class="quiet">Link on ruken.io/fastfrog · yesterday</small><div class="kacts"><button class="plain">Let it show</button><button class="main solid">Keep it out</button></div></div>
+    <div class="rhd"><h1>To check</h1></div>
+    <div class="kchips"><button onclick="location.hash='toreview'">Games<small>3</small></button><button onclick="location.hash='reports'">Reports<small>4</small></button><button class="on">Pictures and links<small>2</small></button><button onclick="location.hash='fanclips'">Fan clips<small>3</small></button><button onclick="location.hash='ticks'">Ticks<small>2</small></button></div>
+    <p class="quiet">Our checks held these before anyone saw them. Pictures stay blurred until you tap.</p>
+    <div class="hgrid">
+      <div class="card" data-off="keptout" data-cl="picked:on"><div class="heldpic"><span class="clip" data-scene="tavern"></span><span class="over">AI is fairly sure: nudity</span></div><b>Leo's banner</b><small class="quiet">Profile banner · 2 hours ago · 1st time</small><div class="kacts"><button class="plain">Let it show</button><button class="main solid" onclick="location.hash='holdp.picked'">Keep it out</button></div></div>
+      <div class="card" data-off="keptout" data-cl="picked:on"><div class="heldpic" style="display:grid;place-items:center"><i data-icon="link" style="width:44px;height:44px;color:var(--pay-light)"></i><span class="over">On the unsafe sites list</span></div><b>free-gems.win</b><small class="quiet">Link on ruken.io/fastfrog · yesterday</small><div class="kacts"><button class="plain">Let it show</button><button class="main solid" onclick="location.hash='holdp.picked'">Keep it out</button></div></div>
+      <div class="card"><div class="heldpic"><span class="clip" data-scene="neon"></span><span class="over">AI isn't sure: gore</span></div><b>Night Lap: a picture</b><small class="quiet">Game page picture · this morning</small><div class="kacts"><button class="plain">Let it show</button><button class="main solid">Keep it out</button></div></div>
     </div>
+    <div class="kbar" data-on="picked"><b>2 picked</b><button class="plain" onclick="location.hash='holdp'">Clear</button><button class="main solid" onclick="location.hash='holdp.keptout'">Keep both out</button></div>
   </div>
 </section>
 
-<!-- Fan clips to check before anyone else sees them, with the plain reasons for sending one back. -->
+<!-- Fan clips the AI wasn't sure about, first clips, and asks to look again (owner card pending: AI passes clear ones). -->
 <section class="scr" id="s-fanclips">
   <div class="toast" role="status" data-on="fpass"><i data-icon="check"></i><span>In the feed. We told rosaplays.</span></div>
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Fan clips to check</h1><p class="lede"><span data-off="fnone">5 waiting · oldest first</span><span data-on="fnone">All checked</span></p></div>
-    <div class="empty" data-on="fnone"><span class="big"><i data-icon="check"></i></span><h2>No clips waiting</h2><p class="lede">New fan clips show up here.</p></div>
-    <div class="kgrid" data-off="fnone">
+    <div class="rhd"><h1>To check</h1></div>
+    <div class="kchips"><button onclick="location.hash='toreview'">Games<small>3</small></button><button onclick="location.hash='reports'">Reports<small>4</small></button><button onclick="location.hash='holdp'">Pictures and links<small>2</small></button><button class="on">Fan clips<small>3</small></button><button onclick="location.hash='ticks'">Ticks<small>2</small></button></div>
+    <p class="quiet">The AI passed 22 clear clips today. These are the ones it wasn't sure about, first clips, and asks to look again.</p>
+    <div class="kgrid">
       <div><div class="clipbox kclip"><span class="clip" data-scene="moss"></span></div><div class="kacts"><button class="plain"><i data-icon="sound"></i>Sound on</button><button class="plain"><i data-icon="restart"></i>Watch again</button></div></div>
       <div>
-        <div class="card"><div class="ctop"><h2>Moss Runner</h2></div>
-          <div class="ans"><small>Creator</small><b>rosaplays · 4 clips in the feed, 0 sent back</b></div>
-          <div class="ans"><small>Clip</small><b>38 seconds · "First try at the frog boss"</b></div>
-          <div class="ans"><small>Music check</small><b>No songs we know</b></div>
-          <div class="ans"><small>Game check</small><b>Looks like Moss Runner</b></div>
-        </div>
-        <div class="card"><div class="ctop"><h2>Your call</h2></div>
-          <button class="main solid" onclick="location.hash='fanclips.fpass'">Put it in the feed</button>
-          <button class="plain" onclick="location.hash='fanclips.backp'">Send it back</button>
-        </div>
+        <div class="card ai"><div class="ctop"><h2>Moss Runner · first clip</h2><span class="stb ai">Not sure</span></div>
+          <div class="ans"><small>Creator</small><b>rosaplays · first fan clip</b></div>
+          <div class="ans"><small>Music</small><b>A song we don't know. Maybe their own.</b></div>
+          <div class="ans"><small>Right game</small><b>Sure: Moss Runner</b></div>
+          <div class="ans"><small>OK for kids</small><b>Sure: nothing to worry about</b></div></div>
+        <div class="card"><div class="ctop"><h2>Your call</h2></div><button class="main solid" onclick="location.hash='fanclips.fpass'">Put it in the feed</button><button class="plain" onclick="location.hash='fanclips.backp'">Send it back</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Verified tick asks (a person looks at every ask). -->
+<!-- Verified ticks: asks, and everyone who has one. -->
 <section class="scr" id="s-ticks">
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Verified tick asks</h1><p class="lede">Few people get one. Every rule must be met.</p></div>
-    <div class="card">
-      <button class="krow" onclick="location.hash='tick1'"><span class="ri"><i data-icon="verified"></i></span><span><b>Cloud Hop Games</b><small>Studio · asked 3 days ago · all checks passed</small></span><span class="state live">Ready</span><i data-icon="next"></i></button>
-      <button class="krow" onclick="location.hash='tick1'"><span class="ri"><i data-icon="verified"></i></span><span><b>jomakes</b><small>Maker · asked today · 2,100 players</small></span><span class="state back">Not yet</span><i data-icon="next"></i></button>
-    </div>
+    <div class="rhd"><h1>To check</h1></div>
+    <div class="kchips"><button onclick="location.hash='toreview'">Games<small>3</small></button><button onclick="location.hash='reports'">Reports<small>4</small></button><button onclick="location.hash='holdp'">Pictures and links<small>2</small></button><button onclick="location.hash='fanclips'">Fan clips<small>3</small></button><button class="on">Ticks<small>2</small></button></div>
+    <div class="kchips small"><button data-cl="!hastick:on" onclick="location.hash='ticks'">Asks</button><button data-cl="hastick:on" onclick="location.hash='ticks.hastick'">Has a tick<small>38</small></button></div>
+    <div class="card" data-off="hastick">
+      <button class="krow" onclick="location.hash='tick1'"><span class="ri"><i data-icon="business"></i></span><span><b>Cloud Hop Games</b><small>Studio · asked 3 days ago · AI reran every check: all passed</small></span><span class="state live">Ready</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='tick1'"><span class="ri"><i data-icon="verified"></i></span><span><b>jomakes</b><small>Maker · asked today · 2,100 players of 5,000</small></span><span class="state back">Not yet</span><i data-icon="next"></i></button></div>
+    <div class="card" data-on="hastick">
+      <button class="krow" onclick="location.hash='tick1.tgone'"><span class="ri"><i data-icon="business"></i></span><span><b>Pixel Fern</b><small>Studio · checked again 2 December · all still true</small></span><span class="state live">Fine</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='tick1.tgone'"><span class="ri"><i data-icon="verified"></i></span><span><b>sunnyb</b><small>Maker · AI recheck: link back is gone</small></span><span class="state back">Check</span><i data-icon="next"></i></button></div>
   </div>
 </section>
 <section class="scr" id="s-tick1">
   <div class="toast" role="status" data-on="tgive"><i data-icon="check"></i><span>Tick given. We told Cloud Hop Games.</span></div>
-  <header class="top"><button class="round" aria-label="Back to Verified tick asks" onclick="location.hash='ticks'"><i data-icon="back"></i></button><span class="where">Verified tick asks</span></header>
+  <header class="top"><button class="round" aria-label="Back to Ticks" onclick="location.hash='ticks'"><i data-icon="back"></i></button><span class="where">Ticks</span></header>
   <div class="col">
-    <div class="rhd"><small>Studio</small><h1>Cloud Hop Games</h1><p class="lede">ruken.io/cloudhop · asked 3 days ago</p></div>
-    <div class="card ticks"><div class="ctop"><h2>The checks</h2></div>
-      <p><i data-icon="check"></i><span>On Ruken 7 months</span></p>
-      <p><i data-icon="check"></i><span>9,800 players</span></p>
-      <p><i data-icon="check"></i><span>No broken rules in 6 months</span></p>
-      <p><i data-icon="check"></i><span>Company found in the registry, by Didit</span></p>
-      <p><i data-icon="check"></i><span>Business address checked, not a PO box</span></p>
-      <p><i data-icon="check"></i><span>Link back found on cloudhop.itch.io</span></p>
-    </div>
-    <button class="main solid" data-off="tgive" onclick="location.hash='tick1.tgive'">Give the tick</button>
-    <button class="plain" data-off="tgive" onclick="location.hash='tick1.tnoq'">Say no</button>
+    <div class="rhd"><small><span data-off="tgone">Studio · asked 3 days ago</span><span data-on="tgone">Maker · tick since May</span></small><h1><span data-off="tgone">Cloud Hop Games</span><span data-on="tgone">sunnyb</span></h1></div>
+    <div class="card kchk" data-off="tgone"><div class="ctop"><h2>The checks</h2><span class="stb ai">Rerun by Ruken AI</span></div>
+      <p><i data-icon="check"></i><span>On Ruken 7 months</span></p><p><i data-icon="check"></i><span>9,800 players</span></p><p><i data-icon="check"></i><span>No broken rules in 6 months</span></p><p><i data-icon="check"></i><span>Company found in the registry, by Didit</span></p><p><i data-icon="check"></i><span>Business address checked, not a PO box</span></p><p><i data-icon="check"></i><span>Link back found on cloudhop.itch.io</span></p></div>
+    <div class="card kchk" data-on="tgone"><div class="ctop"><h2>Yearly check</h2><span class="stb ai">Rerun by Ruken AI</span></div>
+      <p><i data-icon="check"></i><span>Still 4,200 players a month</span></p><p class="no"><i data-icon="close"></i><span>Link back on sunnyb.itch.io is gone</span></p></div>
+    <button class="main solid" data-off="tgive tgone" onclick="location.hash='tick1.tgive'">Give the tick</button>
+    <button class="plain" data-off="tgive tgone" onclick="location.hash='tick1.tnoq'">Say no</button>
+    <button class="plain" data-on="tgone">Ask them to put the link back</button>
+    <button class="plain redw" data-on="tgone">Take the tick away</button>
   </div>
 </section>
 
-<!-- Questions about money: a maker or creator asked about one line of a statement. -->
-<section class="scr" id="s-lineq">
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
-  <div class="col">
-    <div class="rhd"><small>Pixel Fern · November statement</small><h1>"Why is the members' pool lower?"</h1><p class="lede">Mia asked yesterday about one line.</p></div>
-    <div class="card"><div class="ctop"><h2>The line</h2></div>
-      <div class="ans"><small>Members' pool · Moss Runner, Frog Inn</small><b>$196.00 · 1,240 hours played</b></div>
-      <div class="ans"><small>October</small><b>$231.50 · 1,410 hours played</b></div>
-      <div class="quote">"We had more players in November, so why is it lower?"<small>Mia · yesterday</small></div>
-    </div>
-    <div class="card" data-off="answered"><div class="ctop"><h2>Your answer</h2></div>
-      <div class="area tbox" style="min-height:120px">More people played, but for less time each: 1,240 hours in November against 1,410 in October. The pool follows hours played.<span class="caret"></span></div>
-      <button class="main solid" onclick="location.hash='lineq.answered'">Send to Mia</button>
-    </div>
-    <div class="note" data-on="answered"><i data-icon="check"></i><span>Sent. Mia sees it in Pixel Fern's Studio inbox.</span></div>
-  </div>
-</section>
-
-<!-- Ruken's own money: how the business is doing (owner, 2026-12-06 21:28 UTC). Everything sits as USDC in the middle. -->
-<section class="scr" id="s-rmoney">
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+<!-- Help: chats handed to a person, makers' and creators' questions, statement questions. -->
+<section class="scr" id="s-helpq">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Ruken's money</h1><p class="lede"><span data-off="year">November 2026, final on 10&nbsp;December</span><span data-on="year">This year so far</span></p></div>
-    <div class="kchips"><button data-cl="!year:on" onclick="location.hash='rmoney'">November</button><button data-cl="year:on" onclick="location.hash='rmoney.year'">This year</button></div>
-    <div class="stats"><div class="stat"><small>Money in</small><b data-off="year">$33,980</b><b data-on="year">$214,600</b><span data-off="year">Up 12% on October</span><span data-on="year">Up 40% on last year</span></div><div class="stat"><small>Ruken keeps</small><b data-off="year">$13,170</b><b data-on="year">$82,400</b><span class="flat">After Coinflow's fees</span></div><div class="stat"><small>Owed to makers and creators</small><b data-off="year">$19,790</b><b data-on="year">$125,900</b><span class="flat">Paid on the 15th</span></div></div>
+    <div class="rhd"><h1>Help</h1><p class="lede">Chats the AI helper handed to a person, and questions from makers and creators.</p></div>
+    <div class="kchips small"><button data-cl="!mine:on" onclick="location.hash='helpq'">Nobody's<small>4</small></button><button data-cl="mine:on" onclick="location.hash='helpq.mine'">Mine<small>2</small></button><button>Answered</button></div>
+    <div class="card">
+      <button class="krow" onclick="location.hash='chat1'"><span class="ri"><i data-icon="coin"></i></span><span><b>Mia · Pixel Fern</b><small>"Why is the makers' pool lower?" · statement question · 3 hours</small></span><span class="state wait">Money</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='chat1'"><span class="ri"><i data-icon="chat"></i></span><span><b>tomtom</b><small>Ask Ruken handed over: wants a refund for an extra · 1 hour</small></span><span class="state">Refund ask</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='chat1'"><span class="ri"><i data-icon="phone"></i></span><span><b>+1 415 ••• 2290</b><small>By text, can't sign in · 40 minutes</small></span><span class="state">Can't sign in</span><i data-icon="next"></i></button>
+      <button class="krow" onclick="location.hash='chat1'"><span class="ri"><i data-icon="help"></i></span><span><b>Frog Friends</b><small>Passed from their Studio inbox after 2 days · 20 minutes</small></span><span class="state">Studio</span><i data-icon="next"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- One chat: what the AI already said, why it handed over, the account beside it, a drafted answer. -->
+<section class="scr" id="s-chat1">
+  <header class="top"><button class="round" aria-label="Back to Help" onclick="location.hash='helpq'"><i data-icon="back"></i></button><span class="where">Help</span></header>
+  <div class="col kwide">
+    <div class="rhd"><small>Pixel Fern · November statement</small><h1>"Why is the makers' pool lower?"</h1></div>
+    <div class="kgrid">
+      <div>
+        <div class="card kai"><div class="ctop"><h2>So far</h2><span class="stb ai">Ruken AI</span></div><p>Mia asked about one line. The AI helper explained how the pool works, but Mia asked for a person because the numbers didn't add up for her.</p></div>
+        <div class="card"><div class="ctop"><h2>The line</h2></div>
+          <div class="ans"><small>Makers' pool · Moss Runner</small><b>$196.00 · 1,240 hours played</b></div>
+          <div class="ans"><small>October</small><b>$231.50 · 1,410 hours played</b></div>
+          <div class="quote">"We had more players in November, so why is it lower?"<small>Mia · 3 hours ago</small></div></div>
+        <div class="card" data-off="sentc"><div class="ctop"><h2>Your answer</h2><span class="stb ai"><span data-off="edited">Drafted by Ruken AI</span><span data-on="edited">Changed by you</span></span></div>
+          <div class="area tbox" style="min-height:120px">More people played, but for less time each: 1,240 hours in November against 1,410 in October. The pool follows hours played, not players.<span class="caret"></span></div>
+          <div class="kacts"><button class="plain">Saved answers</button><button class="main solid" onclick="location.hash='chat1.sentc'">Send to Mia</button></div></div>
+        <div class="note" data-on="sentc"><i data-icon="check"></i><span>Sent. Mia sees it in Pixel Fern's Studio inbox.</span></div>
+      </div>
+      <div>
+        <div class="card"><div class="ctop"><h2>Mia</h2></div><div class="ans"><small>Studio</small><b>Pixel Fern · Owner, 60%</b></div><div class="ans"><small>Paid this year</small><b>$1,980.15 (studio)</b></div><div class="ans"><small>Last chat</small><b>None</b></div><button class="plain" onclick="location.hash='acct'">Open her account</button></div>
+        <div class="card"><div class="ctop"><h2>Hand it on</h2></div><button class="plain">To Money (Noor)</button><button class="plain">Mark it answered</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ruken's own money. -->
+<section class="scr" id="s-rmoney">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Money</h1><p class="lede"><span data-off="year">November 2026, final on 10&nbsp;December</span><span data-on="year">This year so far</span></p></div>
+    <div class="kchips"><button data-cl="!year:on" onclick="location.hash='rmoney'">November</button><button data-cl="year:on" onclick="location.hash='rmoney.year'">This year</button><button>Save as a file</button></div>
+    <div class="stats"><div class="stat"><small>Money in</small><b data-off="year">$33,980</b><b data-on="year">$214,600</b><button class="link kwhy" onclick="location.hash='rmoney.whymove'">Up 12% · why?</button></div><div class="stat"><small>Ruken keeps</small><b data-off="year">$13,170</b><b data-on="year">$82,400</b><span class="flat">After Coinflow's fees</span></div><div class="stat"><small>Owed to makers and creators</small><b data-off="year">$19,790</b><b data-on="year">$125,900</b><span class="flat">Paid on the 15th</span></div></div>
+    <div class="card kai" data-on="whymove"><div class="ctop"><h2>Why money in went up</h2><span class="stb ai">Ruken AI</span></div><p>Two things: 140 more members than October ($1,400), and Moss Runner's new Frog Island extra ($2,100 in its first week). Read from: memberships, extras sold.</p></div>
     <div class="card"><div class="ctop"><h2>Where the money went</h2></div>
       <div class="split3" aria-hidden="true"><i class="a" style="width:56.5%"></i><i class="b" style="width:1.8%"></i><i class="c" style="width:38.7%"></i><i class="d" style="width:3%"></i></div>
       <div class="key3"><span><i style="background:var(--pay-light)"></i>Makers $19,180</span><span><i style="background:#7cdc8c"></i>Creators $610</span><span><i style="background:#b984af"></i>Ruken $13,170</span><span><i style="background:rgb(255 255 255 / .25)"></i>Coinflow's fees $1,020</span></div>
       <div class="ans"><small>Memberships · 2,000 members</small><b>$19,980 · half goes to the makers' pool</b></div>
       <div class="ans"><small>Extras sold · 2,812</small><b>$14,000 · Ruken keeps 30%</b></div>
-      <div class="ans"><small>Bring a fan · 61 fans brought</small><b>$210 from the makers' pool to the makers who brought them</b></div>
-    </div>
-    <div class="card"><div class="ctop"><h2>Money in, by month</h2></div>
-      <div class="bars" aria-label="Money in by month"><span><b>$22k</b><i style="height:56%"></i>Jun</span><span><b>$25k</b><i style="height:64%"></i>Jul</span><span><b>$27k</b><i style="height:70%"></i>Aug</span><span><b>$28k</b><i style="height:72%"></i>Sep</span><span><b>$30k</b><i style="height:78%"></i>Oct</span><span class="now"><b>$34k</b><i style="height:88%"></i>Nov</span></div>
-    </div>
+      <div class="ans"><small>Refunds and disputes</small><b>$89.91 · 9 membership refunds</b></div></div>
     <div class="rooms">
-      <button class="room" onclick="location.hash='payrun'"><span class="ri"><i data-icon="coin"></i></span><span><b>Payday, 15 December</b><small>$19,790 to 472 people · needs a second yes</small></span><span class="dot">1</span><i data-icon="next"></i></button>
-      <button class="room" onclick="location.hash='rcash'"><span class="ri"><i data-icon="bag"></i></span><span><b>Cash out Ruken's share</b><small>$11,800 ready · as cash, Bitcoin or Solana</small></span><i data-icon="next"></i></button>
-    </div>
-    <div class="card"><div class="ctop"><h2>Held right now</h2></div>
-      <div class="ans"><small>Everything, as USDC (digital dollars)</small><b>$52,300</b></div>
-      <div class="ans"><small>Owed to makers and creators</small><b>$40,500</b></div>
-      <div class="ans"><small>Ruken's, ready to cash out</small><b>$11,800</b></div>
+      <button class="room" onclick="location.hash='payrun'"><span class="ri"><i data-icon="coin"></i></span><span><b>Payday, 15 December</b><small>$19,790 · needs a second yes</small></span><span class="dot">1</span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='heldpay'"><span class="ri"><i data-icon="lock"></i></span><span><b>Held payouts</b><small>2 people · $512.40</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='disputes'"><span class="ri"><i data-icon="flag"></i></span><span><b>Refunds and disputes</b><small>1 dispute to answer</small></span><span class="dot">1</span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='canpay'"><span class="ri"><i data-icon="check"></i></span><span><b>Who can be paid</b><small>3 with no bank yet · 2 bounced</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='mclose'"><span class="ri"><i data-icon="bars"></i></span><span><b>Close November</b><small>Ledger, Coinflow and USDC agree</small></span><i data-icon="next"></i></button>
+      <button class="room" onclick="location.hash='rcash'"><span class="ri"><i data-icon="bag"></i></span><span><b>Cash out Ruken's share</b><small>$11,200 ready</small></span><i data-icon="next"></i></button>
     </div>
   </div>
 </section>
 
-<!-- Payday: the monthly payout, started by one person, sent only after a second person says yes. -->
+<!-- Payday: one person starts, a second says yes; held lines skip. -->
 <section class="scr" id="s-payrun">
-  <header class="top"><button class="round" aria-label="Back to Ruken's money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Ruken's money</span></header>
+  <div class="toast" role="status" data-on="held"><i data-icon="check"></i><span>Held. Night Lap's money waits; payday goes on without it.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Money</span></header>
   <div class="col">
     <div class="rhd"><h1>Payday, 15&nbsp;December</h1><p class="lede">November's statements are final. This pays everyone owed $25 or more.</p></div>
-    <div class="stats"><div class="stat"><small>To pay</small><b>$19,790</b><span class="flat">431 makers, 41 creators</span></div><div class="stat"><small>Rolls on</small><b>$212</b><span class="flat">22 people owed less than $25</span></div><div class="stat"><small>Waiting</small><b>$96</b><span class="flat">3 people with no bank or wallet yet</span></div></div>
+    <div class="card kai"><div class="ctop"><h2>Look at these first</h2><span class="stb ai">Ruken AI</span></div>
+      <div class="hist"><span class="ri sm"><i data-icon="flag"></i></span><span><b>Night Lap's makers' pool: $412.40</b><small>41 accounts played it all night with no taps. Looks like fake play.</small></span><button class="plain" onclick="location.hash='odd1'">Look</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="coin"></i></span><span><b>jomakes changed their wallet yesterday</b><small>First pay to a new wallet</small></span><button class="plain" onclick="location.hash='acct'">Look</button></div></div>
+    <div class="stats"><div class="stat"><small>To pay</small><b>$19,277</b><span class="flat">429 makers, 41 creators</span></div><div class="stat"><small>Held</small><b>$512</b><span class="flat">Not in this payday</span></div><div class="stat"><small>Rolls on</small><b>$212</b><span class="flat">22 people owed under $25</span></div></div>
     <div class="card"><div class="ctop"><h2>How they asked to be paid</h2></div>
-      <div class="ans"><small>Cash to a bank</small><b>388 people · $16,420</b></div>
-      <div class="ans"><small>Bitcoin</small><b>31 people · $1,980</b></div>
-      <div class="ans"><small>Solana</small><b>12 people · $610</b></div>
-      <div class="ans"><small>USDC to a wallet (no bank payouts in their country)</small><b>41 people · $780</b></div>
-    </div>
+      <div class="ans"><small>Cash to a bank</small><b>429 people · $18,585</b></div><div class="ans"><small>USDC to a wallet</small><b>41 people · $692</b></div>
+      <div class="cbot"><button class="plain">See all 470</button></div></div>
     <div class="card" data-off="approved pfail">
       <div class="ctop"><h2>Two people, every time</h2></div>
       <div class="who2"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span data-off="mine"><b>Noor</b> started it today at 9:02 AM</span><span data-on="mine"><b>You</b> started it today at 9:02 AM</span></div>
-      <p class="quiet" data-off="mine">Check the numbers. When you say yes, Coinflow sends it all.</p>
       <p class="quiet" data-on="mine">You started it, so someone else has to say yes. We asked Noor and Sam.</p>
       <button class="main solid" data-off="mine" onclick="location.hash='payrun.approved'">Yes, pay everyone</button>
-      <button class="plain" data-off="mine">Something's wrong</button>
-    </div>
+      <button class="plain" data-off="mine" onclick="location.hash='payrun.held'">Hold one person</button>
+      <button class="plain redw" data-off="mine">Stop this payday</button></div>
     <div class="note" data-on="approved"><i data-icon="check"></i><span>Sent to Coinflow. Everyone gets a text when theirs lands. It's in the record.</span></div>
     <div class="card" data-on="pfail"><div class="ctop"><h2>2 didn't go through</h2></div>
       <div class="ans"><small>Tess · bank ending 2290</small><b>The bank said no · $120.00</b><button class="chg">Tell Tess</button></div>
-      <div class="ans"><small>jomakes · Solana wallet</small><b>Wallet address is wrong · $41.10</b><button class="chg">Tell jomakes</button></div>
-      <p class="quiet">Their money stays safe and goes next payday once they fix it.</p>
-    </div>
+      <div class="ans"><small>jomakes · USDC wallet</small><b>Wallet address is wrong · $41.10</b><button class="chg">Tell jomakes</button></div>
+      <p class="quiet">Their money stays safe and goes next payday once they fix it.</p></div>
   </div>
 </section>
 
-<!-- Ruken cashes out its own share: cash, Bitcoin or Solana, with a second person. -->
-<section class="scr" id="s-rcash">
-  <header class="top"><button class="round" aria-label="Back to Ruken's money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Ruken's money</span></header>
+<section class="scr" id="s-heldpay">
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Money</span></header>
   <div class="col">
-    <div class="rhd"><h1>Cash out Ruken's share</h1><p class="lede">$11,800 is ready. Makers' and creators' money stays where it is.</p></div>
+    <div class="rhd"><h1>Held payouts</h1><p class="lede">Money we're not paying yet, and why. They see the reason. Letting it go needs two people.</p></div>
+    <div class="card">
+      <div class="hist"><span class="ri sm"><i data-icon="flag"></i></span><span><b>Night Lap · Mia · $412.40</b><small>Fake play being checked · held by Ava today</small></span><button class="plain" onclick="location.hash='heldpay.letgoq'">Let it go</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="lock"></i></span><span><b>Marsh Co. · $100.00</b><small>Studio suspended · held by Theo on 10 December</small></span><button class="plain">Let it go</button></div></div>
+    <p class="quiet">Money that turns out to be from fake play goes back to the makers' pool next month.</p>
+  </div>
+</section>
+
+<section class="scr" id="s-disputes">
+  <div class="toast" role="status" data-on="dsent"><i data-icon="check"></i><span>Answer sent to Coinflow.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Refunds and disputes</h1><p class="lede">A dispute is a bank asking for money back. Coinflow needs our answer by 20 December.</p></div>
+    <div class="card"><div class="ctop"><h2>tomtom · $4.99 · Swamp Pass</h2><span class="state wait">Answer by 20 Dec</span></div>
+      <div class="ans"><small>The bank says</small><b>"I didn't get what I paid for"</b></div>
+      <div class="ans"><small>We know</small><b>Unlocked 9 Dec · played 6 hours with it since</b></div>
+      <div class="area tbox" style="min-height:110px">The member bought Swamp Pass on 9 December. It unlocked at once and they have played 6 hours with it since. Play log attached.<span class="caret"></span></div>
+      <p class="quiet">Drafted by Ruken AI from the play log. You send it.</p>
+      <button class="main solid" data-off="dsent" onclick="location.hash='disputes.dsent'">Send the answer</button></div>
+    <div class="card"><div class="ctop"><h2>Membership refunds this month</h2></div><div class="ans"><small>9 refunds</small><b>$89.91 · by Kai and Ava</b></div></div>
+  </div>
+</section>
+
+<section class="scr" id="s-canpay">
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Money</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Who can be paid</h1><p class="lede">Everyone owed money, and what's missing.</p></div>
+    <div class="kchips small"><button class="on">Something missing<small>5</small></button><button>Ready<small>470</small></button><button>Year-end tax forms</button></div>
+    <div class="card">
+      <div class="hist"><span class="ri sm"><i data-icon="lock"></i></span><span><b>Leo · Pixel Fern</b><small>No bank or wallet · owed $235.36 · reminded twice</small></span><button class="plain">Remind</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="edit"></i></span><span><b>Rae · Glow Pond</b><small>No tax form · owed $61.00</small></span><button class="plain">Remind</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="close"></i></span><span><b>Tess</b><small>Bank said no last payday · $120.00</small></span><button class="plain">Remind</button></div></div>
+  </div>
+</section>
+
+<section class="scr" id="s-mclose">
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Close November</h1><p class="lede">Statements go final on the 10th, once these agree.</p></div>
+    <div class="card kchk"><p><i data-icon="check"></i><span>Our ledger: $33,980 in, $19,790 owed</span></p><p><i data-icon="check"></i><span>Coinflow: $33,980 in, $1,020 fees</span></p><p><i data-icon="check"></i><span>USDC held: $52,300</span></p></div>
+    <div class="card kai"><div class="ctop"><h2>Checked by Ruken AI</h2></div><p>Everything matches. Last month a $41.10 bounce was counted twice; that's fixed.</p></div>
+    <button class="main solid" data-off="closed" onclick="location.hash='mclose.closed'">Close November</button>
+    <div class="note" data-on="closed"><i data-icon="check"></i><span>November is closed. Statements are final. Noor and Ava, 10 December.</span></div>
+    <button class="plain"><i data-icon="dl"></i>File for the accountant</button>
+  </div>
+</section>
+
+<section class="scr" id="s-rcash">
+  <header class="top"><button class="round" aria-label="Back to Money" onclick="location.hash='rmoney'"><i data-icon="back"></i></button><span class="where">Money</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Cash out Ruken's share</h1><p class="lede">$11,200 is ready. We keep $600 back for refunds and disputes.</p></div>
     <div class="fgroup"><h3>How much</h3><div class="box tbox">$10,000<span class="caret"></span></div></div>
-    <div class="fgroup"><h3>As</h3>
-      <div class="choices">
-        <button class="choice" data-cl="!btc.!sol:on" onclick="location.hash='rcash'"><b>Cash</b><span>To Ruken's bank, ending 7781</span></button>
-        <button class="choice" data-cl="btc:on" onclick="location.hash='rcash.btc'"><b>Bitcoin</b><span>To Ruken's Bitcoin wallet</span></button>
-        <button class="choice" data-cl="sol:on" onclick="location.hash='rcash.sol'"><b>Solana</b><span>To Ruken's Solana wallet</span></button>
+    <div class="fgroup"><h3>As</h3><div class="choices">
+      <button class="choice" data-cl="!usdc:on" onclick="location.hash='rcash'"><b>Cash</b><span>To Ruken's bank, ending 7781</span></button>
+      <button class="choice" data-cl="usdc:on" onclick="location.hash='rcash.usdc'"><b>USDC</b><span>To Ruken's USDC wallet</span></button></div></div>
+    <div class="card"><div class="ans"><small>You'll get about</small><b><span data-off="usdc">$9,990 in the bank</span><span data-on="usdc">10,000 USDC</span></b></div><div class="ans"><small>Coinflow's fee</small><b><span data-off="usdc">about $10</span><span data-on="usdc">none</span></b></div></div>
+    <button class="main solid" data-off="asked" onclick="location.hash='rcash.asked'">Ask for a second yes</button>
+    <div class="note" data-on="asked"><i data-icon="clock"></i><span>Waiting for Sam or Noor to say yes. Nothing moves until then.</span></div>
+  </div>
+</section>
+
+<!-- Safety: odd activity (fake play, linked accounts, refund bursts), suspended and banned, age checks. -->
+<section class="scr" id="s-odd">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Safety</h1></div>
+    <div class="kchips"><button class="on">Odd activity<small>3</small></button><button onclick="location.hash='banned'">Suspended and banned</button><button onclick="location.hash='agechk'">Age checks and 18+</button></div>
+    <p class="quiet">Ruken AI watches for fake play, linked accounts and money tricks. A person decides.</p>
+    <div class="card">
+      <button class="krow" onclick="location.hash='odd1'"><span class="ri"><i data-icon="games"></i></span><span><b>Fake play on Night Lap</b><small>41 accounts played all night with no taps · $412.40 at stake</small></span><span class="state back">Sure</span><i data-icon="next"></i></button>
+      <button class="krow"><span class="ri"><i data-icon="phone"></i></span><span><b>12 accounts, one phone</b><small>All joined from fastfrog's link this week · Bring a fan</small></span><span class="state wait">Fairly sure</span><i data-icon="next"></i></button>
+      <button class="krow"><span class="ri"><i data-icon="card"></i></span><span><b>5 disputes from one bank</b><small>All on Bog Bash extras, this week</small></span><span class="state">Not sure</span><i data-icon="next"></i></button></div>
+  </div>
+</section>
+<section class="scr" id="s-odd1">
+  <div class="toast" role="status" data-on="held cleared"><i data-icon="check"></i><span data-on="held">Held. We told Mia plainly and she can ask a second person.</span><span data-on="cleared">Cleared. Nothing held.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Safety" onclick="location.hash='odd'"><i data-icon="back"></i></button><span class="where">Safety</span></header>
+  <div class="col kwide">
+    <div class="rhd"><small>Odd activity · Ruken AI is sure</small><h1>Fake play on Night Lap</h1></div>
+    <div class="kgrid">
+      <div><div class="card kai"><div class="ctop"><h2>What it saw</h2><span class="stb ai">Ruken AI</span></div>
+        <p>41 accounts made this week played Night Lap 6 to 9 hours a night with no taps or button presses. They count for 31% of Night Lap's hours, so $412.40 of its makers' pool.</p>
+        <div class="ans"><small>Accounts</small><b>41 · all from 2 internet addresses</b></div><div class="ans"><small>Hours</small><b>2,960 of Night Lap's 9,540</b></div><div class="ans"><small>Linked to Mia?</small><b>No sign</b></div></div></div>
+      <div><div class="card"><div class="ctop"><h2>What to do</h2></div>
+        <button class="main solid" data-off="held cleared" onclick="location.hash='odd1.held'">Hold Night Lap's money</button>
+        <button class="plain" data-off="cleared">Suspend the 41 accounts</button>
+        <button class="plain" data-off="held cleared" onclick="location.hash='odd1.cleared'">It's fine, clear it</button>
+        <p class="quiet">Mia sees: "We're checking some plays of Night Lap. Your money is safe."</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="scr" id="s-banned">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Safety</h1></div>
+    <div class="kchips"><button onclick="location.hash='odd'">Odd activity<small>3</small></button><button class="on">Suspended and banned</button><button onclick="location.hash='agechk'">Age checks and 18+</button></div>
+    <div class="card">
+      <div class="hist"><span class="ri sm"><i data-icon="lock"></i></span><span><b>Marsh Co.</b><small>Suspended 7 days · until 17 December · 2nd strike · by Theo</small></span><button class="plain" onclick="location.hash='banned.liftq'">Lift it</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="block"></i></span><span><b>fastfrog</b><small>Banned for good · pretended to be Pixel Fern · Ava and Sam</small></span><button class="plain">See why</button></div>
+      <div class="hist"><span class="ri sm"><i data-icon="phone"></i></span><span><b>3 banned phones · 1 banned face</b><small>Didit checks new sign-ups against them</small></span><button class="plain">See them</button></div></div>
+  </div>
+</section>
+<section class="scr" id="s-agechk">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Safety</h1></div>
+    <div class="kchips"><button onclick="location.hash='odd'">Odd activity<small>3</small></button><button onclick="location.hash='banned'">Suspended and banned</button><button class="on">Age checks and 18+</button></div>
+    <div class="stats"><div class="stat"><small>Age checks this month</small><b>412</b><span class="flat">By Didit · we never see IDs</span></div><div class="stat"><small>Sent to a full ID</small><b>38</b><span class="flat">Too close to call</span></div><div class="stat"><small>Under 18</small><b>51</b><span class="flat">Can't see 18+</span></div></div>
+    <div class="card"><div class="ctop"><h2>18+ versions live</h2></div>
+      <div class="ans"><small>Bog Bash · Uncensored version</small><b>Checked by Theo · 2 December</b></div>
+      <div class="ans"><small>Night Lap · Uncensored version</small><b>Checked by Ava · 20 November</b></div></div>
+    <div class="card"><div class="ctop"><h2>Asks for another look</h2></div><div class="ans"><small>Someone says Didit got their age wrong</small><b>2 waiting</b><button class="chg">Open</button></div></div>
+  </div>
+</section>
+
+<!-- Law: the owner and Leads only. Data asks, copyright, police and courts, keep-safe holds, child safety. -->
+<section class="scr" id="s-law">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Law</h1><p class="lede">The owner and Leads only. The AI helps with paperwork and never decides.</p></div>
+    <div class="kchips"><button data-cl="!copy.!police.!keep.!child:on" onclick="location.hash='law'">Data asks<small>1</small></button><button data-cl="copy:on" onclick="location.hash='law.copy'">Copyright<small>1</small></button><button data-cl="police:on" onclick="location.hash='law.police'">Police and courts</button><button data-cl="keep:on" onclick="location.hash='law.keep'">Keep-safe holds</button><button data-cl="child:on" onclick="location.hash='law.child'">Child safety</button></div>
+    <div class="card" data-off="copy police keep child"><div class="ctop"><h2>A member wants their data</h2><span class="state wait">Due 9 January</span></div><p class="quiet">tomtom asked for a copy of everything we hold. Ruken AI gathered it into one file for you to check.</p><div class="kacts"><button class="plain"><i data-icon="dl"></i>Check the file</button><button class="main solid">Send it to tomtom</button></div></div>
+    <div class="card" data-on="copy"><div class="ctop"><h2>Copyright notice</h2></div><div class="ans"><small>From</small><b>Night Owl Music, about a fan clip of Moss Runner</b></div><div class="ans"><small>Ruken AI's summary</small><b>Says the clip uses their song "Neon Rain"</b></div><div class="kacts"><button class="main solid">Take the clip down and tell rosaplays</button><button class="plain">It's not theirs</button></div></div>
+    <div class="card" data-on="police"><div class="empty"><span class="big"><i data-icon="lock"></i></span><h2>No requests</h2><p class="lede">Requests from police or courts are logged here and answered by the owner or a Lead (superadmin.</p></div></div>
+    <div class="card" data-on="keep"><div class="hist"><span class="ri sm"><i data-icon="lock"></i></span><span><b>fastfrog</b><small>Kept safe until the copyright claim ends · nothing deleted</small></span></div></div>
+    <div class="card" data-on="child"><div class="empty"><span class="big"><i data-icon="check"></i></span><h2>Nothing to report</h2><p class="lede">Anything that could harm a child is reported as the law says and kept here.</p></div></div>
+  </div>
+</section>
+
+<!-- Tell people: notices to everyone, makers or one game's players; the texts we send. -->
+<section class="scr" id="s-tell">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="head"><div class="rhd"><h1>Tell people</h1></div><button class="main solid" onclick="location.hash='tell.draft2'"><i data-icon="plus"></i>New notice</button></div>
+    <div class="card" data-on="draft2 asked2"><div class="ctop"><h2>New notice</h2><span class="stb ai">Drafted by Ruken AI</span></div>
+      <div class="fgroup"><h3>To</h3><div class="tags"><button class="on">Everyone</button><button>Makers</button><button>One game's players</button></div></div>
+      <div class="area tbox" style="min-height:96px">Buying is working again. If a buy failed on Tuesday, nothing was taken. Try again any time.<span class="caret"></span></div>
+      <p class="ok100"><i data-icon="check"></i><span>Plain words, no time promises, one link at most</span></p>
+      <p class="quiet">Lands in everyone's inbox. A text only goes to people who turned texts on.</p>
+      <button class="main solid" data-off="asked2" onclick="location.hash='tell.asked2'">Ask for a second yes</button>
+      <p class="wait1" data-on="asked2"><span class="spin"></span>Waiting for Sam or Noor to say yes</p></div>
+    <div class="card"><div class="ctop"><h2>Sent</h2></div>
+      <div class="hist"><span class="ri sm"><i data-icon="mail"></i></span><span><b>Payday moved to Monday</b><small>Makers · 431 inboxes · 3 December · Ava and Sam</small></span></div></div>
+    <div class="card"><div class="ctop"><h2>Texts we send</h2></div>
+      <div class="ans"><small>Your sign-in code</small><b>18,204 sent · 31 failed</b></div>
+      <div class="ans"><small>Your pay has landed</small><b>450 sent · 0 failed</b></div>
+      <div class="ans"><small>Said STOP</small><b>12 people this month</b></div></div>
+  </div>
+</section>
+
+<!-- Numbers: members, games, checks, help, with why-did-this-move. -->
+<section class="scr" id="s-nums">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Numbers</h1><p class="lede">November, with October beside it.</p></div>
+    <div class="stats six"><div class="stat"><small>Members</small><b>2,000</b><span>+140</span></div><div class="stat"><small>Still here after a month</small><b>81%</b><span>+3%</span></div><div class="stat"><small>Games live</small><b>58</b><span>+6</span></div><div class="stat"><small>Games let in</small><b>31%</b><span class="flat">Same</span></div><div class="stat"><small>Help chats a person took</small><b>12%</b><span>−4%</span></div><div class="stat"><small>Reports per 1,000 members</small><b>4.1</b><span class="flat">+0.6</span></div></div>
+    <div class="kask"><i data-icon="search"></i><span class="tbox"><span data-off="whymove">Ask about a number</span><span data-on="whymove">Why did reports go up?</span></span><button class="main solid" onclick="location.hash='nums.whymove'">Ask</button></div>
+    <div class="card kai" data-on="whymove"><div class="ctop"><h2>Why reports went up</h2><span class="stb ai">Ruken AI</span></div><p>14 of the 22 extra reports were about Bog Bash's ads. Without them, reports went down a little.</p></div>
+    <div class="card"><div class="ctop"><h2>Top games</h2></div><div class="ans"><small>Moss Runner</small><b>4,120 hours · 12,800 players</b></div><div class="ans"><small>Frog Inn</small><b>2,310 hours · 5,100 players</b></div><div class="ans"><small>Bog Bash</small><b>1,980 hours · 3,400 players</b></div></div>
+  </div>
+</section>
+
+<!-- Set up: switches, countries, rules and reasons, our AI, is everything working. -->
+<section class="scr" id="s-switches">
+  <div class="toast" role="status" data-on="offd"><i data-icon="check"></i><span>Fan clip uploads are off. Members see a plain line.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Set up</h1></div>
+    <div class="kchips"><button class="on">Switches</button><button onclick="location.hash='countries'">Countries</button><button onclick="location.hash='rulesr'">Rules and reasons</button><button onclick="location.hash='ourai'">Our AI</button><button onclick="location.hash='upnow'">Is everything working</button></div>
+    <p class="quiet">The owner or a Lead can turn one off at once. Turning buying or payouts back on needs a second yes.</p>
+    <div class="card feedsw2">
+      <div class="sw"><b>New sign-ups</b><small>People can join Ruken</small><i></i></div>
+      <div class="sw"><b>Buying</b><small>Membership and extras</small><i></i></div>
+      <div class="sw"><b>Payouts</b><small>Payday can run</small><i></i></div>
+      <div class="sw"><b>New games</b><small>Makers can send games</small><i></i></div>
+      <div class="sw" data-cl="offd:off" onclick="location.hash='switches.offq'"><b>Fan clip uploads</b><small><span data-off="offd">Members can post fan clips</span><span data-on="offd">Off since just now · by Ava</span></small><i></i></div>
+      <div class="sw"><b>Live streams in the feed</b><small>Twitch and Kick</small><i></i></div>
+      <div class="sw"><b>Ask Ruken's AI helper</b><small>Off sends every chat to a person</small><i></i></div>
+      <div class="sw"><b>The AI game checker</b><small>Off sends every game to a person</small><i></i></div>
+    </div>
+  </div>
+</section>
+<section class="scr" id="s-countries">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Set up</h1></div>
+    <div class="kchips"><button onclick="location.hash='switches'">Switches</button><button class="on">Countries</button><button onclick="location.hash='rulesr'">Rules and reasons</button><button onclick="location.hash='ourai'">Our AI</button><button onclick="location.hash='upnow'">Is everything working</button></div>
+    <p class="quiet">One list decides who can sign up and which languages we speak.</p>
+    <div class="card"><div class="box tbox kmini"><i data-icon="search"></i>&nbsp;Search countries</div>
+      <div class="ans"><small>United States · English, Español</small><b>On · Coinflow and texts work</b></div>
+      <div class="ans"><small>Brazil · Português</small><b>On · Coinflow and texts work</b></div>
+      <div class="ans"><small>China</small><b>Off · Coinflow cards don't work there</b></div>
+      <div class="ans"><small>Russia</small><b>Off · blocked by US law</b></div></div>
+  </div>
+</section>
+<section class="scr" id="s-rulesr">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Set up</h1></div>
+    <div class="kchips"><button onclick="location.hash='switches'">Switches</button><button onclick="location.hash='countries'">Countries</button><button class="on">Rules and reasons</button><button onclick="location.hash='ourai'">Our AI</button><button onclick="location.hash='upnow'">Is everything working</button></div>
+    <div class="card"><div class="ctop"><h2>Strikes</h2></div>
+      <div class="ans"><small>1st</small><b>A warning</b></div><div class="ans"><small>2nd</small><b>7 days off</b></div><div class="ans"><small>3rd</small><b>30 days off</b></div><div class="ans"><small>4th</small><b>Gone for good · two people</b></div>
+      <p class="quiet">Harming a child, fraud and threats go straight to gone for good. Strikes fade after 12 months.</p></div>
+    <div class="card"><div class="ctop"><h2>Reasons we send</h2></div>
+      <div class="ans"><small>Ads</small><b>"Ruken has no ads. Send a version without them and we'll look again."</b><button class="chg">Change</button></div>
+      <div class="ans"><small>Stops working</small><b>"It stopped working when we played it. Here's where."</b><button class="chg">Change</button></div></div>
+  </div>
+</section>
+<section class="scr" id="s-ourai">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Set up</h1></div>
+    <div class="kchips"><button onclick="location.hash='switches'">Switches</button><button onclick="location.hash='countries'">Countries</button><button onclick="location.hash='rulesr'">Rules and reasons</button><button class="on">Our AI</button><button onclick="location.hash='upnow'">Is everything working</button></div>
+    <div class="stats"><div class="stat"><small>Did today</small><b>1,214</b><span class="flat">Games, clips, chats, alerts</span></div><div class="stat"><small>People disagreed</small><b>2%</b><span class="flat">This week</span></div><div class="stat"><small>Spent this month</small><b>$350</b><span class="flat">Of a $400 limit you set</span></div></div>
+    <div class="card" data-on="spot"><div class="ctop"><h2>Check the AI this week</h2><p class="quiet">5 of its answers, picked at random. Would you have said the same?</p></div>
+      <div class="hist"><span class="ri sm"><i data-icon="games"></i></span><span><b>Let Rain Cats in</b><small>Sure · 3 December</small></span><span class="hbtns"><button class="plain">Agree</button><button class="plain">Disagree</button></span></div>
+      <div class="hist"><span class="ri sm"><i data-icon="camera"></i></span><span><b>Passed a fan clip of Frog Inn</b><small>Sure · yesterday</small></span><span class="hbtns"><button class="plain">Agree</button><button class="plain">Disagree</button></span></div></div>
+    <div class="card"><div class="ctop"><h2>Quick calls</h2><span class="stb ai">Gemini Decisions</span></div>
+      <div class="ans"><small>Plays every game</small><b>Let in or not · sure, fairly sure or not sure</b></div>
+      <div class="ans"><small>Fan clips, pictures and links</small><b>Passes the clear ones · people see the unsure ones</b></div>
+      <div class="ans"><small>Reports</small><b>Sorts by how serious · may hide a clearly bad post until a person looks</b></div></div>
+    <div class="card"><div class="ctop"><h2>Writing and answers</h2><span class="stb ai">Claude</span></div>
+      <div class="ans"><small>Desk</small><b>The morning brief and the Ask box</b></div>
+      <div class="ans"><small>Help and accounts</small><b>Answers help chats, sums up accounts, drafts answers you send</b></div>
+      <div class="ans"><small>Read only</small><b>Reads our data to answer · every question is in the record</b></div></div>
+    <div class="card"><div class="ctop"><h2>Never</h2></div>
+      <div class="ans"><small>Only people</small><b>Change anything, move money, ban or give strikes, or answer the law</b></div>
+      <p class="quiet">When the monthly limit is hit, its work goes to people until the owner raises it. Nothing gets in unchecked.</p></div>
+  </div>
+</section>
+<section class="scr" id="s-upnow">
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Set up</h1></div>
+    <div class="kchips"><button onclick="location.hash='switches'">Switches</button><button onclick="location.hash='countries'">Countries</button><button onclick="location.hash='rulesr'">Rules and reasons</button><button onclick="location.hash='ourai'">Our AI</button><button class="on">Is everything working</button></div>
+    <div class="card">
+      <div class="ans"><small>Coinflow (paying)</small><b><span data-off="broken">Working</span><span data-on="broken" class="redw">Not answering since 2:10 PM · buying is off</span></b></div>
+      <div class="ans"><small>Twilio (texts)</small><b>Working</b></div>
+      <div class="ans"><small>Didit (age and ID checks)</small><b>Working</b></div>
+      <div class="ans"><small>Clip encoder</small><b>Working · 3 clips waiting</b></div>
+      <div class="ans"><small>Gemini Decisions (quick calls)</small><b>Working</b></div><div class="ans"><small>Claude (writing and answers)</small><b>Working</b></div></div>
+    <button class="plain" data-on="broken" onclick="location.hash='switches'">Go to switches</button>
+  </div>
+</section>
+
+<!-- Staff: people with their roles and rights, one person, the access check. -->
+<!-- Owner: what only the owner does, who does everything else, away mode, every outside service in one place (owner, 04:44 UTC:
+     "the only thing I need to log into", hand every job to people hired). -->
+<section class="scr" id="s-owner">
+  <div class="toast" role="status" data-on="gave spendok"><i data-icon="check"></i><span data-on="gave">Law is Sam's now. We told Sam.</span><span data-on="spendok">Said yes. The AI limit is $500 this month.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Owner</h1><p class="lede">What only you can do, and who does everything else.</p></div>
+    <div class="card kai"><div class="ctop"><h2>Your week</h2><span class="stb ai">Written by Ruken AI</span></div>
+      <p>The team handled 412 things this week. Help answered in 2 hours on average. Theo and the AI agreed on 98% of games. Payday went out on time. <span data-off="spendok">One thing needs you.</span><span data-on="spendok">Nothing else needs you.</span></p></div>
+    <div class="card" data-off="spendok"><div class="ctop"><h2>Only you</h2></div>
+      <div class="hist"><span class="ri sm"><i data-icon="coin"></i></span><span><b>Sam asks to raise the AI limit to $500 this month</b><small>$350 of $400 used · 31% more games came in</small></span><span class="hbtns"><button class="plain" onclick="location.hash='owner.spendok'">Say yes</button><button class="plain">Say no</button></span></div></div>
+    <div class="kgrid">
+      <div>
+        <div class="card"><div class="ctop"><h2>Who does what</h2><p class="quiet">Every job has one person. Anything left is yours.</p></div>
+          <div class="ans"><small>Checking games, clips and reports</small><b>Theo · Rae from next week</b></div>
+          <div class="ans"><small>Help chats and refunds</small><b>Kai</b></div>
+          <div class="ans"><small>Payday and cash out</small><b>Noor starts · Sam says yes</b></div>
+          <div class="ans"><small>Tell people</small><b>Sam</b></div>
+          <div class="ans"><small>Access check every 3 months</small><b>Sam</b></div>
+          <div class="ans"><small>Law: data asks, copyright, police</small><b data-off="gave">You</b><b data-on="gave">Sam</b><button class="chg" data-off="gave" onclick="location.hash='owner.handq'">Hand it off</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><div class="sw" data-cl="!away:off" onclick="location.hash=document.body.classList.contains('away')?'owner':'owner.away'"><b>I'm away</b><small><span data-off="away">Things only you can do go to Sam</span><span data-on="away">On · Sam gets your things · one text a week</span></small><i></i></div></div>
+        <div class="card"><div class="ctop"><h2>Our services</h2><p class="quiet">All here, so you don't sign in to them.</p></div>
+          <div class="ans"><small>Coinflow · payments</small><b>$52,300 held as USDC · $1,020 fees this month</b></div>
+          <div class="ans"><small>Twilio · texts</small><b>$184 this month</b></div>
+          <div class="ans"><small>Didit · age checks</small><b>$96 this month</b></div>
+          <div class="ans"><small>Cloudflare · the site and videos</small><b>$41 this month</b></div>
+          <div class="ans"><small>Gemini Decisions · quick calls</small><b>$212 this month</b></div>
+          <div class="ans"><small>Claude · writing and answers</small><b>$138 this month</b></div>
+          <div class="ans"><small>AI together</small><b>$350 of your $400 limit</b></div>
+          <div class="cbot"><button class="plain" onclick="location.hash='upnow'">Is everything working</button></div></div>
       </div>
     </div>
-    <div class="card"><div class="ans"><small>You'll get about</small><b><span data-off="btc sol">$9,990 in the bank</span><span data-on="btc">0.0994 Bitcoin</span><span data-on="sol">51.2 Solana</span></b></div><div class="ans"><small>Coinflow's fee</small><b>about $10</b></div></div>
-    <button class="main solid" data-off="asked cashdone" onclick="location.hash='rcash.asked'">Ask for a second yes</button>
-    <div class="note" data-on="asked"><i data-icon="clock"></i><span>Waiting for Sam or Noor to say yes. Nothing moves until then.</span></div>
-    <div class="note" data-on="cashdone"><i data-icon="check"></i><span>Sam said yes. It's on its way, and it's in the record.</span></div>
   </div>
 </section>
 
-<!-- Staff and roles. At least two superadmins, always. -->
-<section class="scr" id="s-people">
-  <div class="toast" role="status" data-on="added"><i data-icon="check"></i><span>Invite sent to Rae.</span></div>
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
-  <div class="col">
-    <div class="head"><div class="rhd"><h1>Staff</h1><p class="lede">Who can do what. Everyone signs in with an authenticator app.</p></div><button class="main solid" onclick="location.hash='people.addp'"><i data-icon="plus"></i>Add someone</button></div>
-    <div class="card">
-      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#b984af,#1c4286)"></span><span><b>Ava (you)</b><small>Superadmin · everything, including staff</small></span></div>
-      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Sam</b><small>Superadmin · everything, including staff</small></span><button class="plain" onclick="location.hash='people.lastsuper'">Change</button></div>
-      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Jev</b><small>Checker · games, fan clips, reports, held pictures</small></span><button class="plain">Change</button></div>
-      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Noor</b><small>Money · statements, payday, cash out</small></span><button class="plain">Change</button></div>
-      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Kai</b><small>Help · Ask Ruken chats, questions about money</small></span><button class="plain">Change</button></div>
-    </div>
-    <p class="quiet">Money needs two people: one starts it, another says yes.</p>
-  </div>
-</section>
-
-<!-- The record of staff actions. Nobody can change or delete it. -->
-<section class="scr" id="s-record">
-  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+<!-- A new hire's first week, as the owner or a Lead sees it: practice on past cases, then a second person checks, then alone. -->
+<section class="scr" id="s-onboard">
+  <div class="toast" role="status" data-on="alone more5"><i data-icon="check"></i><span data-on="alone">Rae works alone now. We told Rae.</span><span data-on="more5">Added 5 practice games that copy others.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='people'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
   <div class="col kwide">
-    <div class="rhd"><h1>Record</h1><p class="lede">Everything staff did, newest first. Nobody can change it.</p></div>
-    <div class="kchips"><button data-cl="!bymoney:on" onclick="location.hash='record'">Everything</button><button data-cl="bymoney:on" onclick="location.hash='record.bymoney'">Money</button><button>Games</button><button>Reports</button><button>Staff</button></div>
+    <div class="khead"><span class="avatar" style="background:linear-gradient(135deg,#f48067,#b984af)"></span><div class="rhd"><h1>Rae's first week</h1><p class="lede">Checker · started Monday</p></div></div>
+    <div class="kgrid">
+      <div>
+        <div class="card"><div class="ctop"><h2>Steps</h2></div>
+          <div class="kchk">
+            <p><i data-icon="check"></i><span>Signed in with an authenticator app</span></p>
+            <p><i data-icon="check"></i><span>Read "How we check games"</span></p>
+            <p data-off="ready"><i data-icon="clock"></i><span>Practice on 20 past games: 14 done, 13 the same as we decided</span></p>
+            <p data-on="ready"><i data-icon="check"></i><span>Practice on 20 past games: 19 the same as we decided</span></p>
+            <p data-off="ready"><i data-icon="clock"></i><span>First live week: a second person looks at each call</span></p>
+            <p data-on="ready"><i data-icon="check"></i><span>First live week: 41 calls, the second person changed 1</span></p>
+          </div>
+          <button class="main solid" data-on="ready" data-off="alone" onclick="location.hash='onboard.ready.alone'">Let Rae work alone</button>
+          <button class="plain" data-off="ready" onclick="location.hash='practice'">See what Rae sees</button></div>
+      </div>
+      <div>
+        <div class="card kai" data-off="ready"><div class="ctop"><h2>How it's going</h2><span class="stb ai">Ruken AI</span></div>
+          <p>Careful with 18+ versions. Let in 1 game that copies another. 5 more practice games on copies would help.</p>
+          <button class="plain" data-off="more5" onclick="location.hash='onboard.more5'">Add 5 practice games on copies</button></div>
+        <div class="card kai" data-on="ready"><div class="ctop"><h2>How it went</h2><span class="stb ai">Ruken AI</span></div>
+          <p>Rae's calls matched the team's on 40 of 41 games. Ready to work alone.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What the new hire sees: a past game, their call, then what the team decided and why. -->
+<section class="scr" id="s-practice">
+  <header class="top"><button class="round" aria-label="Back to Rae's first week" onclick="location.hash='onboard'"><i data-icon="back"></i></button><span class="where">Practice · 15 of 20</span></header>
+  <div class="col kwide">
+    <div class="rhd"><small>Practice · nothing you press here is real</small><h1>Would you let Rain Cats in?</h1></div>
+    <div class="kgrid">
+      <div><div class="clipbox kclip"><span class="clip" data-scene="neon"></span></div></div>
+      <div>
+        <div class="card"><div class="ans"><small>The maker</small><b>First game</b></div><div class="ans"><small>The AI said</small><b>Not sure: plays offline?</b></div></div>
+        <div class="card" data-off="right"><div class="kacts"><button class="main solid" onclick="location.hash='practice.right'">Let it in</button><button class="plain" onclick="location.hash='practice.right'">Send it back</button></div></div>
+        <div class="card" data-on="right"><div class="ctop"><h2>Same as us</h2></div><p>Theo let it in. It plays offline once the first level loads, which is all we ask.</p><button class="main solid" onclick="location.hash='practice'">Next game</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How we do it: one page per job, kept up by Ruken AI from Rules and reasons; the owner or a Lead says yes to each change. -->
+<section class="scr" id="s-howto">
+  <div class="toast" role="status" data-on="howok"><i data-icon="check"></i><span>Changed. Everyone with this job sees it.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='people'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>How we do it</h1><p class="lede">One page per job. New people read theirs first.</p></div>
+    <div class="kchips"><button class="on">Checking games</button><button>Help chats</button><button>Payday</button><button>Law</button></div>
+    <div class="card kai" data-off="howok"><div class="ctop"><h2>Suggested change</h2><span class="stb ai">Ruken AI</span></div>
+      <p>Rules and reasons now say 18+ versions need a person even when the AI is sure. Add that to step 3?</p>
+      <div class="kacts"><button class="main solid" onclick="location.hash='howto.howok'">Yes, add it</button><button class="plain">No</button></div></div>
+    <div class="card"><div class="ctop"><h2>Checking games</h2></div>
+      <div class="ans"><small>1</small><b>Start with asks to look again. Someone else said no, so it's yours.</b></div>
+      <div class="ans"><small>2</small><b>Play it yourself for 5 minutes, or watch the AI's play.</b></div>
+      <div class="ans"><small>3</small><b><span data-off="howok">Check the age answers match what you saw.</span><span data-on="howok">Check the age answers match what you saw. 18+ versions always need you, even when the AI is sure.</span></b></div>
+      <div class="ans"><small>4</small><b>Saying no? Pick a reason. The maker sees how to fix it.</b></div>
+      <p class="quiet">Kept up to date by Ruken AI from Rules and reasons. The owner or a Lead says yes to each change.</p></div>
+  </div>
+</section>
+
+<section class="scr" id="s-people">
+  <div class="toast" role="status" data-on="added"><i data-icon="check"></i><span>Invite sent to Rae. Their first week is set up.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="head"><div class="rhd"><h1>Staff</h1><p class="lede">Who can see and do what. Everyone signs in with an authenticator app.</p></div><button class="main solid" onclick="location.hash='people.addp'"><i data-icon="plus"></i>Add someone</button></div>
     <div class="card">
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Sam said yes to Ruken's cash out</b><small>$10,000 as cash · started by Ava · today 10:14 AM</small></span></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Noor started payday</b><small>$19,790 to 472 people · today 9:02 AM</small></span></div>
-      <div class="hist" data-off="bymoney"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Jev sent Cat Pilot back</b><small>"It stops working on level 2" · 5 December</small></span></div>
-      <div class="hist" data-off="bymoney"><span class="avatar" style="background:linear-gradient(135deg,#b984af,#1c4286)"></span><span><b>Ava took down a talk on Frog Inn</b><small>"Rude words" · told Frog Friends · 4 December</small></span></div>
-      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#b984af,#1c4286)"></span><span><b>Ava said yes to payday</b><small>$17,440 to 450 people · started by Noor · 15 November</small></span></div>
-      <div class="hist" data-off="bymoney"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Sam made Noor a Money person</b><small>2 November</small></span></div>
+      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#b984af,#1c4286)"></span><span><b>Ava (you)</b><small>Owner · the only superadmin · everything</small></span></div>
+      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Sam</b><small>Lead · runs the team · adds staff, second yes on money, covers when you're away</small></span><button class="plain" onclick="location.hash='person1'">Open</button></div>
+      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Theo</b><small>Checker · sees games, clips, reports · can take down</small></span><button class="plain" onclick="location.hash='person1'">Open</button></div>
+      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Noor</b><small>Money · sees payments · starts and says yes to money</small></span><button class="plain" onclick="location.hash='person1'">Open</button></div>
+      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#7fb36a,#23734a)"></span><span><b>Kai</b><small>Help · sees accounts · refunds one membership</small></span><button class="plain" onclick="location.hash='person1'">Open</button></div>
+      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#f48067,#b984af)"></span><span><b>Rae</b><small>Checker · first week · practice 14 of 20</small></span><button class="plain" onclick="location.hash='onboard'">Open</button></div>
+      <div class="kperson"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lena</b><small>Read only · accountant · sees money, changes nothing</small></span><button class="plain" onclick="location.hash='person1'">Open</button></div>
+    </div>
+    <div class="rooms"><button class="room" onclick="location.hash='howto'"><span class="ri"><i data-icon="info"></i></span><span><b>How we do it</b><small>One page per job, for new people</small></span><i data-icon="next"></i></button>
+        <button class="room" onclick="location.hash='access'"><span class="ri"><i data-icon="check"></i></span><span><b>Access check</b><small>Every 3 months, a Lead checks each person still needs what they have · due 1 January</small></span><i data-icon="next"></i></button></div>
+  </div>
+</section>
+<section class="scr" id="s-person1">
+  <div class="toast" role="status" data-on="gone"><i data-icon="check"></i><span>Theo is out. Every device is signed out.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='people'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+  <div class="col kwide">
+    <div class="khead"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><div class="rhd"><h1>Theo</h1><p class="lede">Checker · staff since June</p></div></div>
+    <div class="kgrid">
+      <div><div class="card"><div class="ctop"><h2>Can do</h2><p class="quiet">The role, plus anything ticked.</p></div>
+        <div class="sw"><b>See personal details</b><small>Phone, birthday, payments, after giving a reason</small><i></i></div>
+        <div class="sw"><b>Take down and send back</b><small>Games, clips, pictures, reviews</small><i></i></div>
+        <div class="sw off"><b>Suspend accounts</b><small>Not ticked</small><i></i></div>
+        <div class="sw off"><b>Start or say yes to money</b><small>Not ticked</small><i></i></div>
+        <div class="sw off"><b>Send notices</b><small>Not ticked</small><i></i></div></div></div>
+      <div>
+        <div class="card"><div class="ctop"><h2>Signed in on</h2></div>
+          <div class="ans"><small>MacBook · Lisbon</small><b>Now</b></div><div class="ans"><small>iPhone · Lisbon</small><b>Yesterday</b></div>
+          <div class="cbot"><button class="plain">Sign out everywhere</button><button class="plain">Reset the authenticator</button></div></div>
+        <div class="card kai"><div class="ctop"><h2>Worth a look</h2><span class="stb ai">Ruken AI</span></div><p>Hasn't used "Take down" in 4 months. Signed in from a new city on Monday (Porto).</p></div>
+        <div class="card"><button class="plain">Pause Theo</button><button class="plain redw" onclick="location.hash='person1.outq'">Take Theo off staff</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scr" id="s-access">
+  <header class="top"><button class="round" aria-label="Back to Staff" onclick="location.hash='people'"><i data-icon="back"></i></button><span class="where">Staff</span></header>
+  <div class="col">
+    <div class="rhd"><h1>Access check</h1><p class="lede">Does each person still need what they have?</p></div>
+    <div class="card">
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Theo · Checker</b><small>Didn't use Take down in 4 months</small></span><span class="hbtns"><button class="plain">Keep</button><button class="plain">Change</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Noor · Money</b><small>Used everything</small></span><span class="hbtns"><button class="plain">Keep</button><button class="plain">Change</button></span></div>
+      <div class="hist"><span class="avatar" style="background:linear-gradient(135deg,#a7d4e4,#1c4286)"></span><span><b>Lena · Read only</b><small>Last signed in 2 months ago</small></span><span class="hbtns"><button class="plain">Keep</button><button class="plain">Change</button></span></div></div>
+    <button class="main solid" data-off="saved" onclick="location.hash='access.saved'">Done</button>
+    <div class="note" data-on="saved"><i data-icon="check"></i><span>Access check done by Ava. Next one 1 April. It's in the record.</span></div>
+  </div>
+</section>
+
+<!-- The record: search, filters, export, Ruken AI as an actor, who looked at personal details. -->
+<section class="scr" id="s-record">
+  <div class="toast" role="status" data-on="exported published"><i data-icon="check"></i><span data-on="exported">File saved: record-december.csv</span><span data-on="published">Published on ruken.io. Members can see it now.</span></div>
+  <header class="top"><button class="round" aria-label="Back to Desk" onclick="location.hash='desk'"><i data-icon="back"></i></button><span class="where">Desk</span></header>
+  <div class="col kwide">
+    <div class="rhd"><h1>Record</h1><p class="lede">Everything staff and the AI did, and who looked at personal details. Nobody can change or delete it, not even you. Kept for 7 years.</p></div>
+    <div class="box tbox kmini" data-off="audit"><i data-icon="search"></i>&nbsp;Search by person, account or game</div>
+    <div class="kchips"><button data-cl="!bymoney.!byai.!audit:on" onclick="location.hash='record'">Everything</button><button data-cl="audit:on" onclick="location.hash='record.audit'">Audit</button><button data-cl="bymoney:on" onclick="location.hash='record.bymoney'">Money</button><button data-cl="byai:on" onclick="location.hash='record.byai'">Ruken AI</button><button>Looked at details</button><button onclick="location.hash='record.exported'"><i data-icon="dl"></i>Save as a file</button></div>
+    <div class="kgrid" data-on="audit">
+      <div><div class="card"><div class="ctop"><h2>Our checks</h2></div>
+        <div class="kchk">
+          <p><i data-icon="check"></i><span>Access check: done by Sam on 1 October · next 1 January</span></p>
+          <p><i data-icon="check"></i><span>Month close: November closed by Noor and Ava · ledger matches Coinflow</span></p>
+          <p><i data-icon="check"></i><span>AI spot checks: 5 of 5 this week · people agreed on 4</span></p>
+          <p><i data-icon="check"></i><span>Personal details: looked at 38 times this month, each with a reason</span></p>
+          <p class="no"><i data-icon="close"></i><span>Lena hasn't signed in for 2 months · read only</span></p>
+        </div>
+        <div class="cbot"><button class="plain" onclick="location.hash='record.audit.exported'">Save a copy for the accountant</button></div></div></div>
+      <div><div class="card kai"><div class="ctop"><h2>How we decide, for members</h2><span class="stb ai">Drafted by Ruken AI</span></div>
+        <p>Every 3 months members see our numbers on ruken.io: games let in, reports, accounts paused, asks from police, and how often people disagreed with the AI. October to December is ready.</p>
+        <div class="kacts"><button class="main solid" data-off="published" onclick="location.hash='record.audit.published'">Publish it</button><button class="plain" onclick="window.open('site.html#decide')">See the page</button></div></div></div>
+    </div>
+    <div class="card" data-off="audit">
+      <div class="hist" data-off="byai"><span class="avatar" style="background:linear-gradient(135deg,#00b49b,#1c4286)"></span><span><b>Sam said yes to Ruken's cash out</b><small>$10,000 as cash · started by Ava · today 10:14 AM</small></span></div>
+      <div class="hist" data-off="bymoney byai"><span class="avatar" style="background:linear-gradient(135deg,#b984af,#1c4286)"></span><span><b>Ava looked at Dana Marsh's details</b><small>Reason: Report · today 9:40 AM</small></span></div>
+      <div class="hist" data-off="bymoney"><span class="ri sm"><i data-icon="info"></i></span><span><b>Ruken AI let Rain Cats in</b><small>Sure · played 38 minutes · today 8:15 AM</small></span></div>
+      <div class="hist" data-off="bymoney"><span class="ri sm"><i data-icon="info"></i></span><span><b>Ruken AI held Leo's banner</b><small>Fairly sure: nudity · today 7:50 AM</small></span></div>
+      <div class="hist" data-off="byai"><span class="avatar" style="background:linear-gradient(135deg,#6b7140,#ebd3a2)"></span><span><b>Noor started payday</b><small>$19,277 to 470 people · today 9:02 AM</small></span></div>
+      <div class="hist" data-off="bymoney byai"><span class="avatar" style="background:linear-gradient(135deg,#e2b540,#f48067)"></span><span><b>Theo sent Cat Pilot back</b><small>"It stops working on level 2" · 5 December</small></span></div>
     </div>
   </div>
 </section>
@@ -1848,52 +2453,86 @@ body.busy #s-c-say .tbox { box-shadow: inset 0 0 0 2px var(--felt-raised) !impor
 <!-- Cards -->
 <div class="rdim"></div>
 <section id="backp" class="rpanel done" role="dialog" aria-labelledby="bkh">
-  <div class="rtop"><h2 id="bkh">Why send it back?</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.backp','').replace('.backfail','')"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="bkh">Why send it back?</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.backp','')"><i data-icon="close"></i></button></div>
   <div class="rmid">
     <div class="why k5" data-off="fanclips"><button class="on">It stops working</button><button>It copies another game</button><button>It doesn't match its age answers</button><button>It has ads, betting or something we don't allow</button><button>Something else</button></div>
     <div class="why k5" data-on="fanclips"><button class="on">Music we can't use</button><button>Not this game</button><button>Someone else's video</button><button>Not OK for kids</button><button>Too blurry</button></div>
-    <p class="hint">The maker sees your reason and how to fix it. They can send it again.</p>
-    <p class="bad1" data-on="backfail">It didn't send. Check your Wi-Fi or data, then try again.</p>
+    <p class="hint">They see your reason and how to fix it, and can send it again.</p>
   </div>
-  <div class="rbot"><button class="go" onclick="location.hash=document.body.classList.contains('fanclips')?'fanclips':'toreview.sentbk'"><span data-off="backfail">Send it back</span><span data-on="backfail">Try again</span></button></div>
+  <div class="rbot"><button class="go" onclick="location.hash=document.body.classList.contains('fanclips')?'fanclips':'toreview.sentbk'">Send it back</button></div>
 </section>
 <section id="takeq" class="rpanel done" role="dialog" aria-labelledby="tkh">
-  <div class="rtop"><h2 id="tkh">Take Bog Bash down?</h2><button class="x" aria-label="Close" onclick="location.hash='report1'"><i data-icon="close"></i></button></div>
+  <div class="rtop"><h2 id="tkh">Take 2.3 down?</h2><button class="x" aria-label="Close" onclick="location.hash='report1'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-    <p>Nobody can find it or start it. Players keep their saves and what they bought. Marsh Co. sees this reason:</p>
+    <p>Bog Bash goes back to version 2.2. Players keep their saves and what they bought. This is Marsh Co.'s first strike: a warning. They see:</p>
     <div class="area tbox" style="min-height:96px;padding:14px;border-radius:18px;background:var(--felt-raised)">Version 2.3 plays video ads. Ruken has no ads. Send a version without them and we'll look again.<span class="caret"></span></div>
-    <p class="bad1" data-on="rfail">It didn't work. Check your Wi-Fi or data, then try again.</p>
+    <p class="hint">Drafted by Ruken AI from our saved reason. Change anything.</p>
   </div>
-  <div class="rbot"><button class="go" onclick="location.hash='reports.taken'"><span data-off="rfail">Take it down</span><span data-on="rfail">Try again</span></button><button class="alt2" onclick="location.hash='report1'">Keep it up</button></div>
+  <div class="rbot"><button class="go" onclick="location.hash='reports.taken'">Take it down</button><button class="alt2" onclick="location.hash='report1'">Keep it up</button></div>
 </section>
 <section id="suspq" class="rpanel done" role="dialog" aria-labelledby="ssh">
   <div class="rtop"><h2 id="ssh">Suspend Marsh Co.?</h2><button class="x" aria-label="Close" onclick="location.hash='report1'"><i data-icon="close"></i></button></div>
   <div class="rmid">
-    <p>They can't sign in or send anything. Their games stay down while it lasts. Money they're owed waits.</p>
-    <div class="choices roles3"><button class="choice on"><b>7 days</b></button><button class="choice"><b>30 days</b></button><button class="choice"><b>For good</b></button></div>
-    <p class="hint">"For good" needs a second person.</p>
+    <p>They have no strikes, so the ladder says a warning first.</p>
+    <div class="choices roles3"><button class="choice"><b>Warning</b></button><button class="choice on"><b>7 days</b></button><button class="choice"><b>30 days</b></button></div>
+    <p class="hint">Their games stay down while it lasts. Money they're owed waits. Gone for good needs a second person.</p>
   </div>
   <div class="rbot"><button class="go" onclick="location.hash='reports.taken'">Suspend for 7 days</button><button class="alt2" onclick="location.hash='report1'">Don't</button></div>
 </section>
 <section id="tnoq" class="rpanel done" role="dialog" aria-labelledby="tnh">
   <div class="rtop"><h2 id="tnh">Say no to Cloud Hop Games?</h2><button class="x" aria-label="Close" onclick="location.hash='tick1'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><p>They see why and can ask again in 3 months.</p>
-    <div class="area tbox" style="min-height:90px;padding:14px;border-radius:18px;background:var(--felt-raised)">The link back on itch.io was taken down.<span class="caret"></span></div></div>
+  <div class="rmid"><p>They see why and can ask again in 3 months.</p><div class="area tbox" style="min-height:90px;padding:14px;border-radius:18px;background:var(--felt-raised)">The link back on itch.io was taken down.<span class="caret"></span></div></div>
   <div class="rbot"><button class="go" onclick="location.hash='ticks'">Say no</button><button class="alt2" onclick="location.hash='tick1'">Go back</button></div>
+</section>
+<section id="handq" class="rpanel done" role="dialog" aria-labelledby="hdh">
+  <div class="rtop"><h2 id="hdh">Who takes Law?</h2><button class="x" aria-label="Close" onclick="location.hash='owner'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>They get data asks, copyright notices and police asks. Only the owner or a Lead can take Law.</p>
+    <div class="choices"><button class="choice on"><b>Sam</b><span>Lead</span></button><button class="choice"><b>Someone new</b><span>Add them to staff first</span></button></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash='owner.gave'">Give Law to Sam</button></div>
 </section>
 <section id="addp" class="rpanel done" role="dialog" aria-labelledby="adh">
   <div class="rtop"><h2 id="adh">Add someone to staff</h2><button class="x" aria-label="Close" onclick="location.hash='people'"><i data-icon="close"></i></button></div>
   <div class="rmid">
     <div class="box tbox" style="min-height:60px;font-size:1.2rem">ruken.io/rae<span class="caret"></span></div>
-    <div class="choices"><button class="choice on"><b>Checker</b><span>Games, fan clips, reports, held pictures</span></button><button class="choice"><b>Help</b><span>Ask Ruken chats, questions about money</span></button><button class="choice"><b>Money</b><span>Statements, payday, cash out</span></button><button class="choice"><b>Superadmin</b><span>Everything, including staff</span></button></div>
-    <p class="hint">Rae sets up an authenticator app before the first sign-in.</p>
+    <div class="choices"><button class="choice on"><b>Checker</b><span>Games, clips, reports, pictures</span></button><button class="choice"><b>Help</b><span>Help chats, accounts, one refund</span></button><button class="choice"><b>Money</b><span>Payments, payday, cash out</span></button><button class="choice"><b>Read only</b><span>Sees what you pick, changes nothing</span></button><button class="choice"><b>Lead</b><span>Runs the team · only you can make one</span></button></div>
+    <p class="hint">Rae sets up an authenticator app first. You are the only superadmin; Leads can add staff too.</p>
   </div>
   <div class="rbot"><button class="go" onclick="location.hash='people.added'">Send invite</button></div>
 </section>
-<section id="lastsuper" class="rpanel done" role="dialog" aria-labelledby="lsh">
-  <div class="rtop"><h2 id="lsh">Sam has to stay a superadmin</h2><button class="x" aria-label="Close" onclick="location.hash='people'"><i data-icon="close"></i></button></div>
-  <div class="rmid"><p>Ruken always needs two superadmins. Make someone else a superadmin first.</p></div>
-  <div class="rbot"><button class="go" onclick="location.hash='people'">OK</button></div>
+<section id="whyq" class="rpanel done" role="dialog" aria-labelledby="wyh">
+  <div class="rtop"><h2 id="wyh">Why do you need them?</h2><button class="x" aria-label="Close" onclick="location.hash='acct'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><div class="why k5"><button>A help chat</button><button class="on">A report</button><button>Money</button><button>The law</button></div><p class="hint">This look goes in the record.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='acct.seen'">Show them</button></div>
+</section>
+<section id="refundq" class="rpanel done" role="dialog" aria-labelledby="rfh">
+  <div class="rtop"><h2 id="rfh">Refund $9.99 to Dana?</h2><button class="x" aria-label="Close" onclick="location.hash='acct'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Her 1 December membership payment goes back to her card. She stays a member until 31 December. You've refunded 2 of your 20 this month.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='acct.refunded'">Refund</button><button class="alt2" onclick="location.hash='acct'">Don't</button></div>
+</section>
+<section id="holdq" class="rpanel done" role="dialog" aria-labelledby="hqh">
+  <div class="rtop"><h2 id="hqh">Hold their money?</h2><button class="x" aria-label="Close" onclick="location.hash=location.hash.slice(1).replace('.holdq','')"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>It waits safely and isn't paid on payday. They see this reason. Letting it go needs two people.</p><div class="area tbox" style="min-height:80px;padding:14px;border-radius:18px;background:var(--felt-raised)">We're checking some plays of Night Lap. Your money is safe.<span class="caret"></span></div></div>
+  <div class="rbot"><button class="go" onclick="location.hash='acct.held'">Hold it</button></div>
+</section>
+<section id="letgoq" class="rpanel done" role="dialog" aria-labelledby="lgh">
+  <div class="rtop"><h2 id="lgh">Let Night Lap's money go?</h2><button class="x" aria-label="Close" onclick="location.hash='heldpay'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>$412.40 goes on the next payday. A second person must say yes.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='heldpay'">Ask for a second yes</button><button class="alt2" onclick="location.hash='heldpay'">Keep holding</button></div>
+</section>
+<section id="liftq" class="rpanel done" role="dialog" aria-labelledby="lfh">
+  <div class="rtop"><h2 id="lfh">Lift Marsh Co.'s suspension?</h2><button class="x" aria-label="Close" onclick="location.hash='banned'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>They can sign in and send games again. The strike stays.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='banned'">Lift it</button><button class="alt2" onclick="location.hash='banned'">Keep it</button></div>
+</section>
+<section id="offq" class="rpanel done" role="dialog" aria-labelledby="ofh">
+  <div class="rtop"><h2 id="ofh">Turn fan clip uploads off?</h2><button class="x" aria-label="Close" onclick="location.hash='switches'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Nobody can post a new fan clip. Clips already up stay. Members see: "Posting fan clips is off for a bit."</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='switches.offd'">Turn it off</button><button class="alt2" onclick="location.hash='switches'">Keep it on</button></div>
+</section>
+<section id="outq" class="rpanel done" role="dialog" aria-labelledby="oth">
+  <div class="rtop"><h2 id="oth">Take Theo off staff?</h2><button class="x" aria-label="Close" onclick="location.hash='person1'"><i data-icon="close"></i></button></div>
+  <div class="rmid"><p>Every device signs out now. What Theo did stays in the record. Theo keeps their member account.</p></div>
+  <div class="rbot"><button class="go" onclick="location.hash='person1.gone'">Take Theo off</button><button class="alt2" onclick="location.hash='person1'">Keep Theo</button></div>
 </section>
 
 <section id="padhelp" class="rpanel" role="dialog" aria-labelledby="phh">
