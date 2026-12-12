@@ -139,7 +139,7 @@
 <style>
   .card { position: fixed; inset: auto 0 0 0; z-index: var(--layer-card); display: none; flex-direction: column; gap: var(--space-3); width: 100%; max-width: 100%; max-height: 94vh; margin: 0; padding: var(--space-4) var(--space-6) var(--space-6); overflow: auto; border: 0; border-radius: var(--radius-card-phone); border-bottom-left-radius: var(--radius-none); border-bottom-right-radius: var(--radius-none); background: var(--felt); color: var(--chalk); box-shadow: var(--card-shadow); animation: rise var(--move-card) var(--move-ease); }
   .card[open] { display: flex; }
-  .card:focus { outline: none; }
+  .card:focus, .card:focus-visible { outline: none; }
   .card::backdrop { background: var(--dim); }
   .card::before { content: ""; align-self: center; flex: none; width: var(--grab-width); height: var(--grab-height); border-radius: var(--grab-height); background: var(--grab); }
   .glass { background: var(--glass-heavy); }

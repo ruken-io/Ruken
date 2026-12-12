@@ -193,8 +193,14 @@ async function countPresses(page: Page): Promise<void> {
 
 const presses = (page: Page) => page.evaluate(() => (window as unknown as { pressed: number }).pressed);
 
+/**
+ * Whether a ring is drawn on what holds the focus. Safari leaves the focus where it was on a click (a card keeps it,
+ * and a card never draws a ring on itself), so the test asks what a person sees: a focus-visible element with its
+ * ring line drawn.
+ */
 const ringShows = (page: Page) =>
   page.evaluate(() => {
     const focused = document.activeElement;
-    return focused instanceof HTMLElement && focused !== document.body && focused.matches(":focus-visible");
+    if (!(focused instanceof HTMLElement) || focused === document.body || !focused.matches(":focus-visible")) return false;
+    return getComputedStyle(focused).outlineStyle !== "none";
   });
