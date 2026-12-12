@@ -1,0 +1,4 @@
+- Task: fix the staff portal end-to-end findings (17 batches, 667) in staff.html and site.html#decide
+- Last commit: 5cbf486 (2026-12-12 05:39 UTC)
+- Next: settle one story for numbers and dates, then fix screen by screen
+- Open decisions: none (owner calls 1-4 drawn on the prompt's recommendations)
